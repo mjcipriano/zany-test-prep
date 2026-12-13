@@ -190,6 +190,32 @@ def item_signature_full(body) -> str:
     return sig
 
 
+_STEM_CHARS = str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", "01234567890123456789+-")
+
+
+def item_signature_stem(body) -> str:
+    """The question itself: prompt, correct answer and any table or figure,
+    ignoring the wrong options. Two items with the same stem are the same
+    question to a student even when their distractors differ."""
+    import json
+    right = next((c.get("text", "") for c in body.get("choices", []) or []
+                  if c.get("id") == body.get("correct_choice")), "")
+    ans = body.get("answer") or {}
+    stim = body.get("stimulus") or {}
+    # keep subscripts, superscripts and comparison signs, which dedupe_key
+    # drops: NH₃ and NH₄⁺ are different questions
+    plain = lambda s: dedupe_key(str(s).translate(_STEM_CHARS).replace("<", " lt ").replace(">", " gt "))
+    parts = [plain(body.get("prompt", "")), plain(right or ans.get("value", ""))]
+    if stim.get("text"):
+        parts.append(dedupe_key(stim["text"])[:80])
+    if stim.get("table"):
+        t = stim["table"]
+        parts.append(dedupe_key(" ".join(map(str, list(t.get("headers", [])) + [c for r in t.get("rows", []) for c in r])))[:200])
+    if stim.get("figure"):
+        parts.append(dedupe_key(json.dumps(stim["figure"], sort_keys=True))[:200])
+    return "|".join(parts)
+
+
 def dedupe_key(prompt: str) -> str:
     """Normalised text for near-duplicate detection (generator + validator).
 

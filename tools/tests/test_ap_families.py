@@ -12,12 +12,13 @@ import unittest
 from jsonschema import Draft7Validator
 
 from tools.tests import helpers
-from content_gen import (ap_core, calc_bc, calc_gen, exam_plans, gaps_gen, precalc_gen, registry, util)
+from content_gen import (ap_core, apush_gen, calc_bc, calc_gen, chem_gen, exam_plans, gaps_gen, physics_gen,
+                         precalc_gen, registry, util)
 from content_gen.ap_exams import AP_TITLES, COURSES
 from content_gen.teaching_ap import TEACHING_AP
 from generate_content import load_families, load_teaching
 
-MODULES = [calc_gen, calc_bc, precalc_gen, gaps_gen]
+MODULES = [calc_gen, calc_bc, precalc_gen, gaps_gen, physics_gen, chem_gen, apush_gen]
 _LESSON_SCHEMA = json.loads((helpers.ROOT / "content" / "schemas" / "lesson.schema.json").read_text())
 _CARD_SCHEMA = _LESSON_SCHEMA["properties"]["teaching_card"]
 
@@ -31,13 +32,25 @@ class FamilyTableTests(unittest.TestCase):
     def test_families_vary(self):
         # A lesson draws 12 items from 4-7 families, so each family needs a
         # handful of distinct items per tier.
-        for mod in MODULES:
+        for mod in MODULES[:4]:
             for skill, by_diff in mod.FAMILIES.items():
                 for diff in helpers.DIFFICULTIES:
                     for fn in by_diff[diff]:
                         bodies = helpers.sample_family(fn, diff, 60, seed=3)
                         unique = len({util.item_signature_full(b) for b in bodies})
                         self.assertGreaterEqual(unique, 4, f"{skill}/{diff}/{registry.family_name(fn)}")
+
+    def test_each_tier_has_enough_distinct_questions_for_a_lesson(self):
+        # The sciences and history de-duplicate on the question stem and mix
+        # small hand-written pools with generators, so count stems per tier:
+        # a 12-question lesson needs them, with room to spare.
+        for mod in MODULES[4:]:
+            for skill, by_diff in mod.FAMILIES.items():
+                for diff in helpers.DIFFICULTIES:
+                    stems = set()
+                    for fn in by_diff[diff]:
+                        stems |= {util.item_signature_stem(b) for b in helpers.sample_family(fn, diff, 80, seed=3)}
+                    self.assertGreaterEqual(len(stems), 18, f"{skill}/{diff}")
 
     def test_gap_families_fill_five_choices(self):
         # nonlinear_equations, matrices_vectors and trig_functions are on the
@@ -95,6 +108,67 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(registry.family_name(fn), "demo_pool")
         prompts = {registry.run_family(fn, random.Random(s), "easy")["prompt"] for s in range(40)}
         self.assertEqual(len(prompts), 5)
+
+
+class ScienceAndHistoryTests(unittest.TestCase):
+    def test_quantities_carry_units_and_stay_physical(self):
+        """Padded options are scaled copies of the answer, never negative times
+        or masses, and every option of a physics question has the unit."""
+        rng = random.Random(5)
+        for _ in range(200):
+            b = physics_gen.kn_freefall(rng, rng.choice(helpers.DIFFICULTIES))
+            for c in b["choices"]:
+                self.assertRegex(c["text"], r"^[0-9.]+ (s|m|m/s)$")
+
+    def test_unit_formatting(self):
+        fmt = physics_gen._u("m/s")
+        self.assertEqual(fmt(12), "12 m/s")
+        self.assertEqual(fmt(-2.5), "−2.5 m/s")
+        self.assertEqual(fmt(1 / 3), "0.333 m/s")
+        self.assertEqual(fmt(61.25), "61.25 m/s")
+        self.assertEqual(physics_gen._u("%")(60), "60%")
+        self.assertEqual(chem_gen.sci(3.01, 23), "3.01 × 10²³")
+        self.assertEqual(chem_gen.sci(1, -5), "1 × 10⁻⁵")
+
+    def test_chemistry_tables_are_consistent(self):
+        for m1, m2, p1, avg, _ in chem_gen.ISOTOPE_PAIRS:
+            self.assertAlmostEqual(m1 * p1 / 100 + m2 * (100 - p1) / 100, avg, places=6)
+        for _, _, part, whole, pct in chem_gen.PERCENTS:
+            self.assertAlmostEqual(100 * part / whole, pct, places=6)
+        for emp, em, mm, mol in chem_gen.MOLECULAR:
+            self.assertEqual(chem_gen._scale(emp, mm // em), mol)
+        for _, z, cfg, valence, _ in chem_gen.CONFIGS:
+            electrons = [int(s[2:].translate(str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789"))) for s in cfg.split()]
+            self.assertEqual(sum(electrons), z)
+            outer = max(int(s[0]) for s in cfg.split())
+            self.assertEqual(sum(n for s, n in zip(cfg.split(), electrons) if int(s[0]) == outer), valence)
+        self.assertEqual(chem_gen._kexpr(*chem_gen.EQUILIBRIA[0]), "[NH₃]² / ([N₂][H₂]³)")
+        self.assertEqual(chem_gen._kexpr(*chem_gen.EQUILIBRIA[4]), "[CO₂]")   # solids are left out
+
+    def test_history_tables_are_well_formed(self):
+        for period, entries in apush_gen.PERIODS.items():
+            self.assertGreaterEqual(len(entries), 12, period)
+            names = [e[0] for e in entries]
+            self.assertEqual(len(set(names)), len(names))
+            for name, year, desc, cause, effect, group in entries:
+                self.assertTrue(desc.endswith("."), name)
+                self.assertFalse(cause.endswith(".") or effect.endswith("."), name)
+                # a description must not give its own answer away
+                key = name.replace("the ", "", 1).split(" of ")[0].lower()
+                self.assertNotIn(key, desc.lower(), name)
+            groups = {e[5] for e in entries}
+            self.assertGreaterEqual(len(groups), 4, period)   # enough unrelated entries for wrong options
+            self.assertEqual(set(apush_gen.SOURCES[period]), set(helpers.DIFFICULTIES))
+
+    def test_stem_signature_ignores_distractors_but_not_formulas(self):
+        mk = lambda prompt, right, wrong: {"prompt": prompt, "correct_choice": "A", "choices": [
+            {"id": "A", "text": right}] + [{"id": x, "text": w} for x, w in zip("BCD", wrong)]}
+        a = mk("What is the formal charge on nitrogen in NH₃?", "0", ["+1", "−1", "+2"])
+        b = mk("What is the formal charge on nitrogen in NH₃?", "0", ["+1", "−1", "−2"])
+        c = mk("What is the formal charge on nitrogen in NH₄⁺?", "+1", ["0", "−1", "+2"])
+        self.assertEqual(util.item_signature_stem(a), util.item_signature_stem(b))
+        self.assertNotEqual(util.item_signature_stem(a), util.item_signature_stem(c))
+        self.assertNotEqual(util.item_signature(a), util.item_signature(b))
 
 
 class CatalogTests(unittest.TestCase):

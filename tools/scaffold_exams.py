@@ -4,9 +4,9 @@
     python tools/scaffold_exams.py            # every course
     python tools/scaffold_exams.py apcalcab   # one
 
-skills.yaml is always rewritten (its subskills are collected by sampling each
-skill's question families). exam.yaml is written only when missing, because
-tools/build_bundle.py owns its content_version afterwards.
+Both files are rewritten from the catalog (skills.yaml's subskills are collected
+by sampling each skill's question families). An existing exam.yaml keeps its
+content_version, which tools/build_bundle.py owns.
 """
 from __future__ import annotations
 
@@ -61,10 +61,12 @@ def main() -> None:
         (out / "skills.yaml").write_text(
             HEADER + yaml.safe_dump(skills, sort_keys=False, allow_unicode=True, width=100))
         exam_path = out / "exam.yaml"
-        if not exam_path.exists():
-            exam_path.write_text(
-                HEADER.splitlines()[0] + "\n# content_version is maintained by tools/build_bundle.py.\n"
-                + yaml.safe_dump(course.exam_yaml(), sort_keys=False, allow_unicode=True, width=100))
+        exam = course.exam_yaml()
+        if exam_path.exists():
+            exam["content_version"] = yaml.safe_load(exam_path.read_text())["content_version"]
+        exam_path.write_text(
+            HEADER.splitlines()[0] + "\n# content_version is maintained by tools/build_bundle.py.\n"
+            + yaml.safe_dump(exam, sort_keys=False, allow_unicode=True, width=100))
         print(f"{course.id}: {len(course.skills)} skills in {len(course.units)} units")
 
 

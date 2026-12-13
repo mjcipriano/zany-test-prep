@@ -35,11 +35,12 @@ List<SkillUnit> groupIntoUnits(List<Lesson> lessons) {
 
 /// For each unit, the name of the section (a course's unit, e.g. "Unit 3 ·
 /// Differential Equations") to print above it, or null. Headings appear only
-/// when a domain's path runs through two or more sections in turn, each one
-/// contiguous: that is how AP courses are laid out. The SAT and ACT paths
-/// interleave their sections, so they get none.
+/// for exams that ask for them ([Exam.unitHeadings]: the AP courses, whose
+/// sections are the course's units) and only when the path runs through two
+/// or more sections in turn, each one contiguous.
 List<String?> sectionHeadings(ContentBundle bundle, List<SkillUnit> units) {
   final none = List<String?>.filled(units.length, null);
+  if (!bundle.exam.unitHeadings) return none;
   final nameOf = <String, String>{
     for (final d in bundle.skillMap.domains)
       for (final s in d.sections)

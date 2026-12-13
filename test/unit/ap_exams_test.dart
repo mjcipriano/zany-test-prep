@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zany_test_prep/domain/models/exam.dart';
 import 'package:zany_test_prep/domain/services/scoring.dart';
@@ -5,7 +8,14 @@ import 'package:zany_test_prep/features/home/skill_path.dart';
 
 import '../helpers/adaptive_fixtures.dart';
 
-const _apExams = ['apcalcab', 'apcalcbc', 'apprecalc'];
+const _apExams = [
+  'apprecalc',
+  'apcalcab',
+  'apcalcbc',
+  'apphysics1',
+  'apchem',
+  'apush',
+];
 
 void main() {
   group('AP score scale', () {
@@ -51,11 +61,12 @@ void main() {
     group('$id bundle', () {
       final bundle = realBundle(id);
 
-      test('is one domain on the AP scale with a two-part practice test', () {
+      test('is one domain on the AP scale with a one- or two-part test', () {
         expect(bundle.exam.scoring.scale, ScoreScale.ap5);
         expect(bundle.domainIds, hasLength(1));
         final plan = bundle.exam.timedTest;
-        expect(plan.modules, hasLength(2));
+        expect(plan.modules.length, inInclusiveRange(1, 2));
+        expect(bundle.exam.unitHeadings, isTrue);
         expect(
           plan.modules.every((m) => m.domain == bundle.domainIds.single),
           isTrue,
@@ -84,7 +95,7 @@ void main() {
         final lessons = bundle.lessonsForDomain(bundle.domainIds.single);
         final units = groupIntoUnits(lessons);
         final headings = sectionHeadings(bundle, units);
-        expect(headings.first, startsWith('Unit 1'));
+        expect(headings.first, matches(RegExp(r'^(Unit|Period) 1 ·')));
         final shown = headings.whereType<String>().toList();
         expect(shown.toSet(), hasLength(shown.length));
         expect(shown.length, greaterThanOrEqualTo(3));
@@ -92,7 +103,7 @@ void main() {
     });
   }
 
-  test('SAT and ACT paths interleave their sections, so get no headings', () {
+  test('SAT and ACT paths get no unit headings', () {
     for (final id in ['sat', 'act']) {
       final bundle = realBundle(id);
       for (final domain in bundle.domainIds) {
@@ -103,6 +114,27 @@ void main() {
           reason: '$id/$domain',
         );
       }
+    }
+  });
+
+  test('the exam list offers the SAT, the ACT and six AP courses in order', () {
+    final index =
+        jsonDecode(File('assets/content/exams.json').readAsStringSync())
+            as Map<String, dynamic>;
+    expect(index['enabled'], ['sat', 'act', ..._apExams]);
+    final names = [for (final e in index['exams'] as List) (e as Map)['name']];
+    expect(names, containsAll(['AP Physics 1', 'AP Chem', 'APUSH']));
+  });
+
+  test('AP U.S. History mixes source passages into every lesson tier', () {
+    final bundle = realBundle('apush');
+    for (final lesson in bundle.lessons) {
+      final qs = bundle.questionsFor(lesson);
+      expect(
+        qs.where((q) => q.stimulus != null),
+        isNotEmpty,
+        reason: lesson.id,
+      );
     }
   });
 

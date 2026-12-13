@@ -328,4 +328,464 @@ TEACHING_AP = {
         ("Vectors", "Parallel vectors are scalar multiples of each other. A position after t seconds is the starting "
          "point plus t times the velocity vector.",
          ["Scalar multiples are parallel.", "Magnitude uses the Pythagorean theorem."])),
+    # ---- AP Physics 1 ------------------------------------------------------
+    "kinematics": card(
+        "Kinematics",
+        "Kinematics describes motion without asking what causes it. With constant acceleration, three equations link "
+        "displacement, velocity, acceleration and time, and each one leaves out exactly one of those quantities.",
+        ["v = v₀ + at; Δx = v₀t + ½at²; v² = v₀² + 2aΔx.",
+         "Free fall: a = g downward (about 10 m/s²) at every point of the flight, including the top.",
+         "Slope of position–time = velocity; slope of velocity–time = acceleration; area under velocity–time = displacement.",
+         "Speeding up: velocity and acceleration point the same way. Slowing down: they point opposite ways."],
+        "A car at 6 m/s accelerates at 2 m/s² for 4 s. v = 6 + (2)(4) = 14 m/s, and Δx = (6)(4) + ½(2)(4)² = 40 m.",
+        ("Projectiles", "Treat horizontal and vertical motion separately. Horizontally nothing changes the velocity; "
+         "vertically the object is in free fall. Time is the one quantity the two motions share.",
+         ["Horizontal: x = vₓt, with vₓ constant.", "Vertical: use the free-fall equations with a = g.",
+          "A ball dropped and a ball launched horizontally from the same height land together.",
+          "At the top of the path the speed equals vₓ; it is not zero."]),
+        ("Choosing an equation", "List what you know and what you want, then pick the equation that leaves out the "
+         "quantity you neither have nor need.",
+         ["No time given or asked: v² = v₀² + 2aΔx.", "No final velocity: Δx = v₀t + ½at².",
+          "Signs matter: choose a positive direction and keep it."])),
+    "forces_dynamics": card(
+        "Forces & Newton's Laws",
+        "The net force on an object sets its acceleration: F_net = ma. Draw a free-body diagram of one object, resolve "
+        "the forces along convenient axes, and apply the law along each axis.",
+        ["First law: zero net force means constant velocity (which includes rest).",
+         "Third law: forces come in pairs that act on two different objects, equal in size and opposite in direction.",
+         "Kinetic friction f = μₖN; static friction adjusts up to a maximum of μₛN.",
+         "On an incline: mg sin θ along the surface, mg cos θ into it."],
+        "A 5 kg crate is pushed with 30 N against 10 N of friction. F_net = 20 N, so a = 20/5 = 4 m/s².",
+        ("Systems and tension", "Objects that move together share an acceleration. Find it by treating them as one "
+         "system (total mass, external forces only), then isolate one object to find the force between them.",
+         ["Two blocks pushed together: a = F/(m₁ + m₂).", "Atwood machine: a = (m₁ − m₂)g/(m₁ + m₂).",
+          "A light string has the same tension along its length."]),
+        ("Circular motion and gravity", "An object moving in a circle at constant speed accelerates toward the center "
+         "at v²/r. Some real force (tension, friction, gravity, a normal force) must supply the net inward force mv²/r.",
+         ["Centripetal force is a role, not a new force.", "Gravitation: F = Gm₁m₂/r², an inverse-square law.",
+          "Orbital speed v = √(GM/r) does not depend on the satellite's mass."])),
+    "work_energy_power": card(
+        "Work, Energy & Power",
+        "Work is energy transferred by a force: W = Fd cos θ. The net work on an object equals its change in kinetic "
+        "energy, and when only conservative forces act, kinetic plus potential energy stays constant.",
+        ["K = ½mv²; gravitational U = mgh; spring U = ½kx².",
+         "A force perpendicular to the motion does no work.",
+         "With friction: initial mechanical energy − energy dissipated = final mechanical energy.",
+         "Power is the rate of energy transfer: P = W/t = Fv."],
+        "A child slides from rest down a frictionless 5 m slide: mgh = ½mv², so v = √(2·10·5) = 10 m/s.",
+        ("Choosing the system", "Energy questions depend on what you include in the system. If the Earth is in the "
+         "system, gravity appears as potential energy; if it is not, gravity does work on the object from outside.",
+         ["Internal conservative forces: potential energy.", "External forces: work that changes the system's energy.",
+          "Friction converts mechanical energy to thermal energy."]),
+        ("Scaling", "Because K depends on v² and spring energy on x², doubling the speed or the stretch quadruples the "
+         "energy. Stopping distance under a constant braking force grows with v² as well.",
+         ["Double v → 4× the kinetic energy.", "Double x → 4× the spring energy.",
+          "Area under a force–position graph is the work done."])),
+    "linear_momentum": card(
+        "Momentum & Collisions",
+        "Momentum p = mv is a vector. A net force acting for a time delivers an impulse that changes it: FΔt = Δp. With "
+        "no net external force, a system's total momentum is conserved.",
+        ["Impulse = area under a force–time graph.",
+         "Every collision conserves momentum when external forces are negligible.",
+         "Elastic: kinetic energy is conserved too. Perfectly inelastic: the objects stick together.",
+         "A longer stopping time means a smaller force for the same change in momentum."],
+        "A 2 kg cart at 6 m/s sticks to a 1 kg cart at rest: (2)(6) = (3)v, so v = 4 m/s.",
+        ("Direction matters", "A ball that bounces back changes momentum by more than one that stops, because its "
+         "velocity reverses sign: Δp = m(v_after − v_before) with opposite signs.",
+         ["Rebound: Δp = m(v₁ + v₂) in size.", "Pick a positive direction before writing any numbers."]),
+        ("Center of mass", "The center of mass moves as if all the system's mass were there and only external forces "
+         "acted. Collisions and explosions inside the system cannot change its velocity.",
+         ["x_cm = (m₁x₁ + m₂x₂)/(m₁ + m₂).", "v_cm = total momentum / total mass.",
+          "Objects pushed apart from rest get equal and opposite momenta."])),
+    "torque_rotation": card(
+        "Torque & Rotation",
+        "Torque is the turning effect of a force: τ = rF sin θ, largest when the force is perpendicular to the lever "
+        "arm. Rotational motion mirrors linear motion with θ, ω and α in place of x, v and a.",
+        ["ω = ω₀ + αt; θ = ω₀t + ½αt²; ω² = ω₀² + 2αθ.",
+         "v = rω links a point's linear speed to the angular speed.",
+         "Rotational form of Newton's second law: τ_net = Iα.",
+         "Rotational inertia grows with mass placed far from the axis: I = Σmr²."],
+        "A 20 N force applied perpendicular to a wrench 0.3 m from the bolt gives τ = (0.3)(20) = 6 N·m.",
+        ("Equilibrium", "An object in equilibrium has zero net force and zero net torque. Take torques about a point "
+         "where an unknown force acts, so that force drops out of the equation.",
+         ["Seesaw: m₁d₁ = m₂d₂.", "A uniform beam's weight acts at its center.",
+          "Clockwise torques balance counterclockwise torques."]),
+        ("Rotational inertia", "Two objects of equal mass and radius can respond differently to the same torque. A hoop "
+         "(I = MR²) is harder to spin up than a solid disk (I = ½MR²) because its mass sits farther from the axis.",
+         ["More mass far from the axis → larger I.", "Larger I → smaller angular acceleration for the same torque."])),
+    "rotational_energy_momentum": card(
+        "Rotational Energy & Angular Momentum",
+        "A spinning object has kinetic energy ½Iω² and angular momentum L = Iω. With no net external torque, angular "
+        "momentum is conserved, which is why a skater spins faster when she pulls her arms in.",
+        ["Rolling without slipping: K = ½Mv² + ½Iω², with v = Rω.",
+         "Conservation: I₁ω₁ = I₂ω₂.",
+         "A net torque changes angular momentum: τΔt = ΔL.",
+         "Work done by a torque: W = τθ."],
+        "A skater at 2 rad/s with I = 4 kg·m² pulls in to I = 2 kg·m²: (4)(2) = (2)ω, so ω = 4 rad/s.",
+        ("Rolling down a ramp", "A rolling object shares its energy between moving and spinning, so it reaches the "
+         "bottom more slowly than one that slides without friction. The smaller its rotational inertia for its mass and "
+         "radius, the faster it goes.",
+         ["Sphere beats disk beats hoop.", "Mass and radius cancel for objects of the same shape.",
+          "Hoop: v = √(gh). Disk: v = √(4gh/3)."]),
+        ("Orbits", "Gravity exerts no torque about the central body, so an orbiting object's angular momentum is "
+         "constant: it moves fastest when closest. For circular orbits v = √(GM/r) and T² is proportional to r³.",
+         ["r₁v₁ = r₂v₂ at the nearest and farthest points.", "Larger orbit → lower speed and longer period."])),
+    "oscillations": card(
+        "Simple Harmonic Motion",
+        "Simple harmonic motion happens when the restoring force is proportional to the displacement: F = −kx. The "
+        "motion repeats with a period that does not depend on the amplitude.",
+        ["Mass on a spring: T = 2π√(m/k).", "Simple pendulum (small angles): T = 2π√(L/g).",
+         "Frequency f = 1/T; angular frequency ω = 2πf.",
+         "Total energy E = ½kA² is constant; it swaps between kinetic and potential."],
+        "A 1 kg block on a 100 N/m spring: T = 2π√(1/100) = 0.2π s, about 0.63 s.",
+        ("Where things are largest", "At equilibrium the speed is greatest and the acceleration is zero. At the "
+         "turning points the speed is zero and the acceleration is greatest.",
+         ["v_max = Aω at x = 0.", "a_max = Aω² at x = ±A.", "Speed at position x: v = ω√(A² − x²)."]),
+        ("Reading x(t) = A cos(ωt)", "The number in front is the amplitude; the number multiplying t is the angular "
+         "frequency. From ω you get T = 2π/ω and f = ω/(2π).",
+         ["x = 0.2 cos(4πt): A = 0.2 m, ω = 4π rad/s, T = 0.5 s, f = 2 Hz."])),
+    "fluids": card(
+        "Fluids",
+        "Density is mass per volume and pressure is force per area. In a fluid at rest, pressure increases with depth: "
+        "P = P₀ + ρgh, whatever the shape of the container.",
+        ["Gauge pressure is ρgh; absolute pressure adds the pressure above the surface.",
+         "Buoyant force = weight of the fluid displaced = ρ_fluid·V_submerged·g.",
+         "A floating object displaces its own weight of fluid; the fraction submerged is ρ_object/ρ_fluid.",
+         "Continuity: A₁v₁ = A₂v₂ for an incompressible fluid."],
+        "At 5 m depth in water: gauge pressure = (1,000)(10)(5) = 50,000 Pa = 50 kPa.",
+        ("Buoyancy", "The buoyant force depends on the volume of fluid displaced, not on the object's mass or its "
+         "depth. A submerged object hanging from a string feels T = mg − F_b.",
+         ["Same volume submerged → same buoyant force.", "Sinks if denser than the fluid; floats if less dense."]),
+        ("Moving fluids", "Where a pipe narrows, the fluid speeds up (continuity), and along a horizontal streamline "
+         "faster flow means lower pressure (Bernoulli). Water leaves a hole a depth h below the surface at √(2gh).",
+         ["P + ½ρv² + ρgh is constant along a streamline.", "Halving the diameter quadruples the speed.",
+          "Flow rate Q = Av."])),
+    # ---- AP Chemistry ------------------------------------------------------
+    "atomic_structure": card(
+        "Atoms, Moles & Periodic Trends",
+        "The mole links what you can weigh to the number of particles: one mole is 6.02 × 10²³ particles and has a "
+        "mass in grams equal to the formula mass. An atom's electron arrangement explains where it sits in the "
+        "periodic table and how it behaves.",
+        ["moles = mass ÷ molar mass; particles = moles × 6.02 × 10²³.",
+         "Average atomic mass = Σ(isotope mass × fractional abundance).",
+         "Electrons fill 1s, 2s, 2p, 3s, 3p, 4s in order; the outer-shell electrons are the valence electrons.",
+         "Empirical formula: convert masses to moles, then divide by the smallest."],
+        "36 g of water (18 g/mol) is 2.0 mol, which is 1.2 × 10²⁴ molecules and contains 4.0 mol of hydrogen atoms.",
+        ("Periodic trends and Coulomb's law", "The attraction between the nucleus and an electron grows with nuclear "
+         "charge and shrinks with distance. Across a period the nuclear charge rises while the shell stays the same; "
+         "down a group the valence shell is farther out and more shielded.",
+         ["Atomic radius: decreases across a period, increases down a group.",
+          "Ionization energy and electronegativity: increase across, decrease down.",
+          "Among ions with the same number of electrons, more protons means a smaller ion."]),
+        ("Photoelectron spectra", "Each peak in a photoelectron spectrum is one subshell. Its position shows how "
+         "tightly those electrons are held, and its height shows how many electrons the subshell contains.",
+         ["Add the electrons in all peaks to identify the element.",
+          "Peaks at higher binding energy are closer to the nucleus."])),
+    "bonding_structure": card(
+        "Bonding & Molecular Structure",
+        "Atoms bond by transferring electrons (ionic), sharing them (covalent) or pooling them (metallic). A Lewis "
+        "structure counts the valence electrons, and VSEPR turns that count into a three-dimensional shape.",
+        ["Metal + nonmetal: ionic. Two nonmetals: covalent (polar if their electronegativities differ).",
+         "Electron domains: 2 → linear (sp), 3 → trigonal planar (sp²), 4 → tetrahedral (sp³).",
+         "Lone pairs change the shape's name: 3 bonds + 1 lone pair is trigonal pyramidal; 2 + 2 is bent.",
+         "A single bond is one σ bond; a double bond is σ + π; a triple bond is σ + 2π."],
+        "NH₃ has 8 valence electrons: three N–H bonds and one lone pair on N. Four electron domains (sp³) with one "
+        "lone pair gives a trigonal pyramidal molecule with bond angles near 107°.",
+        ("Polar or nonpolar?", "A molecule is polar when its bond dipoles do not cancel. Symmetric shapes with "
+         "identical outer atoms (CO₂, BF₃, CH₄, SF₆) are nonpolar even though their bonds are polar.",
+         ["Lone pairs on the central atom usually make a molecule polar.",
+          "Formal charge = valence electrons − nonbonding electrons − bonds."]),
+        ("Coulomb's law in solids", "Ionic attractions grow with larger charges and smaller ions, so MgO melts far "
+         "higher than NaCl. Shorter, higher-order covalent bonds are stronger: C≡C > C=C > C–C.",
+         ["Compare charges first, then sizes.", "Ionic solids are brittle and conduct only when molten or dissolved.",
+          "Network covalent solids (diamond, SiO₂) are hard with very high melting points."])),
+    "intermolecular_forces": card(
+        "Intermolecular Forces",
+        "Intermolecular forces are the attractions between separate molecules. They are much weaker than covalent "
+        "bonds, but they decide boiling points, vapor pressures and what dissolves in what.",
+        ["London dispersion forces act between all particles and grow with the number of electrons.",
+         "Dipole–dipole forces act between polar molecules.",
+         "Hydrogen bonding needs H bonded directly to N, O or F.",
+         "Stronger attractions: higher boiling point, lower vapor pressure, higher viscosity."],
+        "H₂O boils at 100°C but H₂S at −60°C: both are bent and polar, but only water forms hydrogen bonds.",
+        ("Like dissolves like", "Substances mix when the new attractions between them are comparable to the ones they "
+         "replace. Ionic and polar substances dissolve in water (ion–dipole forces, hydrogen bonds); nonpolar "
+         "substances dissolve in nonpolar solvents.",
+         ["Dissolved ionic compounds separate into ions surrounded by oriented water molecules.",
+          "In chromatography, the component most attracted to the moving solvent travels farthest."]),
+        ("Boiling is not bond breaking", "Boiling a molecular substance separates whole molecules; the covalent bonds "
+         "inside each molecule stay intact. Melting an ionic or network solid, by contrast, means overcoming ionic or "
+         "covalent bonds, which is why those melting points are so high.",
+         ["Compare like with like: similar size first, then polarity and hydrogen bonding.",
+          "A larger electron cloud can outweigh a dipole (HBr boils above HCl)."])),
+    "gases_solutions": card(
+        "Gases & Solutions",
+        "An ideal gas obeys PV = nRT: its particles have negligible volume and no attractions. Molarity measures "
+        "solution concentration as moles of solute per liter of solution.",
+        ["At constant T: P₁V₁ = P₂V₂. At constant P: V₁/T₁ = V₂/T₂, with T in kelvins.",
+         "One mole of any ideal gas occupies 22.4 L at STP.",
+         "Partial pressure = mole fraction × total pressure; partial pressures add.",
+         "M = n/V, and for a dilution M₁V₁ = M₂V₂."],
+        "Diluting 25 mL of 6.0 M HCl to 150 mL: (6.0)(25) = M₂(150), so M₂ = 1.0 M.",
+        ("Kinetic molecular theory", "Temperature measures the average kinetic energy of the particles. At the same "
+         "temperature all gases have the same average kinetic energy, so lighter particles move faster. Real gases "
+         "deviate from ideal behavior at high pressure and low temperature.",
+         ["Pressure comes from collisions with the walls.", "Attractions lower the pressure; particle volume raises it.",
+          "Most ideal: high temperature, low pressure."]),
+        ("Light and matter", "Absorbance is proportional to concentration (Beer's law, A = εbc), so a calibration "
+         "line turns an absorbance reading into a concentration. Different regions of the spectrum probe different "
+         "motions.",
+         ["Microwave: rotation. Infrared: bond vibration. UV/visible: electronic transitions.",
+          "Photon energy E = hν: higher frequency means more energy and a shorter wavelength."])),
+    "chemical_reactions": card(
+        "Chemical Reactions & Stoichiometry",
+        "A balanced equation is a recipe in moles. To get from an amount of one substance to an amount of another, "
+        "convert to moles, apply the mole ratio from the coefficients, and convert back.",
+        ["grams A → moles A → moles B → grams B.",
+         "The limiting reactant is the one that would make the least product.",
+         "Net ionic equations show only the species that change; spectator ions are left out.",
+         "Oxidation is loss of electrons; reduction is gain."],
+        "2H₂ + O₂ → 2H₂O: 8.0 g of O₂ is 0.25 mol, which gives 0.50 mol of H₂O, or 9.0 g.",
+        ("Three kinds of reaction", "Precipitation reactions form an insoluble solid from ions. Acid–base reactions "
+         "transfer a proton. Oxidation–reduction reactions transfer electrons, which shows up as changes in oxidation "
+         "numbers.",
+         ["Ag⁺(aq) + Cl⁻(aq) → AgCl(s).", "H⁺(aq) + OH⁻(aq) → H₂O(l).", "Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)."]),
+        ("Oxidation numbers", "Assign oxygen −2 (−1 in peroxides) and hydrogen +1 (−1 in metal hydrides), then make the "
+         "total equal the charge on the species. The oxidizing agent is the species that gets reduced.",
+         ["In H₂SO₄: 2(+1) + S + 4(−2) = 0, so S is +6.", "An element on its own has oxidation number 0."])),
+    "kinetics": card(
+        "Kinetics",
+        "Kinetics is about how fast a reaction goes. The rate law, rate = k[A]ᵐ[B]ⁿ, comes from experiment: the "
+        "orders m and n are not the coefficients of the balanced equation.",
+        ["Compare two experiments in which only one concentration changes: doubling it multiplies the rate by 2ᵐ.",
+         "First order: constant half-life, and ln[A] against time is a straight line.",
+         "Second order: 1/[A] against time is a straight line. Zero order: [A] against time is.",
+         "Rates of change of different species are in the ratio of their coefficients."],
+        "Doubling [A] quadruples the rate, and doubling [B] doubles it: rate = k[A]²[B].",
+        ("Collisions and energy", "Molecules react only when they collide with enough energy (at least the activation "
+         "energy) and a suitable orientation. Raising the temperature increases the fraction of collisions with "
+         "enough energy; a catalyst opens a pathway with a lower activation energy.",
+         ["Eₐ(forward) = E(transition state) − E(reactants).", "ΔH = E(products) − E(reactants).",
+          "A catalyst changes neither ΔH nor the equilibrium constant."]),
+        ("Mechanisms", "Most reactions happen in several elementary steps. The slowest step sets the rate, and for "
+         "an elementary step the orders do equal the coefficients. An intermediate is made and then used up; a "
+         "catalyst is used and then regenerated.",
+         ["Rate law = rate law of the slow step.", "Replace any intermediate using a fast equilibrium before it."])),
+    "thermochemistry": card(
+        "Thermochemistry",
+        "Heat flows from hot to cold until temperatures match. The heat a substance absorbs is q = mcΔT, and at "
+        "constant pressure the heat of a reaction is its enthalpy change, ΔH.",
+        ["Exothermic: ΔH < 0, surroundings warm up. Endothermic: ΔH > 0, surroundings cool.",
+         "Calorimetry: q(reaction) = −q(solution).",
+         "Hess's law: reverse a step → change the sign of ΔH; multiply a step → multiply ΔH.",
+         "ΔH° = Σ ΔH°f(products) − Σ ΔH°f(reactants)."],
+        "Warming 100 g of water by 10°C takes q = (100)(4.2)(10) = 4,200 J.",
+        ("Bond enthalpies", "Breaking bonds absorbs energy and forming bonds releases it. An estimate of ΔH is the "
+         "energy of all bonds broken minus the energy of all bonds formed.",
+         ["H₂ + Cl₂ → 2HCl: (436 + 243) − 2(432) = −185 kJ.", "Count every bond, including the coefficients."]),
+        ("Phase changes", "During melting or boiling the temperature stays constant: the energy added goes into "
+         "overcoming attractions between particles, not into speeding them up.",
+         ["Flat parts of a heating curve are phase changes.", "Vaporization takes more energy than melting."])),
+    "chemical_equilibrium": card(
+        "Equilibrium",
+        "At equilibrium the forward and reverse reactions run at equal rates, so concentrations stop changing. The "
+        "equilibrium constant K is products over reactants, each raised to its coefficient, leaving out pure solids "
+        "and liquids.",
+        ["Q has the same form as K but uses current concentrations.",
+         "Q < K: the reaction proceeds toward products. Q > K: toward reactants.",
+         "Reverse a reaction → 1/K. Multiply its coefficients by n → Kⁿ. Add reactions → multiply their K values.",
+         "Only temperature changes the value of K."],
+        "N₂O₄ ⇌ 2NO₂ with [NO₂] = 0.20 M and [N₂O₄] = 0.10 M: K = (0.20)²/0.10 = 0.40.",
+        ("Le Châtelier's principle", "A system at equilibrium responds to a disturbance by shifting to partly undo "
+         "it. Adding a reactant shifts toward products; shrinking the volume shifts toward the side with fewer moles "
+         "of gas; heating shifts in the endothermic direction.",
+         ["A catalyst does not shift the position.", "An inert gas at constant volume does not shift it either."]),
+        ("Solubility equilibria", "For a slightly soluble salt, Ksp is the product of the ion concentrations at "
+         "saturation. For a 1:1 salt of solubility s, Ksp = s²; for a 1:2 salt, Ksp = 4s³. A common ion lowers the "
+         "solubility.",
+         ["Precipitate forms when Q > Ksp.", "The solid itself never appears in the expression."])),
+    "acids_bases": card(
+        "Acids & Bases",
+        "pH = −log[H₃O⁺], and at 25°C pH + pOH = 14. A strong acid or base ionizes completely; a weak one reaches "
+        "an equilibrium described by Ka or Kb.",
+        ["Strong acid: [H₃O⁺] equals the acid's concentration.",
+         "Weak acid: [H₃O⁺] ≈ √(Ka × C) when little ionizes.",
+         "Conjugate pairs differ by one H⁺, and Ka × Kb = Kw = 1.0 × 10⁻¹⁴.",
+         "Larger Ka (smaller pKa) means a stronger acid."],
+        "0.10 M HA with Ka = 1.0 × 10⁻⁵: [H₃O⁺] = √(1.0 × 10⁻⁶) = 1.0 × 10⁻³ M, so pH = 3.",
+        ("Buffers", "A buffer contains a weak acid and its conjugate base in comparable amounts, so it can absorb "
+         "added acid or base. Its pH follows pH = pKa + log([base]/[acid]).",
+         ["Equal amounts: pH = pKa.", "Ten times more base: pH = pKa + 1.",
+          "Choose an acid whose pKa is close to the pH you need."]),
+        ("Titrations", "At the equivalence point, moles of acid equal moles of base. Strong acid with strong base "
+         "gives pH 7; a weak acid with a strong base gives pH above 7. Halfway to equivalence in a weak-acid "
+         "titration, pH = pKa.",
+         ["MₐVₐ = M_bV_b for one-to-one reactions.", "Pick an indicator that changes near the equivalence-point pH."])),
+    "thermodynamics_electrochemistry": card(
+        "Thermodynamics & Electrochemistry",
+        "A process is thermodynamically favorable when ΔG = ΔH − TΔS is negative. Entropy rises when matter becomes "
+        "more dispersed: solids to liquids to gases, or fewer moles of gas to more.",
+        ["ΔH < 0 and ΔS > 0: favorable at all temperatures. ΔH > 0 and ΔS < 0: never.",
+         "Same signs: the temperature decides, switching at T = ΔH/ΔS.",
+         "Convert ΔS from J/K to kJ/K before combining it with ΔH.",
+         "ΔG° < 0 goes with K > 1 and E°cell > 0."],
+        "ΔH° = −100 kJ, ΔS° = −200 J/K at 300 K: ΔG° = −100 − (300)(−0.200) = −40 kJ.",
+        ("Galvanic cells", "A galvanic cell turns a favorable redox reaction into electrical work. Oxidation happens "
+         "at the anode and reduction at the cathode, and electrons flow through the wire from anode to cathode.",
+         ["E°cell = E°(cathode) − E°(anode), using reduction potentials.",
+          "The half-reaction with the higher E° is the reduction.", "ΔG° = −nFE°."]),
+        ("Electrolysis", "An electrolytic cell uses an external source to force an unfavorable reaction. The charge "
+         "passed, current × time, tells how many moles of electrons flowed: divide by 96,500 C/mol.",
+         ["moles of metal = moles of electrons ÷ charge on the ion.",
+          "Favorable does not mean fast: a large activation energy can make a reaction too slow to see."])),
+    # ---- AP U.S. History -----------------------------------------------------
+    "apush_period_1": card(
+        "Period 1 · 1491–1607",
+        "Before 1492 the Americas held hundreds of distinct societies shaped by their environments, from maize-growing "
+        "Pueblo towns to mobile hunters of the Plains. Spanish arrival began an exchange of crops, animals and diseases "
+        "that remade both hemispheres.",
+        ["Native societies were diverse: settled farmers, hunters and gatherers, and large trading centers.",
+         "The Columbian Exchange carried disease to the Americas and new crops to Europe.",
+         "Spain built its empire on Native and then African labor (encomienda, missions, a caste system).",
+         "Europeans debated how Native people should be treated, without ending their exploitation."],
+        "Asked for a direct result of the Columbian Exchange, look for epidemics among Native peoples or population "
+        "growth in Europe from American crops, not for events of English colonization a century later.",
+        ("Themes to watch", "Questions on this period usually test how environment shaped Native societies and how "
+         "contact changed both sides of the Atlantic.",
+         ["Environment and economy go together.", "Contact meant exchange, conflict and adaptation at once."]),
+        ("Reading the questions", "Most wrong answers describe something real from a different time or place. "
+         "Check each option against the period's dates and the people involved.",
+         ["Rule out anachronisms first.", "Then ask which option is the most direct cause or effect."])),
+    "apush_period_2": card(
+        "Period 2 · 1607–1754",
+        "European powers planted colonies with different goals. The English colonies grew into distinct regions: a "
+        "Chesapeake of tobacco plantations, a New England of Puritan towns, diverse middle colonies and a lower South "
+        "built on rice and enslaved labor.",
+        ["Geography and motives produced regional differences among the English colonies.",
+         "Bacon's Rebellion pushed Chesapeake planters toward enslaved African labor.",
+         "Mercantilism tied colonial trade to England through the Navigation Acts.",
+         "Colonists gained experience in self-government; the Great Awakening challenged old authority."],
+        "Why did the Chesapeake turn to slavery after 1676? Planters feared another uprising of landless former "
+        "servants, so they chose a labor force held for life.",
+        ("Conflict on the frontier", "English expansion brought repeated wars with Native peoples, while the Pueblo "
+         "Revolt of 1680 forced Spain to accommodate Native practices.",
+         ["King Philip's War broke Native power in southern New England.", "Spain, France and England dealt with Native nations differently."]),
+        ("Comparing regions", "Many questions ask for a comparison. Name the labor system, the settlers and the "
+         "economy of each region before choosing.",
+         ["New England: families, towns, mixed economy.", "Chesapeake: servants then enslaved labor, tobacco."])),
+    "apush_period_3": card(
+        "Period 3 · 1754–1800",
+        "Victory in the French and Indian War left Britain with debts and new territory to govern. Its attempts to "
+        "tax and control the colonies ended a long period of loose oversight and led to independence, a first weak "
+        "national government and then the Constitution.",
+        ["After 1763 colonists resisted taxes as violations of their rights as British subjects.",
+         "The Articles of Confederation created a weak central government; Shays' Rebellion exposed its limits.",
+         "The Constitution rested on compromise; the Bill of Rights answered Anti-Federalist fears.",
+         "The 1790s brought the first parties and arguments over federal power and foreign policy."],
+        "The Stamp Act (1765) led to boycotts and a colonial congress; the Coercive Acts were the response to the "
+        "Boston Tea Party (1773). Keeping the order straight answers most causation questions.",
+        ("From protest to a republic", "Resistance began as a defense of traditional rights and became a revolution "
+         "in ideas about government by consent.",
+         ["Common Sense and the Declaration made the case for independence.", "Saratoga brought the French alliance."]),
+        ("The first party system", "Hamilton's financial program, the Whiskey Rebellion and the Alien and Sedition "
+         "Acts divided Federalists from Democratic-Republicans.",
+         ["Federalists favored a strong central government.", "Jefferson and Madison answered with the Virginia and Kentucky Resolutions."])),
+    "apush_period_4": card(
+        "Period 4 · 1800–1848",
+        "The young republic doubled in size, fought Britain again and built canals, factories and a national market. "
+        "Politics grew more democratic for white men even as slavery expanded and reform movements multiplied.",
+        ["The Marshall Court strengthened federal power (Marbury, McCulloch).",
+         "The Market Revolution linked regions and changed work, especially in the North.",
+         "Jacksonian democracy widened white male participation; Indian removal forced Native nations west.",
+         "The Second Great Awakening energized temperance, abolition and women's rights."],
+        "The Erie Canal (1825) lowered shipping costs, made New York City a commercial center and tied the Northeast "
+        "to the Midwest, a classic example of the Market Revolution.",
+        ("Sectional tension", "The Missouri Compromise and the Nullification Crisis showed that slavery and states' "
+         "rights could threaten the Union long before the Civil War.",
+         ["36°30′ line: slavery barred to the north in the Louisiana territory.", "Tariffs divided the industrial North from the cotton South."]),
+        ("Reform", "Reformers believed society could be improved. Abolitionists and women's rights advocates borrowed "
+         "the language of the Declaration of Independence.",
+         ["Seneca Falls, 1848: a call for women's rights.", "Nat Turner's Rebellion led to harsher slave codes."])),
+    "apush_period_5": card(
+        "Period 5 · 1844–1877",
+        "Expansion to the Pacific reopened the question of slavery in the territories. A decade of failed compromises "
+        "ended in secession and civil war, followed by an attempt to rebuild the nation and define freedom.",
+        ["Land won from Mexico made slavery's expansion the central political issue.",
+         "The Kansas–Nebraska Act and the Dred Scott decision deepened the sectional divide.",
+         "Emancipation changed the purpose of the war and opened the Union army to Black soldiers.",
+         "Reconstruction amendments redefined citizenship; the Compromise of 1877 ended federal enforcement."],
+        "Kansas–Nebraska Act (1854) → repeal of the Missouri Compromise line → violence in Kansas and the birth of "
+        "the Republican Party.",
+        ("Why compromise failed", "Each settlement between 1850 and 1857 left one section feeling it had lost. By 1860 "
+         "the national parties had split along sectional lines.",
+         ["Fugitive Slave Act angered the North.", "Lincoln's election triggered secession of the Deep South."]),
+        ("Reconstruction's legacy", "Freed people voted, held office and built institutions. Violence and waning "
+         "northern will reversed many gains, but the Fourteenth and Fifteenth Amendments remained for later use.",
+         ["Black Codes prompted stronger federal action.", "Sharecropping replaced slavery as the South's labor system."])),
+    "apush_period_6": card(
+        "Period 6 · 1865–1898",
+        "Railroads, steel and oil made the United States an industrial giant. Cities filled with immigrants, the West "
+        "was settled at the expense of Native nations, and workers and farmers challenged the power of big business.",
+        ["Corporations consolidated into trusts; defenders cited Social Darwinism.",
+         "Labor fought back in major strikes (1877, Homestead, Pullman), usually losing to courts and troops.",
+         "Farmers' grievances produced the Populist Party and its Omaha Platform.",
+         "Government began to regulate (Interstate Commerce Act, Sherman Antitrust Act)."],
+        "Why did the Pullman Strike fail? A federal injunction and troops broke it, a common pattern in Gilded Age "
+        "labor disputes.",
+        ("The West and the South", "The Dawes Act broke up tribal lands and Wounded Knee ended armed resistance on the "
+         "Plains. In the South, Plessy v. Ferguson upheld segregation.",
+         ["Assimilation policy cost Native nations land and autonomy.", "'Separate but equal' lasted until 1954."]),
+        ("Immigration and reform", "New immigrants from southern and eastern Europe crowded industrial cities. "
+         "Nativists pushed for limits, while settlement houses offered aid.",
+         ["Chinese Exclusion Act, 1882.", "Hull House, 1889."])),
+    "apush_period_7": card(
+        "Period 7 · 1890–1945",
+        "The United States became a world power and its government took on new responsibilities. Progressives "
+        "regulated business, the New Deal answered the Great Depression, and two world wars transformed the nation's "
+        "role abroad.",
+        ["Progressive reforms: consumer protection, the Federal Reserve, women's suffrage.",
+         "The 1920s mixed prosperity with nativism and cultural conflict.",
+         "The New Deal created a limited welfare state and backed labor unions.",
+         "World War II ended the Depression and made the United States a global leader."],
+        "The Triangle Shirtwaist fire (1911) led New York to pass workplace safety laws: a disaster, public outrage, "
+        "then reform, a typical Progressive Era sequence.",
+        ("War and civil liberties", "In both world wars the government restricted liberties, from the Espionage and "
+         "Sedition Acts to the confinement of Japanese Americans.",
+         ["Wartime fears often outweighed constitutional protections.", "The Senate kept the United States out of the League of Nations."]),
+        ("Continuity and change", "Compare reform eras: Progressives worked mostly through regulation, while the New "
+         "Deal offered direct relief and economic security.",
+         ["Social Security and the Wagner Act, 1935.", "The GI Bill shaped postwar prosperity."])),
+    "apush_period_8": card(
+        "Period 8 · 1945–1980",
+        "After World War II the United States led a global contest against communism while enjoying long prosperity "
+        "at home. Movements for civil rights and other reforms reshaped society, and Vietnam and Watergate shook "
+        "confidence in government.",
+        ["Containment guided foreign policy (Truman Doctrine, Marshall Plan, Korea, Vietnam).",
+         "The civil rights movement won Brown, the Civil Rights Act and the Voting Rights Act.",
+         "The Great Society expanded the federal role (Medicare).",
+         "The 1970s brought scandal, an energy crisis and economic stagnation."],
+        "Selma (1965) → national outrage → the Voting Rights Act → sharp growth in Black voter registration.",
+        ("Cold War at home", "Fear of communism fueled McCarthyism, while Sputnik spurred spending on science and "
+         "education. Highways and the GI Bill fed suburban growth.",
+         ["Defense needs justified domestic programs.", "Television carried both the war and the protests into homes."]),
+        ("Limits of power", "The Tet Offensive turned opinion against the war; Watergate and the oil embargo deepened "
+         "distrust and economic worry.",
+         ["Gulf of Tonkin Resolution: escalation.", "Nixon's resignation, 1974."])),
+    "apush_period_9": card(
+        "Period 9 · 1980–present",
+        "A conservative resurgence challenged the liberal assumptions of the previous half century. The Cold War "
+        "ended, the economy globalized and went digital, and after 2001 the nation fought terrorism abroad while "
+        "debating security, immigration and the role of government at home.",
+        ["Reagan-era conservatism: tax cuts, deregulation, a military buildup.",
+         "The Cold War ended with the fall of the Berlin Wall and the breakup of the Soviet Union.",
+         "Globalization and technology changed work; trade deals such as NAFTA were contested.",
+         "The September 11 attacks led to wars in Afghanistan and Iraq and to new security laws."],
+        "The 1981 tax cuts lowered rates, but with higher defense spending the federal deficit grew: an effect the "
+        "exam often asks about.",
+        ("Debating government's role", "From welfare reform in 1996 to the Affordable Care Act in 2010, both parties "
+         "argued over how much the federal government should do.",
+         ["Conservatives distrusted programs begun under the New Deal and Great Society.", "Many of those programs nonetheless endured."]),
+        ("A changing world role", "With the Soviet Union gone, the United States acted as the leading power in the "
+         "Persian Gulf War and later in the Middle East.",
+         ["Gulf War, 1991.", "Invasion of Iraq, 2003."])),
 }

@@ -175,8 +175,8 @@ class TestResultsView extends StatelessWidget {
           'could land a bit higher or lower.',
     ScoreScale.ap5 =>
       'Estimate only, not an official score. It comes from multiple choice '
-          'alone: the real exam also has a free-response section worth about '
-          'half of the score, and its cut-offs are set fresh each year.',
+          'alone: the real exam also has free-response questions that count '
+          'for much of the score, and its cut-offs are set fresh each year.',
     ScoreScale.percent =>
       'Percent correct per section; not a scaled exam score.',
   };

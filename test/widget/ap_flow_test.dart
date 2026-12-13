@@ -61,13 +61,30 @@ void main() {
     await tester.tap(find.text('Practice Test'));
     await tester.pumpAndSettle();
     expect(find.text('AP Calc BC Practice Test'), findsOneWidget);
-    expect(find.text('30 q · 60 min'), findsOneWidget);
-    expect(find.text('15 q · 45 min'), findsOneWidget);
-    expect(find.textContaining('Total: 45 questions'), findsOneWidget);
+    expect(find.text('29 q · 62 min'), findsOneWidget);
+    expect(find.text('13 q · 38 min'), findsOneWidget);
+    expect(find.textContaining('Total: 42 questions'), findsOneWidget);
 
     await tester.tap(find.text('Begin test'));
     await tester.pumpAndSettle();
-    expect(find.text('Question 1 of 30'), findsOneWidget);
+    expect(find.text('Question 1 of 29'), findsOneWidget);
+  });
+
+  testWidgets('a single-section AP test shows one part and a source question', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await onboardWithExam(tester, 'APUSH');
+
+    expect(find.text('Period 1 · 1491–1607'), findsOneWidget);
+    await tester.tap(find.text('Practice Test'));
+    await tester.pumpAndSettle();
+    expect(find.text('APUSH Practice Test'), findsOneWidget);
+    expect(find.text('55 q · 55 min'), findsOneWidget);
+    await tester.tap(find.text('Begin test'));
+    await tester.pumpAndSettle();
+    expect(find.text('Question 1 of 55'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('settings can switch from the SAT to an AP course', (

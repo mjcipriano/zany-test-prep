@@ -26,7 +26,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_gen import registry, util, passages, rw_gen  # noqa: E402
 from content_gen.exam_plans import PLANS, ExamPlan, SkillSpec  # noqa: E402
-from content_gen.util import item_signature, item_signature_full  # noqa: E402
+from content_gen.util import item_signature, item_signature_full, item_signature_stem  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "exams"
@@ -170,6 +170,8 @@ class Builder:
         return self._skill_rngs[spec.skill]
 
     def signature(self, body: dict, spec: SkillSpec | None = None) -> str:
+        if self.plan.stem_signatures:
+            return item_signature_stem(body)
         full = self.plan.full_signatures or (spec is not None and spec.isolated)
         return item_signature_full(body) if full else item_signature(body)
 
@@ -190,6 +192,13 @@ class Builder:
             k = self.signature(body, spec)
             if k in self.seen:
                 continue
+            if self.plan.stem_signatures:
+                # also satisfy the validator's coarser near-duplicate rule
+                # (prompt + option set, with sub/superscripts ignored)
+                coarse = item_signature_full(body)
+                if coarse in self.seen:
+                    continue
+                self.seen.add(coarse)
             self.seen.add(k)
             return body
         return None

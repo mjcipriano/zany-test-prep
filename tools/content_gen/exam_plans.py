@@ -80,6 +80,9 @@ class ExamPlan:
     # Count a table or figure stimulus as part of an item's identity when
     # de-duplicating (new exams; see util.item_signature_full).
     full_signatures: bool = False
+    # De-duplicate on the question stem (prompt + right answer + data), so a
+    # table-driven family cannot repeat a question with new distractors.
+    stem_signatures: bool = False
 
     def option_count_for(self, domain: str) -> int:
         return self.option_count.get(domain, self.default_option_count)

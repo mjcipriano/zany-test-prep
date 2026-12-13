@@ -15,6 +15,7 @@ class Exam {
     required this.description,
     required this.domains,
     this.tagline = '',
+    this.unitHeadings = false,
     this.contentFingerprint = '',
     this.timedTest = const TimedTestPlan(),
     this.scoring = const ScoringSpec(),
@@ -30,6 +31,10 @@ class Exam {
 
   /// One-line pitch shown in the exam picker (e.g. "Reading, Writing & Math").
   final String tagline;
+
+  /// Whether the skill map's sections are course units to print as headings
+  /// on the home path (`unit_headings` in exam.yaml; AP courses set it).
+  final bool unitHeadings;
 
   /// Short hash of the bundle's content (written by tools/build_bundle.py).
   /// Shown next to [contentVersion] so a device's content can be identified
@@ -67,6 +72,7 @@ class Exam {
       description: (json['description'] as String? ?? '').trim(),
       domains: domains,
       tagline: (json['tagline'] as String? ?? '').trim(),
+      unitHeadings: json['unit_headings'] as bool? ?? false,
       contentFingerprint: (json['content_fingerprint'] as String? ?? '').trim(),
       timedTest: timed is Map
           ? TimedTestPlan.fromJson(
