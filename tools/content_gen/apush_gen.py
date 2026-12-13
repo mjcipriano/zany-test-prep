@@ -52,6 +52,9 @@ PERIODS = {
     2: [("the founding of Jamestown", 1607, "The establishment of the first permanent English settlement in North America, in Virginia.",
          "A joint-stock company's search for profit in the Chesapeake",
          "After early starvation, the colony survived by growing tobacco for export", "chesapeake"),
+        ("the headright system", 1618, "A Virginia policy granting 50 acres of land to anyone who paid for a settler's passage to the colony.",
+         "The Virginia Company's need to attract labor for tobacco cultivation",
+         "Planters amassed large estates by importing indentured servants", "chesapeake"),
         ("the first meeting of the House of Burgesses", 1619, "The gathering of the first elected representative assembly in England's American colonies.",
          "The Virginia Company's effort to attract settlers by offering a voice in local government",
          "Virginia colonists gained a tradition of self-government through elected representatives", "chesapeake"),
@@ -61,6 +64,9 @@ PERIODS = {
         ("the founding of Massachusetts Bay", 1630, "The creation by Puritans of a colony intended as a model religious community.",
          "Puritans' desire to build a reformed society free of the Church of England's practices",
          "Tightly knit towns of families grew up around churches, with a mixed economy of farming and trade", "new_england"),
+        ("the Pequot War", 1637, "A conflict in which Puritan colonists and their Native allies destroyed a powerful nation of the Connecticut Valley.",
+         "Competition over land and trade as English settlement spread into Connecticut",
+         "English control of southern New England expanded after the near-destruction of one Native nation", "conflict"),
         ("the Maryland Toleration Act", 1649, "A colonial law granting freedom of worship to all Christians who believed in the Trinity.",
          "Catholic leaders' fear of losing protection as Protestants came to outnumber them",
          "Catholics and Protestants in the colony received limited legal protection for their worship", "chesapeake"),
@@ -82,6 +88,9 @@ PERIODS = {
         ("the Salem witch trials", 1692, "A wave of accusations and executions for witchcraft in a Massachusetts community.",
          "Religious anxiety, local rivalries and social strain in Puritan New England",
          "The episode discredited the use of spectral evidence and weakened clerical authority", "new_england"),
+        ("the founding of Georgia", 1732, "The creation of the last of the thirteen colonies as a buffer against Spanish Florida and a refuge for debtors.",
+         "British concern about Spanish Florida and reformers' plans to resettle the poor",
+         "A southern frontier colony was established that at first banned slavery and later permitted it", "middle"),
         ("the First Great Awakening", 1739, "A wave of emotional religious revivals that swept the colonies, led by preachers such as George Whitefield.",
          "A sense that established churches had grown formal and spiritually cold",
          "Colonists challenged traditional religious authority, and new denominations and colleges were founded", "culture"),
@@ -100,6 +109,9 @@ PERIODS = {
         ("the Stamp Act", 1765, "A British tax on newspapers, legal documents and other printed materials in the colonies.",
          "Britain's need for revenue to pay war debts and the cost of troops in America",
          "Colonists organized boycotts and a congress protesting taxation without representation, and the tax was repealed", "imperial"),
+        ("the Boston Massacre", 1770, "A clash in which British soldiers fired into a crowd, killing five colonists.",
+         "Resentment of British troops stationed in a colonial port to enforce customs laws",
+         "Patriot leaders used the deaths to stir opposition to British rule", "imperial"),
         ("the Boston Tea Party", 1773, "A protest in which colonists dumped a shipment of British East India Company cargo into a harbor.",
          "Colonial objection to a law that kept a tax on tea while favoring one British company",
          "Parliament passed the Coercive Acts, closing Boston's port and tightening control of Massachusetts", "imperial"),
@@ -112,6 +124,9 @@ PERIODS = {
         ("the Battle of Saratoga", 1777, "An American victory in New York that forced the surrender of a British army.",
          "A British plan to cut New England off from the other states",
          "France agreed to an alliance with the United States", "independence"),
+        ("the Treaty of Paris of 1783", 1783, "The agreement that ended the Revolutionary War and recognized American independence.",
+         "The American and French victory at Yorktown",
+         "Britain recognized the United States and ceded land as far west as the Mississippi River", "independence"),
         ("the Articles of Confederation", 1781, "The first national framework of government, which created a weak central authority with no power to tax.",
          "Fear of centralized power after the experience of British rule",
          "Congress struggled to pay debts, regulate trade and respond to unrest", "founding"),
@@ -130,6 +145,9 @@ PERIODS = {
         ("the Whiskey Rebellion", 1794, "An uprising of western Pennsylvania farmers against a federal excise tax.",
          "A federal tax on distilled spirits adopted as part of Hamilton's financial program",
          "The federal government showed that it could enforce its laws by sending a militia force", "1790s"),
+        ("Jay's Treaty", 1795, "An agreement with Britain that settled some disputes left over from the Revolution but did not end the seizure of American sailors.",
+         "Washington's wish to avoid war with Britain while it fought France",
+         "Britain agreed to leave its western forts, and the treaty's unpopularity sharpened party divisions", "1790s"),
         ("Washington's Farewell Address", 1796, "A message from the departing first president warning against political factions and permanent foreign alliances.",
          "Rising partisan conflict and pressure to take sides in European wars",
          "Its advice shaped a long American tradition of avoiding entangling alliances", "1790s"),
@@ -151,6 +169,9 @@ PERIODS = {
         ("the War of 1812", 1812, "A conflict with Britain over maritime rights and frontier tensions.",
          "British impressment of sailors and support for Native resistance in the Northwest",
          "National pride surged, the Federalist Party collapsed and Native resistance east of the Mississippi was weakened", "foreign"),
+        ("the Hartford Convention", 1814, "A meeting of New England Federalists who discussed their grievances over the war with Britain.",
+         "New England's opposition to a war that damaged its trade",
+         "Federalists appeared disloyal when the war ended, and their party collapsed", "foreign"),
         ("McCulloch v. Maryland", 1819, "A Supreme Court ruling that a state could not tax the national bank.",
          "A state's attempt to tax a branch of the Bank of the United States",
          "Implied federal powers were upheld and federal law was confirmed as supreme over state law", "court"),
@@ -165,13 +186,22 @@ PERIODS = {
          "Shipping costs fell sharply, New York City boomed and the Northeast and Midwest were bound together economically", "market"),
         ("the Indian Removal Act", 1830, "A law authorizing the relocation of Native nations from the Southeast to lands west of the Mississippi.",
          "White settlers' demand for Native land suited to cotton, backed by President Jackson",
-         "Thousands of Cherokee and others were forced west, many dying on the journey", "expansion"),
+         "Thousands of Cherokee and others were forced west, many dying on the journey", "removal"),
         ("Nat Turner's Rebellion", 1831, "An uprising of enslaved people in Virginia that killed about sixty white residents.",
          "The brutality of slavery and one enslaved preacher's religious conviction",
          "Southern states tightened slave codes and restricted the movement and education of Black people", "slavery"),
+        ("the founding of The Liberator", 1831, "The launch of an abolitionist newspaper by William Lloyd Garrison demanding the immediate end of slavery.",
+         "The growth of a moral reform movement that judged slavery a sin",
+         "A more radical abolitionist movement took shape in the North", "slavery"),
         ("the Nullification Crisis", 1832, "A confrontation in which South Carolina declared a federal tariff void within its borders.",
          "Southern anger at protective tariffs that raised the price of manufactured goods",
-         "Jackson threatened force, a compromise tariff eased the standoff and the question of states' rights remained open", "sectional"),
+         "Jackson threatened force, a compromise tariff eased the standoff and the question of states' rights remained open", "jackson"),
+        ("the Bank War", 1832, "A political struggle in which Andrew Jackson vetoed the recharter of the Second Bank of the United States.",
+         "Jackson's belief that the national bank favored wealthy elites",
+         "The national bank was destroyed, and opposition to Jackson coalesced into the Whig Party", "jackson"),
+        ("the Trail of Tears", 1838, "The forced march of the Cherokee from Georgia to territory west of the Mississippi.",
+         "Enforcement of removal policy despite a Supreme Court ruling in favor of the Cherokee",
+         "Thousands of Cherokee died, and their eastern homeland was opened to white settlement", "removal"),
         ("the Second Great Awakening", None, "A wave of Protestant revivals in the early 1800s stressing individual salvation and moral improvement.",
          "A democratic culture that favored emotional preaching and personal choice in religion",
          "Reform movements such as temperance and abolition gained energy and new members", "reform"),
@@ -202,24 +232,39 @@ PERIODS = {
         ("the Dred Scott decision", 1857, "A Supreme Court ruling that Black Americans were not citizens and that Congress could not bar slavery from the territories.",
          "An enslaved man's lawsuit claiming freedom after living in free territory",
          "Northern opinion was inflamed and compromise over slavery in the territories became harder", "road_to_war"),
+        ("John Brown's raid on Harpers Ferry", 1859, "An abolitionist's attempt to seize a federal arsenal in Virginia and start a slave uprising.",
+         "A militant abolitionist's conviction that slavery would end only through violence",
+         "Southern fears of northern intentions deepened, and the raid's leader became a martyr to many northerners", "road_to_war"),
         ("the election of 1860", 1860, "A four-way presidential contest won by Abraham Lincoln without any southern electoral votes.",
          "The breakup of the national parties over the expansion of slavery",
          "Seven states of the Deep South seceded before the new president took office", "road_to_war"),
+        ("the attack on Fort Sumter", 1861, "The Confederate bombardment of a federal fort in Charleston harbor.",
+         "The refusal of the new president to surrender federal property in a seceded state",
+         "The Civil War began, and four more states of the Upper South seceded", "wartime"),
         ("the Homestead Act", 1862, "A wartime law offering 160 acres of western public land to settlers who farmed it for five years.",
          "The absence of southern opposition in Congress to free land in the West",
          "Settlement of the Great Plains accelerated", "wartime"),
         ("the Emancipation Proclamation", 1863, "A presidential order declaring enslaved people in areas under rebellion to be free.",
          "The Union's need to weaken the Confederacy and give the war a moral purpose",
          "The war became a fight against slavery, Black men enlisted in the Union army and European recognition of the Confederacy became unlikely", "wartime"),
+        ("the Battle of Gettysburg", 1863, "A three-day Union victory in Pennsylvania that ended the Confederacy's last major invasion of the North.",
+         "Robert E. Lee's decision to carry the war onto northern soil",
+         "Confederate forces never again threatened the North, and the war turned in the Union's favor", "wartime"),
         ("the Thirteenth Amendment", 1865, "A constitutional change abolishing slavery throughout the United States.",
          "Union victory and the belief that wartime emancipation needed a permanent legal basis",
          "Slavery was ended everywhere in the nation, including the border states", "reconstruction"),
+        ("the creation of the Freedmen's Bureau", 1865, "The founding of a federal agency to assist formerly enslaved people with food, schools and labor contracts.",
+         "The need to aid millions of newly freed people and refugees at the war's end",
+         "Schools for Black southerners were established, though the agency lacked the means to provide land", "reconstruction"),
         ("the Black Codes", 1865, "Laws passed by southern states to restrict the labor and movement of freed people.",
          "White southerners' determination to keep control of Black labor after emancipation",
          "Congress responded with stronger Reconstruction measures, including a civil rights law", "reconstruction"),
         ("the Fourteenth Amendment", 1868, "A constitutional change defining citizenship and guaranteeing equal protection of the laws.",
          "Congressional Republicans' aim of protecting the rights of freed people from state action",
          "A constitutional basis for later civil rights claims was created", "reconstruction"),
+        ("the Fifteenth Amendment", 1870, "A constitutional change barring the denial of the vote on the basis of race.",
+         "Republicans' aim of securing voting rights for Black men",
+         "Black men voted and held office during Reconstruction, until southern states later found ways around the guarantee", "reconstruction"),
         ("the Compromise of 1877", 1877, "A bargain that settled a disputed presidential election.",
          "Contested electoral returns from three southern states in the election of 1876",
          "Federal troops were withdrawn from the South, and Reconstruction came to an end", "reconstruction")],
@@ -229,12 +274,18 @@ PERIODS = {
         ("the Great Railroad Strike", 1877, "A wave of walkouts that began after wage cuts and spread along rail lines across the country.",
          "Repeated pay cuts during an economic depression",
          "Federal troops were used against strikers, revealing deep conflict between labor and capital", "labor"),
+        ("the formation of the Standard Oil trust", 1882, "The combining of many oil companies under a single board controlled by John D. Rockefeller.",
+         "The drive to end competition and control prices in the refining industry",
+         "One company dominated the oil industry, fueling public demands for antitrust action", "business"),
         ("the Chinese Exclusion Act", 1882, "The first federal law to bar immigration by a specific nationality.",
          "Nativist hostility and fears of job competition in the West",
          "Immigration of laborers from China was halted for decades", "immigration"),
         ("the Pendleton Act", 1883, "A law requiring some federal jobs to be filled by competitive examination.",
          "Public outrage after a disappointed office seeker assassinated President Garfield",
          "The spoils system was reduced as a professional civil service began to grow", "politics"),
+        ("the founding of the American Federation of Labor", 1886, "The creation of a national alliance of craft unions led by Samuel Gompers.",
+         "Skilled workers' desire for higher wages and shorter hours through collective bargaining",
+         "A lasting labor organization focused on practical gains for skilled workers emerged", "labor"),
         ("the Interstate Commerce Act", 1887, "A law creating the first federal agency to oversee railroad rates.",
          "Farmers' and merchants' complaints about unfair pricing by rail companies",
          "A precedent was set for federal regulation of private industry", "regulation"),
@@ -244,6 +295,9 @@ PERIODS = {
         ("the founding of Hull House", 1889, "The opening by Jane Addams of a settlement house serving immigrants in Chicago.",
          "Middle-class reformers' concern about poverty in crowded industrial cities",
          "Immigrant neighborhoods gained classes and social services, and the settlement became a model for urban reform", "immigration"),
+        ("the publication of The Gospel of Wealth", 1889, "The appearance of an essay by Andrew Carnegie arguing that the rich should use their fortunes for the public good.",
+         "The need to justify the vast fortunes created by industrial capitalism",
+         "Philanthropy by industrialists funded libraries, universities and other institutions", "business"),
         ("the Sherman Antitrust Act", 1890, "The first federal law to outlaw combinations in restraint of trade.",
          "Public alarm at the power of trusts such as Standard Oil",
          "Monopolies were made illegal in principle, though early enforcement was weak", "regulation"),
@@ -295,12 +349,21 @@ PERIODS = {
         ("the stock market crash", 1929, "A sudden collapse of share prices on Wall Street.",
          "Speculation with borrowed money and underlying weaknesses in the economy",
          "Confidence collapsed, helping to trigger the bank failures and unemployment of the Great Depression", "depression"),
+        ("the first hundred days of the New Deal", 1933, "A burst of legislation at the start of Franklin Roosevelt's presidency creating relief and recovery programs.",
+         "Mass unemployment and the collapse of the banking system",
+         "Federal agencies began providing jobs, relief and bank regulation", "depression"),
         ("the Social Security Act", 1935, "A law creating old-age pensions and unemployment insurance.",
          "Widespread poverty among the elderly and jobless during the Depression",
          "The federal government accepted lasting responsibility for citizens' economic security", "depression"),
         ("the Wagner Act", 1935, "A law guaranteeing workers the right to organize and bargain collectively.",
          "Labor unrest and New Dealers' wish to raise workers' purchasing power",
          "Union membership grew rapidly", "depression"),
+        ("the court-packing plan", 1937, "A proposal by Franklin Roosevelt to add justices to the Supreme Court.",
+         "Supreme Court rulings that struck down key New Deal programs",
+         "The plan failed in Congress and cost the president political support", "depression"),
+        ("the Lend-Lease Act", 1941, "A law allowing the United States to supply arms to nations fighting the Axis powers.",
+         "Britain's inability to keep paying for American weapons",
+         "The United States became the 'arsenal of democracy' while still officially neutral", "ww2"),
         ("the attack on Pearl Harbor", 1941, "A surprise Japanese strike on a U.S. naval base in Hawaii.",
          "Rising tension over Japanese expansion in Asia and American economic sanctions",
          "The United States entered World War II", "ww2"),
@@ -309,7 +372,10 @@ PERIODS = {
          "More than 100,000 people, most of them citizens, were held in camps", "ww2"),
         ("the GI Bill", 1944, "A law providing education benefits and home loans to returning veterans.",
          "Fear of mass unemployment when millions of soldiers came home",
-         "College enrollment and home ownership expanded, feeding postwar middle-class growth", "ww2")],
+         "College enrollment and home ownership expanded, feeding postwar middle-class growth", "ww2"),
+        ("the dropping of atomic bombs on Japan", 1945, "The use of a new weapon against the cities of Hiroshima and Nagasaki.",
+         "The wish to end the war quickly without an invasion of the Japanese home islands",
+         "Japan surrendered, and the nuclear age began", "ww2")],
     8: [("the Truman Doctrine", 1947, "A pledge of American aid to nations resisting communist pressure.",
          "Fear that Greece and Turkey would fall under Soviet influence",
          "Containment became the guiding principle of American foreign policy", "early_cold_war"),
@@ -327,13 +393,19 @@ PERIODS = {
          "The buses were desegregated, and Martin Luther King Jr. rose to national prominence", "civil_rights"),
         ("the Interstate Highway Act", 1956, "A law funding a national network of limited-access roads.",
          "Cold War defense concerns and the growth of automobile ownership",
-         "Suburban growth and long-distance trucking expanded", "domestic"),
+         "Suburban growth and long-distance trucking expanded", "postwar"),
+        ("the Little Rock crisis", 1957, "A confrontation over the enrollment of nine Black students at a formerly all-white high school in Arkansas.",
+         "A governor's use of the National Guard to block court-ordered desegregation",
+         "President Eisenhower sent federal troops to enforce the students' admission", "civil_rights"),
         ("the launch of Sputnik", 1957, "The Soviet Union's placing of the first artificial satellite in orbit.",
          "Soviet advances in rocket technology during the arms race",
          "The United States increased spending on science education and created NASA", "space"),
         ("the Cuban Missile Crisis", 1962, "A tense standoff over Soviet nuclear weapons placed ninety miles from Florida.",
          "The Soviet decision to install missiles on an allied island",
          "The missiles were withdrawn, and the superpowers later set up a hotline and a limited test-ban treaty", "sixties_cold_war"),
+        ("the March on Washington", 1963, "A mass demonstration at which Martin Luther King Jr. delivered his 'I Have a Dream' speech.",
+         "Civil rights leaders' effort to press for federal legislation and jobs",
+         "Public support for a federal civil rights law grew", "civil_rights"),
         ("the Civil Rights Act of 1964", 1964, "A law banning discrimination in public accommodations and employment.",
          "Mass protests such as those in Birmingham and the March on Washington",
          "Legal segregation in public places was ended", "civil_rights"),
@@ -345,16 +417,25 @@ PERIODS = {
          "Black voter registration in the South rose dramatically", "civil_rights"),
         ("the creation of Medicare", 1965, "The establishment of federal health insurance for older Americans.",
          "President Johnson's Great Society agenda and large Democratic majorities in Congress",
-         "Health coverage for the elderly expanded greatly", "domestic"),
+         "Health coverage for the elderly expanded greatly", "reform"),
+        ("the Immigration and Nationality Act of 1965", 1965, "A law that ended national-origins quotas in immigration.",
+         "Criticism of quotas as discriminatory during the civil rights era",
+         "Immigration from Asia and Latin America increased substantially", "reform"),
         ("the Tet Offensive", 1968, "A coordinated series of attacks by communist forces on cities across South Vietnam.",
          "North Vietnam's hope of provoking an uprising and breaking American will",
          "American public support for the war declined", "sixties_cold_war"),
+        ("the creation of the Environmental Protection Agency", 1970, "The founding of a federal agency to set and enforce pollution standards.",
+         "A growing environmental movement, spurred by works such as Silent Spring",
+         "Federal regulation of air and water pollution expanded", "reform"),
         ("the Watergate scandal", 1972, "A political crisis that grew out of a break-in at Democratic Party offices and its cover-up.",
          "An attempt by the president's re-election campaign to spy on opponents",
          "President Nixon resigned, and public trust in government fell", "seventies"),
         ("the OPEC oil embargo", 1973, "A cutoff of petroleum exports to the United States by Arab producers.",
          "American support for Israel during the Yom Kippur War",
-         "Gasoline shortages and rising prices worsened inflation and exposed dependence on foreign oil", "seventies")],
+         "Gasoline shortages and rising prices worsened inflation and exposed dependence on foreign oil", "seventies"),
+        ("Roe v. Wade", 1973, "A Supreme Court ruling that recognized a constitutional right to abortion.",
+         "Challenges to state abortion laws, building on earlier rulings about privacy",
+         "Abortion became a lasting focus of national political conflict", "reform")],
     9: [("the election of 1980", 1980, "A presidential contest in which Ronald Reagan defeated the incumbent, Jimmy Carter.",
          "Economic stagnation, the Iran hostage crisis and a growing conservative movement",
          "A conservative era in national politics began", "conservative"),
@@ -429,8 +510,40 @@ def _others(rng, period, entry, field, n=3, same_period=True):
     return vals
 
 
-def _make(period):
-    entries = PERIODS[period]
+# Periods 2-8 are each taught as two topics. An entry belongs to the second
+# topic when its group is listed here; wrong options still come from the
+# whole period.
+SPLITS = {
+    2: (("founding", "Founding the Colonies"), ("society", "Colonial Society & Conflict"),
+        {"conflict", "middle", "culture", "slavery"}),
+    3: (("independence", "The Road to Independence"), ("republic", "Building the Republic"), {"founding", "1790s"}),
+    4: (("early_republic", "The Early Republic"), ("jacksonian", "Jacksonian America & Reform"),
+        {"market", "slavery", "reform", "jackson", "removal"}),
+    5: (("sectional_crisis", "Expansion & Sectional Crisis"), ("civil_war", "Civil War & Reconstruction"),
+        {"wartime", "reconstruction"}),
+    6: (("industry_labor", "Industry, Labor & the West"), ("politics_reform", "Politics, Immigration & Reform"),
+        {"immigration", "politics", "regulation", "south"}),
+    7: (("progressive_era", "Progressivism, Empire & the 1920s"), ("depression_war", "Depression, New Deal & World War II"),
+        {"depression", "ww2"}),
+    8: (("cold_war", "Cold War America"), ("rights_reform", "Civil Rights & Liberal Reform"), {"civil_rights", "reform"}),
+}
+
+
+def topics():
+    """(skill id, period, title or None, entries) for every APUSH skill, in course order."""
+    out = []
+    for period, entries in PERIODS.items():
+        if period not in SPLITS:
+            out.append((f"apush_period_{period}", period, None, entries))
+            continue
+        (a, ta), (b, tb), second = SPLITS[period]
+        out.append((f"apush_p{period}_{a}", period, ta, [e for e in entries if e[5] not in second]))
+        out.append((f"apush_p{period}_{b}", period, tb, [e for e in entries if e[5] in second]))
+    return out
+
+
+def _make(period, entries=None):
+    entries = entries or PERIODS[period]
     # developments whose names give away their year stay out of ordering questions
     dated = [e for e in entries if e[1] and not any(ch.isdigit() for ch in e[0])]
     span = TITLES[period]
@@ -774,8 +887,215 @@ SOURCES = {
 }
 
 
-def _sources(period):
-    pools = SOURCES[period]
+# ---- a second passage for each period that is taught as two topics ----------------------------
+
+_Q2 = _p("By the middle of the eighteenth century the mainland colonies were bound to Britain more closely than ever. "
+         "Colonists bought British cloth, china and tea, read the same books and newspapers, and were swept by "
+         "religious revivals that crossed colonial boundaries. Yet the same decades taught them to manage their own "
+         "affairs: elected assemblies held the power of the purse and seldom met resistance from London.")
+_Q3 = _p("Independence did not settle how Americans would govern themselves. The first national government could "
+         "not tax or regulate trade, and unrest among indebted farmers convinced many leaders that it was too weak "
+         "to survive. The Constitution created a far stronger government, but ratification did not end the argument: "
+         "throughout the 1790s Americans quarreled over how much power that government should actually use.")
+_Q4 = _p("Thomas Jefferson took office in 1801 promising a small and frugal national government. In practice the "
+         "years that followed enlarged national power. Jefferson himself doubled the size of the country by purchase, "
+         "the Supreme Court claimed the authority to strike down laws, and a second war with Britain ended in a wave "
+         "of national feeling that, for a moment, seemed to leave the country with a single party.")
+_Q5 = _p("Victory over Mexico brought the United States a vast new domain and an old question: would slavery follow "
+         "the flag? Each attempt at an answer, whether a line drawn across the map, a bargain struck in Congress or a "
+         "promise to let settlers decide for themselves, satisfied fewer people than the one before. By the middle of "
+         "the 1850s the old party system had broken apart along sectional lines.")
+_Q6 = _p("American cities of the late nineteenth century grew faster than their governments could manage. Newcomers "
+         "from southern and eastern Europe crowded into tenements near the factories. Political machines offered "
+         "them jobs and help in hard times and asked for their votes in return. Reformers answered with settlement "
+         "houses and demands for honest government, while nativists called for closing the gates.")
+_Q7 = _p("Progressives shared a faith rather than a program. They believed that an industrial society's problems, "
+         "from unsafe food to corrupt city halls, could be solved by informed citizens and by government guided by "
+         "experts. That faith produced reforms at every level of government and several constitutional amendments. "
+         "It also had limits: most progressives did little to challenge racial segregation.")
+_Q8 = _p("For a generation after 1945 one idea organized American foreign policy: Soviet power had to be contained. "
+         "Containment meant economic aid to rebuild allies, permanent military alliances and, twice, long wars in "
+         "Asia. It reached into domestic life as well, justifying larger defense budgets and feeding fears that "
+         "disloyal Americans were working against the country from within.")
+
+SOURCES_B = {
+    2: {"easy": [Item("According to the passage, what bound the colonies more closely to Britain in the eighteenth century?",
+                      "Trade in British goods and a shared culture of print and religion",
+                      [("New taxes imposed by Parliament", "The passage says London seldom interfered in these decades."),
+                       ("The arrival of large British armies", "The passage does not mention armies."),
+                       ("The end of the colonial assemblies", "The passage says the assemblies were powerful.")],
+                      "The author points to British consumer goods, books and newspapers, and revivals shared across the colonies.", _Q2)],
+        "medium": [Item("The 'religious revivals that crossed colonial boundaries' are known as",
+                        "The First Great Awakening",
+                        [("The Second Great Awakening", "That movement belongs to the early nineteenth century."),
+                         ("The Enlightenment", "That was an intellectual movement stressing reason."),
+                         ("The Salem witch trials", "Those were confined to one Massachusetts community in 1692.")],
+                        "The revivals of the 1730s and 1740s, led by preachers such as George Whitefield, are called the First Great Awakening.", _Q2)],
+        "hard": [Item("Which piece of evidence best supports the author's claim that colonists learned 'to manage their own affairs'?",
+                      "Colonial assemblies controlled taxation and the salaries of royal governors",
+                      [("Colonists imported increasing amounts of British manufactured goods", "That supports the claim about closer ties to Britain."),
+                       ("Parliament passed laws regulating colonial trade", "That shows imperial control, not self-government."),
+                       ("Many colonists were members of the Church of England", "That shows a cultural tie to Britain.")],
+                      "Control of money gave elected assemblies real power over royal officials.", _Q2),
+                 Item("The experience described in the passage's last sentence most directly helps to explain which later development?",
+                      "Colonial resistance to taxes imposed by Parliament after 1763",
+                      [("The founding of Jamestown", "That happened more than a century earlier."),
+                       ("The growth of the transatlantic slave trade", "That is not connected to the power of the assemblies."),
+                       ("The decline of colonial trade with Britain", "Trade with Britain grew.")],
+                      "Colonists used to taxing themselves through their own assemblies objected when Parliament began taxing them directly.", _Q2)]},
+    3: {"easy": [Item("According to the passage, why did many leaders want to replace the first national government?",
+                      "It was too weak to tax or to regulate trade",
+                      [("It had become a monarchy", "The passage describes a government with too little power."),
+                       ("It had abolished the state governments", "The states remained powerful."),
+                       ("It refused to make peace with Britain", "Peace had already been made.")],
+                      "The author says the government 'could not tax or regulate trade' and seemed too weak to survive.", _Q3)],
+        "medium": [Item("Which event is an example of the 'unrest among indebted farmers' the passage mentions?",
+                        "Shays' Rebellion",
+                        [("The Boston Tea Party", "That was a protest against British policy before independence."),
+                         ("The Stono Rebellion", "That was an uprising of enslaved people in colonial South Carolina."),
+                         ("Bacon's Rebellion", "That took place in Virginia a century earlier.")],
+                        "In 1786 and 1787 indebted Massachusetts farmers closed courts to stop foreclosures, alarming national leaders.", _Q3)],
+        "hard": [Item("Which piece of evidence best supports the author's claim that ratification 'did not end the argument'?",
+                      "The dispute over Alexander Hamilton's plan for a national bank",
+                      [("The signing of the Declaration of Independence", "That came before the Constitution was written."),
+                       ("The victory at Saratoga", "That was a military event of the Revolution."),
+                       ("The passage of the Northwest Ordinance", "That was enacted under the earlier government.")],
+                      "The bank raised the question of whether the federal government could use powers not listed in the Constitution.", _Q3),
+                 Item("Critics who feared that the new government described in the passage would be too powerful were most directly answered by",
+                      "The addition of the Bill of Rights",
+                      [("The Proclamation of 1763", "That was a British policy before independence."),
+                       ("The Alien and Sedition Acts", "Those laws increased such fears."),
+                       ("Washington's Farewell Address", "That was advice about parties and foreign alliances.")],
+                      "The first ten amendments guaranteed individual liberties and reserved powers to the states and the people.", _Q3)]},
+    4: {"easy": [Item("According to the passage, how did the years after 1801 differ from what Jefferson had promised?",
+                      "National power grew instead of shrinking",
+                      [("The country lost territory", "The passage says the country doubled in size."),
+                       ("The Supreme Court was abolished", "The Court grew stronger."),
+                       ("The United States avoided all wars", "The passage mentions a second war with Britain.")],
+                      "Jefferson promised small government, but the purchase of Louisiana, the Court and the war all enlarged national power.", _Q4)],
+        "medium": [Item("In which case did the Supreme Court first claim 'the authority to strike down laws'?",
+                        "Marbury v. Madison",
+                        [("McCulloch v. Maryland", "That case upheld the national bank and limited state power."),
+                         ("Dred Scott v. Sandford", "That case was decided in 1857."),
+                         ("Plessy v. Ferguson", "That case was decided in 1896.")],
+                        "In 1803 the Court asserted judicial review: the power to declare an act of Congress unconstitutional.", _Q4)],
+        "hard": [Item("Which piece of evidence best supports the author's description of the country after the second war with Britain?",
+                      "The collapse of the Federalist Party",
+                      [("The passage of the Embargo Act", "That came before the war."),
+                       ("The election of 1800", "That was a contest between two parties."),
+                       ("The founding of the Whig Party", "That created a second party in the 1830s.")],
+                      "Discredited by their opposition to the war, the Federalists faded, leaving one national party in the 'Era of Good Feelings.'", _Q4),
+                 Item("Which development most directly challenged the national unity described at the end of the passage?",
+                      "The dispute over admitting Missouri as a slave state",
+                      [("The purchase of Louisiana", "That came before the war and added territory."),
+                       ("The Monroe Doctrine", "That was a statement of foreign policy with broad support."),
+                       ("The completion of the Erie Canal", "That linked regions commercially.")],
+                      "The Missouri controversy of 1819 to 1820 revealed a deep sectional division over the expansion of slavery.", _Q4)]},
+    5: {"easy": [Item("What does the author identify as the cause of renewed conflict over slavery?",
+                      "The acquisition of new territory from Mexico",
+                      [("The end of the cotton economy", "Cotton production was growing."),
+                       ("A sharp decline in immigration", "Immigration was rising."),
+                       ("The abolition of slavery in the South", "Slavery remained legal in the South.")],
+                      "The passage says victory over Mexico raised the question of whether slavery would spread into the new lands.", _Q5)],
+        "medium": [Item("Which law is an example of the 'promise to let settlers decide for themselves' whether to allow slavery?",
+                        "The Kansas-Nebraska Act",
+                        [("The Missouri Compromise", "That drew a line across the Louisiana territory."),
+                         ("The Fugitive Slave Act", "That concerned the return of people who escaped slavery."),
+                         ("The Homestead Act", "That offered western land to settlers during the Civil War.")],
+                        "The 1854 law applied popular sovereignty to Kansas and Nebraska, repealing the Missouri Compromise line.", _Q5)],
+        "hard": [Item("Which piece of evidence best supports the author's claim that each answer 'satisfied fewer people than the one before'?",
+                      "Fighting between proslavery and antislavery settlers in Kansas",
+                      [("The admission of California as a free state", "That was part of a bargain that held for a few years."),
+                       ("The annexation of Texas", "That came before the war with Mexico."),
+                       ("The discovery of gold in California", "That drew settlers west but was not an attempt to settle the slavery question.")],
+                      "'Bleeding Kansas' showed that popular sovereignty produced violence rather than agreement.", _Q5),
+                 Item("The collapse of 'the old party system' described in the passage led most directly to",
+                      "The rise of the Republican Party",
+                      [("The founding of the Federalist Party", "That party had disappeared decades earlier."),
+                       ("The end of the two-party system in the United States", "A new two-party alignment emerged."),
+                       ("The strengthening of the Whig Party", "The Whig Party broke apart over slavery.")],
+                      "The Whigs split and a new, northern party opposed to the expansion of slavery took their place.", _Q5)]},
+    6: {"easy": [Item("According to the passage, how did political machines win the support of immigrants?",
+                      "By offering jobs and help in exchange for votes",
+                      [("By restricting further immigration", "That was the nativists' goal."),
+                       ("By founding settlement houses", "The passage credits reformers with those."),
+                       ("By moving factories out of the cities", "The passage says nothing of the kind.")],
+                      "The author says machines 'offered them jobs and help in hard times and asked for their votes in return.'", _Q6)],
+        "medium": [Item("Which institution is an example of the 'settlement houses' mentioned in the passage?",
+                        "Hull House",
+                        [("Tammany Hall", "That was a political machine."),
+                         ("The Knights of Labor", "That was a labor organization."),
+                         ("The Grange", "That was an organization of farmers.")],
+                        "Jane Addams founded Hull House in Chicago in 1889 to serve immigrant neighborhoods.", _Q6)],
+        "hard": [Item("Which law best reflects the goals of the nativists described in the passage's last sentence?",
+                      "The Chinese Exclusion Act",
+                      [("The Pendleton Act", "That reformed the hiring of federal employees."),
+                       ("The Interstate Commerce Act", "That regulated railroads."),
+                       ("The Dawes Act", "That concerned Native American lands.")],
+                      "The 1882 law barred Chinese laborers, the first major federal restriction on immigration.", _Q6),
+                 Item("Which reform was aimed most directly at the kind of exchange the passage attributes to political machines?",
+                      "Civil service laws that awarded government jobs by examination",
+                      [("Higher protective tariffs", "Tariffs concerned imported goods."),
+                       ("The free coinage of silver", "That was a demand of indebted farmers."),
+                       ("Literacy tests for voters in the South", "Those were meant to disfranchise Black voters.")],
+                      "Merit hiring reduced the supply of patronage jobs that machines traded for political support.", _Q6)]},
+    7: {"easy": [Item("According to the passage, what did progressives believe could solve the problems of industrial society?",
+                      "Informed citizens and government guided by experts",
+                      [("A return to an economy of small farms", "Progressives accepted industrial society and sought to reform it."),
+                       ("The end of all government regulation", "They wanted more regulation."),
+                       ("A socialist revolution", "Most progressives wanted reform, not revolution.")],
+                      "The author says they trusted 'informed citizens' and 'government guided by experts.'", _Q7)],
+        "medium": [Item("Which law is an example of the progressive response to 'unsafe food'?",
+                        "The Pure Food and Drug Act",
+                        [("The Sherman Antitrust Act", "That law, from 1890, targeted monopolies."),
+                         ("The Social Security Act", "That was a New Deal program."),
+                         ("The Espionage Act", "That was a wartime law restricting dissent.")],
+                        "Passed in 1906 after exposés of the meatpacking industry, it barred mislabeled and adulterated food and drugs.", _Q7)],
+        "hard": [Item("Which piece of evidence best supports the author's statement about the limits of progressivism?",
+                      "Jim Crow laws spread across the South during the Progressive Era with little national opposition",
+                      [("Several states adopted the initiative and the referendum", "That shows progressive success in expanding democracy."),
+                       ("Muckraking journalists exposed corporate abuses", "That shows progressive energy, not its limits."),
+                       ("Congress created the Federal Reserve System", "That was a progressive economic reform.")],
+                      "Segregation and disfranchisement deepened in these years while most white reformers looked away.", _Q7),
+                 Item("Which constitutional change best reflects the progressive goal of making government answer to 'informed citizens'?",
+                      "The direct election of senators",
+                      [("The repeal of Prohibition", "That came in 1933, after the Progressive Era."),
+                       ("The abolition of slavery", "That came in 1865."),
+                       ("The limit of two terms for presidents", "That came in 1951.")],
+                      "The Seventeenth Amendment (1913) took the choice of senators from state legislatures and gave it to voters.", _Q7)]},
+    8: {"easy": [Item("According to the passage, what idea organized American foreign policy after 1945?",
+                      "Containing Soviet power",
+                      [("Avoiding all alliances", "The passage mentions permanent military alliances."),
+                       ("Acquiring colonies overseas", "The passage does not describe that."),
+                       ("Reducing the size of the military", "Defense budgets grew.")],
+                      "The author says 'Soviet power had to be contained.'", _Q8)],
+        "medium": [Item("Which program is an example of the 'economic aid to rebuild allies' mentioned in the passage?",
+                        "The Marshall Plan",
+                        [("The New Deal", "That was a domestic program of the 1930s."),
+                         ("The Great Society", "That was a domestic program of the 1960s."),
+                         ("The GI Bill", "That aided American veterans.")],
+                        "Beginning in 1948 the United States sent billions of dollars to rebuild Western Europe.", _Q8)],
+        "hard": [Item("Which development best illustrates the fears described in the passage's last sentence?",
+                      "Senator Joseph McCarthy's accusations of communists in the government",
+                      [("The launch of Sputnik", "That raised fears about Soviet technology, not about disloyal Americans."),
+                       ("The Montgomery bus boycott", "That was a civil rights protest."),
+                       ("The construction of interstate highways", "That was a public works program.")],
+                      "The Second Red Scare brought loyalty investigations and unproven charges of subversion.", _Q8),
+                 Item("Which event most seriously weakened public support for the policy described in the passage?",
+                      "The Vietnam War",
+                      [("The Berlin Airlift", "That was widely seen as a success."),
+                       ("The formation of NATO", "That alliance had broad support."),
+                       ("The Cuban Missile Crisis", "Its peaceful end strengthened confidence in American leadership.")],
+                      "A long, costly war without victory led many Americans to question containment.", _Q8)]},
+}
+
+# which topic of each split period the first passage (SOURCES) belongs to
+SOURCE_TOPIC = {2: "founding", 3: "independence", 4: "jacksonian", 5: "civil_war", 6: "industry_labor",
+                7: "depression_war", 8: "rights_reform"}
+
+
+def _sources(period, pools=None):
+    pools = pools or SOURCES[period]
 
     def us_sources(rng, d):
         it = rng.choice(pools[d])
@@ -785,6 +1105,7 @@ def _sources(period):
 
 
 FAMILIES = {}
-for _period in PERIODS:
-    _fns = _make(_period) + [_sources(_period)]
-    FAMILIES[f"apush_period_{_period}"] = {d: list(_fns) for d in ("easy", "medium", "hard")}
+for _skill, _period, _title, _entries in topics():
+    _first = _period not in SPLITS or _skill.endswith("_" + SOURCE_TOPIC[_period])
+    _fns = _make(_period, _entries) + [_sources(_period, None if _first else SOURCES_B[_period])]
+    FAMILIES[_skill] = {d: list(_fns) for d in ("easy", "medium", "hard")}

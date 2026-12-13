@@ -1137,6 +1137,151 @@ TEACHING_AP = {
          "ΔG° = −nFE°: a positive cell potential means a favorable reaction.",
          "Electrolysis: moles of electrons = current × time ÷ 96,500 C/mol."],
         "Zn | Cu cell: E° = 0.34 − (−0.76) = 1.10 V. Zinc is the anode and is oxidized."),
+    # ---- U.S. History: two topics for each of Periods 2-8 ------------------------------
+    "apush_p2_founding": card(
+        "Founding the Colonies",
+        "England's mainland colonies were founded for different reasons and developed in different ways. The "
+        "Chesapeake was built on tobacco, New England on families and faith, and all of them were tied to an empire "
+        "that expected colonies to enrich the mother country.",
+        ["Chesapeake: tobacco, scattered plantations, mostly young male servants, high death rates.",
+         "New England: Puritan families, towns, churches and town meetings.",
+         "Early self-government: the House of Burgesses (1619) and the Mayflower Compact (1620).",
+         "Mercantilism: the Navigation Acts steered colonial trade toward England."],
+        "The headright system gave 50 acres to anyone who paid a settler's passage, so Virginia planters gained land "
+        "and labor together by importing indentured servants."),
+    "apush_p2_society": card(
+        "Colonial Society & Conflict",
+        "As the colonies grew, they fought Native nations for land, turned to enslaved African labor and developed a "
+        "culture that was both more British and more self-governing.",
+        ["Wars over land: the Pequot War, King Philip's War; the Pueblo Revolt drove out the Spanish for a decade.",
+         "Bacon's Rebellion (1676) pushed planters from indentured servants toward enslaved Africans.",
+         "The Middle Colonies were the most diverse, in religion and in national origin.",
+         "The First Great Awakening and the Zenger trial encouraged colonists to question authority."],
+        "After the Stono Rebellion (1739), South Carolina passed a harsher slave code: resistance by the enslaved "
+        "was met with tighter legal control."),
+    "apush_p3_independence": card(
+        "The Road to Independence",
+        "Britain's victory in the French and Indian War left it with debts and a larger empire to govern. Its "
+        "attempts to tax and control the colonies turned loyal subjects into revolutionaries.",
+        ["1763 ended 'salutary neglect': the Proclamation Line, then new taxes.",
+         "Colonists objected to taxation without representation and organized boycotts.",
+         "Common Sense and the Declaration of Independence made the case for a republic based on natural rights.",
+         "Saratoga (1777) brought the French alliance; the Treaty of Paris (1783) recognized independence."],
+        "The Stamp Act (1765) taxed printed materials. Colonists answered with the Stamp Act Congress, boycotts and "
+        "crowd action, and Parliament repealed the tax the next year."),
+    "apush_p3_republic": card(
+        "Building the Republic",
+        "The first national government, under the Articles of Confederation, was deliberately weak. Its failures led "
+        "to the Constitution, and the 1790s were spent arguing over how the new government should use its power.",
+        ["Articles of Confederation: no power to tax or regulate trade; the Northwest Ordinance was its main success.",
+         "Shays' Rebellion convinced many leaders that a stronger government was needed.",
+         "The Constitution: separation of powers, federalism and compromises over representation and slavery.",
+         "Hamilton and the Federalists against Jefferson and the Democratic-Republicans: the first party system."],
+        "Anti-Federalists feared a distant, powerful government. The promise of a Bill of Rights (ratified 1791) "
+        "answered their strongest objection."),
+    "apush_p4_early_republic": card(
+        "The Early Republic",
+        "From 1800 to the 1820s the United States doubled in size, fought Britain a second time and saw the Supreme "
+        "Court strengthen the national government.",
+        ["The election of 1800: a peaceful transfer of power between parties.",
+         "The Louisiana Purchase (1803) doubled the nation's territory.",
+         "The Marshall Court: Marbury v. Madison (judicial review), McCulloch v. Maryland (federal supremacy).",
+         "After the War of 1812: nationalism, the end of the Federalists, and the Monroe Doctrine."],
+        "The Missouri Compromise (1820) admitted Missouri as a slave state and Maine as a free state and barred "
+        "slavery north of 36°30′ in the rest of the Louisiana territory."),
+    "apush_p4_jacksonian": card(
+        "Jacksonian America & Reform",
+        "A revolution in transportation and manufacturing created a national market. Politics opened to nearly all "
+        "white men, Native nations were forced west, and religious revival inspired movements to reform society.",
+        ["The Market Revolution: canals, railroads and factories such as the Lowell mills.",
+         "Jackson: the Bank War, the Nullification Crisis and Indian removal (the Trail of Tears).",
+         "The Second Great Awakening fed temperance, abolition and women's rights.",
+         "Abolitionism grew more radical (The Liberator); Nat Turner's Rebellion brought harsher slave codes."],
+        "At Seneca Falls (1848) reformers issued a Declaration of Sentiments modeled on the Declaration of "
+        "Independence, demanding rights for women, including the vote."),
+    "apush_p5_sectional_crisis": card(
+        "Expansion & Sectional Crisis",
+        "Manifest Destiny carried the United States to the Pacific. Every new territory raised the question of "
+        "whether slavery could spread, and the answers of the 1850s drove the sections apart.",
+        ["The annexation of Texas and the Mexican-American War added vast western lands.",
+         "The Compromise of 1850: California free, a stronger Fugitive Slave Act.",
+         "The Kansas-Nebraska Act (1854) brought popular sovereignty, 'Bleeding Kansas' and the Republican Party.",
+         "Dred Scott (1857) and John Brown's raid (1859) hardened both sides; Lincoln's election led to secession."],
+        "The Kansas-Nebraska Act repealed the Missouri Compromise line. Outraged northerners formed the Republican "
+        "Party to stop the expansion of slavery."),
+    "apush_p5_civil_war": card(
+        "Civil War & Reconstruction",
+        "The war preserved the Union and destroyed slavery. Reconstruction then tried to define freedom and "
+        "citizenship for four million formerly enslaved people, with results that were real but incomplete.",
+        ["The Union's advantages: population, industry, railroads. The Emancipation Proclamation made abolition a war aim.",
+         "Gettysburg and Vicksburg (1863) turned the war.",
+         "The Thirteenth, Fourteenth and Fifteenth Amendments: abolition, citizenship and equal protection, voting.",
+         "Reconstruction ended with the Compromise of 1877; sharecropping and white 'Redeemer' governments followed."],
+        "The Fourteenth Amendment (1868) made everyone born in the United States a citizen and promised equal "
+        "protection of the laws, the basis of later civil rights rulings."),
+    "apush_p6_industry_labor": card(
+        "Industry, Labor & the West",
+        "After the Civil War, railroads, steel and oil made the United States the world's leading industrial "
+        "power. Workers organized against long hours and low pay, and the last western lands were taken from "
+        "Native nations.",
+        ["Big business: trusts and monopolies (Standard Oil), defended by Social Darwinism and the Gospel of Wealth.",
+         "Labor: the Great Railroad Strike, Homestead and Pullman; the American Federation of Labor organized skilled workers.",
+         "The West: the transcontinental railroad, the Dawes Act and the massacre at Wounded Knee.",
+         "Government usually sided with employers, sending troops to break strikes."],
+        "During the Pullman Strike (1894), federal troops and a court injunction broke a nationwide railroad "
+        "boycott: federal power was used on the side of management."),
+    "apush_p6_politics_reform": card(
+        "Politics, Immigration & Reform",
+        "Gilded Age cities filled with new immigrants, political machines ran city governments, and farmers and "
+        "reformers demanded that government regulate the new economy.",
+        ["'New' immigration from southern and eastern Europe; nativism and the Chinese Exclusion Act (1882).",
+         "Machines traded services for votes; the Pendleton Act began the civil service.",
+         "First federal regulation: the Interstate Commerce Act (1887) and the Sherman Antitrust Act (1890).",
+         "The Populists (Omaha Platform) sought free silver and regulation; Plessy v. Ferguson upheld segregation."],
+        "In the election of 1896 William Jennings Bryan ran on free silver with Populist support and lost to "
+        "William McKinley, ending the Populists as a national force."),
+    "apush_p7_progressive_era": card(
+        "Progressivism, Empire & the 1920s",
+        "Progressive reformers used government to tackle the problems of industrial life. In the same years the "
+        "United States acquired an overseas empire, fought in World War I and then entered a decade of prosperity "
+        "and cultural conflict.",
+        ["Progressive reforms: regulation of business and food, direct election of senators, women's suffrage.",
+         "Empire: the Spanish-American War (1898) brought the Philippines, Puerto Rico and Guam.",
+         "World War I: entry in 1917; the Senate rejected the Treaty of Versailles and the League of Nations.",
+         "The 1920s: mass consumption, the Great Migration and Harlem Renaissance, immigration quotas and nativism."],
+        "Upton Sinclair's novel The Jungle exposed the meatpacking industry; within months Congress passed the Meat "
+        "Inspection Act and the Pure Food and Drug Act (1906)."),
+    "apush_p7_depression_war": card(
+        "Depression, New Deal & World War II",
+        "The Great Depression overturned faith in an unregulated economy. The New Deal made the federal government "
+        "responsible for economic security, and World War II ended the Depression and made the United States a "
+        "global power.",
+        ["The crash of 1929, bank failures and unemployment near 25 percent.",
+         "The New Deal: relief, recovery and reform, including Social Security and the Wagner Act.",
+         "From neutrality to Lend-Lease to war after Pearl Harbor (1941).",
+         "The home front: war production, women and minorities in industry, Japanese American internment."],
+        "The Social Security Act (1935) created old-age pensions and unemployment insurance, a lasting expansion "
+        "of the federal government's role."),
+    "apush_p8_cold_war": card(
+        "Cold War America",
+        "After 1945 the United States set out to contain the Soviet Union. Containment shaped alliances, wars and "
+        "budgets abroad, while prosperity and suburbs reshaped life at home.",
+        ["Containment: the Truman Doctrine, the Marshall Plan and NATO.",
+         "Hot wars in Korea and Vietnam; the Cuban Missile Crisis brought the superpowers closest to nuclear war.",
+         "At home: the Second Red Scare, the baby boom, suburbs and interstate highways.",
+         "Vietnam and Watergate eroded trust in government; the 1970s brought stagflation and an oil crisis."],
+        "After the Tet Offensive (1968) many Americans concluded the Vietnam War could not be won, and public "
+        "support fell sharply."),
+    "apush_p8_rights_reform": card(
+        "Civil Rights & Liberal Reform",
+        "African Americans used the courts, nonviolent protest and the ballot to dismantle legal segregation. "
+        "Their movement inspired others, and liberal reform reached its peak in the Great Society.",
+        ["Brown v. Board of Education (1954) declared school segregation unconstitutional.",
+         "Montgomery, Little Rock, the sit-ins and the March on Washington built pressure for federal action.",
+         "The Civil Rights Act (1964) and the Voting Rights Act (1965).",
+         "The Great Society: Medicare, aid to education, immigration reform; later, environmental and women's movements."],
+        "The Voting Rights Act (1965) banned literacy tests and sent federal examiners to the South; Black voter "
+        "registration there rose dramatically."),
 }
 
 for _old, (_new, _title, _keep) in {
@@ -1184,3 +1329,7 @@ for _old, (_new, _title) in {
     _card = TEACHING_AP.pop(_old)
     _card["title"] = _card["screens"][0]["title"] = _title
     TEACHING_AP[_new] = _card
+
+# Periods 2-8 of U.S. History are taught as two topics each; their cards are above.
+for _n in range(2, 9):
+    TEACHING_AP.pop(f"apush_period_{_n}", None)
