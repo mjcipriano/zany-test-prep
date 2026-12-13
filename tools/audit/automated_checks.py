@@ -5,6 +5,7 @@ Usage (from the repo root)::
 
     python tools/audit/automated_checks.py                 # both exams, summary
     python tools/audit/automated_checks.py --exam sat --examples 5
+    python tools/audit/automated_checks.py --exam apchem   # any other bundle by id
     python tools/audit/automated_checks.py --json out.json # full machine report
     python tools/audit/automated_checks.py --strict        # exit 1 on any failure
 
@@ -562,7 +563,12 @@ def format_report(rep: dict, show_all: bool = False) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--exam", choices=EXAMS, action="append")
+    # The default run covers the SAT and ACT, which the stem solvers were
+    # written for. Any other bundle (the AP courses) can be named explicitly;
+    # there the structural, rationale and arithmetic checks are the useful
+    # ones, and calculus notation such as "f(3) = ..." trips the claim parser.
+    ap.add_argument("--exam", action="append",
+                    help="bundle id; repeatable (default: sat and act)")
     ap.add_argument("--bundle-dir", type=Path, default=BUNDLE_DIR)
     ap.add_argument("--examples", type=int, default=3, help="examples kept per family")
     ap.add_argument("--json", type=Path, help="write the full report as JSON here")

@@ -1563,7 +1563,7 @@ def eq_expression(rng, d):
                  why={"reverse": f"Reversing the reaction inverts K: 1/{k} = {dec(val, 4)}.",
                       "double": f"Doubling the coefficients squares K: {k}² = {dec(val, 4)}.",
                       "half": f"Halving the coefficients takes the square root of K: √{k} = {dec(val, 4)}."}[kind])
-    k1, k2 = rng.choice([2, 4, 5, 10, 0.5]), rng.choice([3, 6, 8, 20, 0.2])
+    k1, k2 = rng.choice([2, 4, 5, 10, 0.5]), rng.choice([4, 5, 8, 20, 0.2])
     if rng.random() < 0.5:
         return q(rng, f"Given: A ⇌ B, K₁ = {k1}, and B ⇌ C, K₂ = {k2}. What is K for the reaction A ⇌ C?", k1 * k2, "",
                  [(k1 + k2, "When reactions are added, their K values are multiplied."), (k1 / k2, "Neither reaction is reversed."),
@@ -2121,7 +2121,7 @@ def te_cell(rng, d):
              [(-dg, "A positive E° corresponds to a negative ΔG°."), (round(dg / 2), "Include n = 2 moles of electrons."),
               (dg * 1000, "Convert joules to kilojoules.")],
              stim=stim, sub="free_energy_cell", tags=["electrochemistry", "gibbs"],
-             why=f"ΔG° = −nFE° = −(2)(96,500)({e:.2f}) = {dg * 1000:,} J ≈ {dg} kJ.".replace("-", "−"))
+             why=f"ΔG° = −nFE° = −(2)(96,500)({e:.2f}) = {-2 * 96500 * e:,.0f} J ≈ {dg} kJ.".replace("-", "−"))
 
 
 PLATING = [("Cu²⁺", "copper", 2, 64), ("Ag⁺", "silver", 1, 108), ("Zn²⁺", "zinc", 2, 65), ("Al³⁺", "aluminum", 3, 27),
