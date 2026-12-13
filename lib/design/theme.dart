@@ -338,7 +338,7 @@ class AppColors extends ThemeExtension<AppColors> {
   static const double tintAlpha = 0.18;
 
   /// A darker inset on the [hero] panel (stat pills, progress tracks).
-  Color get heroInset => const Color(0x33000000);
+  Color get heroInset => const Color(0x42000000);
 
   /// [accent] adjusted to read as text (4.5:1) on a card, on the page and on
   /// the accent's own [tintAlpha] tint over either.

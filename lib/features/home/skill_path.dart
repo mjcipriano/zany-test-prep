@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -88,7 +90,6 @@ class SkillUnitCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final lessons = unit.lessons;
     final done = lessons.where((l) => progress.isLessonCompleted(l.id)).length;
-    final allDone = done == lessons.length;
     // Level buttons sit side by side until large text needs the full width.
     final stacked = MediaQuery.textScalerOf(context).scale(10) > 13;
     final buttons = [
@@ -115,12 +116,7 @@ class SkillUnitCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              IconBadge(
-                icon: allDone ? Icons.check_rounded : Icons.school_rounded,
-                color: color,
-                size: 40,
-                solid: allDone,
-              ),
+              _UnitRing(done: done, total: lessons.length, color: color),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -203,11 +199,13 @@ class _LevelButton extends StatelessWidget {
       icon = Icons.check_rounded;
       state = 'Completed, $stars of 3 stars';
     } else {
-      bg = color.withValues(alpha: AppColors.tintAlpha);
+      // Ready to play: a white key outlined in the path colour.
+      bg = colors.card;
       fg = colors.textOn(color);
       icon = Icons.play_arrow_rounded;
       state = 'Not started';
     }
+    final ready = unlocked && !completed;
     final onTap = unlocked ? () => context.push('/lesson/${lesson.id}') : null;
     return Semantics(
       container: true,
@@ -221,9 +219,10 @@ class _LevelButton extends StatelessWidget {
         color: bg,
         clipBehavior: Clip.antiAlias,
         shape: LedgeBorder(
+          side: ready ? BorderSide(color: fg, width: 2) : BorderSide.none,
           borderRadius: BorderRadius.circular(14),
           ledge: unlocked ? 3 : 0,
-          ledgeColor: const Color(0x24000000),
+          ledgeColor: ready ? fg : const Color(0x24000000),
         ),
         child: InkWell(
           onTap: onTap,
@@ -266,6 +265,91 @@ class _LevelButton extends StatelessWidget {
       ),
     );
   }
+}
+
+/// How much of a skill is done, as a ring around its icon (a check once
+/// every level is complete).
+class _UnitRing extends StatelessWidget {
+  const _UnitRing({
+    required this.done,
+    required this.total,
+    required this.color,
+  });
+
+  final int done;
+  final int total;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final colors = AppColors.of(context);
+    final allDone = total > 0 && done >= total;
+    final accent = colors.textOn(color, minRatio: 3);
+    return SizedBox.square(
+      dimension: 44,
+      child: CustomPaint(
+        painter: _RingPainter(
+          progress: total == 0 ? 0 : done / total,
+          color: accent,
+          track: scheme.surfaceContainerHighest,
+        ),
+        child: Center(
+          child: Container(
+            width: 30,
+            height: 30,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: allDone
+                  ? colors.fillFor(color)
+                  : color.withValues(alpha: AppColors.tintAlpha),
+            ),
+            child: Icon(
+              allDone ? Icons.check_rounded : Icons.school_rounded,
+              size: 18,
+              color: allDone ? Colors.white : accent,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _RingPainter extends CustomPainter {
+  const _RingPainter({
+    required this.progress,
+    required this.color,
+    required this.track,
+  });
+
+  final double progress;
+  final Color color;
+  final Color track;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const stroke = 4.0;
+    final rect = (Offset.zero & size).deflate(stroke / 2);
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke
+      ..strokeCap = StrokeCap.round;
+    canvas.drawArc(rect, 0, 2 * math.pi, false, paint..color = track);
+    if (progress > 0) {
+      canvas.drawArc(
+        rect,
+        -math.pi / 2,
+        2 * math.pi * progress.clamp(0.0, 1.0),
+        false,
+        paint..color = color,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter old) =>
+      old.progress != progress || old.color != color || old.track != track;
 }
 
 /// A completed level's stars, drawn for a solid colour fill.

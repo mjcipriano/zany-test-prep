@@ -26,7 +26,7 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v2.3.0)
+## Latest state (v3.0.0)
 
 - **Two exams.** SAT and ACT. Onboarding offers every exam listed in
   `assets/content/exams.json`; Settings → Exam switches (XP/streak/rewards carry
@@ -64,6 +64,25 @@ way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
   tests; Python tooling suite (`python -m unittest discover -s tools/tests -t .`) covers
   the registry, plans, orchestrator, validator, bundler and every generator family. CI
   runs all of it plus the validator for every exam and the bundle-freshness check.
+- **3.0.0:** new look and a code cleanup; no content or save-format changes.
+  - **Design system** (`lib/design/`): violet brand on a tinted page, white "ledge"
+    cards and buttons (`LedgeBorder`), Fredoka display face (`assets/fonts`, OFL) for
+    titles/labels/numbers, `HeroPanel`, `IconBadge`, code-drawn `ZanyMark`. All colour
+    pairs still pass `test/unit/contrast_test.dart`.
+  - **Home** (`features/home/`): split into `home_hero`, `home_cards`, `quick_actions`
+    and `skill_path`. The path is one card per skill with a button per level (Easy /
+    Medium / Hard) instead of one row per lesson; shortcuts are a four-across grid that
+    falls back to wide tiles at large text sizes.
+  - **Lessons:** answer choices are ledge tiles, the summary has a hero header;
+    `lesson_player.dart` split into player, `teaching_view`, `lesson_bottom_bar`.
+  - **Cleanup:** `app/feedback_effects.dart` is the only route to sound/haptics (the
+    store, chest and avatar screens used to ignore the Sound switch);
+    `domain/services/progress_stats.dart` holds the dashboard's aggregation (unit
+    tested); `context.reduceMotion`; stricter lints (`analysis_options.yaml`, relaxed
+    for tests in `test/analysis_options.yaml`); one test font loader
+    (`test/helpers/fonts.dart`).
+  - **CI:** the Screenshots workflow renders `test/screenshots/` and publishes the PNGs
+    (artifact + `ci-screenshots` branch).
 - **2.3.0:** seven upgrades, built on separate branches and integrated together.
   - **Answer-key audit** (`tools/audit/`): `automated_checks.py` re-solves math, checks
     structure/explanations on every question (fixed 339 items); `export_sample.py`
@@ -154,7 +173,7 @@ flutter build apk --release               # release APK -> build/app/outputs/flu
   rewards_service (chests, store, equip, pets/evolution), reward_engine, pet_engine,
   catalog_filter (store/customizer filtering and sorting).
 - `lib/data/` — `KeyValueStore` (shared_preferences + memory), content/progress/avatar repos.
-- `lib/features/` — onboarding (exam picker), home (one path per domain), lessons,
+- `lib/features/` — onboarding (exam picker), home (hero, shortcuts, one skill-card path per domain), lessons,
   practice (balanced sampling), review, diagnostic, test (timed test per exam),
   progress (dashboard/skills), rewards (hub, chest, store with category/rarity filters, customizer + companions,
   full-screen avatar),

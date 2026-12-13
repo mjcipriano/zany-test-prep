@@ -72,6 +72,7 @@ class HomeHero extends StatelessWidget {
                 const SizedBox(width: 6),
               ],
               Expanded(child: Text('Daily goal', style: label)),
+              const SizedBox(width: 8),
               Text('$dailyXp / $goalXp XP', style: label),
             ],
           ),
