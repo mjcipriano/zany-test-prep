@@ -13,10 +13,29 @@ STATS_TITLES = {
 }
 
 
+# (generator module, exam id, short name, full name, tagline, seed, (domain id, domain name), slug,
+#  [(test module name, questions, minutes)], test intro, extra titles)
+CONCEPT_COURSES = [
+    ("psych_gen", "appsych", "AP Psych", "AP Psychology", "Mind, brain & behavior", 20261215,
+     ("psychology", "Psychology"), "psy", [("Section I · Multiple choice", 75, 90)],
+     "This mirrors the multiple-choice section of the exam: 75 questions in 90 minutes, four choices each. Questions "
+     "ask you to define concepts and apply them to situations; the real exam also includes questions on research "
+     "design and data. The free-response section is not included.\n", {}),
+]
+
+
 def courses(Course):
+    import importlib
+
     from . import concept_gen, stats_gen  # noqa: F401  (fills concept_gen.TITLES)
+    built = []
+    for (module, cid, name, display, tagline, seed, domain, slug, test, intro, extra) in CONCEPT_COURSES:
+        mod = importlib.import_module(f"{__package__}.{module}")
+        built.append(Course(cid, name, display, tagline, seed, domain, slug, list(mod.UNITS), test, intro,
+                            bank_per_tier=4, stems=True, numeric=False,
+                            titles={**concept_gen.TITLES, **extra}))
     titles = {**STATS_TITLES, **concept_gen.TITLES}
-    return [
+    stats = [
         Course("apstats", "AP Stats", "AP Statistics", "Data, probability & inference", 20261214,
                ("statistics_ap", "Statistics"), "stat",
                [("stat_u1", "Unit 1 · One-Variable Data & Collecting Data",
@@ -33,3 +52,4 @@ def courses(Course):
                "free-response section is not included.\n",
                bank_per_tier=12, stems=True, numeric=False, titles=titles),
     ]
+    return stats + built

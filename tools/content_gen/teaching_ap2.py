@@ -7,7 +7,7 @@ written out here are for the topics whose questions are generated.
 from __future__ import annotations
 
 from . import concept_gen
-from . import stats_gen  # noqa: F401  (importing a generator registers its concept-table cards)
+from . import psych_gen, stats_gen  # noqa: F401  (importing a generator registers its concept-table cards)
 from .teaching_ap import card
 
 TEACHING_AP2 = {
