@@ -337,7 +337,7 @@ class ScoringSpec {
     compositeLabel:
         json['composite_label'] as String? ??
         switch (ScoreScale.parse(json['type']?.toString())) {
-          ScoreScale.sat1600 => 'Estimated total score',
+          ScoreScale.sat1600 || ScoreScale.psat1520 => 'Estimated total score',
           ScoreScale.act36 => 'Estimated composite score',
           ScoreScale.ap5 => 'Estimated AP score',
           ScoreScale.percent => 'Overall accuracy',
