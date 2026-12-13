@@ -42,7 +42,7 @@ ASSETS = ROOT / "assets" / "content"
 
 # Order exams are listed in (the picker shows them in this order); any exam
 # not named here follows alphabetically.
-EXAM_ORDER = ["sat", "psat", "act", "apprecalc", "apcalcab", "apcalcbc", "apphysics1", "apchem", "apush", "apstats", "appsych", "aphug", "apgov", "apworld"]
+EXAM_ORDER = ["sat", "psat", "act", "apprecalc", "apcalcab", "apcalcbc", "apphysics1", "apchem", "apush", "apstats", "appsych", "aphug", "apgov", "apworld", "apbio"]
 
 
 def exam_dirs() -> list[Path]:

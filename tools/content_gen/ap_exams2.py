@@ -36,6 +36,11 @@ CONCEPT_COURSES = [
      "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Questions test "
      "causes, effects, chronology and short source passages; the real exam ties every question to a source. The "
      "short-answer and essay parts are not included.\\n", {}),
+    ("bio_gen", "apbio", "AP Bio", "AP Biology", "Cells, genes, evolution & ecology", 20261219,
+     ("biology", "Biology"), "bio", [("Section I · Multiple choice", 60, 90)],
+     "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes. Questions ask you to define "
+     "concepts, apply them to situations and do the course's standard calculations; the real exam leans more on "
+     "data and experiments. The free-response section is not included.\\n", {}),
 ]
 
 
@@ -47,7 +52,7 @@ def courses(Course):
     for (module, cid, name, display, tagline, seed, domain, slug, test, intro, extra) in CONCEPT_COURSES:
         mod = importlib.import_module(f"{__package__}.{module}")
         built.append(Course(cid, name, display, tagline, seed, domain, slug, list(mod.UNITS), test, intro,
-                            bank_per_tier=4, stems=True, numeric=False,
+                            bank_per_tier=7, stems=True, numeric=False,
                             titles={**concept_gen.TITLES, **getattr(mod, "TITLES", {}), **extra}))
     titles = {**STATS_TITLES, **concept_gen.TITLES}
     stats = [

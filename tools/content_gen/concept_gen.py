@@ -15,6 +15,7 @@ from .ap_core import text
 from .teaching_ap import card
 
 CARDS = {}      # skill id -> teaching card, filled by topic()
+ROWS = {}       # skill id -> parsed concept rows
 TITLES = {}     # skill id -> title
 
 
@@ -63,14 +64,14 @@ def families(rows, prefix, tags):
 
     def meaning(rng, d):
         r = rng.choice(rows)
-        return text(rng, f"Which statement best describes {r[0]}?", cap(r[1]),
+        return text(rng, f"Which statement best defines “{r[0]}”?", cap(r[1]),
                     [(cap(w), "That describes a different concept.") for w in _others(rng, rows, r, 1, d, True)],
                     sub="definitions", tags=tags + ["meaning"], why=f"{cap(r[0])}: {r[1]}.")
 
     def apply(rng, d):
         r = rng.choice(rows)
         scene = r[rng.choice((2, 3))]
-        return text(rng, f"{scene} This is best described as an example of which of the following?", cap(r[0]),
+        return text(rng, f"{scene} Which of the following does this best illustrate?", cap(r[0]),
                     [(cap(w), "The situation does not show that.") for w in _others(rng, rows, r, 0, d, False)],
                     sub="applications", tags=tags + ["application"],
                     why=f"The situation shows {r[0]}: {r[1]}.")
@@ -84,7 +85,7 @@ def families(rows, prefix, tags):
             if w not in seen:
                 seen.add(w)
                 picks.append(w)
-        return text(rng, f"Which situation is the best example of {r[0]}?", r[f],
+        return text(rng, f"Which of the following best illustrates “{r[0]}”?", r[f],
                     [(w, "That situation shows a different concept.") for w in picks[:4]],
                     sub="applications", tags=tags + ["example"],
                     why=f"{cap(r[0])}: {r[1]}.")
@@ -109,4 +110,5 @@ def topic(skill, title, intro, block, *, prefix, tags, extra=()):
         ("More key ideas", "These are easy to mix up, so learn what sets each one apart.",
          [point(r) for r in rows[4:8]]))
     TITLES[skill] = title
+    ROWS[skill] = rows
     return skill, families(rows, prefix, [prefix] + list(tags)) + list(extra)
