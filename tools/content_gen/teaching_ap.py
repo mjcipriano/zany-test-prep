@@ -10,6 +10,13 @@ from __future__ import annotations
 def card(title, body, points, example, *screens):
     """screens: (title, body, [key points]) tuples shown after the summary."""
     out = {"title": title, "body": body, "key_points": list(points), "worked_example": example}
+    if not screens:
+        # A short card still gets two screens: the idea, then the example with
+        # the remaining reminders.
+        half = max(1, len(points) // 2)
+        out["screens"] = [{"title": title, "body": body, "key_points": list(points[:half])},
+                          {"title": "Worked example", "body": example, "key_points": list(points[half:]) or list(points)}]
+        return out
     out["screens"] = [{"title": title, "body": body, "key_points": list(points), "worked_example": example}] + [
         {"title": t, "body": b, "key_points": list(k)} for t, b, k in screens]
     return out
@@ -788,4 +795,158 @@ TEACHING_AP = {
         ("A changing world role", "With the Soviet Union gone, the United States acted as the leading power in the "
          "Persian Gulf War and later in the Middle East.",
          ["Gulf War, 1991.", "Invasion of Iraq, 2003."])),
+    # ---- Calculus: topic-level skills ------------------------------------------
+    "limits_estimating": card(
+        "Limits from Tables & One-Sided Limits",
+        "A limit is about the values a function approaches, not the value it takes. Read a table or a piecewise rule "
+        "from each side of the point separately.",
+        ["The two-sided limit exists only when the left- and right-hand limits agree.",
+         "The value f(a), or a missing value, does not affect the limit at a.",
+         "In a table, look for the number the outputs settle toward from both sides."],
+        "If f(x) → 5 from the left of 2 and f(x) → 5 from the right, the limit at 2 is 5, even if f(2) = 9."),
+    "continuity": card(
+        "Continuity & the Intermediate Value Theorem",
+        "f is continuous at a when f(a) is defined, the limit at a exists, and the two are equal. A function continuous "
+        "on [a, b] takes every value between f(a) and f(b).",
+        ["Removable: the limit exists but differs from (or lacks) the function value.",
+         "Jump: the one-sided limits differ. Infinite: a vertical asymptote.",
+         "To make a piecewise function continuous, set the two pieces equal at the boundary.",
+         "IVT needs continuity on the closed interval."],
+        "f(x) = kx + 1 for x < 2 and x² for x ≥ 2 is continuous when 2k + 1 = 4, so k = 3/2."),
+    "limits_infinity": card(
+        "Infinite Limits & Limits at Infinity",
+        "A limit at infinity describes end behavior and gives horizontal asymptotes; an infinite limit at a finite point "
+        "describes a vertical asymptote.",
+        ["Rational functions: compare degrees; equal degrees give the ratio of leading coefficients.",
+         "Near a zero of the denominator only, check the sign on each side to decide between ∞ and −∞.",
+         "A factor common to top and bottom gives a hole, not an asymptote.",
+         "Growth rates: logarithms < powers < exponentials."],
+        "(3eˣ + 1)/(eˣ − 2) → 3 as x → ∞ (divide by eˣ) and → −1/2 as x → −∞ (eˣ → 0)."),
+    "derivative_definition": card(
+        "Defining the Derivative",
+        "The derivative f′(a) is the limit of the average rate of change over shrinking intervals: the slope of the "
+        "tangent line at x = a.",
+        ["f′(a) = lim [f(a + h) − f(a)]/h as h → 0.",
+         "Tangent line: y − f(a) = f′(a)(x − a).",
+         "From a table, estimate f′(a) with the slope between the nearest points on either side.",
+         "Differentiable implies continuous; corners, cusps and jumps have no derivative."],
+        "lim [(3 + h)² − 9]/h as h → 0 is the derivative of x² at 3, which is 6."),
+    "implicit_inverse": card(
+        "Implicit, Inverse & Higher-Order Derivatives",
+        "When y is not isolated, differentiate both sides with respect to x and treat y as a function of x: every y term "
+        "picks up a factor dy/dx.",
+        ["d/dx (y²) = 2y·dy/dx.",
+         "Inverse functions: (f⁻¹)′(b) = 1/f′(a), where f(a) = b.",
+         "d/dx arcsin u = u′/√(1 − u²); d/dx arctan u = u′/(1 + u²).",
+         "The second derivative is the derivative of the first."],
+        "x² + y² = 25: 2x + 2y·y′ = 0, so y′ = −x/y. At (3, 4) the slope is −3/4."),
+    "related_rates": card(
+        "Related Rates",
+        "When two quantities are linked by an equation and both change with time, differentiating the equation with "
+        "respect to t links their rates.",
+        ["Write the relation first, then differentiate with respect to t.",
+         "Every changing quantity gets a d/dt factor (chain rule).",
+         "Substitute the instantaneous values only after differentiating.",
+         "Check the sign: a shrinking quantity has a negative rate."],
+        "A = πr² with dr/dt = 2: dA/dt = 2πr·dr/dt, so at r = 5 the area grows at 20π."),
+    "linearization_lhopital": card(
+        "Linearization & L'Hôpital's Rule",
+        "Near x = a a differentiable function is close to its tangent line, L(x) = f(a) + f′(a)(x − a). For limits of "
+        "the form 0/0 or ∞/∞, the limit of f/g equals the limit of f′/g′ when the latter exists.",
+        ["A tangent-line estimate is an overestimate where the graph is concave down, an underestimate where concave up.",
+         "Check that the form is indeterminate before using L'Hôpital's rule.",
+         "Differentiate the numerator and the denominator separately; do not use the quotient rule.",
+         "Repeat the rule if the result is still indeterminate."],
+        "lim (1 − cos x)/x² as x → 0: 0/0 → sin x/(2x) → cos x/2 → 1/2."),
+    "mvt_extrema": card(
+        "Mean Value Theorem & Extreme Values",
+        "If f is continuous on [a, b] and differentiable on (a, b), some c in between has f′(c) equal to the average "
+        "rate of change. A continuous function on a closed interval attains an absolute maximum and minimum.",
+        ["Critical points: where f′ is 0 or undefined.",
+         "Absolute extrema on [a, b]: compare f at the critical points and at both endpoints.",
+         "A local extremum needs f′ to change sign; an even-power factor of f′ does not change sign.",
+         "The MVT fails if f has a corner or a break in the interval."],
+        "f(x) = x² on [0, 4]: average rate = 4, and f′(c) = 2c = 4 at c = 2."),
+    "riemann_accumulation": card(
+        "Riemann Sums & Accumulation",
+        "A definite integral is the limit of sums of (height × width). It measures net accumulation: area above the "
+        "axis counts as positive, below as negative.",
+        ["Left, right, midpoint and trapezoidal sums differ in which heights they use.",
+         "∫ from a to b plus ∫ from b to c equals ∫ from a to c; swapping the limits changes the sign.",
+         "If g(x) = ∫ from a to x of f(t) dt, then g′(x) = f(x).",
+         "With an upper limit u(x): g′(x) = f(u(x))·u′(x)."],
+        "g(x) = ∫ from 1 to x² of (t + 1) dt has g′(x) = (x² + 1)(2x), so g′(2) = 20."),
+    "substitution": card(
+        "Substitution & Standard Antiderivatives",
+        "Substitution reverses the chain rule: choose u to be an inside function whose derivative also appears, and "
+        "rewrite the whole integral in terms of u.",
+        ["In a definite integral, change the limits to values of u.",
+         "∫ e^(ax) dx = e^(ax)/a + C; ∫ cos(ax) dx = sin(ax)/a + C; ∫ sin(ax) dx = −cos(ax)/a + C.",
+         "∫ dx/x = ln|x| + C; ∫ dx/(1 + x²) = arctan x + C; ∫ dx/√(1 − x²) = arcsin x + C.",
+         "Check by differentiating your answer."],
+        "∫ from 0 to 2 of 2x(x² + 1)³ dx: u = x² + 1 runs from 1 to 5, giving (5⁴ − 1)/4 = 156."),
+    "slope_fields_modeling": card(
+        "Modeling & Slope Fields",
+        "A differential equation states how a quantity changes. 'The rate of change of y is proportional to y' becomes "
+        "dy/dt = ky. A slope field draws the slope dy/dx at each point.",
+        ["Translate 'rate of change' as a derivative and 'proportional to' as k times.",
+         "To read a slope field, substitute the point's coordinates into the equation.",
+         "Segments are horizontal where dy/dx = 0.",
+         "To verify a solution, substitute it and its derivative into the equation."],
+        "For dy/dx = x − y, the slope at (3, 1) is 2, and segments are horizontal along the line y = x."),
+    "average_value_motion": card(
+        "Average Value, Motion & Accumulation",
+        "The average value of f on [a, b] is the integral divided by the length of the interval. Integrating a rate "
+        "gives the net change in the quantity.",
+        ["f_avg = (1/(b − a)) ∫ from a to b of f(x) dx.",
+         "Displacement = ∫ v dt; total distance = ∫ |v| dt.",
+         "Final amount = initial amount + ∫ of the rate.",
+         "Split the interval where the velocity changes sign to find total distance."],
+        "v(t) = 6 − 2t on [0, 5]: displacement = 30 − 25 = 5, but distance = 9 + 4 = 13."),
+    "euler_logistic_arc": card(
+        "Euler's Method, Logistic Growth & Arc Length",
+        "Euler's method follows tangent lines in small steps: y_new = y_old + (dy/dx)·Δx. A logistic model, "
+        "dP/dt = kP(1 − P/L), levels off at the carrying capacity L.",
+        ["Recompute the slope at each new point in Euler's method.",
+         "Logistic growth is fastest when P = L/2.",
+         "As t → ∞, a logistic solution with P > 0 approaches L.",
+         "Arc length: ∫ √(1 + (y′)²) dx, or ∫ √((dx/dt)² + (dy/dt)²) dt for a parametric curve."],
+        "dy/dx = x + y, y(0) = 1, step 0.5: y(0.5) ≈ 1 + (1)(0.5) = 1.5; y(1) ≈ 1.5 + (2)(0.5) = 2.5."),
+    "polar_calculus": card(
+        "Polar Curves",
+        "A polar curve gives the distance r from the origin as a function of the angle θ. Areas are swept out in thin "
+        "sectors rather than strips.",
+        ["x = r cos θ, y = r sin θ, r² = x² + y².",
+         "Area = ½ ∫ r² dθ over the angles that trace the region once.",
+         "Area between two polar curves: ½ ∫ (R² − r²) dθ.",
+         "Find the limits by solving r = 0 or setting the two curves equal."],
+        "The circle r = 4 from θ = 0 to π/2 encloses ½ ∫ 16 dθ = 4π, a quarter of the disk."),
+    "series_convergence": card(
+        "Convergence Tests",
+        "A series converges when its partial sums approach a finite limit. If the terms do not approach 0 the series "
+        "diverges, but terms approaching 0 is not enough to guarantee convergence.",
+        ["Geometric: converges when |r| < 1, with sum a/(1 − r).",
+         "p-series Σ 1/nᵖ: converges exactly when p > 1.",
+         "Alternating series with terms decreasing to 0 converge.",
+         "Absolute convergence: Σ |aₙ| converges. Conditional: Σ aₙ converges but Σ |aₙ| does not."],
+        "Σ (−1)ⁿ/n converges (alternating series test) but only conditionally, since Σ 1/n diverges."),
 }
+
+# Cards written for the original one-skill-per-unit layout now teach the topic
+# they fit best.
+for _old, (_new, _title) in {
+    "limits_continuity": ("limits_algebraic", "Evaluating Limits Algebraically"),
+    "derivative_basics": ("derivative_rules", "Derivative Rules"),
+    "derivative_composite": ("chain_rule", "The Chain Rule"),
+    "derivative_context": ("motion_rates", "Motion & Rates of Change"),
+    "derivative_analysis": ("curve_analysis", "Concavity, Curve Sketching & Optimization"),
+    "integration": ("fundamental_theorem", "The Fundamental Theorem of Calculus"),
+    "differential_equations": ("separable_equations", "Separable Equations & Exponential Models"),
+    "integration_applications": ("area_volume", "Area & Volume"),
+    "advanced_integration": ("integration_techniques", "Parts, Partial Fractions & Improper Integrals"),
+    "parametric_polar_vector": ("parametric_vector", "Parametric & Vector-Valued Functions"),
+    "infinite_series": ("power_series", "Taylor & Power Series"),
+}.items():
+    _card = TEACHING_AP.pop(_old)
+    _card["title"] = _card["screens"][0]["title"] = _title
+    TEACHING_AP[_new] = _card

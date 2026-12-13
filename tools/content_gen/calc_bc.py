@@ -570,8 +570,5 @@ def se_identify(rng, d):
                 why=f"Start from the standard series and substitute {k}x (multiplying by any extra power of x).")
 
 
-FAMILIES = table_of(
-    ("advanced_integration", [bi_parts, bi_partial, bi_improper, bi_euler, bi_logistic]),
-    ("parametric_polar_vector", [pp_slope, pp_speed, pp_polar_area, pp_convert, pp_position, pp_setup]),
-    ("infinite_series", [se_geometric, se_tests, se_taylor, se_radius, se_error, se_identify]),
-)
+# The topic-level skills that use these families are assembled in calc_topics.
+FAMILIES = {}

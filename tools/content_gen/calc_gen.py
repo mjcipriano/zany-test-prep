@@ -1492,15 +1492,5 @@ def ia_accumulation(rng, d):
                why=f"{start} + (integral of r from 0 to {T}) − {out}·{T} = {start} + {m(tot)} − {out * T} = {m(val)}.")
 
 
-FAMILIES = table_of(
-    ("limits_continuity", [lim_algebraic, lim_infinity, lim_piecewise, lim_table, lim_trig,
-                           lim_discontinuity, lim_ivt]),
-    ("derivative_basics", [dv_power, dv_definition, dv_table_rules, dv_tangent_line, dv_transcendental,
-                           dv_estimate]),
-    ("derivative_composite", [ch_table, ch_power, ch_implicit, ch_inverse, ch_higher, ch_exp_log]),
-    ("derivative_context", [ca_motion, ca_related_rates, ca_linearization, ca_lhopital, ca_rates_context]),
-    ("derivative_analysis", [aa_extrema, aa_concavity, aa_mvt, aa_optimization, aa_sign_chart]),
-    ("integration", [in_riemann, in_definite, in_ftc, in_properties, in_substitution, in_initial]),
-    ("differential_equations", [de_slope, de_separable, de_verify, de_exponential, de_general]),
-    ("integration_applications", [ia_average, ia_area, ia_volume, ia_motion, ia_accumulation]),
-)
+# The topic-level skills that use these families are assembled in calc_topics.
+FAMILIES = {}

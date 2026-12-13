@@ -20,13 +20,24 @@ from .exam_plans import ExamPlan, SkillSpec, SKILL_TITLES, _act_accept, _act_exc
 AP3 = (("easy", 12), ("medium", 12), ("hard", 12))
 
 AP_TITLES = {
-    "limits_continuity": "Limits & Continuity", "derivative_basics": "Derivative Rules",
-    "derivative_composite": "Chain Rule & Implicit Differentiation",
-    "derivative_context": "Derivatives in Context", "derivative_analysis": "Analysing Functions",
-    "integration": "Integrals & the Fundamental Theorem", "differential_equations": "Differential Equations",
-    "integration_applications": "Applications of Integration",
-    "advanced_integration": "Further Integration", "parametric_polar_vector": "Parametric, Polar & Vectors",
-    "infinite_series": "Infinite Series",
+    "limits_estimating": "Limits from Tables & One-Sided Limits", "limits_algebraic": "Evaluating Limits Algebraically",
+    "continuity": "Continuity & the IVT", "limits_infinity": "Infinite Limits & Asymptotes",
+    "derivative_definition": "Defining the Derivative", "derivative_rules": "Derivative Rules",
+    "chain_rule": "The Chain Rule", "implicit_inverse": "Implicit, Inverse & Higher-Order Derivatives",
+    "motion_rates": "Motion & Rates of Change", "related_rates": "Related Rates",
+    "linearization_lhopital": "Linearization & L'Hôpital's Rule",
+    "mvt_extrema": "Mean Value Theorem & Extreme Values",
+    "curve_analysis": "Concavity, Curve Sketching & Optimization",
+    "riemann_accumulation": "Riemann Sums & Accumulation",
+    "fundamental_theorem": "The Fundamental Theorem of Calculus",
+    "substitution": "Substitution & Standard Antiderivatives",
+    "slope_fields_modeling": "Modeling & Slope Fields",
+    "separable_equations": "Separable Equations & Exponential Models",
+    "average_value_motion": "Average Value, Motion & Accumulation", "area_volume": "Area & Volume",
+    "integration_techniques": "Parts, Partial Fractions & Improper Integrals",
+    "euler_logistic_arc": "Euler's Method, Logistic Growth & Arc Length",
+    "parametric_vector": "Parametric & Vector-Valued Functions", "polar_calculus": "Polar Curves",
+    "series_convergence": "Convergence Tests", "power_series": "Taylor & Power Series",
     "rates_of_change": "Rates of Change", "rational_functions": "Polynomial & Rational Functions",
     "function_composition_inverses": "Composition & Inverses", "trig_functions": "Trigonometric Functions",
     "trig_equations_identities": "Trig Equations & Identities", "polar_functions": "Polar Functions",
@@ -107,15 +118,32 @@ class Course:
         }
 
 
-_CALC_AB_UNITS = [
-    ("limits", "Unit 1 · Limits & Continuity", ["limits_continuity"]),
-    ("differentiation_basics", "Unit 2 · Differentiation: Definition & Rules", ["derivative_basics"]),
-    ("differentiation_composite", "Unit 3 · Composite, Implicit & Inverse Functions", ["derivative_composite"]),
-    ("differentiation_context", "Unit 4 · Contextual Applications", ["derivative_context"]),
-    ("differentiation_analysis", "Unit 5 · Analytical Applications", ["derivative_analysis"]),
-    ("integration", "Unit 6 · Integration & Accumulation", ["integration"]),
-    ("differential_equations", "Unit 7 · Differential Equations", ["differential_equations"]),
-    ("integration_applications", "Unit 8 · Applications of Integration", ["integration_applications"]),
+# Each unit lists the topic-level skills a class works through in order.
+_CALC_U1_5 = [
+    ("limits", "Unit 1 · Limits & Continuity",
+     ["limits_estimating", "limits_algebraic", "continuity", "limits_infinity"]),
+    ("differentiation_basics", "Unit 2 · Differentiation: Definition & Rules",
+     ["derivative_definition", "derivative_rules"]),
+    ("differentiation_composite", "Unit 3 · Composite, Implicit & Inverse Functions",
+     ["chain_rule", "implicit_inverse"]),
+    ("differentiation_context", "Unit 4 · Contextual Applications",
+     ["motion_rates", "related_rates", "linearization_lhopital"]),
+    ("differentiation_analysis", "Unit 5 · Analytical Applications", ["mvt_extrema", "curve_analysis"]),
+]
+_INTEGRATION = ["riemann_accumulation", "fundamental_theorem", "substitution"]
+_DIFF_EQ = ["slope_fields_modeling", "separable_equations"]
+_APPLICATIONS = ["average_value_motion", "area_volume"]
+_CALC_AB_UNITS = _CALC_U1_5 + [
+    ("integration", "Unit 6 · Integration & Accumulation", _INTEGRATION),
+    ("differential_equations", "Unit 7 · Differential Equations", _DIFF_EQ),
+    ("integration_applications", "Unit 8 · Applications of Integration", _APPLICATIONS),
+]
+_CALC_BC_UNITS = _CALC_U1_5 + [
+    ("integration", "Unit 6 · Integration & Accumulation", _INTEGRATION + ["integration_techniques"]),
+    ("differential_equations", "Unit 7 · Differential Equations", _DIFF_EQ + ["euler_logistic_arc"]),
+    ("integration_applications", "Unit 8 · Applications of Integration", _APPLICATIONS),
+    ("parametric_polar", "Unit 9 · Parametric, Polar & Vector Functions", ["parametric_vector", "polar_calculus"]),
+    ("series", "Unit 10 · Infinite Sequences & Series", ["series_convergence", "power_series"]),
 ]
 # Section I as it runs from the May 2027 exams on (29 + 13 questions; before
 # that it was 30 + 15 for Calculus and 28 + 12 for Precalculus).
@@ -126,15 +154,11 @@ _CALC_INTRO = ("This mirrors the multiple-choice section of the exam: Part A (29
 
 COURSES = [
     Course("apcalcab", "AP Calc AB", "AP Calculus AB", "Limits, derivatives & integrals", 20261201,
-           ("calculus", "Calculus AB"), "calc", _CALC_AB_UNITS, _CALC_MODULES, _CALC_INTRO),
+           ("calculus", "Calculus AB"), "calc", _CALC_AB_UNITS, _CALC_MODULES, _CALC_INTRO,
+           bank_per_tier=20),
     Course("apcalcbc", "AP Calc BC", "AP Calculus BC", "Everything in AB, plus series & more", 20261202,
            ("calculus", "Calculus BC"), "calc",
-           _CALC_AB_UNITS[:6] + [
-               ("integration_bc", "Units 6–7 · Further Integration (BC)", ["advanced_integration"])]
-           + _CALC_AB_UNITS[6:] + [
-               ("parametric_polar", "Unit 9 · Parametric, Polar & Vector Functions", ["parametric_polar_vector"]),
-               ("series", "Unit 10 · Infinite Sequences & Series", ["infinite_series"])],
-           _CALC_MODULES, _CALC_INTRO),
+           _CALC_BC_UNITS, _CALC_MODULES, _CALC_INTRO, bank_per_tier=20),
     Course("apprecalc", "AP Precalc", "AP Precalculus", "Functions: polynomial to polar", 20261203,
            ("precalculus", "Precalculus"), "precalc",
            [("polynomial_rational", "Unit 1 · Polynomial & Rational Functions",
