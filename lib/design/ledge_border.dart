@@ -26,13 +26,18 @@ class LedgeBorder extends RoundedRectangleBorder {
   @override
   void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
     if (ledge > 0 && ledgeColor.a > 0) {
+      // The band is the shape minus the same shape moved up by [ledge]:
+      // clip to the shape, then fill everything outside the moved copy.
       final outer = borderRadius.resolve(textDirection).toRRect(rect);
-      final band = Path.combine(
-        PathOperation.difference,
-        Path()..addRRect(outer),
-        Path()..addRRect(outer.shift(Offset(0, -ledge))),
-      );
-      canvas.drawPath(band, Paint()..color = ledgeColor);
+      canvas
+        ..save()
+        ..clipRRect(outer)
+        ..drawDRRect(
+          RRect.fromRectAndRadius(rect.inflate(ledge + 1), Radius.zero),
+          outer.shift(Offset(0, -ledge)),
+          Paint()..color = ledgeColor,
+        )
+        ..restore();
     }
     super.paint(canvas, rect, textDirection: textDirection);
   }
