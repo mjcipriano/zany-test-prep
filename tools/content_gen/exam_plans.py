@@ -9,7 +9,7 @@ English "NO CHANGE" format). ``tools/generate_content.py`` just walks a plan.
 from __future__ import annotations
 
 import random
-from dataclasses import dataclass, field
+from dataclasses import replace, dataclass, field
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from . import registry
@@ -327,7 +327,12 @@ ACT_PLAN = ExamPlan(
     long_passage_sets=True,
 )
 
-PLANS = {"sat": SAT_PLAN, "act": ACT_PLAN}
+# The PSAT/NMSQT and PSAT 10 use the SAT's question types and layout on a
+# 320-1520 scale, so the plan is the SAT's with its own seed and a smaller bank.
+PSAT_PLAN = replace(SAT_PLAN, exam_id="psat", exam_name="PSAT", seed=20261213,
+                    bank_per_kind={"math": 40, "reading_writing": 70})
+
+PLANS = {"sat": SAT_PLAN, "psat": PSAT_PLAN, "act": ACT_PLAN}
 
 # AP courses are described in ap_exams.py (imported last: it needs the classes above).
 from .ap_exams import AP_PLANS  # noqa: E402

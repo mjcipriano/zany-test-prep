@@ -282,6 +282,10 @@ enum ScoreScale {
   /// SAT: each section 200–800, total 400–1600 (sum of sections).
   sat1600,
 
+  /// PSAT/NMSQT and PSAT 10: the SAT's scale shifted down 40 points, each
+  /// section 160–760, total = sum of the sections (320–1520).
+  psat1520,
+
   /// ACT: each section 1–36, composite = rounded mean of the composite domains.
   act36,
 
@@ -295,6 +299,8 @@ enum ScoreScale {
     switch (value) {
       case 'sat_1600':
         return ScoreScale.sat1600;
+      case 'psat_1520':
+        return ScoreScale.psat1520;
       case 'act_36':
         return ScoreScale.act36;
       case 'ap_5':
