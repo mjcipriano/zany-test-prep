@@ -1056,6 +1056,87 @@ TEACHING_AP = {
          "Bernoulli: P + ½ρv² + ρgh is constant along a streamline.",
          "Water leaves a hole a depth h below the surface at √(2gh)."],
         "Water at 2 m/s in a 6 cm² pipe enters a 3 cm² section: v = (6)(2)/3 = 4 m/s."),
+    # ---- Chemistry: topic-level skills ----------------------------------------------
+    "atomic_structure_trends": card(
+        "Electron Configuration, Ions & Periodic Trends",
+        "Electrons fill subshells in order of energy, and the outermost (valence) electrons decide how an atom behaves. "
+        "Atoms gain or lose electrons to reach a noble-gas configuration.",
+        ["Filling order: 1s, 2s, 2p, 3s, 3p, 4s.",
+         "Metals lose their valence electrons (Na⁺, Mg²⁺, Al³⁺); nonmetals gain enough to fill the shell (Cl⁻, O²⁻, N³⁻).",
+         "In an ionic formula the total positive and negative charges cancel: Al₂O₃, Ca(NO₃)₂.",
+         "Across a period atoms shrink and ionization energy rises; down a group the reverse."],
+        "Aluminum (3+) and oxygen (2−): two Al³⁺ (6+) balance three O²⁻ (6−), giving Al₂O₃."),
+    "bonding_solids": card(
+        "Bonding & the Properties of Solids",
+        "The kind of particle in a solid and the force holding the particles together explain its properties.",
+        ["Ionic: brittle, high melting, conducts only when molten or dissolved.",
+         "Metallic: a sea of delocalized electrons gives conductivity and malleability.",
+         "Network covalent (diamond, SiO₂): very hard, very high melting. Molecular: soft, low melting.",
+         "Coulomb's law: larger charges and smaller ions mean stronger ionic attraction."],
+        "MgO melts far above NaCl: its ions carry 2+ and 2− charges, so the attractions are about four times stronger."),
+    "solutions_spectroscopy": card(
+        "Solutions, Solubility & Spectroscopy",
+        "Molarity is moles of solute per liter of solution. Substances dissolve when the attractions they form with "
+        "the solvent are comparable to the ones they give up.",
+        ["M = n/V; for dilution, M₁V₁ = M₂V₂.",
+         "Like dissolves like: ionic and polar solutes in water, nonpolar solutes in nonpolar solvents.",
+         "Each formula unit of CaCl₂ releases two Cl⁻ ions, so [Cl⁻] is twice the salt's molarity.",
+         "Beer's law: absorbance is proportional to concentration."],
+        "0.50 mol of NaCl in 2.0 L is 0.25 M. Diluting 10 mL of it to 50 mL gives 0.050 M."),
+    "reaction_types": card(
+        "Precipitation, Net Ionic Equations & Redox",
+        "Write soluble strong electrolytes as separate ions, cancel the ions that do not change, and what remains is "
+        "the net ionic equation.",
+        ["Compounds of Na⁺, K⁺, NH₄⁺ and NO₃⁻ are soluble.",
+         "A precipitate forms when two ions make an insoluble compound: Ag⁺ + Cl⁻ → AgCl(s).",
+         "Oxidation is loss of electrons (oxidation number rises); reduction is gain.",
+         "The oxidizing agent is the species that gets reduced."],
+        "Pb(NO₃)₂(aq) + 2KI(aq): the net ionic equation is Pb²⁺ + 2I⁻ → PbI₂(s); K⁺ and NO₃⁻ are spectators."),
+    "mechanisms_energy": card(
+        "Reaction Mechanisms & Energy Profiles",
+        "Most reactions happen in a series of elementary steps. The slowest step sets the overall rate, and its "
+        "reactants give the rate law.",
+        ["Intermediate: made in one step, used up in a later one.",
+         "Catalyst: used in an early step, regenerated later; it lowers the activation energy.",
+         "Activation energy = energy of the transition state − energy of the reactants.",
+         "ΔH = energy of the products − energy of the reactants; a catalyst does not change it."],
+        "Step 1 (slow): A + B → C. Step 2 (fast): C + B → D. Rate = k[A][B]; C is an intermediate; overall A + 2B → D."),
+    "calorimetry": card(
+        "Heat, Calorimetry & Phase Changes",
+        "Heat flows from hotter to cooler objects. Warming a substance takes q = mcΔT; changing its phase takes "
+        "q = nΔH with no change in temperature.",
+        ["Heat lost by one object equals heat gained by the other in an insulated container.",
+         "A temperature rise in the calorimeter means the reaction released heat (ΔH < 0).",
+         "During melting or boiling the temperature stays constant.",
+         "Keep units consistent: joules and kilojoules, grams and moles."],
+        "Melting 2.0 mol of ice takes (2.0)(6.0) = 12 kJ; warming the 36 g of water by 10°C takes (36)(4.2)(10) = 1.5 kJ more."),
+    "equilibrium_shifts": card(
+        "Le Châtelier's Principle & Solubility",
+        "A system at equilibrium shifts to partly undo a disturbance. For slightly soluble salts, the equilibrium "
+        "between the solid and its ions is described by Ksp.",
+        ["Add a reactant or remove a product: shift toward products.",
+         "Smaller volume favors the side with fewer moles of gas; heating favors the endothermic direction.",
+         "A common ion lowers solubility; acid raises the solubility of salts whose anions are bases (OH⁻, CO₃²⁻, F⁻).",
+         "Only temperature changes K itself."],
+        "AgCl in 0.10 M NaCl: s = Ksp/[Cl⁻] = (1.8 × 10⁻¹⁰)/0.10 = 1.8 × 10⁻⁹ M, far less than in pure water."),
+    "buffers_titrations": card(
+        "Buffers, Titrations & Salt Solutions",
+        "A buffer holds a weak acid and its conjugate base in comparable amounts, so it resists changes in pH. A "
+        "titration finds an unknown concentration by reacting it completely with a known one.",
+        ["pH = pKa + log([base]/[acid]); pH = pKa when the two are equal.",
+         "At the equivalence point, moles of acid = moles of base.",
+         "Weak acid with strong base: equivalence point above pH 7; halfway there, pH = pKa.",
+         "Salts: the conjugate of a weak acid makes a solution basic; the conjugate of a weak base makes it acidic."],
+        "NH₄Cl solution is acidic (NH₄⁺ donates a proton); NaF solution is basic (F⁻ accepts one); NaCl is neutral."),
+    "electrochemistry": card(
+        "Electrochemistry",
+        "A galvanic cell turns a favorable redox reaction into electrical work; an electrolytic cell uses electrical "
+        "work to drive an unfavorable one. In both, oxidation happens at the anode and reduction at the cathode.",
+        ["E°cell = E°(cathode) − E°(anode), using standard reduction potentials.",
+         "Electrons flow through the wire from anode to cathode; ions move through the salt bridge.",
+         "ΔG° = −nFE°: a positive cell potential means a favorable reaction.",
+         "Electrolysis: moles of electrons = current × time ÷ 96,500 C/mol."],
+        "Zn | Cu cell: E° = 0.34 − (−0.76) = 1.10 V. Zinc is the anode and is oxidized."),
 }
 
 for _old, (_new, _title, _keep) in {
@@ -1090,6 +1171,15 @@ for _old, (_new, _title) in {
     "rotational_energy_momentum": ("angular_momentum_orbits", "Angular Momentum & Orbits"),
     "oscillations": ("shm_period", "Periods of Springs & Pendulums"),
     "fluids": ("pressure_buoyancy", "Pressure & Buoyancy"),
+    "atomic_structure": ("moles_formulas", "Moles, Isotopes & Formulas"),
+    "bonding_structure": ("lewis_vsepr", "Lewis Structures, Resonance & VSEPR"),
+    "gases_solutions": ("gases", "Gases & Kinetic Molecular Theory"),
+    "chemical_reactions": ("stoichiometry", "Stoichiometry, Balancing & Yield"),
+    "kinetics": ("rate_laws", "Rate Laws & Half-Life"),
+    "thermochemistry": ("enthalpy", "Enthalpy of Reaction"),
+    "chemical_equilibrium": ("equilibrium_constants", "Equilibrium Constants & Q"),
+    "acids_bases": ("ph_weak_acids", "pH, Strong & Weak Acids"),
+    "thermodynamics_electrochemistry": ("entropy_free_energy", "Entropy & Free Energy"),
 }.items():
     _card = TEACHING_AP.pop(_old)
     _card["title"] = _card["screens"][0]["title"] = _title

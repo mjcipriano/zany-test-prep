@@ -2236,15 +2236,532 @@ _TE_CONCEPTS = {
 te_concepts = authored("te_concepts", "electrochemistry_concepts", _TE_CONCEPTS, tags=["electrochemistry", "concept"])
 
 
+# --------------------------------------------------------------------------- further topic families
+
+_SUBD = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+CATIONS = [("sodium", "Na", 1), ("magnesium", "Mg", 2), ("aluminum", "Al", 3), ("calcium", "Ca", 2), ("potassium", "K", 1),
+           ("lithium", "Li", 1), ("barium", "Ba", 2)]
+ANIONS = [("chlorine", "chloride", "Cl", 1), ("oxygen", "oxide", "O", 2), ("nitrogen", "nitride", "N", 3),
+          ("sulfur", "sulfide", "S", 2), ("bromine", "bromide", "Br", 1), ("fluorine", "fluoride", "F", 1)]
+POLYATOMIC = [("calcium nitrate", "Ca(NO₃)₂", ["CaNO₃", "Ca₂NO₃", "Ca(NO₃)₃"]), ("aluminum sulfate", "Al₂(SO₄)₃", ["AlSO₄", "Al₃(SO₄)₂", "Al(SO₄)₃"]),
+              ("sodium carbonate", "Na₂CO₃", ["NaCO₃", "Na(CO₃)₂", "Na₃CO₃"]), ("ammonium sulfate", "(NH₄)₂SO₄", ["NH₄SO₄", "NH₄(SO₄)₂", "(NH₄)₃SO₄"]),
+              ("magnesium hydroxide", "Mg(OH)₂", ["MgOH", "Mg₂OH", "MgOH₂"]), ("potassium phosphate", "K₃PO₄", ["KPO₄", "K(PO₄)₃", "K₂PO₄"]),
+              ("calcium phosphate", "Ca₃(PO₄)₂", ["CaPO₄", "Ca₂(PO₄)₃", "Ca₃PO₄"]), ("aluminum hydroxide", "Al(OH)₃", ["AlOH", "Al₃OH", "AlOH₃"]),
+              ("ammonium phosphate", "(NH₄)₃PO₄", ["NH₄PO₄", "NH₄(PO₄)₃", "(NH₄)₂PO₄"]), ("barium nitrate", "Ba(NO₃)₂", ["BaNO₃", "Ba₂NO₃", "Ba(NO₃)₃"]),
+              ("sodium sulfate", "Na₂SO₄", ["NaSO₄", "Na(SO₄)₂", "Na₃SO₄"]), ("magnesium nitrate", "Mg(NO₃)₂", ["MgNO₃", "Mg₂NO₃", "Mg(NO₃)₃"])]
+
+
+def _binary(m_sym, mc, x_sym, xc):
+    from math import gcd
+    g = gcd(mc, xc)
+    a, b = xc // g, mc // g
+    return m_sym + (str(a).translate(_SUBD) if a > 1 else "") + x_sym + (str(b).translate(_SUBD) if b > 1 else "")
+
+
+def at_ions(rng, d):
+    """Ion charges and formulas of ionic compounds."""
+    if d == "easy":
+        if rng.random() < 0.5:
+            name, sym, c = rng.choice(CATIONS)
+            right = f"{c}+"
+            why = f"{name.capitalize()} loses its {c} valence electron{'s' if c > 1 else ''} to reach a noble-gas configuration."
+        else:
+            name, _, sym, c = rng.choice(ANIONS)
+            right = f"{c}−"
+            why = f"{name.capitalize()} gains {c} electron{'s' if c > 1 else ''} to complete its outer shell."
+        return text(rng, f"What is the charge of the ion that {name} most commonly forms?", right,
+                    [(o, "Count the electrons the atom must lose or gain to reach a noble-gas configuration.")
+                     for o in ("1+", "2+", "3+", "1−", "2−", "3−") if o != right and o[0] in (right[0], str(4 - int(right[0])), "1", "2")][:4],
+                    sub="ion_charges", tags=["atoms", "ions"], why=why)
+    if d == "medium":
+        (mn, ms, mc), (_, xn, xs, xc) = rng.choice(CATIONS), rng.choice(ANIONS)
+        right = _binary(ms, mc, xs, xc)
+        wrong = [w for w in {ms + xs, _binary(ms, xc, xs, mc), ms + "₂" + xs, ms + xs + "₂", ms + "₂" + xs + "₃", ms + "₃" + xs + "₂", ms + xs + "₃"} if w != right]
+        rng.shuffle(wrong)
+        return text(rng, f"What is the formula of {mn} {xn}?", right,
+                    [(w, "The total positive charge must balance the total negative charge.") for w in wrong[:4]],
+                    sub="ionic_formulas", tags=["atoms", "ions", "formulas"],
+                    why=f"{ms} forms a {mc}+ ion and {xs} forms a {xc}− ion. The charges balance in {right}.")
+    name, right, wrong = rng.choice(POLYATOMIC)
+    return text(rng, f"What is the formula of {name}?", right,
+                [(w, "Balance the charges, and put parentheses around a polyatomic ion that appears more than once.") for w in wrong],
+                sub="ionic_formulas", tags=["atoms", "ions", "polyatomic"],
+                why=f"The charges of the two ions balance in {right}.")
+
+
+RESONANCE = [("NO₃⁻", 3, "4/3", "N–O"), ("O₃", 2, "3/2", "O–O"), ("CO₃²⁻", 3, "4/3", "C–O"), ("SO₂", 2, "3/2", "S–O"),
+             ("benzene, C₆H₆", 2, "3/2", "C–C"), ("NO₂⁻", 2, "3/2", "N–O"), ("the formate ion, HCO₂⁻", 2, "3/2", "C–O"),
+             ("SO₃", 3, "4/3", "S–O")]
+NO_RESONANCE = ["H₂O", "CH₄", "NH₃", "HCN", "CCl₄", "N₂", "C₂H₆", "H₂S", "PCl₃", "CH₃OH"]
+
+
+def bs_resonance(rng, d):
+    """Resonance and average bond order."""
+    sp, n, order, bond = rng.choice(RESONANCE)
+    if d == "easy":
+        return text(rng, "For which species must more than one equivalent Lewis structure be drawn (resonance)?", sp.split(", ")[-1],
+                    [(w, "A single Lewis structure with only single bonds, or one fixed multiple bond, describes this species.") for w in rng.sample(NO_RESONANCE, 4)],
+                    sub="resonance", tags=["lewis", "resonance"],
+                    why=f"In {sp} a double bond can be drawn in {n} equivalent positions, so the real structure is an "
+                        f"average of {n} resonance structures.")
+    if d == "medium":
+        return count(rng, f"Using structures that satisfy the octet rule, how many equivalent resonance structures "
+                          f"can be drawn for {sp}?", n,
+                     [(1, "The double bond can be placed in more than one equivalent position."), (n + 1, "Count the equivalent positions for the double bond."),
+                      (n + 2, "Count the equivalent positions for the double bond.")],
+                     sub="resonance", tags=["lewis", "resonance"],
+                     why=f"The double bond can occupy {n} equivalent positions, giving {n} resonance structures.")
+    return text(rng, f"In {sp}, all the {bond} bonds are the same length. What is the average {bond} bond order?", order,
+                [(o, "Divide the total number of bonding pairs between these atoms by the number of bond positions.")
+                 for o in ("1", "2", "4/3", "3/2", "5/3") if o != order],
+                sub="resonance", tags=["lewis", "resonance", "bond_order"],
+                why=f"Averaging the {n} resonance structures gives each {bond} bond an order of {order}: between a "
+                    f"single and a double bond.")
+
+
+_BS_CONCEPTS = {
+    "easy": [
+        Item("Why are metals good conductors of electricity?", "Their valence electrons are delocalized and free to move",
+             [("Their ions are free to move through the solid", "In a solid metal the ions stay in place; the electrons move."),
+              ("They contain polar covalent bonds", "Metallic bonding is not covalent."),
+              ("Their atoms are far apart", "Metal atoms are closely packed.")],
+             "A 'sea' of delocalized valence electrons carries charge through the metal."),
+        Item("Why does solid sodium chloride not conduct electricity, although molten sodium chloride does?",
+             "In the solid the ions are fixed in place; in the liquid they can move",
+             [("The solid contains no ions", "The ions are present but locked in the lattice."),
+              ("Melting creates free electrons", "Conduction in molten salts is by moving ions."),
+              ("The solid is a molecular compound", "Sodium chloride is ionic.")],
+             "Charge carriers must be mobile; the ions become mobile only when the lattice breaks down."),
+        Item("Why can metals be hammered into sheets without shattering?",
+             "Layers of atoms can slide past one another while the electron sea still holds them together",
+             [("Their ionic bonds reform instantly", "Metals are not ionic."),
+              ("Their molecules are small", "Metals are not made of molecules."),
+              ("They have weak bonds", "Metallic bonds are strong but not directional.")],
+             "Metallic bonding is non-directional, so shifting the atoms does not break it."),
+        Item("Why are ionic crystals brittle?",
+             "Shifting a layer brings ions of like charge together, and they repel",
+             [("Their bonds are weak", "Ionic attractions are strong."),
+              ("They contain delocalized electrons", "That describes metals."),
+              ("Their molecules are held by dispersion forces", "Ionic solids are not molecular.")],
+             "A small displacement lines up like charges, and the repulsion splits the crystal."),
+    ],
+    "medium": [
+        Item("A graph shows the potential energy of two hydrogen atoms against the distance between their nuclei. "
+             "What does the distance at the minimum of the curve represent?", "The bond length",
+             [("The bond energy", "The bond energy is the depth of the minimum, not its position."),
+              ("The distance at which the atoms stop interacting", "That is at very large separations, where the energy levels off."),
+              ("The radius of one atom", "It is the distance between the two nuclei.")],
+             "The atoms are most stable at the separation where the potential energy is lowest: the bond length."),
+        Item("On a graph of potential energy against internuclear distance, molecule X has a deeper minimum than "
+             "molecule Y. What does this show?", "The bond in X is stronger",
+             [("The bond in X is longer", "Length is read from the position of the minimum, not its depth."),
+              ("The bond in X is weaker", "A deeper well means more energy is needed to separate the atoms."),
+              ("X has more electrons", "The curve does not show that.")],
+             "The depth of the well is the energy needed to break the bond."),
+        Item("Brass is made by replacing some copper atoms with zinc atoms of similar size. What kind of alloy is it?",
+             "A substitutional alloy", [("An interstitial alloy", "That needs much smaller atoms that fit into the gaps."),
+                                        ("An ionic compound", "Both elements are metals."),
+                                        ("A molecular solid", "Alloys are metallic.")],
+             "Atoms of similar radius take the place of host atoms in the lattice."),
+        Item("Graphite conducts electricity but diamond does not. Why?",
+             "Each carbon in graphite bonds to three others, leaving delocalized electrons within the layers",
+             [("Graphite is a metal", "Graphite is a form of carbon, a nonmetal."),
+              ("Diamond contains ions", "Diamond is a covalent network of carbon atoms."),
+              ("Graphite has weaker covalent bonds", "The bonds within graphite's layers are very strong.")],
+             "In diamond all four valence electrons are in localized bonds; in graphite one per atom is delocalized."),
+    ],
+    "hard": [
+        Item("The C–Cl bond is longer than the C–F bond. Which statement explains this?",
+             "Chlorine has a larger atomic radius than fluorine",
+             [("Chlorine is more electronegative than fluorine", "Fluorine is the more electronegative."),
+              ("The C–Cl bond is a double bond", "Both are single bonds."),
+              ("Fluorine has more electron shells", "Chlorine has more shells.")],
+             "Bond length grows with the sizes of the bonded atoms."),
+        Item("Steel is harder than pure iron. What explains this?",
+             "Small carbon atoms in the gaps between iron atoms make it harder for layers to slide",
+             [("Carbon atoms replace iron atoms one for one", "Carbon is much smaller, so it fits between the iron atoms."),
+              ("Carbon forms ionic bonds with iron", "The bonding remains metallic."),
+              ("Carbon removes the delocalized electrons", "Steel still conducts electricity.")],
+             "Steel is an interstitial alloy: the small atoms distort the lattice and block slipping."),
+        Item("Silicon dioxide melts at about 1,700°C, but carbon dioxide sublimes at −78°C. Why?",
+             "SiO₂ is a covalent network solid; CO₂ consists of separate molecules",
+             [("The Si–O bond is ionic", "Si–O bonds are polar covalent."),
+              ("CO₂ molecules are larger", "The difference is in the type of solid."),
+              ("SiO₂ has stronger London dispersion forces", "Melting SiO₂ requires breaking covalent bonds.")],
+             "Breaking covalent bonds throughout a network takes far more energy than separating molecules."),
+        Item("As two atoms are pushed closer together than their bond length, the potential energy rises steeply. Why?",
+             "Repulsion between the nuclei, and between the electron clouds, dominates",
+             [("The attraction between the nuclei increases", "Nuclei repel each other."),
+              ("The electrons leave the molecule", "The electrons remain."),
+              ("The bond becomes ionic", "The type of bond does not change.")],
+             "At short range the repulsions outweigh the attractions, raising the energy."),
+    ],
+}
+bs_concepts = authored("bs_concepts", "bonding_properties", _BS_CONCEPTS, tags=["bonding", "concept"])
+
+
+SOLUTES = [("NaCl", "ionic"), ("KNO₃", "ionic"), ("CH₃OH", "polar"), ("NH₃", "polar"), ("C₂H₅OH", "polar"), ("I₂", "nonpolar"),
+           ("C₆H₁₄", "nonpolar"), ("CCl₄", "nonpolar"), ("C₈H₁₈", "nonpolar"), ("Br₂", "nonpolar"), ("glucose, C₆H₁₂O₆", "polar"),
+           ("MgCl₂", "ionic"), ("HCl", "polar"), ("C₆H₆", "nonpolar"), ("CH₃COOH", "polar")]
+
+
+def gs_solubility(rng, d):
+    """Predicting solubility from intermolecular forces."""
+    likes_water = [s for s, k in SOLUTES if k != "nonpolar"]
+    nonpolar = [s for s, k in SOLUTES if k == "nonpolar"]
+    if d == "easy":
+        right = rng.choice(likes_water)
+        return text(rng, "Which substance is most soluble in water?", right,
+                    [(w, "Nonpolar substances attract water molecules only weakly.") for w in rng.sample(nonpolar, 3)],
+                    sub="solubility", tags=["solutions", "imf"],
+                    why=f"{right} is ionic or polar, so it forms strong attractions with polar water molecules.")
+    if d == "medium":
+        right = rng.choice(nonpolar)
+        return text(rng, "Which substance is most soluble in hexane, C₆H₁₄, a nonpolar solvent?", right,
+                    [(w, "Ionic and strongly polar substances attract each other far more than they attract hexane.") for w in rng.sample([s for s in likes_water], 3)],
+                    sub="solubility", tags=["solutions", "imf"],
+                    why=f"{right} is nonpolar, so London dispersion forces with hexane replace similar forces in the pure substances.")
+    solute, kind = rng.choice([s for s in SOLUTES if s[0] not in ("C₆H₁₄",)])
+    if kind == "nonpolar":
+        return text(rng, f"Why is {solute} much more soluble in hexane than in water?",
+                    f"{solute} is nonpolar and cannot replace the strong hydrogen bonds between water molecules",
+                    [(f"{solute} reacts chemically with water", "Dissolving here is a physical process."),
+                     (f"{solute} forms hydrogen bonds with hexane", "Hexane has no O–H, N–H or F–H bonds."),
+                     ("Hexane molecules are smaller than water molecules", "Hexane molecules are larger; polarity is what matters.")],
+                    sub="solubility", tags=["solutions", "imf"],
+                    why="Dissolving in water would break strong water–water hydrogen bonds and replace them with weak "
+                        "dispersion forces; in hexane, similar dispersion forces replace one another.")
+    force = "ion–dipole attractions" if kind == "ionic" else "hydrogen bonds or dipole–dipole attractions"
+    return text(rng, f"Why is {solute} much more soluble in water than in hexane?",
+                f"It forms strong {force} with water but only weak dispersion forces with hexane",
+                [("Water molecules are smaller than hexane molecules", "Polarity, not size, decides this."),
+                 (f"{solute} is nonpolar, like water", "Water is polar."),
+                 ("Hexane reacts with it to form a precipitate", "No reaction is involved.")],
+                sub="solubility", tags=["solutions", "imf"],
+                why=f"The {force} with water compensate for separating the solute particles; hexane offers nothing comparable.")
+
+
+def rx_yield(rng, d):
+    """Theoretical, actual and percent yield."""
+    if d == "easy":
+        theo, pct = rng.choice([20, 25, 40, 50, 80, 120]), rng.choice([50, 60, 75, 80, 90])
+        return q(rng, f"A reaction has a theoretical yield of {theo} g, but only {dec(theo * pct / 100)} g of product is "
+                      f"collected. What is the percent yield?", pct, "%",
+                 [(100 - pct, "Percent yield is actual ÷ theoretical, not the shortfall."), (round(10000 / pct, 1), "Divide the actual yield by the theoretical yield."),
+                  (theo * pct / 100 if theo * pct / 100 != pct else pct / 2, "Divide by the theoretical yield and multiply by 100.")],
+                 sub="percent_yield", tags=["reactions", "yield"],
+                 why=f"Percent yield = actual/theoretical × 100 = {dec(theo * pct / 100)}/{theo} × 100 = {pct}%.")
+    eq, reacts, prods = rng.choice(STOICH)
+    (a, ca, _), (b, cb, _) = rng.choice(reacts), rng.choice(prods)
+    t, pct = rng.choice([1, 2, 4, 5]), rng.choice([50, 60, 75, 80])
+    if d == "medium":
+        return q(rng, f"For the reaction {eq}, {dec(ca * t)} mol of {a} reacts and {dec(cb * t * pct / 100)} mol of {b} is "
+                      f"collected. What is the percent yield of {b}?", pct, "%",
+                 [(100 - pct, "Divide the actual amount by the theoretical amount."), (round(100 * cb * t * pct / 100 / (ca * t), 1) if ca != cb else pct / 2, "Find the theoretical yield with the mole ratio first."),
+                  (100, "Less product was collected than the equation predicts.")],
+                 sub="percent_yield", tags=["reactions", "yield", "stoichiometry"],
+                 why=f"Theoretical yield = {dec(ca * t)} × {cb}/{ca} = {dec(cb * t)} mol. Percent yield = "
+                     f"{dec(cb * t * pct / 100)}/{dec(cb * t)} × 100 = {pct}%.")
+    want = cb * t * pct / 100
+    return q(rng, f"For the reaction {eq}, the yield of {b} is known to be {pct}%. How many moles of {a} are needed to "
+                  f"collect {dec(want)} mol of {b}?", ca * t, "mol",
+             [(want * ca / cb, "That ignores the yield: more reactant is needed because some product is lost."),
+              (ca * t * pct / 100, "A yield below 100% means more reactant, not less."), (cb * t, "Convert to the reactant with the mole ratio.")],
+             sub="percent_yield", tags=["reactions", "yield", "stoichiometry"],
+             why=f"Theoretical yield needed = {dec(want)}/{pct / 100:g} = {dec(cb * t)} mol of {b}, which requires "
+                 f"{dec(cb * t)} × {ca}/{cb} = {dec(ca * t)} mol of {a}.")
+
+
+# (solutions mixed, precipitate, the soluble product)
+PRECIP = [("AgNO₃ and NaCl", "AgCl", "NaNO₃"), ("BaCl₂ and Na₂SO₄", "BaSO₄", "NaCl"), ("Pb(NO₃)₂ and KI", "PbI₂", "KNO₃"),
+          ("CaCl₂ and Na₂CO₃", "CaCO₃", "NaCl"), ("FeCl₃ and NaOH", "Fe(OH)₃", "NaCl"), ("Cu(NO₃)₂ and NaOH", "Cu(OH)₂", "NaNO₃"),
+          ("AgNO₃ and K₂CrO₄", "Ag₂CrO₄", "KNO₃"), ("MgSO₄ and NaOH", "Mg(OH)₂", "Na₂SO₄"), ("Pb(NO₃)₂ and Na₂SO₄", "PbSO₄", "NaNO₃"),
+          ("AgNO₃ and KBr", "AgBr", "KNO₃"), ("BaCl₂ and K₂CO₃", "BaCO₃", "KCl")]
+NO_PRECIP = ["NaCl and KNO₃", "NH₄Cl and NaNO₃", "KBr and NaNO₃", "LiCl and K₂SO₄", "NaOH and KCl", "HCl and NaNO₃",
+             "KNO₃ and NH₄Br", "Na₂SO₄ and KCl"]
+
+
+def rx_precipitate(rng, d):
+    """Predicting precipitates."""
+    if d == "hard":
+        mix, solid, _ = rng.choice(PRECIP)
+        return text(rng, "Which pair of aqueous solutions forms a precipitate when mixed?", mix,
+                    [(w, "All the possible products of this pair are soluble.") for w in rng.sample(NO_PRECIP, 3)],
+                    sub="precipitation", tags=["reactions", "precipitation"],
+                    why=f"{mix} give insoluble {solid}. Compounds of Na⁺, K⁺, NH₄⁺ and NO₃⁻ are soluble.")
+    if d == "medium" and rng.random() < 0.3:
+        mix = rng.choice(NO_PRECIP)
+        others = rng.sample([p[1] for p in PRECIP], 3)
+        return text(rng, f"Which precipitate, if any, forms when aqueous solutions of {mix} are mixed?", "No precipitate forms",
+                    [(o, "Check whether that compound's ions are even present, and whether the possible products are soluble.") for o in others],
+                    sub="precipitation", tags=["reactions", "precipitation"],
+                    why="Every combination of these ions is soluble (compounds of Na⁺, K⁺, NH₄⁺ and NO₃⁻ dissolve), so the ions stay in solution.")
+    mix, solid, soluble = rng.choice(PRECIP)
+    other = rng.choice([p[1] for p in PRECIP if p[1] != solid])
+    return text(rng, f"Which precipitate, if any, forms when aqueous solutions of {mix} are mixed?", solid,
+                [(soluble, "That product is soluble, so its ions stay in solution."), ("No precipitate forms", "One of the possible products is insoluble."),
+                 (other, "That compound's ions are not all present in this mixture.")],
+                sub="precipitation", tags=["reactions", "precipitation"],
+                why=f"Swapping partners gives {solid} and {soluble}. {soluble} is soluble; {solid} is not, so it precipitates.")
+
+
+MECH_NAMES = [("A", "B", "C", "D", "E"), ("X", "Y", "Z", "W", "V"), ("NO₂", "F₂", "NO₂F", "F", "—"), ("M", "N", "Q", "R", "T")]
+
+
+def ki_mechanism(rng, d):
+    """Reading a two-step mechanism."""
+    a, b, c, dd, e = rng.choice([n for n in MECH_NAMES if n[4] != "—"])
+    pattern = rng.choice([1, 2, 3])
+    if pattern == 1:
+        steps = (f"Step 1 (slow): {a} + {b} → {c}", f"Step 2 (fast): {c} + {b} → {dd}")
+        overall, rate, inter = f"{a} + 2{b} → {dd}", f"rate = k[{a}][{b}]", c
+        wrong_rates = [f"rate = k[{a}][{b}]²", f"rate = k[{c}][{b}]", f"rate = k[{a}]"]
+        wrong_overall = [f"{a} + {b} → {dd}", f"{a} + {b} → {c}", f"{c} + {b} → {dd}"]
+    elif pattern == 2:
+        steps = (f"Step 1 (slow): 2{a} → {c}", f"Step 2 (fast): {c} + {b} → {dd}")
+        overall, rate, inter = f"2{a} + {b} → {dd}", f"rate = k[{a}]²", c
+        wrong_rates = [f"rate = k[{a}]²[{b}]", f"rate = k[{c}][{b}]", f"rate = k[{a}]"]
+        wrong_overall = [f"{a} + {b} → {dd}", f"2{a} → {c}", f"2{a} + {b} → {c} + {dd}"]
+    else:
+        steps = (f"Step 1 (slow): {a} → {c} + {dd}", f"Step 2 (fast): {c} + {b} → {e}")
+        overall, rate, inter = f"{a} + {b} → {dd} + {e}", f"rate = k[{a}]", c
+        wrong_rates = [f"rate = k[{a}][{b}]", f"rate = k[{c}][{b}]", f"rate = k[{a}]²"]
+        wrong_overall = [f"{a} → {c} + {dd}", f"{a} + {b} → {e}", f"{a} + {b} + {c} → {dd} + {e}"]
+    mech = f"A reaction is proposed to occur by this mechanism. {steps[0]}. {steps[1]}. "
+    if d == "easy":
+        others = [x for x in (a, b, dd, e if pattern == 3 else a) if x != inter]
+        return text(rng, mech + "Which species is a reaction intermediate?", inter,
+                    [(o, "An intermediate is produced in one step and consumed in a later one.") for o in dict.fromkeys(others)]
+                    + [("There is no intermediate", "One species is formed and then used up.")],
+                    sub="mechanisms", tags=["kinetics", "mechanism"],
+                    why=f"{inter} is formed in step 1 and consumed in step 2, so it does not appear in the overall equation.")
+    if d == "medium":
+        return text(rng, mech + "Which rate law is consistent with this mechanism?", rate,
+                    [(w, "The rate law comes from the reactants of the slow step, each raised to its coefficient there.") for w in wrong_rates],
+                    sub="mechanisms", tags=["kinetics", "mechanism", "rate_law"],
+                    why=f"The slow step sets the rate, and for an elementary step the orders equal its coefficients: {rate}.")
+    return text(rng, mech + "What is the overall balanced equation for the reaction?", overall,
+                [(w, "Add the steps and cancel any species that appears on both sides.") for w in wrong_overall],
+                sub="mechanisms", tags=["kinetics", "mechanism"],
+                why=f"Adding the two steps and cancelling the intermediate {inter} gives {overall}.")
+
+
+PHASES = [("water", "H₂O", 18, 6.0, 41), ("ethanol", "C₂H₅OH", 46, 5.0, 39), ("benzene", "C₆H₆", 78, 10, 31), ("ammonia", "NH₃", 17, 5.7, 23)]
+
+
+def th_phase(rng, d):
+    """Heat involved in phase changes."""
+    name, formula, mm, fus, vap = rng.choice(PHASES)
+    n = rng.choice([0.5, 1.5, 2, 2.5, 3, 4])
+    melting = rng.random() < 0.5
+    dh, word, label = (fus, "melt", "fusion") if melting else (vap, "vaporize", "vaporization")
+    if d == "easy":
+        return q(rng, f"How much heat is needed to {word} {n} mol of {name} at its {'melting' if melting else 'boiling'} "
+                      f"point? (Molar heat of {label} = {dh} kJ/mol)", n * dh, "kJ",
+                 [(dh, "That is the heat for one mole."), (dh / n, "Multiply the moles by the molar heat."),
+                  (n * (vap if melting else fus), "Use the heat of " + label + ", not the other phase change.")],
+                 sub="phase_changes", tags=["thermochemistry", "phase_change"],
+                 why=f"q = nΔH = ({n})({dh}) = {dec(n * dh)} kJ. The temperature does not change during the phase change.")
+    if d == "medium":
+        return q(rng, f"How much heat is needed to {word} {dec(n * mm)} g of {name}, {formula}, at its "
+                      f"{'melting' if melting else 'boiling'} point? (Molar mass = {mm} g/mol; molar heat of {label} = "
+                      f"{dh} kJ/mol)", n * dh, "kJ",
+                 [(n * mm * dh, "Convert grams to moles first."), (dh, "That is the heat for one mole."),
+                  (n * mm / dh, "q = moles × molar heat.")],
+                 sub="phase_changes", tags=["thermochemistry", "phase_change"],
+                 why=f"n = {dec(n * mm)}/{mm} = {dec(n)} mol, so q = ({dec(n)})({dh}) = {dec(n * dh)} kJ.")
+    mass, t0 = rng.choice([18, 36, 90]), rng.choice([20, 40, 50, 60, 80])
+    warm = mass * 4.2 * (100 - t0) / 1000
+    boil = mass / 18 * 41
+    return q(rng, f"How much heat is needed to warm {mass} g of water from {t0}°C to 100°C and then vaporize all of it? "
+                  f"(Specific heat of water = 4.2 J/(g·°C); molar mass = 18 g/mol; molar heat of vaporization = "
+                  f"41 kJ/mol)", warm + boil, "kJ",
+             [(boil, "Include the heat needed to warm the water to its boiling point."), (warm, "Include the heat needed to vaporize the water."),
+              (warm * 1000 + boil, "Convert the warming step from joules to kilojoules before adding.")],
+             sub="phase_changes", tags=["thermochemistry", "phase_change", "heating_curve"],
+             why=f"Warming: ({mass})(4.2)({100 - t0}) = {dec(warm * 1000)} J = {dec(warm, 3)} kJ. Vaporizing: "
+                 f"({dec(mass / 18)} mol)(41) = {dec(boil)} kJ. Total ≈ {dec(warm + boil, 1)} kJ.")
+
+
+def eq_magnitude(rng, d):
+    """Interpreting and computing equilibrium constants."""
+    if d == "easy":
+        n = rng.choice([-30, -18, -12, -9, -6, 5, 8, 10, 15, 25])
+        mant = rng.choice([1.2, 2.5, 4.0, 6.3])
+        right = ("Products are strongly favored at equilibrium" if n > 0 else "Reactants are strongly favored at equilibrium")
+        return text(rng, f"For a certain reaction, K = {sci(mant, n)}. Which statement describes the equilibrium mixture?",
+                    right,
+                    [("Reactants are strongly favored at equilibrium" if n > 0 else "Products are strongly favored at equilibrium", "K is products over reactants: a large K means mostly products."),
+                     ("Reactants and products are present in equal amounts", "That would need K near 1 (and suitable stoichiometry)."),
+                     ("The reaction is very fast", "K says nothing about rate.")],
+                    sub="k_magnitude", tags=["equilibrium", "k_magnitude"],
+                    why=f"K is {'much greater' if n > 0 else 'much less'} than 1, so the equilibrium lies far toward the "
+                        f"{'products' if n > 0 else 'reactants'}.")
+    if d == "medium":
+        vol = rng.choice([2, 0.5, 4])
+        ca, cb = rng.choice([(0.2, 0.4), (0.1, 0.2), (0.5, 1), (0.25, 0.5), (0.4, 0.2), (1, 2), (0.9, 0.6)])
+        k = round(cb * cb / ca, 4)
+        return q(rng, f"At equilibrium, a {vol} L flask contains {dec(ca * vol, 3)} mol of A and {dec(cb * vol, 3)} mol of B "
+                      f"for the reaction A(g) ⇌ 2B(g). What is K, in terms of concentrations?", k, "",
+                 [(round((cb * vol) ** 2 / (ca * vol), 4), "Convert moles to concentrations by dividing by the volume."),
+                  (round(cb / ca, 4), "Square [B], because its coefficient is 2."), (round(ca / (cb * cb), 4), "K is products over reactants.")],
+                 sub="k_calculation", tags=["equilibrium", "k_calculation"],
+                 why=f"[A] = {dec(ca, 3)} M and [B] = {dec(cb, 3)} M, so K = ({dec(cb, 3)})²/{dec(ca, 3)} = {dec(k, 4)}.")
+    pa, pb = rng.choice([(0.5, 2), (2, 4), (0.25, 1), (4, 2), (1, 3), (0.5, 0.5), (2, 1), (1.5, 3)])
+    kp = round(pb * pb / pa, 4)
+    return q(rng, f"For the reaction A(g) ⇌ 2B(g), the equilibrium partial pressures are {pa} atm for A and {pb} atm "
+                  f"for B. What is K_p?", kp, "",
+             [(round(pb / pa, 4), "Square the partial pressure of B."), (round(pa / (pb * pb), 4), "K_p is products over reactants."),
+              (round(2 * pb / pa, 4), "The coefficient is an exponent, not a multiplier.")],
+             sub="k_calculation", tags=["equilibrium", "kp"],
+             why=f"K_p = (P_B)²/P_A = ({pb})²/{pa} = {dec(kp, 4)}.")
+
+
+KSP_VALUES = [("AgCl", 1.8, -10), ("AgBr", 5.0, -13), ("AgI", 8.5, -17), ("BaSO₄", 1.1, -10), ("CaCO₃", 3.3, -9),
+              ("PbSO₄", 2.5, -8), ("CuS", 6.0, -37), ("ZnS", 2.0, -25), ("CaSO₄", 4.9, -5)]
+ACID_EFFECT = [("Mg(OH)₂", True, "H⁺ reacts with OH⁻, removing a product of the dissolving equilibrium"),
+               ("CaCO₃", True, "H⁺ reacts with CO₃²⁻, removing a product of the dissolving equilibrium"),
+               ("CaF₂", True, "H⁺ reacts with F⁻, the conjugate base of the weak acid HF"),
+               ("Fe(OH)₃", True, "H⁺ reacts with OH⁻, removing a product of the dissolving equilibrium"),
+               ("AgCl", False, "Cl⁻ is the conjugate base of a strong acid and does not react with H⁺"),
+               ("PbI₂", False, "I⁻ is the conjugate base of a strong acid and does not react with H⁺"),
+               ("AgBr", False, "Br⁻ is the conjugate base of a strong acid and does not react with H⁺"),
+               ("ZnS", True, "H⁺ reacts with S²⁻, removing a product of the dissolving equilibrium"),
+               ("Al(OH)₃", True, "H⁺ reacts with OH⁻, removing a product of the dissolving equilibrium")]
+
+
+def eq_solubility(rng, d):
+    """Comparing solubilities; the effects of pH and common ions."""
+    if d == "easy":
+        salts = rng.sample(KSP_VALUES, 4)
+        stim = table("Solubility-product constants at 25°C", ["Salt", "Ksp"], [[s, sci(a, n)] for s, a, n in salts])
+        most = rng.random() < 0.5
+        best = (max if most else min)(salts, key=lambda s: s[1] * 10.0 ** s[2])
+        return text(rng, f"Each salt in the table dissolves to give one cation and one anion. Which is the "
+                         f"{'most' if most else 'least'} soluble in water?", best[0],
+                    [(s[0], "For salts of the same type, a larger Ksp means a greater solubility.") for s in salts if s is not best],
+                    stim=stim, sub="ksp", tags=["equilibrium", "ksp"], qtype="data_interpretation",
+                    why=f"These salts all have Ksp = s², so solubility rises with Ksp. {best[0]} has the "
+                        f"{'largest' if most else 'smallest'} Ksp.")
+    if d == "medium":
+        salt, up, why = rng.choice(ACID_EFFECT)
+        right = "It increases" if up else "It stays about the same"
+        return text(rng, f"What happens to the solubility of {salt} when a strong acid is added to the solution?", right,
+                    [("It stays about the same" if up else "It increases", "Ask whether the anion reacts with H⁺."),
+                     ("It decreases", "Acid does not add a common ion here."), ("It drops to zero", "Some of the salt always dissolves.")],
+                    sub="solubility_ph", tags=["equilibrium", "ksp", "ph"],
+                    why=f"{why[0].upper() + why[1:]}, so the solubility {'increases' if up else 'is essentially unchanged'}.")
+    a, n, k = rng.choice([1.8, 5.0, 2.0, 4.0, 1.0]), rng.randint(8, 14), rng.choice([1, 2])
+    salt = rng.choice(["AgX", "MX", "CuY"])
+    return text(rng, f"A salt {salt} dissolves to give one cation and one anion, with Ksp = {sci(a, -n)}. What is its "
+                     f"molar solubility in a solution that already contains {dec(10 ** -k, 2)} M of the anion?",
+                f"{sci(a, -n + k)} M",
+                [(f"{sci(a, -n)} M", "Divide Ksp by the concentration of the common ion."), (f"{sci(a, -n - k)} M", "Divide by the common-ion concentration, do not multiply."),
+                 (f"{sci(round(a ** 0.5, 1), -n // 2)} M", "That is the solubility in pure water (roughly); the common ion lowers it.")],
+                sub="common_ion", tags=["equilibrium", "ksp", "common_ion"],
+                why=f"Ksp = s × {dec(10 ** -k, 2)}, so s = {sci(a, -n)}/{dec(10 ** -k, 2)} = {sci(a, -n + k)} M.")
+
+
+# (salt, classification, the ion that reacts with water, its role, the spectator ion)
+SALTS_PH = [("NaCl", "Neutral", None, None, None), ("KNO₃", "Neutral", None, None, None), ("KBr", "Neutral", None, None, None),
+            ("LiClO₄", "Neutral", None, None, None), ("NH₄Cl", "Acidic", "NH₄⁺", "donates a proton to water", "Cl⁻"),
+            ("NH₄NO₃", "Acidic", "NH₄⁺", "donates a proton to water", "NO₃⁻"), ("NH₄Br", "Acidic", "NH₄⁺", "donates a proton to water", "Br⁻"),
+            ("NaF", "Basic", "F⁻", "accepts a proton from water", "Na⁺"), ("CH₃COONa", "Basic", "CH₃COO⁻", "accepts a proton from water", "Na⁺"),
+            ("Na₂CO₃", "Basic", "CO₃²⁻", "accepts a proton from water", "Na⁺"), ("KCN", "Basic", "CN⁻", "accepts a proton from water", "K⁺"),
+            ("NaNO₂", "Basic", "NO₂⁻", "accepts a proton from water", "Na⁺"), ("NaHCO₃", "Basic", "HCO₃⁻", "accepts a proton from water", "Na⁺"),
+            ("AlCl₃", "Acidic", "hydrated Al³⁺", "donates a proton to water", "Cl⁻")]
+
+
+def ab_salts(rng, d):
+    """Acid-base properties of salt solutions."""
+    if d == "easy":
+        salt, kind, ion, role, _ = rng.choice(SALTS_PH)
+        why = ("Both ions come from a strong acid and a strong base, so neither reacts with water." if ion is None
+               else f"The ion {ion} {role}.")
+        return text(rng, f"Is an aqueous solution of {salt} acidic, basic or neutral?", kind,
+                    [(o, "Ask whether either ion is the conjugate of a weak acid or a weak base.") for o in ("Acidic", "Basic", "Neutral") if o != kind]
+                    + [("It cannot be predicted from the formula", "The parent acid and base of the ions settle it.")],
+                    sub="salt_hydrolysis", tags=["acids_bases", "salts"], why=why)
+    if d == "medium":
+        want = rng.choice(["Acidic", "Basic"])
+        right = rng.choice([s for s in SALTS_PH if s[1] == want])
+        wrong = rng.sample([s for s in SALTS_PH if s[1] != want], 3)
+        return text(rng, f"Which salt gives {'an acidic' if want == 'Acidic' else 'a basic'} solution when dissolved in water?", right[0],
+                    [(w[0], f"A solution of this salt is {w[1].lower()}.") for w in wrong],
+                    sub="salt_hydrolysis", tags=["acids_bases", "salts"],
+                    why=f"In {right[0]}, {right[2]} {right[3]}, making the solution {want.lower()}.")
+    salt, kind, ion, role, spec = rng.choice([s for s in SALTS_PH if s[2]])
+    return text(rng, f"A solution of {salt} is {kind.lower()}. Which statement explains this?",
+                f"{ion[0].upper() + ion[1:]} {role}, while {spec} does not react",
+                [(f"{spec} {'donates a proton to' if kind == 'Basic' else 'accepts a proton from'} water, while {ion} does not react", "The spectator ion is the conjugate of a strong acid or base."),
+                 (f"{spec} {role}, while {ion} does not react", "The ion that reacts is the conjugate of a weak acid or weak base."),
+                 ("The salt does not dissociate in water", "Soluble salts dissociate completely.")],
+                sub="salt_hydrolysis", tags=["acids_bases", "salts"],
+                why=f"{ion[0].upper() + ion[1:]} is the conjugate of a weak {'base' if kind == 'Acidic' else 'acid'} "
+                    f"(or a small, highly charged cation), so it {role}. {spec} is a spectator.")
+
+
+def te_gk(rng, d):
+    """Linking free energy, the equilibrium constant and coupled reactions."""
+    if d == "easy":
+        given, right, why = rng.choice([
+            ("K is greater than 1", "ΔG° is negative", "K > 1 means products are favored, which corresponds to ΔG° < 0."),
+            ("K is less than 1", "ΔG° is positive", "K < 1 means reactants are favored, which corresponds to ΔG° > 0."),
+            ("K is equal to 1", "ΔG° is zero", "ln 1 = 0, so ΔG° = −RT ln K = 0."),
+            ("ΔG° is negative", "K is greater than 1", "A negative ΔG° means products are favored at equilibrium."),
+            ("ΔG° is positive", "K is less than 1", "A positive ΔG° means reactants are favored at equilibrium."),
+            ("E°cell is positive", "ΔG° is negative", "ΔG° = −nFE°, so a positive E° gives a negative ΔG°."),
+            ("E°cell is negative", "ΔG° is positive", "ΔG° = −nFE°, so a negative E° gives a positive ΔG°.")])
+        opts = (["ΔG° is negative", "ΔG° is positive", "ΔG° is zero", "ΔG° cannot be determined"] if right.startswith("ΔG")
+                else ["K is greater than 1", "K is less than 1", "K is equal to 1", "K is negative"])
+        return text(rng, f"For a reaction at 25°C, {given}. What must be true?", right,
+                    [(o, "Use ΔG° = −RT ln K = −nFE°.") for o in opts if o != right],
+                    sub="free_energy_k", tags=["thermodynamics", "gibbs", "equilibrium"], why=why)
+    if d == "medium":
+        x, y = rng.randint(2, 30), rng.randint(2, 45)
+        return q(rng, f"Reaction 1 has ΔG° = +{x} kJ/mol and reaction 2 has ΔG° = −{y} kJ/mol. The two are coupled so "
+                      f"that they occur together. What is ΔG° for the overall process?", x - y, "kJ/mol",
+                 [(x + y, "Add the values with their signs."), (y - x if y != x else y, "Keep each sign: (+" + str(x) + ") + (−" + str(y) + ")."),
+                  (-(x + y), "Only reaction 2 has a negative ΔG°.")],
+                 sub="coupled_reactions", tags=["thermodynamics", "gibbs"],
+                 why=f"Free-energy changes add: (+{x}) + (−{y}) = {x - y} kJ/mol, so the coupled process is "
+                     f"{'favorable' if x < y else 'not favorable' if x > y else 'at equilibrium under standard conditions'}.".replace("-", "−"))
+    n = rng.choice([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5])
+    return q(rng, f"A reaction has K = {sci(1, n)} at 298 K. What is ΔG° for the reaction? (At 298 K, RT ln 10 = "
+                  f"5.7 kJ/mol.)", -5.7 * n, "kJ/mol",
+             [(5.7 * n, "ΔG° = −RT ln K: a K above 1 gives a negative ΔG°."), (-5.7, "Multiply by the power of ten."),
+              (-n, "Multiply the exponent by 5.7 kJ/mol.")],
+             sub="free_energy_k", tags=["thermodynamics", "gibbs", "equilibrium"],
+             why=f"ln K = {n} × ln 10, so ΔG° = −RT ln K = −({n})(5.7) = {dec(-5.7 * n, 1)} kJ/mol.".replace("-", "−"))
+
+
 FAMILIES = table_of(
-    ("atomic_structure", [at_moles, at_isotopes, at_formulas, at_config, at_trends]),
-    ("bonding_structure", [bs_bond_type, bs_vsepr, bs_lewis, bs_lattice]),
+    # Unit 1
+    ("moles_formulas", [at_moles, at_isotopes, at_formulas]),
+    ("atomic_structure_trends", [at_config, at_trends, at_ions]),
+    # Unit 2
+    ("bonding_solids", [bs_bond_type, bs_lattice, bs_concepts]),
+    ("lewis_vsepr", [bs_lewis, bs_vsepr, bs_resonance]),
+    # Unit 3
     ("intermolecular_forces", [im_identify, im_boiling, im_rank, im_concepts]),
-    ("gases_solutions", [gs_ideal, gs_partial, gs_molarity, gs_light, gs_concepts]),
-    ("chemical_reactions", [rx_stoich, rx_balance, rx_types, rx_redox]),
-    ("kinetics", [ki_order, ki_half_life, ki_energy, ki_rates, ki_concepts]),
-    ("thermochemistry", [th_heat, th_hess, th_formation, th_bond, th_concepts]),
-    ("chemical_equilibrium", [eq_expression, eq_calc, eq_lechatelier, eq_ksp]),
-    ("acids_bases", [ab_ph, ab_weak, ab_buffer, ab_titration, ab_strength]),
-    ("thermodynamics_electrochemistry", [te_entropy, te_gibbs, te_cell, te_electrolysis, te_concepts]),
+    ("gases", [gs_ideal, gs_partial, gs_concepts]),
+    ("solutions_spectroscopy", [gs_molarity, gs_light, gs_solubility]),
+    # Unit 4
+    ("stoichiometry", [rx_stoich, rx_balance, rx_yield]),
+    ("reaction_types", [rx_types, rx_redox, rx_precipitate]),
+    # Unit 5
+    ("rate_laws", [ki_order, ki_half_life, ki_rates]),
+    ("mechanisms_energy", [ki_energy, ki_mechanism, ki_concepts]),
+    # Unit 6
+    ("calorimetry", [th_heat, th_phase, th_concepts]),
+    ("enthalpy", [th_hess, th_formation, th_bond]),
+    # Unit 7
+    ("equilibrium_constants", [eq_expression, eq_calc, eq_magnitude]),
+    ("equilibrium_shifts", [eq_lechatelier, eq_ksp, eq_solubility]),
+    # Unit 8
+    ("ph_weak_acids", [ab_ph, ab_weak, ab_strength]),
+    ("buffers_titrations", [ab_buffer, ab_titration, ab_salts]),
+    # Unit 9
+    ("entropy_free_energy", [te_entropy, te_gibbs, te_gk]),
+    ("electrochemistry", [te_cell, te_electrolysis, te_concepts]),
 )
