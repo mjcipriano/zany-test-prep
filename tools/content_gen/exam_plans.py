@@ -43,6 +43,10 @@ class SkillSpec:
     source: Optional[str] = None
     tiers: Tuple[Tier, ...] = STD3
     bank_per_tier: Optional[int] = None  # None -> plan default for the kind
+    # Generate this skill from its own seeded RNG (and with table-aware
+    # duplicate detection). Skills added to an existing exam set this so the
+    # rest of that exam's bank stays byte-for-byte identical.
+    isolated: bool = False
 
     @property
     def family_key(self) -> str:
@@ -73,6 +77,12 @@ class ExamPlan:
     # emit the long passage sets (passages_long) into the practice bank, one
     # file per set, each item filed under the reading skill it trains
     long_passage_sets: bool = False
+    # Count a table or figure stimulus as part of an item's identity when
+    # de-duplicating (new exams; see util.item_signature_full).
+    full_signatures: bool = False
+    # De-duplicate on the question stem (prompt + right answer + data), so a
+    # table-driven family cannot repeat a question with new distractors.
+    stem_signatures: bool = False
 
     def option_count_for(self, domain: str) -> int:
         return self.option_count.get(domain, self.default_option_count)
@@ -115,6 +125,9 @@ SKILL_TITLES = {
     "trends_extrapolation": "Trends & Extrapolation",
     "experimental_design": "Experimental Design",
     "conflicting_viewpoints": "Conflicting Viewpoints",
+    # Added to close blueprint gaps (see gaps_gen.py / precalc_gen.py)
+    "nonlinear_equations": "Nonlinear Equations", "statistical_inference": "Inference from Data",
+    "matrices_vectors": "Matrices & Vectors", "trig_functions": "Trig Functions & Triangle Laws",
 }
 
 ACT_TITLE_OVERRIDES = {
@@ -140,6 +153,12 @@ SAT_MATH = [
     SkillSpec("word_problems"), SkillSpec("absolute_value"),
     SkillSpec("exponential"), SkillSpec("two_way_tables"),
     SkillSpec("scatterplots"),
+    # Blueprint gaps, appended with their own RNG so the rest of the bank is
+    # unchanged: nonlinear equations (Advanced Math), inference (Problem-Solving
+    # & Data Analysis) and lines/angles/triangles (Geometry).
+    SkillSpec("nonlinear_equations", isolated=True),
+    SkillSpec("statistical_inference", isolated=True, tiers=MID3),
+    SkillSpec("angles_polygons", isolated=True),
 ]
 
 SAT_RW = [
@@ -204,6 +223,11 @@ ACT_MATH = [
     SkillSpec("statistics"), SkillSpec("probability"), SkillSpec("data_analysis"),
     SkillSpec("two_way_tables"), SkillSpec("scatterplots"),
     SkillSpec("ratios_percentages_units"), SkillSpec("proportions"),
+    # Blueprint gaps (own RNG, see SAT_MATH): rational/radical equations,
+    # matrices and vectors, trig graphs and the laws of sines and cosines.
+    SkillSpec("nonlinear_equations", isolated=True),
+    SkillSpec("matrices_vectors", isolated=True),
+    SkillSpec("trig_functions", isolated=True),
 ]
 
 READ10: Tuple[Tier, ...] = (("easy", 20), ("medium", 20), ("hard", 20))  # ACT: 69 passages, 73 cross-text items
@@ -304,3 +328,8 @@ ACT_PLAN = ExamPlan(
 )
 
 PLANS = {"sat": SAT_PLAN, "act": ACT_PLAN}
+
+# AP courses are described in ap_exams.py (imported last: it needs the classes above).
+from .ap_exams import AP_PLANS  # noqa: E402
+
+PLANS.update(AP_PLANS)

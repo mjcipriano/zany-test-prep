@@ -106,6 +106,16 @@ class ExamScoring {
   ];
 
   /// Piecewise-linear lookup of [x] (0..1) in an ascending anchor [curve].
+  /// Share of multiple-choice questions answered correctly that this app
+  /// treats as the floor for an AP score of 2, 3, 4 and 5. Real cut-offs are
+  /// set per exam and per year on a composite that also includes free
+  /// response; these sit near the middle of published ranges.
+  static const apCutoffs = <double>[0.30, 0.45, 0.60, 0.75];
+
+  /// The AP score (1-5) for an accuracy of [acc].
+  static int apScore(double acc) =>
+      1 + apCutoffs.where((cut) => acc >= cut).length;
+
   static double interpolate(List<(double, int)> curve, double x) {
     if (x <= curve.first.$1) return curve.first.$2.toDouble();
     for (var i = 1; i < curve.length; i++) {
@@ -137,6 +147,8 @@ class ExamScoring {
         return (interpolate(curve, acc) / 10).round() * 10;
       case ScoreScale.act36:
         return interpolate(actCurve, acc).round().clamp(1, 36);
+      case ScoreScale.ap5:
+        return apScore(acc);
       case ScoreScale.percent:
         return (acc * 100).round();
     }
@@ -163,12 +175,14 @@ class ExamScoring {
   int get sectionMin => switch (spec.scale) {
     ScoreScale.sat1600 => 200,
     ScoreScale.act36 => 1,
+    ScoreScale.ap5 => 1,
     ScoreScale.percent => 0,
   };
 
   int get sectionMax => switch (spec.scale) {
     ScoreScale.sat1600 => 800,
     ScoreScale.act36 => 36,
+    ScoreScale.ap5 => 5,
     ScoreScale.percent => 100,
   };
 
@@ -188,6 +202,7 @@ class ExamScoring {
       case ScoreScale.sat1600:
         return values.fold(0, (s, v) => s + v);
       case ScoreScale.act36:
+      case ScoreScale.ap5:
       case ScoreScale.percent:
         return (values.fold(0, (s, v) => s + v) / values.length).round();
     }
@@ -200,6 +215,7 @@ class ExamScoring {
       case ScoreScale.sat1600:
         return sectionMax * (n == 0 ? 1 : n);
       case ScoreScale.act36:
+      case ScoreScale.ap5:
       case ScoreScale.percent:
         return sectionMax;
     }
@@ -209,6 +225,7 @@ class ExamScoring {
   String compositeCaption(List<String> domains) => switch (spec.scale) {
     ScoreScale.sat1600 => 'Out of ${compositeMax(domains)}',
     ScoreScale.act36 => 'On the 1–36 composite scale',
+    ScoreScale.ap5 => 'On the AP 1–5 scale, from multiple choice only',
     ScoreScale.percent => 'Average accuracy across sections',
   };
 

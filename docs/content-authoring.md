@@ -110,11 +110,20 @@ schema conformance). See `content/validators/README.md`.
 
 ## Adding a new exam (AP, PSAT, …)
 
-The model is exam-agnostic and the app already switches between SAT and ACT. To add
-an exam:
+The model is exam-agnostic and the app already switches between the SAT, the ACT and
+six AP courses. **AP courses** are declared in `tools/content_gen/ap_exams.py`: add a
+`Course` (units → topic-level skills in teaching order, the multiple-choice section's
+layout, seed; give every skill at least three families and an id no other exam uses), write its
+question families (`fn(rng, difficulty) -> body`; `ap_core.py` has helpers for numeric
+and text choices, tables, passages and hand-written `Item` pools) in a module that
+`generate_content.load_families` lists, add a teaching card per skill to
+`teaching_ap.py`, then run `python tools/scaffold_exams.py` (writes `exam.yaml` and
+`skills.yaml`), generate, validate and bundle. Set `stems=True` when families draw from
+data tables, so the same question cannot return with different wrong options. To add
+any other exam by hand:
 
 1. Create `content/exams/<id>/` with `exam.yaml` (id, names, `tagline`, `domains`,
-   the `timed_test` module layout, and `scoring` — `sat_1600`, `act_36` or `percent`
+   the `timed_test` module layout, and `scoring` — `sat_1600`, `act_36`, `ap_5` or `percent`
    with optional `composite_domains`) and `skills.yaml` (domains → sections → skills).
    Skill ids shared with an existing exam reuse its generators *and* its mastery.
 2. Add an `ExamPlan` to `tools/content_gen/exam_plans.py` listing its `SkillSpec`s

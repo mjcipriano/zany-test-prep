@@ -15,6 +15,7 @@ class Exam {
     required this.description,
     required this.domains,
     this.tagline = '',
+    this.unitHeadings = false,
     this.contentFingerprint = '',
     this.timedTest = const TimedTestPlan(),
     this.scoring = const ScoringSpec(),
@@ -30,6 +31,10 @@ class Exam {
 
   /// One-line pitch shown in the exam picker (e.g. "Reading, Writing & Math").
   final String tagline;
+
+  /// Whether the skill map's sections are course units to print as headings
+  /// on the home path (`unit_headings` in exam.yaml; AP courses set it).
+  final bool unitHeadings;
 
   /// Short hash of the bundle's content (written by tools/build_bundle.py).
   /// Shown next to [contentVersion] so a device's content can be identified
@@ -67,6 +72,7 @@ class Exam {
       description: (json['description'] as String? ?? '').trim(),
       domains: domains,
       tagline: (json['tagline'] as String? ?? '').trim(),
+      unitHeadings: json['unit_headings'] as bool? ?? false,
       contentFingerprint: (json['content_fingerprint'] as String? ?? '').trim(),
       timedTest: timed is Map
           ? TimedTestPlan.fromJson(
@@ -279,6 +285,9 @@ enum ScoreScale {
   /// ACT: each section 1–36, composite = rounded mean of the composite domains.
   act36,
 
+  /// AP exams: one score from 1 to 5.
+  ap5,
+
   /// Fallback: percent correct per section and overall.
   percent;
 
@@ -288,6 +297,8 @@ enum ScoreScale {
         return ScoreScale.sat1600;
       case 'act_36':
         return ScoreScale.act36;
+      case 'ap_5':
+        return ScoreScale.ap5;
       case 'percent':
         return ScoreScale.percent;
       default:
@@ -322,6 +333,7 @@ class ScoringSpec {
         switch (ScoreScale.parse(json['type']?.toString())) {
           ScoreScale.sat1600 => 'Estimated total score',
           ScoreScale.act36 => 'Estimated composite score',
+          ScoreScale.ap5 => 'Estimated AP score',
           ScoreScale.percent => 'Overall accuracy',
         },
   );

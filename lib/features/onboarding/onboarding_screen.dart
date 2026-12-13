@@ -219,9 +219,9 @@ class _Welcome extends StatelessWidget {
     return _StepScaffold(
       title: 'Welcome to Zany Test Prep',
       body:
-          'Short, game-like lessons that make studying for the SAT or ACT feel '
-          'less like a chore. Earn XP, build streaks, and master one skill at a '
-          'time.',
+          'Short, game-like lessons that make studying for the SAT, the ACT or '
+          'an AP exam feel less like a chore. Earn XP, build streaks, and '
+          'master one skill at a time.',
       accent: scheme.primary,
     );
   }

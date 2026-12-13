@@ -18,6 +18,7 @@ import argparse
 import json
 import random
 import sys
+import zlib
 from pathlib import Path
 
 import yaml
@@ -25,7 +26,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_gen import registry, util, passages, rw_gen  # noqa: E402
 from content_gen.exam_plans import PLANS, ExamPlan, SkillSpec  # noqa: E402
-from content_gen.util import item_signature  # noqa: E402
+from content_gen.util import item_signature, item_signature_full, item_signature_stem  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "exams"
@@ -70,7 +71,8 @@ def load_families() -> dict:
     ):
         table = getattr(mod, "FAMILIES", None)
         tables.append(table if table else _legacy_table(mod, legacy))
-    for name in ("math_act", "rw_act", "science_gen"):
+    for name in ("math_act", "rw_act", "science_gen", "gaps_gen", "calc_gen", "calc_bc", "calc_topics", "precalc_topics",
+                 "precalc_gen", "physics_gen", "chem_gen", "apush_gen"):
         try:
             mod = __import__(f"content_gen.{name}", fromlist=["FAMILIES"])
         except ImportError:
@@ -84,7 +86,8 @@ def load_teaching() -> dict:
     teaching = {k: dict(v) for k, v in TEACHING.items()}
     for name, attr in (("teaching_math_act", "TEACHING_ACT"),
                        ("teaching_rw_act", "TEACHING_ACT"),
-                       ("teaching_science", "TEACHING_SCIENCE")):
+                       ("teaching_science", "TEACHING_SCIENCE"),
+                       ("teaching_ap", "TEACHING_AP")):
         try:
             mod = __import__(f"content_gen.{name}", fromlist=[attr])
         except ImportError:
@@ -124,6 +127,7 @@ class Builder:
         self.reading = {key: passages.build_reading(key, self.rng)
                         for key in ("main_idea", "inference", "evidence", "structure", "wic")}
         self.cross_text = passages.build_cross_text(self.rng)
+        self._skill_rngs = {}
         self.lessons = []
         self.questions_by_lesson = {}
         self.bank_files = {}
@@ -156,28 +160,53 @@ class Builder:
             del q["subskill"]
         return q
 
-    def _draw(self, fns, diff: str, domain: str, index: int, *, tries: int):
+    def rng_for(self, spec: SkillSpec) -> random.Random:
+        """The exam's RNG, or the skill's own for ``isolated`` skills."""
+        if not spec.isolated:
+            return self.rng
+        if spec.skill not in self._skill_rngs:
+            self._skill_rngs[spec.skill] = random.Random(
+                self.plan.seed ^ zlib.crc32(spec.skill.encode()))
+        return self._skill_rngs[spec.skill]
+
+    def signature(self, body: dict, spec: SkillSpec | None = None) -> str:
+        if self.plan.stem_signatures:
+            return item_signature_stem(body)
+        full = self.plan.full_signatures or (spec is not None and spec.isolated)
+        return item_signature_full(body) if full else item_signature(body)
+
+    def _draw(self, fns, diff: str, domain: str, index: int, *, tries: int,
+              spec: SkillSpec | None = None):
         """Generate a unique, accepted body from a family (round-robin for
         lessons, random for the bank)."""
+        rng = self.rng_for(spec) if spec else self.rng
         util.set_option_count(self.plan.option_count_for(domain))
         order = [registry.round_robin(fns, index + k) for k in range(len(fns))]
         for attempt in range(tries):
             fn = order[0] if attempt < tries // 2 else order[attempt % len(order)]
-            body = registry.run_family(fn, self.rng, diff)
+            body = registry.run_family(fn, rng, diff)
             for tf in self.plan.transforms:
-                body = tf(body, domain, self.rng)
+                body = tf(body, domain, rng)
             if not self.plan.accept_body(body, domain):
                 continue
-            k = item_signature(body)
+            k = self.signature(body, spec)
             if k in self.seen:
                 continue
+            if self.plan.stem_signatures:
+                # also satisfy the validator's coarser near-duplicate rule
+                # (prompt + option set, with sub/superscripts ignored)
+                coarse = item_signature_full(body)
+                if coarse in self.seen:
+                    continue
+                self.seen.add(coarse)
             self.seen.add(k)
             return body
         return None
 
     def body_for(self, spec: SkillSpec, diff: str, domain: str, index: int):
         if spec.kind == "family":
-            body = self._draw(self.family_fns(spec, diff, domain), diff, domain, index, tries=600)
+            body = self._draw(self.family_fns(spec, diff, domain), diff, domain, index, tries=600,
+                              spec=spec)
             if body is None:
                 raise RuntimeError(f"could not produce a unique {spec.skill}/{diff} item")
             return body
@@ -246,8 +275,8 @@ class Builder:
                 idx = 1
                 fails = 0
                 while len(qs) < target and fails < 40:
-                    start = self.rng.randrange(len(fns))
-                    body = self._draw(fns, diff, domain, start, tries=12)
+                    start = self.rng_for(spec).randrange(len(fns))
+                    body = self._draw(fns, diff, domain, start, tries=12, spec=spec)
                     if body is None:
                         fails += 1
                         continue

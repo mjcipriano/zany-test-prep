@@ -109,6 +109,31 @@ void main() {
     });
   }
 
+  // AP courses bring long names: a two-line app bar, unit headings on the
+  // path, long skill titles and one- or two-part practice tests.
+  for (final exam in ['apprecalc', 'apphysics1', 'apchem', 'apush']) {
+    testWidgets('$exam: home, lesson and test at text scale 2.0', (
+      tester,
+    ) async {
+      await pumpPhone(tester, textScale: 2.0, store: a11yStore(examId: exam));
+      await scrollThrough(tester);
+      expect(tester.takeException(), isNull);
+      await openRoute(tester, '/lesson/${firstLessonId(tester)}');
+      await startQuiz(tester);
+      await scrollThrough(tester);
+      await answerAndCheck(tester);
+      await scrollThrough(tester);
+      expect(tester.takeException(), isNull);
+      await openRoute(tester, '/test');
+      await scrollThrough(tester);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await beginTimedTest(tester);
+      await scrollThrough(tester);
+      expect(tester.takeException(), isNull);
+    }, skip: !kRealFontsAvailable);
+  }
+
   group('home app bar on a 360dp phone', () {
     testWidgets('shows the whole title at the default text size', (
       tester,

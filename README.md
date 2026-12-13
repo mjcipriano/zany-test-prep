@@ -1,22 +1,31 @@
 # Zany Test Prep
 
-An **offline-first, Duolingo-style SAT & ACT prep app** built in Flutter. Short
+An **offline-first, Duolingo-style prep app for the SAT, the ACT and six AP exams**, built in Flutter. Short
 5–15 minute challenge lessons, gamified progression (XP, levels, streaks,
 mastery, badges, crowns), full-length timed practice tests, and a spaced review
 system — all working **completely offline after install**. No backend, no login,
 no network.
 
 - **Platform:** Android-first, architected cross-platform (iOS/web/desktop ready).
-- **Exams:** pick the **SAT** or the **ACT** at onboarding and switch any time in
-  Settings (XP, streaks and rewards carry across; each exam keeps its own path).
+- **Exams:** pick the **SAT**, the **ACT** or an **AP course** (Precalculus,
+  Calculus AB, Calculus BC, Physics 1, Chemistry, U.S. History) at onboarding and
+  switch any time in Settings (XP, streaks and rewards carry across; each exam
+  keeps its own path). AP practice is multiple choice only, laid out by course
+  unit and, within each unit, by the topics a class works through in order (Calculus
+  AB Unit 1 is estimating limits, limit algebra, continuity, then limits at
+  infinity), with a 1–5 estimate from the multiple-choice section.
 - **Content:** every question is original and generated from a library of
   **question families** — many distinct forms per skill, mixed within each lesson
   so nothing feels like one template with new numbers.
-  - SAT: 117 lessons, 31,172 questions
-    (15,192 Math, 15,980 Reading & Writing).
-  - ACT: 147 lessons, 21,780 questions
-    (6,753 English, 13,032 Math, 495 Reading incl.
+  - SAT: 126 lessons, 33,680 questions
+    (17,700 Math, 15,980 Reading & Writing).
+  - ACT: 156 lessons, 23,400 questions
+    (6,753 English, 14,652 Math, 495 Reading incl.
     15 ACT-length passage sets, 1,500 Science), with 5-choice Math and NO CHANGE-style English.
+  - AP (topics / lessons / questions): Precalculus 15 / 45 / 1,614; Calculus AB
+    20 / 60 / 1,920; Calculus BC 26 / 78 / 2,496; Physics 1 17 / 51 / 1,419;
+    Chemistry 19 / 57 / 1,587; U.S. History 16 / 48 / 1,056. Free-response
+    questions are not covered.
   - No copyrighted College Board or ACT, Inc. material.
 - **Learning:** an optional placement check at onboarding, "Recommended for you"
   picks and Smart practice that adapts difficulty, per-question lesson resume, an

@@ -1,0 +1,246 @@
+"""The AP course catalog: one :class:`Course` per exam, and the ExamPlan,
+exam.yaml and skills.yaml derived from it.
+
+Each AP exam is a single domain whose *sections* are the course's units; the
+app shows the units as sub-headings on the path. Only the multiple-choice
+section is modelled (the app cannot grade free-response answers), so the
+practice test mirrors Section I and the 1–5 score is an estimate from
+multiple choice alone.
+
+``python tools/scaffold_exams.py`` writes content/exams/<id>/skills.yaml (and
+exam.yaml when it does not exist yet) from this file.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Dict, List, Tuple
+
+from .exam_plans import ExamPlan, SkillSpec, SKILL_TITLES, _act_accept, _act_exclude
+
+AP3 = (("easy", 12), ("medium", 12), ("hard", 12))
+
+AP_TITLES = {
+    "limits_estimating": "Limits from Tables & One-Sided Limits", "limits_algebraic": "Evaluating Limits Algebraically",
+    "continuity": "Continuity & the IVT", "limits_infinity": "Infinite Limits & Asymptotes",
+    "derivative_definition": "Defining the Derivative", "derivative_rules": "Derivative Rules",
+    "chain_rule": "The Chain Rule", "implicit_inverse": "Implicit, Inverse & Higher-Order Derivatives",
+    "motion_rates": "Motion & Rates of Change", "related_rates": "Related Rates",
+    "linearization_lhopital": "Linearization & L'Hôpital's Rule",
+    "mvt_extrema": "Mean Value Theorem & Extreme Values",
+    "curve_analysis": "Concavity, Curve Sketching & Optimization",
+    "riemann_accumulation": "Riemann Sums & Accumulation",
+    "fundamental_theorem": "The Fundamental Theorem of Calculus",
+    "substitution": "Substitution & Standard Antiderivatives",
+    "slope_fields_modeling": "Modeling & Slope Fields",
+    "separable_equations": "Separable Equations & Exponential Models",
+    "average_value_motion": "Average Value, Motion & Accumulation", "integral_area_volume": "Area & Volume by Integration",
+    "integration_techniques": "Parts, Partial Fractions & Improper Integrals",
+    "euler_logistic_arc": "Euler's Method, Logistic Growth & Arc Length",
+    "parametric_vector": "Parametric & Vector-Valued Functions", "polar_calculus": "Polar Curves",
+    "series_convergence": "Convergence Tests", "power_series": "Taylor & Power Series",
+    "rates_of_change": "Rates of Change", "function_models": "Transformations & Function Models",
+    "rational_asymptotes": "Rational Functions: Asymptotes & End Behavior",
+    "rational_zeros": "Rational Functions: Zeros, Holes & Inequalities",
+    "exp_log_models": "Exponential & Log Equations and Models",
+    "unit_circle_trig": "The Unit Circle, Radians & Triangles",
+    "sinusoidal_functions": "Sinusoidal & Tangent Functions",
+    "inverse_trig_equations": "Inverse Trig & Trig Equations", "trig_identities": "Trigonometric Identities",
+    "function_composition_inverses": "Composition & Inverses", "trig_functions": "Trigonometric Functions",
+    "polar_functions": "Polar Functions",
+    "nonlinear_equations": "Nonlinear Equations", "statistical_inference": "Inference from Data",
+    "matrices_vectors": "Matrices & Vectors",
+    "motion_1d": "Motion in One Dimension", "motion_2d": "Vectors & Projectile Motion",
+    "newtons_laws": "Newton's Laws & Systems", "friction_inclines": "Friction, Inclines & Springs",
+    "circular_gravity": "Circular Motion & Gravitation",
+    "work_power": "Work, Kinetic Energy & Power", "energy_conservation": "Potential Energy & Conservation",
+    "impulse_momentum": "Impulse & Momentum", "collisions": "Collisions & Center of Mass",
+    "torque_equilibrium": "Torque & Equilibrium", "rotational_dynamics": "Rotational Kinematics & Dynamics",
+    "rotational_energy": "Rotational Kinetic Energy & Rolling", "angular_momentum_orbits": "Angular Momentum & Orbits",
+    "shm_period": "Periods of Springs & Pendulums", "shm_energy": "Energy & Motion in SHM",
+    "pressure_buoyancy": "Pressure & Buoyancy", "fluid_flow": "Fluid Flow: Continuity & Bernoulli",
+    "moles_formulas": "Moles, Isotopes & Formulas", "atomic_structure_trends": "Electrons, Ions & Periodic Trends",
+    "bonding_solids": "Bonding & Properties of Solids", "lewis_vsepr": "Lewis Structures, Resonance & VSEPR",
+    "intermolecular_forces": "Intermolecular Forces", "gases": "Gases & Kinetic Molecular Theory",
+    "solutions_spectroscopy": "Solutions, Solubility & Spectroscopy",
+    "stoichiometry": "Stoichiometry, Balancing & Yield", "reaction_types": "Precipitation, Net Ionic & Redox",
+    "rate_laws": "Rate Laws & Half-Life", "mechanisms_energy": "Mechanisms & Energy Profiles",
+    "calorimetry": "Heat, Calorimetry & Phase Changes", "enthalpy": "Enthalpy of Reaction",
+    "equilibrium_constants": "Equilibrium Constants & Q", "equilibrium_shifts": "Le Châtelier & Solubility",
+    "ph_weak_acids": "pH, Strong & Weak Acids", "buffers_titrations": "Buffers, Titrations & Salts",
+    "entropy_free_energy": "Entropy & Free Energy", "electrochemistry": "Electrochemistry",
+    "apush_period_1": "Native Societies & European Contact",
+    "apush_p2_founding": "Founding the Colonies", "apush_p2_society": "Colonial Society & Conflict",
+    "apush_p3_independence": "The Road to Independence", "apush_p3_republic": "Building the Republic",
+    "apush_p4_early_republic": "The Early Republic", "apush_p4_jacksonian": "Jacksonian America & Reform",
+    "apush_p5_sectional_crisis": "Expansion & Sectional Crisis", "apush_p5_civil_war": "Civil War & Reconstruction",
+    "apush_p6_industry_labor": "Industry, Labor & the West", "apush_p6_politics_reform": "Politics, Immigration & Reform",
+    "apush_p7_progressive_era": "Progressivism, Empire & the 1920s",
+    "apush_p7_depression_war": "Depression, New Deal & World War II",
+    "apush_p8_cold_war": "Cold War America", "apush_p8_rights_reform": "Civil Rights & Liberal Reform",
+    "apush_period_9": "Conservatism & Globalization",
+}
+
+
+@dataclass(frozen=True)
+class Course:
+    id: str
+    name: str            # short name (chips, buttons)
+    display: str         # full course name
+    tagline: str
+    seed: int
+    domain: Tuple[str, str]                       # (id, name)
+    slug: str                                     # short domain slug for file names
+    units: List[Tuple[str, str, List[str]]]       # (section id, name, skill ids)
+    modules: List[Tuple[str, int, int]]           # (name, questions, minutes)
+    intro: str
+    bank_per_tier: int = 40
+    owner: str = "College Board"
+    stems: bool = False      # de-duplicate on the question stem (table-driven families)
+    numeric: bool = True     # answers are mostly numbers/expressions (skip the length-tell check)
+    titles: Dict[str, str] = field(default_factory=dict)
+
+    @property
+    def skills(self) -> List[str]:
+        return [s for _, _, skills in self.units for s in skills]
+
+    def plan(self) -> ExamPlan:
+        return ExamPlan(
+            exam_id=self.id, exam_name=self.name, seed=self.seed,
+            skills=[SkillSpec(s, tiers=AP3) for s in self.skills],
+            domain_slug={self.domain[0]: self.slug},
+            skill_titles={**SKILL_TITLES, **AP_TITLES, **self.titles},
+            bank_per_kind={self.domain[0]: self.bank_per_tier},
+            exclude_family=_act_exclude, accept_body=_act_accept,   # multiple choice only
+            full_signatures=True, stem_signatures=self.stems,
+        )
+
+    def exam_yaml(self) -> dict:
+        d = self.domain[0]
+        return {
+            "exam_id": self.id, "exam_name": self.name, "display_name": self.display,
+            "tagline": self.tagline, "enabled": True, "content_version": "1.0.0", "unit_headings": True,
+            "description": (f"Original, AP-style multiple-choice practice for {self.display}, organised by the "
+                            f"course's units. All content is original and contains no copyrighted {self.owner} "
+                            f"material. Free-response questions are not included."),
+            "domains": [d],
+            "difficulties": ["easy", "medium", "hard"],
+            "question_types": ["multiple_choice", "data_interpretation", "multi_step_math", "passage_reading"],
+            "timed_test": {"intro": self.intro,
+                           "modules": [{"name": n, "domain": d, "count": c, "minutes": mins}
+                                       for n, c, mins in self.modules]},
+            "validation": {"min_lessons": 3 * len(self.skills), "min_questions": 36 * len(self.skills),
+                           "min_per_domain": {d: 36 * len(self.skills)},
+                           **({"numeric_domains": [d]} if self.numeric else {})},
+            "scoring": {"type": "ap_5", "composite_label": "Estimated AP score"},
+        }
+
+
+# Each unit lists the topic-level skills a class works through in order.
+_CALC_U1_5 = [
+    ("limits", "Unit 1 · Limits & Continuity",
+     ["limits_estimating", "limits_algebraic", "continuity", "limits_infinity"]),
+    ("differentiation_basics", "Unit 2 · Differentiation: Definition & Rules",
+     ["derivative_definition", "derivative_rules"]),
+    ("differentiation_composite", "Unit 3 · Composite, Implicit & Inverse Functions",
+     ["chain_rule", "implicit_inverse"]),
+    ("differentiation_context", "Unit 4 · Contextual Applications",
+     ["motion_rates", "related_rates", "linearization_lhopital"]),
+    ("differentiation_analysis", "Unit 5 · Analytical Applications", ["mvt_extrema", "curve_analysis"]),
+]
+_INTEGRATION = ["riemann_accumulation", "fundamental_theorem", "substitution"]
+_DIFF_EQ = ["slope_fields_modeling", "separable_equations"]
+_APPLICATIONS = ["average_value_motion", "integral_area_volume"]
+_CALC_AB_UNITS = _CALC_U1_5 + [
+    ("integration", "Unit 6 · Integration & Accumulation", _INTEGRATION),
+    ("differential_equations", "Unit 7 · Differential Equations", _DIFF_EQ),
+    ("integration_applications", "Unit 8 · Applications of Integration", _APPLICATIONS),
+]
+_CALC_BC_UNITS = _CALC_U1_5 + [
+    ("integration", "Unit 6 · Integration & Accumulation", _INTEGRATION + ["integration_techniques"]),
+    ("differential_equations", "Unit 7 · Differential Equations", _DIFF_EQ + ["euler_logistic_arc"]),
+    ("integration_applications", "Unit 8 · Applications of Integration", _APPLICATIONS),
+    ("parametric_polar", "Unit 9 · Parametric, Polar & Vector Functions", ["parametric_vector", "polar_calculus"]),
+    ("series", "Unit 10 · Infinite Sequences & Series", ["series_convergence", "power_series"]),
+]
+# Section I as it runs from the May 2027 exams on (29 + 13 questions; before
+# that it was 30 + 15 for Calculus and 28 + 12 for Precalculus).
+_CALC_MODULES = [("Section I, Part A · no calculator", 29, 62), ("Section I, Part B · calculator", 13, 38)]
+_CALC_INTRO = ("This mirrors the multiple-choice section of the exam: Part A (29 questions, 62 minutes, no "
+               "calculator) and Part B (13 questions, 38 minutes, graphing calculator). The free-response "
+               "section is not included.\n")
+
+COURSES = [
+    Course("apcalcab", "AP Calc AB", "AP Calculus AB", "Limits, derivatives & integrals", 20261201,
+           ("calculus", "Calculus AB"), "calc", _CALC_AB_UNITS, _CALC_MODULES, _CALC_INTRO,
+           bank_per_tier=20),
+    Course("apcalcbc", "AP Calc BC", "AP Calculus BC", "Everything in AB, plus series & more", 20261202,
+           ("calculus", "Calculus BC"), "calc",
+           _CALC_BC_UNITS, _CALC_MODULES, _CALC_INTRO, bank_per_tier=20),
+    Course("apprecalc", "AP Precalc", "AP Precalculus", "Functions: polynomial to polar", 20261203,
+           ("precalculus", "Precalculus"), "precalc",
+           [("polynomial_rational", "Unit 1 · Polynomial & Rational Functions",
+             ["rates_of_change", "polynomials", "function_models", "rational_asymptotes", "rational_zeros"]),
+            ("exponential_logarithmic", "Unit 2 · Exponential & Logarithmic Functions",
+             ["sequences", "exponential", "logarithms", "function_composition_inverses", "exp_log_models"]),
+            ("trigonometric_polar", "Unit 3 · Trigonometric & Polar Functions",
+             ["unit_circle_trig", "sinusoidal_functions", "inverse_trig_equations", "trig_identities",
+              "polar_functions"])],
+           [("Section I, Part A · no calculator", 29, 65), ("Section I, Part B · calculator", 13, 40)],
+           "This mirrors the multiple-choice section of the exam: Part A (29 questions, 65 minutes, no calculator) "
+           "and Part B (13 questions, 40 minutes, graphing calculator). The free-response section is not included.\n",
+           bank_per_tier=24,
+           titles={"polynomials": "Polynomial Algebra", "exponential": "Exponential Functions",
+                   "sequences": "Sequences", "logarithms": "Logarithms"}),
+    Course("apphysics1", "AP Physics 1", "AP Physics 1: Algebra-Based", "Mechanics, rotation & fluids", 20261204,
+           ("physics", "Physics 1"), "phys",
+           [("kinematics", "Unit 1 · Kinematics", ["motion_1d", "motion_2d"]),
+            ("dynamics", "Unit 2 · Force & Translational Dynamics",
+             ["newtons_laws", "friction_inclines", "circular_gravity"]),
+            ("energy", "Unit 3 · Work, Energy & Power", ["work_power", "energy_conservation"]),
+            ("momentum", "Unit 4 · Linear Momentum", ["impulse_momentum", "collisions"]),
+            ("torque", "Unit 5 · Torque & Rotational Dynamics", ["torque_equilibrium", "rotational_dynamics"]),
+            ("rotating_systems", "Unit 6 · Energy & Momentum of Rotating Systems",
+             ["rotational_energy", "angular_momentum_orbits"]),
+            ("oscillations", "Unit 7 · Oscillations", ["shm_period", "shm_energy"]),
+            ("fluids", "Unit 8 · Fluids", ["pressure_buoyancy", "fluid_flow"])],
+           # 42 questions in 85 minutes from the May 2027 exam on (40 in 80 before).
+           [("Section I · Multiple choice", 42, 85)],
+           "This mirrors the multiple-choice section of the exam: 42 questions in 85 minutes, calculator allowed. "
+           "The free-response section is not included.\n", bank_per_tier=16, stems=True),
+    Course("apchem", "AP Chem", "AP Chemistry", "Atoms to electrochemistry", 20261205,
+           ("chemistry", "Chemistry"), "chem",
+           [("atomic_structure", "Unit 1 · Atomic Structure & Properties",
+             ["moles_formulas", "atomic_structure_trends"]),
+            ("compound_structure", "Unit 2 · Compound Structure & Properties", ["bonding_solids", "lewis_vsepr"]),
+            ("substances_mixtures", "Unit 3 · Properties of Substances & Mixtures",
+             ["intermolecular_forces", "gases", "solutions_spectroscopy"]),
+            ("reactions", "Unit 4 · Chemical Reactions", ["stoichiometry", "reaction_types"]),
+            ("kinetics", "Unit 5 · Kinetics", ["rate_laws", "mechanisms_energy"]),
+            ("thermochemistry", "Unit 6 · Thermochemistry", ["calorimetry", "enthalpy"]),
+            ("equilibrium", "Unit 7 · Equilibrium", ["equilibrium_constants", "equilibrium_shifts"]),
+            ("acids_bases", "Unit 8 · Acids & Bases", ["ph_weak_acids", "buffers_titrations"]),
+            ("thermodynamics", "Unit 9 · Thermodynamics & Electrochemistry",
+             ["entropy_free_energy", "electrochemistry"])],
+           [("Section I · Multiple choice", 60, 90)],
+           "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes, calculator allowed. "
+           "Any constants or molar masses a question needs are given in it. The free-response section is not "
+           "included.\n", bank_per_tier=16, stems=True, numeric=False),
+    Course("apush", "APUSH", "AP U.S. History", "1491 to the present, period by period", 20261206,
+           ("us_history", "U.S. History"), "ush",
+           [("period_1", "Period 1 · 1491–1607", ["apush_period_1"]),
+            ("period_2", "Period 2 · 1607–1754", ["apush_p2_founding", "apush_p2_society"]),
+            ("period_3", "Period 3 · 1754–1800", ["apush_p3_independence", "apush_p3_republic"]),
+            ("period_4", "Period 4 · 1800–1848", ["apush_p4_early_republic", "apush_p4_jacksonian"]),
+            ("period_5", "Period 5 · 1844–1877", ["apush_p5_sectional_crisis", "apush_p5_civil_war"]),
+            ("period_6", "Period 6 · 1865–1898", ["apush_p6_industry_labor", "apush_p6_politics_reform"]),
+            ("period_7", "Period 7 · 1890–1945", ["apush_p7_progressive_era", "apush_p7_depression_war"]),
+            ("period_8", "Period 8 · 1945–1980", ["apush_p8_cold_war", "apush_p8_rights_reform"]),
+            ("period_9", "Period 9 · 1980–present", ["apush_period_9"])],
+           [("Section I, Part A · Multiple choice", 55, 55)],
+           "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Questions "
+           "test causes, effects, chronology and short source passages; the real exam ties every question to a "
+           "source. The short-answer and essay parts are not included.\n",
+           bank_per_tier=10, stems=True, numeric=False),
+]
+
+AP_PLANS = {c.id: c.plan() for c in COURSES}

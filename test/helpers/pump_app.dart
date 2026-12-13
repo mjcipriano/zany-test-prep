@@ -119,6 +119,9 @@ Future<void> onboardWithExam(WidgetTester tester, String examLabel) async {
   await tester.tap(find.text('Continue')); // offline -> exam
   await tester.pumpAndSettle();
   expect(find.text('Choose your exam'), findsOneWidget);
+  // the list is longer than a phone screen now that AP courses are offered
+  await tester.ensureVisible(find.text(examLabel));
+  await tester.pumpAndSettle();
   await tester.tap(find.text(examLabel));
   await tester.pumpAndSettle();
   await tester.tap(find.text('Continue')); // exam -> goal

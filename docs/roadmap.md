@@ -2,7 +2,15 @@
 
 ## Known limitations
 
-- **Two exams.** SAT and ACT ship; switching exams in Settings keeps XP, streaks and
+- **AP is multiple choice only.** The six AP courses cover each course's units with
+  original multiple-choice questions and estimate a 1–5 score from them. Free-response
+  questions (about half of each exam, more for U.S. History) are not offered, because
+  the app cannot grade written work. There is no function-plot figure yet, so the
+  graph-reading questions common on the Calculus, Precalculus and Physics exams are
+  replaced by tables and descriptions. AP U.S. History questions are mostly direct
+  questions on causes, effects and chronology with one short secondary-source set per
+  topic; the real exam ties every question to a source, including images and maps.
+- **Eight exams.** The SAT, the ACT and six AP courses ship; switching exams in Settings keeps XP, streaks and
   rewards (lesson/question ids are exam-prefixed, so each exam keeps its own path
   progress; skills with the same id share mastery across exams).
 - **Score estimates are approximate.** Section scores come from original nonlinear,
@@ -15,8 +23,10 @@
   voiceover yet.
 - **Single-file persistence.** State is JSON in `shared_preferences`. This is robust at
   the current scale (hundreds of entries) but is not a query-able database.
-- **Content breadth.** SAT: 117 curated lessons + practice bank (31,172 questions);
-  ACT: 147 lessons + bank (21,780 questions). Every generated skill mixes several
+- **Content breadth.** SAT: 126 curated lessons + practice bank (33,680 questions);
+  ACT: 156 lessons + bank (23,400 questions). The AP courses are smaller (1,056 to 2,496
+  questions each, 15 to 26 topics): AP Physics 1, Chemistry and U.S. History mix generators with
+  hand-written pools, so their practice banks hold fewer questions per skill. Every generated skill mixes several
   question families per difficulty. Passage-based reading comprehension is authored
   (69 passages + 29 paired sets, shared by both exams), so heavy passage-reading-only
   practice still cycles sooner than math, grammar or science; ACT Reading has 495 items.

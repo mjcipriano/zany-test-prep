@@ -172,6 +172,7 @@ class HomeScreen extends ConsumerWidget {
     required UnlockEngine unlock,
   }) {
     final lessons = [for (final u in units) ...u.lessons];
+    final sections = sectionHeadings(data.bundle, units);
     return [
       Gap.l,
       DomainHeader(
@@ -182,7 +183,8 @@ class HomeScreen extends ConsumerWidget {
             .length,
         total: lessons.length,
       ),
-      for (final unit in units)
+      for (final (i, unit) in units.indexed) ...[
+        if (sections[i] != null) SectionHeading(sections[i]!),
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: SkillUnitCard(
@@ -193,6 +195,7 @@ class HomeScreen extends ConsumerWidget {
             unlock: unlock,
           ),
         ),
+      ],
     ];
   }
 }
@@ -210,39 +213,70 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final chests = unopenedChests;
+    const name = Text(
+      'Zany Test Prep',
+      overflow: TextOverflow.ellipsis,
+      maxLines: 1,
+      style: TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
+    );
+    final exam = Text(
+      examName,
+      maxLines: 1,
+      style: TextStyle(
+        fontFamily: AppTheme.displayFont,
+        fontSize: 12,
+        fontWeight: FontWeight.w700,
+        color: scheme.onPrimaryContainer,
+      ),
+    );
+    // A short exam name ("SAT") sits beside the title as a chip: at 20sp
+    // (one step under the app-bar default) the whole title still fits beside
+    // it and the three actions on a 360dp phone, and at large text sizes the
+    // title ellipsizes rather than overflowing. A longer one ("AP Calc AB")
+    // goes on a second line, shrinking to fit the bar if the text is large.
+    final inline = examName.length <= 4;
     return AppBar(
-      title: Row(
-        children: [
-          // 20sp (one step under the 22sp app-bar default) so the full
-          // name fits beside the exam chip and three actions on a 360dp
-          // phone; at large text sizes it ellipsizes rather than
-          // overflowing.
-          const Flexible(
-            child: Text(
-              'Zany Test Prep',
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
-            ),
-          ),
-          Gap.s,
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-            decoration: BoxDecoration(
-              color: scheme.primaryContainer,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text(
-              examName,
-              style: TextStyle(
-                fontFamily: AppTheme.displayFont,
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: scheme.onPrimaryContainer,
+      title: inline
+          ? Row(
+              children: [
+                const Flexible(child: name),
+                Gap.s,
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: scheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: exam,
+                ),
+              ],
+            )
+          : FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text(
+                    'Zany Test Prep',
+                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
+                  ),
+                  Text(
+                    examName,
+                    style: TextStyle(
+                      fontFamily: AppTheme.displayFont,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: scheme.primary,
+                    ),
+                  ),
+                ],
               ),
             ),
-          ),
-        ],
-      ),
       // Rewards and Settings stay one tap away; Progress and Achievements
       // live in the overflow menu so the title fits on 360dp phones.
       actions: [
