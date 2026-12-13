@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/a11y_harness.dart';
 import '../helpers/pump_app.dart';
 
 /// End-to-end AP coverage: the exam picker offers the AP courses, choosing one
@@ -86,6 +87,25 @@ void main() {
     expect(find.text('Question 1 of 55'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  for (final exam in ['apprecalc', 'apphysics1', 'apush']) {
+    for (final scale in [1.0, 2.0]) {
+      testWidgets('$exam home fits a phone at text scale $scale', (
+        tester,
+      ) async {
+        await pumpPhone(
+          tester,
+          textScale: scale,
+          store: a11yStore(examId: exam),
+        );
+        await scrollThrough(tester);
+        expect(tester.takeException(), isNull);
+        await openRoute(tester, '/test');
+        await scrollThrough(tester);
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
 
   testWidgets('settings can switch from the SAT to an AP course', (
     tester,

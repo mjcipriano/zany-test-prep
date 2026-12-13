@@ -29,9 +29,11 @@ const kA11yPet = 'pet_fox_study_cap_001'; // "Study Cap Fox"
 /// The text scales the app must stay usable at (Android "Font size" steps).
 const kA11yTextScales = [1.0, 1.3, 1.6, 2.0];
 
-/// A store for an onboarded SAT player mid-way through their journey.
-/// [diagnosticDone] hides the Home "Personalize your plan" card.
+/// A store for an onboarded player (the SAT unless [examId] says otherwise)
+/// mid-way through their journey. [diagnosticDone] hides the Home
+/// "Personalize your plan" card.
 MemoryStore a11yStore({
+  String examId = 'sat',
   bool diagnosticDone = false,
   ThemeMode themeMode = ThemeMode.light,
   bool equipped = true,
@@ -41,7 +43,7 @@ MemoryStore a11yStore({
   store.setString(
     'profile.v1',
     jsonEncode(
-      UserProfile.initial('sat', 10).copyWith(themeMode: themeMode).toJson(),
+      UserProfile.initial(examId, 10).copyWith(themeMode: themeMode).toJson(),
     ),
   );
   final progress = AppProgress();
@@ -64,7 +66,7 @@ MemoryStore a11yStore({
       ..['eyewear'] = kA11yGlasses
       ..['side_right_1'] = kA11yPet;
   }
-  if (diagnosticDone) progress.game.diagnosticDoneExams.add('sat');
+  if (diagnosticDone) progress.game.diagnosticDoneExams.add(examId);
   store.setString('progress.v1', jsonEncode(progress.toJson()));
   return store;
 }
