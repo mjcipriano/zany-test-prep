@@ -273,10 +273,19 @@ class SettingsScreen extends ConsumerWidget {
       await controller.switchExam(picked);
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Switched to the ${picked.toUpperCase()}.')),
+          SnackBar(
+            content: Text('Switched to the ${_examPhrase(data, picked)}.'),
+          ),
         );
       }
     }
+  }
+
+  /// "SAT" for one-word names, "AP Calc AB exam" for the rest, so the
+  /// confirmation reads naturally after "the".
+  static String _examPhrase(AppData data, String examId) {
+    final name = data.exams.firstWhere((e) => e.id == examId).name;
+    return name.contains(' ') ? '$name exam' : name;
   }
 
   static String _fmt(DateTime d) =>

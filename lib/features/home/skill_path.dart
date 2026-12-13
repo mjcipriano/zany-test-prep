@@ -33,6 +33,52 @@ List<SkillUnit> groupIntoUnits(List<Lesson> lessons) {
   return units;
 }
 
+/// For each unit, the name of the section (a course's unit, e.g. "Unit 3 ·
+/// Differential Equations") to print above it, or null. Headings appear only
+/// when a domain's path runs through two or more sections in turn, each one
+/// contiguous: that is how AP courses are laid out. The SAT and ACT paths
+/// interleave their sections, so they get none.
+List<String?> sectionHeadings(ContentBundle bundle, List<SkillUnit> units) {
+  final none = List<String?>.filled(units.length, null);
+  final nameOf = <String, String>{
+    for (final d in bundle.skillMap.domains)
+      for (final s in d.sections)
+        for (final sk in s.skills) sk.id: s.name,
+  };
+  final names = [for (final u in units) nameOf[u.skillId]];
+  final out = <String?>[];
+  final seen = <String>{};
+  for (final (i, name) in names.indexed) {
+    if (name == null) return none;
+    final starts = i == 0 || names[i - 1] != name;
+    if (starts && !seen.add(name)) return none; // a section resumes later
+    out.add(starts ? name : null);
+  }
+  return seen.length < 2 ? none : out;
+}
+
+/// A section's name above its skill cards (see [sectionHeadings]).
+class SectionHeading extends StatelessWidget {
+  const SectionHeading(this.name, {super.key});
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 8, 4, 6),
+      child: Semantics(
+        header: true,
+        child: Text(
+          name,
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// A domain's heading on the path, with how many of its lessons are done.
 class DomainHeader extends StatelessWidget {
   const DomainHeader({

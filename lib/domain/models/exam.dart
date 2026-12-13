@@ -279,6 +279,9 @@ enum ScoreScale {
   /// ACT: each section 1–36, composite = rounded mean of the composite domains.
   act36,
 
+  /// AP exams: one score from 1 to 5.
+  ap5,
+
   /// Fallback: percent correct per section and overall.
   percent;
 
@@ -288,6 +291,8 @@ enum ScoreScale {
         return ScoreScale.sat1600;
       case 'act_36':
         return ScoreScale.act36;
+      case 'ap_5':
+        return ScoreScale.ap5;
       case 'percent':
         return ScoreScale.percent;
       default:
@@ -322,6 +327,7 @@ class ScoringSpec {
         switch (ScoreScale.parse(json['type']?.toString())) {
           ScoreScale.sat1600 => 'Estimated total score',
           ScoreScale.act36 => 'Estimated composite score',
+          ScoreScale.ap5 => 'Estimated AP score',
           ScoreScale.percent => 'Overall accuracy',
         },
   );

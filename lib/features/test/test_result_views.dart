@@ -173,6 +173,10 @@ class TestResultsView extends StatelessWidget {
           'answers with our own curve, shaped like published practice-test '
           'tables. Real scores are equated for each test form, so yours '
           'could land a bit higher or lower.',
+    ScoreScale.ap5 =>
+      'Estimate only, not an official score. It comes from multiple choice '
+          'alone: the real exam also has a free-response section worth about '
+          'half of the score, and its cut-offs are set fresh each year.',
     ScoreScale.percent =>
       'Percent correct per section; not a scaled exam score.',
   };

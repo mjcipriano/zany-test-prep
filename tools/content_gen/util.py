@@ -174,6 +174,22 @@ def item_signature(body) -> str:
     return "|".join(parts)
 
 
+def item_signature_full(body) -> str:
+    """:func:`item_signature` plus any table or figure stimulus, so items that
+    share a prompt and answer set but show different data count as different
+    (the same rule the validator's duplicate check applies)."""
+    import json
+    sig = item_signature(body)
+    stim = body.get("stimulus") or {}
+    if stim.get("table"):
+        t = stim["table"]
+        cells = list(t.get("headers", [])) + [c for row in t.get("rows", []) for c in row]
+        sig += "|" + dedupe_key(" ".join(map(str, cells)))[:200]
+    if stim.get("figure"):
+        sig += "|" + dedupe_key(json.dumps(stim["figure"], sort_keys=True))[:200]
+    return sig
+
+
 def dedupe_key(prompt: str) -> str:
     """Normalised text for near-duplicate detection (generator + validator).
 

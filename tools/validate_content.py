@@ -326,10 +326,15 @@ def validate_exam(exam_id, rep: Report):
         rep.stats[f"{d}_questions"] = n
     rep.stats["duplicate_prompts"] = dup_prompts
     rep.stats["low_variety_lessons"] = variety_flags
-    if len(lessons) < MIN_LESSONS:
-        rep.err(f"need >= {MIN_LESSONS} lessons, found {len(lessons)}")
-    if len(questions) < MIN_QUESTIONS:
-        rep.err(f"need >= {MIN_QUESTIONS} questions, found {len(questions)}")
+    # exam.yaml may set its own floors (a single-subject course has fewer
+    # skills than the SAT): validation.min_lessons / validation.min_questions.
+    floors = exam.get("validation") or {}
+    min_lessons = int(floors.get("min_lessons", MIN_LESSONS))
+    min_questions = int(floors.get("min_questions", MIN_QUESTIONS))
+    if len(lessons) < min_lessons:
+        rep.err(f"need >= {min_lessons} lessons, found {len(lessons)}")
+    if len(questions) < min_questions:
+        rep.err(f"need >= {min_questions} questions, found {len(questions)}")
     # exam.yaml may lower the floor for a domain made only of authored items
     # (e.g. ACT reading reuses the shared passage pool): validation.min_per_domain.
     overrides = (exam.get("validation") or {}).get("min_per_domain") or {}
@@ -357,7 +362,8 @@ def validate_exam(exam_id, rep: Report):
         rep.stats[f"{dom}_correct_is_longest"] = round(longest_rate, 2)
         # Numeric math answers are often the largest value, so only flag the
         # text-heavy verbal domains where a long correct option is a real tell.
-        if dom != "math" and longest_rate > 0.45:
+        numeric = {"math", *((exam.get("validation") or {}).get("numeric_domains") or [])}
+        if dom not in numeric and longest_rate > 0.45:
             rep.warn(f"{dom}: correct answer is the longest option {longest_rate*100:.0f}% "
                      "of the time; balance distractor lengths")
 

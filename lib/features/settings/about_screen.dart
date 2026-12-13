@@ -96,11 +96,12 @@ class AboutScreen extends ConsumerWidget {
                 ),
                 Gap.s,
                 Text(
-                  'All practice questions are original, SAT- and ACT-style '
+                  'All practice questions are original, SAT-, ACT- and AP-style '
                   'content created for this app. They contain no copyrighted '
-                  'College Board or ACT, Inc. material. "SAT" is a trademark of '
-                  'the College Board and "ACT" is a trademark of ACT, Inc.; '
-                  'neither is affiliated with nor endorses this app.',
+                  'College Board or ACT, Inc. material. "SAT" and "AP" are '
+                  'trademarks of the College Board and "ACT" is a trademark of '
+                  'ACT, Inc.; neither is affiliated with nor endorses this app. '
+                  'AP practice covers the multiple-choice section only.',
                   style: TextStyle(height: 1.5),
                 ),
               ],

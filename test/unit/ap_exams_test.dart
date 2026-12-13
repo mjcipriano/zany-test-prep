@@ -1,0 +1,132 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:zany_test_prep/domain/models/exam.dart';
+import 'package:zany_test_prep/domain/services/scoring.dart';
+import 'package:zany_test_prep/features/home/skill_path.dart';
+
+import '../helpers/adaptive_fixtures.dart';
+
+const _apExams = ['apcalcab', 'apcalcbc', 'apprecalc'];
+
+void main() {
+  group('AP score scale', () {
+    const scoring = ExamScoring(ScoringSpec(scale: ScoreScale.ap5));
+
+    test('parses from exam.yaml and labels itself', () {
+      final spec = ScoringSpec.fromJson({'type': 'ap_5'});
+      expect(spec.scale, ScoreScale.ap5);
+      expect(spec.compositeLabel, 'Estimated AP score');
+    });
+
+    test('maps accuracy to 1-5 at the cut-offs', () {
+      expect(scoring.sectionScore(0, 45), 1);
+      expect(scoring.sectionScore(13, 45), 1); // 29%
+      expect(scoring.sectionScore(14, 45), 2); // 31%
+      expect(scoring.sectionScore(21, 45), 3); // 47%
+      expect(scoring.sectionScore(27, 45), 4); // 60%
+      expect(scoring.sectionScore(34, 45), 5); // 76%
+      expect(scoring.sectionScore(45, 45), 5);
+      expect(scoring.sectionScore(0, 0), 1);
+    });
+
+    test('never decreases as the raw score rises, and stays in range', () {
+      final table = scoring.conversionTable(60);
+      for (var i = 1; i < table.length; i++) {
+        expect(table[i], greaterThanOrEqualTo(table[i - 1]));
+      }
+      expect(table.first, scoring.sectionMin);
+      expect(table.last, scoring.sectionMax);
+      expect(scoring.sectionMin, 1);
+      expect(scoring.sectionMax, 5);
+    });
+
+    test('a one-section exam reports that section as its composite', () {
+      expect(scoring.composite({'calculus': 4}), 4);
+      expect(scoring.compositeMax(['calculus']), 5);
+      expect(scoring.formatSection(3), '3');
+      expect(scoring.compositeCaption(['calculus']), contains('1–5'));
+    });
+  });
+
+  for (final id in _apExams) {
+    group('$id bundle', () {
+      final bundle = realBundle(id);
+
+      test('is one domain on the AP scale with a two-part practice test', () {
+        expect(bundle.exam.scoring.scale, ScoreScale.ap5);
+        expect(bundle.domainIds, hasLength(1));
+        final plan = bundle.exam.timedTest;
+        expect(plan.modules, hasLength(2));
+        expect(
+          plan.modules.every((m) => m.domain == bundle.domainIds.single),
+          isTrue,
+        );
+        expect(plan.adaptive.enabled, isFalse);
+      });
+
+      test('every lesson has four-choice questions and a mini-lesson', () {
+        for (final lesson in bundle.lessons) {
+          final qs = bundle.questionsFor(lesson);
+          expect(qs.length, greaterThanOrEqualTo(8), reason: lesson.id);
+          expect(lesson.teachingCard.screens.length, greaterThanOrEqualTo(2));
+          for (final q in qs) {
+            expect(q.choices, hasLength(4), reason: q.id);
+            expect(q.correct, isNotNull, reason: q.id);
+          }
+        }
+      });
+
+      test('has enough questions to fill the practice test', () {
+        final need = bundle.exam.timedTest.totalQuestions;
+        expect(bundle.questions.length, greaterThan(need * 4));
+      });
+
+      test('the path shows each unit once, in order', () {
+        final lessons = bundle.lessonsForDomain(bundle.domainIds.single);
+        final units = groupIntoUnits(lessons);
+        final headings = sectionHeadings(bundle, units);
+        expect(headings.first, startsWith('Unit 1'));
+        final shown = headings.whereType<String>().toList();
+        expect(shown.toSet(), hasLength(shown.length));
+        expect(shown.length, greaterThanOrEqualTo(3));
+      });
+    });
+  }
+
+  test('SAT and ACT paths interleave their sections, so get no headings', () {
+    for (final id in ['sat', 'act']) {
+      final bundle = realBundle(id);
+      for (final domain in bundle.domainIds) {
+        final units = groupIntoUnits(bundle.lessonsForDomain(domain));
+        expect(
+          sectionHeadings(bundle, units).whereType<String>(),
+          isEmpty,
+          reason: '$id/$domain',
+        );
+      }
+    }
+  });
+
+  test('the SAT and ACT now cover the gap skills', () {
+    final sat = realBundle('sat'), act = realBundle('act');
+    Set<String> skills(b) => {for (final l in b.lessons) l.skill as String};
+    expect(
+      skills(sat),
+      containsAll([
+        'nonlinear_equations',
+        'statistical_inference',
+        'angles_polygons',
+      ]),
+    );
+    expect(
+      skills(act),
+      containsAll([
+        'nonlinear_equations',
+        'matrices_vectors',
+        'trig_functions',
+      ]),
+    );
+    // ACT Math keeps five choices on the new skills.
+    final q = act.questions.firstWhere((q) => q.skill == 'matrices_vectors');
+    expect(q.choices, hasLength(5));
+  });
+}
