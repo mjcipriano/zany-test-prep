@@ -13,7 +13,7 @@ def card(title, body, points, example, *screens):
     if not screens:
         # A short card still gets two screens: the idea, then the example with
         # the remaining reminders.
-        half = max(1, len(points) // 2)
+        half = (len(points) + 1) // 2
         out["screens"] = [{"title": title, "body": body, "key_points": list(points[:half])},
                           {"title": "Worked example", "body": example, "key_points": list(points[half:]) or list(points)}]
         return out
@@ -1523,7 +1523,7 @@ def _retopic():
         first = card_["screens"][0]
         if len(card_["screens"]) == 1:
             # the same two-screen shape card() gives a short card
-            half = max(1, len(points) // 2)
+            half = (len(points) + 1) // 2
             card_["screens"] = [{"title": first["title"], "body": first["body"], "key_points": points[:half]},
                                 {"title": "Worked example", "body": card_["worked_example"],
                                  "key_points": points[half:] or list(points)}]
