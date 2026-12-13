@@ -280,8 +280,12 @@ class _ExamStep extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 8),
                 child: _ChoiceTile(
                   label: exam.name,
+                  // An AP course's short name already says what it is, so
+                  // its tile carries only the tagline and stays compact.
                   subtitle: exam.tagline.isNotEmpty
-                      ? '${exam.displayName} — ${exam.tagline}'
+                      ? (exam.displayName.startsWith('AP ')
+                            ? exam.tagline
+                            : '${exam.displayName} — ${exam.tagline}')
                       : (exam.displayName != exam.name
                             ? exam.displayName
                             : 'Prepare for the ${exam.name}'),
