@@ -12,13 +12,17 @@ import unittest
 from jsonschema import Draft7Validator
 
 from tools.tests import helpers
-from content_gen import (ap_core, apush_gen, calc_bc, calc_gen, chem_gen, exam_plans, gaps_gen, physics_gen,
-                         precalc_gen, registry, util)
+from content_gen import (ap_core, apush_gen, calc_bc, calc_gen, calc_topics, chem_gen, exam_plans, gaps_gen,
+                         physics_gen, precalc_gen, precalc_topics, registry, util)
 from content_gen.ap_exams import AP_TITLES, COURSES
 from content_gen.teaching_ap import TEACHING_AP
 from generate_content import load_families, load_teaching
 
-MODULES = [calc_gen, calc_bc, precalc_gen, gaps_gen, physics_gen, chem_gen, apush_gen]
+NUMERIC = [calc_topics, precalc_topics, precalc_gen, gaps_gen]
+STEMMED = [physics_gen, chem_gen, apush_gen]
+MODULES = NUMERIC + STEMMED
+# Modules whose skills belong to AP courses only.
+AP_ONLY = [calc_topics, precalc_topics, physics_gen, chem_gen, apush_gen]
 _LESSON_SCHEMA = json.loads((helpers.ROOT / "content" / "schemas" / "lesson.schema.json").read_text())
 _CARD_SCHEMA = _LESSON_SCHEMA["properties"]["teaching_card"]
 
@@ -27,12 +31,13 @@ class FamilyTableTests(unittest.TestCase):
     def test_every_family_is_valid_on_every_tier(self):
         for mod in MODULES:
             with self.subTest(module=mod.__name__):
-                helpers.check_family_table(self, mod.FAMILIES, samples=30, min_families=4)
+                # a topic-level skill has at least three families (the validator's floor for a lesson)
+                helpers.check_family_table(self, mod.FAMILIES, samples=30, min_families=3)
 
     def test_families_vary(self):
-        # A lesson draws 12 items from 4-7 families, so each family needs a
+        # A lesson draws 12 items from 3-7 families, so each family needs a
         # handful of distinct items per tier.
-        for mod in MODULES[:4]:
+        for mod in NUMERIC:
             for skill, by_diff in mod.FAMILIES.items():
                 for diff in helpers.DIFFICULTIES:
                     for fn in by_diff[diff]:
@@ -44,7 +49,7 @@ class FamilyTableTests(unittest.TestCase):
         # The sciences and history de-duplicate on the question stem and mix
         # small hand-written pools with generators, so count stems per tier:
         # a 12-question lesson needs them, with room to spare.
-        for mod in MODULES[4:]:
+        for mod in STEMMED:
             for skill, by_diff in mod.FAMILIES.items():
                 for diff in helpers.DIFFICULTIES:
                     stems = set()
@@ -64,6 +69,24 @@ class FamilyTableTests(unittest.TestCase):
                 for fn in by_diff[diff]:
                     for b in helpers.sample_family(fn, diff, 40, seed=5):
                         self.assertEqual(len(b["choices"]), 5, f"{skill}/{diff}/{registry.family_name(fn)}")
+
+    def test_ap_skill_ids_do_not_collide_with_other_exams(self):
+        # registry.merge() extends a skill's family list, so an AP topic that
+        # reused a SAT/ACT skill id would mix the two exams' questions (and
+        # its teaching card would replace theirs).
+        from content_gen import math_act, math_extra, math_gen, rw_act, rw_extra, rw_gen, science_gen
+        from content_gen.teaching import TEACHING
+        taken = set(exam_plans.SKILL_TITLES) | set(TEACHING)
+        for mod in (math_gen, math_extra, rw_gen, rw_extra, math_act, rw_act, science_gen, gaps_gen):
+            taken |= set(getattr(mod, "FAMILIES", None) or {})
+        seen = {}
+        for mod in AP_ONLY:
+            for skill in mod.FAMILIES:
+                self.assertNotIn(skill, taken, f"{mod.__name__}: {skill} is a SAT/ACT skill id")
+                self.assertNotIn(skill, seen, f"{skill} is defined in {mod.__name__} and {seen.get(skill)}")
+                seen[skill] = mod.__name__
+        self.assertEqual(calc_gen.FAMILIES, {})   # the calculus tables live in calc_topics
+        self.assertEqual(calc_bc.FAMILIES, {})
 
     def test_numeric_answers_are_exact(self):
         rng = random.Random(2)
@@ -159,6 +182,24 @@ class ScienceAndHistoryTests(unittest.TestCase):
             groups = {e[5] for e in entries}
             self.assertGreaterEqual(len(groups), 4, period)   # enough unrelated entries for wrong options
             self.assertEqual(set(apush_gen.SOURCES[period]), set(helpers.DIFFICULTIES))
+
+    def test_history_topics_partition_each_period(self):
+        by_period = {}
+        for skill, period, title, entries in apush_gen.topics():
+            self.assertIn(skill, apush_gen.FAMILIES)
+            self.assertGreaterEqual(len(entries), 8, skill)             # enough for a lesson's three tiers
+            self.assertGreaterEqual(len({e[5] for e in entries}), 2, skill)
+            self.assertEqual(title is None, period not in apush_gen.SPLITS, skill)
+            by_period.setdefault(period, []).extend(e[0] for e in entries)
+        for period, entries in apush_gen.PERIODS.items():
+            self.assertCountEqual(by_period[period], [e[0] for e in entries], period)
+        # every split period has a passage for each of its two topics
+        self.assertEqual(set(apush_gen.SOURCES_B), set(apush_gen.SPLITS))
+        self.assertEqual(set(apush_gen.SOURCE_TOPIC), set(apush_gen.SPLITS))
+        for period, pools in apush_gen.SOURCES_B.items():
+            self.assertEqual(set(pools), set(helpers.DIFFICULTIES))
+            (a, _), (b, _), _ = apush_gen.SPLITS[period]
+            self.assertIn(apush_gen.SOURCE_TOPIC[period], (a, b))
 
     def test_stem_signature_ignores_distractors_but_not_formulas(self):
         mk = lambda prompt, right, wrong: {"prompt": prompt, "correct_choice": "A", "choices": [

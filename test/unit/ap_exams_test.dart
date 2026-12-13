@@ -100,6 +100,15 @@ void main() {
         expect(shown.toSet(), hasLength(shown.length));
         expect(shown.length, greaterThanOrEqualTo(3));
       });
+
+      test('units are broken into topic-level skills', () {
+        final lessons = bundle.lessonsForDomain(bundle.domainIds.single);
+        final units = groupIntoUnits(lessons);
+        final headings = sectionHeadings(bundle, units).whereType<String>();
+        // more skills than units: at least one unit holds several topics
+        expect(units.length, greaterThan(headings.length));
+        expect(units.length, greaterThanOrEqualTo(15));
+      });
     });
   }
 

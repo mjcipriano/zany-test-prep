@@ -3,8 +3,8 @@
 All practice content is **original, SAT-, ACT- and AP-style** material with **no
 copyrighted College Board or ACT, Inc. questions**. Content is exam-agnostic by
 design: the SAT, the ACT and the AP courses share the same schemas. An AP course is
-one domain whose sections are its units; its `exam.yaml` sets `unit_headings: true`
-and `scoring.type: ap_5`.
+one domain whose sections are its units and whose skills are the topics taught within
+each unit; its `exam.yaml` sets `unit_headings: true` and `scoring.type: ap_5`.
 
 ## Where content lives
 

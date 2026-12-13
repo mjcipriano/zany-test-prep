@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "optimization",
-    "prompt": "A farmer has 80 meters of fencing to enclose a rectangular pen along a straight river; no fence is needed along the river. What is the greatest possible area, in square meters?",
+    "prompt": "A farmer has 184 meters of fencing to enclose a rectangular pen along a straight river; no fence is needed along the river. What is the greatest possible area, in square meters?",
     "choices": [
       {
         "id": "A",
-        "text": "40",
+        "text": "92",
         "rationale": "That is the length of the long side."
       },
       {
         "id": "B",
-        "text": "400",
-        "rationale": "With only three sides fenced, the best pen is not a square."
+        "text": "4232",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "1600",
+        "text": "8464",
         "rationale": "Maximise x(L − 2x)."
       },
       {
         "id": "D",
-        "text": "800",
-        "rationale": "Correct."
+        "text": "2116",
+        "rationale": "With only three sides fenced, the best pen is not a square."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "With width x, the area is x(80 − 2x), which peaks at x = 20: 20 × 40 = 800.",
+    "correct_choice": "B",
+    "explanation": "With width x, the area is x(184 − 2x), which peaks at x = 46: 46 × 92 = 4232.",
     "estimated_time_seconds": 80,
     "tags": [
       "optimization",
       "family:aa_optimization"
     ],
-    "answer_verification": "val=800"
+    "answer_verification": "val=4232"
   },
   {
     "question_id": "apcalcbc-calc-curve-analysis-medium-b0002",
@@ -54,38 +54,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "optimization",
-    "prompt": "A farmer has 176 meters of fencing to enclose a rectangular pen along a straight river; no fence is needed along the river. What is the greatest possible area, in square meters?",
+    "subskill": "concavity",
+    "prompt": "On which interval is the graph of f(x) = 2x³ − 54x − 3 concave up?",
     "choices": [
       {
         "id": "A",
-        "text": "1936",
-        "rationale": "With only three sides fenced, the best pen is not a square."
+        "text": "x > 3",
+        "rationale": "Concavity changes at the inflection point, not at a critical point."
       },
       {
         "id": "B",
-        "text": "7744",
-        "rationale": "Maximise x(L − 2x)."
+        "text": "x < 0",
+        "rationale": "There f″ is negative: concave down."
       },
       {
         "id": "C",
-        "text": "88",
-        "rationale": "That is the length of the long side."
+        "text": "−3 < x < 3",
+        "rationale": "That is where f decreases."
       },
       {
         "id": "D",
-        "text": "3872",
+        "text": "x > 0",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "With width x, the area is x(176 − 2x), which peaks at x = 44: 44 × 88 = 3872.",
+    "explanation": "f″(x) = 12x is positive for x > 0.",
     "estimated_time_seconds": 80,
     "tags": [
-      "optimization",
-      "family:aa_optimization"
+      "concavity",
+      "family:aa_concavity"
     ],
-    "answer_verification": "val=3872"
+    "answer_verification": "x > 0"
   },
   {
     "question_id": "apcalcbc-calc-curve-analysis-medium-b0003",
@@ -98,38 +98,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "concavity",
-    "prompt": "On which interval is the graph of f(x) = 2x³ + 6x² − 18x − 3 concave up?",
+    "subskill": "inflection_points",
+    "prompt": "At what value of x does the graph of f(x) = x³ + 9x² − 2x + 7 have a point of inflection?",
     "choices": [
       {
         "id": "A",
-        "text": "−3 < x < 1",
-        "rationale": "That is where f decreases."
+        "text": "-9",
+        "rationale": "f″(x) = 6x + 18, not 2x + 18."
       },
       {
         "id": "B",
-        "text": "x > −1",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "Solve f″(x) = 6x + 18 = 0."
       },
       {
         "id": "C",
-        "text": "x < −1",
-        "rationale": "There f″ is negative: concave down."
+        "text": "-3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x > 1",
-        "rationale": "Concavity changes at the inflection point, not at a critical point."
+        "text": "-6",
+        "rationale": "Set the second derivative, not the first, equal to 0."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f″(x) = 12x + 12 is positive for x > −1.",
+    "correct_choice": "C",
+    "explanation": "f″(x) = 6x + 18, which is 0 and changes sign at x = −3.",
     "estimated_time_seconds": 80,
     "tags": [
+      "derivative",
       "concavity",
-      "family:aa_concavity"
+      "family:aa_second_test"
     ],
-    "answer_verification": "x > −1"
+    "answer_verification": "val=-3"
   },
   {
     "question_id": "apcalcbc-calc-curve-analysis-medium-b0004",
@@ -142,39 +143,62 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inflection_points",
-    "prompt": "At what value of x does the graph of f(x) = x³ − 12x² + 9x + 2 have a point of inflection?",
+    "subskill": "extrema",
+    "prompt": "The table shows the sign of f′ for a differentiable function f. How many relative extrema does f have?",
     "choices": [
       {
         "id": "A",
-        "text": "-4",
-        "rationale": "Solve f″(x) = 6x − 24 = 0."
+        "text": "3",
+        "rationale": "Count only the boundary points where the sign of f′ changes."
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "Set the second derivative, not the first, equal to 0."
+        "text": "1",
+        "rationale": "Count only the boundary points where the sign of f′ changes."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "Count only the boundary points where the sign of f′ changes."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "f″(x) = 6x − 24, not 2x − 24."
+        "text": "2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "f″(x) = 6x − 24, which is 0 and changes sign at x = 4.",
+    "correct_choice": "D",
+    "explanation": "A relative extremum occurs where f′ changes sign; that happens 2 time(s).",
     "estimated_time_seconds": 80,
     "tags": [
-      "derivative",
-      "concavity",
-      "family:aa_second_test"
+      "sign-chart",
+      "family:aa_sign_chart"
     ],
-    "answer_verification": "val=4"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Sign of f′",
+        "headers": [
+          "Interval",
+          "Sign of f′"
+        ],
+        "rows": [
+          [
+            "x < 2",
+            "+"
+          ],
+          [
+            "2 < x < 3",
+            "−"
+          ],
+          [
+            "x > 3",
+            "+"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=2"
   },
   {
     "question_id": "apcalcbc-calc-curve-analysis-medium-b0005",
@@ -188,40 +212,511 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "concavity",
-    "prompt": "On which interval is the graph of f(x) = 2x³ − 3x² − 36x + 2 concave up?",
+    "prompt": "On which interval is the graph of f(x) = 2x³ + 6x² − 18x + 1 concave up?",
     "choices": [
       {
         "id": "A",
-        "text": "x < 1/2",
+        "text": "x < −1",
         "rationale": "There f″ is negative: concave down."
       },
       {
         "id": "B",
-        "text": "x > 3",
-        "rationale": "Concavity changes at the inflection point, not at a critical point."
-      },
-      {
-        "id": "C",
-        "text": "−2 < x < 3",
+        "text": "−3 < x < 1",
         "rationale": "That is where f decreases."
       },
       {
+        "id": "C",
+        "text": "x > 1",
+        "rationale": "Concavity changes at the inflection point, not at a critical point."
+      },
+      {
         "id": "D",
-        "text": "x > 1/2",
+        "text": "x > −1",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "f″(x) = 12x − 6 is positive for x > 1/2.",
+    "explanation": "f″(x) = 12x + 12 is positive for x > −1.",
     "estimated_time_seconds": 80,
     "tags": [
       "concavity",
       "family:aa_concavity"
     ],
-    "answer_verification": "x > 1/2"
+    "answer_verification": "x > −1"
   },
   {
     "question_id": "apcalcbc-calc-curve-analysis-medium-b0006",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "curve_analysis",
+    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "extrema",
+    "prompt": "The table shows the sign of f′ for a differentiable function f. How many relative extrema does f have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "Count only the boundary points where the sign of f′ changes."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "Count only the boundary points where the sign of f′ changes."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Count only the boundary points where the sign of f′ changes."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "A relative extremum occurs where f′ changes sign; that happens 2 time(s).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "sign-chart",
+      "family:aa_sign_chart"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Sign of f′",
+        "headers": [
+          "Interval",
+          "Sign of f′"
+        ],
+        "rows": [
+          [
+            "x < −2",
+            "+"
+          ],
+          [
+            "−2 < x < 3",
+            "−"
+          ],
+          [
+            "x > 3",
+            "+"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=2"
+  },
+  {
+    "question_id": "apcalcbc-calc-curve-analysis-medium-b0007",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "curve_analysis",
+    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "extrema",
+    "prompt": "The table shows the sign of f′ for a differentiable function f. How many relative extrema does f have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "Count only the boundary points where the sign of f′ changes."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "Count only the boundary points where the sign of f′ changes."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "Count only the boundary points where the sign of f′ changes."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "A relative extremum occurs where f′ changes sign; that happens 1 time(s).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "sign-chart",
+      "family:aa_sign_chart"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Sign of f′",
+        "headers": [
+          "Interval",
+          "Sign of f′"
+        ],
+        "rows": [
+          [
+            "x < −3",
+            "−"
+          ],
+          [
+            "−3 < x < −1",
+            "+"
+          ],
+          [
+            "x > −1",
+            "+"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=1"
+  },
+  {
+    "question_id": "apcalcbc-calc-curve-analysis-medium-b0008",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "curve_analysis",
+    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "optimization",
+    "prompt": "A farmer has 112 meters of fencing to enclose a rectangular pen along a straight river; no fence is needed along the river. What is the greatest possible area, in square meters?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "784",
+        "rationale": "With only three sides fenced, the best pen is not a square."
+      },
+      {
+        "id": "B",
+        "text": "3136",
+        "rationale": "Maximise x(L − 2x)."
+      },
+      {
+        "id": "C",
+        "text": "56",
+        "rationale": "That is the length of the long side."
+      },
+      {
+        "id": "D",
+        "text": "1568",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "With width x, the area is x(112 − 2x), which peaks at x = 28: 28 × 56 = 1568.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "optimization",
+      "family:aa_optimization"
+    ],
+    "answer_verification": "val=1568"
+  },
+  {
+    "question_id": "apcalcbc-calc-curve-analysis-medium-b0009",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "curve_analysis",
+    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inflection_points",
+    "prompt": "At what value of x does the graph of f(x) = x³ + 9x² + 3x − 8 have a point of inflection?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "-9",
+        "rationale": "f″(x) = 6x + 18, not 2x + 18."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "Solve f″(x) = 6x + 18 = 0."
+      },
+      {
+        "id": "D",
+        "text": "-6",
+        "rationale": "Set the second derivative, not the first, equal to 0."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "f″(x) = 6x + 18, which is 0 and changes sign at x = −3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "concavity",
+      "family:aa_second_test"
+    ],
+    "answer_verification": "val=-3"
+  },
+  {
+    "question_id": "apcalcbc-calc-curve-analysis-medium-b0010",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "curve_analysis",
+    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "concavity",
+    "prompt": "On which interval is the graph of f(x) = 2x³ + 12x² + 18x + 3 concave up?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x > −2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−3 < x < −1",
+        "rationale": "That is where f decreases."
+      },
+      {
+        "id": "C",
+        "text": "x < −2",
+        "rationale": "There f″ is negative: concave down."
+      },
+      {
+        "id": "D",
+        "text": "x > −1",
+        "rationale": "Concavity changes at the inflection point, not at a critical point."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "f″(x) = 12x + 24 is positive for x > −2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "concavity",
+      "family:aa_concavity"
+    ],
+    "answer_verification": "x > −2"
+  },
+  {
+    "question_id": "apcalcbc-calc-curve-analysis-medium-b0011",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "curve_analysis",
+    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "optimization",
+    "prompt": "A farmer has 152 meters of fencing to enclose a rectangular pen along a straight river; no fence is needed along the river. What is the greatest possible area, in square meters?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5776",
+        "rationale": "Maximise x(L − 2x)."
+      },
+      {
+        "id": "B",
+        "text": "2888",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "76",
+        "rationale": "That is the length of the long side."
+      },
+      {
+        "id": "D",
+        "text": "1444",
+        "rationale": "With only three sides fenced, the best pen is not a square."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "With width x, the area is x(152 − 2x), which peaks at x = 38: 38 × 76 = 2888.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "optimization",
+      "family:aa_optimization"
+    ],
+    "answer_verification": "val=2888"
+  },
+  {
+    "question_id": "apcalcbc-calc-curve-analysis-medium-b0012",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "curve_analysis",
+    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inflection_points",
+    "prompt": "At what value of x does the graph of f(x) = x³ + 15x² − 4x + 8 have a point of inflection?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-10",
+        "rationale": "Set the second derivative, not the first, equal to 0."
+      },
+      {
+        "id": "B",
+        "text": "-15",
+        "rationale": "f″(x) = 6x + 30, not 2x + 30."
+      },
+      {
+        "id": "C",
+        "text": "-5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "Solve f″(x) = 6x + 30 = 0."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "f″(x) = 6x + 30, which is 0 and changes sign at x = −5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "concavity",
+      "family:aa_second_test"
+    ],
+    "answer_verification": "val=-5"
+  },
+  {
+    "question_id": "apcalcbc-calc-curve-analysis-medium-b0013",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "curve_analysis",
+    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "extrema",
+    "prompt": "The table shows the sign of f′ for a differentiable function f. How many relative extrema does f have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "Count only the boundary points where the sign of f′ changes."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "Count only the boundary points where the sign of f′ changes."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Count only the boundary points where the sign of f′ changes."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "A relative extremum occurs where f′ changes sign; that happens 1 time(s).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "sign-chart",
+      "family:aa_sign_chart"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Sign of f′",
+        "headers": [
+          "Interval",
+          "Sign of f′"
+        ],
+        "rows": [
+          [
+            "x < −3",
+            "+"
+          ],
+          [
+            "−3 < x < 2",
+            "−"
+          ],
+          [
+            "x > 2",
+            "−"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=1"
+  },
+  {
+    "question_id": "apcalcbc-calc-curve-analysis-medium-b0014",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "curve_analysis",
+    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inflection_points",
+    "prompt": "At what value of x does the graph of f(x) = x³ + 3x² + 4x − 5 have a point of inflection?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "Solve f″(x) = 6x + 6 = 0."
+      },
+      {
+        "id": "B",
+        "text": "-3",
+        "rationale": "f″(x) = 6x + 6, not 2x + 6."
+      },
+      {
+        "id": "C",
+        "text": "-1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-2",
+        "rationale": "Set the second derivative, not the first, equal to 0."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "f″(x) = 6x + 6, which is 0 and changes sign at x = −1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "concavity",
+      "family:aa_second_test"
+    ],
+    "answer_verification": "val=-1"
+  },
+  {
+    "question_id": "apcalcbc-calc-curve-analysis-medium-b0015",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -289,7 +784,7 @@
     "answer_verification": "val=1"
   },
   {
-    "question_id": "apcalcbc-calc-curve-analysis-medium-b0007",
+    "question_id": "apcalcbc-calc-curve-analysis-medium-b0016",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -333,7 +828,7 @@
     "answer_verification": "val=200"
   },
   {
-    "question_id": "apcalcbc-calc-curve-analysis-medium-b0008",
+    "question_id": "apcalcbc-calc-curve-analysis-medium-b0017",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -377,7 +872,7 @@
     "answer_verification": "val=1352"
   },
   {
-    "question_id": "apcalcbc-calc-curve-analysis-medium-b0009",
+    "question_id": "apcalcbc-calc-curve-analysis-medium-b0018",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -421,7 +916,7 @@
     "answer_verification": "val=288"
   },
   {
-    "question_id": "apcalcbc-calc-curve-analysis-medium-b0010",
+    "question_id": "apcalcbc-calc-curve-analysis-medium-b0019",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -465,7 +960,7 @@
     "answer_verification": "x > 1/2"
   },
   {
-    "question_id": "apcalcbc-calc-curve-analysis-medium-b0011",
+    "question_id": "apcalcbc-calc-curve-analysis-medium-b0020",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -508,428 +1003,5 @@
       "family:aa_second_test"
     ],
     "answer_verification": "val=-3"
-  },
-  {
-    "question_id": "apcalcbc-calc-curve-analysis-medium-b0012",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "curve_analysis",
-    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "concavity",
-    "prompt": "On which interval is the graph of f(x) = 2x³ − 12x² + 1 concave up?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0 < x < 4",
-        "rationale": "That is where f decreases."
-      },
-      {
-        "id": "B",
-        "text": "x > 4",
-        "rationale": "Concavity changes at the inflection point, not at a critical point."
-      },
-      {
-        "id": "C",
-        "text": "x > 2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "x < 2",
-        "rationale": "There f″ is negative: concave down."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "f″(x) = 12x − 24 is positive for x > 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "concavity",
-      "family:aa_concavity"
-    ],
-    "answer_verification": "x > 2"
-  },
-  {
-    "question_id": "apcalcbc-calc-curve-analysis-medium-b0013",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "curve_analysis",
-    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inflection_points",
-    "prompt": "At what value of x does the graph of f(x) = x³ + 12x² + 6x − 1 have a point of inflection?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-8",
-        "rationale": "Set the second derivative, not the first, equal to 0."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Solve f″(x) = 6x + 24 = 0."
-      },
-      {
-        "id": "C",
-        "text": "-4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "-12",
-        "rationale": "f″(x) = 6x + 24, not 2x + 24."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "f″(x) = 6x + 24, which is 0 and changes sign at x = −4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "concavity",
-      "family:aa_second_test"
-    ],
-    "answer_verification": "val=-4"
-  },
-  {
-    "question_id": "apcalcbc-calc-curve-analysis-medium-b0014",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "curve_analysis",
-    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "optimization",
-    "prompt": "A farmer has 136 meters of fencing to enclose a rectangular pen along a straight river; no fence is needed along the river. What is the greatest possible area, in square meters?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4624",
-        "rationale": "Maximise x(L − 2x)."
-      },
-      {
-        "id": "B",
-        "text": "2312",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "1156",
-        "rationale": "With only three sides fenced, the best pen is not a square."
-      },
-      {
-        "id": "D",
-        "text": "68",
-        "rationale": "That is the length of the long side."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "With width x, the area is x(136 − 2x), which peaks at x = 34: 34 × 68 = 2312.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "optimization",
-      "family:aa_optimization"
-    ],
-    "answer_verification": "val=2312"
-  },
-  {
-    "question_id": "apcalcbc-calc-curve-analysis-medium-b0015",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "curve_analysis",
-    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "optimization",
-    "prompt": "A farmer has 192 meters of fencing to enclose a rectangular pen along a straight river; no fence is needed along the river. What is the greatest possible area, in square meters?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "96",
-        "rationale": "That is the length of the long side."
-      },
-      {
-        "id": "B",
-        "text": "4608",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "9216",
-        "rationale": "Maximise x(L − 2x)."
-      },
-      {
-        "id": "D",
-        "text": "2304",
-        "rationale": "With only three sides fenced, the best pen is not a square."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "With width x, the area is x(192 − 2x), which peaks at x = 48: 48 × 96 = 4608.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "optimization",
-      "family:aa_optimization"
-    ],
-    "answer_verification": "val=4608"
-  },
-  {
-    "question_id": "apcalcbc-calc-curve-analysis-medium-b0016",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "curve_analysis",
-    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "concavity",
-    "prompt": "On which interval is the graph of f(x) = 2x³ − 6x² − 18x concave up?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x < 1",
-        "rationale": "There f″ is negative: concave down."
-      },
-      {
-        "id": "B",
-        "text": "−1 < x < 3",
-        "rationale": "That is where f decreases."
-      },
-      {
-        "id": "C",
-        "text": "x > 3",
-        "rationale": "Concavity changes at the inflection point, not at a critical point."
-      },
-      {
-        "id": "D",
-        "text": "x > 1",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "f″(x) = 12x − 12 is positive for x > 1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "concavity",
-      "family:aa_concavity"
-    ],
-    "answer_verification": "x > 1"
-  },
-  {
-    "question_id": "apcalcbc-calc-curve-analysis-medium-b0017",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "curve_analysis",
-    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "extrema",
-    "prompt": "The table shows the sign of f′ for a differentiable function f. How many relative extrema does f have?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "Count only the boundary points where the sign of f′ changes."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "Count only the boundary points where the sign of f′ changes."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "Count only the boundary points where the sign of f′ changes."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A relative extremum occurs where f′ changes sign; that happens 2 time(s).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "sign-chart",
-      "family:aa_sign_chart"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Sign of f′",
-        "headers": [
-          "Interval",
-          "Sign of f′"
-        ],
-        "rows": [
-          [
-            "x < −5",
-            "+"
-          ],
-          [
-            "−5 < x < −3",
-            "−"
-          ],
-          [
-            "x > −3",
-            "+"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=2"
-  },
-  {
-    "question_id": "apcalcbc-calc-curve-analysis-medium-b0018",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "curve_analysis",
-    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inflection_points",
-    "prompt": "At what value of x does the graph of f(x) = x³ + 9x² + 6x − 2 have a point of inflection?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-9",
-        "rationale": "f″(x) = 6x + 18, not 2x + 18."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Solve f″(x) = 6x + 18 = 0."
-      },
-      {
-        "id": "C",
-        "text": "-6",
-        "rationale": "Set the second derivative, not the first, equal to 0."
-      },
-      {
-        "id": "D",
-        "text": "-3",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "f″(x) = 6x + 18, which is 0 and changes sign at x = −3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "concavity",
-      "family:aa_second_test"
-    ],
-    "answer_verification": "val=-3"
-  },
-  {
-    "question_id": "apcalcbc-calc-curve-analysis-medium-b0019",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "curve_analysis",
-    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inflection_points",
-    "prompt": "At what value of x does the graph of f(x) = x³ − 3x² + 2x − 3 have a point of inflection?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "Set the second derivative, not the first, equal to 0."
-      },
-      {
-        "id": "B",
-        "text": "-1",
-        "rationale": "Solve f″(x) = 6x − 6 = 0."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "f″(x) = 6x − 6, not 2x − 6."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "f″(x) = 6x − 6, which is 0 and changes sign at x = 1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "concavity",
-      "family:aa_second_test"
-    ],
-    "answer_verification": "val=1"
-  },
-  {
-    "question_id": "apcalcbc-calc-curve-analysis-medium-b0020",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "curve_analysis",
-    "lesson_id": "apcalcbc-calc-curve-analysis-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "optimization",
-    "prompt": "A farmer has 200 meters of fencing to enclose a rectangular pen along a straight river; no fence is needed along the river. What is the greatest possible area, in square meters?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10000",
-        "rationale": "Maximise x(L − 2x)."
-      },
-      {
-        "id": "B",
-        "text": "5000",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "2500",
-        "rationale": "With only three sides fenced, the best pen is not a square."
-      },
-      {
-        "id": "D",
-        "text": "100",
-        "rationale": "That is the length of the long side."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "With width x, the area is x(200 − 2x), which peaks at x = 50: 50 × 100 = 5000.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "optimization",
-      "family:aa_optimization"
-    ],
-    "answer_verification": "val=5000"
   }
 ]

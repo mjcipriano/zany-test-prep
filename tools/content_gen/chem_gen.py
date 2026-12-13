@@ -1,4 +1,4 @@
-"""Question families for AP Chemistry: one or two skills per course unit.
+"""Question families for AP Chemistry: two or three topics per course unit.
 
 Most families are small generators over tables of real chemical data (molar
 masses, geometries, reduction potentials, bond enthalpies). Whatever a

@@ -33,7 +33,7 @@ AP_TITLES = {
     "substitution": "Substitution & Standard Antiderivatives",
     "slope_fields_modeling": "Modeling & Slope Fields",
     "separable_equations": "Separable Equations & Exponential Models",
-    "average_value_motion": "Average Value, Motion & Accumulation", "area_volume": "Area & Volume",
+    "average_value_motion": "Average Value, Motion & Accumulation", "integral_area_volume": "Area & Volume by Integration",
     "integration_techniques": "Parts, Partial Fractions & Improper Integrals",
     "euler_logistic_arc": "Euler's Method, Logistic Growth & Arc Length",
     "parametric_vector": "Parametric & Vector-Valued Functions", "polar_calculus": "Polar Curves",
@@ -46,7 +46,7 @@ AP_TITLES = {
     "sinusoidal_functions": "Sinusoidal & Tangent Functions",
     "inverse_trig_equations": "Inverse Trig & Trig Equations", "trig_identities": "Trigonometric Identities",
     "function_composition_inverses": "Composition & Inverses", "trig_functions": "Trigonometric Functions",
-    "trig_equations_identities": "Trig Equations & Identities", "polar_functions": "Polar Functions",
+    "polar_functions": "Polar Functions",
     "nonlinear_equations": "Nonlinear Equations", "statistical_inference": "Inference from Data",
     "matrices_vectors": "Matrices & Vectors",
     "motion_1d": "Motion in One Dimension", "motion_2d": "Vectors & Projectile Motion",
@@ -149,7 +149,7 @@ _CALC_U1_5 = [
 ]
 _INTEGRATION = ["riemann_accumulation", "fundamental_theorem", "substitution"]
 _DIFF_EQ = ["slope_fields_modeling", "separable_equations"]
-_APPLICATIONS = ["average_value_motion", "area_volume"]
+_APPLICATIONS = ["average_value_motion", "integral_area_volume"]
 _CALC_AB_UNITS = _CALC_U1_5 + [
     ("integration", "Unit 6 · Integration & Accumulation", _INTEGRATION),
     ("differential_equations", "Unit 7 · Differential Equations", _DIFF_EQ),

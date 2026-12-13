@@ -1,11 +1,14 @@
 """Question families for AP Physics 1 (algebra-based mechanics and fluids).
 
-One skill per course unit. Every family is ``fn(rng, difficulty) -> body`` and
+Skills follow the topics within each course unit. Every family is ``fn(rng, difficulty) -> body`` and
 mixes calculation with the qualitative reasoning the exam leans on. Numbers
 are chosen so answers come out clean with g = 10 m/s², which each prompt
 states when it matters.
 """
 from __future__ import annotations
+
+import functools
+import re
 
 from .ap_core import Item, authored, dec, num, sig, table, table_of, text
 
@@ -1440,8 +1443,7 @@ _PENDULUMS = [(2.5, "π"), (0.4, "0.4π"), (0.9, "0.6π"), (1.6, "0.8π"), (10, 
 def _pi_alts(right):
     """Wrong multiples of π near a right answer like '0.4π'."""
     base = float(right[:-1] or 1)
-    return [f"{dec(x)}π".replace("1π", "π") if dec(x) != "1" else "π"
-            for x in (base * 2, base / 2, base * base if base != 1 else 4, base * 5)]
+    return [_pi_times(x) for x in (base * 2, base / 2, base * base if base != 1 else 4, base * 5)]
 
 
 def os_spring(rng, d):
@@ -1546,10 +1548,16 @@ def os_energy(rng, d):
              why=f"Energy conservation gives v = ω√(A² − x²) = ({w})√({amp}² − {x}²) = {dec(v, 3)} m/s.")
 
 
+def _pi_times(x):
+    """A multiple of π: 0.1π, 2π, and plain π for 1."""
+    s = dec(x, 3)
+    return "π" if s == "1" else f"{s}π"
+
+
 def os_equation(rng, d):
     """Reading x(t) = A cos(ωt)."""
     amp, f = rng.choice([0.1, 0.2, 0.3, 0.5, 0.05]), rng.choice([0.5, 1, 2, 4, 5])
-    wtxt = f"{dec(2 * f)}π".replace("1π", "π") if dec(2 * f) != "1" else "π"
+    wtxt = _pi_times(2 * f)
     eq = f"x(t) = {amp} cos({wtxt}t), with x in meters and t in seconds"
     if d == "easy":
         return q(rng, f"The position of an oscillating block is {eq}. What is the amplitude of the motion?",
@@ -1570,8 +1578,8 @@ def os_equation(rng, d):
                  [(1 / f if f != 1 else 2, "That is the period."), (2 * f, "ω = 2πf, so f = ω/(2π)."), (f / 2 if f != 1 else 0.5, "f = ω/(2π).")],
                  sub="shm_equation", tags=["oscillations", "equation"],
                  why=f"ω = {wtxt} rad/s and f = ω/(2π) = {dec(f)} Hz.")
-    vtxt = f"{dec(amp * 2 * f, 3)}π".replace("1π", "π") if dec(amp * 2 * f, 3) != "1" else "π"
-    alts = [f"{dec(amp * 2 * f * c, 3)}π" for c in (2, 0.5, 4)] + [dec(amp, 3)]
+    vtxt = _pi_times(amp * 2 * f)
+    alts = [_pi_times(amp * 2 * f * c) for c in (2, 0.5, 4)] + [dec(amp, 3)]
     return text(rng, f"The position of an oscillating block is {eq}. What is the block's maximum speed?",
                 f"{vtxt} m/s", [(f"{a} m/s", "v_max = Aω.") for a in alts if a != vtxt],
                 sub="shm_equation", tags=["oscillations", "equation"],
@@ -2136,6 +2144,19 @@ def fl_flow_rate(rng, d):
              why=f"The flow rate is conserved: ({big})({v1}) = {n}({small})v, so v = {dec(v2)} m/s.")
 
 
+_ARTICLE = re.compile(r"\b([Aa]) (?=(?:8\d*|11|18)(?:[.,]\d+)? )")
+
+
+def _an(fn):
+    """'A 8 kg crate' reads 'An 8 kg crate': fix the article before 8, 11, 18 and 80-something."""
+    @functools.wraps(fn)
+    def fixed(rng, d):
+        body = fn(rng, d)
+        body["prompt"] = _ARTICLE.sub(lambda m: m.group(1) + "n ", body["prompt"])
+        return body
+    return fixed
+
+
 FAMILIES = table_of(
     # Unit 1
     ("motion_1d", [kn_accel, kn_freefall, kn_graphs]),
@@ -2163,3 +2184,4 @@ FAMILIES = table_of(
     ("pressure_buoyancy", [fl_pressure, fl_buoyancy, fl_concepts]),
     ("fluid_flow", [fl_continuity, fl_bernoulli, fl_flow_rate]),
 )
+FAMILIES = {skill: {d: [_an(fn) for fn in fns] for d, fns in by_diff.items()} for skill, by_diff in FAMILIES.items()}

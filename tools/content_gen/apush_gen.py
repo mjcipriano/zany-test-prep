@@ -1,9 +1,10 @@
-"""Question families for AP United States History: one skill per period.
+"""Question families for AP United States History: one or two topics per period.
 
 Each period has a table of developments (what it was, what led to it, what
 followed from it) from which four kinds of question are generated:
-identification, causation in both directions, and chronology. A short
-original secondary-source passage per period adds stimulus-based questions.
+identification, causation in both directions, and chronology. Periods 2-8
+are split into two topics (SPLITS), each drawing on its own developments. A
+short original secondary-source passage per topic adds stimulus-based questions.
 Everything here is original text; no exam or textbook material is quoted.
 """
 from __future__ import annotations

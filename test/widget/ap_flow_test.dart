@@ -18,6 +18,12 @@ void main() {
     expect(find.text('AP Calc AB'), findsOneWidget); // under the app title
     expect(find.text('CALCULUS AB'), findsOneWidget);
     expect(find.text('Unit 1 · Limits & Continuity'), findsOneWidget);
+    // Unit 1 is four topics long, so the next unit starts below the fold.
+    await tester.scrollUntilVisible(
+      find.text('Unit 2 · Differentiation: Definition & Rules'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(
       find.text('Unit 2 · Differentiation: Definition & Rules'),
       findsOneWidget,

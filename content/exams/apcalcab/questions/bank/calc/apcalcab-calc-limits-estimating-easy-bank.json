@@ -10,65 +10,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "estimate_limits",
-    "prompt": "The table gives values of a function f near x = 4. What is the best estimate of the limit of f(x) as x approaches 4?",
+    "subskill": "one_sided_limits",
+    "prompt": "As x approaches 1 from the left, f(x) approaches 7. As x approaches 1 from the right, f(x) approaches 7. Also, f(1) = 10. What is the limit of f(x) as x approaches 1?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "That is the x-value being approached, not the limit of f(x)."
-      },
-      {
-        "id": "B",
-        "text": "6.2",
-        "rationale": "Use the values closest to the point, which are heading toward a single number."
-      },
-      {
-        "id": "C",
-        "text": "6",
+        "text": "7",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "10",
+        "rationale": "The value of f at the point does not decide the limit."
+      },
+      {
+        "id": "C",
+        "text": "The limit does not exist",
+        "rationale": "Compare the two one-sided limits."
+      },
+      {
         "id": "D",
-        "text": "9",
-        "rationale": "The limit describes nearby values, not the value at the point."
+        "text": "14",
+        "rationale": "Both one-sided limits must be considered."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "From both sides the values of f(x) get arbitrarily close to 6, so the limit is 6.",
+    "correct_choice": "A",
+    "explanation": "The one-sided limits agree, so the limit is their common value, 7. The value of f at the point plays no part.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
-      "table",
-      "family:lim_table"
+      "one-sided",
+      "family:lim_one_sided"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "3.9",
-          "3.99",
-          "3.999",
-          "4.001",
-          "4.01",
-          "4.1"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "6.2",
-            "6.02",
-            "6.002",
-            "5.998",
-            "5.98",
-            "5.8"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=6"
+    "answer_verification": "7"
   },
   {
     "question_id": "apcalcab-calc-limits-estimating-easy-b0002",
@@ -81,132 +55,68 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_sided_limits",
-    "prompt": "As x approaches 6 from the left, f(x) approaches −1. As x approaches 6 from the right, f(x) approaches 1. Also, f(6) = 3. What is the limit of f(x) as x approaches 6?",
+    "subskill": "estimate_limits",
+    "prompt": "The table gives values of a function f near x = 3. What is the best estimate of the limit of f(x) as x approaches 3?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "The value of f at the point does not decide the limit."
+        "text": "8.8",
+        "rationale": "Use the values closest to the point, which are heading toward a single number."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Both one-sided limits must be considered."
+        "text": "13",
+        "rationale": "The limit describes nearby values, not the value at the point."
       },
       {
         "id": "C",
-        "text": "−1",
-        "rationale": "The two-sided limit needs the one-sided limits to agree."
+        "text": "9",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The limit does not exist",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "That is the x-value being approached, not the limit of f(x)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The one-sided limits differ, so the two-sided limit does not exist. The value of f at the point plays no part.",
+    "correct_choice": "C",
+    "explanation": "From both sides the values of f(x) get arbitrarily close to 9, so the limit is 9.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
-      "one-sided",
-      "family:lim_one_sided"
+      "table",
+      "family:lim_table"
     ],
-    "answer_verification": "The limit does not exist"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "2.9",
+          "2.99",
+          "2.999",
+          "3.001",
+          "3.01",
+          "3.1"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "8.8",
+            "8.98",
+            "8.998",
+            "9.002",
+            "9.02",
+            "9.2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=9"
   },
   {
     "question_id": "apcalcab-calc-limits-estimating-easy-b0003",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcab-calc-limits-estimating-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_sided_limits",
-    "prompt": "Let f(x) = 2x + 1 for x < 0 and f(x) = −x² + 2 for x ≥ 0. What is the limit of f(x) as x approaches 0 from the right?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "Substitute the boundary value into the correct piece."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "That is the limit from the other side; use the piece that applies on the right."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "5",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "From the right, f follows the second piece; substituting x = 0 gives 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "piecewise",
-      "family:lim_piecewise"
-    ],
-    "answer_verification": "val=2"
-  },
-  {
-    "question_id": "apcalcab-calc-limits-estimating-easy-b0004",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcab-calc-limits-estimating-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_sided_limits",
-    "prompt": "Let f(x) = x + 2 for x < 0 and f(x) = x² + 6 for x ≥ 0. What is the limit of f(x) as x approaches 0 from the left?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Substitute the boundary value into the correct piece."
-      },
-      {
-        "id": "B",
-        "text": "5",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "That is the limit from the other side; use the piece that applies on the left."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "From the left, f follows the first piece; substituting x = 0 gives 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "piecewise",
-      "family:lim_piecewise"
-    ],
-    "answer_verification": "val=2"
-  },
-  {
-    "question_id": "apcalcab-calc-limits-estimating-easy-b0005",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -221,27 +131,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "15",
-        "rationale": "The limit describes nearby values, not the value at the point."
-      },
-      {
-        "id": "C",
-        "text": "8.9",
+        "text": "3.8",
         "rationale": "Use the values closest to the point, which are heading toward a single number."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
         "text": "1",
         "rationale": "That is the x-value being approached, not the limit of f(x)."
+      },
+      {
+        "id": "D",
+        "text": "10",
+        "rationale": "The limit describes nearby values, not the value at the point."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "From both sides the values of f(x) get arbitrarily close to 9, so the limit is 9.",
+    "correct_choice": "B",
+    "explanation": "From both sides the values of f(x) get arbitrarily close to 4, so the limit is 4.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -264,91 +174,20 @@
         "rows": [
           [
             "f(x)",
-            "8.9",
-            "8.99",
-            "8.999",
-            "9.001",
-            "9.01",
-            "9.1"
+            "3.8",
+            "3.98",
+            "3.998",
+            "4.002",
+            "4.02",
+            "4.2"
           ]
         ]
       }
     },
-    "answer_verification": "val=9"
+    "answer_verification": "val=4"
   },
   {
-    "question_id": "apcalcab-calc-limits-estimating-easy-b0006",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcab-calc-limits-estimating-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "estimate_limits",
-    "prompt": "The table gives values of a function f near x = 4. What is the best estimate of the limit of f(x) as x approaches 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "That is the x-value being approached, not the limit of f(x)."
-      },
-      {
-        "id": "B",
-        "text": "-6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-6.1",
-        "rationale": "Use the values closest to the point, which are heading toward a single number."
-      },
-      {
-        "id": "D",
-        "text": "-1",
-        "rationale": "The limit describes nearby values, not the value at the point."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "From both sides the values of f(x) get arbitrarily close to -6, so the limit is -6.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "table",
-      "family:lim_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "3.9",
-          "3.99",
-          "3.999",
-          "4.001",
-          "4.01",
-          "4.1"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "-6.1",
-            "-6.01",
-            "-6.001",
-            "-5.999",
-            "-5.99",
-            "-5.9"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=-6"
-  },
-  {
-    "question_id": "apcalcab-calc-limits-estimating-easy-b0007",
+    "question_id": "apcalcab-calc-limits-estimating-easy-b0004",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -359,12 +198,57 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_sided_limits",
-    "prompt": "As x approaches −3 from the left, f(x) approaches 0. As x approaches −3 from the right, f(x) approaches 0. Also, f(−3) = 5. What is the limit of f(x) as x approaches −3?",
+    "prompt": "As x approaches 2 from the left, f(x) approaches 5. As x approaches 2 from the right, f(x) approaches 6. Also, f(2) = 7. What is the limit of f(x) as x approaches 2?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
+        "text": "7",
         "rationale": "The value of f at the point does not decide the limit."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "Both one-sided limits must be considered."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "The two-sided limit needs the one-sided limits to agree."
+      },
+      {
+        "id": "D",
+        "text": "The limit does not exist",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The one-sided limits differ, so the two-sided limit does not exist. The value of f at the point plays no part.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "one-sided",
+      "family:lim_one_sided"
+    ],
+    "answer_verification": "The limit does not exist"
+  },
+  {
+    "question_id": "apcalcab-calc-limits-estimating-easy-b0005",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcab-calc-limits-estimating-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_sided_limits",
+    "prompt": "Let f(x) = −4x + 2 for x < 0 and f(x) = −2x² for x ≥ 0. What is the limit of f(x) as x approaches 0 from the right?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-4",
+        "rationale": "Substitute the boundary value into the correct piece."
       },
       {
         "id": "B",
@@ -373,27 +257,27 @@
       },
       {
         "id": "C",
-        "text": "The limit does not exist",
-        "rationale": "Compare the two one-sided limits."
+        "text": "2",
+        "rationale": "That is the limit from the other side; use the piece that applies on the right."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Limits are not found by averaging."
+        "text": "-1",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The one-sided limits agree, so the limit is their common value, 0. The value of f at the point plays no part.",
+    "explanation": "From the right, f follows the second piece; substituting x = 0 gives 0.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
-      "one-sided",
-      "family:lim_one_sided"
+      "piecewise",
+      "family:lim_piecewise"
     ],
-    "answer_verification": "0"
+    "answer_verification": "val=0"
   },
   {
-    "question_id": "apcalcab-calc-limits-estimating-easy-b0008",
+    "question_id": "apcalcab-calc-limits-estimating-easy-b0006",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -438,7 +322,7 @@
     "answer_verification": "The limit does not exist"
   },
   {
-    "question_id": "apcalcab-calc-limits-estimating-easy-b0009",
+    "question_id": "apcalcab-calc-limits-estimating-easy-b0007",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -483,7 +367,7 @@
     "answer_verification": "The limit does not exist"
   },
   {
-    "question_id": "apcalcab-calc-limits-estimating-easy-b0010",
+    "question_id": "apcalcab-calc-limits-estimating-easy-b0008",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -528,7 +412,7 @@
     "answer_verification": "val=-32"
   },
   {
-    "question_id": "apcalcab-calc-limits-estimating-easy-b0011",
+    "question_id": "apcalcab-calc-limits-estimating-easy-b0009",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -573,7 +457,7 @@
     "answer_verification": "val=-15"
   },
   {
-    "question_id": "apcalcab-calc-limits-estimating-easy-b0012",
+    "question_id": "apcalcab-calc-limits-estimating-easy-b0010",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -644,7 +528,7 @@
     "answer_verification": "val=-6"
   },
   {
-    "question_id": "apcalcab-calc-limits-estimating-easy-b0013",
+    "question_id": "apcalcab-calc-limits-estimating-easy-b0011",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -715,7 +599,7 @@
     "answer_verification": "val=1"
   },
   {
-    "question_id": "apcalcab-calc-limits-estimating-easy-b0014",
+    "question_id": "apcalcab-calc-limits-estimating-easy-b0012",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -786,7 +670,7 @@
     "answer_verification": "val=-4"
   },
   {
-    "question_id": "apcalcab-calc-limits-estimating-easy-b0015",
+    "question_id": "apcalcab-calc-limits-estimating-easy-b0013",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -831,7 +715,7 @@
     "answer_verification": "8"
   },
   {
-    "question_id": "apcalcab-calc-limits-estimating-easy-b0016",
+    "question_id": "apcalcab-calc-limits-estimating-easy-b0014",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -876,7 +760,7 @@
     "answer_verification": "val=2"
   },
   {
-    "question_id": "apcalcab-calc-limits-estimating-easy-b0017",
+    "question_id": "apcalcab-calc-limits-estimating-easy-b0015",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -921,7 +805,7 @@
     "answer_verification": "1"
   },
   {
-    "question_id": "apcalcab-calc-limits-estimating-easy-b0018",
+    "question_id": "apcalcab-calc-limits-estimating-easy-b0016",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -966,7 +850,7 @@
     "answer_verification": "val=2"
   },
   {
-    "question_id": "apcalcab-calc-limits-estimating-easy-b0019",
+    "question_id": "apcalcab-calc-limits-estimating-easy-b0017",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -1011,7 +895,7 @@
     "answer_verification": "val=-5"
   },
   {
-    "question_id": "apcalcab-calc-limits-estimating-easy-b0020",
+    "question_id": "apcalcab-calc-limits-estimating-easy-b0018",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -1054,5 +938,121 @@
       "family:lim_piecewise"
     ],
     "answer_verification": "val=-10"
+  },
+  {
+    "question_id": "apcalcab-calc-limits-estimating-easy-b0019",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcab-calc-limits-estimating-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_sided_limits",
+    "prompt": "As x approaches −3 from the left, f(x) approaches −6. As x approaches −3 from the right, f(x) approaches −4. Also, f(−3) = −8. What is the limit of f(x) as x approaches −3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−4",
+        "rationale": "Both one-sided limits must be considered."
+      },
+      {
+        "id": "B",
+        "text": "−6",
+        "rationale": "The two-sided limit needs the one-sided limits to agree."
+      },
+      {
+        "id": "C",
+        "text": "−8",
+        "rationale": "The value of f at the point does not decide the limit."
+      },
+      {
+        "id": "D",
+        "text": "The limit does not exist",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The one-sided limits differ, so the two-sided limit does not exist. The value of f at the point plays no part.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "one-sided",
+      "family:lim_one_sided"
+    ],
+    "answer_verification": "The limit does not exist"
+  },
+  {
+    "question_id": "apcalcab-calc-limits-estimating-easy-b0020",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcab-calc-limits-estimating-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "estimate_limits",
+    "prompt": "The table gives values of a function f near x = 2. What is the best estimate of the limit of f(x) as x approaches 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "The limit describes nearby values, not the value at the point."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "That is the x-value being approached, not the limit of f(x)."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "3.1",
+        "rationale": "Use the values closest to the point, which are heading toward a single number."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "From both sides the values of f(x) get arbitrarily close to 3, so the limit is 3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "table",
+      "family:lim_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "1.9",
+          "1.99",
+          "1.999",
+          "2.001",
+          "2.01",
+          "2.1"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "3.1",
+            "3.01",
+            "3.001",
+            "2.999",
+            "2.99",
+            "2.9"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=3"
   }
 ]

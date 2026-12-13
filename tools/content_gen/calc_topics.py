@@ -686,7 +686,7 @@ MODELS = [("{y}", "the rate of change of {q} is proportional to {q} itself", "d{
           ("{y}", "{q} increases at a constant rate r while also decreasing at a rate proportional to {q}",
            "d{y}/dt = r − k{y}", ["d{y}/dt = r·k{y}", "d{y}/dt = k{y} − r", "d{y}/dt = (r − k){y}"], "hard"),
           ("{y}", "the rate of change of {q} is proportional to both {q} and the time t", "d{y}/dt = k{y}t", ["d{y}/dt = k({y} + t)", "d{y}/dt = k{y}/t", "d{y}/dt = k{y}"], "hard")]
-QUANTITIES = [("P", "a population P"), ("M", "the mass M of a substance"), ("T", "the temperature T of an object"),
+QUANTITIES = [("P", "a population P"), ("M", "the mass M of a substance"), ("H", "the temperature H of an object"),
               ("V", "the volume V of water in a tank"), ("N", "the number N of people who have heard a rumor"),
               ("A", "the amount A of a drug in the body"), ("y", "a quantity y")]
 
@@ -802,7 +802,7 @@ def bi_arc_length(rng, d):
                     (3 * k, "That is only the vertical distance.")],
                    sub="arc_length", tags=["integration", "arc-length"],
                    why=f"y′ = 3/4, so the length is ∫ √(1 + 9/16) dx = (5/4)({4 * k}) = {5 * k}.")
-    a = rng.randint(2, 7)
+    a = rng.randint(3, 7)   # a = 2 would make two of the distractors equal (a² = 2a)
     if rng.random() < 0.5:
         frac = rng.choice([F(1, 2), F(1, 3), F(1, 4), F(2, 3), F(1, 6), 1])
         return text(rng, f"A curve is given by x = {a} cos t and y = {a} sin t for 0 ≤ t ≤ {pi(frac)}. What is its "
@@ -811,7 +811,7 @@ def bi_arc_length(rng, d):
                      (pi(2 * a * frac), "Integrate the speed, " + str(a) + ", over the interval.")],
                     sub="arc_length", tags=["parametric", "arc-length"],
                     why=f"√((dx/dt)² + (dy/dt)²) = √({a * a}sin²t + {a * a}cos²t) = {a}, so the length is {a}·{pi(frac)} = {pi(a * frac)}.")
-    T = rng.randint(2, 6)
+    T = rng.randint(3, 7)
     return num(rng, f"A particle's position is x = 3t², y = 4t² for 0 ≤ t ≤ {T}. What is the length of its path?",
                5 * T * T,
                [(7 * T * T, "Combine the components with the Pythagorean theorem."), (10 * T, "That is the speed at the final time; integrate the speed."),
@@ -893,7 +893,7 @@ FAMILIES = table_of(
     ("separable_equations", [_g.de_separable, _g.de_exponential, _g.de_general]),
     # Unit 8
     ("average_value_motion", [_g.ia_average, _g.ia_motion, _g.ia_accumulation]),
-    ("area_volume", [_g.ia_area, _g.ia_volume, ia_cross_section]),
+    ("integral_area_volume", [_g.ia_area, _g.ia_volume, ia_cross_section]),
     # BC only
     ("integration_techniques", [_bc.bi_parts, _bc.bi_partial, _bc.bi_improper]),
     ("euler_logistic_arc", [_bc.bi_euler, _bc.bi_logistic, bi_arc_length]),

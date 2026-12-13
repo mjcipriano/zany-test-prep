@@ -1304,7 +1304,7 @@ for _old, (_new, _title) in {
     "derivative_analysis": ("curve_analysis", "Concavity, Curve Sketching & Optimization"),
     "integration": ("fundamental_theorem", "The Fundamental Theorem of Calculus"),
     "differential_equations": ("separable_equations", "Separable Equations & Exponential Models"),
-    "integration_applications": ("area_volume", "Area & Volume"),
+    "integration_applications": ("integral_area_volume", "Area & Volume by Integration"),
     "advanced_integration": ("integration_techniques", "Parts, Partial Fractions & Improper Integrals"),
     "parametric_polar_vector": ("parametric_vector", "Parametric & Vector-Valued Functions"),
     "infinite_series": ("power_series", "Taylor & Power Series"),

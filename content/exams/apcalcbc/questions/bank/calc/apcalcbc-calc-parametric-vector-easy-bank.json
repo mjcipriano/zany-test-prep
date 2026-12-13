@@ -11,38 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "vector_motion",
-    "prompt": "A particle moves in the plane with constant velocity ⟨−2, −3⟩ and is at (−4, −3) when t = 0. What is the x-coordinate of its position at t = 1?",
+    "prompt": "A particle has position (9t², 12t²) at time t. What is its velocity vector at t = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "-7",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "-6",
+        "text": "⟨36, 48⟩",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "⟨18, 24⟩",
+        "rationale": "That is the acceleration."
+      },
+      {
         "id": "C",
-        "text": "-11",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "⟨72, 96⟩",
+        "rationale": "The derivative of t²/2 is t."
       },
       {
         "id": "D",
-        "text": "-2",
-        "rationale": "Add the starting x-coordinate."
+        "text": "⟨48, 36⟩",
+        "rationale": "Keep the components in order."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x(1) = −4 + (−2)(1) = −6.",
+    "correct_choice": "A",
+    "explanation": "Differentiate each component: v(t) = ⟨18t, 24t⟩.",
     "estimated_time_seconds": 80,
     "tags": [
       "vectors",
-      "position",
-      "family:pp_position"
+      "family:pp_speed"
     ],
-    "answer_verification": "val=-6"
+    "answer_verification": "⟨36, 48⟩"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-easy-b0002",
@@ -55,39 +54,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "vector_motion",
-    "prompt": "A particle moves in the plane with constant velocity ⟨4, 3⟩ and is at (−4, 1) when t = 0. What is the x-coordinate of its position at t = 3?",
+    "subskill": "parametric_derivatives",
+    "prompt": "A curve is defined by x(t) = t² + 3t and y(t) = −5t. What is dy/dx at t = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "Multiply the velocity by the elapsed time."
+        "text": "-35",
+        "rationale": "Divide the two rates; do not multiply."
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "Correct."
+        "text": "-7/5",
+        "rationale": "dy/dx = (dy/dt)/(dx/dt), in that order."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "Add the starting x-coordinate."
+        "text": "-5/7",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "10",
-        "rationale": "That is the y-coordinate."
+        "text": "-5",
+        "rationale": "Divide by dx/dt."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x(3) = −4 + (4)(3) = 8.",
+    "correct_choice": "C",
+    "explanation": "dy/dt = −5 and dx/dt = 7 at t = 2, so dy/dx = −5/7.",
     "estimated_time_seconds": 80,
     "tags": [
-      "vectors",
-      "position",
-      "family:pp_position"
+      "parametric",
+      "family:pp_slope"
     ],
-    "answer_verification": "val=8"
+    "answer_verification": "val=-5/7"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-easy-b0003",
@@ -100,38 +98,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "parametric_derivatives",
-    "prompt": "A curve is defined by x(t) = t² − 4t and y(t) = t. What is dy/dx at t = 3?",
+    "subskill": "vector_motion",
+    "prompt": "A particle moves in the plane with constant velocity ⟨2, −1⟩ and is at (−4, −1) when t = 0. What is the x-coordinate of its position at t = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Divide by dx/dt."
+        "text": "-2",
+        "rationale": "Multiply the velocity by the elapsed time."
       },
       {
         "id": "B",
-        "text": "1/2",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "Add the starting x-coordinate."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "dy/dx = (dy/dt)/(dx/dt), in that order."
+        "text": "-3",
+        "rationale": "That is the y-coordinate."
       },
       {
         "id": "D",
-        "text": "21/2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "0",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "dy/dt = 1 and dx/dt = 2 at t = 3, so dy/dx = 1/2.",
+    "correct_choice": "D",
+    "explanation": "x(2) = −4 + (2)(2) = 0.",
     "estimated_time_seconds": 80,
     "tags": [
-      "parametric",
-      "family:pp_slope"
+      "vectors",
+      "position",
+      "family:pp_position"
     ],
-    "answer_verification": "val=1/2"
+    "answer_verification": "val=0"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-easy-b0004",
@@ -144,39 +143,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "vector_motion",
-    "prompt": "A particle moves in the plane with constant velocity ⟨−2, 1⟩ and is at (3, −1) when t = 0. What is the x-coordinate of its position at t = 1?",
+    "subskill": "parametric_derivatives",
+    "prompt": "A curve is defined by x(t) = t² + 5t and y(t) = −t. What is dy/dx at t = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "-2",
-        "rationale": "Add the starting x-coordinate."
+        "text": "-1/9",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "44/9",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
         "text": "-1",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "rationale": "Divide by dx/dt."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "That is the y-coordinate."
+        "text": "-9",
+        "rationale": "dy/dx = (dy/dt)/(dx/dt), in that order."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x(1) = 3 + (−2)(1) = 1.",
+    "correct_choice": "A",
+    "explanation": "dy/dt = −1 and dx/dt = 9 at t = 2, so dy/dx = −1/9.",
     "estimated_time_seconds": 80,
     "tags": [
-      "vectors",
-      "position",
-      "family:pp_position"
+      "parametric",
+      "family:pp_slope"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "val=-1/9"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-easy-b0005",
@@ -190,37 +188,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "vector_motion",
-    "prompt": "A particle has position (9/2t², 6t²) at time t. What is its velocity vector at t = 1?",
+    "prompt": "A particle moves in the plane with constant velocity ⟨4, 5⟩ and is at (−2, −2) when t = 0. What is the x-coordinate of its position at t = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "⟨18, 24⟩",
-        "rationale": "The derivative of t²/2 is t."
+        "text": "13",
+        "rationale": "That is the y-coordinate."
       },
       {
         "id": "B",
-        "text": "⟨9/2, 6⟩",
-        "rationale": "That is the position."
-      },
-      {
-        "id": "C",
-        "text": "⟨9, 12⟩",
+        "text": "10",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "2",
+        "rationale": "Multiply the velocity by the elapsed time."
+      },
+      {
         "id": "D",
-        "text": "⟨12, 9⟩",
-        "rationale": "Keep the components in order."
+        "text": "12",
+        "rationale": "Add the starting x-coordinate."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Differentiate each component: v(t) = ⟨9t, 12t⟩.",
+    "correct_choice": "B",
+    "explanation": "x(3) = −2 + (4)(3) = 10.",
     "estimated_time_seconds": 80,
     "tags": [
       "vectors",
-      "family:pp_speed"
+      "position",
+      "family:pp_position"
     ],
-    "answer_verification": "⟨9, 12⟩"
+    "answer_verification": "val=10"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-easy-b0006",
@@ -234,37 +233,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "vector_motion",
-    "prompt": "A particle has position (15/2t², 18t²) at time t. What is its velocity vector at t = 1?",
+    "prompt": "A particle has position (5/2t², 6t²) at time t. What is its velocity vector at t = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "⟨30, 72⟩",
+        "text": "⟨20, 48⟩",
         "rationale": "The derivative of t²/2 is t."
       },
       {
         "id": "B",
-        "text": "⟨36, 15⟩",
-        "rationale": "Keep the components in order."
-      },
-      {
-        "id": "C",
-        "text": "⟨15, 36⟩",
+        "text": "⟨10, 24⟩",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "⟨24, 10⟩",
+        "rationale": "Keep the components in order."
+      },
+      {
         "id": "D",
-        "text": "⟨15/2, 18⟩",
-        "rationale": "That is the position."
+        "text": "⟨5, 12⟩",
+        "rationale": "That is the acceleration."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Differentiate each component: v(t) = ⟨15t, 36t⟩.",
+    "correct_choice": "B",
+    "explanation": "Differentiate each component: v(t) = ⟨5t, 12t⟩.",
     "estimated_time_seconds": 80,
     "tags": [
       "vectors",
       "family:pp_speed"
     ],
-    "answer_verification": "⟨15, 36⟩"
+    "answer_verification": "⟨10, 24⟩"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-easy-b0007",
@@ -277,38 +276,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "parametric_derivatives",
-    "prompt": "A curve is defined by x(t) = t² − 1t and y(t) = 4t. What is dy/dx at t = 3?",
+    "subskill": "vector_motion",
+    "prompt": "A particle has position (5/2t², 6t²) at time t. What is its velocity vector at t = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Divide by dx/dt."
+        "text": "⟨36, 15⟩",
+        "rationale": "Keep the components in order."
       },
       {
         "id": "B",
-        "text": "5/4",
-        "rationale": "dy/dx = (dy/dt)/(dx/dt), in that order."
+        "text": "⟨15, 36⟩",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "20",
-        "rationale": "Divide the two rates; do not multiply."
+        "text": "⟨45/2, 54⟩",
+        "rationale": "That is the position."
       },
       {
         "id": "D",
-        "text": "4/5",
-        "rationale": "Correct."
+        "text": "⟨5, 12⟩",
+        "rationale": "That is the acceleration."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "dy/dt = 4 and dx/dt = 5 at t = 3, so dy/dx = 4/5.",
+    "correct_choice": "B",
+    "explanation": "Differentiate each component: v(t) = ⟨5t, 12t⟩.",
     "estimated_time_seconds": 80,
     "tags": [
-      "parametric",
-      "family:pp_slope"
+      "vectors",
+      "family:pp_speed"
     ],
-    "answer_verification": "val=4/5"
+    "answer_verification": "⟨15, 36⟩"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-easy-b0008",
@@ -322,286 +321,21 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "vector_motion",
-    "prompt": "A particle has position (3/2t², 2t²) at time t. What is its velocity vector at t = 3?",
+    "prompt": "A particle has position (6t², 5/2t²) at time t. What is its velocity vector at t = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "⟨9, 12⟩",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "⟨3, 4⟩",
-        "rationale": "That is the acceleration."
-      },
-      {
-        "id": "C",
-        "text": "⟨12, 9⟩",
-        "rationale": "Keep the components in order."
-      },
-      {
-        "id": "D",
-        "text": "⟨27/2, 18⟩",
+        "text": "⟨54, 45/2⟩",
         "rationale": "That is the position."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Differentiate each component: v(t) = ⟨3t, 4t⟩.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "vectors",
-      "family:pp_speed"
-    ],
-    "answer_verification": "⟨9, 12⟩"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-easy-b0009",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parametric_derivatives",
-    "prompt": "A curve is defined by x(t) = t² − 1t and y(t) = −5t. What is dy/dx at t = 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-1/5",
-        "rationale": "dy/dx = (dy/dt)/(dx/dt), in that order."
       },
       {
         "id": "B",
-        "text": "-6",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "-3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "-5",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "dy/dt = −5 and dx/dt = 1 at t = 1, so dy/dx = −5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "parametric",
-      "family:pp_slope"
-    ],
-    "answer_verification": "val=-5"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-easy-b0010",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vector_motion",
-    "prompt": "A particle moves in the plane with constant velocity ⟨−4, 1⟩ and is at (−4, 6) when t = 0. What is the x-coordinate of its position at t = 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9",
-        "rationale": "That is the y-coordinate."
-      },
-      {
-        "id": "B",
-        "text": "-16",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-12",
-        "rationale": "Add the starting x-coordinate."
-      },
-      {
-        "id": "D",
-        "text": "-8",
-        "rationale": "Multiply the velocity by the elapsed time."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "x(3) = −4 + (−4)(3) = −16.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "vectors",
-      "position",
-      "family:pp_position"
-    ],
-    "answer_verification": "val=-16"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-easy-b0011",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vector_motion",
-    "prompt": "A particle has position (4t², 15/2t²) at time t. What is its velocity vector at t = 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "⟨8, 15⟩",
-        "rationale": "That is the acceleration."
-      },
-      {
-        "id": "B",
-        "text": "⟨32, 60⟩",
-        "rationale": "The derivative of t²/2 is t."
-      },
-      {
-        "id": "C",
-        "text": "⟨30, 16⟩",
-        "rationale": "Keep the components in order."
-      },
-      {
-        "id": "D",
-        "text": "⟨16, 30⟩",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Differentiate each component: v(t) = ⟨8t, 15t⟩.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "vectors",
-      "family:pp_speed"
-    ],
-    "answer_verification": "⟨16, 30⟩"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-easy-b0012",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parametric_derivatives",
-    "prompt": "A curve is defined by x(t) = t² + 2t and y(t) = 3t. What is dy/dx at t = 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "Divide the two rates; do not multiply."
-      },
-      {
-        "id": "B",
-        "text": "4/3",
-        "rationale": "dy/dx = (dy/dt)/(dx/dt), in that order."
-      },
-      {
-        "id": "C",
-        "text": "3/4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "Divide by dx/dt."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "dy/dt = 3 and dx/dt = 4 at t = 1, so dy/dx = 3/4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "parametric",
-      "family:pp_slope"
-    ],
-    "answer_verification": "val=3/4"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-easy-b0013",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parametric_derivatives",
-    "prompt": "A curve is defined by x(t) = t² − 4t and y(t) = −5t. What is dy/dx at t = 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2/5",
-        "rationale": "dy/dx = (dy/dt)/(dx/dt), in that order."
-      },
-      {
-        "id": "B",
-        "text": "5/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "10",
-        "rationale": "Divide the two rates; do not multiply."
-      },
-      {
-        "id": "D",
-        "text": "-5",
-        "rationale": "Divide by dx/dt."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "dy/dt = −5 and dx/dt = −2 at t = 1, so dy/dx = 5/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "parametric",
-      "family:pp_slope"
-    ],
-    "answer_verification": "val=5/2"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-easy-b0014",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vector_motion",
-    "prompt": "A particle has position (6t², 5/2t²) at time t. What is its velocity vector at t = 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "⟨48, 20⟩",
-        "rationale": "The derivative of t²/2 is t."
-      },
-      {
-        "id": "B",
-        "text": "⟨10, 24⟩",
+        "text": "⟨15, 36⟩",
         "rationale": "Keep the components in order."
       },
       {
         "id": "C",
-        "text": "⟨24, 10⟩",
+        "text": "⟨36, 15⟩",
         "rationale": "Correct."
       },
       {
@@ -617,7 +351,273 @@
       "vectors",
       "family:pp_speed"
     ],
-    "answer_verification": "⟨24, 10⟩"
+    "answer_verification": "⟨36, 15⟩"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-easy-b0009",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vector_motion",
+    "prompt": "A particle moves in the plane with constant velocity ⟨−6, 5⟩ and is at (−4, 3) when t = 0. What is the x-coordinate of its position at t = 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-18",
+        "rationale": "Add the starting x-coordinate."
+      },
+      {
+        "id": "B",
+        "text": "18",
+        "rationale": "That is the y-coordinate."
+      },
+      {
+        "id": "C",
+        "text": "-10",
+        "rationale": "Multiply the velocity by the elapsed time."
+      },
+      {
+        "id": "D",
+        "text": "-22",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "x(3) = −4 + (−6)(3) = −22.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "vectors",
+      "position",
+      "family:pp_position"
+    ],
+    "answer_verification": "val=-22"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-easy-b0010",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vector_motion",
+    "prompt": "A particle has position (4t², 15/2t²) at time t. What is its velocity vector at t = 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "⟨16, 30⟩",
+        "rationale": "The derivative of t²/2 is t."
+      },
+      {
+        "id": "B",
+        "text": "⟨8, 15⟩",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "⟨4, 15/2⟩",
+        "rationale": "That is the position."
+      },
+      {
+        "id": "D",
+        "text": "⟨15, 8⟩",
+        "rationale": "Keep the components in order."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Differentiate each component: v(t) = ⟨8t, 15t⟩.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "vectors",
+      "family:pp_speed"
+    ],
+    "answer_verification": "⟨8, 15⟩"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-easy-b0011",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vector_motion",
+    "prompt": "A particle has position (2t², 3/2t²) at time t. What is its velocity vector at t = 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "⟨8, 6⟩",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "⟨6, 8⟩",
+        "rationale": "Keep the components in order."
+      },
+      {
+        "id": "C",
+        "text": "⟨4, 3⟩",
+        "rationale": "That is the acceleration."
+      },
+      {
+        "id": "D",
+        "text": "⟨16, 12⟩",
+        "rationale": "The derivative of t²/2 is t."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Differentiate each component: v(t) = ⟨4t, 3t⟩.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "vectors",
+      "family:pp_speed"
+    ],
+    "answer_verification": "⟨8, 6⟩"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-easy-b0012",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vector_motion",
+    "prompt": "A particle has position (2t², 3/2t²) at time t. What is its velocity vector at t = 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "⟨4, 3⟩",
+        "rationale": "That is the acceleration."
+      },
+      {
+        "id": "B",
+        "text": "⟨12, 16⟩",
+        "rationale": "Keep the components in order."
+      },
+      {
+        "id": "C",
+        "text": "⟨16, 12⟩",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "⟨32, 24⟩",
+        "rationale": "That is the position."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Differentiate each component: v(t) = ⟨4t, 3t⟩.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "vectors",
+      "family:pp_speed"
+    ],
+    "answer_verification": "⟨16, 12⟩"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-easy-b0013",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vector_motion",
+    "prompt": "A particle moves in the plane with constant velocity ⟨−2, −2⟩ and is at (−4, 5) when t = 0. What is the x-coordinate of its position at t = 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-6",
+        "rationale": "Multiply the velocity by the elapsed time."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "That is the y-coordinate."
+      },
+      {
+        "id": "C",
+        "text": "-8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-4",
+        "rationale": "Add the starting x-coordinate."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "x(2) = −4 + (−2)(2) = −8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "vectors",
+      "position",
+      "family:pp_position"
+    ],
+    "answer_verification": "val=-8"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-easy-b0014",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vector_motion",
+    "prompt": "A particle has position (4t², 15/2t²) at time t. What is its velocity vector at t = 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "⟨36, 135/2⟩",
+        "rationale": "That is the position."
+      },
+      {
+        "id": "B",
+        "text": "⟨8, 15⟩",
+        "rationale": "That is the acceleration."
+      },
+      {
+        "id": "C",
+        "text": "⟨45, 24⟩",
+        "rationale": "Keep the components in order."
+      },
+      {
+        "id": "D",
+        "text": "⟨24, 45⟩",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Differentiate each component: v(t) = ⟨8t, 15t⟩.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "vectors",
+      "family:pp_speed"
+    ],
+    "answer_verification": "⟨24, 45⟩"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-easy-b0015",
@@ -631,37 +631,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "vector_motion",
-    "prompt": "A particle has position (2t², 3/2t²) at time t. What is its velocity vector at t = 3?",
+    "prompt": "A particle has position (3t², 4t²) at time t. What is its velocity vector at t = 4?",
     "choices": [
       {
         "id": "A",
-        "text": "⟨4, 3⟩",
-        "rationale": "That is the acceleration."
-      },
-      {
-        "id": "B",
-        "text": "⟨18, 27/2⟩",
+        "text": "⟨48, 64⟩",
         "rationale": "That is the position."
       },
       {
-        "id": "C",
-        "text": "⟨9, 12⟩",
+        "id": "B",
+        "text": "⟨32, 24⟩",
         "rationale": "Keep the components in order."
       },
       {
-        "id": "D",
-        "text": "⟨12, 9⟩",
+        "id": "C",
+        "text": "⟨24, 32⟩",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "⟨6, 8⟩",
+        "rationale": "That is the acceleration."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Differentiate each component: v(t) = ⟨4t, 3t⟩.",
+    "correct_choice": "C",
+    "explanation": "Differentiate each component: v(t) = ⟨6t, 8t⟩.",
     "estimated_time_seconds": 80,
     "tags": [
       "vectors",
       "family:pp_speed"
     ],
-    "answer_verification": "⟨12, 9⟩"
+    "answer_verification": "⟨24, 32⟩"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-easy-b0016",
@@ -674,39 +674,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "vector_motion",
-    "prompt": "A particle moves in the plane with constant velocity ⟨−2, −4⟩ and is at (2, −2) when t = 0. What is the x-coordinate of its position at t = 3?",
+    "subskill": "parametric_derivatives",
+    "prompt": "A curve is defined by x(t) = t² + 2t and y(t) = −3t. What is dy/dx at t = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "Multiply the velocity by the elapsed time."
+        "text": "-8/3",
+        "rationale": "dy/dx = (dy/dt)/(dx/dt), in that order."
       },
       {
         "id": "B",
-        "text": "-6",
-        "rationale": "Add the starting x-coordinate."
+        "text": "-3/8",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-14",
-        "rationale": "That is the y-coordinate."
+        "text": "-24",
+        "rationale": "Divide the two rates; do not multiply."
       },
       {
         "id": "D",
-        "text": "-4",
-        "rationale": "Correct."
+        "text": "-3",
+        "rationale": "Divide by dx/dt."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "x(3) = 2 + (−2)(3) = −4.",
+    "correct_choice": "B",
+    "explanation": "dy/dt = −3 and dx/dt = 8 at t = 3, so dy/dx = −3/8.",
     "estimated_time_seconds": 80,
     "tags": [
-      "vectors",
-      "position",
-      "family:pp_position"
+      "parametric",
+      "family:pp_slope"
     ],
-    "answer_verification": "val=-4"
+    "answer_verification": "val=-3/8"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-easy-b0017",
@@ -720,38 +719,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "vector_motion",
-    "prompt": "A particle moves in the plane with constant velocity ⟨−2, 3⟩ and is at (−4, 2) when t = 0. What is the x-coordinate of its position at t = 1?",
+    "prompt": "A particle moves in the plane with constant velocity ⟨−4, −4⟩ and is at (5, 5) when t = 0. What is the x-coordinate of its position at t = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "-2",
-        "rationale": "Add the starting x-coordinate."
-      },
-      {
-        "id": "C",
-        "text": "-6",
+        "text": "-7",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "1",
+        "rationale": "Multiply the velocity by the elapsed time."
+      },
+      {
+        "id": "C",
+        "text": "-8",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
         "id": "D",
-        "text": "5",
-        "rationale": "That is the y-coordinate."
+        "text": "-12",
+        "rationale": "Add the starting x-coordinate."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "x(1) = −4 + (−2)(1) = −6.",
+    "correct_choice": "A",
+    "explanation": "x(3) = 5 + (−4)(3) = −7.",
     "estimated_time_seconds": 80,
     "tags": [
       "vectors",
       "position",
       "family:pp_position"
     ],
-    "answer_verification": "val=-6"
+    "answer_verification": "val=-7"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-easy-b0018",
@@ -764,39 +763,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "vector_motion",
-    "prompt": "A particle moves in the plane with constant velocity ⟨−2, 3⟩ and is at (3, 0) when t = 0. What is the x-coordinate of its position at t = 2?",
+    "subskill": "parametric_derivatives",
+    "prompt": "A curve is defined by x(t) = t² − 1t and y(t) = −3t. What is dy/dx at t = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "-1",
+        "text": "-3/5",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Multiply the velocity by the elapsed time."
+        "text": "-5/3",
+        "rationale": "dy/dx = (dy/dt)/(dx/dt), in that order."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "That is the y-coordinate."
+        "text": "-3",
+        "rationale": "Divide by dx/dt."
       },
       {
         "id": "D",
-        "text": "-4",
-        "rationale": "Add the starting x-coordinate."
+        "text": "-15",
+        "rationale": "Divide the two rates; do not multiply."
       }
     ],
     "correct_choice": "A",
-    "explanation": "x(2) = 3 + (−2)(2) = −1.",
+    "explanation": "dy/dt = −3 and dx/dt = 5 at t = 3, so dy/dx = −3/5.",
     "estimated_time_seconds": 80,
     "tags": [
-      "vectors",
-      "position",
-      "family:pp_position"
+      "parametric",
+      "family:pp_slope"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "val=-3/5"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-easy-b0019",
@@ -810,37 +808,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "parametric_derivatives",
-    "prompt": "A curve is defined by x(t) = t² − 1t and y(t) = 4t. What is dy/dx at t = 1?",
+    "prompt": "A curve is defined by x(t) = t² − 3t and y(t) = −4t. What is dy/dx at t = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "1/4",
-        "rationale": "dy/dx = (dy/dt)/(dx/dt), in that order."
+        "text": "-4",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "3",
+        "text": "-8/3",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "-1/4",
+        "rationale": "dy/dx = (dy/dt)/(dx/dt), in that order."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "-11/3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "dy/dt = 4 and dx/dt = 1 at t = 1, so dy/dx = 4.",
+    "correct_choice": "A",
+    "explanation": "dy/dt = −4 and dx/dt = 1 at t = 2, so dy/dx = −4.",
     "estimated_time_seconds": 80,
     "tags": [
       "parametric",
       "family:pp_slope"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "val=-4"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-easy-b0020",
@@ -854,36 +852,36 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "parametric_derivatives",
-    "prompt": "A curve is defined by x(t) = t² − 3t and y(t) = 3t. What is dy/dx at t = 3?",
+    "prompt": "A curve is defined by x(t) = t² − 2t and y(t) = t. What is dy/dx at t = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "1",
+        "rationale": "Divide by dx/dt."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
-        "text": "9",
-        "rationale": "Divide the two rates; do not multiply."
+        "text": "2",
+        "rationale": "dy/dx = (dy/dt)/(dx/dt), in that order."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "Divide by dx/dt."
+        "text": "1/2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "dy/dt = 3 and dx/dt = 3 at t = 3, so dy/dx = 1.",
+    "correct_choice": "D",
+    "explanation": "dy/dt = 1 and dx/dt = 2 at t = 2, so dy/dx = 1/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "parametric",
       "family:pp_slope"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "val=1/2"
   }
 ]

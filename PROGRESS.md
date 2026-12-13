@@ -31,12 +31,18 @@ way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 - **AP courses (3.1.0).** Six AP exams ship beside the SAT and ACT: Precalculus,
   Calculus AB, Calculus BC, Physics 1, Chemistry and U.S. History. Each is one domain
   whose `skills.yaml` sections are the course's units (`unit_headings: true` prints
-  them on the home path), scored on `ap_5` (`ExamScoring.apScore`, a 1–5 estimate from
+  them on the home path) and whose skills are the topics taught within each unit, in
+  teaching order (Precalculus 15 topics, Calculus AB 20, BC 26, Physics 1 17,
+  Chemistry 19, U.S. History 16: Periods 2–8 are two topics each, each with its own
+  source passage). Scored on `ap_5` (`ExamScoring.apScore`, a 1–5 estimate from
   multiple choice only; cut-offs 30/45/60/75%). The catalog is
   `tools/content_gen/ap_exams.py` (`Course` → `ExamPlan` + `exam.yaml`);
   `tools/scaffold_exams.py` writes `exam.yaml`/`skills.yaml` from it. Generators:
-  `calc_gen`, `calc_bc`, `precalc_gen`, `physics_gen`, `chem_gen`, `apush_gen` on the
-  helpers in `ap_core.py`; teaching cards in `teaching_ap.py`. Practice-test layouts
+  `calc_gen`, `calc_bc`, `calc_topics` (the calculus skill table), `precalc_gen`,
+  `precalc_topics`, `physics_gen`, `chem_gen`, `apush_gen` on the helpers in
+  `ap_core.py`; teaching cards in `teaching_ap.py`. `registry.merge` *extends* a
+  skill's family list, so an AP skill id must never reuse a SAT/ACT id (a test
+  guards this). Practice-test layouts
   follow the May 2027 formats (Calculus 29 + 13, Precalculus 29 + 13, Physics 1 42 in
   85 min, Chemistry 60 in 90, U.S. History 55 in 55). **Not covered:** free response,
   graph-reading questions (there is no function-plot figure yet), and APUSH image/map

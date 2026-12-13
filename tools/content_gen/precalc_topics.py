@@ -161,6 +161,19 @@ def xm_growth(rng, d):
 
 def xm_semilog(rng, d):
     """Semi-log plots and linearised exponential data."""
+    if d == "easy" and rng.random() < 0.6:
+        a, step = rng.randint(2, 9), rng.choice([2, 3, 4, 5, 10])
+        geometric = rng.random() < 0.6
+        ys = [a * step ** i for i in range(4)] if geometric else [a + step * i for i in range(4)]
+        right = "log y against x" if geometric else "y against x"
+        return text(rng, f"For x = 0, 1, 2 and 3, the values of y are {', '.join(str(v) for v in ys)}. Which plot of "
+                         f"these data is a straight line?", right,
+                    [(o, "Check whether y changes by a constant difference or by a constant factor.")
+                     for o in ("log y against x", "y against x", "y against x²", "y² against x") if o != right],
+                    sub="semi_log", tags=["exponential", "semi-log"],
+                    why=(f"Each y is {step} times the one before, so y = {a}·{step}ˣ is exponential and log y is linear in x."
+                         if geometric else
+                         f"y rises by {step} each time, so y = {a} + {step}x is already linear in x."))
     if d == "easy":
         which = rng.choice(["semi", "linear", "ratio"])
         prompt, right = {

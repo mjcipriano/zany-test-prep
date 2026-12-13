@@ -112,7 +112,8 @@ schema conformance). See `content/validators/README.md`.
 
 The model is exam-agnostic and the app already switches between the SAT, the ACT and
 six AP courses. **AP courses** are declared in `tools/content_gen/ap_exams.py`: add a
-`Course` (units → skills, the multiple-choice section's layout, seed), write its
+`Course` (units → topic-level skills in teaching order, the multiple-choice section's
+layout, seed; give every skill at least three families and an id no other exam uses), write its
 question families (`fn(rng, difficulty) -> body`; `ap_core.py` has helpers for numeric
 and text choices, tables, passages and hand-written `Item` pools) in a module that
 `generate_content.load_families` lists, add a teaching card per skill to
