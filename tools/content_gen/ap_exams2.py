@@ -26,6 +26,11 @@ CONCEPT_COURSES = [
      "This mirrors the multiple-choice section of the exam: 60 questions in 60 minutes. Questions ask you to define "
      "concepts and apply them to places and situations; the real exam also uses maps, graphs and images. The "
      "free-response section is not included.\\n", {}),
+    ("gov_gen", "apgov", "AP Gov", "AP U.S. Government & Politics", "Constitution, institutions & participation", 20261217,
+     ("us_government", "U.S. Government"), "gov", [("Section I · Multiple choice", 55, 80)],
+     "This mirrors the multiple-choice section of the exam: 55 questions in 80 minutes. Questions ask you to define "
+     "concepts, recognize them in situations and recall landmark cases and documents; the real exam also uses "
+     "charts, maps and text excerpts. The free-response section is not included.\\n", {}),
 ]
 
 
