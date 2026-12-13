@@ -191,7 +191,7 @@ class _ScreenView extends StatelessWidget {
                             color: scheme.primary,
                           ),
                         ),
-                        Expanded(child: Text(k)),
+                        Expanded(child: _KeyPoint(k)),
                       ],
                     ),
                   ),
@@ -223,6 +223,41 @@ class _ScreenView extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// One key point. A short lead-in before a colon ("Slope: rise over run") is
+/// set in bold so a list of points can be scanned by its terms.
+class _KeyPoint extends StatelessWidget {
+  const _KeyPoint(this.text);
+  final String text;
+
+  /// Where the lead-in ends, or -1 when the point has none: a colon followed
+  /// by a space within the first 44 characters, with no sentence break,
+  /// equation or bracket before it.
+  static int leadEnd(String text) {
+    final at = text.indexOf(': ');
+    if (at < 2 || at > 44 || at + 2 >= text.length) return -1;
+    final lead = text.substring(0, at);
+    if (RegExp(r'[.;=()\[\]→]').hasMatch(lead)) return -1;
+    return at;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final at = leadEnd(text);
+    if (at < 0) return Text(text);
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text: text.substring(0, at + 1),
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+          TextSpan(text: text.substring(at + 1)),
+        ],
+      ),
     );
   }
 }

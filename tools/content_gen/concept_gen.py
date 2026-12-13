@@ -106,7 +106,7 @@ def topic(skill, title, intro, block, *, prefix, tags, extra=()):
     first = rows[0]
     CARDS[skill] = card(
         title, intro, [point(r) for r in rows[:4]],
-        f"{first[2]} This shows {first[0]}: {first[1]}.",
+        f"{first[2]} This illustrates “{first[0]}”: {first[1]}.",
         ("More key ideas", "These are easy to mix up, so learn what sets each one apart.",
          [point(r) for r in rows[4:8]]))
     TITLES[skill] = title

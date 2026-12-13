@@ -198,6 +198,16 @@ class ContinueCard extends StatelessWidget {
   final ContentBundle bundle;
   final bool done;
 
+  /// "Algebra • ~8 min". Where the lesson is named after its skill (the AP
+  /// courses), the subject is shown instead of the same words twice.
+  String _detail() {
+    final skill = bundle.skillName(lesson.skill);
+    final context = lesson.title.startsWith(skill)
+        ? bundle.domainName(lesson.domain)
+        : skill;
+    return '$context • ~${lesson.estimatedMinutes} min';
+  }
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -209,9 +219,7 @@ class ContinueCard extends StatelessWidget {
       eyebrow: done ? 'Keep practicing' : 'Continue learning',
       title: lesson.title,
       onTap: () => context.push('/lesson/${lesson.id}'),
-      detail: Text(
-        '${bundle.skillName(lesson.skill)} • ~${lesson.estimatedMinutes} min',
-      ),
+      detail: Text(_detail()),
     );
   }
 }
