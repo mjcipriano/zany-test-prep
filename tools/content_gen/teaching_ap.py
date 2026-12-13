@@ -1333,3 +1333,204 @@ for _old, (_new, _title) in {
 # Periods 2-8 of U.S. History are taught as two topics each; their cards are above.
 for _n in range(2, 9):
     TEACHING_AP.pop(f"apush_period_{_n}", None)
+
+
+# ---- keep each topic's mini-lesson on its own topic ----------------------------------
+# The cards above that began as whole-unit summaries carried screens and key
+# points for what are now neighboring topics. Move each such screen to the
+# topic it teaches, and drop (or replace) the key points that left with it.
+_MOVE = [
+    # Chemistry
+    ("moles_formulas", "Periodic trends and Coulomb's law", "atomic_structure_trends"),
+    ("moles_formulas", "Photoelectron spectra", "atomic_structure_trends"),
+    ("lewis_vsepr", "Coulomb's law in solids", "bonding_solids"),
+    ("gases", "Light and matter", "solutions_spectroscopy"),
+    ("stoichiometry", "Three kinds of reaction", "reaction_types"),
+    ("stoichiometry", "Oxidation numbers", "reaction_types"),
+    ("rate_laws", "Collisions and energy", "mechanisms_energy"),
+    ("rate_laws", "Mechanisms", "mechanisms_energy"),
+    ("enthalpy", "Phase changes", "calorimetry"),
+    ("equilibrium_constants", "Le Châtelier's principle", "equilibrium_shifts"),
+    ("equilibrium_constants", "Solubility equilibria", "equilibrium_shifts"),
+    ("ph_weak_acids", "Buffers", "buffers_titrations"),
+    ("ph_weak_acids", "Titrations", "buffers_titrations"),
+    ("entropy_free_energy", "Galvanic cells", "electrochemistry"),
+    ("entropy_free_energy", "Electrolysis", "electrochemistry"),
+    # Physics 1
+    ("motion_1d", "Projectiles", "motion_2d"),
+    ("newtons_laws", "Circular motion and gravity", "circular_gravity"),
+    ("energy_conservation", "Scaling", "work_power"),
+    ("collisions", "Direction matters", "impulse_momentum"),
+    ("torque_equilibrium", "Rotational inertia", "rotational_dynamics"),
+    ("angular_momentum_orbits", "Rolling down a ramp", "rotational_energy"),
+    ("shm_period", "Where things are largest", "shm_energy"),
+    ("pressure_buoyancy", "Moving fluids", "fluid_flow"),
+    # Calculus
+    ("limits_algebraic", "Three ways a limit can fail", "continuity"),
+    ("limits_algebraic", "The Intermediate Value Theorem", "continuity"),
+    ("derivative_rules", "Average vs instantaneous", "derivative_definition"),
+    ("derivative_rules", "Recognising a derivative in disguise", "derivative_definition"),
+    ("chain_rule", "Implicit differentiation", "implicit_inverse"),
+    ("motion_rates", "Related rates, step by step", "related_rates"),
+    ("motion_rates", "Over- or underestimate?", "linearization_lhopital"),
+    ("fundamental_theorem", "Riemann sums from a table", "riemann_accumulation"),
+    ("fundamental_theorem", "Substitution", "substitution"),
+    ("separable_equations", "Reading a slope field", "slope_fields_modeling"),
+    ("integral_area_volume", "Displacement vs distance", "average_value_motion"),
+    ("integral_area_volume", "Net change from a rate", "average_value_motion"),
+    ("integration_techniques", "Euler's method", "euler_logistic_arc"),
+    ("parametric_vector", "Polar curves", "polar_calculus"),
+    # Precalculus
+    ("rational_asymptotes", "End behaviour of polynomials", "function_models"),
+    ("rational_asymptotes", "Inequalities", "rational_zeros"),
+    ("trig_identities", "Solving equations", "inverse_trig_equations"),
+    ("unit_circle_trig", "Modelling", "sinusoidal_functions"),
+]
+
+# key points to drop, by how they start
+_DROP = {
+    "moles_formulas": ["Electrons fill"],
+    "gases": ["M = n/V"],
+    "stoichiometry": ["Net ionic equations", "Oxidation is loss"],
+    "newtons_laws": ["Kinetic friction", "On an incline"],
+    "energy_conservation": ["Power is the rate"],
+    "collisions": ["Impulse = area", "A longer stopping time"],
+    "angular_momentum_orbits": ["Rolling without slipping"],
+    "shm_period": ["Total energy"],
+    "pressure_buoyancy": ["Continuity:"],
+    "limits_algebraic": ["At infinity"],
+    "derivative_rules": ["Tangent line at"],
+    "curve_analysis": ["Absolute extrema", "MVT:"],
+    "fundamental_theorem": ["Riemann sums approximate", "u-substitution"],
+    "separable_equations": ["A slope field shows"],
+    "integral_area_volume": ["Average value of f", "Displacement ="],
+    "integration_techniques": ["Euler's method", "Logistic"],
+    "parametric_vector": ["Polar area"],
+    "power_series": ["Geometric:", "p-series", "Alternating series"],
+    "rational_asymptotes": ["Zeros:", "Even multiplicity"],
+    "trig_identities": ["arcsin and arctan"],
+    "unit_circle_trig": ["y = a·sin", "Tangent has period"],
+}
+
+# key points to replace outright, where too few of the originals were on topic
+_POINTS = {
+    "torque_equilibrium": [
+        "τ = rF sin θ: only the part of the force perpendicular to the lever arm turns the object.",
+        "A force applied at the pivot, or directed through it, exerts no torque.",
+        "Equilibrium: the net force and the net torque are both zero.",
+        "Choose the pivot at an unknown force to remove it from the torque equation."],
+    "chain_rule": [
+        "Differentiate the outside function, leave the inside alone, then multiply by the inside's derivative.",
+        "(sin(3x))′ = 3cos(3x); (e^(x²))′ = 2x·e^(x²); (ln g(x))′ = g′(x)/g(x).",
+        "Several layers: work from the outside in, multiplying as you go."],
+    "motion_rates": [
+        "Position x(t): velocity v = x′(t), acceleration a = v′(t).",
+        "Speed is |v|. The object speeds up when v and a have the same sign.",
+        "The object changes direction where v changes sign.",
+        "A derivative's units are the units of the output per unit of the input."],
+}
+
+# opening text (and, where given, the worked example) rewritten for the narrower topic
+_TEXT = {
+    "moles_formulas": (
+        "The mole links what you can weigh to the number of particles: one mole is 6.02 × 10²³ particles and has a "
+        "mass in grams equal to the formula mass. A mass spectrum gives an element's isotopes, and mass "
+        "percentages lead to empirical formulas.", None),
+    "gases": (
+        "An ideal gas obeys PV = nRT: its particles have negligible volume and no attractions. In a mixture, each "
+        "gas contributes its own partial pressure.",
+        "2.0 mol of gas at 300 K in a 10 L container: P = nRT/V = (2.0)(0.0821)(300)/10 = 4.9 atm."),
+    "enthalpy": (
+        "At constant pressure the heat of a reaction is its enthalpy change, ΔH. It can be found without a "
+        "calorimeter: by adding steps (Hess's law), from enthalpies of formation, or from bond enthalpies.",
+        "CH₄ + 2O₂ → CO₂ + 2H₂O(l): ΔH° = [(−394) + 2(−286)] − [(−75) + 0] = −891 kJ."),
+    "torque_equilibrium": (
+        "Torque is the turning effect of a force: τ = rF sin θ, largest when the force is perpendicular to the "
+        "lever arm. An object stays balanced when the torques on it cancel.", None),
+    "limits_algebraic": (
+        "A limit describes the value a function approaches near a point, whether or not the function is defined "
+        "there. When substitution gives 0/0, rewrite the expression (factor, rationalize or use a known "
+        "trigonometric limit) and try again.", None),
+    "derivative_rules": (
+        "Differentiation rules turn the limit definition into quick algebra: the power rule, the rules for sums, "
+        "products and quotients, and the derivatives of sin x, cos x, eˣ and ln x.",
+        "f(x) = 3x² − 5x: f′(x) = 6x − 5. For g(x) = x²·sin x, the product rule gives g′(x) = 2x·sin x + x²·cos x."),
+    "chain_rule": (
+        "The chain rule differentiates a function of a function: (f(g(x)))′ = f′(g(x))·g′(x). It is needed "
+        "whenever the input of a function is itself a function of x.", None),
+    "motion_rates": (
+        "A derivative is a rate of change with units. For motion along a line, the derivative of position is "
+        "velocity and the derivative of velocity is acceleration; in other settings it is the rate at which one "
+        "quantity changes with respect to another.",
+        "x(t) = t³ − 6t²: v(t) = 3t² − 12t and a(t) = 6t − 12. At t = 1, v = −9 and a = −6 have the same sign, so "
+        "the particle is speeding up."),
+    "curve_analysis": (
+        "The signs of f′ and f″ reveal where a function rises, falls, peaks and bends. The same analysis finds "
+        "the best value in an optimization problem.", None),
+    "integral_area_volume": (
+        "The area between two curves is the integral of top minus bottom. A solid's volume is the integral of its "
+        "cross-sectional area: disks, washers, or a shape the problem describes.", None),
+    "integration_techniques": (
+        "BC adds three tools for harder integrals: integration by parts, partial fractions, and improper "
+        "integrals, where a limit handles an infinite interval or an unbounded integrand.", None),
+    "parametric_vector": (
+        "A curve can be described by a parameter t, with x and y each a function of t, or as the path of a "
+        "vector-valued position function whose derivative is the velocity.", None),
+    "power_series": (
+        "A power series is a polynomial that never ends. A Taylor series builds one from a function's derivatives "
+        "at a point, and it converges on an interval around that point.",
+        "The degree-2 Taylor polynomial for eˣ at x = 0 is 1 + x + x²/2, so e^0.1 ≈ 1 + 0.1 + 0.005 = 1.105."),
+    "rational_asymptotes": (
+        "A rational function is a ratio of polynomials. Its holes and asymptotes come from its factored numerator "
+        "and denominator, and its end behavior from comparing their degrees.", None),
+    "trig_identities": (
+        "Identities are equations that hold for every angle. They rewrite a trigonometric expression in a more "
+        "useful form, or find one trigonometric value from another.",
+        "If sin θ = 3/5 with θ in Quadrant II, then cos²θ = 1 − 9/25 = 16/25, so cos θ = −4/5 and "
+        "sin 2θ = 2(3/5)(−4/5) = −24/25."),
+    "unit_circle_trig": (
+        "On the unit circle, cos θ and sin θ are the x- and y-coordinates of the point at angle θ. Radians measure "
+        "an angle by arc length, and the laws of sines and cosines extend trigonometry to any triangle.",
+        "The angle 5π/6 has reference angle π/6 in Quadrant II, so sin(5π/6) = 1/2 and cos(5π/6) = −√3/2."),
+}
+
+
+def _retopic():
+    import copy
+    for name in {n for move in _MOVE for n in (move[0], move[2])} | set(_DROP) | set(_POINTS) | set(_TEXT):
+        TEACHING_AP[name] = copy.deepcopy(TEACHING_AP[name])     # trig_functions is shared with the ACT
+    for src, title, dst in _MOVE:
+        screens = TEACHING_AP[src]["screens"]
+        at = next(i for i, s in enumerate(screens) if s["title"] == title)
+        TEACHING_AP[dst]["screens"].append(screens.pop(at))
+    for name, starts in _DROP.items():
+        card_ = TEACHING_AP[name]
+        keep = [p for p in card_["key_points"] if not p.startswith(tuple(starts))]
+        assert len(keep) == len(card_["key_points"]) - len(starts), name
+        card_["key_points"] = keep
+    for name, points in _POINTS.items():
+        TEACHING_AP[name]["key_points"] = list(points)
+    for name, (body, example) in _TEXT.items():
+        card_ = TEACHING_AP[name]
+        card_["body"] = card_["screens"][0]["body"] = body
+        if example:
+            assert "worked_example" in card_["screens"][0], name
+            card_["worked_example"] = card_["screens"][0]["worked_example"] = example
+    for name in set(_DROP) | set(_POINTS) | {move[0] for move in _MOVE}:
+        card_ = TEACHING_AP[name]
+        points = card_["key_points"]
+        assert len(points) >= 2, name
+        first = card_["screens"][0]
+        if len(card_["screens"]) == 1:
+            # the same two-screen shape card() gives a short card
+            half = max(1, len(points) // 2)
+            card_["screens"] = [{"title": first["title"], "body": first["body"], "key_points": points[:half]},
+                                {"title": "Worked example", "body": card_["worked_example"],
+                                 "key_points": points[half:] or list(points)}]
+        else:
+            first["key_points"] = list(points)
+    for name in {move[2] for move in _MOVE}:
+        assert len(TEACHING_AP[name]["screens"]) <= 5, name
+
+
+_retopic()
