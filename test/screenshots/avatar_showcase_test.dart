@@ -7,12 +7,13 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zany_test_prep/domain/models/avatar_catalog.dart';
 import 'package:zany_test_prep/domain/models/progress.dart';
 import 'package:zany_test_prep/domain/services/rewards_service.dart';
 import 'package:zany_test_prep/features/rewards/avatar_view.dart';
+
+import '../helpers/fonts.dart';
 
 // Generates the avatar-customization showcase images used in the README:
 // a few avatars shown being upgraded step by step.
@@ -27,36 +28,12 @@ final AvatarCatalog _catalog = AvatarCatalog.fromJson(
       as Map<String, dynamic>,
 );
 const _rewards = RewardsService();
-const _fontDir = '.tooling/flutter/bin/cache/artifacts/material_fonts';
 
 GameState _loadout(String avatarId, Map<String, String> equipped) => GameState(
   selectedAvatarId: avatarId,
   ownedAssetIds: {avatarId, ...equipped.values},
   equipped: equipped,
 );
-
-Future<void> _loadFonts() async {
-  Future<void> load(String family, List<String> files) async {
-    final loader = FontLoader(family);
-    var added = 0;
-    for (final f in files) {
-      final file = File('$_fontDir/$f');
-      if (file.existsSync()) {
-        loader.addFont(
-          Future.value(ByteData.view(file.readAsBytesSync().buffer)),
-        );
-        added++;
-      }
-    }
-    if (added > 0) await loader.load();
-  }
-
-  await load('Roboto', [
-    'Roboto-Regular.ttf',
-    'Roboto-Medium.ttf',
-    'Roboto-Bold.ttf',
-  ]);
-}
 
 /// Renders one labelled avatar preview tile to a PNG.
 Future<void> _shoot(
@@ -126,11 +103,11 @@ Future<void> _shoot(
 }
 
 void main() {
-  final fontsAvailable = File('$_fontDir/Roboto-Regular.ttf').existsSync();
+  setUpAll(() => loadRealFonts(emoji: true));
 
-  setUpAll(_loadFonts);
-
-  testWidgets('avatar upgrade showcase', skip: !fontsAvailable, (tester) async {
+  testWidgets('avatar upgrade showcase', skip: !kRealFontsAvailable, (
+    tester,
+  ) async {
     const nova = 'avatar_basic_001_nova_learner';
     const luna = 'avatar_basic_004_luna_logic';
     const sage = 'avatar_basic_003_sage_solver';

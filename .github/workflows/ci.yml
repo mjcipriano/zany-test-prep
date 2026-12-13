@@ -98,3 +98,37 @@ jobs:
             build/**/*.txt
           if-no-files-found: ignore
           retention-days: 7
+
+  # Renders the docs screenshots and feature previews headlessly from the real
+  # app and uploads them, so every push has pictures to review. A generator,
+  # not a gate: the PNGs are not committed from here.
+  screenshots:
+    name: Render screenshots
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.35.5"
+          channel: stable
+          cache: true
+
+      - name: Install Dart/Flutter dependencies
+        run: flutter pub get
+
+      - name: Render screenshots
+        run: flutter test --tags screenshots
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: |
+            docs/screenshots/**/*.png
+            build/previews/**/*.png
+          if-no-files-found: warn
+          retention-days: 14

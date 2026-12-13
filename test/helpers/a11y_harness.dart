@@ -1,8 +1,6 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -14,6 +12,8 @@ import 'package:zany_test_prep/domain/models/profile.dart';
 import 'package:zany_test_prep/domain/models/progress.dart';
 
 import 'pump_app.dart';
+
+export 'fonts.dart';
 
 // Shared setup for the accessibility suite (test/a11y/): a phone-size
 // viewport, a text scale, and a returning player with enough state that every
@@ -192,44 +192,4 @@ Future<void> beginTimedTest(WidgetTester tester) async {
   await tester.pumpAndSettle();
   await tester.tap(find.text('Begin test'));
   await tester.pumpAndSettle();
-}
-
-String get _fontDir {
-  final root = Platform.environment['FLUTTER_ROOT'];
-  final fromRoot = '$root/bin/cache/artifacts/material_fonts';
-  return root != null && Directory(fromRoot).existsSync()
-      ? fromRoot
-      : '.tooling/flutter/bin/cache/artifacts/material_fonts';
-}
-
-/// Whether the real Roboto/Material Icons fonts ship with this Flutter SDK
-/// (they do with every standard install; text-scale tests skip otherwise).
-bool get kRealFontsAvailable =>
-    File('$_fontDir/Roboto-Regular.ttf').existsSync();
-
-/// Loads Roboto and Material Icons so text measures like on a phone. The
-/// default test font draws every glyph a full em wide (about twice Roboto's
-/// width), which would make every text-scale check wildly pessimistic.
-Future<void> loadRealFonts() async {
-  Future<void> load(String family, List<String> files) async {
-    final loader = FontLoader(family);
-    for (final f in files) {
-      final file = File('$_fontDir/$f');
-      if (!file.existsSync()) continue;
-      loader.addFont(
-        Future.value(
-          ByteData.view(Uint8List.fromList(file.readAsBytesSync()).buffer),
-        ),
-      );
-    }
-    await loader.load();
-  }
-
-  await load('Roboto', [
-    'Roboto-Regular.ttf',
-    'Roboto-Medium.ttf',
-    'Roboto-Bold.ttf',
-    'Roboto-Black.ttf',
-  ]);
-  await load('MaterialIcons', ['MaterialIcons-Regular.otf']);
 }

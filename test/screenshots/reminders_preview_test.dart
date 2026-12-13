@@ -6,7 +6,6 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zany_test_prep/app/app.dart';
@@ -18,6 +17,7 @@ import 'package:zany_test_prep/domain/models/reminder_settings.dart';
 
 import '../helpers/fake_notification_gateway.dart';
 import '../helpers/pump_app.dart';
+import '../helpers/fonts.dart';
 
 // Phone-size previews of the reminder UI (360x780 logical at 3x) into
 // build/previews/:
@@ -26,28 +26,6 @@ import '../helpers/pump_app.dart';
 
 final _outDir = Directory('build/previews');
 final _boundaryKey = GlobalKey();
-
-String get _fontDir {
-  final root = Platform.environment['FLUTTER_ROOT'];
-  final fromRoot = '$root/bin/cache/artifacts/material_fonts';
-  return root != null && Directory(fromRoot).existsSync()
-      ? fromRoot
-      : '.tooling/flutter/bin/cache/artifacts/material_fonts';
-}
-
-Future<void> _loadFont(String family, List<String> files) async {
-  final loader = FontLoader(family);
-  for (final f in files) {
-    final file = File('$_fontDir/$f');
-    if (!file.existsSync()) continue;
-    loader.addFont(
-      Future.value(
-        ByteData.view(Uint8List.fromList(file.readAsBytesSync()).buffer),
-      ),
-    );
-  }
-  await loader.load();
-}
 
 Future<MemoryStore> _store(ReminderSettings reminders) async {
   final store = MemoryStore();
@@ -117,18 +95,11 @@ Future<void> _openSettingsAtReminders(WidgetTester tester) async {
 }
 
 void main() {
-  setUpAll(() async {
-    await _loadFont('Roboto', [
-      'Roboto-Regular.ttf',
-      'Roboto-Medium.ttf',
-      'Roboto-Bold.ttf',
-    ]);
-    await _loadFont('MaterialIcons', ['MaterialIcons-Regular.otf']);
-  });
+  setUpAll(() => loadRealFonts(emoji: true));
 
-  final fontsAvailable = File('$_fontDir/Roboto-Regular.ttf').existsSync();
-
-  testWidgets('settings: reminders on', skip: !fontsAvailable, (tester) async {
+  testWidgets('settings: reminders on', skip: !kRealFontsAvailable, (
+    tester,
+  ) async {
     await _pump(
       tester,
       await _store(
@@ -140,7 +111,9 @@ void main() {
     await _shoot(tester, 'reminders_settings_on');
   });
 
-  testWidgets('settings: reminders off', skip: !fontsAvailable, (tester) async {
+  testWidgets('settings: reminders off', skip: !kRealFontsAvailable, (
+    tester,
+  ) async {
     await _pump(
       tester,
       await _store(const ReminderSettings()),
@@ -150,7 +123,7 @@ void main() {
     await _shoot(tester, 'reminders_settings_off');
   });
 
-  testWidgets('settings: permission denied', skip: !fontsAvailable, (
+  testWidgets('settings: permission denied', skip: !kRealFontsAvailable, (
     tester,
   ) async {
     await _pump(
@@ -168,7 +141,7 @@ void main() {
     await _shoot(tester, 'reminders_settings_denied');
   });
 
-  testWidgets('time picker', skip: !fontsAvailable, (tester) async {
+  testWidgets('time picker', skip: !kRealFontsAvailable, (tester) async {
     await _pump(
       tester,
       await _store(const ReminderSettings(enabled: true)),
@@ -182,7 +155,7 @@ void main() {
   for (final on in [false, true]) {
     testWidgets(
       'onboarding offer (${on ? 'on' : 'off'})',
-      skip: !fontsAvailable,
+      skip: !kRealFontsAvailable,
       (tester) async {
         await _pump(tester, MemoryStore(), FakeNotificationGateway());
         for (var i = 0; i < 3; i++) {

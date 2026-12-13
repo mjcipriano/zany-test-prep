@@ -67,9 +67,13 @@ void main() {
     await pumpApp(tester);
     await onboardWithExam(tester, 'ACT');
 
-    // Open the first Science lesson on the path.
-    await _reveal(tester, find.text('Reading Tables & Graphs · Easy'));
-    await tester.tap(find.text('Reading Tables & Graphs · Easy'));
+    // Open the first Science lesson on the path: the Easy level of its skill
+    // card.
+    final level = find.byKey(
+      const ValueKey('lesson-act-science-data-representation-easy'),
+    );
+    await _reveal(tester, level);
+    await tester.tap(level);
     await tester.pumpAndSettle();
     for (var guard = 0; guard < 6; guard++) {
       if (find.text('Start').evaluate().isNotEmpty) break;

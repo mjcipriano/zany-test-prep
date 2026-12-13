@@ -6,13 +6,13 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zany_test_prep/app/app.dart';
 import 'package:zany_test_prep/data/local/key_value_store.dart';
 
 import '../helpers/pump_app.dart';
+import '../helpers/fonts.dart';
 
 // Phone-size (360x780 @3x) previews of the lesson-resume UI: the leave
 // dialog, the in-progress marker on the home path, and the resume prompt.
@@ -23,25 +23,6 @@ import '../helpers/pump_app.dart';
 
 final _outDir = Directory('build/previews');
 final _boundaryKey = GlobalKey();
-
-String get _fontDir {
-  final root = Platform.environment['FLUTTER_ROOT'];
-  const rel = 'bin/cache/artifacts/material_fonts';
-  if (root != null && Directory('$root/$rel').existsSync()) {
-    return '$root/$rel';
-  }
-  return '.tooling/flutter/$rel';
-}
-
-Future<void> _loadFont(String family, List<String> files) async {
-  final loader = FontLoader(family);
-  for (final f in files) {
-    final file = File('$_fontDir/$f');
-    if (!file.existsSync()) continue;
-    loader.addFont(Future.value(ByteData.sublistView(file.readAsBytesSync())));
-  }
-  await loader.load();
-}
 
 Future<void> _shoot(WidgetTester tester, String name) async {
   await tester.pumpAndSettle();
@@ -98,18 +79,11 @@ Future<void> _answerAndContinue(WidgetTester tester) async {
 }
 
 void main() {
-  final fontsAvailable = File('$_fontDir/Roboto-Regular.ttf').existsSync();
+  setUpAll(() => loadRealFonts(emoji: true));
 
-  setUpAll(() async {
-    await _loadFont('Roboto', [
-      'Roboto-Regular.ttf',
-      'Roboto-Medium.ttf',
-      'Roboto-Bold.ttf',
-    ]);
-    await _loadFont('MaterialIcons', ['MaterialIcons-Regular.otf']);
-  });
-
-  testWidgets('lesson resume previews', skip: !fontsAvailable, (tester) async {
+  testWidgets('lesson resume previews', skip: !kRealFontsAvailable, (
+    tester,
+  ) async {
     final store = MemoryStore();
     await _pump(tester, store);
     await onboardDefault(tester);

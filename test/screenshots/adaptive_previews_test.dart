@@ -7,7 +7,6 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zany_test_prep/app/app.dart';
@@ -17,6 +16,7 @@ import 'package:zany_test_prep/features/lessons/question_view.dart';
 
 import '../helpers/adaptive_fixtures.dart';
 import '../helpers/pump_app.dart';
+import '../helpers/fonts.dart';
 
 // Phone-size previews of the placement check and "Recommended for you" card
 // (360x780 logical, 3x) written to build/previews/:
@@ -25,39 +25,6 @@ import '../helpers/pump_app.dart';
 
 final _outDir = Directory('build/previews');
 final _boundaryKey = GlobalKey();
-
-/// The Flutter SDK's bundled Material fonts, found from the running tester
-/// binary (…/flutter/bin/cache/…) or the repo's .tooling/ checkout.
-String? _materialFontDir() {
-  final candidates = <String>[
-    '.tooling/flutter/bin/cache/artifacts/material_fonts',
-  ];
-  final exe = Platform.resolvedExecutable;
-  final i = exe.indexOf('/bin/cache/');
-  if (i > 0) {
-    candidates.add('${exe.substring(0, i)}/bin/cache/artifacts/material_fonts');
-  }
-  for (final c in candidates) {
-    if (File('$c/Roboto-Regular.ttf').existsSync()) return c;
-  }
-  return null;
-}
-
-Future<void> _loadFont(String family, List<String> paths) async {
-  final loader = FontLoader(family);
-  var added = 0;
-  for (final p in paths) {
-    final f = File(p);
-    if (!f.existsSync()) continue;
-    loader.addFont(
-      Future.value(
-        ByteData.view(Uint8List.fromList(f.readAsBytesSync()).buffer),
-      ),
-    );
-    added++;
-  }
-  if (added > 0) await loader.load();
-}
 
 Future<void> _pump(WidgetTester tester, MemoryStore store) async {
   tester.view.physicalSize = const Size(360, 780);
@@ -157,25 +124,11 @@ MemoryStore _seeded(AppProgress progress) {
 }
 
 void main() {
-  final fonts = _materialFontDir();
-
-  setUpAll(() async {
-    if (fonts == null) return;
-    await _loadFont('Roboto', [
-      '$fonts/Roboto-Regular.ttf',
-      '$fonts/Roboto-Medium.ttf',
-      '$fonts/Roboto-Bold.ttf',
-    ]);
-    await _loadFont('MaterialIcons', ['$fonts/MaterialIcons-Regular.otf']);
-    await _loadFont('NotoEmoji', [
-      '.tooling/fonts/NotoEmoji-Regular.ttf',
-      '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf',
-    ]);
-  });
+  setUpAll(() => loadRealFonts(emoji: true));
 
   testWidgets(
     'SAT onboarding placement check + home card',
-    skip: fonts == null,
+    skip: !kRealFontsAvailable,
     (tester) async {
       await _pump(tester, MemoryStore());
       await _tapText(tester, 'Continue');
@@ -194,7 +147,9 @@ void main() {
     },
   );
 
-  testWidgets('ACT placement results', skip: fonts == null, (tester) async {
+  testWidgets('ACT placement results', skip: !kRealFontsAvailable, (
+    tester,
+  ) async {
     await _pump(tester, MemoryStore());
     await _tapText(tester, 'Continue');
     await _tapText(tester, 'Continue');
@@ -207,7 +162,7 @@ void main() {
     await _shoot(tester, '07_act_home_recommended');
   });
 
-  testWidgets('home card with reviews due', skip: fonts == null, (
+  testWidgets('home card with reviews due', skip: !kRealFontsAvailable, (
     tester,
   ) async {
     final sat = realBundle('sat');
