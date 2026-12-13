@@ -26,44 +26,50 @@ class LessonSummary extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final mistakes = results.where((r) => !r.correct).toList();
-    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final reduceMotion = context.reduceMotion;
     return Column(
       children: [
         Expanded(
           child: ListView(
             padding: kPagePadding,
             children: [
-              Gap.l,
-              Center(
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween(begin: reduceMotion ? 1 : 0.6, end: 1),
-                  duration: reduceMotion
-                      ? Duration.zero
-                      : const Duration(milliseconds: 500),
-                  curve: Curves.elasticOut,
-                  builder: (context, s, child) =>
-                      Transform.scale(scale: s, child: child),
-                  child: Column(
-                    children: [
-                      ExcludeSemantics(
-                        child: Text(
-                          outcome.accuracy >= 0.8 ? '🎉' : '💪',
-                          style: const TextStyle(fontSize: 64),
-                        ),
+              HeroPanel(
+                padding: const EdgeInsets.fromLTRB(18, 20, 18, 20),
+                child: Column(
+                  children: [
+                    TweenAnimationBuilder<double>(
+                      tween: Tween(begin: reduceMotion ? 1 : 0.6, end: 1),
+                      duration: reduceMotion
+                          ? Duration.zero
+                          : const Duration(milliseconds: 500),
+                      curve: Curves.elasticOut,
+                      builder: (context, s, child) =>
+                          Transform.scale(scale: s, child: child),
+                      child: Column(
+                        children: [
+                          ExcludeSemantics(
+                            child: Text(
+                              outcome.accuracy >= 0.8 ? '🎉' : '💪',
+                              style: const TextStyle(fontSize: 60),
+                            ),
+                          ),
+                          Text(
+                            isReview ? 'Review complete!' : 'Lesson complete!',
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.headlineSmall
+                                ?.copyWith(color: AppColors.of(context).onHero),
+                          ),
+                        ],
                       ),
-                      Text(
-                        isReview ? 'Review complete!' : 'Lesson complete!',
-                        style: Theme.of(context).textTheme.headlineSmall
-                            ?.copyWith(fontWeight: FontWeight.w800),
-                      ),
+                    ),
+                    if (!isReview) ...[
+                      Gap.s,
+                      _AnimatedStars(stars: outcome.stars),
                     ],
-                  ),
+                  ],
                 ),
               ),
               Gap.m,
-              if (!isReview)
-                Center(child: _AnimatedStars(stars: outcome.stars)),
-              Gap.l,
               Row(
                 children: [
                   Expanded(
@@ -163,7 +169,8 @@ class LessonSummary extends StatelessWidget {
                               Text(
                                 b.title,
                                 style: const TextStyle(
-                                  fontWeight: FontWeight.w800,
+                                  fontFamily: AppTheme.displayFont,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                               Text(b.description),
@@ -192,7 +199,11 @@ class LessonSummary extends StatelessWidget {
     );
   }
 
-  static const _bigStyle = TextStyle(fontSize: 24, fontWeight: FontWeight.w800);
+  static const _bigStyle = TextStyle(
+    fontSize: 24,
+    fontFamily: AppTheme.displayFont,
+    fontWeight: FontWeight.w700,
+  );
 }
 
 class _AnimatedStars extends StatelessWidget {
@@ -201,8 +212,7 @@ class _AnimatedStars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final gold = AppColors.of(context).textOn(AppTheme.xpGold, minRatio: 3);
+    final reduceMotion = context.reduceMotion;
     return Semantics(
       label: '$stars of 3 stars',
       excludeSemantics: true,
@@ -224,7 +234,8 @@ class _AnimatedStars extends StatelessWidget {
             child: Icon(
               filled ? Icons.star_rounded : Icons.star_outline_rounded,
               size: 56,
-              color: filled ? gold : Theme.of(context).colorScheme.outline,
+              // Drawn on the hero panel: bright gold, faint empties.
+              color: filled ? AppTheme.xpGold : const Color(0x66FFFFFF),
             ),
           );
         }),
@@ -240,7 +251,7 @@ class _CountUp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final reduceMotion = context.reduceMotion;
     // Screen readers get the final number, not the ticking count.
     return Semantics(
       label: '$value$suffix',
@@ -256,7 +267,11 @@ class _CountUp extends StatelessWidget {
         curve: Curves.easeOut,
         builder: (context, v, _) => Text(
           '${v.round()}$suffix',
-          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+          style: const TextStyle(
+            fontSize: 24,
+            fontFamily: AppTheme.displayFont,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
     );

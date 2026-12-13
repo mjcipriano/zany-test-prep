@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/app_controller.dart';
+import '../../app/feedback_effects.dart';
 import '../../core/sound_service.dart';
 import '../../design/theme.dart';
 import '../../design/widgets.dart';
@@ -92,7 +93,7 @@ class AvatarScreen extends ConsumerWidget {
                   await ref
                       .read(appControllerProvider.notifier)
                       .selectAvatar(a.id);
-                  ref.read(soundServiceProvider).play(Sfx.select);
+                  ref.read(feedbackProvider).play(Sfx.select);
                 },
               );
             },
@@ -525,7 +526,7 @@ class _CompanionRow extends ConsumerWidget {
                       onPressed: () async {
                         final evolved = await controller.evolvePet(pet.lineId);
                         if (evolved == null || !context.mounted) return;
-                        ref.read(soundServiceProvider).play(Sfx.levelUp);
+                        ref.read(feedbackProvider).play(Sfx.levelUp);
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text(

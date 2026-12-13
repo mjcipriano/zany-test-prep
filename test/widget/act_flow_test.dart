@@ -5,13 +5,17 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/pump_app.dart';
 
-/// Scrolls the home path (the first ListView) until [finder] is visible.
-Future<void> _reveal(WidgetTester tester, Finder finder) =>
-    tester.dragUntilVisible(
-      finder,
-      find.byType(ListView).first,
-      const Offset(0, -400),
-    );
+/// Scrolls the home path (the first ListView) until [finder] is on screen.
+Future<void> _reveal(WidgetTester tester, Finder finder) async {
+  await tester.dragUntilVisible(
+    finder,
+    find.byType(ListView).first,
+    const Offset(0, -400),
+  );
+  // The list builds a little past the viewport's edge: bring it fully in.
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+}
 
 /// End-to-end ACT coverage: the exam picker offers the ACT, choosing it loads
 /// the ACT bundle, the home path shows all four ACT sections, the practice
@@ -67,9 +71,13 @@ void main() {
     await pumpApp(tester);
     await onboardWithExam(tester, 'ACT');
 
-    // Open the first Science lesson on the path.
-    await _reveal(tester, find.text('Reading Tables & Graphs · Easy'));
-    await tester.tap(find.text('Reading Tables & Graphs · Easy'));
+    // Open the first Science lesson on the path: the Easy level of its skill
+    // card.
+    final level = find.byKey(
+      const ValueKey('lesson-act-science-data-representation-easy'),
+    );
+    await _reveal(tester, level);
+    await tester.tap(level);
     await tester.pumpAndSettle();
     for (var guard = 0; guard < 6; guard++) {
       if (find.text('Start').evaluate().isNotEmpty) break;

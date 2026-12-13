@@ -183,7 +183,8 @@ class LessonResumePrompt extends StatelessWidget {
                     'Welcome back!',
                     textAlign: TextAlign.center,
                     style: text.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w800,
+                      fontFamily: AppTheme.displayFont,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   Gap.s,
@@ -201,13 +202,15 @@ class LessonResumePrompt extends StatelessWidget {
                           skillName,
                           style: text.labelLarge?.copyWith(
                             color: scheme.primary,
-                            fontWeight: FontWeight.w800,
+                            fontFamily: AppTheme.displayFont,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                         Text(
                           lesson.title,
                           style: const TextStyle(
-                            fontWeight: FontWeight.w800,
+                            fontFamily: AppTheme.displayFont,
+                            fontWeight: FontWeight.w700,
                             fontSize: 18,
                           ),
                         ),

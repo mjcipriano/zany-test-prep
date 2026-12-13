@@ -13,7 +13,6 @@ class AboutScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final data = ref.watch(appControllerProvider).valueOrNull;
-    final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(title: const Text('About')),
       body: ListView(
@@ -22,12 +21,13 @@ class AboutScreen extends ConsumerWidget {
           Center(
             child: Column(
               children: [
-                Icon(Icons.school_rounded, size: 64, color: scheme.primary),
+                const ZanyMark(size: 88),
                 Gap.s,
                 Text(
                   'Zany Test Prep',
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
+                    fontFamily: AppTheme.displayFont,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const Text('Version $kAppVersion'),
@@ -64,7 +64,10 @@ class AboutScreen extends ConsumerWidget {
                     const SizedBox(width: 8),
                     const Text(
                       'Your privacy',
-                      style: TextStyle(fontWeight: FontWeight.w800),
+                      style: TextStyle(
+                        fontFamily: AppTheme.displayFont,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ],
                 ),
@@ -86,7 +89,10 @@ class AboutScreen extends ConsumerWidget {
               children: [
                 Text(
                   'About the content',
-                  style: TextStyle(fontWeight: FontWeight.w800),
+                  style: TextStyle(
+                    fontFamily: AppTheme.displayFont,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 Gap.s,
                 Text(
@@ -95,6 +101,28 @@ class AboutScreen extends ConsumerWidget {
                   'College Board or ACT, Inc. material. "SAT" is a trademark of '
                   'the College Board and "ACT" is a trademark of ACT, Inc.; '
                   'neither is affiliated with nor endorses this app.',
+                  style: TextStyle(height: 1.5),
+                ),
+              ],
+            ),
+          ),
+          Gap.m,
+          const AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Credits',
+                  style: TextStyle(
+                    fontFamily: AppTheme.displayFont,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Gap.s,
+                Text(
+                  'Headings are set in Fredoka, © The Fredoka Project Authors, '
+                  'used under the SIL Open Font License 1.1. Interface clicks '
+                  'are CC0 sounds by Kenney.',
                   style: TextStyle(height: 1.5),
                 ),
               ],

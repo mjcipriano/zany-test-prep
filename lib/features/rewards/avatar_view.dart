@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 
+import '../../design/motion.dart';
 import '../../domain/models/avatar_catalog.dart';
 import '../../domain/services/rewards_service.dart';
 
@@ -223,7 +224,7 @@ class _AvatarPreviewState extends State<AvatarPreview>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    _reduceMotion = context.reduceMotion;
     _syncAnimation();
   }
 

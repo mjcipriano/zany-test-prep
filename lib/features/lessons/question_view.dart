@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../design/ledge_border.dart';
 import '../../design/theme.dart';
 import '../../design/widgets.dart';
 import '../../domain/models/question.dart';
@@ -32,11 +33,15 @@ class QuestionView extends StatelessWidget {
           _StimulusView(stimulus: question.stimulus!),
           Gap.m,
         ],
+        // Body face, not the display face: prompts carry maths symbols.
         Text(
           question.prompt,
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+          style: TextStyle(
+            fontFamily: AppTheme.bodyFont,
+            fontSize: 21,
             fontWeight: FontWeight.w700,
             height: 1.3,
+            color: Theme.of(context).colorScheme.onSurface,
           ),
         ),
         Gap.l,
@@ -134,21 +139,25 @@ class _ChoiceButton extends StatelessWidget {
       onTap: onTap,
       excludeSemantics: true,
       child: AnimatedContainer(
-        duration: MediaQuery.maybeDisableAnimationsOf(context) ?? false
+        duration: context.reduceMotion
             ? Duration.zero
             : const Duration(milliseconds: 180),
-        decoration: BoxDecoration(
+        // A chunky tile: the outline doubles as the ledge under it.
+        decoration: ShapeDecoration(
           color: bg,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: border, width: 2),
+          shape: LedgeBorder(
+            side: BorderSide(color: border, width: 2),
+            borderRadius: BorderRadius.circular(AppTheme.controlRadius),
+            ledgeColor: border,
+          ),
         ),
         child: Material(
           color: Colors.transparent,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppTheme.controlRadius),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 18),
               child: Row(
                 children: [
                   Container(
@@ -165,7 +174,8 @@ class _ChoiceButton extends StatelessWidget {
                     child: Text(
                       choice.id,
                       style: TextStyle(
-                        fontWeight: FontWeight.w800,
+                        fontFamily: AppTheme.displayFont,
+                        fontWeight: FontWeight.w700,
                         color: letterFg,
                       ),
                     ),
@@ -218,12 +228,7 @@ class _ProducedInput extends StatelessWidget {
               signed: true,
             ),
             style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
-            decoration: InputDecoration(
-              hintText: 'e.g. 12 or 3/4',
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-            ),
+            decoration: const InputDecoration(hintText: 'e.g. 12 or 3/4'),
           ),
         ],
       ),
@@ -312,7 +317,8 @@ class _PassageCard extends StatelessWidget {
             title,
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
               color: scheme.primary,
-              fontWeight: FontWeight.w800,
+              fontFamily: AppTheme.displayFont,
+              fontWeight: FontWeight.w700,
             ),
           ),
           Gap.s,

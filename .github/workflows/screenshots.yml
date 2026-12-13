@@ -1,0 +1,72 @@
+# Renders the docs screenshots and feature previews headlessly from the real
+# app (test/screenshots/, the `screenshots` test tag) so a visual change can
+# be reviewed without a device.
+#
+# Run it from the Actions tab on any branch. The PNGs are uploaded as the
+# `screenshots` artifact and also force-pushed to the `ci-screenshots` branch
+# (one throwaway commit, replaced on every run), which is handy for viewing
+# them on GitHub or pulling them into docs/screenshots/.
+name: Screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenshots
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: Render screenshots
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.35.5"
+          channel: stable
+          cache: true
+
+      - name: Install Dart/Flutter dependencies
+        run: flutter pub get
+
+      # Generators, not gates: keep whatever rendered even if one of them
+      # trips, and report the failure at the end.
+      - name: Render screenshots
+        id: render
+        continue-on-error: true
+        run: flutter test --tags screenshots
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: |
+            docs/screenshots/**/*.png
+            build/previews/**/*.png
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Publish to the ci-screenshots branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan ci-screenshots-tmp
+          git read-tree --empty
+          git add -f docs/screenshots
+          if [ -d build/previews ]; then git add -f build/previews; fi
+          git commit -q -m "Screenshots for ${GITHUB_REF_NAME}@${GITHUB_SHA::7}"
+          git push -f origin HEAD:refs/heads/ci-screenshots
+
+      - name: Fail if a generator failed
+        if: steps.render.outcome == 'failure'
+        run: |
+          echo "::error::A screenshot generator failed; see the Render screenshots step."
+          exit 1

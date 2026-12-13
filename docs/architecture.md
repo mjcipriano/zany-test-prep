@@ -22,13 +22,29 @@ lib/
 ├── data/                    # persistence + content I/O
 │   ├── local/               # KeyValueStore interface + impls
 │   └── repositories/        # ContentRepository, ProgressRepository
-├── design/                  # Material 3 theme + shared widgets
+├── design/                  # theme + tokens, shared widgets, brand mark (see "Design system")
 └── features/                # screen-level UI per feature
 ```
 
 The dependency direction is **features → app → domain ← data**. `domain/models`
 and `domain/services` have no dependency on Flutter widgets or on `data`, which
 keeps the engines pure and testable.
+
+### Design system (`lib/design/`)
+
+- `theme.dart`: `AppTheme` (light/dark `ThemeData`, brand and domain colours, radii,
+  the Fredoka display face for titles/labels/numbers with Roboto for body copy) and
+  `AppColors`, the theme extension for readable accent variants (`textOn`, `fillFor`)
+  and the brand `hero` panel colours. Every text/background pair is held to WCAG AA by
+  `test/unit/contrast_test.dart`.
+- `ledge_border.dart`: `LedgeBorder`, a rounded rectangle with a darker bottom band.
+  It is what makes buttons, cards and answer choices look like chunky tiles; the
+  button themes shrink the ledge while pressed and drop it when disabled.
+- `widgets.dart`: `AppCard`, `HeroPanel`, `IconBadge`, `StatPill`, `ProgressBar`,
+  `SectionLabel`, `CrownRow`; re-exports `brand.dart` (`ZanyMark`, drawn in code) and
+  `motion.dart` (`context.reduceMotion`).
+- Sound and haptics go through `app/feedback_effects.dart` (`feedbackProvider`), which
+  checks the Sound and Haptics settings; screens never call the `SoundService` directly.
 
 ### `domain/models`
 

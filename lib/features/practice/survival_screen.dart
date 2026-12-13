@@ -2,11 +2,11 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/app_controller.dart';
+import '../../app/feedback_effects.dart';
 import '../../core/sound_service.dart';
 import '../../design/theme.dart';
 import '../../design/widgets.dart';
@@ -77,15 +77,7 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
     _results.add(
       AnswerResult(question: _question, correct: correct, isReview: true),
     );
-    final profile = ref.read(appControllerProvider).valueOrNull?.profile;
-    if (profile?.hapticsOn ?? true) {
-      correct ? HapticFeedback.lightImpact() : HapticFeedback.heavyImpact();
-    }
-    if (profile?.soundOn ?? true) {
-      ref
-          .read(soundServiceProvider)
-          .play(correct ? Sfx.correct : Sfx.incorrect);
-    }
+    ref.read(feedbackProvider).answer(correct: correct);
     setState(() {
       _answered = true;
       _lastCorrect = correct;
@@ -118,10 +110,7 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
         .completeSurvival(results: _results, streak: _streak);
     if (!mounted) return;
     if (result.isRecord || result.newBadges.isNotEmpty) {
-      final profile = ref.read(appControllerProvider).valueOrNull?.profile;
-      if (profile?.soundOn ?? true) {
-        ref.read(soundServiceProvider).play(Sfx.levelUp);
-      }
+      ref.read(feedbackProvider).play(Sfx.levelUp);
     }
     setState(() {
       _ended = true;
@@ -236,7 +225,8 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
                             _lastCorrect ? 'Correct!' : 'Run over',
                             style: TextStyle(
                               color: color,
-                              fontWeight: FontWeight.w800,
+                              fontFamily: AppTheme.displayFont,
+                              fontWeight: FontWeight.w700,
                               fontSize: 18,
                             ),
                           ),
@@ -306,7 +296,10 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
                     Text(
                       r.isRecord ? 'New best streak!' : 'Run complete',
                       style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(fontWeight: FontWeight.w800),
+                          ?.copyWith(
+                            fontFamily: AppTheme.displayFont,
+                            fontWeight: FontWeight.w700,
+                          ),
                     ),
                   ],
                 ),
@@ -329,7 +322,8 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
                             '${r.streak}',
                             style: const TextStyle(
                               fontSize: 28,
-                              fontWeight: FontWeight.w800,
+                              fontFamily: AppTheme.displayFont,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                           const Text('This run'),
@@ -353,7 +347,8 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
                             '${r.best}',
                             style: const TextStyle(
                               fontSize: 28,
-                              fontWeight: FontWeight.w800,
+                              fontFamily: AppTheme.displayFont,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                           const Text('Best ever'),
@@ -384,7 +379,8 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
                               Text(
                                 bdg.title,
                                 style: const TextStyle(
-                                  fontWeight: FontWeight.w800,
+                                  fontFamily: AppTheme.displayFont,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                               Text(bdg.description),

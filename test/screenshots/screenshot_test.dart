@@ -7,7 +7,6 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zany_test_prep/app/app.dart';
@@ -19,6 +18,8 @@ import 'package:zany_test_prep/data/repositories/content_repository.dart';
 import 'package:zany_test_prep/domain/models/profile.dart';
 import 'package:zany_test_prep/domain/models/progress.dart';
 
+import '../helpers/fonts.dart';
+
 // Generates real PNG screenshots into docs/screenshots/ by rendering the app
 // headlessly with the actual Roboto + Material Icons fonts loaded.
 //
@@ -26,7 +27,6 @@ import 'package:zany_test_prep/domain/models/progress.dart';
 //
 // This is a generator, not an assertion test; it always passes if it can render.
 
-const _fontDir = '.tooling/flutter/bin/cache/artifacts/material_fonts';
 final _outDir = Directory('docs/screenshots');
 final _boundaryKey = GlobalKey();
 
@@ -37,22 +37,6 @@ final String _bundleJson = File(
 final String _avatarCatalogJson = File(
   'assets/avatar/manifest/avatar_catalog.json',
 ).readAsStringSync();
-
-Future<void> _loadFont(String family, List<String> files) async {
-  final loader = FontLoader(family);
-  var added = 0;
-  for (final f in files) {
-    final file = File('$_fontDir/$f');
-    if (!file.existsSync()) continue;
-    loader.addFont(
-      Future.value(
-        ByteData.view(Uint8List.fromList(file.readAsBytesSync()).buffer),
-      ),
-    );
-    added++;
-  }
-  if (added > 0) await loader.load();
-}
 
 Future<void> _pump(WidgetTester tester, MemoryStore store) async {
   tester.view.physicalSize = const Size(393, 852);
@@ -138,31 +122,11 @@ Future<void> _answerVisibleQuestion(WidgetTester tester) async {
 }
 
 void main() {
-  setUpAll(() async {
-    // Roboto for text; add a monochrome emoji font (if present) as a fallback in
-    // the same family so emoji codepoints render instead of notdef boxes.
-    await _loadFont('Roboto', [
-      'Roboto-Regular.ttf',
-      'Roboto-Medium.ttf',
-      'Roboto-Bold.ttf',
-    ]);
-    await _loadFont('MaterialIcons', ['MaterialIcons-Regular.otf']);
-    // Emoji fallback (matches the theme's fontFamilyFallback). Optional.
-    if (File('.tooling/fonts/NotoEmoji-Regular.ttf').existsSync()) {
-      final loader = FontLoader('NotoEmoji');
-      final bytes = File(
-        '.tooling/fonts/NotoEmoji-Regular.ttf',
-      ).readAsBytesSync();
-      loader.addFont(
-        Future.value(ByteData.view(Uint8List.fromList(bytes).buffer)),
-      );
-      await loader.load();
-    }
-  });
+  setUpAll(() => loadRealFonts(emoji: true));
 
-  final fontsAvailable = File('$_fontDir/Roboto-Regular.ttf').existsSync();
-
-  testWidgets('generate screenshots', skip: !fontsAvailable, (tester) async {
+  testWidgets('generate screenshots', skip: !kRealFontsAvailable, (
+    tester,
+  ) async {
     final store = MemoryStore();
     await _pump(tester, store);
 
@@ -258,7 +222,9 @@ void main() {
     await _shoot(tester, '12_store_items');
   });
 
-  testWidgets('chest reveal screenshot', skip: !fontsAvailable, (tester) async {
+  testWidgets('chest reveal screenshot', skip: !kRealFontsAvailable, (
+    tester,
+  ) async {
     // Seed an onboarded user who already has a chest, so we can capture the
     // animated reveal.
     final store = MemoryStore();
@@ -285,7 +251,7 @@ void main() {
     await _shoot(tester, '13_chest_reward');
   });
 
-  testWidgets('owned items customizer screenshots', skip: !fontsAvailable, (
+  testWidgets('owned items customizer screenshots', skip: !kRealFontsAvailable, (
     tester,
   ) async {
     const owned = {

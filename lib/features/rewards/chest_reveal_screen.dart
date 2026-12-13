@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -6,7 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/app_controller.dart';
+import '../../app/feedback_effects.dart';
 import '../../core/sound_service.dart';
+import '../../design/motion.dart';
 import '../../design/theme.dart';
 import '../../domain/models/reward.dart';
 
@@ -43,8 +46,7 @@ class _ChestRevealScreenState extends ConsumerState<ChestRevealScreen>
   Reward? _reward;
 
   /// Reduce motion: skip the shake/burst and the entrance bounce.
-  bool get _reduceMotion =>
-      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+  bool get _reduceMotion => context.reduceMotion;
 
   @override
   void didChangeDependencies() {
@@ -71,19 +73,21 @@ class _ChestRevealScreenState extends ConsumerState<ChestRevealScreen>
       context.pop();
       return;
     }
-    ref.read(soundServiceProvider).play(Sfx.levelUp);
+    ref.read(feedbackProvider).play(Sfx.levelUp);
     setState(() {
       _reward = reward;
       _phase = _Phase.opening;
     });
-    SemanticsService.announce(
-      'You got ${reward.title}. ${reward.description}',
-      Directionality.of(context),
+    unawaited(
+      SemanticsService.announce(
+        'You got ${reward.title}. ${reward.description}',
+        Directionality.of(context),
+      ),
     );
     if (_reduceMotion) {
       _open.value = 1; // straight to the reveal (completes the animation)
     } else {
-      _open.forward(from: 0);
+      unawaited(_open.forward(from: 0));
     }
   }
 
@@ -234,7 +238,11 @@ class _ChestRevealScreenState extends ConsumerState<ChestRevealScreen>
           Text(
             _reward!.title,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900),
+            style: const TextStyle(
+              fontSize: 26,
+              fontFamily: AppTheme.displayFont,
+              fontWeight: FontWeight.w700,
+            ),
           ),
           Gap.s,
           Text(_reward!.description, textAlign: TextAlign.center),

@@ -24,6 +24,8 @@ no network.
 - **Answer keys are audited** (`tools/audit/`): automated re-solving of every question
   plus blind independent solving of stratified samples.
 - **Accessible:** screen-reader labels, large-text layouts, WCAG-AA colours, reduce motion.
+- **Look:** a violet brand on a tinted page, chunky "ledge" cards and buttons, and the
+  rounded Fredoka face for titles and numbers (light and dark themes).
 - **Stack:** Flutter (stable, 3.35.5), Material 3, Riverpod, GoRouter,
   `shared_preferences` persistence.
 
@@ -67,7 +69,8 @@ avatar built up layer by layer, plus a couple of other looks:
 | ![Full look](docs/screenshots/avatars/05_full_look.png) | ![Luna](docs/screenshots/avatars/06_luna.png) | ![Sage](docs/screenshots/avatars/07_sage.png) |
 
 > Screenshots are generated headlessly from the real app via
-> `flutter test --tags screenshots` (see `test/screenshots/`).
+> `flutter test --tags screenshots` (see `test/screenshots/`). The **Screenshots**
+> workflow (Actions tab) renders them in CI on any branch.
 
 ## Quick start
 
@@ -161,7 +164,7 @@ developer verification plan.
 │   ├── data/
 │   │   ├── local/           # KeyValueStore interface + shared_preferences impl
 │   │   └── repositories/    # content + progress repositories
-│   ├── design/              # Material 3 theme + shared widgets
+│   ├── design/              # theme, colour/contrast tokens, ledge cards + buttons, brand mark
 │   └── features/            # UI per feature (onboarding, home, lessons, review, …)
 ├── content/                 # canonical, exam-agnostic content (source of truth)
 │   ├── exams/sat/           # exam.yaml, skills.yaml, lessons/, questions/, manifest.json

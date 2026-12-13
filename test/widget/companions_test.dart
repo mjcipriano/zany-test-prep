@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,7 +9,6 @@ import 'package:zany_test_prep/domain/models/progress.dart';
 import 'package:zany_test_prep/domain/services/pet_engine.dart';
 
 import '../helpers/pump_app.dart';
-import 'dart:io';
 
 final AvatarCatalog _catalog = AvatarCatalog.fromJson(
   jsonDecode(
@@ -90,7 +90,7 @@ void main() {
     expect(find.text(next.name), findsWidgets);
     final saved = jsonDecode(store.getString('progress.v1')!) as Map;
     final game = saved['game'] as Map;
-    expect((game['ownedAssetIds'] as List), contains(next.id));
+    expect(game['ownedAssetIds'] as List, contains(next.id));
     expect((game['equipped'] as Map)['side_left_1'], next.id);
   });
 

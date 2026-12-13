@@ -6,7 +6,6 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zany_test_prep/app/app.dart';
@@ -17,6 +16,7 @@ import 'package:zany_test_prep/domain/services/scoring.dart';
 import 'package:zany_test_prep/domain/services/timed_test.dart';
 import 'package:zany_test_prep/features/test/test_result_views.dart';
 
+import '../helpers/fonts.dart';
 import '../helpers/pump_app.dart';
 
 // Phone-size previews (360x780 logical, 3x) of the adaptive practice test's
@@ -27,33 +27,6 @@ import '../helpers/pump_app.dart';
 
 final _outDir = Directory('build/previews');
 final _boundaryKey = GlobalKey();
-
-String get _fontDir {
-  const rel = '.tooling/flutter/bin/cache/artifacts/material_fonts';
-  if (Directory(rel).existsSync()) return rel;
-  // Worktrees share the main clone's Flutter SDK.
-  final sdk = File(Platform.resolvedExecutable).parent.path;
-  final fromSdk = '$sdk/../../artifacts/material_fonts';
-  return Directory(fromSdk).existsSync()
-      ? fromSdk
-      : '/home/user/zany-test-prep/$rel';
-}
-
-Future<void> _loadFont(String family, List<String> files) async {
-  final loader = FontLoader(family);
-  var added = 0;
-  for (final f in files) {
-    final file = File('$_fontDir/$f');
-    if (!file.existsSync()) continue;
-    loader.addFont(
-      Future.value(
-        ByteData.view(Uint8List.fromList(file.readAsBytesSync()).buffer),
-      ),
-    );
-    added++;
-  }
-  if (added > 0) await loader.load();
-}
 
 void _phone(WidgetTester tester) {
   tester.view.physicalSize = const Size(360, 780);
@@ -104,56 +77,49 @@ const _names = {
 };
 
 void main() {
-  final fontsAvailable = File('$_fontDir/Roboto-Regular.ttf').existsSync();
+  setUpAll(() => loadRealFonts(emoji: true));
 
-  setUpAll(() async {
-    await _loadFont('Roboto', [
-      'Roboto-Regular.ttf',
-      'Roboto-Medium.ttf',
-      'Roboto-Bold.ttf',
-    ]);
-    await _loadFont('MaterialIcons', ['MaterialIcons-Regular.otf']);
-  });
-
-  testWidgets('intro and module transition (real app)', skip: !fontsAvailable, (
-    tester,
-  ) async {
-    final memory = MemoryStore();
-    _phone(tester);
-    await tester.pumpWidget(
-      RepaintBoundary(
-        key: _boundaryKey,
-        child: ProviderScope(
-          overrides: testOverrides(memory),
-          child: const ZanyTestPrepApp(),
+  testWidgets(
+    'intro and module transition (real app)',
+    skip: !kRealFontsAvailable,
+    (tester) async {
+      final memory = MemoryStore();
+      _phone(tester);
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: _boundaryKey,
+          child: ProviderScope(
+            overrides: testOverrides(memory),
+            child: const ZanyTestPrepApp(),
+          ),
         ),
-      ),
-    );
-    await tester.pump();
-    await tester.pumpAndSettle();
-    await onboardDefault(tester);
-    final entry = find.text('Practice Test');
-    await tester.scrollUntilVisible(
-      entry,
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.tap(entry);
-    await tester.pumpAndSettle();
-    await _shoot(tester, 'adaptive_01_intro');
+      );
+      await tester.pump();
+      await tester.pumpAndSettle();
+      await onboardDefault(tester);
+      final entry = find.text('Practice Test');
+      await tester.scrollUntilVisible(
+        entry,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(entry);
+      await tester.pumpAndSettle();
+      await _shoot(tester, 'adaptive_01_intro');
 
-    await tester.tap(find.text('Begin test'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Review'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Submit section').last);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Submit'));
-    await tester.pumpAndSettle();
-    await _shoot(tester, 'adaptive_02_module_transition');
-  });
+      await tester.tap(find.text('Begin test'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Review'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Submit section').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Submit'));
+      await tester.pumpAndSettle();
+      await _shoot(tester, 'adaptive_02_module_transition');
+    },
+  );
 
-  testWidgets('section break', skip: !fontsAvailable, (tester) async {
+  testWidgets('section break', skip: !kRealFontsAvailable, (tester) async {
     await _pumpView(
       tester,
       ModuleTransitionView(
@@ -173,7 +139,7 @@ void main() {
     await _shoot(tester, 'adaptive_03_section_break');
   });
 
-  testWidgets('results', skip: !fontsAvailable, (tester) async {
+  testWidgets('results', skip: !kRealFontsAvailable, (tester) async {
     const sat = ExamScoring(ScoringSpec(scale: ScoreScale.sat1600));
     SectionResult section(String d, int c, int t, SectionRoute r) =>
         SectionResult(

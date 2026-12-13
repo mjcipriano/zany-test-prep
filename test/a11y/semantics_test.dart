@@ -36,7 +36,14 @@ void main() {
         _node(tester, RegExp(r'^Progress to level')).value,
         matches(RegExp(r'^\d+ of \d+ XP$')),
       );
-      expect(find.bySemanticsLabel('Review, nothing due'), findsOneWidget);
+      // The shortcuts sit below the "what next" cards: scroll them in.
+      final review = find.bySemanticsLabel('Review, nothing due');
+      await tester.scrollUntilVisible(
+        review,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(review, findsOneWidget);
       handle.dispose();
     });
 

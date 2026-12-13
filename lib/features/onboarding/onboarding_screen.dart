@@ -44,7 +44,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   void _next() {
     if (_page < _pageCount - 1) {
       _controller.nextPage(
-        duration: (MediaQuery.maybeDisableAnimationsOf(context) ?? false)
+        duration: context.reduceMotion
             ? const Duration(milliseconds: 1)
             : const Duration(milliseconds: 350),
         curve: Curves.easeOutCubic,
@@ -129,12 +129,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     final active = i <= _page;
                     return Expanded(
                       child: AnimatedContainer(
-                        duration:
-                            (MediaQuery.maybeDisableAnimationsOf(context) ??
-                                false)
+                        duration: context.reduceMotion
                             ? Duration.zero
                             : const Duration(milliseconds: 250),
-                        height: 6,
+                        height: 8,
                         margin: const EdgeInsets.symmetric(horizontal: 3),
                         decoration: BoxDecoration(
                           color: active
@@ -142,7 +140,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                               : Theme.of(
                                   context,
                                 ).colorScheme.surfaceContainerHighest,
-                          borderRadius: BorderRadius.circular(3),
+                          borderRadius: BorderRadius.circular(4),
                         ),
                       ),
                     );
@@ -219,7 +217,6 @@ class _Welcome extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return _StepScaffold(
-      icon: Icons.school_rounded,
       title: 'Welcome to Zany Test Prep',
       body:
           'Short, game-like lessons that make studying for the SAT or ACT feel '
@@ -358,9 +355,10 @@ class _DatePicker extends StatelessWidget {
         Expanded(
           child: Text(
             'Test date (optional)',
-            style: Theme.of(
-              context,
-            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+              fontFamily: AppTheme.displayFont,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
         TextButton.icon(
@@ -451,14 +449,14 @@ class _Bullet extends StatelessWidget {
 
 class _StepScaffold extends StatelessWidget {
   const _StepScaffold({
-    required this.icon,
+    this.icon,
     required this.title,
     required this.body,
     required this.accent,
     this.child,
   });
 
-  final IconData icon;
+  final IconData? icon;
   final String title;
   final String body;
   final Color accent;
@@ -472,24 +470,17 @@ class _StepScaffold extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Gap.l,
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: accent.withValues(alpha: 0.15),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              icon,
-              size: 48,
-              color: AppColors.of(context).textOn(accent, minRatio: 3),
-            ),
-          ),
+          // The first step shows the app's mark; the rest an icon tile.
+          icon == null
+              ? const ZanyMark(size: 112)
+              : IconBadge(icon: icon!, color: accent, size: 88),
           Gap.l,
           Text(
             title,
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+              fontFamily: AppTheme.displayFont,
+              fontWeight: FontWeight.w700,
+            ),
           ),
           Gap.s,
           Text(
@@ -527,7 +518,8 @@ class _ChoiceTile extends StatelessWidget {
       inMutuallyExclusiveGroup: true,
       child: AppCard(
         onTap: onTap,
-        color: selected ? scheme.primaryContainer : scheme.surfaceContainerHigh,
+        color: selected ? scheme.primaryContainer : null,
+        borderColor: selected ? scheme.primary : null,
         child: Row(
           children: [
             Expanded(
@@ -537,7 +529,8 @@ class _ChoiceTile extends StatelessWidget {
                   Text(
                     label,
                     style: const TextStyle(
-                      fontWeight: FontWeight.w800,
+                      fontFamily: AppTheme.displayFont,
+                      fontWeight: FontWeight.w700,
                       fontSize: 16,
                     ),
                   ),
@@ -582,9 +575,7 @@ class ReminderOffer extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return AppCard(
-      color: settings.enabled
-          ? scheme.primaryContainer
-          : scheme.surfaceContainerHigh,
+      color: settings.enabled ? scheme.primaryContainer : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -593,7 +584,10 @@ class ReminderOffer extends StatelessWidget {
             secondary: const Icon(Icons.notifications_active_rounded),
             title: const Text(
               'Want a daily reminder?',
-              style: TextStyle(fontWeight: FontWeight.w800),
+              style: TextStyle(
+                fontFamily: AppTheme.displayFont,
+                fontWeight: FontWeight.w700,
+              ),
             ),
             subtitle: const Text(
               'A friendly daily ping, plus a heads-up if your streak is '

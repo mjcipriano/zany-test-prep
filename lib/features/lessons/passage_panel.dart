@@ -152,7 +152,8 @@ class _Title extends StatelessWidget {
       overflow: TextOverflow.ellipsis,
       style: Theme.of(context).textTheme.labelLarge?.copyWith(
         color: Theme.of(context).colorScheme.primary,
-        fontWeight: FontWeight.w800,
+        fontFamily: AppTheme.displayFont,
+        fontWeight: FontWeight.w700,
       ),
     );
   }
@@ -194,7 +195,8 @@ class _Heading extends StatelessWidget {
       child: Text(
         text,
         style: Theme.of(context).textTheme.titleSmall?.copyWith(
-          fontWeight: FontWeight.w800,
+          fontFamily: AppTheme.displayFont,
+          fontWeight: FontWeight.w700,
           letterSpacing: 0.3,
         ),
       ),
@@ -226,7 +228,8 @@ class _Paragraphs extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12,
                       height: 2,
-                      fontWeight: FontWeight.w800,
+                      fontFamily: AppTheme.displayFont,
+                      fontWeight: FontWeight.w700,
                       color: scheme.primary,
                     ),
                   ),

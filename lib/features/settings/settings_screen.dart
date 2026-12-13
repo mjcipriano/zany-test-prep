@@ -96,7 +96,9 @@ class SettingsScreen extends ConsumerWidget {
                         firstDate: now,
                         lastDate: now.add(const Duration(days: 730)),
                       );
-                      if (picked != null) controller.setTargetDate(picked);
+                      if (picked != null) {
+                        await controller.setTargetDate(picked);
+                      }
                     },
                     child: Text(
                       profile.targetTestDate == null ? 'Set' : 'Change',

@@ -244,7 +244,11 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
           Gap.m,
           const Text(
             'Full timed practice test',
-            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+            style: TextStyle(
+              fontSize: 22,
+              fontFamily: AppTheme.displayFont,
+              fontWeight: FontWeight.w700,
+            ),
           ),
           Gap.s,
           Text(
@@ -419,7 +423,10 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
               header: true,
               child: const Text(
                 'Jump to a question',
-                style: TextStyle(fontWeight: FontWeight.w800),
+                style: TextStyle(
+                  fontFamily: AppTheme.displayFont,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
             Gap.s,
@@ -669,7 +676,8 @@ class _TimerChip extends StatelessWidget {
                 Text(
                   '$mm:$ss',
                   style: TextStyle(
-                    fontWeight: FontWeight.w800,
+                    fontFamily: AppTheme.displayFont,
+                    fontWeight: FontWeight.w700,
                     fontSize: 18,
                     color: color,
                   ),
