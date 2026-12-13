@@ -237,7 +237,8 @@ class DiagnosticSummaryView extends StatelessWidget {
                     Text(
                       'Your starting point',
                       style: theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
+                        fontFamily: AppTheme.displayFont,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     Gap.xs,
@@ -360,7 +361,8 @@ class _SkillGroup extends StatelessWidget {
               Text(
                 title,
                 style: TextStyle(
-                  fontWeight: FontWeight.w800,
+                  fontFamily: AppTheme.displayFont,
+                  fontWeight: FontWeight.w700,
                   fontSize: 16,
                   color: AppColors.of(context).textOn(color),
                 ),

@@ -27,7 +27,8 @@ class AboutScreen extends ConsumerWidget {
                 Text(
                   'Zany Test Prep',
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
+                    fontFamily: AppTheme.displayFont,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const Text('Version $kAppVersion'),
@@ -64,7 +65,10 @@ class AboutScreen extends ConsumerWidget {
                     const SizedBox(width: 8),
                     const Text(
                       'Your privacy',
-                      style: TextStyle(fontWeight: FontWeight.w800),
+                      style: TextStyle(
+                        fontFamily: AppTheme.displayFont,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ],
                 ),
@@ -86,7 +90,10 @@ class AboutScreen extends ConsumerWidget {
               children: [
                 Text(
                   'About the content',
-                  style: TextStyle(fontWeight: FontWeight.w800),
+                  style: TextStyle(
+                    fontFamily: AppTheme.displayFont,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 Gap.s,
                 Text(

@@ -424,7 +424,11 @@ class _StreakFreezeCard extends ConsumerWidget {
               children: [
                 const Text(
                   'Streak Freeze',
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+                  style: TextStyle(
+                    fontFamily: AppTheme.displayFont,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
+                  ),
                 ),
                 Text(
                   maxed

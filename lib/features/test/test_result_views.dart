@@ -56,7 +56,8 @@ class ModuleTransitionView extends StatelessWidget {
                   title,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
+                    fontFamily: AppTheme.displayFont,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 Gap.s,
@@ -85,7 +86,8 @@ class ModuleTransitionView extends StatelessWidget {
                             Text(
                               nextName,
                               style: const TextStyle(
-                                fontWeight: FontWeight.w800,
+                                fontFamily: AppTheme.displayFont,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                             Text('$nextCount questions · $nextMinutes min'),
@@ -202,7 +204,8 @@ class TestResultsView extends StatelessWidget {
                   scoring.formatSection(report.composite),
                   style: const TextStyle(
                     fontSize: 44,
-                    fontWeight: FontWeight.w900,
+                    fontFamily: AppTheme.displayFont,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 Text(scoring.compositeCaption(domains)),
@@ -299,7 +302,11 @@ class _ScoreCard extends StatelessWidget {
         Gap.xs,
         Text(
           score,
-          style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
+          style: const TextStyle(
+            fontSize: 28,
+            fontFamily: AppTheme.displayFont,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         Text(detail, style: Theme.of(context).textTheme.bodySmall),
         if (route != null)

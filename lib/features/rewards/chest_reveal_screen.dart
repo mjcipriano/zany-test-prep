@@ -234,7 +234,11 @@ class _ChestRevealScreenState extends ConsumerState<ChestRevealScreen>
           Text(
             _reward!.title,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900),
+            style: const TextStyle(
+              fontSize: 26,
+              fontFamily: AppTheme.displayFont,
+              fontWeight: FontWeight.w700,
+            ),
           ),
           Gap.s,
           Text(_reward!.description, textAlign: TextAlign.center),

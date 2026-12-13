@@ -236,7 +236,8 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
                             _lastCorrect ? 'Correct!' : 'Run over',
                             style: TextStyle(
                               color: color,
-                              fontWeight: FontWeight.w800,
+                              fontFamily: AppTheme.displayFont,
+                              fontWeight: FontWeight.w700,
                               fontSize: 18,
                             ),
                           ),
@@ -306,7 +307,10 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
                     Text(
                       r.isRecord ? 'New best streak!' : 'Run complete',
                       style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(fontWeight: FontWeight.w800),
+                          ?.copyWith(
+                            fontFamily: AppTheme.displayFont,
+                            fontWeight: FontWeight.w700,
+                          ),
                     ),
                   ],
                 ),
@@ -329,7 +333,8 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
                             '${r.streak}',
                             style: const TextStyle(
                               fontSize: 28,
-                              fontWeight: FontWeight.w800,
+                              fontFamily: AppTheme.displayFont,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                           const Text('This run'),
@@ -353,7 +358,8 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
                             '${r.best}',
                             style: const TextStyle(
                               fontSize: 28,
-                              fontWeight: FontWeight.w800,
+                              fontFamily: AppTheme.displayFont,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                           const Text('Best ever'),
@@ -384,7 +390,8 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
                               Text(
                                 bdg.title,
                                 style: const TextStyle(
-                                  fontWeight: FontWeight.w800,
+                                  fontFamily: AppTheme.displayFont,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                               Text(bdg.description),

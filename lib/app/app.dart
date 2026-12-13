@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../design/theme.dart';
+import '../design/widgets.dart';
 import 'app_controller.dart';
 import 'notification_route_handler.dart';
 import 'router.dart';
@@ -66,20 +67,25 @@ class _Splash extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.school_rounded, size: 72, color: scheme.primary),
+            const ZanyMark(size: 120),
             Gap.m,
             Text(
               'Zany Test Prep',
-              style: Theme.of(context).textTheme.headlineSmall,
+              style: Theme.of(context).textTheme.headlineMedium,
             ),
             Gap.l,
-            const CircularProgressIndicator(),
+            const SizedBox(
+              width: 160,
+              child: LinearProgressIndicator(
+                minHeight: 8,
+                borderRadius: BorderRadius.all(Radius.circular(4)),
+              ),
+            ),
           ],
         ),
       ),

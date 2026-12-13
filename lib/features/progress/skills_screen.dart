@@ -52,7 +52,10 @@ class SkillsScreen extends ConsumerWidget {
                     const SizedBox(width: 12),
                     Text(
                       '${overall.round()}%',
-                      style: const TextStyle(fontWeight: FontWeight.w800),
+                      style: const TextStyle(
+                        fontFamily: AppTheme.displayFont,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ],
                 ),

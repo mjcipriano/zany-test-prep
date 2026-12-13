@@ -34,7 +34,11 @@ class BackupScreen extends ConsumerWidget {
               children: [
                 Text(
                   'Move your progress between devices',
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+                  style: TextStyle(
+                    fontFamily: AppTheme.displayFont,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
+                  ),
                 ),
                 Gap.s,
                 Text(

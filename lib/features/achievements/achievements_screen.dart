@@ -36,7 +36,8 @@ class AchievementsScreen extends ConsumerWidget {
                     '${earned.length} of ${Badges.all.length} unlocked',
                     style: const TextStyle(
                       fontSize: 18,
-                      fontWeight: FontWeight.w800,
+                      fontFamily: AppTheme.displayFont,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -70,7 +71,8 @@ class AchievementsScreen extends ConsumerWidget {
                             Text(
                               b.title,
                               style: const TextStyle(
-                                fontWeight: FontWeight.w800,
+                                fontFamily: AppTheme.displayFont,
+                                fontWeight: FontWeight.w700,
                                 fontSize: 16,
                               ),
                             ),

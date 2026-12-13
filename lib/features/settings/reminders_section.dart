@@ -204,9 +204,10 @@ class NotificationsBlockedNote extends ConsumerWidget {
               Expanded(
                 child: Text(
                   'Notifications are off for this app',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    fontFamily: AppTheme.displayFont,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ],

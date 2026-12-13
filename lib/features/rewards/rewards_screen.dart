@@ -49,7 +49,8 @@ class RewardsScreen extends ConsumerWidget {
                         '${g.availableXp} XP',
                         style: const TextStyle(
                           fontSize: 26,
-                          fontWeight: FontWeight.w900,
+                          fontFamily: AppTheme.displayFont,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       Text(
@@ -78,7 +79,8 @@ class RewardsScreen extends ConsumerWidget {
                         rewards.selectedAvatar(g, data.catalog)?.name ??
                             'No avatar',
                         style: const TextStyle(
-                          fontWeight: FontWeight.w800,
+                          fontFamily: AppTheme.displayFont,
+                          fontWeight: FontWeight.w700,
                           fontSize: 18,
                         ),
                       ),
@@ -144,7 +146,11 @@ class RewardsScreen extends ConsumerWidget {
                 const Expanded(
                   child: Text(
                     'Store',
-                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
+                    style: TextStyle(
+                      fontFamily: AppTheme.displayFont,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 18,
+                    ),
                   ),
                 ),
                 const Icon(Icons.chevron_right_rounded),
@@ -185,7 +191,8 @@ class _ChestCard extends StatelessWidget {
                       ? '$chests chest${chests == 1 ? '' : 's'} to open'
                       : 'No chests yet',
                   style: const TextStyle(
-                    fontWeight: FontWeight.w800,
+                    fontFamily: AppTheme.displayFont,
+                    fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),
                 ),
@@ -235,7 +242,11 @@ class _MiniStat extends StatelessWidget {
           Gap.s,
           Text(
             value,
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+            style: const TextStyle(
+              fontSize: 20,
+              fontFamily: AppTheme.displayFont,
+              fontWeight: FontWeight.w700,
+            ),
           ),
           Text(label, style: Theme.of(context).textTheme.bodySmall),
         ],

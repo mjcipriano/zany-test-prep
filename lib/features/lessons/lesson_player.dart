@@ -6,15 +6,16 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/app_controller.dart';
 import '../../core/sound_service.dart';
-import '../../design/theme.dart';
 import '../../design/widgets.dart';
 import '../../domain/models/lesson.dart';
 import '../../domain/models/lesson_resume.dart';
 import '../../domain/models/question.dart';
 import '../../domain/services/answer_checker.dart';
 import '../../domain/services/game_service.dart';
+import 'lesson_bottom_bar.dart';
 import 'lesson_summary.dart';
 import 'question_view.dart';
+import 'teaching_view.dart';
 
 enum _Phase { teaching, quiz, summary }
 
@@ -301,7 +302,7 @@ class _LessonPlayerState extends ConsumerState<LessonPlayer> {
   Widget _buildPhase() {
     switch (_phase) {
       case _Phase.teaching:
-        return _TeachingView(
+        return TeachingView(
           title: widget.title,
           card: widget.teachingCard!,
           onStart: () {
@@ -373,7 +374,7 @@ class _LessonPlayerState extends ConsumerState<LessonPlayer> {
             },
           ),
         ),
-        _BottomBar(
+        LessonBottomBar(
           answered: _answered,
           correct: _lastCorrect,
           canCheck: _canCheck && !_submitting,
@@ -394,341 +395,5 @@ class _LessonPlayerState extends ConsumerState<LessonPlayer> {
       if (c.id == _selectedChoiceId) return c.rationale;
     }
     return null;
-  }
-}
-
-/// A paged mini-lesson (2-5 screens) shown before a lesson's questions, ending
-/// in a "Start" button. Single-screen teaching cards page as one screen.
-class _TeachingView extends StatefulWidget {
-  const _TeachingView({
-    required this.title,
-    required this.card,
-    required this.onStart,
-    required this.onClose,
-  });
-
-  final String title;
-  final TeachingCard card;
-  final VoidCallback onStart;
-  final VoidCallback onClose;
-
-  @override
-  State<_TeachingView> createState() => _TeachingViewState();
-}
-
-class _TeachingViewState extends State<_TeachingView> {
-  final _controller = PageController();
-  int _page = 0;
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final screens = widget.card.screens;
-    final isLast = _page >= screens.length - 1;
-    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final pageTurn = reduceMotion
-        ? const Duration(milliseconds: 1)
-        : const Duration(milliseconds: 250);
-    return Column(
-      children: [
-        Row(
-          children: [
-            IconButton(
-              tooltip: 'Close',
-              icon: const Icon(Icons.close_rounded),
-              onPressed: widget.onClose,
-            ),
-            Expanded(
-              child: Text(
-                widget.title,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  color: scheme.primary,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-            if (screens.length > 1)
-              Padding(
-                padding: const EdgeInsets.only(right: 16),
-                child: Semantics(
-                  label: 'Page ${_page + 1} of ${screens.length}',
-                  excludeSemantics: true,
-                  child: Text(
-                    '${_page + 1}/${screens.length}',
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ),
-              ),
-          ],
-        ),
-        Expanded(
-          child: PageView.builder(
-            controller: _controller,
-            itemCount: screens.length,
-            onPageChanged: (i) => setState(() => _page = i),
-            itemBuilder: (context, i) => _ScreenView(screen: screens[i]),
-          ),
-        ),
-        if (screens.length > 1)
-          // Page dots repeat the "Page 1 of 4" label above: decorative.
-          ExcludeSemantics(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                for (var i = 0; i < screens.length; i++)
-                  AnimatedContainer(
-                    duration: reduceMotion
-                        ? Duration.zero
-                        : const Duration(milliseconds: 200),
-                    margin: const EdgeInsets.symmetric(horizontal: 3),
-                    width: i == _page ? 18 : 7,
-                    height: 7,
-                    decoration: BoxDecoration(
-                      color: i == _page
-                          ? scheme.primary
-                          : scheme.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        Padding(
-          padding: kPagePadding,
-          child: Row(
-            children: [
-              if (_page > 0)
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => _controller.previousPage(
-                      duration: pageTurn,
-                      curve: Curves.easeOut,
-                    ),
-                    child: const Text('Back'),
-                  ),
-                ),
-              if (_page > 0) Gap.m,
-              Expanded(
-                flex: 2,
-                child: FilledButton(
-                  onPressed: isLast
-                      ? widget.onStart
-                      : () => _controller.nextPage(
-                          duration: pageTurn,
-                          curve: Curves.easeOut,
-                        ),
-                  child: Text(isLast ? 'Start' : 'Next'),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _ScreenView extends StatelessWidget {
-  const _ScreenView({required this.screen});
-  final TeachingScreen screen;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return ListView(
-      padding: kPagePadding,
-      children: [
-        Text(
-          screen.title,
-          style: Theme.of(
-            context,
-          ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
-        ),
-        Gap.m,
-        Text(screen.body, style: const TextStyle(fontSize: 16, height: 1.5)),
-        if (screen.keyPoints.isNotEmpty) ...[
-          Gap.l,
-          AppCard(
-            color: scheme.primaryContainer,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Key points',
-                  style: TextStyle(fontWeight: FontWeight.w800),
-                ),
-                Gap.s,
-                ...screen.keyPoints.map(
-                  (k) => Padding(
-                    padding: const EdgeInsets.only(bottom: 6),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text('•  '),
-                        Expanded(child: Text(k)),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-        if (screen.workedExample != null) ...[
-          Gap.m,
-          AppCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Example',
-                  style: TextStyle(fontWeight: FontWeight.w800),
-                ),
-                Gap.s,
-                Text(
-                  screen.workedExample!,
-                  style: const TextStyle(fontSize: 15.5, height: 1.4),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-}
-
-class _BottomBar extends StatelessWidget {
-  const _BottomBar({
-    required this.answered,
-    required this.correct,
-    required this.canCheck,
-    required this.question,
-    required this.chosenRationale,
-    required this.onCheck,
-    required this.onNext,
-    required this.isLast,
-    required this.submitting,
-  });
-
-  final bool answered;
-  final bool correct;
-  final bool canCheck;
-  final Question question;
-  final String? chosenRationale;
-  final VoidCallback onCheck;
-  final VoidCallback onNext;
-  final bool isLast;
-  final bool submitting;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = AppColors.of(context);
-    final tint = correct ? AppTheme.correct : AppTheme.incorrect;
-    final color = correct ? colors.correct : colors.incorrect;
-    final fill = correct ? colors.correctFill : colors.incorrectFill;
-    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    return AnimatedSize(
-      duration: reduceMotion
-          ? Duration.zero
-          : const Duration(milliseconds: 200),
-      alignment: Alignment.bottomCenter,
-      child: Container(
-        width: double.infinity,
-        decoration: BoxDecoration(
-          color: answered
-              ? tint.withValues(alpha: 0.12)
-              : Theme.of(context).colorScheme.surface,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-        ),
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (answered)
-              // Long explanations (or large text) scroll inside the panel
-              // instead of pushing the question off screen.
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxHeight: MediaQuery.sizeOf(context).height * 0.42,
-                ),
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(
-                            correct
-                                ? Icons.check_circle_rounded
-                                : Icons.cancel_rounded,
-                            color: color,
-                          ),
-                          const SizedBox(width: 8),
-                          Flexible(
-                            child: Text(
-                              correct ? 'Correct!' : 'Not quite',
-                              style: TextStyle(
-                                color: color,
-                                fontWeight: FontWeight.w800,
-                                fontSize: 18,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      Gap.s,
-                      if (!correct && question.type.isStudentProduced)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 6),
-                          child: Text(
-                            'Answer: ${question.answer?.accepted.firstOrNull ?? ''}',
-                            style: const TextStyle(fontWeight: FontWeight.w700),
-                          ),
-                        ),
-                      if (chosenRationale != null && !correct)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 6),
-                          child: Text(chosenRationale!),
-                        ),
-                      Text(
-                        question.explanation,
-                        style: const TextStyle(height: 1.4),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            if (answered) Gap.m,
-            FilledButton(
-              onPressed: submitting
-                  ? null
-                  : (answered ? onNext : (canCheck ? onCheck : null)),
-              style: FilledButton.styleFrom(
-                backgroundColor: answered ? fill : null,
-                foregroundColor: answered ? Colors.white : null,
-              ),
-              child: submitting
-                  ? const SizedBox(
-                      height: 22,
-                      width: 22,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        semanticsLabel: 'Saving',
-                      ),
-                    )
-                  : Text(answered ? (isLast ? 'Finish' : 'Continue') : 'Check'),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }

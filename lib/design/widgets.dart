@@ -16,6 +16,7 @@ class AppCard extends StatelessWidget {
     required this.child,
     this.padding,
     this.color,
+    this.borderColor,
     this.onTap,
   });
 
@@ -25,6 +26,10 @@ class AppCard extends StatelessWidget {
   /// Fill colour; defaults to the theme's card surface. Coloured and tinted
   /// cards drop the outline and darken their own bottom edge instead.
   final Color? color;
+
+  /// A heavier outline and ledge in this colour, e.g. to mark the selected
+  /// card in a group.
+  final Color? borderColor;
   final VoidCallback? onTap;
 
   @override
@@ -32,17 +37,18 @@ class AppCard extends StatelessWidget {
     final colors = AppColors.of(context);
     final radius = BorderRadius.circular(AppTheme.cardRadius);
     final ledge = onTap != null ? 4.0 : 3.0;
-    final plain = color == null;
+    final plain = color == null || color == colors.card;
+    final outline = borderColor ?? (plain ? colors.border : null);
     return Material(
       color: color ?? colors.card,
       clipBehavior: Clip.antiAlias,
       shape: LedgeBorder(
-        side: plain
-            ? BorderSide(color: colors.border, width: 1.5)
-            : BorderSide.none,
+        side: outline == null
+            ? BorderSide.none
+            : BorderSide(color: outline, width: borderColor == null ? 1.5 : 2),
         borderRadius: radius,
         ledge: ledge,
-        ledgeColor: plain ? colors.border : const Color(0x24000000),
+        ledgeColor: outline ?? const Color(0x24000000),
       ),
       child: InkWell(
         onTap: onTap,

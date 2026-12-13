@@ -66,7 +66,7 @@ class DomainHeader extends StatelessWidget {
 }
 
 /// One skill on the path: its name, how far along it is, and a button per
-/// level.
+/// level. The card as a whole opens the level to play next.
 class SkillUnitCard extends StatelessWidget {
   const SkillUnitCard({
     super.key,
@@ -101,8 +101,15 @@ class SkillUnitCard extends StatelessWidget {
           stars: progress.lessons[lesson.id]?.stars ?? 0,
         ),
     ];
+    // Tapping the card itself opens the level to play next: the first one
+    // that is unlocked and not yet completed, else the last unlocked one.
+    final open = lessons.where((l) => unlock.isUnlocked(l, progress));
+    final next =
+        open.where((l) => !progress.isLessonCompleted(l.id)).firstOrNull ??
+        open.lastOrNull;
     return AppCard(
       padding: const EdgeInsets.all(14),
+      onTap: next == null ? null : () => context.push('/lesson/${next.id}'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

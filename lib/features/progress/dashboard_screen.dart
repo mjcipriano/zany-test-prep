@@ -55,7 +55,8 @@ class DashboardScreen extends ConsumerWidget {
                     scoring.formatSection(s.predictedComposite(scoring)),
                     style: const TextStyle(
                       fontSize: 40,
-                      fontWeight: FontWeight.w900,
+                      fontFamily: AppTheme.displayFont,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   Text(
@@ -335,7 +336,11 @@ class _StatTile extends StatelessWidget {
         Gap.xs,
         Text(
           value,
-          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+          style: const TextStyle(
+            fontSize: 22,
+            fontFamily: AppTheme.displayFont,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         Text(label, style: Theme.of(context).textTheme.bodySmall),
       ],
@@ -567,7 +572,11 @@ class _RewardsEntryCard extends ConsumerWidget {
               children: [
                 const Text(
                   'Rewards & avatar',
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+                  style: TextStyle(
+                    fontFamily: AppTheme.displayFont,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
+                  ),
                 ),
                 Gap.xs,
                 Text(
