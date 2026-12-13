@@ -98,12 +98,31 @@ class ExamInfo {
     required this.name,
     required this.displayName,
     this.tagline = '',
+    this.group = '',
   });
 
   final String id;
   final String name;
   final String displayName;
   final String tagline;
+
+  /// The picker heading this exam is listed under ("AP Math & Science");
+  /// empty when the exam list has no groups.
+  final String group;
+
+  /// [exams] split into runs that share a [group], in list order, for a
+  /// picker that prints a heading above each run.
+  static List<(String, List<ExamInfo>)> grouped(List<ExamInfo> exams) {
+    final out = <(String, List<ExamInfo>)>[];
+    for (final exam in exams) {
+      if (out.isNotEmpty && out.last.$1 == exam.group) {
+        out.last.$2.add(exam);
+      } else {
+        out.add((exam.group, [exam]));
+      }
+    }
+    return out;
+  }
 
   /// Accepts either the legacy bare id ("sat") or a descriptor object.
   factory ExamInfo.fromJson(Object? json) {
@@ -116,6 +135,7 @@ class ExamInfo {
         name: name,
         displayName: (m['display_name'] ?? name).toString(),
         tagline: (m['tagline'] ?? '').toString(),
+        group: (m['group'] ?? '').toString(),
       );
     }
     final id = json.toString();

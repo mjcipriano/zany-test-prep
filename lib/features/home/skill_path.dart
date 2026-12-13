@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/feedback_effects.dart';
 import '../../design/ledge_border.dart';
 import '../../design/theme.dart';
 import '../../design/widgets.dart';
@@ -11,6 +13,7 @@ import '../../domain/models/lesson.dart';
 import '../../domain/models/progress.dart';
 import '../../domain/services/unlock_engine.dart';
 import '../lessons/lesson_resume_badge.dart';
+import 'skill_icons.dart';
 
 /// A skill and its lessons (usually Easy, Medium and Hard), in path order.
 class SkillUnit {
@@ -163,7 +166,15 @@ class SkillUnitCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              _UnitRing(done: done, total: lessons.length, color: color),
+              _UnitRing(
+                done: done,
+                total: lessons.length,
+                color: color,
+                icon: skillIcon(
+                  unit.skillId,
+                  lessons.isEmpty ? '' : lessons.first.domain,
+                ),
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -211,7 +222,7 @@ class SkillUnitCard extends StatelessWidget {
 
 /// A lesson on the path, shown as its level: locked, ready to play, or done
 /// with its stars.
-class _LevelButton extends StatelessWidget {
+class _LevelButton extends ConsumerWidget {
   const _LevelButton({
     required this.lesson,
     required this.color,
@@ -227,7 +238,7 @@ class _LevelButton extends StatelessWidget {
   final int stars;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
     final colors = AppColors.of(context);
     final Color bg;
@@ -253,7 +264,12 @@ class _LevelButton extends StatelessWidget {
       state = 'Not started';
     }
     final ready = unlocked && !completed;
-    final onTap = unlocked ? () => context.push('/lesson/${lesson.id}') : null;
+    final onTap = unlocked
+        ? () {
+            ref.read(feedbackProvider).select();
+            context.push('/lesson/${lesson.id}');
+          }
+        : null;
     return Semantics(
       container: true,
       button: true,
@@ -261,50 +277,53 @@ class _LevelButton extends StatelessWidget {
       label: '${lesson.title}, $state',
       excludeSemantics: true,
       onTap: onTap,
-      child: Material(
-        key: ValueKey('lesson-${lesson.id}'),
-        color: bg,
-        clipBehavior: Clip.antiAlias,
-        shape: LedgeBorder(
-          side: ready ? BorderSide(color: fg, width: 2) : BorderSide.none,
-          borderRadius: BorderRadius.circular(14),
-          ledge: unlocked ? 3 : 0,
-          ledgeColor: ready ? fg : const Color(0x24000000),
-        ),
-        child: InkWell(
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 56),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(icon, size: 18, color: fg),
-                        const SizedBox(width: 4),
-                        Text(
-                          lesson.difficulty.label,
-                          maxLines: 1,
-                          style: TextStyle(
-                            fontFamily: AppTheme.displayFont,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 15,
-                            color: fg,
+      child: PressScale(
+        enabled: unlocked,
+        child: Material(
+          key: ValueKey('lesson-${lesson.id}'),
+          color: bg,
+          clipBehavior: Clip.antiAlias,
+          shape: LedgeBorder(
+            side: ready ? BorderSide(color: fg, width: 2) : BorderSide.none,
+            borderRadius: BorderRadius.circular(14),
+            ledge: unlocked ? 3 : 0,
+            ledgeColor: ready ? fg : const Color(0x24000000),
+          ),
+          child: InkWell(
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 56),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(icon, size: 18, color: fg),
+                          const SizedBox(width: 4),
+                          Text(
+                            lesson.difficulty.label,
+                            maxLines: 1,
+                            style: TextStyle(
+                              fontFamily: AppTheme.displayFont,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 15,
+                              color: fg,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  if (completed) ...[
-                    const SizedBox(height: 2),
-                    _Stars(stars: stars),
+                    if (completed) ...[
+                      const SizedBox(height: 2),
+                      _Stars(stars: stars),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
@@ -321,11 +340,15 @@ class _UnitRing extends StatelessWidget {
     required this.done,
     required this.total,
     required this.color,
+    required this.icon,
   });
 
   final int done;
   final int total;
   final Color color;
+
+  /// The subject icon shown until every level is done.
+  final IconData icon;
 
   @override
   Widget build(BuildContext context) {
@@ -352,7 +375,7 @@ class _UnitRing extends StatelessWidget {
                   : color.withValues(alpha: AppColors.tintAlpha),
             ),
             child: Icon(
-              allDone ? Icons.check_rounded : Icons.school_rounded,
+              allDone ? Icons.check_rounded : icon,
               size: 18,
               color: allDone ? Colors.white : accent,
             ),

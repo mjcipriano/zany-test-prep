@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/app_controller.dart';
+import '../../app/feedback_effects.dart';
 import '../../core/notifications/reminder_scheduler.dart';
 import '../../design/theme.dart';
 import '../../design/widgets.dart';
@@ -159,11 +160,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   _ExamStep(
                     exams: exams,
                     selected: _examId,
-                    onSelect: (id) => setState(() => _examId = id),
+                    onSelect: (id) {
+                      if (id != _examId) ref.read(feedbackProvider).select();
+                      setState(() => _examId = id);
+                    },
                   ),
                   _GoalStep(
                     selected: _goalMinutes,
-                    onSelect: (m) => setState(() => _goalMinutes = m),
+                    onSelect: (m) {
+                      if (m != _goalMinutes) {
+                        ref.read(feedbackProvider).select();
+                      }
+                      setState(() => _goalMinutes = m);
+                    },
                     date: _targetDate,
                     onPickDate: (d) => setState(() => _targetDate = d),
                     reminderOffer: ReminderOffer(
@@ -261,21 +270,26 @@ class _ExamStep extends StatelessWidget {
           'in Settings, and your XP and streak carry across.',
       accent: Theme.of(context).colorScheme.primary,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final exam in exams)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: _ChoiceTile(
-                label: exam.name,
-                subtitle: exam.tagline.isNotEmpty
-                    ? '${exam.displayName} — ${exam.tagline}'
-                    : (exam.displayName != exam.name
-                          ? exam.displayName
-                          : 'Prepare for the ${exam.name}'),
-                selected: selected == exam.id,
-                onTap: () => onSelect(exam.id),
+          for (final (group, members) in ExamInfo.grouped(exams)) ...[
+            // A heading per family of exams keeps a long list easy to scan.
+            if (group.isNotEmpty) _GroupHeading(group),
+            for (final exam in members)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: _ChoiceTile(
+                  label: exam.name,
+                  subtitle: exam.tagline.isNotEmpty
+                      ? '${exam.displayName} — ${exam.tagline}'
+                      : (exam.displayName != exam.name
+                            ? exam.displayName
+                            : 'Prepare for the ${exam.name}'),
+                  selected: selected == exam.id,
+                  onTap: () => onSelect(exam.id),
+                ),
               ),
-            ),
+          ],
           if (exams.isEmpty)
             const _ChoiceTile(
               label: 'SAT',
@@ -289,6 +303,32 @@ class _ExamStep extends StatelessWidget {
   }
 
   static void _noop() {}
+}
+
+/// A small heading above a run of related choices.
+class _GroupHeading extends StatelessWidget {
+  const _GroupHeading(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
+      child: Semantics(
+        header: true,
+        child: Text(
+          text,
+          style: TextStyle(
+            fontFamily: AppTheme.displayFont,
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+            color: scheme.onSurfaceVariant,
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _GoalStep extends StatelessWidget {

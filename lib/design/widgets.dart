@@ -41,6 +41,18 @@ class AppCard extends StatelessWidget {
     final ledge = onTap != null ? 4.0 : 3.0;
     final plain = color == null || color == colors.card;
     final outline = borderColor ?? (plain ? colors.border : null);
+    return PressScale(
+      enabled: onTap != null,
+      child: _surface(colors, radius, ledge, outline),
+    );
+  }
+
+  Widget _surface(
+    AppColors colors,
+    BorderRadius radius,
+    double ledge,
+    Color? outline,
+  ) {
     return Material(
       color: color ?? colors.card,
       clipBehavior: Clip.antiAlias,
@@ -61,6 +73,47 @@ class AppCard extends StatelessWidget {
           ),
           child: child,
         ),
+      ),
+    );
+  }
+}
+
+/// Shrinks its child a touch while a finger is down on it, so buttons and
+/// tiles feel pressed. It only watches the pointer; taps still go to the
+/// child. Still when the system asks for no animation.
+class PressScale extends StatefulWidget {
+  const PressScale({super.key, required this.child, this.enabled = true});
+
+  final Widget child;
+
+  /// False for a control that cannot be tapped, which should not react.
+  final bool enabled;
+
+  @override
+  State<PressScale> createState() => _PressScaleState();
+}
+
+class _PressScaleState extends State<PressScale> {
+  bool _down = false;
+
+  void _set(bool down) {
+    if (_down != down && mounted) setState(() => _down = down);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Always the same widgets, so enabling or disabling never rebuilds the
+    // child from scratch (which would cut short its own transitions).
+    final active = widget.enabled && !context.reduceMotion;
+    return Listener(
+      onPointerDown: active ? (_) => _set(true) : null,
+      onPointerUp: (_) => _set(false),
+      onPointerCancel: (_) => _set(false),
+      child: AnimatedScale(
+        scale: _down && active ? 0.97 : 1,
+        duration: const Duration(milliseconds: 90),
+        curve: Curves.easeOut,
+        child: widget.child,
       ),
     );
   }

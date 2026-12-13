@@ -93,6 +93,33 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('the exam picker groups exams under headings', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.text('Continue')); // welcome -> offline
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue')); // offline -> exam
+    await tester.pumpAndSettle();
+    expect(find.text('Choose your exam'), findsOneWidget);
+    expect(find.text('College admission'), findsOneWidget);
+    for (final heading in [
+      'AP Math & Science',
+      'AP History & Social Science',
+    ]) {
+      await tester.scrollUntilVisible(
+        find.text(heading),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text(heading), findsOneWidget);
+    }
+    // choosing an exam far down the list still works
+    await tester.ensureVisible(find.text('AP Psych'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('AP Psych'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('settings can switch from the SAT to an AP course', (
     tester,
   ) async {
@@ -102,6 +129,11 @@ void main() {
     await tester.tap(find.byIcon(Icons.settings_rounded));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Exam'));
+    await tester.pumpAndSettle();
+    // the dialog lists the exams under their group headings
+    expect(find.text('College admission'), findsOneWidget);
+    expect(find.text('AP Math & Science'), findsOneWidget);
+    await tester.ensureVisible(find.text('AP Calc AB'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('AP Calc AB'));
     await tester.pumpAndSettle();

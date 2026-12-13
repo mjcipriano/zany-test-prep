@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/app_controller.dart';
+import '../../app/feedback_effects.dart';
 import '../../design/theme.dart';
 import '../../domain/models/content_bundle.dart';
 import '../../domain/models/exam.dart';
@@ -373,7 +374,12 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
                       ? null
                       : _answers[_question.id],
                   textController: _text,
-                  onSelectChoice: (id) => setState(() => _record(id)),
+                  onSelectChoice: (id) {
+                    if (id != _answers[_question.id]) {
+                      ref.read(feedbackProvider).select();
+                    }
+                    setState(() => _record(id));
+                  },
                 ),
               ),
             ),

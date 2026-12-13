@@ -48,11 +48,13 @@ void main() {
     final (container, sound) = await _container(soundOn: true);
     final fx = container.read(feedbackProvider);
     fx.play(Sfx.select);
+    fx.select();
     fx.answer(correct: true);
     fx.answer(correct: false);
     fx.lessonComplete(levelUp: false);
     fx.lessonComplete(levelUp: true);
     expect(sound.played, [
+      Sfx.select,
       Sfx.select,
       Sfx.correct,
       Sfx.incorrect,
@@ -67,6 +69,7 @@ void main() {
     // Every route to a sound: UI taps, answers, lesson ends, and the store,
     // chest and avatar screens' fanfares (which all go through play).
     fx.play(Sfx.levelUp);
+    fx.select();
     fx.answer(correct: true);
     fx.lessonComplete(levelUp: true);
     expect(sound.played, isEmpty);

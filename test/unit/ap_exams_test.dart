@@ -12,15 +12,15 @@ const _apExams = [
   'apprecalc',
   'apcalcab',
   'apcalcbc',
+  'apstats',
   'apphysics1',
   'apchem',
+  'apbio',
   'apush',
-  'apstats',
+  'apworld',
+  'apgov',
   'appsych',
   'aphug',
-  'apgov',
-  'apworld',
-  'apbio',
 ];
 
 void main() {
@@ -159,6 +159,17 @@ void main() {
       names,
       containsAll(['PSAT', 'AP Physics 1', 'APUSH', 'AP Stats', 'AP Bio']),
     );
+    // The picker prints these headings, one per run of exams.
+    final infos = [
+      for (final e in index['exams'] as List) ExamInfo.fromJson(e),
+    ];
+    final groups = ExamInfo.grouped(infos);
+    expect(
+      [for (final g in groups) g.$1],
+      ['College admission', 'AP Math & Science', 'AP History & Social Science'],
+    );
+    expect([for (final g in groups) g.$2.length], [3, 7, 5]);
+    expect(groups.first.$2.map((e) => e.id), ['sat', 'psat', 'act']);
   });
 
   test('AP U.S. History mixes source passages into every lesson tier', () {
