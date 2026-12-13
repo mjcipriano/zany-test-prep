@@ -111,7 +111,14 @@ void main() {
 
   // AP courses bring long names: a two-line app bar, unit headings on the
   // path, long skill titles and one- or two-part practice tests.
-  for (final exam in ['apprecalc', 'apphysics1', 'apchem', 'apush']) {
+  for (final exam in [
+    'apprecalc',
+    'apphysics1',
+    'apchem',
+    'apush',
+    'appsych',
+    'apworld',
+  ]) {
     testWidgets('$exam: home, lesson and test at text scale 2.0', (
       tester,
     ) async {

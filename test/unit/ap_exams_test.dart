@@ -15,6 +15,12 @@ const _apExams = [
   'apphysics1',
   'apchem',
   'apush',
+  'apstats',
+  'appsych',
+  'aphug',
+  'apgov',
+  'apworld',
+  'apbio',
 ];
 
 void main() {
@@ -107,13 +113,13 @@ void main() {
         final headings = sectionHeadings(bundle, units).whereType<String>();
         // more skills than units: at least one unit holds several topics
         expect(units.length, greaterThan(headings.length));
-        expect(units.length, greaterThanOrEqualTo(15));
+        expect(units.length, greaterThanOrEqualTo(10));
       });
     });
   }
 
   test('SAT and ACT paths get no unit headings', () {
-    for (final id in ['sat', 'act']) {
+    for (final id in ['sat', 'psat', 'act']) {
       final bundle = realBundle(id);
       for (final domain in bundle.domainIds) {
         final units = groupIntoUnits(bundle.lessonsForDomain(domain));
@@ -126,13 +132,33 @@ void main() {
     }
   });
 
-  test('the exam list offers the SAT, the ACT and six AP courses in order', () {
+  test('the PSAT is the SAT layout on a 320-1520 scale', () {
+    final psat = realBundle('psat');
+    final sat = realBundle('sat');
+    expect(psat.exam.scoring.scale, ScoreScale.psat1520);
+    expect(psat.exam.timedTest.adaptive.enabled, isTrue);
+    expect(
+      [for (final m in psat.exam.timedTest.modules) (m.count, m.minutes)],
+      [for (final m in sat.exam.timedTest.modules) (m.count, m.minutes)],
+    );
+    expect(psat.domainIds, sat.domainIds);
+    expect(psat.lessons.length, sat.lessons.length);
+    final scoring = ExamScoring(psat.exam.scoring);
+    expect(scoring.compositeMax(psat.domainIds), 1520);
+    // its own questions, not the SAT's
+    expect(psat.questions.first.id, startsWith('psat-'));
+  });
+
+  test('the exam list offers the SAT, PSAT, ACT and twelve AP courses', () {
     final index =
         jsonDecode(File('assets/content/exams.json').readAsStringSync())
             as Map<String, dynamic>;
-    expect(index['enabled'], ['sat', 'act', ..._apExams]);
+    expect(index['enabled'], ['sat', 'psat', 'act', ..._apExams]);
     final names = [for (final e in index['exams'] as List) (e as Map)['name']];
-    expect(names, containsAll(['AP Physics 1', 'AP Chem', 'APUSH']));
+    expect(
+      names,
+      containsAll(['PSAT', 'AP Physics 1', 'APUSH', 'AP Stats', 'AP Bio']),
+    );
   });
 
   test('AP U.S. History mixes source passages into every lesson tier', () {

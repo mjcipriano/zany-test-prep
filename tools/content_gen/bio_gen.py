@@ -35,9 +35,12 @@ def bi_punnett(rng, d):
                    sub="mendelian_genetics", tags=["punnett"], why=f"{how} Only aa offspring are {rec}.")
     if d == "medium":
         cross, ask, frac, how = rng.choice([
-            ("Aa × Aa", "heterozygous", "1/2", "1 AA : 2 Aa : 1 aa, so 2 of 4 are Aa."), ("Aa × Aa", f"{dom}", "3/4", "AA and Aa both show the dominant trait: 3 of 4."),
-            ("Aa × aa", "heterozygous", "1/2", "1 Aa : 1 aa."), ("AA × Aa", "heterozygous", "1/2", "1 AA : 1 Aa."), ("AA × Aa", f"{dom}", "1", "Every offspring has at least one A."),
-            ("Aa × Aa", "homozygous", "1/2", "AA and aa together are 2 of 4.")])
+            ("Aa × Aa", "heterozygous", "1/2", "The offspring are 1 AA : 2 Aa : 1 aa, so the fraction that is Aa is 2/4 = 1/2."),
+            ("Aa × Aa", f"{dom}", "3/4", "AA and Aa both show the dominant trait, so the fraction is 3/4."),
+            ("Aa × aa", "heterozygous", "1/2", "The offspring are 1 Aa : 1 aa, so the fraction is 1/2."),
+            ("AA × Aa", "heterozygous", "1/2", "The offspring are 1 AA : 1 Aa, so the fraction is 1/2."),
+            ("AA × Aa", f"{dom}", "1", "Every offspring has at least one A, so the fraction is 1."),
+            ("Aa × Aa", "homozygous", "1/2", "AA and aa together make up 2/4 = 1/2.")])
         return _nq(rng, f"For {trait}, {dom} (A) is dominant to {rec} (a). In the cross {cross}, what fraction of the offspring "
                         f"are expected to be {ask}?", frac,
                    [(f, "Count the matching genotypes in the Punnett square.") for f in ("1/4", "1/2", "3/4", "1", "0")],

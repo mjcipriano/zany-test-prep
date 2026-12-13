@@ -26,7 +26,19 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.1.0)
+## Latest state (v3.2.0)
+
+- **More exams (3.2.0).** The PSAT/NMSQT (`psat`: the SAT plan with its own seed and a
+  smaller bank, scored on `psat_1520` = the SAT estimate less 40 per section) and six
+  more AP courses: Statistics (`stats_gen`, the five-unit framework examined from May
+  2027: 42 questions, four choices), World History (`world_gen`, apush-style tables of
+  developments plus a passage per unit), and four concept-table courses built by
+  `concept_gen.topic()`: U.S. Government, Psychology, Human Geography and Biology
+  (Biology adds Punnett, Hardy-Weinberg, water-potential and energy-flow calculations).
+  A concept table is one line per concept (`term | definition | situation | situation |
+  group`); it yields four question families and the topic's teaching card. These
+  courses are registered in `ap_exams2.py`; their hand-written cards are in
+  `teaching_ap2.py`.
 
 - **AP courses (3.1.0).** Six AP exams ship beside the SAT and ACT: Precalculus,
   Calculus AB, Calculus BC, Physics 1, Chemistry and U.S. History. Each is one domain

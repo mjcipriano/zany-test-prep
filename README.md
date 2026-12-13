@@ -7,8 +7,10 @@ system — all working **completely offline after install**. No backend, no logi
 no network.
 
 - **Platform:** Android-first, architected cross-platform (iOS/web/desktop ready).
-- **Exams:** pick the **SAT**, the **ACT** or an **AP course** (Precalculus,
-  Calculus AB, Calculus BC, Physics 1, Chemistry, U.S. History) at onboarding and
+- **Exams:** pick the **SAT**, the **PSAT/NMSQT**, the **ACT** or one of twelve
+  **AP courses** (Precalculus, Calculus AB, Calculus BC, Statistics, Physics 1,
+  Chemistry, Biology, U.S. History, World History, U.S. Government, Psychology,
+  Human Geography) at onboarding and
   switch any time in Settings (XP, streaks and rewards carry across; each exam
   keeps its own path). AP practice is multiple choice only, laid out by course
   unit and, within each unit, by the topics a class works through in order (Calculus
@@ -22,10 +24,15 @@ no network.
   - ACT: 156 lessons, 23,400 questions
     (6,753 English, 14,652 Math, 495 Reading incl.
     15 ACT-length passage sets, 1,500 Science), with 5-choice Math and NO CHANGE-style English.
+  - PSAT: 126 lessons, 6,945 questions, with the SAT's question types and test
+    layout and a 320–1520 score estimate.
   - AP (topics / lessons / questions): Precalculus 15 / 45 / 1,614; Calculus AB
-    20 / 60 / 1,920; Calculus BC 26 / 78 / 2,496; Physics 1 17 / 51 / 1,419;
-    Chemistry 19 / 57 / 1,587; U.S. History 16 / 48 / 1,056. Free-response
-    questions are not covered.
+    20 / 60 / 1,920; Calculus BC 26 / 78 / 2,496; Statistics 16 / 48 / 1,107
+    (the five-unit course examined from May 2027); Physics 1 17 / 51 / 1,419;
+    Chemistry 19 / 57 / 1,587; Biology 12 / 36 / 684; U.S. History 16 / 48 / 1,056;
+    World History 15 / 45 / 844; U.S. Government 10 / 30 / 570; Psychology
+    13 / 39 / 741; Human Geography 11 / 33 / 627. Free-response questions are
+    not covered.
   - No copyrighted College Board or ACT, Inc. material.
 - **Learning:** an optional placement check at onboarding, "Recommended for you"
   picks and Smart practice that adapts difficulty, per-question lesson resume, an
