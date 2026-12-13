@@ -72,7 +72,7 @@ def load_families() -> dict:
         table = getattr(mod, "FAMILIES", None)
         tables.append(table if table else _legacy_table(mod, legacy))
     for name in ("math_act", "rw_act", "science_gen", "gaps_gen", "calc_gen", "calc_bc", "calc_topics", "precalc_topics",
-                 "precalc_gen", "physics_gen", "chem_gen", "apush_gen"):
+                 "precalc_gen", "physics_gen", "chem_gen", "apush_gen", "stats_gen"):
         try:
             mod = __import__(f"content_gen.{name}", fromlist=["FAMILIES"])
         except ImportError:
@@ -87,7 +87,8 @@ def load_teaching() -> dict:
     for name, attr in (("teaching_math_act", "TEACHING_ACT"),
                        ("teaching_rw_act", "TEACHING_ACT"),
                        ("teaching_science", "TEACHING_SCIENCE"),
-                       ("teaching_ap", "TEACHING_AP")):
+                       ("teaching_ap", "TEACHING_AP"),
+                       ("teaching_ap2", "TEACHING_AP2")):
         try:
             mod = __import__(f"content_gen.{name}", fromlist=[attr])
         except ImportError:

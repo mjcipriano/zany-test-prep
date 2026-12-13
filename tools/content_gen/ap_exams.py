@@ -243,4 +243,8 @@ COURSES = [
            bank_per_tier=10, stems=True, numeric=False),
 ]
 
+from .ap_exams2 import courses as _more_courses  # noqa: E402
+
+COURSES += _more_courses(Course)
+
 AP_PLANS = {c.id: c.plan() for c in COURSES}
