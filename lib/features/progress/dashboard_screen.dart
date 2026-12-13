@@ -5,11 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../app/app_controller.dart';
 import '../../design/theme.dart';
 import '../../design/widgets.dart';
-import '../../domain/models/content_bundle.dart';
-import '../../domain/models/progress.dart';
-import '../../domain/services/leveling.dart';
+import '../../domain/services/progress_stats.dart';
 import '../../domain/services/scoring.dart';
-import '../../domain/services/streak_engine.dart';
 import '../rewards/avatar_view.dart';
 
 /// A progress dashboard: totals, an estimated SAT score, daily XP, a streak
@@ -23,7 +20,7 @@ class DashboardScreen extends ConsumerWidget {
     if (data == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    final s = _Stats.from(data.progress, data.bundle);
+    final s = ProgressStats.from(data.progress, data.bundle);
     final scheme = Theme.of(context).colorScheme;
     final bundle = data.bundle;
     final examName = bundle.exam.name;
@@ -95,7 +92,7 @@ class DashboardScreen extends ConsumerWidget {
                   ),
                   Gap.s,
                   Text(
-                    'Answer at least ${_Stats.minForEstimate} questions in each '
+                    'Answer at least ${ProgressStats.minForEstimate} questions in each '
                     'section to unlock a reliable score estimate.',
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
@@ -283,7 +280,7 @@ class DashboardScreen extends ConsumerWidget {
   );
 
   Widget _unlockBar(String name, int attempts, Color color, BuildContext c) {
-    final target = _Stats.minForEstimate;
+    final target = ProgressStats.minForEstimate;
     final done = attempts.clamp(0, target);
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
@@ -346,121 +343,6 @@ class _StatTile extends StatelessWidget {
       ],
     ),
   );
-}
-
-class _SkillAcc {
-  _SkillAcc(this.name, this.accuracy, this.attempts);
-  final String name;
-  final double accuracy;
-  final int attempts;
-}
-
-/// Attempt/accuracy totals for one exam domain (section).
-class DomainStats {
-  DomainStats(this.id);
-  final String id;
-  int attempts = 0;
-  int correct = 0;
-  double get accuracy => attempts == 0 ? 0 : correct / attempts;
-}
-
-class _Stats {
-  _Stats({
-    required this.level,
-    required this.totalXp,
-    required this.streak,
-    required this.survivalBest,
-    required this.questionsAnswered,
-    required this.overallAccuracy,
-    required this.domains,
-    required this.last14,
-    required this.heatmap,
-    required this.weakestSkills,
-  });
-
-  /// Below this the accuracy is too noisy to map to a meaningful scaled score.
-  static const minForEstimate = 20;
-
-  final int level;
-  final int totalXp;
-  final int streak;
-  final int survivalBest;
-  final int questionsAnswered;
-  final double overallAccuracy;
-  final List<DomainStats> domains; // in the exam's domain order
-  final List<int> last14;
-  final List<int> heatmap; // xp per day, oldest..today
-  final List<_SkillAcc> weakestSkills;
-
-  bool get scoreReady =>
-      domains.isNotEmpty && domains.every((d) => d.attempts >= minForEstimate);
-
-  int predictedFor(DomainStats d, ExamScoring scoring) =>
-      scoring.sectionScore(d.correct, d.attempts);
-
-  int predictedComposite(ExamScoring scoring) => scoring.composite({
-    for (final d in domains) d.id: predictedFor(d, scoring),
-  });
-
-  static _Stats from(AppProgress p, ContentBundle bundle) {
-    const level = LevelEngine();
-    var answered = 0, correct = 0;
-    final byDomain = {for (final d in bundle.domainIds) d: DomainStats(d)};
-    final bySkillCorrect = <String, int>{};
-    final bySkillAtt = <String, int>{};
-    for (final st in p.questionStats.values) {
-      final q = bundle.question(st.questionId);
-      if (q == null) continue;
-      answered += st.attempts;
-      correct += st.correct;
-      final ds = byDomain.putIfAbsent(q.domain, () => DomainStats(q.domain));
-      ds.attempts += st.attempts;
-      ds.correct += st.correct;
-      bySkillAtt[q.skill] = (bySkillAtt[q.skill] ?? 0) + st.attempts;
-      bySkillCorrect[q.skill] = (bySkillCorrect[q.skill] ?? 0) + st.correct;
-    }
-    final weak = <_SkillAcc>[];
-    bySkillAtt.forEach((skill, att) {
-      if (att >= 4) {
-        weak.add(
-          _SkillAcc(
-            bundle.skillName(skill),
-            (bySkillCorrect[skill] ?? 0) / att,
-            att,
-          ),
-        );
-      }
-    });
-    weak.sort((a, b) => a.accuracy.compareTo(b.accuracy));
-
-    String dk(DateTime d) => dayKey(d);
-    final today = DateTime.now();
-    final last14 = [
-      for (var i = 13; i >= 0; i--)
-        p.history[dk(today.subtract(Duration(days: i)))]?.xp ?? 0,
-    ];
-    final heatmap = [
-      for (var i = 69; i >= 0; i--)
-        p.history[dk(today.subtract(Duration(days: i)))]?.xp ?? 0,
-    ];
-
-    return _Stats(
-      level: level.levelForXp(p.game.totalXp),
-      totalXp: p.game.totalXp,
-      streak: const StreakEngine().displayedStreak(
-        lastActiveDay: p.game.lastActiveDay,
-        currentStreak: p.game.currentStreak,
-        today: DateTime.now(),
-      ),
-      survivalBest: p.game.survivalBest,
-      questionsAnswered: answered,
-      overallAccuracy: answered == 0 ? 0 : correct / answered,
-      domains: byDomain.values.toList(),
-      last14: last14,
-      heatmap: heatmap,
-      weakestSkills: weak.take(5).toList(),
-    );
-  }
 }
 
 class _BarChartPainter extends CustomPainter {

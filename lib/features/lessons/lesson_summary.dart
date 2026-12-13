@@ -26,7 +26,7 @@ class LessonSummary extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final mistakes = results.where((r) => !r.correct).toList();
-    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final reduceMotion = context.reduceMotion;
     return Column(
       children: [
         Expanded(
@@ -212,7 +212,7 @@ class _AnimatedStars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final reduceMotion = context.reduceMotion;
     return Semantics(
       label: '$stars of 3 stars',
       excludeSemantics: true,
@@ -251,7 +251,7 @@ class _CountUp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final reduceMotion = context.reduceMotion;
     // Screen readers get the final number, not the ticking count.
     return Semantics(
       label: '$value$suffix',

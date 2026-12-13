@@ -39,7 +39,7 @@ class _TeachingViewState extends State<TeachingView> {
     final scheme = Theme.of(context).colorScheme;
     final screens = widget.card.screens;
     final isLast = _page >= screens.length - 1;
-    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final reduceMotion = context.reduceMotion;
     final pageTurn = reduceMotion
         ? const Duration(milliseconds: 1)
         : const Duration(milliseconds: 250);

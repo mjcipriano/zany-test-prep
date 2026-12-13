@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../design/motion.dart';
 import '../../design/theme.dart';
 import '../../domain/models/question.dart';
 
@@ -35,7 +36,7 @@ class LessonBottomBar extends StatelessWidget {
     final tint = correct ? AppTheme.correct : AppTheme.incorrect;
     final color = correct ? colors.correct : colors.incorrect;
     final fill = correct ? colors.correctFill : colors.incorrectFill;
-    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final reduceMotion = context.reduceMotion;
     return AnimatedSize(
       duration: reduceMotion
           ? Duration.zero

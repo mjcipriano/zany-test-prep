@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../app/app_controller.dart';
+import '../../app/feedback_effects.dart';
 import '../../core/sound_service.dart';
 import '../../design/widgets.dart';
 import '../../domain/models/lesson.dart';
@@ -151,32 +150,6 @@ class _LessonPlayerState extends ConsumerState<LessonPlayer> {
     super.dispose();
   }
 
-  void _feedbackEffects(bool correct) {
-    final profile = ref.read(appControllerProvider).valueOrNull?.profile;
-    if (profile?.hapticsOn ?? true) {
-      correct ? HapticFeedback.lightImpact() : HapticFeedback.heavyImpact();
-    }
-    if (profile?.soundOn ?? true) {
-      ref
-          .read(soundServiceProvider)
-          .play(correct ? Sfx.correct : Sfx.incorrect);
-    }
-  }
-
-  void _uiSound(Sfx sfx) {
-    final profile = ref.read(appControllerProvider).valueOrNull?.profile;
-    if (profile?.soundOn ?? true) ref.read(soundServiceProvider).play(sfx);
-  }
-
-  void _summaryEffects(LessonOutcome outcome) {
-    final profile = ref.read(appControllerProvider).valueOrNull?.profile;
-    if (profile?.hapticsOn ?? true) HapticFeedback.mediumImpact();
-    if (profile?.soundOn ?? true) {
-      final sound = ref.read(soundServiceProvider);
-      sound.play(outcome.leveledUp ? Sfx.levelUp : Sfx.lessonComplete);
-    }
-  }
-
   void _check() {
     final correct = _checker.isCorrect(
       _q,
@@ -203,7 +176,7 @@ class _LessonPlayerState extends ConsumerState<LessonPlayer> {
       ),
     );
     widget.onAnswered?.call(_index, _results.last);
-    _feedbackEffects(correct);
+    ref.read(feedbackProvider).answer(correct: correct);
     _announceFeedback(correct);
     setState(() {
       _answered = true;
@@ -236,7 +209,7 @@ class _LessonPlayerState extends ConsumerState<LessonPlayer> {
   Future<void> _next() async {
     if (_submitting) return; // ignore a second tap while the result is saving
     if (_index < widget.questions.length - 1) {
-      _uiSound(Sfx.advance);
+      ref.read(feedbackProvider).play(Sfx.advance);
       setState(() {
         _index++;
         _answered = false;
@@ -249,7 +222,7 @@ class _LessonPlayerState extends ConsumerState<LessonPlayer> {
       setState(() => _submitting = true);
       final outcome = await widget.onComplete(_results);
       if (!mounted) return;
-      _summaryEffects(outcome);
+      ref.read(feedbackProvider).lessonComplete(levelUp: outcome.leveledUp);
       setState(() {
         _outcome = outcome;
         _phase = _Phase.summary;
@@ -369,7 +342,7 @@ class _LessonPlayerState extends ConsumerState<LessonPlayer> {
             selectedChoiceId: _selectedChoiceId,
             textController: _textController,
             onSelectChoice: (id) {
-              _uiSound(Sfx.select);
+              ref.read(feedbackProvider).play(Sfx.select);
               setState(() => _selectedChoiceId = id);
             },
           ),

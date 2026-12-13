@@ -9,10 +9,26 @@ analyzer:
 
 linter:
   rules:
+    # Style.
+    - always_declare_return_types
     - avoid_print
+    - avoid_types_on_closure_parameters
+    - directives_ordering
     - prefer_const_constructors
     - prefer_const_constructors_in_immutables
+    - prefer_final_in_for_each
     - prefer_final_locals
     - prefer_single_quotes
     - sort_child_properties_last
+    - unnecessary_await_in_return
+    - unnecessary_lambdas
+    - unnecessary_parenthesis
+    - unnecessary_statements
     - use_key_in_widget_constructors
+    - use_named_constants
+    # Likely bugs. (test/analysis_options.yaml relaxes the first two for
+    # tests, which poke JSON and fire-and-forget into an in-memory store.)
+    - avoid_dynamic_calls
+    - unawaited_futures
+    - cancel_subscriptions
+    - close_sinks

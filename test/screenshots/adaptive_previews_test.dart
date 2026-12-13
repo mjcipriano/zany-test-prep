@@ -15,8 +15,8 @@ import 'package:zany_test_prep/domain/models/progress.dart';
 import 'package:zany_test_prep/features/lessons/question_view.dart';
 
 import '../helpers/adaptive_fixtures.dart';
-import '../helpers/pump_app.dart';
 import '../helpers/fonts.dart';
+import '../helpers/pump_app.dart';
 
 // Phone-size previews of the placement check and "Recommended for you" card
 // (360x780 logical, 3x) written to build/previews/:
@@ -79,8 +79,13 @@ Future<void> _answer(WidgetTester tester, {required bool right}) async {
     view.onSelectChoice(q.correctChoice!);
   }
   await tester.pump();
-  final next = find.text('Next');
-  await tester.tap(next.evaluate().isNotEmpty ? next : find.text('Finish'));
+  // By button, not by text: an answer choice can itself read "Next".
+  final next = find.widgetWithText(FilledButton, 'Next');
+  await tester.tap(
+    next.evaluate().isNotEmpty
+        ? next
+        : find.widgetWithText(FilledButton, 'Finish'),
+  );
   await tester.pumpAndSettle();
 }
 

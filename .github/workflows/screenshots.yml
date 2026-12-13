@@ -63,7 +63,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan ci-screenshots-tmp
-          git rm -r -q --cached .
+          git read-tree --empty
           git add -f docs/screenshots
           if [ -d build/previews ]; then git add -f build/previews; fi
           git commit -q -m "Screenshots for ${GITHUB_REF_NAME}@${GITHUB_SHA::7}"

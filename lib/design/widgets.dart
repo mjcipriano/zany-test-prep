@@ -3,9 +3,11 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'ledge_border.dart';
+import 'motion.dart';
 import 'theme.dart';
 
 export 'brand.dart';
+export 'motion.dart';
 
 /// A rounded surface card used across the app: a white (or [color]) tile
 /// with an outline and a slightly heavier bottom edge. Tappable cards
@@ -199,9 +201,7 @@ class ProgressBar extends StatelessWidget {
     final c = color ?? scheme.primary;
     final v = value.isNaN ? 0.0 : value.clamp(0.0, 1.0);
     // Reduce motion: fill instantly when the system asks for no animations.
-    final animate =
-        this.animate &&
-        !(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
+    final animate = this.animate && !context.reduceMotion;
     return Semantics(
       container: true,
       label: semanticLabel,

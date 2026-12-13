@@ -11,8 +11,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:zany_test_prep/app/app.dart';
 import 'package:zany_test_prep/data/local/key_value_store.dart';
 
-import '../helpers/pump_app.dart';
 import '../helpers/fonts.dart';
+import '../helpers/pump_app.dart';
 
 // Phone-size (360x780 @3x) previews of the lesson-resume UI: the leave
 // dialog, the in-progress marker on the home path, and the resume prompt.

@@ -16,8 +16,8 @@ import 'package:zany_test_prep/domain/services/scoring.dart';
 import 'package:zany_test_prep/domain/services/timed_test.dart';
 import 'package:zany_test_prep/features/test/test_result_views.dart';
 
-import '../helpers/pump_app.dart';
 import '../helpers/fonts.dart';
+import '../helpers/pump_app.dart';
 
 // Phone-size previews (360x780 logical, 3x) of the adaptive practice test's
 // intro, module transition, section break and results screens, written to

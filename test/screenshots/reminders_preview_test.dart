@@ -16,8 +16,8 @@ import 'package:zany_test_prep/domain/models/progress.dart';
 import 'package:zany_test_prep/domain/models/reminder_settings.dart';
 
 import '../helpers/fake_notification_gateway.dart';
-import '../helpers/pump_app.dart';
 import '../helpers/fonts.dart';
+import '../helpers/pump_app.dart';
 
 // Phone-size previews of the reminder UI (360x780 logical at 3x) into
 // build/previews/:

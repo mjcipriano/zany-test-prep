@@ -44,7 +44,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   void _next() {
     if (_page < _pageCount - 1) {
       _controller.nextPage(
-        duration: (MediaQuery.maybeDisableAnimationsOf(context) ?? false)
+        duration: context.reduceMotion
             ? const Duration(milliseconds: 1)
             : const Duration(milliseconds: 350),
         curve: Curves.easeOutCubic,
@@ -129,9 +129,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     final active = i <= _page;
                     return Expanded(
                       child: AnimatedContainer(
-                        duration:
-                            (MediaQuery.maybeDisableAnimationsOf(context) ??
-                                false)
+                        duration: context.reduceMotion
                             ? Duration.zero
                             : const Duration(milliseconds: 250),
                         height: 8,

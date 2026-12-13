@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/app_controller.dart';
+import '../../app/feedback_effects.dart';
 import '../../core/sound_service.dart';
 import '../../design/theme.dart';
 import '../../design/widgets.dart';
@@ -352,7 +353,7 @@ class _StoreTile extends ConsumerWidget {
         .purchaseAsset(asset.id);
     if (!context.mounted) return;
     if (ok) {
-      ref.read(soundServiceProvider).play(Sfx.levelUp);
+      ref.read(feedbackProvider).play(Sfx.levelUp);
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text('Unlocked ${asset.name}!')));
@@ -471,7 +472,7 @@ class _StreakFreezeCard extends ConsumerWidget {
         .purchaseStreakFreeze();
     if (!context.mounted) return;
     if (ok) {
-      ref.read(soundServiceProvider).play(Sfx.levelUp);
+      ref.read(feedbackProvider).play(Sfx.levelUp);
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('Streak freeze added!')));

@@ -139,7 +139,7 @@ class _ChoiceButton extends StatelessWidget {
       onTap: onTap,
       excludeSemantics: true,
       child: AnimatedContainer(
-        duration: MediaQuery.maybeDisableAnimationsOf(context) ?? false
+        duration: context.reduceMotion
             ? Duration.zero
             : const Duration(milliseconds: 180),
         // A chunky tile: the outline doubles as the ledge under it.

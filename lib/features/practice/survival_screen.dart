@@ -2,11 +2,11 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/app_controller.dart';
+import '../../app/feedback_effects.dart';
 import '../../core/sound_service.dart';
 import '../../design/theme.dart';
 import '../../design/widgets.dart';
@@ -77,15 +77,7 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
     _results.add(
       AnswerResult(question: _question, correct: correct, isReview: true),
     );
-    final profile = ref.read(appControllerProvider).valueOrNull?.profile;
-    if (profile?.hapticsOn ?? true) {
-      correct ? HapticFeedback.lightImpact() : HapticFeedback.heavyImpact();
-    }
-    if (profile?.soundOn ?? true) {
-      ref
-          .read(soundServiceProvider)
-          .play(correct ? Sfx.correct : Sfx.incorrect);
-    }
+    ref.read(feedbackProvider).answer(correct: correct);
     setState(() {
       _answered = true;
       _lastCorrect = correct;
@@ -118,10 +110,7 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
         .completeSurvival(results: _results, streak: _streak);
     if (!mounted) return;
     if (result.isRecord || result.newBadges.isNotEmpty) {
-      final profile = ref.read(appControllerProvider).valueOrNull?.profile;
-      if (profile?.soundOn ?? true) {
-        ref.read(soundServiceProvider).play(Sfx.levelUp);
-      }
+      ref.read(feedbackProvider).play(Sfx.levelUp);
     }
     setState(() {
       _ended = true;

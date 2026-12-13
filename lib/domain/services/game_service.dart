@@ -250,7 +250,7 @@ class GameService {
     // --- Badges ---
     final newBadgeIds = Badges.evaluateAndGrant(progress, bundle);
     final newBadges = newBadgeIds
-        .map((id) => Badges.byId(id))
+        .map(Badges.byId)
         .whereType<BadgeDef>()
         .toList();
 
