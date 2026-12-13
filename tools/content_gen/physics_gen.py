@@ -1850,13 +1850,316 @@ _FL_CONCEPTS = {
 fl_concepts = authored("fl_concepts", "fluid_concepts", _FL_CONCEPTS, tags=["fluids", "concept"])
 
 
+# --------------------------------------------------------------------------- further topic families
+
+def kn_vectors(rng, d):
+    """Vector components, resultants and relative velocity."""
+    if d == "easy":
+        ang, (s, c) = rng.choice(list(INCLINE.items()))
+        v = rng.choice([10, 20, 30, 40, 50])
+        comp = rng.choice(["horizontal", "vertical"])
+        val = v * (c if comp == "horizontal" else s)
+        return q(rng, f"A ball is launched at {v} m/s at {ang}° above the horizontal. What is the {comp} component of "
+                      f"its initial velocity? (sin {ang}° = {s}, cos {ang}° = {c})", val, "m/s",
+                 [(v * (s if comp == "horizontal" else c), "The horizontal component uses cosine and the vertical uses sine."),
+                  (v, "A component is smaller than the full velocity."), (v * s * c, "Multiply the speed by one trig ratio, not both.")],
+                 sub="vectors", tags=["kinematics", "vectors"],
+                 why=f"v_{'x' if comp == 'horizontal' else 'y'} = v {'cos' if comp == 'horizontal' else 'sin'} θ = "
+                     f"({v})({c if comp == 'horizontal' else s}) = {dec(val)} m/s.")
+    a, b, h = rng.choice([(3, 4, 5), (6, 8, 10), (5, 12, 13), (8, 15, 17), (9, 12, 15), (12, 16, 20), (30, 40, 50)])
+    if d == "medium":
+        return q(rng, f"A hiker walks {a} km east and then {b} km north. What is the magnitude of the hiker's "
+                      f"displacement?", h, "km",
+                 [(a + b, "That is the distance walked; displacement is the straight-line change in position."),
+                  (b - a, "Perpendicular displacements combine by the Pythagorean theorem."), (a * b / 2, "Use √(a² + b²).")],
+                 sub="vectors", tags=["kinematics", "vectors", "displacement"],
+                 why=f"The two legs are perpendicular: √({a}² + {b}²) = {h} km.")
+    if rng.random() < 0.5:
+        return q(rng, f"A plane flies with an airspeed of {b * 10} m/s due north while a wind blows due east at "
+                      f"{a * 10} m/s. What is the plane's speed relative to the ground?", h * 10, "m/s",
+                 [((a + b) * 10, "Perpendicular velocities add as vectors, not as plain numbers."),
+                  ((b - a) * 10, "Subtracting applies only to opposite directions."), (b * 10, "The wind adds a perpendicular component.")],
+                 sub="relative_velocity", tags=["kinematics", "vectors", "relative"],
+                 why=f"The velocities are perpendicular: √({b * 10}² + {a * 10}²) = {h * 10} m/s.")
+    w, vb, vc = rng.choice([(60, 3, 2), (80, 4, 3), (120, 4, 1.5), (100, 5, 2), (90, 3, 1), (200, 5, 4), (150, 3, 2)])
+    t = w / vb
+    return q(rng, f"A boat points straight across a river {w} m wide and moves at {vb} m/s relative to the water. "
+                  f"The current flows at {vc} m/s. How far downstream does the boat land?", vc * t, "m",
+             [(w, "That is the width of the river."), (vc * w / (vb + vc), "The crossing time depends only on the across-river speed."),
+              (vb * t / vc if vb * t / vc != vc * t else w * 2, "Downstream drift = current speed × crossing time.")],
+             sub="relative_velocity", tags=["kinematics", "vectors", "relative"],
+             why=f"Crossing time = {w}/{vb} = {dec(t)} s, set by the across-river speed alone. Drift = ({vc})({dec(t)}) = "
+                 f"{dec(vc * t)} m.")
+
+
+def fd_hooke(rng, d):
+    """Spring forces."""
+    k = rng.choice([50, 100, 200, 250, 400, 500])
+    if d == "easy":
+        x = rng.choice([0.02, 0.04, 0.05, 0.1, 0.2, 0.3])
+        return q(rng, f"A spring with spring constant {k} N/m is stretched {x} m from its relaxed length. What force "
+                      f"does the spring exert?", k * x, "N",
+                 [(k / x / 100, "F = kx, a product."), (0.5 * k * x * x, "That is the energy stored, not the force."),
+                  (k * x * 10, "Check the decimal places.")],
+                 sub="springs", tags=["forces", "spring"], why=f"F = kx = ({k})({x}) = {dec(k * x)} N.")
+    if d == "medium":
+        mass = rng.choice([0.5, 1, 2, 2.5, 4, 5])
+        x = mass * G / k
+        return q(rng, f"A {mass} kg block hangs at rest from a vertical spring with spring constant {k} N/m. How far "
+                      f"is the spring stretched from its relaxed length? {USE_G}", x, "m",
+                 [(mass / k, "The spring must support the weight, mg."), (k / (mass * G), "x = mg/k."),
+                  (x * 2, "At rest, the spring force equals the weight exactly.")],
+                 sub="springs", tags=["forces", "spring", "equilibrium"],
+                 why=f"At rest kx = mg, so x = ({mass})(10)/{k} = {dec(x, 3)} m.")
+    xs = [0.1, 0.2, 0.3, 0.4]
+    stim = table("Force needed to hold a spring at several stretches", ["Stretch (m)", "Force (N)"],
+                 [[str(x), dec(k * x)] for x in xs])
+    mass = rng.choice([1, 2, 4, 5])
+    x = mass * G / k
+    return q(rng, f"The table shows data for a spring. If a {mass} kg block is hung at rest from this spring, how far "
+                  f"does the spring stretch? {USE_G}", x, "m",
+             [(mass / k, "The spring must support the weight, mg."), (mass * G / (k * 0.1), "The spring constant is the slope, force ÷ stretch."),
+              (x / 2, "At equilibrium kx = mg.")],
+             stim=stim, sub="springs", tags=["forces", "spring", "data"], qtype="data_interpretation",
+             why=f"The slope of force against stretch gives k = {k} N/m. Then x = mg/k = {mass * G}/{k} = {dec(x, 3)} m.")
+
+
+def fd_gravity(rng, d):
+    """Weight and gravitational field strength."""
+    mass = rng.choice([2, 5, 10, 50, 60, 80])
+    if d == "easy":
+        name, g = rng.choice([("the Moon", 1.6), ("Mars", 3.7), ("Jupiter", 25), ("Venus", 8.9), ("a planet where g = 4 m/s²", 4)])
+        extra = "" if "where" in name else f", where the gravitational field strength is {g} N/kg"
+        return q(rng, f"What is the weight of a {mass} kg object on {name}{extra}?", mass * g, "N",
+                 [(mass * G, "That is its weight on Earth."), (mass, "Weight is a force: mass times field strength."),
+                  (mass / g, "Multiply the mass by g.")],
+                 sub="gravitation", tags=["forces", "gravitation", "weight"],
+                 why=f"W = mg = ({mass})({g}) = {dec(mass * g)} N. The mass itself is the same everywhere.")
+    if d == "medium":
+        a, b = rng.choice([(2, 1), (1, 2), (4, 2), (8, 2), (2, 2), (9, 3), (3, 1), (18, 3), (1, 0.5), (0.5, 1), (4, 1), (16, 4)])
+        words = lambda k: {0.5: "half", 1: "the same as", 2: "twice", 3: "three times", 4: "four times", 8: "eight times",
+                           9: "nine times", 16: "sixteen times", 18: "eighteen times"}[k]
+        return q(rng, f"A planet has {words(a)} Earth's mass and {words(b)} Earth's radius. What is the gravitational "
+                      f"field strength at its surface? (On Earth, g = 10 N/kg.)".replace("the same as Earth's", "the same"
+                      ).replace("has the same mass", "has Earth's mass").replace("and the same radius", "and Earth's radius"),
+                 G * a / (b * b), "N/kg",
+                 [(G * a / b, "The field depends on the square of the radius."), (G * a * b * b if a * b * b != a / (b * b) else G * 3, "A larger radius weakens the surface field."),
+                  (G, "The mass or the radius differs from Earth's.") if a != b * b else (G * a, "Include the effect of the radius.")],
+                 sub="gravitation", tags=["forces", "gravitation", "field"],
+                 why=f"g = GM/R², so g scales by {a:g}/{b:g}² = {a / (b * b):g}: {dec(G * a / (b * b))} N/kg.")
+    w, k = rng.choice([180, 360, 400, 720, 900, 1800]), rng.choice([2, 3])
+    return q(rng, f"A satellite weighs {w} N on Earth's surface. What is the gravitational force on it when it is "
+                  f"{'one Earth radius' if k == 2 else 'two Earth radii'} above the surface?", w / (k * k), "N",
+             [(w / k, "Gravity follows an inverse-square law."), (w / ((k - 1) ** 2) if k > 2 else w / 2, "Measure the distance from Earth's center, not from the surface."),
+              (w, "The force weakens with distance.")],
+             sub="gravitation", tags=["forces", "gravitation"],
+             why=f"The distance from Earth's center is {k} radii, so the force is 1/{k * k} as large: {w}/{k * k} = "
+                 f"{dec(w / (k * k))} N.")
+
+
+def fd_vertical_circle(rng, d):
+    """Motion in vertical circles."""
+    if d == "easy":
+        r, v = rng.choice([(0.9, 3), (1.6, 4), (2.5, 5), (3.6, 6), (4.9, 7), (6.4, 8), (10, 10), (14.4, 12), (22.5, 15)])
+        return q(rng, f"A roller-coaster car goes around the inside of a vertical loop of radius {r} m. What is the "
+                      f"minimum speed it must have at the top to stay on the track? {USE_G}", v, "m/s",
+                 [(G * r, "Take the square root: v² = gr."), (round((2 * G * r) ** 0.5, 2), "At the top, mg = mv²/r, with no factor of 2."),
+                  (0, "With no speed the car would fall away from the track.")],
+                 sub="vertical_circles", tags=["forces", "circular"],
+                 why=f"At the minimum speed the track pushes with zero force, so mg = mv²/r and v = √(gr) = "
+                     f"√({dec(G * r)}) = {v} m/s.")
+    mass, r, v = rng.choice([(1000, 50, 10), (800, 40, 10), (1200, 90, 15), (1000, 20, 10), (1500, 45, 15), (900, 40, 10),
+                             (60, 10, 5), (50, 20, 10), (70, 40, 10)])
+    if d == "medium":
+        n = mass * (G - v * v / r)
+        return q(rng, f"A {mass} kg {'car' if mass > 200 else 'cyclist with bicycle'} passes over the top of a hill "
+                      f"shaped like a circular arc of radius {r} m at {v} m/s. What is the normal force from the road? "
+                      f"{USE_G}", n, "N",
+                 [(mass * G, "The object is accelerating downward, so the normal force is less than its weight."),
+                  (mass * (G + v * v / r), "At the top of a hill the center of the circle is below, so the net force is downward."),
+                  (mass * v * v / r, "That is the net (centripetal) force.")],
+                 sub="vertical_circles", tags=["forces", "circular"],
+                 why=f"At the top, mg − N = mv²/r, so N = {mass}(10 − {v}²/{r}) = {dec(n)} N.")
+    mass, r, v = rng.choice([(0.5, 1, 5), (0.2, 0.5, 5), (1, 2, 6), (0.5, 0.8, 4), (2, 1, 4), (0.1, 0.4, 4), (0.25, 1, 6)])
+    top = rng.random() < 0.5
+    tension = mass * (v * v / r - G) if top else mass * (v * v / r + G)
+    return q(rng, f"A {mass} kg ball on a string moves in a vertical circle of radius {r} m. Its speed at the "
+                  f"{'top' if top else 'bottom'} of the circle is {v} m/s. What is the tension in the string there? "
+                  f"{USE_G}", tension, "N",
+             [(mass * (v * v / r + G) if top else mass * (v * v / r - G), "Check the direction of the weight relative to the center at that point."),
+              (mass * v * v / r, "That is the net force; the weight also acts."), (mass * G, "The ball is accelerating, so the tension is not just the weight.")],
+             sub="vertical_circles", tags=["forces", "circular", "tension"],
+             why=(f"At the top both tension and weight point toward the center: T + mg = mv²/r, so T = " if top else
+                  f"At the bottom the tension points toward the center and the weight away: T − mg = mv²/r, so T = ")
+                 + f"{dec(tension)} N.")
+
+
+def tr_inertia(rng, d):
+    """Rotational inertia."""
+    mass, r = rng.choice([0.5, 1, 2, 3, 4]), rng.choice([0.2, 0.3, 0.5, 1, 2])
+    if d == "easy":
+        return q(rng, f"A {mass} kg ball is attached to the end of a light rod and swung in a circle of radius {r} m. "
+                      f"What is the ball's rotational inertia about the center of the circle?", mass * r * r, "kg·m²",
+                 [(mass * r, "The distance is squared."), (0.5 * mass * r * r, "A point mass has I = mr², with no factor of ½."),
+                  (mass * r * r * 2, "I = mr² for a single point mass.")],
+                 sub="rotational_inertia", tags=["rotation", "inertia"],
+                 why=f"I = mr² = ({mass})({r})² = {dec(mass * r * r, 3)} kg·m².")
+    if d == "medium":
+        length = rng.choice([0.4, 0.6, 1, 2])
+        center, end = 2 * mass * (length / 2) ** 2, mass * length ** 2
+        about_end = rng.random() < 0.5
+        return q(rng, f"Two {mass} kg balls are fixed to the ends of a light rod {length} m long. What is the "
+                      f"rotational inertia of the system about an axis through "
+                      f"{'one of the balls' if about_end else 'the center of the rod'}, perpendicular to the rod?",
+                 end if about_end else center, "kg·m²",
+                 [(center if about_end else end, "Measure each ball's distance from the chosen axis."),
+                  (2 * mass * length ** 2, "A ball on the axis contributes nothing." if about_end else "Each ball is half the rod's length from the center."),
+                  (mass * length / 2, "Each distance is squared.")],
+                 sub="rotational_inertia", tags=["rotation", "inertia"],
+                 why=(f"The ball on the axis contributes nothing; the other is {length} m away: I = ({mass})({length})² = {dec(end, 3)} kg·m²."
+                      if about_end else
+                      f"Each ball is {dec(length / 2)} m from the axis: I = 2({mass})({dec(length / 2)})² = {dec(center, 3)} kg·m²."))
+    mass, r, tau = rng.choice([(2, 0.5, 2), (4, 0.5, 4), (1, 0.2, 0.4), (5, 0.4, 8), (2, 1, 6), (10, 0.2, 2)])
+    shape, c, formula = rng.choice([("hoop", 1, "MR²"), ("solid disk", 0.5, "½MR²")])
+    inertia = c * mass * r * r
+    return q(rng, f"A net torque of {tau} N·m acts on a {mass} kg {shape} of radius {r} m (I = {formula}) that is free "
+                  f"to spin about its center. What is its angular acceleration?", tau / inertia, "rad/s²",
+             [(tau / (mass * r * r) if c != 1 else tau / (0.5 * mass * r * r), "Use the rotational inertia for this shape."),
+              (tau * inertia, "α = τ/I."), (tau / (mass * r), "The radius is squared in the rotational inertia.")],
+             sub="rotational_inertia", tags=["rotation", "inertia", "dynamics"],
+             why=f"I = {formula} = {dec(inertia, 3)} kg·m², so α = τ/I = {tau}/{dec(inertia, 3)} = {dec(tau / inertia)} rad/s².")
+
+
+def re_flywheel(rng, d):
+    """Energy in rotating systems."""
+    if d == "easy":
+        inertia, w = rng.choice([0.5, 1, 2, 4, 0.25]), rng.randint(2, 10)
+        k = 0.5 * inertia * w * w
+        return q(rng, f"A flywheel with rotational inertia {inertia} kg·m² has {dec(k)} J of rotational kinetic "
+                      f"energy. What is its angular speed?", w, "rad/s",
+                 [(w * w, "Take the square root of 2K/I."), (k / inertia, "K = ½Iω², so ω² = 2K/I."),
+                  (round(w / 2 ** 0.5, 2), "Include the factor of 2: ω = √(2K/I).")],
+                 sub="rotational_energy", tags=["rotation", "energy"],
+                 why=f"ω = √(2K/I) = √(2·{dec(k)}/{inertia}) = {w} rad/s.")
+    if d == "medium":
+        m_block, m_disk = rng.choice([(2, 4), (1, 2), (3, 6), (0.5, 1)])
+        h, v = rng.choice([(0.4, 2), (0.9, 3), (1.6, 4), (2.5, 5), (0.1, 1), (3.6, 6)])
+        return q(rng, f"A {m_block} kg block hangs from a string wrapped around a solid disk pulley of mass {m_disk} kg "
+                      f"(I = ½MR²). The block is released from rest. How fast is it moving after falling {h} m? "
+                      f"{USE_G}", v, "m/s",
+                 [(round((2 * G * h) ** 0.5, 2), "Some of the energy goes into spinning the pulley."), (G * h, "Take the square root."),
+                  (round((G * h / 2) ** 0.5, 2), "The pulley's kinetic energy is ½(½MR²)(v/R)² = ¼Mv².")],
+                 sub="rotational_energy", tags=["rotation", "energy", "conservation"],
+                 why=f"mgh = ½mv² + ¼Mv². With M = 2m this is mgh = mv², so v = √(gh) = √({dec(G * h)}) = {v} m/s.")
+    kind = rng.choice(["fraction", "power"])
+    if kind == "power":
+        tau, w = rng.choice([2, 5, 10, 20, 50]), rng.randint(2, 30)
+        return q(rng, f"A motor exerts a constant torque of {tau} N·m on a shaft turning at {w} rad/s. What power does "
+                      f"the motor deliver?", tau * w, "W",
+                 [(tau / w, "P = τω."), (0.5 * tau * w * w, "Power is torque times angular speed."), (tau * w / 2, "P = τω, with no factor of ½.")],
+                 sub="rotational_energy", tags=["rotation", "power"], why=f"P = τω = ({tau})({w}) = {tau * w} W.")
+    shape, frac, c = rng.choice([("hoop (I = MR²)", "1/2", "1"), ("solid disk (I = ½MR²)", "1/3", "½"),
+                                 ("solid sphere (I = ⅖MR²)", "2/7", "⅖"), ("hollow sphere (I = ⅔MR²)", "2/5", "⅔")])
+    return text(rng, f"A {shape} rolls without slipping. What fraction of its total kinetic energy is rotational?", frac,
+                [(o, "Rotational KE is c·½Mv² when I = cMR²; divide by the total, (1 + c)·½Mv².")
+                 for o in ("1/2", "1/3", "2/7", "2/5", "2/3", "1/4") if o != frac][:4],
+                sub="rolling", tags=["rotation", "rolling", "energy"],
+                why=f"With I = cMR² and ω = v/R, the rotational part is c·½Mv² and the total is (1 + c)·½Mv². For "
+                    f"c = {c} the fraction is c/(1 + c) = {frac}.")
+
+
+def os_graph(rng, d):
+    """Reading oscillation data."""
+    amp = rng.choice([2, 3, 4, 5, 6, 8, 10])
+    period = rng.choice([0.4, 0.8, 1.2, 2, 4, 8])
+    ts = [0, period / 4, period / 2, 3 * period / 4, period]
+    stim = table("Position of an oscillating block at five instants during one cycle", ["Time (s)", "Position (cm)"],
+                 [[dec(t), str(x)] for t, x in zip(ts, [amp, 0, -amp, 0, amp])])
+    lead = "The table shows the position of a block on a spring over one complete cycle, starting from maximum displacement. "
+    if d == "easy":
+        if rng.random() < 0.5:
+            return q(rng, lead + "What is the amplitude of the motion?", amp, "cm",
+                     [(2 * amp, "That is the distance between the two extremes."), (amp / 2, "Amplitude is the maximum distance from equilibrium."),
+                      (period, "That is the period, in seconds.")],
+                     stim=stim, sub="shm_data", tags=["oscillations", "data"], qtype="data_interpretation",
+                     why=f"The block moves between +{amp} cm and −{amp} cm, so the amplitude is {amp} cm.")
+        return q(rng, lead + "What is the period of the motion?", period, "s",
+                 [(period / 2, "That is the time between the two extremes: half a cycle."), (period / 4, "That is a quarter of a cycle."),
+                  (2 * period, "One full cycle returns the block to its starting position.")],
+                 stim=stim, sub="shm_data", tags=["oscillations", "data"], qtype="data_interpretation",
+                 why=f"The block returns to its starting position, moving the same way, after {dec(period)} s.")
+    if d == "medium":
+        return q(rng, lead + "What is the frequency of the motion?", 1 / period, "Hz",
+                 [(period, "That is the period; frequency is its reciprocal."), (2 / period, "Use the time for one full cycle."),
+                  (1 / (2 * period), "f = 1/T, with T the time for one full cycle.")],
+                 stim=stim, sub="shm_data", tags=["oscillations", "data"], qtype="data_interpretation",
+                 why=f"T = {dec(period)} s, so f = 1/T = {dec(1 / period, 3)} Hz.")
+    return text(rng, lead + "What is the block's maximum speed?", f"{dec(2 * amp / period, 3)}π cm/s",
+                [(f"{dec(amp / period, 3)}π cm/s", "ω = 2π/T, so v_max = 2πA/T."), (f"{dec(4 * amp / period, 3)} cm/s", "That is the average speed over a cycle, not the maximum."),
+                 (f"{dec(2 * amp * period, 3)}π cm/s", "Divide by the period."), (f"{dec(4 * amp / period, 3)}π cm/s", "v_max = Aω, with ω = 2π/T.")],
+                stim=stim, sub="shm_data", tags=["oscillations", "data"], qtype="data_interpretation",
+                why=f"v_max = Aω = A(2π/T) = ({amp})(2π)/{dec(period)} = {dec(2 * amp / period, 3)}π cm/s.")
+
+
+def fl_flow_rate(rng, d):
+    """Volume and mass flow rates."""
+    area, v = rng.choice([0.001, 0.002, 0.005, 0.01, 0.02, 0.05]), rng.randint(1, 6)
+    flow = area * v
+    if d == "easy":
+        return q(rng, f"Water flows at {v} m/s through a pipe of cross-sectional area {area} m². What is the volume "
+                      f"flow rate?", flow, "m³/s",
+                 [(area / v, "Flow rate is area × speed."), (v / area / 1000, "Multiply the area by the speed."), (flow * 10, "Check the decimal places.")],
+                 sub="flow_rate", tags=["fluids", "flow"], why=f"Q = Av = ({area})({v}) = {dec(flow, 4)} m³/s.")
+    if d == "medium":
+        if rng.random() < 0.5:
+            return q(rng, f"Water flows at {v} m/s through a pipe of cross-sectional area {area} m². What mass of water "
+                          f"passes a point in the pipe each second? {RHO_W}", flow * 1000, "kg",
+                     [(flow, "That is the volume in cubic meters; multiply by the density."), (flow * 100, "Multiply by 1,000 kg/m³."),
+                      (v * 1000, "Include the cross-sectional area.")],
+                     sub="flow_rate", tags=["fluids", "flow", "mass"],
+                     why=f"Volume per second = Av = {dec(flow, 4)} m³; mass = ρ × volume = (1,000)({dec(flow, 4)}) = {dec(flow * 1000)} kg.")
+        t = rng.choice([10, 20, 60, 100])
+        return q(rng, f"Water flows at {v} m/s through a pipe of cross-sectional area {area} m². What volume of water "
+                      f"passes through the pipe in {t} s?", flow * t, "m³",
+                 [(flow, "That is the volume per second; multiply by the time."), (v * t, "Include the cross-sectional area."),
+                  (flow * t * 10, "Check the decimal places.")],
+                 sub="flow_rate", tags=["fluids", "flow"],
+                 why=f"Q = Av = {dec(flow, 4)} m³/s, so in {t} s the volume is {dec(flow * t, 3)} m³.")
+    n, big, small, v1 = rng.choice([(2, 8, 2, 1.5), (3, 12, 2, 2), (4, 10, 5, 3), (2, 6, 1, 0.5), (5, 20, 2, 1), (4, 16, 1, 0.5), (2, 9, 3, 2)])
+    v2 = big * v1 / (n * small)
+    return q(rng, f"Water flows at {v1} m/s through a pipe of cross-sectional area {big} cm², which then splits into "
+                  f"{n} identical pipes, each of cross-sectional area {small} cm². What is the speed of the water in "
+                  f"each smaller pipe?", v2, "m/s",
+             [(big * v1 / small, "The flow is shared among all " + str(n) + " pipes."), (v1, "The total cross-sectional area changes, so the speed changes."),
+              (v1 / n, "Use A₁v₁ = n·A₂v₂.")],
+             sub="continuity", tags=["fluids", "continuity"],
+             why=f"The flow rate is conserved: ({big})({v1}) = {n}({small})v, so v = {dec(v2)} m/s.")
+
+
 FAMILIES = table_of(
-    ("kinematics", [kn_accel, kn_freefall, kn_projectile, kn_graphs, kn_concepts]),
-    ("forces_dynamics", [fd_newton2, fd_friction, fd_incline, fd_systems, fd_circular, fd_concepts]),
-    ("work_energy_power", [we_work, we_conservation, we_spring, we_power, we_scaling, we_concepts]),
-    ("linear_momentum", [mo_impulse, mo_inelastic, mo_explosion, mo_force_time, mo_center_of_mass, mo_concepts]),
-    ("torque_rotation", [tr_torque, tr_balance, tr_kinematics, tr_newton2, tr_concepts]),
-    ("rotational_energy_momentum", [re_kinetic, re_angular_momentum, re_rolling, re_orbits, re_angular_impulse]),
-    ("oscillations", [os_spring, os_pendulum, os_energy, os_equation, os_concepts]),
-    ("fluids", [fl_pressure, fl_buoyancy, fl_continuity, fl_bernoulli, fl_concepts]),
+    # Unit 1
+    ("motion_1d", [kn_accel, kn_freefall, kn_graphs]),
+    ("motion_2d", [kn_projectile, kn_vectors, kn_concepts]),
+    # Unit 2
+    ("newtons_laws", [fd_newton2, fd_systems, fd_concepts]),
+    ("friction_inclines", [fd_friction, fd_incline, fd_hooke]),
+    ("circular_gravity", [fd_circular, fd_gravity, fd_vertical_circle]),
+    # Unit 3
+    ("work_power", [we_work, we_power, we_scaling]),
+    ("energy_conservation", [we_conservation, we_spring, we_concepts]),
+    # Unit 4
+    ("impulse_momentum", [mo_impulse, mo_force_time, mo_concepts]),
+    ("collisions", [mo_inelastic, mo_explosion, mo_center_of_mass]),
+    # Unit 5
+    ("torque_equilibrium", [tr_torque, tr_balance, tr_concepts]),
+    ("rotational_dynamics", [tr_kinematics, tr_newton2, tr_inertia]),
+    # Unit 6
+    ("rotational_energy", [re_kinetic, re_rolling, re_flywheel]),
+    ("angular_momentum_orbits", [re_angular_momentum, re_angular_impulse, re_orbits]),
+    # Unit 7
+    ("shm_period", [os_spring, os_pendulum, os_equation]),
+    ("shm_energy", [os_energy, os_graph, os_concepts]),
+    # Unit 8
+    ("pressure_buoyancy", [fl_pressure, fl_buoyancy, fl_concepts]),
+    ("fluid_flow", [fl_continuity, fl_bernoulli, fl_flow_rate]),
 )

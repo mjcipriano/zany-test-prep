@@ -976,6 +976,86 @@ TEACHING_AP = {
          "sin(kx) = c has k times as many solutions on [0, 2π).",
          "Factor first, then solve each factor separately."],
         "2 sin x − 1 = 0 on [0, 2π): sin x = 1/2 at x = π/6 and x = 5π/6."),
+    # ---- Physics 1: topic-level skills ---------------------------------------------
+    "motion_2d": card(
+        "Vectors & Projectile Motion",
+        "A vector has a size and a direction. Split it into perpendicular components, work with each direction "
+        "separately, and recombine with the Pythagorean theorem.",
+        ["vₓ = v cos θ and v_y = v sin θ for an angle measured from the horizontal.",
+         "Perpendicular vectors combine as √(a² + b²).",
+         "A projectile's horizontal velocity is constant; its vertical motion is free fall.",
+         "Relative velocity: add the velocity of the object relative to the medium and the velocity of the medium."],
+        "A boat aims straight across a 60 m river at 3 m/s in a 2 m/s current: it takes 20 s and drifts 40 m downstream."),
+    "friction_inclines": card(
+        "Friction, Inclines & Springs",
+        "Friction opposes sliding and depends on the normal force. On an incline, resolve the weight into a part along "
+        "the slope, mg sin θ, and a part into it, mg cos θ. A spring pulls back with a force proportional to its stretch.",
+        ["Kinetic friction: f = μₖN. Static friction: up to μₛN, only as large as needed.",
+         "Frictionless incline: a = g sin θ, whatever the mass.",
+         "With friction on an incline: a = g(sin θ − μ cos θ).",
+         "Hooke's law: F = kx; a hanging mass stretches a spring by mg/k."],
+        "A 2 kg block on a spring with k = 100 N/m hangs at rest with stretch x = (2)(10)/100 = 0.2 m."),
+    "circular_gravity": card(
+        "Circular Motion & Gravitation",
+        "An object moving in a circle accelerates toward the center at v²/r, so the net force on it must point inward "
+        "with size mv²/r. Gravity between two masses follows an inverse-square law.",
+        ["Identify the real forces that add up to the inward net force.",
+         "Top of a loop at minimum speed: mg = mv²/r, so v = √(gr).",
+         "Surface field strength g = GM/R²: doubling the radius quarters it.",
+         "Measure distances from the center of the planet, not from its surface."],
+        "A 1,000 kg car at 10 m/s over a hilltop of radius 50 m: N = m(g − v²/r) = 1,000(10 − 2) = 8,000 N."),
+    "work_power": card(
+        "Work, Kinetic Energy & Power",
+        "Work is done when a force acts through a distance: W = Fd cos θ. The net work on an object equals its change "
+        "in kinetic energy, and power is the rate at which work is done.",
+        ["Only the component of force along the motion does work.",
+         "K = ½mv²: doubling the speed quadruples the kinetic energy.",
+         "Work is the area under a force–position graph.",
+         "P = W/t = Fv."],
+        "A 20 N force pushes a crate 5 m against 8 N of friction: net work = (12)(5) = 60 J of kinetic energy gained."),
+    "impulse_momentum": card(
+        "Impulse & Momentum",
+        "Momentum is mass times velocity, a vector. A net force acting for a time changes it: impulse = FΔt = Δp.",
+        ["Impulse is the area under a force–time graph.",
+         "A rebound reverses the sign of the velocity, so the change in momentum is larger than for a stop.",
+         "For the same change in momentum, a longer time means a smaller force.",
+         "Pick a positive direction before substituting numbers."],
+        "A 0.2 kg ball hits a wall at 10 m/s and rebounds at 6 m/s: Δp = 0.2(6 + 10) = 3.2 kg·m/s."),
+    "rotational_dynamics": card(
+        "Rotational Kinematics & Dynamics",
+        "Rotational motion mirrors linear motion: angle for position, angular speed ω for velocity, angular acceleration "
+        "α for acceleration, torque for force and rotational inertia I for mass.",
+        ["ω = ω₀ + αt; θ = ω₀t + ½αt²; ω² = ω₀² + 2αθ.",
+         "v = rω for a point a distance r from the axis.",
+         "τ_net = Iα.",
+         "I = Σmr²: mass far from the axis counts most (hoop MR², disk ½MR²)."],
+        "A 2 N·m torque on a disk with I = 0.5 kg·m² gives α = 4 rad/s²; from rest it reaches 12 rad/s in 3 s."),
+    "rotational_energy": card(
+        "Rotational Kinetic Energy & Rolling",
+        "A spinning object has kinetic energy ½Iω². An object that rolls without slipping has both translational and "
+        "rotational kinetic energy, linked by v = Rω.",
+        ["K_total = ½Mv² + ½Iω².",
+         "Rolling from rest down a height h: Mgh = ½Mv² + ½Iω².",
+         "The larger I is for a given mass and radius, the slower the object rolls: sphere, then disk, then hoop.",
+         "Work by a torque: W = τθ; power: P = τω."],
+        "A hoop (I = MR²) rolling down 2.5 m: Mgh = Mv², so v = √(gh) = 5 m/s."),
+    "shm_energy": card(
+        "Energy & Motion in Simple Harmonic Motion",
+        "In simple harmonic motion energy swaps between kinetic and potential while the total, ½kA², stays constant.",
+        ["At equilibrium: speed is greatest, acceleration is zero.",
+         "At the turning points: speed is zero, acceleration is greatest.",
+         "v_max = Aω and v = ω√(A² − x²), with ω = 2π/T = √(k/m).",
+         "Doubling the amplitude quadruples the energy but leaves the period unchanged."],
+        "k = 100 N/m, A = 0.2 m, m = 1 kg: E = ½(100)(0.04) = 2 J and v_max = 0.2√100 = 2 m/s."),
+    "fluid_flow": card(
+        "Fluid Flow: Continuity & Bernoulli",
+        "For a steadily flowing incompressible fluid, the same volume passes every cross section each second: A₁v₁ = A₂v₂. "
+        "Along a streamline, faster flow at the same height means lower pressure.",
+        ["Volume flow rate Q = Av; mass flow rate = ρQ.",
+         "Halving a pipe's diameter quarters its area and quadruples the speed.",
+         "Bernoulli: P + ½ρv² + ρgh is constant along a streamline.",
+         "Water leaves a hole a depth h below the surface at √(2gh)."],
+        "Water at 2 m/s in a 6 cm² pipe enters a 3 cm² section: v = (6)(2)/3 = 4 m/s."),
 }
 
 for _old, (_new, _title, _keep) in {
@@ -1002,6 +1082,14 @@ for _old, (_new, _title) in {
     "advanced_integration": ("integration_techniques", "Parts, Partial Fractions & Improper Integrals"),
     "parametric_polar_vector": ("parametric_vector", "Parametric & Vector-Valued Functions"),
     "infinite_series": ("power_series", "Taylor & Power Series"),
+    "kinematics": ("motion_1d", "Motion in One Dimension"),
+    "forces_dynamics": ("newtons_laws", "Newton's Laws & Systems"),
+    "work_energy_power": ("energy_conservation", "Potential Energy & Conservation"),
+    "linear_momentum": ("collisions", "Collisions & Center of Mass"),
+    "torque_rotation": ("torque_equilibrium", "Torque & Equilibrium"),
+    "rotational_energy_momentum": ("angular_momentum_orbits", "Angular Momentum & Orbits"),
+    "oscillations": ("shm_period", "Periods of Springs & Pendulums"),
+    "fluids": ("pressure_buoyancy", "Pressure & Buoyancy"),
 }.items():
     _card = TEACHING_AP.pop(_old)
     _card["title"] = _card["screens"][0]["title"] = _title
