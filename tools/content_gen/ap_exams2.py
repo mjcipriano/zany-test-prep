@@ -31,6 +31,11 @@ CONCEPT_COURSES = [
      "This mirrors the multiple-choice section of the exam: 55 questions in 80 minutes. Questions ask you to define "
      "concepts, recognize them in situations and recall landmark cases and documents; the real exam also uses "
      "charts, maps and text excerpts. The free-response section is not included.\\n", {}),
+    ("world_gen", "apworld", "AP World", "AP World History: Modern", "1200 to the present", 20261218,
+     ("world_history", "World History"), "wh", [("Section I, Part A · Multiple choice", 55, 55)],
+     "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Questions test "
+     "causes, effects, chronology and short source passages; the real exam ties every question to a source. The "
+     "short-answer and essay parts are not included.\\n", {}),
 ]
 
 
@@ -43,7 +48,7 @@ def courses(Course):
         mod = importlib.import_module(f"{__package__}.{module}")
         built.append(Course(cid, name, display, tagline, seed, domain, slug, list(mod.UNITS), test, intro,
                             bank_per_tier=4, stems=True, numeric=False,
-                            titles={**concept_gen.TITLES, **extra}))
+                            titles={**concept_gen.TITLES, **getattr(mod, "TITLES", {}), **extra}))
     titles = {**STATS_TITLES, **concept_gen.TITLES}
     stats = [
         Course("apstats", "AP Stats", "AP Statistics", "Data, probability & inference", 20261214,
