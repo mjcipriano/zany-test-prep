@@ -21,6 +21,11 @@ CONCEPT_COURSES = [
      "This mirrors the multiple-choice section of the exam: 75 questions in 90 minutes, four choices each. Questions "
      "ask you to define concepts and apply them to situations; the real exam also includes questions on research "
      "design and data. The free-response section is not included.\n", {}),
+    ("hug_gen", "aphug", "AP Human Geo", "AP Human Geography", "People, places & patterns", 20261216,
+     ("human_geography", "Human Geography"), "hug", [("Section I · Multiple choice", 60, 60)],
+     "This mirrors the multiple-choice section of the exam: 60 questions in 60 minutes. Questions ask you to define "
+     "concepts and apply them to places and situations; the real exam also uses maps, graphs and images. The "
+     "free-response section is not included.\\n", {}),
 ]
 
 
