@@ -1,0 +1,277 @@
+"""Further AP Precalculus families and the course's topic-level skills."""
+from __future__ import annotations
+
+from .ap_core import F, m, nz, num, pi, poly, sg, sup, table, table_of, text
+from . import precalc_gen as _p
+from .calc_topics import lim_vertical
+
+
+# --------------------------------------------------------------------------- Unit 1
+
+def pm_model_select(rng, d):
+    """Choosing a function model from a table of values."""
+    xs = [0, 1, 2, 3, 4]
+    a, b, c = nz(rng, 1, 4), nz(rng, -5, 6), rng.randint(-6, 9)
+    base, start = rng.choice([2, 3]), rng.randint(1, 5)
+    lin = [b * x + c for x in xs]
+    quad = [a * x * x + b * x + c for x in xs]
+    expo = [start * base ** x for x in xs]
+    kind = {"easy": rng.choice(["linear", "exponential"]), "medium": rng.choice(["quadratic", "exponential", "linear"]),
+            "hard": rng.choice(["quadratic", "exponential"])}[d]
+    ys = {"linear": lin, "quadratic": quad, "exponential": expo}[kind]
+    stim = table("Values of a function f", ["x", "f(x)"], [[str(x), m(y)] for x, y in zip(xs, ys)])
+    reason = {"linear": f"The first differences are constant ({m(b)}), which marks a linear function.",
+              "quadratic": f"The first differences change, but the second differences are constant ({m(2 * a)}), which marks a quadratic function.",
+              "exponential": f"Each output is {base} times the one before: a constant ratio marks an exponential function."}[kind]
+    if d != "hard":
+        return text(rng, "Based on the table, which type of function best models the data?", kind.capitalize(),
+                    [(o, "Check the first differences, the second differences, and the ratios of successive outputs.")
+                     for o in ("Linear", "Quadratic", "Exponential", "Logarithmic") if o.lower() != kind],
+                    stim=stim, sub="model_selection", tags=["functions", "models"], qtype="data_interpretation", why=reason)
+    nxt = a * 25 + b * 5 + c if kind == "quadratic" else start * base ** 5
+    wrong = ([(ys[4] + (ys[4] - ys[3]), "The differences are not constant; the second differences are."),
+              (ys[4] + 2 * a, "Add the next first difference, not the second difference."), (2 * ys[4] - ys[2], "Extend the pattern in the differences.")]
+             if kind == "quadratic" else
+             [(ys[4] + (ys[4] - ys[3]), "The outputs grow by a constant ratio, not a constant difference."),
+              (ys[4] + base, "Multiply by the common ratio."), (ys[4] * base * base, "Multiply by the ratio once.")])
+    return num(rng, "Assuming the pattern in the table continues, what is f(5)?", nxt, wrong, stim=stim,
+               sub="model_selection", tags=["functions", "models"], qtype="data_interpretation",
+               why=reason + f" Continuing the pattern gives f(5) = {m(nxt)}.")
+
+
+def pm_end_behavior(rng, d):
+    """End behavior, multiplicity and complex zeros of polynomials."""
+    lead, n = nz(rng, -6, 6), rng.randint(2, 7)
+    rest = [nz(rng, -9, 9) for _ in range(2)]
+    f = f"{m(lead) if abs(lead) != 1 else ('−' if lead < 0 else '')}x{sup(n)} {sg(rest[0])}x {sg(rest[1])}"
+    up_right = lead > 0
+    up_left = up_right if n % 2 == 0 else not up_right
+    if d == "easy":
+        side = rng.choice(["∞", "−∞"])
+        ans = ("∞" if up_right else "−∞") if side == "∞" else ("∞" if up_left else "−∞")
+        return text(rng, f"For f(x) = {f}, what does f(x) approach as x approaches {side}?", ans,
+                    [("−∞" if ans == "∞" else "∞", "The leading term decides: check its sign and whether its degree is even or odd."),
+                     ("0", "A polynomial of degree 1 or more is unbounded at both ends."),
+                     (m(lead), "The leading coefficient is not a limit of the function.")],
+                    sub="end_behavior", tags=["polynomials", "end-behavior"],
+                    why=f"For large |x| the term {m(lead) if abs(lead) != 1 else ('−' if lead < 0 else '')}x{sup(n)} dominates. "
+                        f"Its degree is {'even' if n % 2 == 0 else 'odd'} and its coefficient is "
+                        f"{'positive' if lead > 0 else 'negative'}, so f(x) approaches {ans}.")
+    if d == "medium":
+        word = lambda up: "rises" if up else "falls"
+        right = f"It {word(up_left)} to the left and {word(up_right)} to the right"
+        opts = [f"It {word(l)} to the left and {word(r)} to the right" for l in (True, False) for r in (True, False)]
+        return text(rng, f"Which statement describes the end behavior of the graph of f(x) = {f}?", right,
+                    [(o, "Even degree: both ends go the same way. Odd degree: opposite ways. The sign of the leading coefficient sets the right-hand end.")
+                     for o in opts if o != right],
+                    sub="end_behavior", tags=["polynomials", "end-behavior"],
+                    why=f"The degree is {'even' if n % 2 == 0 else 'odd'} and the leading coefficient is "
+                        f"{'positive' if lead > 0 else 'negative'}. {right}.")
+    if rng.random() < 0.5:
+        a, b = rng.sample(range(-6, 7), 2)
+        p = rng.choice([2, 3])
+        fa, fb = (f"(x {sg(-a)})" if a else "x"), (f"(x {sg(-b)})" if b else "x")
+        right = (f"It touches the x-axis at x = {m(a)} without crossing" if p == 2 else f"It crosses the x-axis at x = {m(a)}, flattening as it does")
+        return text(rng, f"How does the graph of f(x) = {fa}{sup(p)}{fb} behave at x = {m(a)}?", right,
+                    [(f"It crosses the x-axis at x = {m(a)}, flattening as it does" if p == 2 else f"It touches the x-axis at x = {m(a)} without crossing",
+                      "Even multiplicity: touches and turns. Odd multiplicity: crosses."),
+                     (f"It has a vertical asymptote at x = {m(a)}", "Polynomials have no asymptotes."),
+                     (f"It has a hole at x = {m(a)}", "Polynomials are defined everywhere.")],
+                    sub="multiplicity", tags=["polynomials", "zeros"],
+                    why=f"The zero at x = {m(a)} has multiplicity {p}, which is {'even' if p == 2 else 'odd'}: f "
+                        f"{'does not change' if p == 2 else 'changes'} sign there.")
+    re, im, k = nz(rng, -5, 5), rng.randint(1, 6), rng.randint(1, 3)
+    reals = rng.sample(range(-6, 7), k)
+    deg = 2 + k
+    return num(rng, f"A polynomial with real coefficients has zeros {m(re)} + {im}i and "
+                    f"{', '.join(m(r) for r in reals)}. What is the least possible degree of the polynomial?", deg,
+               [(deg - 1, "Non-real zeros of a real polynomial come in conjugate pairs."), (deg + 1, "Only the non-real zero brings a partner."),
+                (2 * (k + 1), "Real zeros do not need partners.")],
+               sub="complex_zeros", tags=["polynomials", "zeros", "complex"], fmt=lambda v: str(int(v)),
+               why=f"The conjugate {m(re)} − {im}i must also be a zero. With {k} real zero{'s' if k > 1 else ''}, the "
+                   f"degree is at least {deg}.")
+
+
+# --------------------------------------------------------------------------- Unit 2
+
+def xm_equations(rng, d):
+    """Exponential and logarithmic equations."""
+    b = rng.choice([2, 3, 5])
+    if d == "easy":
+        k, c = rng.randint(2, 4), nz(rng, -4, 4)
+        return num(rng, f"What value of x satisfies {b}^(x {sg(c)}) = {b ** k}?", k - c,
+                   [(k + c, "Subtract, do not add, when isolating x."), (k, "Account for the constant in the exponent."),
+                    (b ** k - c, "Write " + str(b ** k) + " as a power of " + str(b) + " first.")],
+                   sub="exponential_equations", tags=["exponential", "equations"],
+                   why=f"{b ** k} = {b}{sup(k)}, so x {sg(c)} = {k} and x = {m(k - c)}.")
+    if d == "medium":
+        k, c = rng.randint(1, 3), nz(rng, -6, 6)
+        return num(rng, f"What value of x satisfies log{''.join(chr(0x2080 + int(ch)) for ch in str(b))}(x {sg(c)}) = {k}?",
+                   b ** k - c,
+                   [(b * k - c, "A logarithm equation converts to a power, not a product."), (b ** k + c, "Subtract the constant after converting."),
+                    (k ** b - c, "The base of the logarithm is the base of the power.")],
+                   sub="logarithmic_equations", tags=["logarithms", "equations"],
+                   why=f"Rewrite in exponential form: x {sg(c)} = {b}{sup(k)} = {b ** k}, so x = {m(b ** k - c)}.")
+    base, x0, a, k = rng.choice([(2, 4, 2, 3), (2, 8, 4, 5), (2, 4, 3, 2), (2, 8, 6, 4), (2, 2, 1, 1), (2, 8, 7, 3),
+                                 (2, 16, 12, 6), (3, 9, 6, 3), (3, 3, 2, 1), (3, 9, 8, 2)])
+    lg = "log" + "".join(chr(0x2080 + int(ch)) for ch in str(base))
+    return num(rng, f"What value of x satisfies {lg}(x) + {lg}(x − {a}) = {k}?", x0,
+               [(a - x0, "A logarithm needs a positive input, so the negative root is rejected."),
+                (F(base ** k + a, 2), "The logs combine into a product, x(x − " + str(a) + "), not a sum."),
+                (base ** k, "Combine the logarithms before converting.")],
+               sub="logarithmic_equations", tags=["logarithms", "equations"],
+               why=f"{lg}(x(x − {a})) = {k} gives x² − {a}x − {base ** k} = 0, so x = {x0} or x = {m(a - x0)}. Only "
+                   f"x = {x0} makes both logarithms defined.")
+
+
+def xm_growth(rng, d):
+    """Exponential growth and decay models."""
+    if d == "easy":
+        a0, t, n = rng.choice([50, 100, 200, 300, 500]), rng.choice([2, 3, 4, 5, 10]), rng.randint(2, 4)
+        halving = rng.random() < 0.4
+        val = F(a0, 2 ** n) if halving else a0 * 2 ** n
+        return num(rng, f"A quantity starts at {a0} and {'halves' if halving else 'doubles'} every {t} hours. What is "
+                        f"its value after {t * n} hours?", val,
+                   [(F(a0, 2 * n) if halving else a0 * 2 * n, "The change compounds: apply it once per period, as a power of 2."),
+                    (F(a0, 2) if halving else a0 * 2, "More than one period has passed."),
+                    (F(a0, 2 ** (n + 1)) if halving else a0 * 2 ** (n + 1), "Count the periods: " + str(t * n) + " ÷ " + str(t) + ".")],
+                   sub="exponential_models", tags=["exponential", "models"],
+                   why=f"{t * n} hours is {n} periods, so the value is {a0}·{'(1/2)' if halving else '2'}{sup(n)} = {m(val)}.")
+    if d == "medium":
+        pct = rng.choice([2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25])
+        grow = rng.random() < 0.5
+        base = f"{(100 + pct) / 100:g}" if grow else f"{(100 - pct) / 100:g}"
+        a0 = rng.choice([40, 120, 250, 800, 1500])
+        right = f"It {'increases' if grow else 'decreases'} by {pct}% each year"
+        return text(rng, f"The value of an investment after t years is modeled by V(t) = {a0}({base})ᵗ. Which statement "
+                         f"describes how the value changes?", right,
+                    [(f"It {'decreases' if grow else 'increases'} by {pct}% each year", "A base above 1 means growth; a base below 1 means decay."),
+                     (f"It {'increases' if grow else 'decreases'} by {base}% each year", "Compare the base with 1: the difference is the rate."),
+                     (f"It {'increases' if grow else 'decreases'} by {a0} each year", "That is the initial value; an exponential model changes by a constant percentage.")],
+                    sub="exponential_models", tags=["exponential", "models", "percent"],
+                    why=f"The base {base} is 1 {'+' if grow else '−'} {pct / 100:g}, so the value changes by {pct}% per year.")
+    h, n = rng.choice([3, 5, 6, 8, 12, 20]), rng.randint(2, 5)
+    return num(rng, f"A sample decays according to A(t) = A₀(1/2)^(t/{h}), with t in days. After how many days is "
+                    f"1/{2 ** n} of the original sample left?", h * n,
+               [(h * 2 ** n, "The number of half-lives is the exponent, " + str(n) + ", not " + str(2 ** n) + "."), (h, "That is one half-life."),
+                (F(h, n), "Multiply the half-life by the number of half-lives.")],
+               sub="exponential_models", tags=["exponential", "models", "half-life"],
+               why=f"1/{2 ** n} = (1/2){sup(n)}, so t/{h} = {n} and t = {h * n} days.")
+
+
+def xm_semilog(rng, d):
+    """Semi-log plots and linearised exponential data."""
+    if d == "easy":
+        which = rng.choice(["semi", "linear", "ratio"])
+        prompt, right = {
+            "semi": ("When the logarithm of y is plotted against x, the points lie on a straight line. Which type of function models y in terms of x?", "Exponential"),
+            "linear": ("When y is plotted against x on ordinary axes, the points lie on a straight line. Which type of function models y in terms of x?", "Linear"),
+            "ratio": ("In a data set, y is multiplied by the same factor each time x increases by 1. On which kind of plot will the data appear linear?", "A semi-log plot, with a logarithmic scale for y")}[which]
+        opts = (["Exponential", "Linear", "Quadratic", "Logarithmic"] if which != "ratio" else
+                ["A semi-log plot, with a logarithmic scale for y", "An ordinary plot of y against x", "A plot of y against x²", "No plot can make such data linear"])
+        return text(rng, prompt, right, [(o, "Taking the logarithm of an exponential function gives a linear function of x.") for o in opts if o != right],
+                    sub="semi_log", tags=["exponential", "semi-log"],
+                    why="If y = a·bˣ then log y = log a + x·log b, which is linear in x. Exponential data therefore look "
+                        "linear on a semi-log plot.")
+    c, slope, k = rng.choice([(1, 0.5, 2), (2, 0.5, 2), (1, 1, 1), (2, 1, 2), (3, 0.5, 4), (1, 0.25, 4), (2, 2, 1), (0, 1, 2),
+                              (1, 0.5, 4), (3, 1, 1), (2, 0.25, 8), (0, 0.5, 6)])
+    line = f"log₁₀ y = {c} + {slope:g}x"
+    if d == "medium":
+        return num(rng, f"Data on a semi-log plot follow the line {line}. What is the value of y when x = 0?", 10 ** c,
+                   [(c if c > 1 else 5, "That is log₁₀ y; convert back to y." if c > 1 else "y = 10 raised to the power " + str(c) + "."),
+                    (10 ** (c + 1), "At x = 0 the slope term contributes nothing."), (10 ** (c + 2), "y = 10 raised to the power " + str(c) + "."),
+                    (20 * c if c > 1 else 2, "y = 10 raised to the power " + str(c) + ".")],
+                   sub="semi_log", tags=["exponential", "semi-log"],
+                   why=f"At x = 0, log₁₀ y = {c}, so y = 10{sup(c)} = {10 ** c}.")
+    factor = round(10 ** (slope * k))
+    return num(rng, f"Data on a semi-log plot follow the line {line}. By what factor is y multiplied when x increases "
+                    f"by {k}?", factor,
+               [(slope * k if slope * k != factor else 2, "That is the change in log₁₀ y; convert it to a factor."),
+                (factor * 10, "Only the slope term changes; the constant does not matter."),
+                (factor * 100, "The factor is 10 raised to the change in log₁₀ y."), (k, "Use the slope: log₁₀ y rises by slope × " + str(k) + ".")],
+               sub="semi_log", tags=["exponential", "semi-log"],
+               why=f"log₁₀ y increases by {slope:g} × {k} = {slope * k:g}, so y is multiplied by 10^{slope * k:g} = {factor}.")
+
+
+# --------------------------------------------------------------------------- Unit 3
+
+TAN = [(F(1, 6), "√3/3"), (F(1, 4), "1"), (F(1, 3), "√3"), (F(2, 3), "−√3"), (F(3, 4), "−1"), (F(5, 6), "−√3/3"),
+       (F(7, 6), "√3/3"), (F(5, 4), "1"), (F(4, 3), "√3"), (F(5, 3), "−√3"), (F(7, 4), "−1"), (F(11, 6), "−√3/3"), (1, "0"), (0, "0")]
+
+
+def ts_tangent(rng, d):
+    """The tangent function."""
+    b = rng.choice([2, 3, 4, 5, 6, F(1, 2), F(1, 3)])
+    arg = f"{b}x" if F(b).denominator == 1 else f"x/{F(b).denominator}"
+    if d == "easy":
+        return text(rng, f"What is the period of f(x) = tan({arg})?", pi(1 / F(b)),
+                    [(pi(2 / F(b)), "Tangent repeats every π, not every 2π."), (pi(F(b)), "Divide π by the coefficient of x."),
+                     (pi(1) if F(b) != 1 else pi(2), "The coefficient of x changes the period.")],
+                    sub="tangent_function", tags=["trig", "tangent"],
+                    why=f"tan x has period π, so tan({arg}) has period π ÷ {m(F(b))} = {pi(1 / F(b))}.")
+    if d == "medium":
+        return text(rng, f"What is the smallest positive value of x at which the graph of f(x) = tan({arg}) has a "
+                         f"vertical asymptote?", f"x = {pi(F(1, 2) / F(b))}",
+                    [(f"x = {pi(1 / F(b))}", "That is a zero of the function, where the graph crosses the x-axis."),
+                     (f"x = {pi(F(1, 2) * F(b))}", "Divide π/2 by the coefficient of x."),
+                     (f"x = {pi(F(1, 2))}" if F(b) != 1 else "x = π", "The coefficient of x shifts the asymptotes.")],
+                    sub="tangent_function", tags=["trig", "tangent", "asymptotes"],
+                    why=f"tan u is undefined when u = π/2. Setting {arg} = π/2 gives x = {pi(F(1, 2) / F(b))}.")
+    ang, val = rng.choice(TAN[:12])
+    others = [v for v in ("√3/3", "1", "√3", "−√3", "−1", "−√3/3", "0") if v != val]
+    neg = ("−" + val) if not val.startswith("−") else val[1:]
+    wrong = [neg] + [o for o in rng.sample(others, len(others)) if o != neg][:3]
+    return text(rng, f"What is the exact value of tan({pi(ang)})?", val,
+                [(w, "Use tan θ = sin θ / cos θ with the unit-circle values, and check the quadrant for the sign.") for w in wrong],
+                sub="tangent_function", tags=["trig", "tangent", "unit-circle"],
+                why=f"On the unit circle, tan({pi(ang)}) = sin/cos = {val}.")
+
+
+SIN_FACTORS = [("(sin x − 1)", 1, "sin x = 1 has 1 solution"), ("(sin x + 1)", 1, "sin x = −1 has 1 solution"),
+               ("(2 sin x − 1)", 2, "sin x = 1/2 has 2 solutions"), ("(2 sin x + 1)", 2, "sin x = −1/2 has 2 solutions"),
+               ("sin x", 2, "sin x = 0 has 2 solutions"), ("(sin x − 2)", 0, "sin x = 2 has no solution"),
+               ("(sin x + 3)", 0, "sin x = −3 has no solution"), ("(2 sin x − √3)", 2, "sin x = √3/2 has 2 solutions"),
+               ("(2 sin x + √2)", 2, "sin x = −√2/2 has 2 solutions")]
+
+
+def te_count(rng, d):
+    """Counting solutions of trigonometric equations on an interval."""
+    fmt = lambda v: str(int(v))
+    if d == "easy":
+        fn = rng.choice(["sin", "cos"])
+        c, n = rng.choice([("1/2", 2), ("−1/2", 2), ("1", 1), ("−1", 1), ("2", 0), ("√3/2", 2), ("−√2/2", 2), ("0", 2), ("3/2", 0), ("1/3", 2), ("−3/4", 2)])
+        return num(rng, f"How many solutions does {fn} x = {c} have on the interval 0 ≤ x < 2π?", n,
+                   [(n + 1, "Picture where the horizontal line y = " + c + " meets one full cycle of the graph."), (4 if n != 4 else 3, "One full cycle gives at most two solutions."),
+                    (1 if n != 1 else 2, "Check whether " + c + " is a maximum or minimum value, an in-between value, or out of range.")],
+                   sub="trig_equation_solutions", tags=["trig", "equations"], fmt=fmt,
+                   why=f"Values strictly between −1 and 1 are reached twice per cycle, ±1 once, and values outside "
+                       f"[−1, 1] never: {n} solution{'s' if n != 1 else ''}.")
+    if d == "medium":
+        k = rng.randint(2, 5)
+        fn = rng.choice(["sin", "cos"])
+        c, per = rng.choice([("1/2", 2), ("−1/2", 2), ("1", 1), ("−1", 1), ("√3/2", 2), ("0", 2)])
+        return num(rng, f"How many solutions does {fn}({k}x) = {c} have on the interval 0 ≤ x < 2π?", per * k,
+                   [(per, "The graph completes " + str(k) + " cycles on this interval."), (per * k * 2, "Count the solutions in one cycle, then multiply by the number of cycles."),
+                    (k, "Each cycle contributes " + str(per) + " solution" + ("s" if per > 1 else "") + ".")],
+                   sub="trig_equation_solutions", tags=["trig", "equations", "period"], fmt=fmt,
+                   why=f"{fn}({k}x) completes {k} cycles on [0, 2π), each with {per} solution{'s' if per > 1 else ''}: {per * k}.")
+    (f1, n1, w1), (f2, n2, w2) = rng.sample(SIN_FACTORS, 2)
+    total = n1 + n2
+    return num(rng, f"How many solutions does {f1}{f2} = 0 have on the interval 0 ≤ x < 2π?".replace(")sin x", ")·sin x"), total,
+               [(2, "Solve each factor separately and add the counts.") if total != 2 else (4, "Count the solutions of each factor."),
+                (total + 1, "Check each factor's value against the range of sine."), (max(total - 1, 0) if total - 1 != 2 else 5, "Count the solutions of each factor on one full cycle.")],
+               sub="trig_equation_solutions", tags=["trig", "equations", "factoring"], fmt=fmt,
+               why=f"Set each factor to zero: {w1}, and {w2}. Together that is {total}.")
+
+
+FAMILIES = table_of(
+    ("function_models", [_p.fc_transform, pm_model_select, pm_end_behavior]),
+    ("rational_asymptotes", [_p.rf_asymptote, _p.rf_end_behavior, _p.rf_domain_intercept]),
+    ("rational_zeros", [_p.rf_zeros, _p.rf_inequality, lim_vertical]),
+    ("function_composition_inverses", [_p.fc_compose, _p.fc_inverse, _p.fc_inverse_table]),
+    ("exp_log_models", [_p.fc_exp_log, xm_equations, xm_growth, xm_semilog]),
+    ("unit_circle_trig", [_p.tf_unit_circle, _p.tf_radians, _p.tf_triangle_laws]),
+    ("sinusoidal_functions", [_p.tf_sinusoid, _p.tf_model, ts_tangent]),
+    ("inverse_trig_equations", [_p.te_solve, _p.te_inverse, te_count]),
+    ("trig_identities", [_p.te_pythagorean, _p.te_identities, _p.te_sum]),
+)

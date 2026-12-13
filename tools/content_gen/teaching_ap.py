@@ -930,7 +930,63 @@ TEACHING_AP = {
          "Alternating series with terms decreasing to 0 converge.",
          "Absolute convergence: Σ |aₙ| converges. Conditional: Σ aₙ converges but Σ |aₙ| does not."],
         "Σ (−1)ⁿ/n converges (alternating series test) but only conditionally, since Σ 1/n diverges."),
+    # ---- Precalculus: topic-level skills -----------------------------------------
+    "function_models": card(
+        "Transformations & Function Models",
+        "A model is chosen by how the outputs change. Equal steps in x give constant differences for a linear function, "
+        "constant second differences for a quadratic, and constant ratios for an exponential.",
+        ["f(x − h) + k shifts the graph right h and up k; a·f(x) stretches it vertically.",
+         "Leading term decides end behavior: even degree, both ends the same way; odd degree, opposite ways.",
+         "A zero of even multiplicity touches the axis; odd multiplicity crosses.",
+         "Non-real zeros of real polynomials come in conjugate pairs."],
+        "Outputs 3, 6, 12, 24 at x = 0, 1, 2, 3 have a constant ratio of 2: exponential, f(x) = 3·2ˣ."),
+    "rational_zeros": card(
+        "Rational Functions: Zeros, Holes & Inequalities",
+        "Factor the numerator and denominator. Zeros of the numerator alone are x-intercepts, zeros of the denominator "
+        "alone are vertical asymptotes, and a factor common to both gives a hole.",
+        ["Cancel common factors first, but remember the excluded value.",
+         "To solve an inequality, mark the zeros and asymptotes on a number line and test each interval.",
+         "The sign can change only at a zero or an asymptote.",
+         "Near a vertical asymptote the outputs grow without bound, to ∞ or −∞."],
+        "f(x) = (x − 1)(x + 2)/((x − 1)(x − 3)): hole at x = 1, zero at x = −2, asymptote at x = 3."),
+    "exp_log_models": card(
+        "Exponential & Logarithmic Equations and Models",
+        "Exponential and logarithmic functions undo each other: bˣ = y means x = log_b y. Use that to move between the "
+        "two forms when solving.",
+        ["Same base on both sides: set the exponents equal.",
+         "log_b(M) + log_b(N) = log_b(MN); check that every log has a positive input.",
+         "In a·bᵗ, b = 1 + r gives growth at rate r; b = 1 − r gives decay.",
+         "Exponential data are linear on a semi-log plot, since log y = log a + t·log b."],
+        "log₂ x + log₂(x − 2) = 3: x(x − 2) = 8, so x = 4 (x = −2 is rejected)."),
+    "sinusoidal_functions": card(
+        "Sinusoidal & Tangent Functions",
+        "y = a·sin(b(x − h)) + k has amplitude |a|, period 2π/b, phase shift h and midline y = k. The same reading "
+        "applies to cosine.",
+        ["Amplitude = (max − min)/2; midline = (max + min)/2.",
+         "For a model, period = the time for one full cycle, so b = 2π/period.",
+         "tan(bx) has period π/b and vertical asymptotes where bx = π/2 + nπ.",
+         "tan θ = sin θ / cos θ."],
+        "A tide between 2 m and 8 m every 12 hours: amplitude 3, midline y = 5, b = 2π/12 = π/6."),
+    "inverse_trig_equations": card(
+        "Inverse Trig Functions & Trig Equations",
+        "Inverse trig functions return one angle from a restricted range: arcsin and arctan give angles in [−π/2, π/2], "
+        "arccos in [0, π]. A trig equation usually has more solutions than that.",
+        ["On [0, 2π), sin x = c and cos x = c each have two solutions when −1 < c < 1.",
+         "They have one solution when c = ±1 and none when |c| > 1.",
+         "sin(kx) = c has k times as many solutions on [0, 2π).",
+         "Factor first, then solve each factor separately."],
+        "2 sin x − 1 = 0 on [0, 2π): sin x = 1/2 at x = π/6 and x = 5π/6."),
 }
+
+for _old, (_new, _title, _keep) in {
+    "rational_functions": ("rational_asymptotes", "Rational Functions: Asymptotes & End Behavior", False),
+    "trig_equations_identities": ("trig_identities", "Trigonometric Identities", False),
+    "trig_functions": ("unit_circle_trig", "The Unit Circle, Radians & Triangles", True),   # the ACT keeps the original
+}.items():
+    _card = TEACHING_AP[_old] if _keep else TEACHING_AP.pop(_old)
+    _card = {**_card, "screens": [dict(s) for s in _card["screens"]]}
+    _card["title"] = _card["screens"][0]["title"] = _title
+    TEACHING_AP[_new] = _card
 
 # Cards written for the original one-skill-per-unit layout now teach the topic
 # they fit best.

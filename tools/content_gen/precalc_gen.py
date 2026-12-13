@@ -833,11 +833,10 @@ def pf_points(rng, d):
                 why=f"r = √({k * k} + {k * k}) = {k}√2, and the point lies in the quadrant where θ = {pi(ang)}.")
 
 
+# The other topic-level skills that use these families are assembled in
+# precalc_topics; trig_functions stays here because the ACT uses it too.
 FAMILIES = table_of(
     ("rates_of_change", [rc_average, rc_function_type, rc_concavity, rc_compare, rc_context]),
-    ("rational_functions", [rf_asymptote, rf_end_behavior, rf_zeros, rf_inequality, rf_domain_intercept]),
-    ("function_composition_inverses", [fc_compose, fc_inverse, fc_exp_log, fc_transform, fc_inverse_table]),
     ("trig_functions", [tf_unit_circle, tf_sinusoid, tf_model, tf_radians, tf_triangle_laws]),
-    ("trig_equations_identities", [te_solve, te_inverse, te_pythagorean, te_identities, te_sum]),
     ("polar_functions", [pp_convert, pf_rose, pf_value, pf_points]),
 )

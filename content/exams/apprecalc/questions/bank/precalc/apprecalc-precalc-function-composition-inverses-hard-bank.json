@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "inverses",
-    "prompt": "If f(x) = (4x + 1) / (x + 2), which is f⁻¹(x)?",
+    "prompt": "If f(x) = (3x + 7) / (x − 2), which is f⁻¹(x)?",
     "choices": [
       {
         "id": "A",
-        "text": "(2x + 1) / (x − 4)",
-        "rationale": "Check the sign when collecting the x terms."
-      },
-      {
-        "id": "B",
-        "text": "(−2x + 1) / (x − 4)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "(−2x + 1) / (x + 4)",
+        "text": "(2x + 7) / (x + 3)",
         "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
       },
       {
-        "id": "D",
-        "text": "(x + 2) / (4x + 1)",
+        "id": "B",
+        "text": "(−2x + 7) / (x − 3)",
+        "rationale": "Check the sign when collecting the x terms."
+      },
+      {
+        "id": "C",
+        "text": "(x − 2) / (3x + 7)",
         "rationale": "That is the reciprocal, not the inverse."
+      },
+      {
+        "id": "D",
+        "text": "(2x + 7) / (x − 3)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "From y(x + 2) = 4x + 1: x(y − 4) = 1 − (2)y, so x = (−2y + 1)/(y − 4).",
+    "correct_choice": "D",
+    "explanation": "From y(x − 2) = 3x + 7: x(y − 3) = 7 − (−2)y, so x = (2y + 7)/(y − 3).",
     "estimated_time_seconds": 80,
     "tags": [
       "inverse",
       "rational",
       "family:fc_inverse"
     ],
-    "answer_verification": "(−2x + 1) / (x − 4)"
+    "answer_verification": "(2x + 7) / (x − 3)"
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0002",
@@ -60,26 +60,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "Yes, because each input has exactly one output.",
-        "rationale": "That makes f a function; invertibility needs distinct outputs."
+        "text": "Yes, because each output comes from exactly one input.",
+        "rationale": "Check whether any output repeats."
       },
       {
         "id": "B",
-        "text": "No, because the outputs are not in increasing order.",
-        "rationale": "A function need not be increasing to be invertible."
-      },
-      {
-        "id": "C",
         "text": "No, because two different inputs have the same output.",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "No, because the outputs are not in increasing order.",
+        "rationale": "A function need not be increasing to be invertible."
+      },
+      {
         "id": "D",
-        "text": "Yes, because each output comes from exactly one input.",
-        "rationale": "Check whether any output repeats."
+        "text": "Yes, because each input has exactly one output.",
+        "rationale": "That makes f a function; invertibility needs distinct outputs."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "B",
     "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
     "estimated_time_seconds": 80,
     "tags": [
@@ -93,20 +93,20 @@
         "caption": "Selected values of f",
         "headers": [
           "x",
-          "−3",
+          "0",
+          "1",
+          "4",
           "5",
-          "6",
-          "7",
           "8"
         ],
         "rows": [
           [
             "f(x)",
-            "−3",
+            "2",
+            "8",
             "4",
-            "−3",
-            "−1",
-            "6"
+            "8",
+            "−5"
           ]
         ]
       }
@@ -124,42 +124,244 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "If f(x) = (6x + 6) / (x − 2), which is f⁻¹(x)?",
+    "subskill": "composition",
+    "prompt": "If f(x) = x² − 3 and g(x) = 2x − 5, which expression is f(g(x))?",
     "choices": [
       {
         "id": "A",
-        "text": "(2x + 6) / (x − 6)",
+        "text": "2x² − 11",
+        "rationale": "That is g(f(x))."
+      },
+      {
+        "id": "B",
+        "text": "2x² − 5x − 3",
+        "rationale": "Square the whole expression for g."
+      },
+      {
+        "id": "C",
+        "text": "4x² + 22",
+        "rationale": "Squaring a binomial produces a middle term."
+      },
+      {
+        "id": "D",
+        "text": "4x² − 20x + 22",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "f(g(x)) = (2x − 5)² − 3 = 4x² − 20x + 22.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "composition",
+      "family:fc_compose"
+    ],
+    "answer_verification": "4x² − 20x + 22"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0004",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "composition",
+    "prompt": "If f(x) = x² − 4 and g(x) = 3x − 5, which expression is f(g(x))?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9x² − 30x + 21",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "(2x + 6) / (x + 6)",
-        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
+        "text": "3x² − 17",
+        "rationale": "That is g(f(x))."
       },
       {
         "id": "C",
-        "text": "(x − 2) / (6x + 6)",
-        "rationale": "That is the reciprocal, not the inverse."
+        "text": "3x² − 5x − 4",
+        "rationale": "Square the whole expression for g."
       },
       {
         "id": "D",
-        "text": "(−2x + 6) / (x − 6)",
+        "text": "9x² + 21",
+        "rationale": "Squaring a binomial produces a middle term."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "f(g(x)) = (3x − 5)² − 4 = 9x² − 30x + 21.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "composition",
+      "family:fc_compose"
+    ],
+    "answer_verification": "9x² − 30x + 21"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0005",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverses",
+    "prompt": "If f(x) = (2x + 1) / (x − 5), which is f⁻¹(x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(5x + 1) / (x − 2)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "(x − 5) / (2x + 1)",
+        "rationale": "That is the reciprocal, not the inverse."
+      },
+      {
+        "id": "C",
+        "text": "(5x + 1) / (x + 2)",
+        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
+      },
+      {
+        "id": "D",
+        "text": "(−5x + 1) / (x − 2)",
         "rationale": "Check the sign when collecting the x terms."
       }
     ],
     "correct_choice": "A",
-    "explanation": "From y(x − 2) = 6x + 6: x(y − 6) = 6 − (−2)y, so x = (2y + 6)/(y − 6).",
+    "explanation": "From y(x − 5) = 2x + 1: x(y − 2) = 1 − (−5)y, so x = (5y + 1)/(y − 2).",
     "estimated_time_seconds": 80,
     "tags": [
       "inverse",
       "rational",
       "family:fc_inverse"
     ],
-    "answer_verification": "(2x + 6) / (x − 6)"
+    "answer_verification": "(5x + 1) / (x − 2)"
   },
   {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0004",
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0006",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverses",
+    "prompt": "If f(x) = (6x − 3) / (x + 1), which is f⁻¹(x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−x − 3) / (x − 6)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "(−x − 3) / (x + 6)",
+        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
+      },
+      {
+        "id": "C",
+        "text": "(x − 3) / (x − 6)",
+        "rationale": "Check the sign when collecting the x terms."
+      },
+      {
+        "id": "D",
+        "text": "(x + 1) / (6x − 3)",
+        "rationale": "That is the reciprocal, not the inverse."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "From y(x + 1) = 6x − 3: x(y − 6) = −3 − (1)y, so x = (−y − 3)/(y − 6).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inverse",
+      "rational",
+      "family:fc_inverse"
+    ],
+    "answer_verification": "(−x − 3) / (x − 6)"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0007",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverses",
+    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "No, because the outputs are not in increasing order.",
+        "rationale": "A function need not be increasing to be invertible."
+      },
+      {
+        "id": "B",
+        "text": "Yes, because each output comes from exactly one input.",
+        "rationale": "Check whether any output repeats."
+      },
+      {
+        "id": "C",
+        "text": "No, because two different inputs have the same output.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Yes, because each input has exactly one output.",
+        "rationale": "That makes f a function; invertibility needs distinct outputs."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inverse",
+      "one-to-one",
+      "family:fc_inverse_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "−3",
+          "−1",
+          "0",
+          "2",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "1",
+            "7",
+            "9",
+            "1",
+            "0"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "No, because two different inputs have the same output."
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0008",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -184,12 +386,490 @@
       },
       {
         "id": "C",
+        "text": "Yes, because each output comes from exactly one input.",
+        "rationale": "Check whether any output repeats."
+      },
+      {
+        "id": "D",
+        "text": "No, because two different inputs have the same output.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inverse",
+      "one-to-one",
+      "family:fc_inverse_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "−3",
+          "1",
+          "4",
+          "5",
+          "6"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "−2",
+            "4",
+            "−1",
+            "5",
+            "−1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "No, because two different inputs have the same output."
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0009",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverses",
+    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Yes, because each output comes from exactly one input.",
+        "rationale": "Check whether any output repeats."
+      },
+      {
+        "id": "B",
         "text": "No, because two different inputs have the same output.",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "Yes, because each input has exactly one output.",
+        "rationale": "That makes f a function; invertibility needs distinct outputs."
+      },
+      {
         "id": "D",
+        "text": "No, because the outputs are not in increasing order.",
+        "rationale": "A function need not be increasing to be invertible."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inverse",
+      "one-to-one",
+      "family:fc_inverse_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "3",
+          "5",
+          "7",
+          "8"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "5",
+            "10",
+            "1",
+            "5",
+            "−1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "No, because two different inputs have the same output."
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0010",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverses",
+    "prompt": "If f(x) = (4x − 7) / (x − 2), which is f⁻¹(x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−2x − 7) / (x − 4)",
+        "rationale": "Check the sign when collecting the x terms."
+      },
+      {
+        "id": "B",
+        "text": "(2x − 7) / (x + 4)",
+        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
+      },
+      {
+        "id": "C",
+        "text": "(x − 2) / (4x − 7)",
+        "rationale": "That is the reciprocal, not the inverse."
+      },
+      {
+        "id": "D",
+        "text": "(2x − 7) / (x − 4)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "From y(x − 2) = 4x − 7: x(y − 4) = −7 − (−2)y, so x = (2y − 7)/(y − 4).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inverse",
+      "rational",
+      "family:fc_inverse"
+    ],
+    "answer_verification": "(2x − 7) / (x − 4)"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0011",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverses",
+    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Yes, because each input has exactly one output.",
+        "rationale": "That makes f a function; invertibility needs distinct outputs."
+      },
+      {
+        "id": "B",
         "text": "Yes, because each output comes from exactly one input.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "No, because two different inputs have the same output.",
+        "rationale": "Check whether any output repeats."
+      },
+      {
+        "id": "D",
+        "text": "No, because the outputs are not in increasing order.",
+        "rationale": "A function need not be increasing to be invertible."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inverse",
+      "one-to-one",
+      "family:fc_inverse_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "−1",
+          "2",
+          "4",
+          "5",
+          "6"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "2",
+            "−5",
+            "7",
+            "11",
+            "−2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Yes, because each output comes from exactly one input."
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0012",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "composition",
+    "prompt": "If f(x) = x² + 1 and g(x) = 4x − 1, which expression is f(g(x))?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4x² − x + 1",
+        "rationale": "Square the whole expression for g."
+      },
+      {
+        "id": "B",
+        "text": "16x² − 8x + 2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "16x² + 2",
+        "rationale": "Squaring a binomial produces a middle term."
+      },
+      {
+        "id": "D",
+        "text": "4x² + 3",
+        "rationale": "That is g(f(x))."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "f(g(x)) = (4x − 1)² + 1 = 16x² − 8x + 2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "composition",
+      "family:fc_compose"
+    ],
+    "answer_verification": "16x² − 8x + 2"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0013",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverses",
+    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Yes, because each output comes from exactly one input.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Yes, because each input has exactly one output.",
+        "rationale": "That makes f a function; invertibility needs distinct outputs."
+      },
+      {
+        "id": "C",
+        "text": "No, because two different inputs have the same output.",
+        "rationale": "Check whether any output repeats."
+      },
+      {
+        "id": "D",
+        "text": "No, because the outputs are not in increasing order.",
+        "rationale": "A function need not be increasing to be invertible."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inverse",
+      "one-to-one",
+      "family:fc_inverse_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "−2",
+          "0",
+          "5",
+          "6",
+          "7"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "1",
+            "8",
+            "−5",
+            "6",
+            "3"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Yes, because each output comes from exactly one input."
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0014",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverses",
+    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Yes, because each output comes from exactly one input.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "No, because two different inputs have the same output.",
+        "rationale": "Check whether any output repeats."
+      },
+      {
+        "id": "C",
+        "text": "Yes, because each input has exactly one output.",
+        "rationale": "That makes f a function; invertibility needs distinct outputs."
+      },
+      {
+        "id": "D",
+        "text": "No, because the outputs are not in increasing order.",
+        "rationale": "A function need not be increasing to be invertible."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inverse",
+      "one-to-one",
+      "family:fc_inverse_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "−3",
+          "−2",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "5",
+            "6",
+            "10",
+            "−4",
+            "−3"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Yes, because each output comes from exactly one input."
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0015",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "composition",
+    "prompt": "If f(x) = x² + 2 and g(x) = 4x + 1, which expression is f(g(x))?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "16x² + 3",
+        "rationale": "Squaring a binomial produces a middle term."
+      },
+      {
+        "id": "B",
+        "text": "4x² + 9",
+        "rationale": "That is g(f(x))."
+      },
+      {
+        "id": "C",
+        "text": "16x² + 8x + 3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4x² + x + 2",
+        "rationale": "Square the whole expression for g."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "f(g(x)) = (4x + 1)² + 2 = 16x² + 8x + 3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "composition",
+      "family:fc_compose"
+    ],
+    "answer_verification": "16x² + 8x + 3"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0016",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverses",
+    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "No, because the outputs are not in increasing order.",
+        "rationale": "A function need not be increasing to be invertible."
+      },
+      {
+        "id": "B",
+        "text": "Yes, because each input has exactly one output.",
+        "rationale": "That makes f a function; invertibility needs distinct outputs."
+      },
+      {
+        "id": "C",
+        "text": "Yes, because each output comes from exactly one input.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "No, because two different inputs have the same output.",
         "rationale": "Check whether any output repeats."
       }
     ],
@@ -208,635 +888,24 @@
         "headers": [
           "x",
           "−4",
-          "−3",
           "−1",
-          "3",
-          "7"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "7",
-            "10",
-            "2",
-            "7",
-            "5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "No, because two different inputs have the same output."
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0005",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "No, because two different inputs have the same output.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Yes, because each input has exactly one output.",
-        "rationale": "That makes f a function; invertibility needs distinct outputs."
-      },
-      {
-        "id": "C",
-        "text": "No, because the outputs are not in increasing order.",
-        "rationale": "A function need not be increasing to be invertible."
-      },
-      {
-        "id": "D",
-        "text": "Yes, because each output comes from exactly one input.",
-        "rationale": "Check whether any output repeats."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "one-to-one",
-      "family:fc_inverse_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "−3",
-          "1",
-          "2",
-          "3",
-          "5"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "8",
-            "−4",
-            "7",
-            "8",
-            "3"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "No, because two different inputs have the same output."
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0006",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "No, because two different inputs have the same output.",
-        "rationale": "Check whether any output repeats."
-      },
-      {
-        "id": "B",
-        "text": "Yes, because each output comes from exactly one input.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Yes, because each input has exactly one output.",
-        "rationale": "That makes f a function; invertibility needs distinct outputs."
-      },
-      {
-        "id": "D",
-        "text": "No, because the outputs are not in increasing order.",
-        "rationale": "A function need not be increasing to be invertible."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "one-to-one",
-      "family:fc_inverse_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "−2",
-          "−1",
-          "2",
           "4",
+          "6",
           "7"
         ],
         "rows": [
           [
             "f(x)",
-            "4",
-            "0",
             "6",
-            "5",
-            "11"
+            "−2",
+            "3",
+            "11",
+            "−4"
           ]
         ]
       }
     },
     "answer_verification": "Yes, because each output comes from exactly one input."
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0007",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (8, −2) is on the graph of f. Which point must be on the graph of g(x) = f(4x) − 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(32, −6)",
-        "rationale": "Multiplying the input by b compresses the graph horizontally by a factor of b."
-      },
-      {
-        "id": "B",
-        "text": "(8, −12)",
-        "rationale": "The factor is inside the function, so it affects x."
-      },
-      {
-        "id": "C",
-        "text": "(2, 2)",
-        "rationale": "Adding k outside shifts the graph up by k."
-      },
-      {
-        "id": "D",
-        "text": "(2, −6)",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "g(2) = f(4·2) − 4 = f(8) − 4 = −6.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "transformations",
-      "dilation",
-      "family:fc_transform"
-    ],
-    "answer_verification": "(2, −6)"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0008",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "exponential_log_inverses",
-    "prompt": "The function f(x) = log₂(x + 5) + 1 has a vertical asymptote at x = −5. Which must be true of its inverse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Its graph has no asymptotes.",
-        "rationale": "The inverse is an exponential function, which has a horizontal asymptote."
-      },
-      {
-        "id": "B",
-        "text": "Its graph has a vertical asymptote at x = −5.",
-        "rationale": "Inverses swap the roles of x and y."
-      },
-      {
-        "id": "C",
-        "text": "Its graph has a horizontal asymptote at y = 1.",
-        "rationale": "The asymptote x = h becomes y = h."
-      },
-      {
-        "id": "D",
-        "text": "Its graph has a horizontal asymptote at y = −5.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Reflecting across y = x swaps coordinates, so a vertical asymptote x = h becomes a horizontal asymptote y = h.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "asymptote",
-      "family:fc_exp_log"
-    ],
-    "answer_verification": "Its graph has a horizontal asymptote at y = −5."
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0009",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (−9, −3) is on the graph of f. Which point must be on the graph of g(x) = f(3x) − 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−3, −2)",
-        "rationale": "Adding k outside shifts the graph up by k."
-      },
-      {
-        "id": "B",
-        "text": "(−9, −10)",
-        "rationale": "The factor is inside the function, so it affects x."
-      },
-      {
-        "id": "C",
-        "text": "(−3, −4)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "(−27, −4)",
-        "rationale": "Multiplying the input by b compresses the graph horizontally by a factor of b."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "g(−3) = f(3·−3) − 1 = f(−9) − 1 = −4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "transformations",
-      "dilation",
-      "family:fc_transform"
-    ],
-    "answer_verification": "(−3, −4)"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0010",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (−20, 3) is on the graph of f. Which point must be on the graph of g(x) = f(4x) + 5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−5, 8)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(−20, 17)",
-        "rationale": "The factor is inside the function, so it affects x."
-      },
-      {
-        "id": "C",
-        "text": "(−5, −2)",
-        "rationale": "Adding k outside shifts the graph up by k."
-      },
-      {
-        "id": "D",
-        "text": "(−80, 8)",
-        "rationale": "Multiplying the input by b compresses the graph horizontally by a factor of b."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "g(−5) = f(4·−5) + 5 = f(−20) + 5 = 8.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "transformations",
-      "dilation",
-      "family:fc_transform"
-    ],
-    "answer_verification": "(−5, 8)"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0011",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (−15, −5) is on the graph of f. Which point must be on the graph of g(x) = f(3x) + 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−5, −4)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(−5, −6)",
-        "rationale": "Adding k outside shifts the graph up by k."
-      },
-      {
-        "id": "C",
-        "text": "(−15, −14)",
-        "rationale": "The factor is inside the function, so it affects x."
-      },
-      {
-        "id": "D",
-        "text": "(−45, −4)",
-        "rationale": "Multiplying the input by b compresses the graph horizontally by a factor of b."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "g(−5) = f(3·−5) + 1 = f(−15) + 1 = −4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "transformations",
-      "dilation",
-      "family:fc_transform"
-    ],
-    "answer_verification": "(−5, −4)"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0012",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "composition",
-    "prompt": "If f(x) = x² − 1 and g(x) = 2x + 4, which expression is f(g(x))?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4x² + 16x + 15",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "4x² + 15",
-        "rationale": "Squaring a binomial produces a middle term."
-      },
-      {
-        "id": "C",
-        "text": "2x² + 2",
-        "rationale": "That is g(f(x))."
-      },
-      {
-        "id": "D",
-        "text": "2x² + 4x − 1",
-        "rationale": "Square the whole expression for g."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f(g(x)) = (2x + 4)² − 1 = 4x² + 16x + 15.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "composition",
-      "family:fc_compose"
-    ],
-    "answer_verification": "4x² + 16x + 15"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0013",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (−2, 4) is on the graph of f. Which point must be on the graph of g(x) = f(2x) − 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−4, 0)",
-        "rationale": "Multiplying the input by b compresses the graph horizontally by a factor of b."
-      },
-      {
-        "id": "B",
-        "text": "(−1, 0)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "(−1, 8)",
-        "rationale": "Adding k outside shifts the graph up by k."
-      },
-      {
-        "id": "D",
-        "text": "(−2, 4)",
-        "rationale": "The factor is inside the function, so it affects x."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "g(−1) = f(2·−1) − 4 = f(−2) − 4 = 0.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "transformations",
-      "dilation",
-      "family:fc_transform"
-    ],
-    "answer_verification": "(−1, 0)"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0014",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "exponential_log_inverses",
-    "prompt": "The function f(x) = log₂(x − 2) + 1 has a vertical asymptote at x = 2. Which must be true of its inverse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Its graph has a horizontal asymptote at y = 1.",
-        "rationale": "The asymptote x = h becomes y = h."
-      },
-      {
-        "id": "B",
-        "text": "Its graph has no asymptotes.",
-        "rationale": "The inverse is an exponential function, which has a horizontal asymptote."
-      },
-      {
-        "id": "C",
-        "text": "Its graph has a horizontal asymptote at y = 2.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Its graph has a vertical asymptote at x = 2.",
-        "rationale": "Inverses swap the roles of x and y."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Reflecting across y = x swaps coordinates, so a vertical asymptote x = h becomes a horizontal asymptote y = h.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "asymptote",
-      "family:fc_exp_log"
-    ],
-    "answer_verification": "Its graph has a horizontal asymptote at y = 2."
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0015",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Yes, because each output comes from exactly one input.",
-        "rationale": "Check whether any output repeats."
-      },
-      {
-        "id": "B",
-        "text": "No, because two different inputs have the same output.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Yes, because each input has exactly one output.",
-        "rationale": "That makes f a function; invertibility needs distinct outputs."
-      },
-      {
-        "id": "D",
-        "text": "No, because the outputs are not in increasing order.",
-        "rationale": "A function need not be increasing to be invertible."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "one-to-one",
-      "family:fc_inverse_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "−2",
-          "−1",
-          "2",
-          "3",
-          "8"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "−1",
-            "2",
-            "−1",
-            "8",
-            "11"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "No, because two different inputs have the same output."
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0016",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "If f(x) = (6x − 2) / (x − 5), which is f⁻¹(x)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(x − 5) / (6x − 2)",
-        "rationale": "That is the reciprocal, not the inverse."
-      },
-      {
-        "id": "B",
-        "text": "(5x − 2) / (x − 6)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "(−5x − 2) / (x − 6)",
-        "rationale": "Check the sign when collecting the x terms."
-      },
-      {
-        "id": "D",
-        "text": "(5x − 2) / (x + 6)",
-        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "From y(x − 5) = 6x − 2: x(y − 6) = −2 − (−5)y, so x = (5y − 2)/(y − 6).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "rational",
-      "family:fc_inverse"
-    ],
-    "answer_verification": "(5x − 2) / (x − 6)"
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0017",
@@ -849,39 +918,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (9, −4) is on the graph of f. Which point must be on the graph of g(x) = f(3x) + 3?",
+    "subskill": "composition",
+    "prompt": "If f(x) = x² − 2 and g(x) = 2x − 3, which expression is f(g(x))?",
     "choices": [
       {
         "id": "A",
-        "text": "(3, −1)",
+        "text": "4x² − 12x + 7",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "(27, −1)",
-        "rationale": "Multiplying the input by b compresses the graph horizontally by a factor of b."
+        "text": "2x² − 3x − 2",
+        "rationale": "Square the whole expression for g."
       },
       {
         "id": "C",
-        "text": "(9, −9)",
-        "rationale": "The factor is inside the function, so it affects x."
+        "text": "2x² − 7",
+        "rationale": "That is g(f(x))."
       },
       {
         "id": "D",
-        "text": "(3, −7)",
-        "rationale": "Adding k outside shifts the graph up by k."
+        "text": "4x² + 7",
+        "rationale": "Squaring a binomial produces a middle term."
       }
     ],
     "correct_choice": "A",
-    "explanation": "g(3) = f(3·3) + 3 = f(9) + 3 = −1.",
+    "explanation": "f(g(x)) = (2x − 3)² − 2 = 4x² − 12x + 7.",
     "estimated_time_seconds": 80,
     "tags": [
-      "transformations",
-      "dilation",
-      "family:fc_transform"
+      "composition",
+      "family:fc_compose"
     ],
-    "answer_verification": "(3, −1)"
+    "answer_verification": "4x² − 12x + 7"
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0018",
@@ -895,38 +963,62 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "inverses",
-    "prompt": "If f(x) = (4x + 7) / (x + 2), which is f⁻¹(x)?",
+    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
     "choices": [
       {
         "id": "A",
-        "text": "(x + 2) / (4x + 7)",
-        "rationale": "That is the reciprocal, not the inverse."
+        "text": "Yes, because each input has exactly one output.",
+        "rationale": "That makes f a function; invertibility needs distinct outputs."
       },
       {
         "id": "B",
-        "text": "(−2x + 7) / (x + 4)",
-        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
-      },
-      {
-        "id": "C",
-        "text": "(−2x + 7) / (x − 4)",
+        "text": "Yes, because each output comes from exactly one input.",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "No, because the outputs are not in increasing order.",
+        "rationale": "A function need not be increasing to be invertible."
+      },
+      {
         "id": "D",
-        "text": "(2x + 7) / (x − 4)",
-        "rationale": "Check the sign when collecting the x terms."
+        "text": "No, because two different inputs have the same output.",
+        "rationale": "Check whether any output repeats."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "From y(x + 2) = 4x + 7: x(y − 4) = 7 − (2)y, so x = (−2y + 7)/(y − 4).",
+    "correct_choice": "B",
+    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
     "estimated_time_seconds": 80,
     "tags": [
       "inverse",
-      "rational",
-      "family:fc_inverse"
+      "one-to-one",
+      "family:fc_inverse_table"
     ],
-    "answer_verification": "(−2x + 7) / (x − 4)"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "−4",
+          "−2",
+          "0",
+          "1",
+          "2"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "8",
+            "11",
+            "6",
+            "4",
+            "5"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Yes, because each output comes from exactly one input."
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0019",
@@ -940,37 +1032,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "composition",
-    "prompt": "If f(x) = x² − 2 and g(x) = 4x − 2, which expression is f(g(x))?",
+    "prompt": "If f(x) = x² + 4 and g(x) = 2x + 5, which expression is f(g(x))?",
     "choices": [
       {
         "id": "A",
-        "text": "4x² − 2x − 2",
-        "rationale": "Square the whole expression for g."
-      },
-      {
-        "id": "B",
-        "text": "4x² − 10",
+        "text": "2x² + 13",
         "rationale": "That is g(f(x))."
       },
       {
-        "id": "C",
-        "text": "16x² + 2",
+        "id": "B",
+        "text": "4x² + 29",
         "rationale": "Squaring a binomial produces a middle term."
       },
       {
+        "id": "C",
+        "text": "2x² + 5x + 4",
+        "rationale": "Square the whole expression for g."
+      },
+      {
         "id": "D",
-        "text": "16x² − 16x + 2",
+        "text": "4x² + 20x + 29",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "f(g(x)) = (4x − 2)² − 2 = 16x² − 16x + 2.",
+    "explanation": "f(g(x)) = (2x + 5)² + 4 = 4x² + 20x + 29.",
     "estimated_time_seconds": 80,
     "tags": [
       "composition",
       "family:fc_compose"
     ],
-    "answer_verification": "16x² − 16x + 2"
+    "answer_verification": "4x² + 20x + 29"
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0020",
@@ -983,39 +1075,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (3, −1) is on the graph of f. Which point must be on the graph of g(x) = f(3x) − 2?",
+    "subskill": "inverses",
+    "prompt": "If f(x) = (4x − 5) / (x − 1), which is f⁻¹(x)?",
     "choices": [
       {
         "id": "A",
-        "text": "(1, −3)",
-        "rationale": "Correct."
+        "text": "(−x − 5) / (x − 4)",
+        "rationale": "Check the sign when collecting the x terms."
       },
       {
         "id": "B",
-        "text": "(9, −3)",
-        "rationale": "Multiplying the input by b compresses the graph horizontally by a factor of b."
+        "text": "(x − 5) / (x − 4)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "(3, −5)",
-        "rationale": "The factor is inside the function, so it affects x."
+        "text": "(x − 1) / (4x − 5)",
+        "rationale": "That is the reciprocal, not the inverse."
       },
       {
         "id": "D",
-        "text": "(1, 1)",
-        "rationale": "Adding k outside shifts the graph up by k."
+        "text": "(x − 5) / (x + 4)",
+        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "g(1) = f(3·1) − 2 = f(3) − 2 = −3.",
+    "correct_choice": "B",
+    "explanation": "From y(x − 1) = 4x − 5: x(y − 4) = −5 − (−1)y, so x = (y − 5)/(y − 4).",
     "estimated_time_seconds": 80,
     "tags": [
-      "transformations",
-      "dilation",
-      "family:fc_transform"
+      "inverse",
+      "rational",
+      "family:fc_inverse"
     ],
-    "answer_verification": "(1, −3)"
+    "answer_verification": "(x − 5) / (x − 4)"
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0021",
@@ -1028,39 +1120,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (−4, −5) is on the graph of f. Which point must be on the graph of g(x) = f(4x) + 4?",
+    "subskill": "inverses",
+    "prompt": "If f(x) = (6x − 6) / (x + 5), which is f⁻¹(x)?",
     "choices": [
       {
         "id": "A",
-        "text": "(−1, −1)",
-        "rationale": "Correct."
+        "text": "(x + 5) / (6x − 6)",
+        "rationale": "That is the reciprocal, not the inverse."
       },
       {
         "id": "B",
-        "text": "(−16, −1)",
-        "rationale": "Multiplying the input by b compresses the graph horizontally by a factor of b."
+        "text": "(−5x − 6) / (x + 6)",
+        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
       },
       {
         "id": "C",
-        "text": "(−1, −9)",
-        "rationale": "Adding k outside shifts the graph up by k."
+        "text": "(5x − 6) / (x − 6)",
+        "rationale": "Check the sign when collecting the x terms."
       },
       {
         "id": "D",
-        "text": "(−4, −16)",
-        "rationale": "The factor is inside the function, so it affects x."
+        "text": "(−5x − 6) / (x − 6)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "g(−1) = f(4·−1) + 4 = f(−4) + 4 = −1.",
+    "correct_choice": "D",
+    "explanation": "From y(x + 5) = 6x − 6: x(y − 6) = −6 − (5)y, so x = (−5y − 6)/(y − 6).",
     "estimated_time_seconds": 80,
     "tags": [
-      "transformations",
-      "dilation",
-      "family:fc_transform"
+      "inverse",
+      "rational",
+      "family:fc_inverse"
     ],
-    "answer_verification": "(−1, −1)"
+    "answer_verification": "(−5x − 6) / (x − 6)"
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0022",
@@ -1073,39 +1165,63 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (3, 3) is on the graph of f. Which point must be on the graph of g(x) = f(3x) − 3?",
+    "subskill": "inverses",
+    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
     "choices": [
       {
         "id": "A",
-        "text": "(1, 6)",
-        "rationale": "Adding k outside shifts the graph up by k."
+        "text": "Yes, because each output comes from exactly one input.",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "(9, 0)",
-        "rationale": "Multiplying the input by b compresses the graph horizontally by a factor of b."
+        "text": "No, because the outputs are not in increasing order.",
+        "rationale": "A function need not be increasing to be invertible."
       },
       {
         "id": "C",
-        "text": "(3, 6)",
-        "rationale": "The factor is inside the function, so it affects x."
+        "text": "No, because two different inputs have the same output.",
+        "rationale": "Check whether any output repeats."
       },
       {
         "id": "D",
-        "text": "(1, 0)",
-        "rationale": "Correct."
+        "text": "Yes, because each input has exactly one output.",
+        "rationale": "That makes f a function; invertibility needs distinct outputs."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "g(1) = f(3·1) − 3 = f(3) − 3 = 0.",
+    "correct_choice": "A",
+    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
     "estimated_time_seconds": 80,
     "tags": [
-      "transformations",
-      "dilation",
-      "family:fc_transform"
+      "inverse",
+      "one-to-one",
+      "family:fc_inverse_table"
     ],
-    "answer_verification": "(1, 0)"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "−4",
+          "−3",
+          "1",
+          "7",
+          "8"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "8",
+            "7",
+            "−2",
+            "3",
+            "−4"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Yes, because each output comes from exactly one input."
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0023",
@@ -1118,39 +1234,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "exponential_log_inverses",
-    "prompt": "The function f(x) = log₂(x − 5) + 3 has a vertical asymptote at x = 5. Which must be true of its inverse?",
+    "subskill": "inverses",
+    "prompt": "If f(x) = (6x − 7) / (x − 2), which is f⁻¹(x)?",
     "choices": [
       {
         "id": "A",
-        "text": "Its graph has a horizontal asymptote at y = 3.",
-        "rationale": "The asymptote x = h becomes y = h."
+        "text": "(−2x − 7) / (x − 6)",
+        "rationale": "Check the sign when collecting the x terms."
       },
       {
         "id": "B",
-        "text": "Its graph has no asymptotes.",
-        "rationale": "The inverse is an exponential function, which has a horizontal asymptote."
+        "text": "(x − 2) / (6x − 7)",
+        "rationale": "That is the reciprocal, not the inverse."
       },
       {
         "id": "C",
-        "text": "Its graph has a horizontal asymptote at y = 5.",
-        "rationale": "Correct."
+        "text": "(2x − 7) / (x + 6)",
+        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
       },
       {
         "id": "D",
-        "text": "Its graph has a vertical asymptote at x = 5.",
-        "rationale": "Inverses swap the roles of x and y."
+        "text": "(2x − 7) / (x − 6)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Reflecting across y = x swaps coordinates, so a vertical asymptote x = h becomes a horizontal asymptote y = h.",
+    "correct_choice": "D",
+    "explanation": "From y(x − 2) = 6x − 7: x(y − 6) = −7 − (−2)y, so x = (2y − 7)/(y − 6).",
     "estimated_time_seconds": 80,
     "tags": [
       "inverse",
-      "asymptote",
-      "family:fc_exp_log"
+      "rational",
+      "family:fc_inverse"
     ],
-    "answer_verification": "Its graph has a horizontal asymptote at y = 5."
+    "answer_verification": "(2x − 7) / (x − 6)"
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0024",
@@ -1164,374 +1280,12 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "composition",
-    "prompt": "If f(x) = x² + 2 and g(x) = 4x − 1, which expression is f(g(x))?",
+    "prompt": "If f(x) = x² + 3 and g(x) = 3x − 3, which expression is f(g(x))?",
     "choices": [
       {
         "id": "A",
-        "text": "16x² + 3",
-        "rationale": "Squaring a binomial produces a middle term."
-      },
-      {
-        "id": "B",
-        "text": "4x² − x + 2",
+        "text": "3x² − 3x + 3",
         "rationale": "Square the whole expression for g."
-      },
-      {
-        "id": "C",
-        "text": "16x² − 8x + 3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "4x² + 7",
-        "rationale": "That is g(f(x))."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "f(g(x)) = (4x − 1)² + 2 = 16x² − 8x + 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "composition",
-      "family:fc_compose"
-    ],
-    "answer_verification": "16x² − 8x + 3"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0025",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Yes, because each input has exactly one output.",
-        "rationale": "That makes f a function; invertibility needs distinct outputs."
-      },
-      {
-        "id": "B",
-        "text": "No, because two different inputs have the same output.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "No, because the outputs are not in increasing order.",
-        "rationale": "A function need not be increasing to be invertible."
-      },
-      {
-        "id": "D",
-        "text": "Yes, because each output comes from exactly one input.",
-        "rationale": "Check whether any output repeats."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "one-to-one",
-      "family:fc_inverse_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "−3",
-          "−2",
-          "0",
-          "1",
-          "2"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "0",
-            "3",
-            "−3",
-            "0",
-            "−5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "No, because two different inputs have the same output."
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0026",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (4, 4) is on the graph of f. Which point must be on the graph of g(x) = f(2x) − 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(2, 6)",
-        "rationale": "Adding k outside shifts the graph up by k."
-      },
-      {
-        "id": "B",
-        "text": "(2, 2)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "(8, 2)",
-        "rationale": "Multiplying the input by b compresses the graph horizontally by a factor of b."
-      },
-      {
-        "id": "D",
-        "text": "(4, 6)",
-        "rationale": "The factor is inside the function, so it affects x."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "g(2) = f(2·2) − 2 = f(4) − 2 = 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "transformations",
-      "dilation",
-      "family:fc_transform"
-    ],
-    "answer_verification": "(2, 2)"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0027",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "If f(x) = (3x + 4) / (x − 4), which is f⁻¹(x)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(4x + 4) / (x − 3)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(x − 4) / (3x + 4)",
-        "rationale": "That is the reciprocal, not the inverse."
-      },
-      {
-        "id": "C",
-        "text": "(4x + 4) / (x + 3)",
-        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
-      },
-      {
-        "id": "D",
-        "text": "(−4x + 4) / (x − 3)",
-        "rationale": "Check the sign when collecting the x terms."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "From y(x − 4) = 3x + 4: x(y − 3) = 4 − (−4)y, so x = (4y + 4)/(y − 3).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "rational",
-      "family:fc_inverse"
-    ],
-    "answer_verification": "(4x + 4) / (x − 3)"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0028",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (−6, −3) is on the graph of f. Which point must be on the graph of g(x) = f(2x) − 5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−3, −8)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(−6, −11)",
-        "rationale": "The factor is inside the function, so it affects x."
-      },
-      {
-        "id": "C",
-        "text": "(−12, −8)",
-        "rationale": "Multiplying the input by b compresses the graph horizontally by a factor of b."
-      },
-      {
-        "id": "D",
-        "text": "(−3, 2)",
-        "rationale": "Adding k outside shifts the graph up by k."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "g(−3) = f(2·−3) − 5 = f(−6) − 5 = −8.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "transformations",
-      "dilation",
-      "family:fc_transform"
-    ],
-    "answer_verification": "(−3, −8)"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0029",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "No, because two different inputs have the same output.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "No, because the outputs are not in increasing order.",
-        "rationale": "A function need not be increasing to be invertible."
-      },
-      {
-        "id": "C",
-        "text": "Yes, because each input has exactly one output.",
-        "rationale": "That makes f a function; invertibility needs distinct outputs."
-      },
-      {
-        "id": "D",
-        "text": "Yes, because each output comes from exactly one input.",
-        "rationale": "Check whether any output repeats."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "one-to-one",
-      "family:fc_inverse_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "−1",
-          "2",
-          "5",
-          "6",
-          "8"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "0",
-            "5",
-            "7",
-            "−3",
-            "5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "No, because two different inputs have the same output."
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0030",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "If f(x) = (6x − 6) / (x − 3), which is f⁻¹(x)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(x − 3) / (6x − 6)",
-        "rationale": "That is the reciprocal, not the inverse."
-      },
-      {
-        "id": "B",
-        "text": "(−3x − 6) / (x − 6)",
-        "rationale": "Check the sign when collecting the x terms."
-      },
-      {
-        "id": "C",
-        "text": "(3x − 6) / (x + 6)",
-        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
-      },
-      {
-        "id": "D",
-        "text": "(3x − 6) / (x − 6)",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "From y(x − 3) = 6x − 6: x(y − 6) = −6 − (−3)y, so x = (3y − 6)/(y − 6).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "rational",
-      "family:fc_inverse"
-    ],
-    "answer_verification": "(3x − 6) / (x − 6)"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0031",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "composition",
-    "prompt": "If f(x) = x² + 3 and g(x) = 3x + 3, which expression is f(g(x))?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9x² + 18x + 12",
-        "rationale": "Correct."
       },
       {
         "id": "B",
@@ -1540,473 +1294,22 @@
       },
       {
         "id": "C",
-        "text": "3x² + 3x + 3",
-        "rationale": "Square the whole expression for g."
+        "text": "3x² + 6",
+        "rationale": "That is g(f(x))."
       },
       {
         "id": "D",
-        "text": "3x² + 12",
-        "rationale": "That is g(f(x))."
+        "text": "9x² − 18x + 12",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f(g(x)) = (3x + 3)² + 3 = 9x² + 18x + 12.",
+    "correct_choice": "D",
+    "explanation": "f(g(x)) = (3x − 3)² + 3 = 9x² − 18x + 12.",
     "estimated_time_seconds": 80,
     "tags": [
       "composition",
       "family:fc_compose"
     ],
-    "answer_verification": "9x² + 18x + 12"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0032",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "composition",
-    "prompt": "If f(x) = x² − 3 and g(x) = 3x − 5, which expression is f(g(x))?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9x² + 22",
-        "rationale": "Squaring a binomial produces a middle term."
-      },
-      {
-        "id": "B",
-        "text": "9x² − 30x + 22",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "3x² − 5x − 3",
-        "rationale": "Square the whole expression for g."
-      },
-      {
-        "id": "D",
-        "text": "3x² − 14",
-        "rationale": "That is g(f(x))."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "f(g(x)) = (3x − 5)² − 3 = 9x² − 30x + 22.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "composition",
-      "family:fc_compose"
-    ],
-    "answer_verification": "9x² − 30x + 22"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0033",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (−9, −4) is on the graph of f. Which point must be on the graph of g(x) = f(3x) − 5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−9, −17)",
-        "rationale": "The factor is inside the function, so it affects x."
-      },
-      {
-        "id": "B",
-        "text": "(−3, −9)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "(−3, 1)",
-        "rationale": "Adding k outside shifts the graph up by k."
-      },
-      {
-        "id": "D",
-        "text": "(−27, −9)",
-        "rationale": "Multiplying the input by b compresses the graph horizontally by a factor of b."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "g(−3) = f(3·−3) − 5 = f(−9) − 5 = −9.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "transformations",
-      "dilation",
-      "family:fc_transform"
-    ],
-    "answer_verification": "(−3, −9)"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0034",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (−10, −5) is on the graph of f. Which point must be on the graph of g(x) = f(2x) + 5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−10, −5)",
-        "rationale": "The factor is inside the function, so it affects x."
-      },
-      {
-        "id": "B",
-        "text": "(−20, 0)",
-        "rationale": "Multiplying the input by b compresses the graph horizontally by a factor of b."
-      },
-      {
-        "id": "C",
-        "text": "(−5, −10)",
-        "rationale": "Adding k outside shifts the graph up by k."
-      },
-      {
-        "id": "D",
-        "text": "(−5, 0)",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "g(−5) = f(2·−5) + 5 = f(−10) + 5 = 0.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "transformations",
-      "dilation",
-      "family:fc_transform"
-    ],
-    "answer_verification": "(−5, 0)"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0035",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "exponential_log_inverses",
-    "prompt": "The function f(x) = log₂(x + 5) + 4 has a vertical asymptote at x = −5. Which must be true of its inverse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Its graph has a vertical asymptote at x = −5.",
-        "rationale": "Inverses swap the roles of x and y."
-      },
-      {
-        "id": "B",
-        "text": "Its graph has a horizontal asymptote at y = −5.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Its graph has a horizontal asymptote at y = 4.",
-        "rationale": "The asymptote x = h becomes y = h."
-      },
-      {
-        "id": "D",
-        "text": "Its graph has no asymptotes.",
-        "rationale": "The inverse is an exponential function, which has a horizontal asymptote."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Reflecting across y = x swaps coordinates, so a vertical asymptote x = h becomes a horizontal asymptote y = h.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "asymptote",
-      "family:fc_exp_log"
-    ],
-    "answer_verification": "Its graph has a horizontal asymptote at y = −5."
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0036",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "If f(x) = (3x + 5) / (x + 5), which is f⁻¹(x)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(x + 5) / (3x + 5)",
-        "rationale": "That is the reciprocal, not the inverse."
-      },
-      {
-        "id": "B",
-        "text": "(−5x + 5) / (x + 3)",
-        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
-      },
-      {
-        "id": "C",
-        "text": "(5x + 5) / (x − 3)",
-        "rationale": "Check the sign when collecting the x terms."
-      },
-      {
-        "id": "D",
-        "text": "(−5x + 5) / (x − 3)",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "From y(x + 5) = 3x + 5: x(y − 3) = 5 − (5)y, so x = (−5y + 5)/(y − 3).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "rational",
-      "family:fc_inverse"
-    ],
-    "answer_verification": "(−5x + 5) / (x − 3)"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0037",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (8, 2) is on the graph of f. Which point must be on the graph of g(x) = f(4x) − 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(8, 4)",
-        "rationale": "The factor is inside the function, so it affects x."
-      },
-      {
-        "id": "B",
-        "text": "(2, −2)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "(2, 6)",
-        "rationale": "Adding k outside shifts the graph up by k."
-      },
-      {
-        "id": "D",
-        "text": "(32, −2)",
-        "rationale": "Multiplying the input by b compresses the graph horizontally by a factor of b."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "g(2) = f(4·2) − 4 = f(8) − 4 = −2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "transformations",
-      "dilation",
-      "family:fc_transform"
-    ],
-    "answer_verification": "(2, −2)"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0038",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "No, because the outputs are not in increasing order.",
-        "rationale": "A function need not be increasing to be invertible."
-      },
-      {
-        "id": "B",
-        "text": "Yes, because each output comes from exactly one input.",
-        "rationale": "Check whether any output repeats."
-      },
-      {
-        "id": "C",
-        "text": "Yes, because each input has exactly one output.",
-        "rationale": "That makes f a function; invertibility needs distinct outputs."
-      },
-      {
-        "id": "D",
-        "text": "No, because two different inputs have the same output.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "one-to-one",
-      "family:fc_inverse_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "5",
-          "6",
-          "7",
-          "8"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "−3",
-            "10",
-            "7",
-            "10",
-            "6"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "No, because two different inputs have the same output."
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0039",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "No, because two different inputs have the same output.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Yes, because each output comes from exactly one input.",
-        "rationale": "Check whether any output repeats."
-      },
-      {
-        "id": "C",
-        "text": "Yes, because each input has exactly one output.",
-        "rationale": "That makes f a function; invertibility needs distinct outputs."
-      },
-      {
-        "id": "D",
-        "text": "No, because the outputs are not in increasing order.",
-        "rationale": "A function need not be increasing to be invertible."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "one-to-one",
-      "family:fc_inverse_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "−3",
-          "−1",
-          "0",
-          "1",
-          "7"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "9",
-            "−5",
-            "3",
-            "9",
-            "−3"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "No, because two different inputs have the same output."
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0040",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "composition",
-    "prompt": "If f(x) = x² − 2 and g(x) = 2x − 4, which expression is f(g(x))?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4x² − 16x + 14",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2x² − 4x − 2",
-        "rationale": "Square the whole expression for g."
-      },
-      {
-        "id": "C",
-        "text": "4x² + 14",
-        "rationale": "Squaring a binomial produces a middle term."
-      },
-      {
-        "id": "D",
-        "text": "2x² − 8",
-        "rationale": "That is g(f(x))."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f(g(x)) = (2x − 4)² − 2 = 4x² − 16x + 14.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "composition",
-      "family:fc_compose"
-    ],
-    "answer_verification": "4x² − 16x + 14"
+    "answer_verification": "9x² − 18x + 12"
   }
 ]
