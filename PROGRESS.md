@@ -60,7 +60,7 @@ way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
   guarded by `test/render/face_fit_test.dart` (every fitted item on every avatar),
   `test/render/catalog_geometry_test.dart` (whole catalog, fallback boxes) and the
   pixel tests in `test/render/overlap_test.dart`.
-- **Quality:** `flutter analyze` clean; `dart format` clean; Flutter suite 532
+- **Quality:** `flutter analyze` clean; `dart format` clean; Flutter suite 539
   tests; Python tooling suite (`python -m unittest discover -s tools/tests -t .`) covers
   the registry, plans, orchestrator, validator, bundler and every generator family. CI
   runs all of it plus the validator for every exam and the bundle-freshness check.
