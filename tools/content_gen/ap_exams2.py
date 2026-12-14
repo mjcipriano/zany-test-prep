@@ -52,7 +52,7 @@ def courses(Course):
     for (module, cid, name, display, tagline, seed, domain, slug, test, intro, extra) in CONCEPT_COURSES:
         mod = importlib.import_module(f"{__package__}.{module}")
         built.append(Course(cid, name, display, tagline, seed, domain, slug, list(mod.UNITS), test, intro,
-                            bank_per_tier=7, stems=True, numeric=False,
+                            bank_per_tier=12, stems=True, numeric=False,
                             titles={**concept_gen.TITLES, **getattr(mod, "TITLES", {}), **extra}))
     titles = {**STATS_TITLES, **concept_gen.TITLES}
     stats = [

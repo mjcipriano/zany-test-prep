@@ -5,8 +5,22 @@ from .ap_core import table_of
 from .concept_gen import topic
 
 
+# Pairs of concepts too close to be offered against each other (one is a kind
+# of the other, or a situation showing one fairly shows both).
+OVERLAPS = {
+    "psy_neurons": "reuptake ~ agonist; sympathetic nervous system ~ endocrine system",
+    "psy_brain": "frontal lobe ~ Broca's area",
+    "psy_perception": "top-down processing ~ perceptual set; mental set ~ functional fixedness",
+    "psy_memory": "encoding ~ chunking; retrieval ~ episodic memory, semantic memory",
+    "psy_learning": "classical conditioning ~ stimulus generalization, stimulus discrimination, extinction",
+    "psy_health": "learned helplessness ~ external locus of control",
+    "psy_treatment": "person-centered therapy ~ active listening; cognitive therapy ~ cognitive-behavioral therapy",
+}
+
+
 def _t(skill, title, intro, block):
-    return topic(skill, title, intro, block, prefix="psy_" + skill.split("_", 1)[1][:6], tags=["psychology"])
+    return topic(skill, title, intro, block, prefix="psy_" + skill.split("_", 1)[1][:6], tags=["psychology"],
+                 overlap=OVERLAPS.get(skill, ""))
 
 
 TOPICS = [

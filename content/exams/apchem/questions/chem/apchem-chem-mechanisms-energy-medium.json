@@ -15,18 +15,18 @@
     "choices": [
       {
         "id": "A",
-        "text": "10 kJ/mol",
-        "rationale": "That is the size of ΔH."
-      },
-      {
-        "id": "B",
         "text": "100 kJ/mol",
         "rationale": "Measure from the reactants, not from zero."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "60 kJ/mol",
         "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "10 kJ/mol",
+        "rationale": "That is the size of ΔH."
       },
       {
         "id": "D",
@@ -34,7 +34,7 @@
         "rationale": "That is the activation energy of the reverse reaction."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "B",
     "explanation": "Eₐ = E(transition state) − E(reactants) = 100 − 40 = 60 kJ/mol.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -80,31 +80,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mechanisms",
-    "prompt": "A reaction is proposed to occur by this mechanism. Step 1 (slow): M → Q + R. Step 2 (fast): Q + N → T. Which rate law is consistent with this mechanism?",
+    "prompt": "A reaction is proposed to occur by this mechanism. Step 1 (slow): A → C + D. Step 2 (fast): C + B → E. Which rate law is consistent with this mechanism?",
     "choices": [
       {
         "id": "A",
-        "text": "rate = k[Q][N]",
+        "text": "rate = k[A][B]",
         "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
       },
       {
         "id": "B",
-        "text": "rate = k[M]²",
-        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
-      },
-      {
-        "id": "C",
-        "text": "rate = k[M]",
+        "text": "rate = k[A]",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "rate = k[A]²",
+        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
+      },
+      {
         "id": "D",
-        "text": "rate = k[M][N]",
+        "text": "rate = k[C][B]",
         "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The slow step sets the rate, and for an elementary step the orders equal its coefficients: rate = k[M].",
+    "correct_choice": "B",
+    "explanation": "The slow step sets the rate, and for an elementary step the orders equal its coefficients: rate = k[A].",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
@@ -112,7 +112,7 @@
       "rate_law",
       "family:ki_mechanism"
     ],
-    "answer_verification": "rate = k[M]"
+    "answer_verification": "rate = k[A]"
   },
   {
     "question_id": "apchem-chem-mechanisms-energy-medium-q03",
@@ -126,38 +126,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "collision_theory",
-    "prompt": "A mechanism has two steps. Step 1: NO₂ + NO₂ → NO₃ + NO. Step 2: NO₃ + CO → NO₂ + CO₂. Which species is an intermediate?",
+    "prompt": "A mechanism has two steps. Step 1 (slow): NO₂ + NO₂ → NO₃ + NO. Step 2 (fast): NO₃ + CO → NO₂ + CO₂. What rate law does this mechanism predict?",
     "choices": [
       {
         "id": "A",
-        "text": "CO",
-        "rationale": "CO is a reactant."
+        "text": "rate = k[NO₂][CO]",
+        "rationale": "CO appears only after the slow step, so it is not in the rate law."
       },
       {
         "id": "B",
-        "text": "NO",
-        "rationale": "NO is a product."
+        "text": "rate = k[NO₂]²",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "NO₂",
-        "rationale": "NO₂ is a reactant in the overall equation."
+        "text": "rate = k[NO₂]",
+        "rationale": "Two NO₂ molecules collide in the slow step."
       },
       {
         "id": "D",
-        "text": "NO₃",
-        "rationale": "Correct."
+        "text": "rate = k[NO₃][CO]",
+        "rationale": "NO₃ is an intermediate and that step is fast."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "NO₃ is produced in step 1 and consumed in step 2, so it does not appear in the overall equation.",
+    "correct_choice": "B",
+    "explanation": "The rate law follows the molecularity of the slow step: two NO₂ molecules.",
     "estimated_time_seconds": 60,
     "tags": [
       "kinetics",
       "concept",
       "family:ki_concepts"
     ],
-    "answer_verification": "NO₃"
+    "answer_verification": "rate = k[NO₂]²"
   },
   {
     "question_id": "apchem-chem-mechanisms-energy-medium-q04",
@@ -286,38 +286,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "collision_theory",
-    "prompt": "Not every collision between reactant molecules leads to products. Besides sufficient energy, what else is required?",
+    "prompt": "A mechanism has two steps. Step 1: NO₂ + NO₂ → NO₃ + NO. Step 2: NO₃ + CO → NO₂ + CO₂. Which species is an intermediate?",
     "choices": [
       {
         "id": "A",
-        "text": "A catalyst must always be present",
-        "rationale": "Many reactions proceed without a catalyst."
+        "text": "NO₃",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "The molecules must have the same mass",
-        "rationale": "Mass is not a requirement."
+        "text": "NO",
+        "rationale": "NO is a product."
       },
       {
         "id": "C",
-        "text": "The collision must occur at the container wall",
-        "rationale": "Reactions happen wherever suitable collisions occur."
+        "text": "CO",
+        "rationale": "CO is a reactant."
       },
       {
         "id": "D",
-        "text": "The molecules must collide with a suitable orientation",
-        "rationale": "Correct."
+        "text": "NO₂",
+        "rationale": "NO₂ is a reactant in the overall equation."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Effective collisions need both enough energy and the right orientation for bonds to rearrange.",
+    "correct_choice": "A",
+    "explanation": "NO₃ is produced in step 1 and consumed in step 2, so it does not appear in the overall equation.",
     "estimated_time_seconds": 60,
     "tags": [
       "kinetics",
       "concept",
       "family:ki_concepts"
     ],
-    "answer_verification": "The molecules must collide with a suitable orientation"
+    "answer_verification": "NO₃"
   },
   {
     "question_id": "apchem-chem-mechanisms-energy-medium-q07",
@@ -335,27 +335,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "90 kJ/mol",
-        "rationale": "That is the activation energy of the reverse reaction."
+        "text": "10 kJ/mol",
+        "rationale": "That is the size of ΔH."
       },
       {
         "id": "B",
-        "text": "160 kJ/mol",
+        "text": "120 kJ/mol",
         "rationale": "Measure from the reactants, not from zero."
       },
       {
         "id": "C",
-        "text": "80 kJ/mol",
-        "rationale": "Correct."
+        "text": "90 kJ/mol",
+        "rationale": "That is the activation energy of the reverse reaction."
       },
       {
         "id": "D",
-        "text": "10 kJ/mol",
-        "rationale": "That is the size of ΔH."
+        "text": "80 kJ/mol",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Eₐ = E(transition state) − E(reactants) = 160 − 80 = 80 kJ/mol.",
+    "correct_choice": "D",
+    "explanation": "Eₐ = E(transition state) − E(reactants) = 120 − 40 = 80 kJ/mol.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
@@ -373,15 +373,15 @@
         "rows": [
           [
             "Reactants",
-            "80"
+            "40"
           ],
           [
             "Transition state",
-            "160"
+            "120"
           ],
           [
             "Products",
-            "70"
+            "30"
           ]
         ]
       }
@@ -400,31 +400,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mechanisms",
-    "prompt": "A reaction is proposed to occur by this mechanism. Step 1 (slow): X → Z + W. Step 2 (fast): Z + Y → V. Which rate law is consistent with this mechanism?",
+    "prompt": "A reaction is proposed to occur by this mechanism. Step 1 (slow): M → Q + R. Step 2 (fast): Q + N → T. Which rate law is consistent with this mechanism?",
     "choices": [
       {
         "id": "A",
-        "text": "rate = k[X]",
+        "text": "rate = k[M]",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "rate = k[Z][Y]",
+        "text": "rate = k[M]²",
         "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
       },
       {
         "id": "C",
-        "text": "rate = k[X][Y]",
+        "text": "rate = k[M][N]",
         "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
       },
       {
         "id": "D",
-        "text": "rate = k[X]²",
+        "text": "rate = k[Q][N]",
         "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The slow step sets the rate, and for an elementary step the orders equal its coefficients: rate = k[X].",
+    "explanation": "The slow step sets the rate, and for an elementary step the orders equal its coefficients: rate = k[M].",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
@@ -432,7 +432,7 @@
       "rate_law",
       "family:ki_mechanism"
     ],
-    "answer_verification": "rate = k[X]"
+    "answer_verification": "rate = k[M]"
   },
   {
     "question_id": "apchem-chem-mechanisms-energy-medium-q09",
@@ -446,38 +446,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "collision_theory",
-    "prompt": "A mechanism is: Step 1: Cl + O₃ → ClO + O₂. Step 2: ClO + O → Cl + O₂. What is the role of Cl?",
+    "prompt": "Not every collision between reactant molecules leads to products. Besides sufficient energy, what else is required?",
     "choices": [
       {
         "id": "A",
-        "text": "It is a catalyst",
-        "rationale": "Correct."
+        "text": "A catalyst must always be present",
+        "rationale": "Many reactions proceed without a catalyst."
       },
       {
         "id": "B",
-        "text": "It is the rate-determining step",
-        "rationale": "A species is not a step."
+        "text": "The collision must occur at the container wall",
+        "rationale": "Reactions happen wherever suitable collisions occur."
       },
       {
         "id": "C",
-        "text": "It is an intermediate",
-        "rationale": "An intermediate is formed first and then consumed; Cl is consumed first and regenerated."
+        "text": "The molecules must have the same mass",
+        "rationale": "Mass is not a requirement."
       },
       {
         "id": "D",
-        "text": "It is a product",
-        "rationale": "It does not appear in the overall equation."
+        "text": "The molecules must collide with a suitable orientation",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Cl is consumed in step 1 and regenerated in step 2, so it speeds the reaction without being used up.",
+    "correct_choice": "D",
+    "explanation": "Effective collisions need both enough energy and the right orientation for bonds to rearrange.",
     "estimated_time_seconds": 60,
     "tags": [
       "kinetics",
       "concept",
       "family:ki_concepts"
     ],
-    "answer_verification": "It is a catalyst"
+    "answer_verification": "The molecules must collide with a suitable orientation"
   },
   {
     "question_id": "apchem-chem-mechanisms-energy-medium-q10",
@@ -495,13 +495,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "110 kJ/mol",
-        "rationale": "Measure from the reactants, not from zero."
+        "text": "50 kJ/mol",
+        "rationale": "That is the size of ΔH."
       },
       {
         "id": "B",
-        "text": "10 kJ/mol",
-        "rationale": "That is the size of ΔH."
+        "text": "190 kJ/mol",
+        "rationale": "Measure from the reactants, not from zero."
       },
       {
         "id": "C",
@@ -510,12 +510,12 @@
       },
       {
         "id": "D",
-        "text": "90 kJ/mol",
+        "text": "130 kJ/mol",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Eₐ = E(transition state) − E(reactants) = 110 − 20 = 90 kJ/mol.",
+    "explanation": "Eₐ = E(transition state) − E(reactants) = 190 − 60 = 130 kJ/mol.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
@@ -533,20 +533,20 @@
         "rows": [
           [
             "Reactants",
-            "20"
+            "60"
           ],
           [
             "Transition state",
-            "110"
+            "190"
           ],
           [
             "Products",
-            "30"
+            "110"
           ]
         ]
       }
     },
-    "answer_verification": "val=90 kJ/mol"
+    "answer_verification": "val=130 kJ/mol"
   },
   {
     "question_id": "apchem-chem-mechanisms-energy-medium-q11",
@@ -564,13 +564,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "rate = k[M]",
-        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
+        "text": "rate = k[M]²",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "rate = k[M]²",
-        "rationale": "Correct."
+        "text": "rate = k[M]",
+        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
       },
       {
         "id": "C",
@@ -583,7 +583,7 @@
         "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "A",
     "explanation": "The slow step sets the rate, and for an elementary step the orders equal its coefficients: rate = k[M]².",
     "estimated_time_seconds": 80,
     "tags": [
@@ -606,37 +606,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "collision_theory",
-    "prompt": "A mechanism has two steps. Step 1 (slow): NO₂ + NO₂ → NO₃ + NO. Step 2 (fast): NO₃ + CO → NO₂ + CO₂. What rate law does this mechanism predict?",
+    "prompt": "A mechanism is: Step 1: Cl + O₃ → ClO + O₂. Step 2: ClO + O → Cl + O₂. What is the role of Cl?",
     "choices": [
       {
         "id": "A",
-        "text": "rate = k[NO₂]²",
-        "rationale": "Correct."
+        "text": "It is a product",
+        "rationale": "It does not appear in the overall equation."
       },
       {
         "id": "B",
-        "text": "rate = k[NO₂]",
-        "rationale": "Two NO₂ molecules collide in the slow step."
+        "text": "It is an intermediate",
+        "rationale": "An intermediate is formed first and then consumed; Cl is consumed first and regenerated."
       },
       {
         "id": "C",
-        "text": "rate = k[NO₂][CO]",
-        "rationale": "CO appears only after the slow step, so it is not in the rate law."
+        "text": "It is the rate-determining step",
+        "rationale": "A species is not a step."
       },
       {
         "id": "D",
-        "text": "rate = k[NO₃][CO]",
-        "rationale": "NO₃ is an intermediate and that step is fast."
+        "text": "It is a catalyst",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The rate law follows the molecularity of the slow step: two NO₂ molecules.",
+    "correct_choice": "D",
+    "explanation": "Cl is consumed in step 1 and regenerated in step 2, so it speeds the reaction without being used up.",
     "estimated_time_seconds": 60,
     "tags": [
       "kinetics",
       "concept",
       "family:ki_concepts"
     ],
-    "answer_verification": "rate = k[NO₂]²"
+    "answer_verification": "It is a catalyst"
   }
 ]

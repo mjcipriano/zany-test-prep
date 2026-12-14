@@ -5,8 +5,32 @@ from .ap_core import table_of
 from .concept_gen import topic
 
 
+# Pairs of concepts too close to be offered against each other (one is a kind
+# of the other, or a situation showing one fairly shows both).
+OVERLAPS = {
+    "gov_foundations": "popular sovereignty ~ participatory democracy",
+    "gov_federalism": ("federalism ~ concurrent powers, reserved powers, enumerated powers; "
+                       "McCulloch v. Maryland ~ necessary and proper clause, supremacy clause; "
+                       "commerce clause ~ United States v. Lopez, enumerated powers"),
+    "gov_congress": "oversight ~ power of the purse",
+    "gov_presidency": "veto ~ pocket veto; rule making ~ bureaucratic discretion",
+    "gov_judiciary": ("judicial review ~ Marbury v. Madison, judicial activism; stare decisis ~ precedent, judicial restraint; "
+                      "life tenure ~ Federalist No. 78; appellate jurisdiction ~ writ of certiorari"),
+    "gov_liberties": ("establishment clause ~ Engel v. Vitale; free exercise clause ~ Wisconsin v. Yoder; "
+                      "symbolic speech ~ Tinker v. Des Moines; prior restraint ~ New York Times Co. v. United States; "
+                      "selective incorporation ~ Gideon v. Wainwright, McDonald v. Chicago"),
+    "gov_rights": ("equal protection clause ~ Brown v. Board of Education, de jure segregation; "
+                   "de jure segregation ~ Brown v. Board of Education; civil disobedience ~ Letter from Birmingham Jail"),
+    "gov_ideology": ("fiscal policy ~ Keynesian economics, supply-side economics; "
+                     "conservative ideology ~ supply-side economics; liberal ideology ~ Keynesian economics"),
+    "gov_participation": "linkage institution ~ political party; rational-choice voting ~ prospective voting",
+    "gov_elections": "Electoral College ~ winner-take-all; super PAC ~ Citizens United v. FEC",
+}
+
+
 def _t(skill, title, intro, block):
-    return topic(skill, title, intro, block, prefix="gv_" + skill.split("_", 1)[1][:6], tags=["us_government"])
+    return topic(skill, title, intro, block, prefix="gv_" + skill.split("_", 1)[1][:6], tags=["us_government"],
+                 overlap=OVERLAPS.get(skill, ""))
 
 
 TOPICS = [
@@ -136,7 +160,7 @@ Nineteenth Amendment | the amendment that guaranteed women the right to vote | A
        "government should do. Polls measure those views, well or badly.", """
 political socialization | the process by which people acquire their political beliefs | A child adopts the party loyalty of her parents. | A person's views are shaped by family, school, friends and the news. | beliefs
 liberal ideology | the belief that government should act to promote equality and regulate the economy, while protecting personal freedoms | A voter favors more spending on social programs and stricter rules for business. | A candidate calls for expanded public health insurance. | ideologies
-conservative ideology | the belief in limited government involvement in the economy, lower taxes and traditional social values | A voter wants fewer regulations on business and lower taxes. | A candidate argues that markets, not government, solve problems best. | ideologies
+conservative ideology | the belief in limited government involvement in the economy, lower taxes and traditional social values | A voter wants lower taxes and fewer business regulations and supports laws that uphold traditional social values. | A candidate calls for a stronger military, lower taxes and a return to traditional values. | ideologies
 libertarian ideology | the belief that government should stay out of both economic and personal matters as far as possible | A voter opposes both business regulation and laws restricting private behavior. | A candidate wants minimal taxes and minimal government in every area of life. | ideologies
 Keynesian economics | the view that government should raise spending or cut taxes to boost demand in a downturn | During a recession, Congress funds public works to create jobs. | An economist urges deficit spending to revive a weak economy. | economics
 supply-side economics | the view that cutting taxes and regulation encourages production and growth | A president argues that lower tax rates will lead businesses to invest and hire. | A plan reduces taxes on companies to stimulate output. | economics

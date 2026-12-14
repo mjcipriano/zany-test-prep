@@ -161,6 +161,10 @@ SAT_MATH = [
     SkillSpec("angles_polygons", isolated=True),
 ]
 
+# Transitions come from authored sentence pairs and passages, not from a
+# combinatorial frame, so their bank is capped: a bank of 500 a tier would
+# repeat each context many times over. Modifiers are capped a little, for the
+# same reason, now that each tier carries fewer shared forms.
 SAT_RW = [
     SkillSpec("main_idea", "reading", "main_idea", READ3),
     SkillSpec("inferences", "reading", "inference", READ3),
@@ -173,11 +177,11 @@ SAT_RW = [
     SkillSpec("subject_verb_agreement", tiers=CONV3),
     SkillSpec("punctuation", tiers=CONV3),
     SkillSpec("pronouns", tiers=CONV3),
-    SkillSpec("modifiers", tiers=MID3),
+    SkillSpec("modifiers", tiers=MID3, bank_per_tier=400),
     SkillSpec("verb_tense", tiers=CONV3),
     SkillSpec("parallel_structure", tiers=CONV3),
     SkillSpec("pronoun_antecedent", tiers=CONV3),
-    SkillSpec("transitions", tiers=MID3),
+    SkillSpec("transitions", tiers=MID3, bank_per_tier=150),
     SkillSpec("concision", "rw_pool", "concision", MID3),
     SkillSpec("rhetorical_synthesis", "rw_pool", "synthesis", SYN3),
 ]
@@ -203,7 +207,7 @@ ACT_ENGLISH = [
     SkillSpec("verb_tense", tiers=CONV3),
     SkillSpec("parallel_structure", tiers=CONV3),
     SkillSpec("pronoun_antecedent", tiers=CONV3),
-    SkillSpec("transitions", tiers=MID3),
+    SkillSpec("transitions", tiers=MID3, bank_per_tier=150),
     SkillSpec("rhetorical_synthesis", "rw_pool", "synthesis", SYN3),
     SkillSpec("concision", "rw_pool", "concision", MID3),
     SkillSpec("usage_idioms", tiers=CONV3),
@@ -330,6 +334,7 @@ ACT_PLAN = ExamPlan(
 # The PSAT/NMSQT and PSAT 10 use the SAT's question types and layout on a
 # 320-1520 scale, so the plan is the SAT's with its own seed and a smaller bank.
 PSAT_PLAN = replace(SAT_PLAN, exam_id="psat", exam_name="PSAT", seed=20261213,
+                    skills=[replace(s, bank_per_tier=None) for s in SAT_PLAN.skills],
                     bank_per_kind={"math": 40, "reading_writing": 70})
 
 PLANS = {"sat": SAT_PLAN, "psat": PSAT_PLAN, "act": ACT_PLAN}

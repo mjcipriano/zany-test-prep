@@ -89,7 +89,10 @@ class FamilyTableTests(unittest.TestCase):
                 new = NEW_FAMILIES[skill]
                 for diff in registry.DIFFICULTIES:
                     names = {registry.family_name(fn) for fn in by_diff[diff]}
-                    self.assertTrue(new <= names | (new - names) and len(new & names) >= 2,
+                    # Transitions are tiered by form (see rw_gen.FAMILIES): the easy tier keeps the
+                    # two-sentence forms and carries one of the newer ones.
+                    floor = 1 if (skill, diff) == ("transitions", "easy") else 2
+                    self.assertTrue(new <= names | (new - names) and len(new & names) >= floor,
                                     f"{skill}/{diff}: only {sorted(new & names)} of the new forms registered")
                     missing = new - {registry.family_name(fn) for d in registry.DIFFICULTIES for fn in by_diff[d]}
                     self.assertEqual(missing, set(), f"{skill}: new forms never registered")
@@ -98,8 +101,9 @@ class FamilyTableTests(unittest.TestCase):
         """Simulate the orchestrator's bank draw (random family, 12 tries, stop after
         40 consecutive misses) and require enough unique items per tier."""
         for mname, mod in MODULES.items():
-            need = MIN_CAPACITY[mname]
             for skill, by_diff in mod.FAMILIES.items():
+                # the SAT plan caps this skill's bank at 400 a tier (exam_plans.SAT_RW)
+                need = 480 if (mname, skill) == ("rw_gen", "modifiers") else MIN_CAPACITY[mname]
                 for diff in registry.DIFFICULTIES:
                     fns = by_diff[diff]
                     rng = random.Random(3)

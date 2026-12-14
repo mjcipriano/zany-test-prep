@@ -24,7 +24,23 @@ def nq(rng, prompt, val, wrong, *, places=2, unit="", sub, why, tags=(), stim=No
     seen.add(right)
     spare = [(val * k, "Recheck the set-up and the arithmetic.") for k in (2, 0.5, 1.5, 0.75, 3, 1.25)]
     spare += [(val + k, "Recheck the set-up and the arithmetic.") for k in (1, -1, 2, 10)]
-    for v, note in list(wrong) + spare:
+    cands = list(wrong) + spare
+    # Wrong answers fall on both sides of the right one, so left alone it is
+    # rarely the largest or the smallest choice. Now and then, use only the
+    # candidates on one side (never a negative or above-1 value the family did
+    # not supply itself).
+    u = rng.random()
+    if u < 0.24:
+        def fits(v):
+            return (v < val if u < 0.16 else v > val) and not (val > 0 and v <= 0) and not (0 < val < 1 and v >= 1)
+        side, got = [], {right}
+        for v, note in [c for c in cands if fits(c[0])]:
+            if fmt(v) not in got:
+                got.add(fmt(v))
+                side.append((v, note))
+        if len(side) >= 3:
+            cands = side[:3]
+    for v, note in cands:
         s = fmt(v)
         if s not in seen:
             seen.add(s)
@@ -232,12 +248,14 @@ def sz_percentile(rng, d):
     """Percentiles and cumulative relative frequency."""
     n = rng.choice([20, 25, 40, 50])
     below = rng.randint(n // 5, n - 2)
+    while (100 * below) % n:           # keep the percentile a whole number (n = 40 would give 52.5)
+        below = rng.randint(n // 5, n - 2)
     pct = 100 * below / n
     if d == "easy":
         return nq(rng, f"In a class of {n} students, {below} students scored lower than Sam. What is Sam's percentile?",
                   pct, [(100 - pct, "A percentile is the percent of values below."), (below, "Convert the count to a percent."),
                         (100 * (below + 1) / n, "Count only the values below Sam's.")],
-                  places=0, sub="percentiles", tags=["percentile"], why=f"{below}/{n} = {dec(pct, 0)}% of scores are lower, so Sam is at the {dec(pct, 0)}th percentile.")
+                  places=0, sub="percentiles", tags=["percentile"], why=f"{below}/{n} = {dec(pct, 0)}% of scores are lower, so Sam is at percentile {dec(pct, 0)}.")
     p = rng.choice([10, 20, 25, 60, 75, 80, 90])
     if d == "medium":
         return nq(rng, f"A runner's time is at the {p}th percentile of {n * 10} finishing times. About how many runners had "
@@ -316,7 +334,7 @@ def sn_inverse(rng, d):
                        f"standard normal distribution is z = {dec(z, 3)}.)", sigma,
                   [(abs(x - mu), "Divide the distance from the mean by z."), (sigma * abs(z), "Divide by z, do not multiply.")],
                   places=1, unit=" g", sub="normal_inverse", tags=["normal"],
-                  why=f"{dec(x, 2)} = {mu} + ({dec(z, 3)})σ, so σ = {dec(x - mu, 2)}/{dec(z, 3)} = {dec(sigma, 1)} g.")
+                  why=f"{dec(x, 2)} = {mu} + ({dec(z, 3)})σ, so σ = {dec(x - mu, 2)}/{dec(z, 3)} ≈ {dec(sigma, 1)} g.")
     return nq(rng, f"Scores are normally distributed with mean {mu} and standard deviation {sigma}. What score is at the "
                    f"{dec(pct, 1)}th percentile? (The {dec(pct, 1)}th percentile of the standard normal distribution is z = {dec(z, 3)}.)",
               x, [(mu - z * sigma, "Check the sign of z: above the mean for a percentile over 50."), (mu + z, "Multiply z by the standard deviation."),
@@ -621,12 +639,37 @@ def sm_concepts(rng, d):
         return pick(rng, BIAS_STATS, "{x}, is biased or unbiased?", sub="sampling_distributions", tags=["bias"],
                     note="An estimator is unbiased when its sampling distribution is centered at the parameter.",
                     labels=["Unbiased", "Biased: it tends to be too low", "Biased: it tends to be too high", "Biased: its direction depends on the sample size"])
-    return text(rng, "A researcher quadruples the size of a random sample. What happens to the sampling distribution of the sample mean?",
-                "Its center stays the same and its standard deviation is halved",
-                [("Its center and its standard deviation are both halved", "The center does not depend on n."),
-                 ("Its center stays the same and its standard deviation is divided by 4", "The SD depends on the square root of n."),
-                 ("Its bias is reduced", "A random sample's mean is unbiased at any size; larger samples reduce variability.")],
-                sub="sampling_distributions", tags=T + ["variability"], why="SD = σ/√n: four times the sample size halves it. The mean stays at μ.")
+    q, a, why, wrong = rng.choice([
+        ("A researcher quadruples the size of a random sample. What happens to the sampling distribution of the sample mean?",
+         "Its center stays the same and its standard deviation is halved", "SD = σ/√n: four times the sample size halves it. The mean stays at μ.",
+         ["Its center and its standard deviation are both halved", "Its center stays the same and its standard deviation is divided by 4", "Its bias is reduced"]),
+        ("What does the sampling distribution of a sample proportion describe?",
+         "The values the sample proportion takes over all possible samples of the same size",
+         "A sampling distribution is the distribution of a statistic across repeated samples.",
+         ["The values of the variable for the individuals in one sample", "The values of the variable for every individual in the population",
+          "The proportion of samples that are biased"]),
+        ("A poll of 400 people and a poll of 1,600 people are taken from the same population by the same method. How do their sample proportions compare?",
+         "Both are unbiased, and the larger poll's proportion varies half as much",
+         "Sample size affects variability, not bias: √(p(1 − p)/n) is halved when n is multiplied by 4.",
+         ["The larger poll is less biased, with the same variability", "The larger poll's proportion varies one-quarter as much",
+          "They have the same variability, because the population is the same"]),
+        ("A population is 2 million people and another is 200 million. Random samples of 1,000 are taken from each. How does the variability of the two sample proportions compare, if the true proportions are equal?",
+         "It is about the same, because variability depends on the sample size, not the population size",
+         "When the sample is a small fraction of the population, the standard deviation depends only on p and n.",
+         ["The sample from the larger population varies much more", "The sample from the smaller population varies much more",
+          "It cannot be compared without a census"]),
+        ("A statistic is used to estimate a parameter. What does it mean to say the statistic has low variability but high bias?",
+         "Its values from different samples are close together but centered away from the parameter",
+         "Bias is about where the sampling distribution is centered; variability is about how spread out it is.",
+         ["Its values are spread out but centered on the parameter", "Its values are close together and centered on the parameter",
+          "Its values change with the size of the population"]),
+        ("Individual test scores have standard deviation 10. Which is more likely: one randomly chosen score more than 5 points above the mean, or the mean of 25 randomly chosen scores more than 5 points above the mean?",
+         "The single score, because means of samples vary less than individuals",
+         "The mean of 25 scores has standard deviation 10/√25 = 2, so 5 points is 2.5 standard deviations away; for one score it is only 0.5.",
+         ["The sample mean, because it uses more data", "They are equally likely, because the population is the same",
+          "It cannot be determined without the population mean"])])
+    return text(rng, q, a, [(w, "Separate the center (bias) of a sampling distribution from its spread (variability).") for w in wrong],
+                sub="sampling_distributions", tags=T + ["variability"], why=why)
 
 
 # --------------------------------------------------------------------------- Unit 3: proportions
@@ -1282,12 +1325,13 @@ nonresponse bias | bias that arises when selected individuals cannot be reached 
 response bias | bias that arises when the wording of a question or the interview setting leads people to give inaccurate answers | A survey asks, "Do you agree that the wasteful new stadium should be cancelled?" | Students are asked by their own teacher, face to face, whether they have ever cheated. | error
 census | a study that collects data from every individual in the population | A principal records the grade point average of every student in the school. | A small company asks all 42 of its employees about their commute. | other
 """, prefix="st_samp", tags=["collecting_data"])
+# (no overlaps: each sampling method and each kind of bias is distinct)
 
 EXPERIMENTS = topic("stat_experiments", "Experiments & Observational Studies",
                     "An experiment imposes a treatment; an observational study only watches. Random assignment is what lets an "
                     "experiment show cause and effect.", """
 observational study | a study that records data on individuals without trying to influence them | Researchers compare the health records of people who already drink coffee with those who do not. | A scientist tracks which students choose to eat breakfast and then notes their grades. | type
-experiment | a study in which the researcher deliberately imposes treatments on individuals to observe their responses | Researchers randomly give half of a group of volunteers a new vitamin and the rest a dummy pill. | A farmer applies three fertilizers to randomly chosen plots and compares yields. | type
+experiment | a study in which the researcher deliberately imposes treatments on individuals to observe their responses | Researchers decide which volunteers will take a new vitamin and which will not, then compare the health of the two groups. | A farmer applies a different fertilizer to each of three sets of plots and compares the yields. | type
 confounding | a situation in which the effects of two variables on the response cannot be separated | People who take vitamins also tend to exercise more, so it is unclear which one improves their health. | Students who take a prep course are also more motivated, so higher scores may not be due to the course. | problem
 placebo effect | a response to a dummy treatment caused by the expectation of being treated | Patients given a sugar pill report less pain because they believe it is medicine. | Volunteers who drink decaffeinated coffee, thinking it has caffeine, say they feel more alert. | problem
 control group | a group that receives no treatment or a baseline treatment so that there is something to compare with | In a drug trial, one group receives the standard medicine while another receives the new one. | Some plots are left unfertilized to compare with the fertilized plots. | principle
@@ -1296,7 +1340,10 @@ blocking | grouping similar experimental units first and then randomly assigning
 double-blind experiment | an experiment in which neither the subjects nor the people who measure the response know who received which treatment | Neither the patients nor the nurses recording symptoms know which pills are the placebo. | Tasters and the staff who serve them are not told which cola is in each cup. | principle
 matched pairs design | a design that compares two treatments using pairs of similar units, or the same unit measured twice | Each runner tries both brands of shoe, in random order, and the times are compared. | Twins are split so that one of each pair gets each treatment. | principle
 replication | using enough experimental units in each treatment group to tell real differences from chance variation | A trial assigns 200 patients, not 2, to each treatment. | Each fertilizer is applied to 30 plots instead of a single plot. | principle
-""", prefix="st_exp", tags=["collecting_data"])
+""", prefix="st_exp", tags=["collecting_data"],
+                    overlap=("experiment ~ random assignment, control group; blocking ~ matched pairs design; "
+                             "observational study ~ confounding; random assignment ~ control group, "
+                             "matched pairs design; double-blind experiment ~ placebo effect"))
 
 
 FAMILIES = table_of(

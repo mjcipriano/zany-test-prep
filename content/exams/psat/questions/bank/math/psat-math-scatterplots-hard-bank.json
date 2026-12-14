@@ -11,37 +11,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = −4.7x + 6.5. If the point (12, −47) were removed and the line refit, how would the slope most likely change?",
+    "prompt": "The scatterplot shows price (dollars) (y) versus years since 2010 (x) for a sample, and the line of best fit is y = x + 30. Which statement is the best interpretation of the number 1 in this context?",
     "choices": [
       {
         "id": "A",
-        "text": "The slope would become 0.",
-        "rationale": "The remaining points still show a clear trend."
+        "text": "For each additional year, the predicted price decreases by about 1 dollars.",
+        "rationale": "The sign of the slope is positive."
       },
       {
         "id": "B",
-        "text": "The slope would not change, because one point cannot affect the line.",
-        "rationale": "Every point affects a least-squares line."
+        "text": "When the years since 2010 is 0, the predicted price is about 1 dollars.",
+        "rationale": "That would describe the intercept, which is 30."
       },
       {
         "id": "C",
-        "text": "The slope would decrease.",
-        "rationale": "Correct."
+        "text": "The price is exactly 1 dollars for every data point.",
+        "rationale": "A line of best fit predicts; it doesn't fit every point exactly."
       },
       {
         "id": "D",
-        "text": "The slope would increase.",
-        "rationale": "Think about which way the outlier pulls the line."
+        "text": "For each additional year, the predicted price increases by about 1 dollars.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The outlier is above the line on the right, which tilts the line upward; removing it lowers the slope.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "D",
+    "explanation": "The slope 1 is the predicted change in y (price (dollars)) per unit of x (years since 2010).",
+    "estimated_time_seconds": 85,
     "tags": [
       "data",
       "scatterplot",
-      "outlier",
-      "family:sp_outlier_point"
+      "family:sp_interpret"
     ],
     "stimulus": {
       "type": "figure",
@@ -50,34 +49,42 @@
         "caption": "Scatterplot with line of best fit",
         "points": [
           [
+            2,
+            29
+          ],
+          [
+            3,
+            36
+          ],
+          [
+            4,
+            34
+          ],
+          [
             5,
-            -15
+            34
           ],
           [
-            6,
-            -24
+            8,
+            41
           ],
           [
-            9,
-            -38
-          ],
-          [
-            12,
-            -47
+            11,
+            40
           ],
           [
             13,
-            -57
+            42
           ]
         ],
         "line": {
-          "m": -4.7,
-          "b": 6.5
+          "m": 1,
+          "b": 30
         },
-        "xlabel": "x"
+        "xlabel": "years since 2010"
       }
     },
-    "answer_verification": "outlier (12,-47)"
+    "answer_verification": "slope=1"
   },
   {
     "question_id": "psat-math-scatterplots-hard-b0002",
@@ -89,39 +96,24 @@
     "lesson_id": "psat-math-scatterplots-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "student_produced",
     "subskill": "model_interpret",
-    "prompt": "The scatterplot shows heart rate (bpm) versus minutes of exercise for x-values from 1 to 13, with line of best fit y = −3x + 3. A student uses the model to predict y when x = 23. Which statement best describes this prediction?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It is an interpolation within the range of the observed data, so it is reliable.",
-        "rationale": "x = 23 is beyond the largest observed x-value, 13."
-      },
-      {
-        "id": "B",
-        "text": "It cannot be computed because x = 23 does not appear among the data points.",
-        "rationale": "The equation can be evaluated at any x; the issue is reliability."
-      },
-      {
-        "id": "C",
-        "text": "It is an extrapolation beyond the observed data, so it may be unreliable.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "It is reliable because the model gives an exact value, y = −66, at x = 23.",
-        "rationale": "A value from the model is not automatically reliable outside the data's range."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "x = 23 lies outside the observed range (1 to 13), so using the model there is extrapolation.",
+    "prompt": "The line of best fit for the scatterplot is y = 6x + 34. One data point is (12, 107). By how much does the actual y-value exceed the value predicted by the line?",
+    "answer": {
+      "type": "numeric",
+      "value": 1,
+      "accepted": [
+        "1"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Predicted 106; 107 − 106 = 1.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
       "scatterplot",
-      "association",
-      "family:sp_association"
+      "grid-in",
+      "family:sp_gridin"
     ],
     "stimulus": {
       "type": "figure",
@@ -130,42 +122,42 @@
         "caption": "Scatterplot with line of best fit",
         "points": [
           [
-            1,
-            -1
-          ],
-          [
             2,
-            -3
+            45
           ],
           [
-            5,
-            -14
+            3,
+            54
+          ],
+          [
+            4,
+            58
           ],
           [
             6,
-            -15
-          ],
-          [
-            7,
-            -19
+            71
           ],
           [
             8,
-            -20
+            80
           ],
           [
-            13,
-            -38
+            9,
+            86
+          ],
+          [
+            12,
+            107
           ]
         ],
         "line": {
-          "m": -3,
-          "b": 3
+          "m": 6,
+          "b": 34
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "extrapolate x=23"
+    "answer_verification": "val=1"
   },
   {
     "question_id": "psat-math-scatterplots-hard-b0003",
@@ -179,381 +171,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 6x + 28. Which of the following statements about the data point (4, 49) is true?",
+    "prompt": "The scatterplot shows heart rate (bpm) (y) versus minutes of exercise (x) for a sample, and the line of best fit is y = 9x + 26. Which statement is the best interpretation of the number 9 in this context?",
     "choices": [
       {
         "id": "A",
-        "text": "The actual y-value is 3 less than the value predicted by the line.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "The actual y-value is 3 greater than the value predicted by the line.",
-        "rationale": "The line predicts 52; the actual 49 is below it."
-      },
-      {
-        "id": "C",
-        "text": "The point lies exactly on the line of best fit, so its actual and predicted y-values are equal.",
-        "rationale": "The line predicts 52, not 49."
-      },
-      {
-        "id": "D",
-        "text": "The value predicted by the line at x = 4 is 49, the same as the actual y-value.",
-        "rationale": "49 is the actual value; the prediction is 52."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Predicted y = 52; actual = 49; the difference is −3.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "data",
-      "scatterplot",
-      "residual",
-      "family:sp_residual"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            36
-          ],
-          [
-            2,
-            39
-          ],
-          [
-            3,
-            43
-          ],
-          [
-            4,
-            49
-          ],
-          [
-            10,
-            88
-          ],
-          [
-            11,
-            97
-          ],
-          [
-            13,
-            109
-          ]
-        ],
-        "line": {
-          "m": 6,
-          "b": 28
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "res=-3"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0004",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = −9x + 16. According to the model, for what value of x is the predicted value of y equal to −11?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-5/9",
-        "rationale": "Subtract the intercept; don't add it."
-      },
-      {
-        "id": "C",
-        "text": "-27",
-        "rationale": "Divide by the slope after subtracting the intercept."
-      },
-      {
-        "id": "D",
-        "text": "115",
-        "rationale": "This evaluates the model at x = −11 instead of solving for x."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Solve −11 = −9x + 16: −9x = −27, so x = 3.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "family:sp_predict"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            10
-          ],
-          [
-            2,
-            -5
-          ],
-          [
-            4,
-            -23
-          ],
-          [
-            8,
-            -54
-          ],
-          [
-            9,
-            -64
-          ],
-          [
-            10,
-            -74
-          ],
-          [
-            13,
-            -101
-          ]
-        ],
-        "line": {
-          "m": -9,
-          "b": 16
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "y=-11 at x=3"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0005",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = −9x + 23. According to the model, for what value of x is the predicted value of y equal to −49?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "464",
-        "rationale": "This evaluates the model at x = −49 instead of solving for x."
-      },
-      {
-        "id": "B",
-        "text": "26/9",
-        "rationale": "Subtract the intercept; don't add it."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "-72",
-        "rationale": "Divide by the slope after subtracting the intercept."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Solve −49 = −9x + 23: −9x = −72, so x = 8.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "family:sp_predict"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            2,
-            6
-          ],
-          [
-            5,
-            -23
-          ],
-          [
-            6,
-            -29
-          ],
-          [
-            7,
-            -38
-          ],
-          [
-            8,
-            -51
-          ],
-          [
-            9,
-            -56
-          ],
-          [
-            10,
-            -65
-          ]
-        ],
-        "line": {
-          "m": -9,
-          "b": 23
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "y=-49 at x=8"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0006",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows value (thousands of dollars) versus age of car (years) for x-values from 1 to 13, with line of best fit y = −2x + 7. A student uses the model to predict y when x = 22. Which statement best describes this prediction?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It is an interpolation within the range of the observed data, so it is reliable.",
-        "rationale": "x = 22 is beyond the largest observed x-value, 13."
-      },
-      {
-        "id": "B",
-        "text": "It is an extrapolation beyond the observed data, so it may be unreliable.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "It cannot be computed because x = 22 does not appear among the data points.",
-        "rationale": "The equation can be evaluated at any x; the issue is reliability."
-      },
-      {
-        "id": "D",
-        "text": "It is reliable because the model gives an exact value, y = −37, at x = 22.",
-        "rationale": "A value from the model is not automatically reliable outside the data's range."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "x = 22 lies outside the observed range (1 to 13), so using the model there is extrapolation.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "association",
-      "family:sp_association"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            4
-          ],
-          [
-            3,
-            0
-          ],
-          [
-            5,
-            -1
-          ],
-          [
-            6,
-            -8
-          ],
-          [
-            7,
-            -5
-          ],
-          [
-            8,
-            -11
-          ],
-          [
-            13,
-            -20
-          ]
-        ],
-        "line": {
-          "m": -2,
-          "b": 7
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "extrapolate x=22"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0007",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows value (thousands of dollars) (y) versus age of car (years) (x) for a sample, and the line of best fit is y = −9x + 11. Which statement is the best interpretation of the number 9 in this context?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "When the age of car is 0, the predicted value is about 9 thousand dollars.",
-        "rationale": "That would describe the intercept, which is 11."
-      },
-      {
-        "id": "B",
-        "text": "For each additional year, the predicted value decreases by about 9 thousand dollars.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "The value is exactly 9 thousand dollars for every data point.",
+        "text": "The heart rate is exactly 9 bpm for every data point.",
         "rationale": "A line of best fit predicts; it doesn't fit every point exactly."
       },
       {
+        "id": "B",
+        "text": "For each additional minute, the predicted heart rate increases by about 9 bpm.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "When the minutes of exercise is 0, the predicted heart rate is about 9 bpm.",
+        "rationale": "That would describe the intercept, which is 26."
+      },
+      {
         "id": "D",
-        "text": "For each additional year, the predicted value increases by about 9 thousand dollars.",
-        "rationale": "The sign of the slope is negative."
+        "text": "For each additional minute, the predicted heart rate decreases by about 9 bpm.",
+        "rationale": "The sign of the slope is positive."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The slope −9 is the predicted change in y (value (thousands of dollars)) per unit of x (age of car (years)).",
+    "explanation": "The slope 9 is the predicted change in y (heart rate (bpm)) per unit of x (minutes of exercise).",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -568,124 +210,44 @@
         "points": [
           [
             1,
-            1
+            37
           ],
           [
-            3,
-            -17
+            4,
+            65
           ],
           [
             6,
-            -45
-          ],
-          [
-            7,
-            -53
-          ],
-          [
-            9,
-            -73
-          ],
-          [
-            10,
-            -78
-          ],
-          [
-            12,
-            -99
-          ]
-        ],
-        "line": {
-          "m": -9,
-          "b": 11
-        },
-        "xlabel": "age of car (years)"
-      }
-    },
-    "answer_verification": "slope=-9"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0008",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 0.3x + 19.3. If the point (10, 17) were removed and the line refit, how would the slope most likely change?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The slope would not change, because one point cannot affect the line.",
-        "rationale": "Every point affects a least-squares line."
-      },
-      {
-        "id": "B",
-        "text": "The slope would increase.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "The slope would become 0.",
-        "rationale": "The remaining points still show a clear trend."
-      },
-      {
-        "id": "D",
-        "text": "The slope would decrease.",
-        "rationale": "Think about which way the outlier pulls the line."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The outlier is below the line on the right, which tilts the line downward; removing it raises the slope.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "data",
-      "scatterplot",
-      "outlier",
-      "family:sp_outlier_point"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            19
-          ],
-          [
-            3,
-            22
+            79
           ],
           [
             8,
-            22
+            97
           ],
           [
-            10,
-            17
+            9,
+            104
           ],
           [
-            13,
-            26
+            11,
+            124
+          ],
+          [
+            12,
+            134
           ]
         ],
         "line": {
-          "m": 0.3,
-          "b": 19.3
+          "m": 9,
+          "b": 26
         },
-        "xlabel": "x"
+        "xlabel": "minutes of exercise"
       }
     },
-    "answer_verification": "outlier (10,17)"
+    "answer_verification": "slope=9"
   },
   {
-    "question_id": "psat-math-scatterplots-hard-b0009",
+    "question_id": "psat-math-scatterplots-hard-b0004",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -696,31 +258,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot passes through (6, 53) and (10, 65). Based on the line, what value of y is predicted when x = 13?",
+    "prompt": "The line of best fit for the scatterplot passes through (1, 16) and (4, 4). Based on the line, what value of y is predicted when x = 11?",
     "choices": [
       {
         "id": "A",
-        "text": "74",
-        "rationale": "Correct."
+        "text": "-44",
+        "rationale": "Include the intercept."
       },
       {
         "id": "B",
-        "text": "-4",
-        "rationale": "Sign slip on the slope."
+        "text": "11",
+        "rationale": "Each unit of x changes y by −4, not 1."
       },
       {
         "id": "C",
-        "text": "68",
-        "rationale": "Each unit of x changes y by 3, not 1."
+        "text": "64",
+        "rationale": "Sign slip on the slope."
       },
       {
         "id": "D",
-        "text": "39",
-        "rationale": "Include the intercept."
+        "text": "-24",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Slope 3 and intercept 35 give y = 3x + 35; at x = 13, y = 74.",
+    "correct_choice": "D",
+    "explanation": "Slope −4 and intercept 20 give y = −4x + 20; at x = 11, y = −24.",
     "estimated_time_seconds": 95,
     "tags": [
       "data",
@@ -736,277 +298,44 @@
         "points": [
           [
             2,
-            39
-          ],
-          [
-            3,
-            42
-          ],
-          [
-            6,
-            55
-          ],
-          [
-            10,
-            63
-          ],
-          [
-            11,
-            66
-          ],
-          [
-            12,
-            72
-          ],
-          [
-            13,
-            74
-          ]
-        ],
-        "line": {
-          "m": 3,
-          "b": 35
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "y=74"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0010",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows test score (y) versus hours studied (x) for a sample, and the line of best fit is y = 2x + 15. Which statement is the best interpretation of the number 2 in this context?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "When the hours studied is 0, the predicted test score is about 2 points.",
-        "rationale": "That would describe the intercept, which is 15."
-      },
-      {
-        "id": "B",
-        "text": "For each additional hour, the predicted test score decreases by about 2 points.",
-        "rationale": "The sign of the slope is positive."
-      },
-      {
-        "id": "C",
-        "text": "The test score is exactly 2 points for every data point.",
-        "rationale": "A line of best fit predicts; it doesn't fit every point exactly."
-      },
-      {
-        "id": "D",
-        "text": "For each additional hour, the predicted test score increases by about 2 points.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The slope 2 is the predicted change in y (test score) per unit of x (hours studied).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "family:sp_interpret"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            2,
-            16
-          ],
-          [
-            3,
-            24
-          ],
-          [
-            4,
-            21
-          ],
-          [
-            5,
-            28
-          ],
-          [
-            6,
-            28
-          ],
-          [
-            8,
-            32
-          ],
-          [
-            11,
-            34
-          ]
-        ],
-        "line": {
-          "m": 2,
-          "b": 15
-        },
-        "xlabel": "hours studied"
-      }
-    },
-    "answer_verification": "slope=2"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0011",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 9x + 33. One data point is (1, 43). By how much does the actual y-value exceed the value predicted by the line?",
-    "answer": {
-      "type": "numeric",
-      "value": 1,
-      "accepted": [
-        "1"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Predicted 42; 43 − 42 = 1.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "grid-in",
-      "family:sp_gridin"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            43
-          ],
-          [
-            2,
-            51
-          ],
-          [
-            3,
-            60
-          ],
-          [
-            6,
-            85
-          ],
-          [
-            8,
-            108
-          ],
-          [
-            10,
-            122
-          ],
-          [
-            11,
-            133
-          ]
-        ],
-        "line": {
-          "m": 9,
-          "b": 33
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "val=1"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0012",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 7x + 4. One data point is (1, 12). By how much does the actual y-value exceed the value predicted by the line?",
-    "answer": {
-      "type": "numeric",
-      "value": 1,
-      "accepted": [
-        "1"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Predicted 11; 12 − 11 = 1.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "grid-in",
-      "family:sp_gridin"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
             12
           ],
           [
             3,
-            22
+            7
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            3
           ],
           [
             6,
-            45
+            -4
           ],
           [
             7,
-            52
-          ],
-          [
-            8,
-            59
-          ],
-          [
-            10,
-            74
+            -8
           ],
           [
             12,
-            87
+            -25
           ]
         ],
         "line": {
-          "m": 7,
-          "b": 4
+          "m": -4,
+          "b": 20
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "val=1"
+    "answer_verification": "y=-24"
   },
   {
-    "question_id": "psat-math-scatterplots-hard-b0013",
+    "question_id": "psat-math-scatterplots-hard-b0005",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1017,31 +346,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = −2x + 3. According to the model, for what value of x is the predicted value of y equal to −1?",
+    "prompt": "The line of best fit for the scatterplot is y = 3x + 23. According to the model, for what value of x is the predicted value of y equal to 32?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Correct."
+        "text": "119",
+        "rationale": "This evaluates the model at x = 32 instead of solving for x."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "This evaluates the model at x = −1 instead of solving for x."
+        "text": "3",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-4",
-        "rationale": "Divide by the slope after subtracting the intercept."
+        "text": "55/3",
+        "rationale": "Subtract the intercept; don't add it."
       },
       {
         "id": "D",
-        "text": "-1",
-        "rationale": "Subtract the intercept; don't add it."
+        "text": "9",
+        "rationale": "Divide by the slope after subtracting the intercept."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Solve −1 = −2x + 3: −2x = −4, so x = 2.",
+    "correct_choice": "B",
+    "explanation": "Solve 32 = 3x + 23: 3x = 9, so x = 3.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -1055,45 +384,45 @@
         "caption": "Scatterplot with line of best fit",
         "points": [
           [
-            3,
-            -6
+            2,
+            29
           ],
           [
             5,
-            -4
+            39
+          ],
+          [
+            7,
+            43
           ],
           [
             8,
-            -13
+            48
           ],
           [
             9,
-            -14
+            50
           ],
           [
             10,
-            -18
+            53
           ],
           [
-            11,
-            -17
-          ],
-          [
-            12,
-            -19
+            13,
+            65
           ]
         ],
         "line": {
-          "m": -2,
-          "b": 3
+          "m": 3,
+          "b": 23
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "y=-1 at x=2"
+    "answer_verification": "y=32 at x=3"
   },
   {
-    "question_id": "psat-math-scatterplots-hard-b0014",
+    "question_id": "psat-math-scatterplots-hard-b0006",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1104,22 +433,358 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The scatterplot shows heart rate (bpm) versus minutes of exercise for x-values from 4 to 13, with line of best fit y = −5x + 20. A student uses the model to predict y when x = 22. Which statement best describes this prediction?",
+    "prompt": "The line of best fit for the scatterplot is y = −2x. According to the model, for what value of x is the predicted value of y equal to −16?",
     "choices": [
       {
         "id": "A",
-        "text": "It is reliable because the model gives an exact value, y = −90, at x = 22.",
-        "rationale": "A value from the model is not automatically reliable outside the data's range."
+        "text": "-8",
+        "rationale": "Sign slip."
+      },
+      {
+        "id": "B",
+        "text": "-16",
+        "rationale": "Divide by the slope after subtracting the intercept."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "32",
+        "rationale": "This evaluates the model at x = −16 instead of solving for x."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Solve −16 = −2x: −2x = −16, so x = 8.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "scatterplot",
+      "family:sp_predict"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            1,
+            -4
+          ],
+          [
+            2,
+            -1
+          ],
+          [
+            3,
+            -9
+          ],
+          [
+            5,
+            -9
+          ],
+          [
+            8,
+            -17
+          ],
+          [
+            12,
+            -22
+          ],
+          [
+            13,
+            -27
+          ]
+        ],
+        "line": {
+          "m": -2,
+          "b": 0
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "y=-16 at x=8"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0007",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot is y = 3x + 10. Which of the following statements about the data point (5, 22) is true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The point lies exactly on the line of best fit, so its actual and predicted y-values are equal.",
+        "rationale": "The line predicts 25, not 22."
+      },
+      {
+        "id": "B",
+        "text": "The actual y-value is 3 greater than the value predicted by the line.",
+        "rationale": "The line predicts 25; the actual 22 is below it."
+      },
+      {
+        "id": "C",
+        "text": "The actual y-value is 3 less than the value predicted by the line.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The value predicted by the line at x = 5 is 22, the same as the actual y-value.",
+        "rationale": "22 is the actual value; the prediction is 25."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Predicted y = 25; actual = 22; the difference is −3.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "data",
+      "scatterplot",
+      "residual",
+      "family:sp_residual"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            18
+          ],
+          [
+            4,
+            19
+          ],
+          [
+            5,
+            22
+          ],
+          [
+            7,
+            30
+          ],
+          [
+            8,
+            32
+          ],
+          [
+            11,
+            43
+          ]
+        ],
+        "line": {
+          "m": 3,
+          "b": 10
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "res=-3"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0008",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot is y = 5x + 17. Which of the following statements about the data point (12, 76) is true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The actual y-value is 1 less than the value predicted by the line.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "The actual y-value is 1 greater than the value predicted by the line.",
+        "rationale": "The line predicts 77; the actual 76 is below it."
+      },
+      {
+        "id": "C",
+        "text": "The point lies exactly on the line of best fit, so its actual and predicted y-values are equal.",
+        "rationale": "The line predicts 77, not 76."
+      },
+      {
+        "id": "D",
+        "text": "The value predicted by the line at x = 12 is 76, the same as the actual y-value.",
+        "rationale": "76 is the actual value; the prediction is 77."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Predicted y = 77; actual = 76; the difference is −1.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "data",
+      "scatterplot",
+      "residual",
+      "family:sp_residual"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            28
+          ],
+          [
+            7,
+            54
+          ],
+          [
+            8,
+            60
+          ],
+          [
+            9,
+            64
+          ],
+          [
+            10,
+            68
+          ],
+          [
+            12,
+            76
+          ]
+        ],
+        "line": {
+          "m": 5,
+          "b": 17
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "res=-1"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0009",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot is y = 8x + 33. One data point is (11, 123). By how much does the actual y-value exceed the value predicted by the line?",
+    "answer": {
+      "type": "numeric",
+      "value": 2,
+      "accepted": [
+        "2"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Predicted 121; 123 − 121 = 2.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "scatterplot",
+      "grid-in",
+      "family:sp_gridin"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            2,
+            47
+          ],
+          [
+            3,
+            58
+          ],
+          [
+            6,
+            80
+          ],
+          [
+            10,
+            113
+          ],
+          [
+            11,
+            123
+          ],
+          [
+            12,
+            129
+          ],
+          [
+            13,
+            135
+          ]
+        ],
+        "line": {
+          "m": 8,
+          "b": 33
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "val=2"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0010",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "model_interpret",
+    "prompt": "The scatterplot shows price (dollars) versus years since 2010 for x-values from 2 to 13, with line of best fit y = −x + 4. A student uses the model to predict y when x = 27. Which statement best describes this prediction?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It cannot be computed because x = 27 does not appear among the data points.",
+        "rationale": "The equation can be evaluated at any x; the issue is reliability."
       },
       {
         "id": "B",
         "text": "It is an interpolation within the range of the observed data, so it is reliable.",
-        "rationale": "x = 22 is beyond the largest observed x-value, 13."
+        "rationale": "x = 27 is beyond the largest observed x-value, 13."
       },
       {
         "id": "C",
-        "text": "It cannot be computed because x = 22 does not appear among the data points.",
-        "rationale": "The equation can be evaluated at any x; the issue is reliability."
+        "text": "It is reliable because the model gives an exact value, y = −23, at x = 27.",
+        "rationale": "A value from the model is not automatically reliable outside the data's range."
       },
       {
         "id": "D",
@@ -1128,7 +793,7 @@
       }
     ],
     "correct_choice": "D",
-    "explanation": "x = 22 lies outside the observed range (4 to 13), so using the model there is extrapolation.",
+    "explanation": "x = 27 lies outside the observed range (2 to 13), so using the model there is extrapolation.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -1143,42 +808,371 @@
         "caption": "Scatterplot with line of best fit",
         "points": [
           [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
             4,
             -3
           ],
           [
-            6,
-            -12
-          ],
-          [
             7,
-            -12
-          ],
-          [
-            8,
-            -22
+            -2
           ],
           [
             9,
-            -22
+            -5
           ],
           [
-            10,
-            -27
+            12,
+            -7
           ],
           [
             13,
-            -42
+            -7
           ]
         ],
         "line": {
-          "m": -5,
-          "b": 20
+          "m": -1,
+          "b": 4
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "extrapolate x=22"
+    "answer_verification": "extrapolate x=27"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0011",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot is y = 4.4x + 30.1. If the point (3, 51) were removed and the line refit, how would the slope most likely change?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The slope would become 0.",
+        "rationale": "The remaining points still show a clear trend."
+      },
+      {
+        "id": "B",
+        "text": "The slope would not change, because one point cannot affect the line.",
+        "rationale": "Every point affects a least-squares line."
+      },
+      {
+        "id": "C",
+        "text": "The slope would decrease.",
+        "rationale": "Think about which way the outlier pulls the line."
+      },
+      {
+        "id": "D",
+        "text": "The slope would increase.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The outlier is above the line on the left, which tilts the line downward; removing it raises the slope.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "data",
+      "scatterplot",
+      "outlier",
+      "family:sp_outlier_point"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            3,
+            51
+          ],
+          [
+            4,
+            44
+          ],
+          [
+            5,
+            48
+          ],
+          [
+            10,
+            72
+          ],
+          [
+            12,
+            87
+          ]
+        ],
+        "line": {
+          "m": 4.4,
+          "b": 30.1
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "outlier (3,51)"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0012",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot is y = −4x + 24. Which of the following statements about the data point (1, 19) is true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The point lies exactly on the line of best fit, so its actual and predicted y-values are equal.",
+        "rationale": "The line predicts 20, not 19."
+      },
+      {
+        "id": "B",
+        "text": "The actual y-value is 1 greater than the value predicted by the line.",
+        "rationale": "The line predicts 20; the actual 19 is below it."
+      },
+      {
+        "id": "C",
+        "text": "The value predicted by the line at x = 1 is 19, the same as the actual y-value.",
+        "rationale": "19 is the actual value; the prediction is 20."
+      },
+      {
+        "id": "D",
+        "text": "The actual y-value is 1 less than the value predicted by the line.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Predicted y = 20; actual = 19; the difference is −1.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "data",
+      "scatterplot",
+      "residual",
+      "family:sp_residual"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            1,
+            19
+          ],
+          [
+            2,
+            19
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            8,
+            -6
+          ],
+          [
+            9,
+            -15
+          ]
+        ],
+        "line": {
+          "m": -4,
+          "b": 24
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "res=-1"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0013",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "model_interpret",
+    "prompt": "The scatterplot shows value (thousands of dollars) versus age of car (years) for x-values from 2 to 11, with line of best fit y = 2x + 21. A student uses the model to predict y when x = 24. Which statement best describes this prediction?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It is an interpolation within the range of the observed data, so it is reliable.",
+        "rationale": "x = 24 is beyond the largest observed x-value, 11."
+      },
+      {
+        "id": "B",
+        "text": "It is reliable because the model gives an exact value, y = 69, at x = 24.",
+        "rationale": "A value from the model is not automatically reliable outside the data's range."
+      },
+      {
+        "id": "C",
+        "text": "It cannot be computed because x = 24 does not appear among the data points.",
+        "rationale": "The equation can be evaluated at any x; the issue is reliability."
+      },
+      {
+        "id": "D",
+        "text": "It is an extrapolation beyond the observed data, so it may be unreliable.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "x = 24 lies outside the observed range (2 to 11), so using the model there is extrapolation.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "scatterplot",
+      "association",
+      "family:sp_association"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            2,
+            23
+          ],
+          [
+            3,
+            26
+          ],
+          [
+            4,
+            31
+          ],
+          [
+            7,
+            37
+          ],
+          [
+            8,
+            38
+          ],
+          [
+            10,
+            39
+          ],
+          [
+            11,
+            41
+          ]
+        ],
+        "line": {
+          "m": 2,
+          "b": 21
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "extrapolate x=24"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0014",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot is y = 7x + 19. One data point is (2, 34). By how much does the actual y-value exceed the value predicted by the line?",
+    "answer": {
+      "type": "numeric",
+      "value": 1,
+      "accepted": [
+        "1"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Predicted 33; 34 − 33 = 1.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "scatterplot",
+      "grid-in",
+      "family:sp_gridin"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            2,
+            34
+          ],
+          [
+            5,
+            53
+          ],
+          [
+            6,
+            60
+          ],
+          [
+            7,
+            71
+          ],
+          [
+            9,
+            84
+          ],
+          [
+            10,
+            89
+          ],
+          [
+            11,
+            93
+          ]
+        ],
+        "line": {
+          "m": 7,
+          "b": 19
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "val=1"
   },
   {
     "question_id": "psat-math-scatterplots-hard-b0015",
@@ -1192,30 +1186,30 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The scatterplot shows heart rate (bpm) (y) versus minutes of exercise (x) for a sample, and the line of best fit is y = 3x + 16. Which statement is the best interpretation of the number 3 in this context?",
+    "prompt": "The scatterplot shows heart rate (bpm) (y) versus minutes of exercise (x) for a sample, and the line of best fit is y = 3x + 12. Which statement is the best interpretation of the number 3 in this context?",
     "choices": [
       {
         "id": "A",
-        "text": "The heart rate is exactly 3 bpm for every data point.",
-        "rationale": "A line of best fit predicts; it doesn't fit every point exactly."
-      },
-      {
-        "id": "B",
-        "text": "For each additional minute, the predicted heart rate decreases by about 3 bpm.",
-        "rationale": "The sign of the slope is positive."
-      },
-      {
-        "id": "C",
         "text": "For each additional minute, the predicted heart rate increases by about 3 bpm.",
         "rationale": "Correct."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "The heart rate is exactly 3 bpm for every data point.",
+        "rationale": "A line of best fit predicts; it doesn't fit every point exactly."
+      },
+      {
+        "id": "C",
         "text": "When the minutes of exercise is 0, the predicted heart rate is about 3 bpm.",
-        "rationale": "That would describe the intercept, which is 16."
+        "rationale": "That would describe the intercept, which is 12."
+      },
+      {
+        "id": "D",
+        "text": "For each additional minute, the predicted heart rate decreases by about 3 bpm.",
+        "rationale": "The sign of the slope is positive."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "A",
     "explanation": "The slope 3 is the predicted change in y (heart rate (bpm)) per unit of x (minutes of exercise).",
     "estimated_time_seconds": 85,
     "tags": [
@@ -1231,27 +1225,27 @@
         "points": [
           [
             1,
-            21
+            17
           ],
           [
             3,
-            25
+            18
           ],
           [
-            4,
-            29
-          ],
-          [
-            5,
-            31
-          ],
-          [
-            7,
+            8,
             34
           ],
           [
+            9,
+            36
+          ],
+          [
             11,
-            50
+            42
+          ],
+          [
+            12,
+            48
           ],
           [
             13,
@@ -1260,7 +1254,7 @@
         ],
         "line": {
           "m": 3,
-          "b": 16
+          "b": 12
         },
         "xlabel": "minutes of exercise"
       }
@@ -1279,37 +1273,37 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = −4x + 20. Which of the following statements about the data point (5, −3) is true?",
+    "prompt": "The scatterplot shows test score versus hours studied for x-values from 1 to 13, with line of best fit y = 2x + 12. A student uses the model to predict y when x = 21. Which statement best describes this prediction?",
     "choices": [
       {
         "id": "A",
-        "text": "The value predicted by the line at x = 5 is −3, the same as the actual y-value.",
-        "rationale": "−3 is the actual value; the prediction is 0."
+        "text": "It is reliable because the model gives an exact value, y = 54, at x = 21.",
+        "rationale": "A value from the model is not automatically reliable outside the data's range."
       },
       {
         "id": "B",
-        "text": "The actual y-value is 3 greater than the value predicted by the line.",
-        "rationale": "The line predicts 0; the actual −3 is below it."
+        "text": "It is an extrapolation beyond the observed data, so it may be unreliable.",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "The point lies exactly on the line of best fit, so its actual and predicted y-values are equal.",
-        "rationale": "The line predicts 0, not −3."
+        "text": "It cannot be computed because x = 21 does not appear among the data points.",
+        "rationale": "The equation can be evaluated at any x; the issue is reliability."
       },
       {
         "id": "D",
-        "text": "The actual y-value is 3 less than the value predicted by the line.",
-        "rationale": "Correct."
+        "text": "It is an interpolation within the range of the observed data, so it is reliable.",
+        "rationale": "x = 21 is beyond the largest observed x-value, 13."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Predicted y = 0; actual = −3; the difference is −3.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "x = 21 lies outside the observed range (1 to 13), so using the model there is extrapolation.",
+    "estimated_time_seconds": 85,
     "tags": [
       "data",
       "scatterplot",
-      "residual",
-      "family:sp_residual"
+      "association",
+      "family:sp_association"
     ],
     "stimulus": {
       "type": "figure",
@@ -1318,42 +1312,42 @@
         "caption": "Scatterplot with line of best fit",
         "points": [
           [
+            1,
+            13
+          ],
+          [
             2,
-            9
+            19
           ],
           [
-            3,
-            11
-          ],
-          [
-            5,
-            -3
-          ],
-          [
-            6,
-            -7
-          ],
-          [
-            7,
-            -11
+            8,
+            28
           ],
           [
             9,
-            -13
+            32
           ],
           [
-            12,
-            -27
+            10,
+            35
+          ],
+          [
+            11,
+            35
+          ],
+          [
+            13,
+            38
           ]
         ],
         "line": {
-          "m": -4,
-          "b": 20
+          "m": 2,
+          "b": 12
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "res=-3"
+    "answer_verification": "extrapolate x=21"
   },
   {
     "question_id": "psat-math-scatterplots-hard-b0017",
@@ -1367,36 +1361,37 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The scatterplot shows heart rate (bpm) (y) versus minutes of exercise (x) for a sample, and the line of best fit is y = 8x + 45. Which statement is the best interpretation of the number 8 in this context?",
+    "prompt": "The line of best fit for the scatterplot is y = x + 28. Which of the following statements about the data point (10, 40) is true?",
     "choices": [
       {
         "id": "A",
-        "text": "For each additional minute, the predicted heart rate decreases by about 8 bpm.",
-        "rationale": "The sign of the slope is positive."
+        "text": "The value predicted by the line at x = 10 is 40, the same as the actual y-value.",
+        "rationale": "40 is the actual value; the prediction is 38."
       },
       {
         "id": "B",
-        "text": "For each additional minute, the predicted heart rate increases by about 8 bpm.",
-        "rationale": "Correct."
+        "text": "The actual y-value is 2 less than the value predicted by the line.",
+        "rationale": "The line predicts 38; the actual 40 is above it."
       },
       {
         "id": "C",
-        "text": "The heart rate is exactly 8 bpm for every data point.",
-        "rationale": "A line of best fit predicts; it doesn't fit every point exactly."
+        "text": "The actual y-value is 2 greater than the value predicted by the line.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "When the minutes of exercise is 0, the predicted heart rate is about 8 bpm.",
-        "rationale": "That would describe the intercept, which is 45."
+        "text": "The point lies exactly on the line of best fit, so its actual and predicted y-values are equal.",
+        "rationale": "The line predicts 38, not 40."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The slope 8 is the predicted change in y (heart rate (bpm)) per unit of x (minutes of exercise).",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "Predicted y = 38; actual = 40; the difference is 2.",
+    "estimated_time_seconds": 95,
     "tags": [
       "data",
       "scatterplot",
-      "family:sp_interpret"
+      "residual",
+      "family:sp_residual"
     ],
     "stimulus": {
       "type": "figure",
@@ -1405,42 +1400,42 @@
         "caption": "Scatterplot with line of best fit",
         "points": [
           [
-            3,
-            67
+            2,
+            28
           ],
           [
             5,
-            84
+            35
           ],
           [
-            8,
-            110
+            7,
+            34
           ],
           [
             9,
-            119
+            36
           ],
           [
             10,
-            123
+            40
           ],
           [
             12,
-            142
+            43
           ],
           [
             13,
-            146
+            41
           ]
         ],
         "line": {
-          "m": 8,
-          "b": 45
+          "m": 1,
+          "b": 28
         },
-        "xlabel": "minutes of exercise"
+        "xlabel": "x"
       }
     },
-    "answer_verification": "slope=8"
+    "answer_verification": "res=2"
   },
   {
     "question_id": "psat-math-scatterplots-hard-b0018",
@@ -1454,295 +1449,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 4x + 24. Which of the following statements about the data point (3, 35) is true?",
+    "prompt": "The scatterplot shows price (dollars) (y) versus years since 2010 (x) for a sample, and the line of best fit is y = 8x + 14. Which statement is the best interpretation of the number 8 in this context?",
     "choices": [
       {
         "id": "A",
-        "text": "The actual y-value is 1 greater than the value predicted by the line.",
-        "rationale": "The line predicts 36; the actual 35 is below it."
-      },
-      {
-        "id": "B",
-        "text": "The value predicted by the line at x = 3 is 35, the same as the actual y-value.",
-        "rationale": "35 is the actual value; the prediction is 36."
-      },
-      {
-        "id": "C",
-        "text": "The point lies exactly on the line of best fit, so its actual and predicted y-values are equal.",
-        "rationale": "The line predicts 36, not 35."
-      },
-      {
-        "id": "D",
-        "text": "The actual y-value is 1 less than the value predicted by the line.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Predicted y = 36; actual = 35; the difference is −1.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "data",
-      "scatterplot",
-      "residual",
-      "family:sp_residual"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            29
-          ],
-          [
-            3,
-            35
-          ],
-          [
-            4,
-            41
-          ],
-          [
-            7,
-            50
-          ],
-          [
-            9,
-            63
-          ],
-          [
-            11,
-            65
-          ],
-          [
-            13,
-            76
-          ]
-        ],
-        "line": {
-          "m": 4,
-          "b": 24
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "res=-1"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0019",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows price (dollars) versus years since 2010 for x-values from 1 to 11, with line of best fit y = −2x + 29. A student uses the model to predict y when x = 18. Which statement best describes this prediction?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It cannot be computed because x = 18 does not appear among the data points.",
-        "rationale": "The equation can be evaluated at any x; the issue is reliability."
-      },
-      {
-        "id": "B",
-        "text": "It is an extrapolation beyond the observed data, so it may be unreliable.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "It is reliable because the model gives an exact value, y = −7, at x = 18.",
-        "rationale": "A value from the model is not automatically reliable outside the data's range."
-      },
-      {
-        "id": "D",
-        "text": "It is an interpolation within the range of the observed data, so it is reliable.",
-        "rationale": "x = 18 is beyond the largest observed x-value, 11."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "x = 18 lies outside the observed range (1 to 11), so using the model there is extrapolation.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "association",
-      "family:sp_association"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            25
-          ],
-          [
-            2,
-            25
-          ],
-          [
-            3,
-            26
-          ],
-          [
-            4,
-            24
-          ],
-          [
-            5,
-            19
-          ],
-          [
-            7,
-            13
-          ],
-          [
-            11,
-            10
-          ]
-        ],
-        "line": {
-          "m": -2,
-          "b": 29
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "extrapolate x=18"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0020",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows heart rate (bpm) versus minutes of exercise for x-values from 1 to 13, with line of best fit y = 4x. A student uses the model to predict y when x = 19. Which statement best describes this prediction?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It cannot be computed because x = 19 does not appear among the data points.",
-        "rationale": "The equation can be evaluated at any x; the issue is reliability."
-      },
-      {
-        "id": "B",
-        "text": "It is an interpolation within the range of the observed data, so it is reliable.",
-        "rationale": "x = 19 is beyond the largest observed x-value, 13."
-      },
-      {
-        "id": "C",
-        "text": "It is an extrapolation beyond the observed data, so it may be unreliable.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "It is reliable because the model gives an exact value, y = 76, at x = 19.",
-        "rationale": "A value from the model is not automatically reliable outside the data's range."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "x = 19 lies outside the observed range (1 to 13), so using the model there is extrapolation.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "association",
-      "family:sp_association"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            5
-          ],
-          [
-            5,
-            20
-          ],
-          [
-            6,
-            21
-          ],
-          [
-            7,
-            25
-          ],
-          [
-            9,
-            34
-          ],
-          [
-            10,
-            39
-          ],
-          [
-            13,
-            53
-          ]
-        ],
-        "line": {
-          "m": 4,
-          "b": 0
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "extrapolate x=19"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0021",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows ice cream sales (y) versus temperature (°F) (x) for a sample, and the line of best fit is y = 6x + 10. Which statement is the best interpretation of the number 6 in this context?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "When the temperature is 0, the predicted ice cream sales is about 6 sales.",
-        "rationale": "That would describe the intercept, which is 10."
-      },
-      {
-        "id": "B",
-        "text": "For each additional degree, the predicted ice cream sales decreases by about 6 sales.",
-        "rationale": "The sign of the slope is positive."
-      },
-      {
-        "id": "C",
-        "text": "The ice cream sales is exactly 6 sales for every data point.",
+        "text": "The price is exactly 8 dollars for every data point.",
         "rationale": "A line of best fit predicts; it doesn't fit every point exactly."
       },
       {
-        "id": "D",
-        "text": "For each additional degree, the predicted ice cream sales increases by about 6 sales.",
+        "id": "B",
+        "text": "For each additional year, the predicted price increases by about 8 dollars.",
         "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "For each additional year, the predicted price decreases by about 8 dollars.",
+        "rationale": "The sign of the slope is positive."
+      },
+      {
+        "id": "D",
+        "text": "When the years since 2010 is 0, the predicted price is about 8 dollars.",
+        "rationale": "That would describe the intercept, which is 14."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The slope 6 is the predicted change in y (ice cream sales) per unit of x (temperature (°F)).",
+    "correct_choice": "B",
+    "explanation": "The slope 8 is the predicted change in y (price (dollars)) per unit of x (years since 2010).",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -1757,396 +1488,44 @@
         "points": [
           [
             1,
-            13
-          ],
-          [
-            3,
-            25
-          ],
-          [
-            5,
-            38
-          ],
-          [
-            7,
-            51
-          ],
-          [
-            10,
-            67
-          ],
-          [
-            11,
-            77
-          ],
-          [
-            13,
-            87
-          ]
-        ],
-        "line": {
-          "m": 6,
-          "b": 10
-        },
-        "xlabel": "temperature (°F)"
-      }
-    },
-    "answer_verification": "slope=6"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0022",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = −4x + 25. Which of the following statements about the data point (1, 24) is true?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The actual y-value is 3 greater than the value predicted by the line.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "The value predicted by the line at x = 1 is 24, the same as the actual y-value.",
-        "rationale": "24 is the actual value; the prediction is 21."
-      },
-      {
-        "id": "C",
-        "text": "The actual y-value is 3 less than the value predicted by the line.",
-        "rationale": "The line predicts 21; the actual 24 is above it."
-      },
-      {
-        "id": "D",
-        "text": "The point lies exactly on the line of best fit, so its actual and predicted y-values are equal.",
-        "rationale": "The line predicts 21, not 24."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Predicted y = 21; actual = 24; the difference is 3.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "data",
-      "scatterplot",
-      "residual",
-      "family:sp_residual"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
             24
           ],
           [
-            5,
-            2
+            4,
+            43
           ],
           [
             6,
-            2
+            60
+          ],
+          [
+            7,
+            68
+          ],
+          [
+            8,
+            78
           ],
           [
             9,
-            -10
+            88
           ],
           [
             10,
-            -13
-          ],
-          [
-            12,
-            -22
-          ],
-          [
-            13,
-            -26
+            96
           ]
         ],
         "line": {
-          "m": -4,
-          "b": 25
+          "m": 8,
+          "b": 14
         },
-        "xlabel": "x"
+        "xlabel": "years since 2010"
       }
     },
-    "answer_verification": "res=3"
+    "answer_verification": "slope=8"
   },
   {
-    "question_id": "psat-math-scatterplots-hard-b0023",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows value (thousands of dollars) versus age of car (years) for x-values from 3 to 12, with line of best fit y = 2x + 2. A student uses the model to predict y when x = 26. Which statement best describes this prediction?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It is an interpolation within the range of the observed data, so it is reliable.",
-        "rationale": "x = 26 is beyond the largest observed x-value, 12."
-      },
-      {
-        "id": "B",
-        "text": "It is reliable because the model gives an exact value, y = 54, at x = 26.",
-        "rationale": "A value from the model is not automatically reliable outside the data's range."
-      },
-      {
-        "id": "C",
-        "text": "It cannot be computed because x = 26 does not appear among the data points.",
-        "rationale": "The equation can be evaluated at any x; the issue is reliability."
-      },
-      {
-        "id": "D",
-        "text": "It is an extrapolation beyond the observed data, so it may be unreliable.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "x = 26 lies outside the observed range (3 to 12), so using the model there is extrapolation.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "association",
-      "family:sp_association"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            3,
-            10
-          ],
-          [
-            4,
-            7
-          ],
-          [
-            6,
-            11
-          ],
-          [
-            7,
-            19
-          ],
-          [
-            10,
-            24
-          ],
-          [
-            11,
-            25
-          ],
-          [
-            12,
-            29
-          ]
-        ],
-        "line": {
-          "m": 2,
-          "b": 2
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "extrapolate x=26"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0024",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows value (thousands of dollars) versus age of car (years) for x-values from 2 to 13, with line of best fit y = 2x + 4. A student uses the model to predict y when x = 19. Which statement best describes this prediction?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It is an extrapolation beyond the observed data, so it may be unreliable.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "It is reliable because the model gives an exact value, y = 42, at x = 19.",
-        "rationale": "A value from the model is not automatically reliable outside the data's range."
-      },
-      {
-        "id": "C",
-        "text": "It cannot be computed because x = 19 does not appear among the data points.",
-        "rationale": "The equation can be evaluated at any x; the issue is reliability."
-      },
-      {
-        "id": "D",
-        "text": "It is an interpolation within the range of the observed data, so it is reliable.",
-        "rationale": "x = 19 is beyond the largest observed x-value, 13."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "x = 19 lies outside the observed range (2 to 13), so using the model there is extrapolation.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "association",
-      "family:sp_association"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            2,
-            9
-          ],
-          [
-            3,
-            11
-          ],
-          [
-            5,
-            16
-          ],
-          [
-            10,
-            24
-          ],
-          [
-            11,
-            24
-          ],
-          [
-            12,
-            28
-          ],
-          [
-            13,
-            30
-          ]
-        ],
-        "line": {
-          "m": 2,
-          "b": 4
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "extrapolate x=19"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0025",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows test score versus hours studied for x-values from 1 to 12, with line of best fit y = −x + 26. A student uses the model to predict y when x = 17. Which statement best describes this prediction?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It cannot be computed because x = 17 does not appear among the data points.",
-        "rationale": "The equation can be evaluated at any x; the issue is reliability."
-      },
-      {
-        "id": "B",
-        "text": "It is an extrapolation beyond the observed data, so it may be unreliable.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "It is reliable because the model gives an exact value, y = 9, at x = 17.",
-        "rationale": "A value from the model is not automatically reliable outside the data's range."
-      },
-      {
-        "id": "D",
-        "text": "It is an interpolation within the range of the observed data, so it is reliable.",
-        "rationale": "x = 17 is beyond the largest observed x-value, 12."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "x = 17 lies outside the observed range (1 to 12), so using the model there is extrapolation.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "association",
-      "family:sp_association"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            24
-          ],
-          [
-            3,
-            22
-          ],
-          [
-            4,
-            21
-          ],
-          [
-            6,
-            18
-          ],
-          [
-            7,
-            22
-          ],
-          [
-            11,
-            18
-          ],
-          [
-            12,
-            12
-          ]
-        ],
-        "line": {
-          "m": -1,
-          "b": 26
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "extrapolate x=17"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0026",
+    "question_id": "psat-math-scatterplots-hard-b0019",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -2157,31 +1536,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot passes through (1, −5) and (6, −45). Based on the line, what value of y is predicted when x = 15?",
+    "prompt": "The line of best fit for the scatterplot passes through (5, −18) and (7, −26). Based on the line, what value of y is predicted when x = 17?",
     "choices": [
       {
         "id": "A",
-        "text": "-117",
-        "rationale": "Correct."
+        "text": "-16",
+        "rationale": "Each unit of x changes y by −4, not 1."
       },
       {
         "id": "B",
-        "text": "-36",
-        "rationale": "Each unit of x changes y by −8, not 1."
+        "text": "-68",
+        "rationale": "Include the intercept."
       },
       {
         "id": "C",
-        "text": "123",
+        "text": "70",
         "rationale": "Sign slip on the slope."
       },
       {
         "id": "D",
-        "text": "-120",
-        "rationale": "Include the intercept."
+        "text": "-66",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Slope −8 and intercept 3 give y = −8x + 3; at x = 15, y = −117.",
+    "correct_choice": "D",
+    "explanation": "Slope −4 and intercept 2 give y = −4x + 2; at x = 17, y = −66.",
     "estimated_time_seconds": 95,
     "tags": [
       "data",
@@ -2196,45 +1575,45 @@
         "caption": "Scatterplot with line of best fit",
         "points": [
           [
-            2,
+            1,
+            0
+          ],
+          [
+            3,
+            -7
+          ],
+          [
+            4,
             -12
           ],
           [
-            6,
-            -46
-          ],
-          [
             7,
-            -53
+            -26
           ],
           [
             8,
-            -61
+            -33
           ],
           [
-            10,
-            -79
+            9,
+            -32
           ],
           [
             11,
-            -86
-          ],
-          [
-            13,
-            -104
+            -39
           ]
         ],
         "line": {
-          "m": -8,
-          "b": 3
+          "m": -4,
+          "b": 2
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "y=-117"
+    "answer_verification": "y=-66"
   },
   {
-    "question_id": "psat-math-scatterplots-hard-b0027",
+    "question_id": "psat-math-scatterplots-hard-b0020",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -2245,36 +1624,102 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The scatterplot shows fuel use (gallons per 100 miles) (y) versus engine size (liters) (x) for a sample, and the line of best fit is y = −4x + 35. Which statement is the best interpretation of the number 4 in this context?",
+    "prompt": "The line of best fit for the scatterplot is y = −2.2x + 24.1. If the point (5, 4) were removed and the line refit, how would the slope most likely change?",
     "choices": [
       {
         "id": "A",
-        "text": "For each additional liter, the predicted fuel use increases by about 4 gallons.",
-        "rationale": "The sign of the slope is negative."
-      },
-      {
-        "id": "B",
-        "text": "For each additional liter, the predicted fuel use decreases by about 4 gallons.",
+        "text": "The slope would decrease.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "The slope would not change, because one point cannot affect the line.",
+        "rationale": "Every point affects a least-squares line."
+      },
+      {
         "id": "C",
-        "text": "The fuel use is exactly 4 gallons for every data point.",
-        "rationale": "A line of best fit predicts; it doesn't fit every point exactly."
+        "text": "The slope would increase.",
+        "rationale": "Think about which way the outlier pulls the line."
       },
       {
         "id": "D",
-        "text": "When the engine size is 0, the predicted fuel use is about 4 gallons.",
-        "rationale": "That would describe the intercept, which is 35."
+        "text": "The slope would become 0.",
+        "rationale": "The remaining points still show a clear trend."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The slope −4 is the predicted change in y (fuel use (gallons per 100 miles)) per unit of x (engine size (liters)).",
+    "correct_choice": "A",
+    "explanation": "The outlier is below the line on the left, which tilts the line upward; removing it lowers the slope.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "data",
+      "scatterplot",
+      "outlier",
+      "family:sp_outlier_point"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            2,
+            24
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            -2
+          ]
+        ],
+        "line": {
+          "m": -2.2,
+          "b": 24.1
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "outlier (5,4)"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0021",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot is y = 2x + 31. One data point is (2, 38). By how much does the actual y-value exceed the value predicted by the line?",
+    "answer": {
+      "type": "numeric",
+      "value": 3,
+      "accepted": [
+        "3"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Predicted 35; 38 − 35 = 3.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
       "scatterplot",
-      "family:sp_interpret"
+      "grid-in",
+      "family:sp_gridin"
     ],
     "stimulus": {
       "type": "figure",
@@ -2288,40 +1733,128 @@
           ],
           [
             2,
-            27
-          ],
-          [
-            4,
-            16
+            38
           ],
           [
             6,
-            9
+            43
           ],
           [
             9,
-            -4
+            51
           ],
           [
             11,
-            -8
+            56
+          ],
+          [
+            12,
+            52
           ],
           [
             13,
-            -20
+            57
           ]
         ],
         "line": {
-          "m": -4,
-          "b": 35
+          "m": 2,
+          "b": 31
         },
-        "xlabel": "engine size (liters)"
+        "xlabel": "x"
       }
     },
-    "answer_verification": "slope=-4"
+    "answer_verification": "val=3"
   },
   {
-    "question_id": "psat-math-scatterplots-hard-b0028",
+    "question_id": "psat-math-scatterplots-hard-b0022",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot passes through (1, 41) and (6, 56). Based on the line, what value of y is predicted when x = 11?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "Sign slip on the slope."
+      },
+      {
+        "id": "B",
+        "text": "61",
+        "rationale": "Each unit of x changes y by 3, not 1."
+      },
+      {
+        "id": "C",
+        "text": "71",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "33",
+        "rationale": "Include the intercept."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Slope 3 and intercept 38 give y = 3x + 38; at x = 11, y = 71.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "data",
+      "scatterplot",
+      "predict",
+      "family:sp_line_from_points"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            1,
+            39
+          ],
+          [
+            6,
+            53
+          ],
+          [
+            7,
+            61
+          ],
+          [
+            8,
+            65
+          ],
+          [
+            9,
+            62
+          ],
+          [
+            12,
+            77
+          ],
+          [
+            13,
+            76
+          ]
+        ],
+        "line": {
+          "m": 3,
+          "b": 38
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "y=71"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0023",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -2332,31 +1865,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = −5x + 24. Which of the following statements about the data point (11, −28) is true?",
+    "prompt": "The line of best fit for the scatterplot is y = −4x + 8. Which of the following statements about the data point (11, −37) is true?",
     "choices": [
       {
         "id": "A",
-        "text": "The actual y-value is 3 less than the value predicted by the line.",
-        "rationale": "The line predicts −31; the actual −28 is above it."
+        "text": "The actual y-value is 1 greater than the value predicted by the line.",
+        "rationale": "The line predicts −36; the actual −37 is below it."
       },
       {
         "id": "B",
-        "text": "The point lies exactly on the line of best fit, so its actual and predicted y-values are equal.",
-        "rationale": "The line predicts −31, not −28."
-      },
-      {
-        "id": "C",
-        "text": "The actual y-value is 3 greater than the value predicted by the line.",
+        "text": "The actual y-value is 1 less than the value predicted by the line.",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "The value predicted by the line at x = 11 is −37, the same as the actual y-value.",
+        "rationale": "−37 is the actual value; the prediction is −36."
+      },
+      {
         "id": "D",
-        "text": "The value predicted by the line at x = 11 is −28, the same as the actual y-value.",
-        "rationale": "−28 is the actual value; the prediction is −31."
+        "text": "The point lies exactly on the line of best fit, so its actual and predicted y-values are equal.",
+        "rationale": "The line predicts −36, not −37."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Predicted y = −31; actual = −28; the difference is 3.",
+    "correct_choice": "B",
+    "explanation": "Predicted y = −36; actual = −37; the difference is −1.",
     "estimated_time_seconds": 95,
     "tags": [
       "data",
@@ -2372,44 +1905,44 @@
         "points": [
           [
             1,
-            19
+            5
+          ],
+          [
+            2,
+            -1
           ],
           [
             3,
-            7
-          ],
-          [
-            4,
-            1
+            -2
           ],
           [
             5,
-            0
+            -12
           ],
           [
-            8,
-            -14
+            6,
+            -19
           ],
           [
             10,
-            -27
+            -35
           ],
           [
             11,
-            -28
+            -37
           ]
         ],
         "line": {
-          "m": -5,
-          "b": 24
+          "m": -4,
+          "b": 8
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "res=3"
+    "answer_verification": "res=-1"
   },
   {
-    "question_id": "psat-math-scatterplots-hard-b0029",
+    "question_id": "psat-math-scatterplots-hard-b0024",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -2420,30 +1953,366 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The scatterplot shows test score versus hours studied for x-values from 1 to 13, with line of best fit y = −5x + 24. A student uses the model to predict y when x = 23. Which statement best describes this prediction?",
+    "prompt": "The line of best fit for the scatterplot is y = 2.1x + 9.6. If the point (10, 27) were removed and the line refit, how would the slope most likely change?",
     "choices": [
       {
         "id": "A",
-        "text": "It cannot be computed because x = 23 does not appear among the data points.",
-        "rationale": "The equation can be evaluated at any x; the issue is reliability."
+        "text": "The slope would become 0.",
+        "rationale": "The remaining points still show a clear trend."
       },
       {
         "id": "B",
-        "text": "It is an interpolation within the range of the observed data, so it is reliable.",
-        "rationale": "x = 23 is beyond the largest observed x-value, 13."
+        "text": "The slope would not change, because one point cannot affect the line.",
+        "rationale": "Every point affects a least-squares line."
       },
       {
         "id": "C",
-        "text": "It is an extrapolation beyond the observed data, so it may be unreliable.",
+        "text": "The slope would increase.",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "It is reliable because the model gives an exact value, y = −91, at x = 23.",
-        "rationale": "A value from the model is not automatically reliable outside the data's range."
+        "text": "The slope would decrease.",
+        "rationale": "Think about which way the outlier pulls the line."
       }
     ],
     "correct_choice": "C",
+    "explanation": "The outlier is below the line on the right, which tilts the line downward; removing it raises the slope.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "data",
+      "scatterplot",
+      "outlier",
+      "family:sp_outlier_point"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            5,
+            20
+          ],
+          [
+            6,
+            24
+          ],
+          [
+            7,
+            25
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            12,
+            38
+          ]
+        ],
+        "line": {
+          "m": 2.1,
+          "b": 9.6
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "outlier (10,27)"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0025",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot passes through (4, 58) and (9, 98). Based on the line, what value of y is predicted when x = 14?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "103",
+        "rationale": "Each unit of x changes y by 8, not 1."
+      },
+      {
+        "id": "B",
+        "text": "112",
+        "rationale": "Include the intercept."
+      },
+      {
+        "id": "C",
+        "text": "-86",
+        "rationale": "Sign slip on the slope."
+      },
+      {
+        "id": "D",
+        "text": "138",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Slope 8 and intercept 26 give y = 8x + 26; at x = 14, y = 138.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "data",
+      "scatterplot",
+      "predict",
+      "family:sp_line_from_points"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            1,
+            36
+          ],
+          [
+            2,
+            43
+          ],
+          [
+            7,
+            81
+          ],
+          [
+            8,
+            90
+          ],
+          [
+            9,
+            96
+          ],
+          [
+            10,
+            105
+          ],
+          [
+            13,
+            130
+          ]
+        ],
+        "line": {
+          "m": 8,
+          "b": 26
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "y=138"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0026",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot is y = −3x + 25. Which of the following statements about the data point (6, 8) is true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The value predicted by the line at x = 6 is 8, the same as the actual y-value.",
+        "rationale": "8 is the actual value; the prediction is 7."
+      },
+      {
+        "id": "B",
+        "text": "The actual y-value is 1 less than the value predicted by the line.",
+        "rationale": "The line predicts 7; the actual 8 is above it."
+      },
+      {
+        "id": "C",
+        "text": "The point lies exactly on the line of best fit, so its actual and predicted y-values are equal.",
+        "rationale": "The line predicts 7, not 8."
+      },
+      {
+        "id": "D",
+        "text": "The actual y-value is 1 greater than the value predicted by the line.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Predicted y = 7; actual = 8; the difference is 1.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "data",
+      "scatterplot",
+      "residual",
+      "family:sp_residual"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            1,
+            25
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            10,
+            -3
+          ],
+          [
+            11,
+            -6
+          ],
+          [
+            13,
+            -13
+          ]
+        ],
+        "line": {
+          "m": -3,
+          "b": 25
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "res=1"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0027",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot is y = 4.3x + 11.9. If the point (10, 46) were removed and the line refit, how would the slope most likely change?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The slope would increase.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "The slope would not change, because one point cannot affect the line.",
+        "rationale": "Every point affects a least-squares line."
+      },
+      {
+        "id": "C",
+        "text": "The slope would become 0.",
+        "rationale": "The remaining points still show a clear trend."
+      },
+      {
+        "id": "D",
+        "text": "The slope would decrease.",
+        "rationale": "Think about which way the outlier pulls the line."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The outlier is below the line on the right, which tilts the line downward; removing it raises the slope.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "data",
+      "scatterplot",
+      "outlier",
+      "family:sp_outlier_point"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            1,
+            15
+          ],
+          [
+            3,
+            27
+          ],
+          [
+            9,
+            56
+          ],
+          [
+            10,
+            46
+          ],
+          [
+            13,
+            71
+          ]
+        ],
+        "line": {
+          "m": 4.3,
+          "b": 11.9
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "outlier (10,46)"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0028",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "model_interpret",
+    "prompt": "The scatterplot shows fuel use (gallons per 100 miles) versus engine size (liters) for x-values from 1 to 13, with line of best fit y = 2x. A student uses the model to predict y when x = 23. Which statement best describes this prediction?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It is reliable because the model gives an exact value, y = 46, at x = 23.",
+        "rationale": "A value from the model is not automatically reliable outside the data's range."
+      },
+      {
+        "id": "B",
+        "text": "It is an extrapolation beyond the observed data, so it may be unreliable.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "It is an interpolation within the range of the observed data, so it is reliable.",
+        "rationale": "x = 23 is beyond the largest observed x-value, 13."
+      },
+      {
+        "id": "D",
+        "text": "It cannot be computed because x = 23 does not appear among the data points.",
+        "rationale": "The equation can be evaluated at any x; the issue is reliability."
+      }
+    ],
+    "correct_choice": "B",
     "explanation": "x = 23 lies outside the observed range (1 to 13), so using the model there is extrapolation.",
     "estimated_time_seconds": 85,
     "tags": [
@@ -2460,36 +2329,36 @@
         "points": [
           [
             1,
-            20
+            -1
           ],
           [
             3,
-            11
+            5
           ],
           [
-            4,
-            2
+            7,
+            17
           ],
           [
             8,
-            -14
+            18
           ],
           [
             9,
-            -23
+            19
           ],
           [
-            11,
-            -32
+            10,
+            23
           ],
           [
             13,
-            -38
+            28
           ]
         ],
         "line": {
-          "m": -5,
-          "b": 24
+          "m": 2,
+          "b": 0
         },
         "xlabel": "x"
       }
@@ -2497,7 +2366,7 @@
     "answer_verification": "extrapolate x=23"
   },
   {
-    "question_id": "psat-math-scatterplots-hard-b0030",
+    "question_id": "psat-math-scatterplots-hard-b0029",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -2508,544 +2377,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The scatterplot shows heart rate (bpm) versus minutes of exercise for x-values from 2 to 12, with line of best fit y = −x + 2. A student uses the model to predict y when x = 21. Which statement best describes this prediction?",
+    "prompt": "The scatterplot shows price (dollars) (y) versus years since 2010 (x) for a sample, and the line of best fit is y = 5x + 12. Which statement is the best interpretation of the number 5 in this context?",
     "choices": [
       {
         "id": "A",
-        "text": "It is reliable because the model gives an exact value, y = −19, at x = 21.",
-        "rationale": "A value from the model is not automatically reliable outside the data's range."
+        "text": "For each additional year, the predicted price decreases by about 5 dollars.",
+        "rationale": "The sign of the slope is positive."
       },
       {
         "id": "B",
-        "text": "It is an interpolation within the range of the observed data, so it is reliable.",
-        "rationale": "x = 21 is beyond the largest observed x-value, 12."
-      },
-      {
-        "id": "C",
-        "text": "It cannot be computed because x = 21 does not appear among the data points.",
-        "rationale": "The equation can be evaluated at any x; the issue is reliability."
-      },
-      {
-        "id": "D",
-        "text": "It is an extrapolation beyond the observed data, so it may be unreliable.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "x = 21 lies outside the observed range (2 to 12), so using the model there is extrapolation.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "association",
-      "family:sp_association"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            2,
-            -2
-          ],
-          [
-            3,
-            -3
-          ],
-          [
-            5,
-            -3
-          ],
-          [
-            7,
-            -6
-          ],
-          [
-            8,
-            -7
-          ],
-          [
-            10,
-            -7
-          ],
-          [
-            12,
-            -9
-          ]
-        ],
-        "line": {
-          "m": -1,
-          "b": 2
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "extrapolate x=21"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0031",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows test score versus hours studied for x-values from 2 to 13, with line of best fit y = 3x + 7. A student uses the model to predict y when x = 25. Which statement best describes this prediction?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It is reliable because the model gives an exact value, y = 82, at x = 25.",
-        "rationale": "A value from the model is not automatically reliable outside the data's range."
-      },
-      {
-        "id": "B",
-        "text": "It is an extrapolation beyond the observed data, so it may be unreliable.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "It cannot be computed because x = 25 does not appear among the data points.",
-        "rationale": "The equation can be evaluated at any x; the issue is reliability."
-      },
-      {
-        "id": "D",
-        "text": "It is an interpolation within the range of the observed data, so it is reliable.",
-        "rationale": "x = 25 is beyond the largest observed x-value, 13."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "x = 25 lies outside the observed range (2 to 13), so using the model there is extrapolation.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "association",
-      "family:sp_association"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            2,
-            16
-          ],
-          [
-            6,
-            22
-          ],
-          [
-            8,
-            31
-          ],
-          [
-            9,
-            37
-          ],
-          [
-            10,
-            40
-          ],
-          [
-            12,
-            44
-          ],
-          [
-            13,
-            45
-          ]
-        ],
-        "line": {
-          "m": 3,
-          "b": 7
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "extrapolate x=25"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0032",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = −6x + 18. Which of the following statements about the data point (6, −21) is true?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The value predicted by the line at x = 6 is −21, the same as the actual y-value.",
-        "rationale": "−21 is the actual value; the prediction is −18."
-      },
-      {
-        "id": "B",
-        "text": "The actual y-value is 3 greater than the value predicted by the line.",
-        "rationale": "The line predicts −18; the actual −21 is below it."
-      },
-      {
-        "id": "C",
-        "text": "The point lies exactly on the line of best fit, so its actual and predicted y-values are equal.",
-        "rationale": "The line predicts −18, not −21."
-      },
-      {
-        "id": "D",
-        "text": "The actual y-value is 3 less than the value predicted by the line.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Predicted y = −18; actual = −21; the difference is −3.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "data",
-      "scatterplot",
-      "residual",
-      "family:sp_residual"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            9
-          ],
-          [
-            2,
-            9
-          ],
-          [
-            3,
-            3
-          ],
-          [
-            4,
-            -8
-          ],
-          [
-            6,
-            -21
-          ],
-          [
-            11,
-            -49
-          ],
-          [
-            12,
-            -56
-          ]
-        ],
-        "line": {
-          "m": -6,
-          "b": 18
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "res=-3"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0033",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot passes through (3, 15) and (8, −20). Based on the line, what value of y is predicted when x = 18?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "162",
-        "rationale": "Sign slip on the slope."
-      },
-      {
-        "id": "B",
-        "text": "-90",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-10",
-        "rationale": "Each unit of x changes y by −7, not 1."
-      },
-      {
-        "id": "D",
-        "text": "-126",
-        "rationale": "Include the intercept."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Slope −7 and intercept 36 give y = −7x + 36; at x = 18, y = −90.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "data",
-      "scatterplot",
-      "predict",
-      "family:sp_line_from_points"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            32
-          ],
-          [
-            6,
-            -6
-          ],
-          [
-            7,
-            -10
-          ],
-          [
-            9,
-            -30
-          ],
-          [
-            10,
-            -37
-          ],
-          [
-            11,
-            -42
-          ],
-          [
-            12,
-            -47
-          ]
-        ],
-        "line": {
-          "m": -7,
-          "b": 36
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "y=-90"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0034",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = −5x + 18. Which of the following statements about the data point (1, 15) is true?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The point lies exactly on the line of best fit, so its actual and predicted y-values are equal.",
-        "rationale": "The line predicts 13, not 15."
-      },
-      {
-        "id": "B",
-        "text": "The actual y-value is 2 greater than the value predicted by the line.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "The value predicted by the line at x = 1 is 15, the same as the actual y-value.",
-        "rationale": "15 is the actual value; the prediction is 13."
-      },
-      {
-        "id": "D",
-        "text": "The actual y-value is 2 less than the value predicted by the line.",
-        "rationale": "The line predicts 13; the actual 15 is above it."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Predicted y = 13; actual = 15; the difference is 2.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "data",
-      "scatterplot",
-      "residual",
-      "family:sp_residual"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            15
-          ],
-          [
-            2,
-            11
-          ],
-          [
-            3,
-            1
-          ],
-          [
-            4,
-            0
-          ],
-          [
-            5,
-            -5
-          ],
-          [
-            8,
-            -21
-          ],
-          [
-            9,
-            -28
-          ]
-        ],
-        "line": {
-          "m": -5,
-          "b": 18
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "res=2"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0035",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 7x + 10. One data point is (8, 68). By how much does the actual y-value exceed the value predicted by the line?",
-    "answer": {
-      "type": "numeric",
-      "value": 2,
-      "accepted": [
-        "2"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Predicted 66; 68 − 66 = 2.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "grid-in",
-      "family:sp_gridin"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            2,
-            26
-          ],
-          [
-            3,
-            29
-          ],
-          [
-            5,
-            42
-          ],
-          [
-            7,
-            59
-          ],
-          [
-            8,
-            68
-          ],
-          [
-            9,
-            71
-          ],
-          [
-            13,
-            99
-          ]
-        ],
-        "line": {
-          "m": 7,
-          "b": 10
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "val=2"
-  },
-  {
-    "question_id": "psat-math-scatterplots-hard-b0036",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows value (thousands of dollars) (y) versus age of car (years) (x) for a sample, and the line of best fit is y = −4x + 13. Which statement is the best interpretation of the number 4 in this context?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "For each additional year, the predicted value increases by about 4 thousand dollars.",
-        "rationale": "The sign of the slope is negative."
-      },
-      {
-        "id": "B",
-        "text": "The value is exactly 4 thousand dollars for every data point.",
+        "text": "The price is exactly 5 dollars for every data point.",
         "rationale": "A line of best fit predicts; it doesn't fit every point exactly."
       },
       {
         "id": "C",
-        "text": "For each additional year, the predicted value decreases by about 4 thousand dollars.",
-        "rationale": "Correct."
+        "text": "When the years since 2010 is 0, the predicted price is about 5 dollars.",
+        "rationale": "That would describe the intercept, which is 12."
       },
       {
         "id": "D",
-        "text": "When the age of car is 0, the predicted value is about 4 thousand dollars.",
-        "rationale": "That would describe the intercept, which is 13."
+        "text": "For each additional year, the predicted price increases by about 5 dollars.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The slope −4 is the predicted change in y (value (thousands of dollars)) per unit of x (age of car (years)).",
+    "correct_choice": "D",
+    "explanation": "The slope 5 is the predicted change in y (price (dollars)) per unit of x (years since 2010).",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -3059,45 +2415,219 @@
         "caption": "Scatterplot with line of best fit",
         "points": [
           [
-            3,
-            2
+            1,
+            15
           ],
           [
             4,
-            -5
+            32
           ],
           [
             5,
-            -5
+            35
+          ],
+          [
+            6,
+            39
           ],
           [
             7,
-            -13
+            44
           ],
           [
             8,
-            -22
-          ],
-          [
-            10,
-            -29
+            54
           ],
           [
             11,
-            -29
+            67
           ]
         ],
         "line": {
-          "m": -4,
-          "b": 13
+          "m": 5,
+          "b": 12
         },
-        "xlabel": "age of car (years)"
+        "xlabel": "years since 2010"
       }
     },
-    "answer_verification": "slope=-4"
+    "answer_verification": "slope=5"
   },
   {
-    "question_id": "psat-math-scatterplots-hard-b0037",
+    "question_id": "psat-math-scatterplots-hard-b0030",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot is y = 8x + 17. According to the model, for what value of x is the predicted value of y equal to 129?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "73/4",
+        "rationale": "Subtract the intercept; don't add it."
+      },
+      {
+        "id": "B",
+        "text": "1049",
+        "rationale": "This evaluates the model at x = 129 instead of solving for x."
+      },
+      {
+        "id": "C",
+        "text": "14",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "112",
+        "rationale": "Divide by the slope after subtracting the intercept."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Solve 129 = 8x + 17: 8x = 112, so x = 14.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "scatterplot",
+      "family:sp_predict"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            4,
+            46
+          ],
+          [
+            6,
+            64
+          ],
+          [
+            8,
+            80
+          ],
+          [
+            9,
+            91
+          ],
+          [
+            10,
+            94
+          ],
+          [
+            12,
+            114
+          ],
+          [
+            13,
+            122
+          ]
+        ],
+        "line": {
+          "m": 8,
+          "b": 17
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "y=129 at x=14"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0031",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot is y = 7x + 26. According to the model, for what value of x is the predicted value of y equal to 61?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "35",
+        "rationale": "Divide by the slope after subtracting the intercept."
+      },
+      {
+        "id": "C",
+        "text": "453",
+        "rationale": "This evaluates the model at x = 61 instead of solving for x."
+      },
+      {
+        "id": "D",
+        "text": "87/7",
+        "rationale": "Subtract the intercept; don't add it."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Solve 61 = 7x + 26: 7x = 35, so x = 5.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "scatterplot",
+      "family:sp_predict"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            1,
+            34
+          ],
+          [
+            2,
+            42
+          ],
+          [
+            4,
+            51
+          ],
+          [
+            5,
+            59
+          ],
+          [
+            7,
+            75
+          ],
+          [
+            8,
+            83
+          ],
+          [
+            9,
+            92
+          ]
+        ],
+        "line": {
+          "m": 7,
+          "b": 26
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "y=61 at x=5"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0032",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -3108,7 +2638,7 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 2x + 40. One data point is (6, 55). By how much does the actual y-value exceed the value predicted by the line?",
+    "prompt": "The line of best fit for the scatterplot is y = 9x + 26. One data point is (8, 101). By how much does the actual y-value exceed the value predicted by the line?",
     "answer": {
       "type": "numeric",
       "value": 3,
@@ -3117,7 +2647,7 @@
       ],
       "tolerance": 0.0
     },
-    "explanation": "Predicted 52; 55 − 52 = 3.",
+    "explanation": "Predicted 98; 101 − 98 = 3.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -3133,36 +2663,36 @@
         "points": [
           [
             1,
-            40
+            37
           ],
           [
-            6,
-            55
+            3,
+            50
           ],
           [
-            8,
-            58
-          ],
-          [
-            10,
+            4,
             60
           ],
           [
+            5,
+            70
+          ],
+          [
+            7,
+            89
+          ],
+          [
+            8,
+            101
+          ],
+          [
             11,
-            61
-          ],
-          [
-            12,
-            63
-          ],
-          [
-            13,
-            66
+            123
           ]
         ],
         "line": {
-          "m": 2,
-          "b": 40
+          "m": 9,
+          "b": 26
         },
         "xlabel": "x"
       }
@@ -3170,7 +2700,7 @@
     "answer_verification": "val=3"
   },
   {
-    "question_id": "psat-math-scatterplots-hard-b0038",
+    "question_id": "psat-math-scatterplots-hard-b0033",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -3179,39 +2709,24 @@
     "lesson_id": "psat-math-scatterplots-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "student_produced",
     "subskill": "model_interpret",
-    "prompt": "The scatterplot shows ice cream sales versus temperature (°F) for x-values from 2 to 13, with line of best fit y = 6x + 6. A student uses the model to predict y when x = 26. Which statement best describes this prediction?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It is an extrapolation beyond the observed data, so it may be unreliable.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "It cannot be computed because x = 26 does not appear among the data points.",
-        "rationale": "The equation can be evaluated at any x; the issue is reliability."
-      },
-      {
-        "id": "C",
-        "text": "It is reliable because the model gives an exact value, y = 162, at x = 26.",
-        "rationale": "A value from the model is not automatically reliable outside the data's range."
-      },
-      {
-        "id": "D",
-        "text": "It is an interpolation within the range of the observed data, so it is reliable.",
-        "rationale": "x = 26 is beyond the largest observed x-value, 13."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "x = 26 lies outside the observed range (2 to 13), so using the model there is extrapolation.",
+    "prompt": "The line of best fit for the scatterplot is y = 6x + 32. One data point is (7, 75). By how much does the actual y-value exceed the value predicted by the line?",
+    "answer": {
+      "type": "numeric",
+      "value": 1,
+      "accepted": [
+        "1"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Predicted 74; 75 − 74 = 1.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
       "scatterplot",
-      "association",
-      "family:sp_association"
+      "grid-in",
+      "family:sp_gridin"
     ],
     "stimulus": {
       "type": "figure",
@@ -3221,44 +2736,44 @@
         "points": [
           [
             2,
-            21
+            41
           ],
           [
             5,
-            38
+            65
           ],
           [
             6,
-            39
+            69
           ],
           [
-            8,
-            51
+            7,
+            75
           ],
           [
             10,
-            66
+            89
+          ],
+          [
+            11,
+            96
           ],
           [
             12,
-            77
-          ],
-          [
-            13,
-            81
+            104
           ]
         ],
         "line": {
           "m": 6,
-          "b": 6
+          "b": 32
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "extrapolate x=26"
+    "answer_verification": "val=1"
   },
   {
-    "question_id": "psat-math-scatterplots-hard-b0039",
+    "question_id": "psat-math-scatterplots-hard-b0034",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -3269,31 +2784,118 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 5x + 6. According to the model, for what value of x is the predicted value of y equal to 66?",
+    "prompt": "The scatterplot shows heart rate (bpm) (y) versus minutes of exercise (x) for a sample, and the line of best fit is y = 8x + 10. Which statement is the best interpretation of the number 8 in this context?",
     "choices": [
       {
         "id": "A",
-        "text": "60",
-        "rationale": "Divide by the slope after subtracting the intercept."
-      },
-      {
-        "id": "B",
-        "text": "12",
+        "text": "For each additional minute, the predicted heart rate increases by about 8 bpm.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "For each additional minute, the predicted heart rate decreases by about 8 bpm.",
+        "rationale": "The sign of the slope is positive."
+      },
+      {
         "id": "C",
-        "text": "72/5",
-        "rationale": "Subtract the intercept; don't add it."
+        "text": "The heart rate is exactly 8 bpm for every data point.",
+        "rationale": "A line of best fit predicts; it doesn't fit every point exactly."
       },
       {
         "id": "D",
-        "text": "336",
-        "rationale": "This evaluates the model at x = 66 instead of solving for x."
+        "text": "When the minutes of exercise is 0, the predicted heart rate is about 8 bpm.",
+        "rationale": "That would describe the intercept, which is 10."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Solve 66 = 5x + 6: 5x = 60, so x = 12.",
+    "correct_choice": "A",
+    "explanation": "The slope 8 is the predicted change in y (heart rate (bpm)) per unit of x (minutes of exercise).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "scatterplot",
+      "family:sp_interpret"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            1,
+            19
+          ],
+          [
+            2,
+            25
+          ],
+          [
+            4,
+            43
+          ],
+          [
+            5,
+            52
+          ],
+          [
+            11,
+            101
+          ],
+          [
+            12,
+            105
+          ],
+          [
+            13,
+            116
+          ]
+        ],
+        "line": {
+          "m": 8,
+          "b": 10
+        },
+        "xlabel": "minutes of exercise"
+      }
+    },
+    "answer_verification": "slope=8"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0035",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot is y = −5x − 1. According to the model, for what value of x is the predicted value of y equal to −71?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "14",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "354",
+        "rationale": "This evaluates the model at x = −71 instead of solving for x."
+      },
+      {
+        "id": "C",
+        "text": "-70",
+        "rationale": "Divide by the slope after subtracting the intercept."
+      },
+      {
+        "id": "D",
+        "text": "72/5",
+        "rationale": "Subtract the intercept; don't add it."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Solve −71 = −5x − 1: −5x = −70, so x = 14.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -3308,44 +2910,44 @@
         "points": [
           [
             2,
-            17
+            -11
           ],
           [
-            6,
-            34
+            3,
+            -16
           ],
           [
-            7,
-            44
+            4,
+            -22
+          ],
+          [
+            5,
+            -27
           ],
           [
             8,
-            44
+            -42
           ],
           [
-            10,
-            58
+            9,
+            -46
           ],
           [
-            11,
-            58
-          ],
-          [
-            13,
-            74
+            12,
+            -64
           ]
         ],
         "line": {
-          "m": 5,
-          "b": 6
+          "m": -5,
+          "b": -1
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "y=66 at x=12"
+    "answer_verification": "y=-71 at x=14"
   },
   {
-    "question_id": "psat-math-scatterplots-hard-b0040",
+    "question_id": "psat-math-scatterplots-hard-b0036",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -3356,31 +2958,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 3.2x + 3.3. If the point (3, 6) were removed and the line refit, how would the slope most likely change?",
+    "prompt": "The line of best fit for the scatterplot is y = 6.1x + 7.1. If the point (3, 36) were removed and the line refit, how would the slope most likely change?",
     "choices": [
       {
         "id": "A",
-        "text": "The slope would become 0.",
-        "rationale": "The remaining points still show a clear trend."
-      },
-      {
-        "id": "B",
-        "text": "The slope would increase.",
+        "text": "The slope would decrease.",
         "rationale": "Think about which way the outlier pulls the line."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "The slope would not change, because one point cannot affect the line.",
         "rationale": "Every point affects a least-squares line."
       },
       {
+        "id": "C",
+        "text": "The slope would become 0.",
+        "rationale": "The remaining points still show a clear trend."
+      },
+      {
         "id": "D",
-        "text": "The slope would decrease.",
+        "text": "The slope would increase.",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The outlier is below the line on the left, which tilts the line upward; removing it lowers the slope.",
+    "explanation": "The outlier is above the line on the left, which tilts the line downward; removing it raises the slope.",
     "estimated_time_seconds": 95,
     "tags": [
       "data",
@@ -3396,32 +2998,368 @@
         "points": [
           [
             1,
-            9
-          ],
-          [
-            2,
-            13
+            7
           ],
           [
             3,
-            6
-          ],
-          [
-            10,
             36
           ],
           [
-            11,
-            39
+            6,
+            38
+          ],
+          [
+            8,
+            59
+          ],
+          [
+            9,
+            60
           ]
         ],
         "line": {
-          "m": 3.2,
-          "b": 3.3
+          "m": 6.1,
+          "b": 7.1
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "outlier (3,6)"
+    "answer_verification": "outlier (3,36)"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0037",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot passes through (6, −29) and (8, −41). Based on the line, what value of y is predicted when x = 13?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-71",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "-36",
+        "rationale": "Each unit of x changes y by −6, not 1."
+      },
+      {
+        "id": "C",
+        "text": "85",
+        "rationale": "Sign slip on the slope."
+      },
+      {
+        "id": "D",
+        "text": "-78",
+        "rationale": "Include the intercept."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Slope −6 and intercept 7 give y = −6x + 7; at x = 13, y = −71.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "data",
+      "scatterplot",
+      "predict",
+      "family:sp_line_from_points"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            2,
+            -8
+          ],
+          [
+            3,
+            -10
+          ],
+          [
+            5,
+            -21
+          ],
+          [
+            6,
+            -32
+          ],
+          [
+            7,
+            -32
+          ],
+          [
+            9,
+            -46
+          ],
+          [
+            13,
+            -69
+          ]
+        ],
+        "line": {
+          "m": -6,
+          "b": 7
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "y=-71"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0038",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "model_interpret",
+    "prompt": "The scatterplot shows value (thousands of dollars) versus age of car (years) for x-values from 1 to 13, with line of best fit y = −3x. A student uses the model to predict y when x = 20. Which statement best describes this prediction?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It is reliable because the model gives an exact value, y = −60, at x = 20.",
+        "rationale": "A value from the model is not automatically reliable outside the data's range."
+      },
+      {
+        "id": "B",
+        "text": "It cannot be computed because x = 20 does not appear among the data points.",
+        "rationale": "The equation can be evaluated at any x; the issue is reliability."
+      },
+      {
+        "id": "C",
+        "text": "It is an extrapolation beyond the observed data, so it may be unreliable.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "It is an interpolation within the range of the observed data, so it is reliable.",
+        "rationale": "x = 20 is beyond the largest observed x-value, 13."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "x = 20 lies outside the observed range (1 to 13), so using the model there is extrapolation.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "scatterplot",
+      "association",
+      "family:sp_association"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            1,
+            -2
+          ],
+          [
+            2,
+            -4
+          ],
+          [
+            4,
+            -11
+          ],
+          [
+            6,
+            -15
+          ],
+          [
+            10,
+            -33
+          ],
+          [
+            11,
+            -34
+          ],
+          [
+            13,
+            -40
+          ]
+        ],
+        "line": {
+          "m": -3,
+          "b": 0
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "extrapolate x=20"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0039",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot is y = 5x + 4. One data point is (7, 41). By how much does the actual y-value exceed the value predicted by the line?",
+    "answer": {
+      "type": "numeric",
+      "value": 2,
+      "accepted": [
+        "2"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Predicted 39; 41 − 39 = 2.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "scatterplot",
+      "grid-in",
+      "family:sp_gridin"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            6,
+            34
+          ],
+          [
+            7,
+            41
+          ],
+          [
+            10,
+            53
+          ],
+          [
+            11,
+            58
+          ],
+          [
+            12,
+            67
+          ]
+        ],
+        "line": {
+          "m": 5,
+          "b": 4
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "val=2"
+  },
+  {
+    "question_id": "psat-math-scatterplots-hard-b0040",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "model_interpret",
+    "prompt": "The scatterplot shows heart rate (bpm) (y) versus minutes of exercise (x) for a sample, and the line of best fit is y = 6x + 30. Which statement is the best interpretation of the number 6 in this context?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The heart rate is exactly 6 bpm for every data point.",
+        "rationale": "A line of best fit predicts; it doesn't fit every point exactly."
+      },
+      {
+        "id": "B",
+        "text": "When the minutes of exercise is 0, the predicted heart rate is about 6 bpm.",
+        "rationale": "That would describe the intercept, which is 30."
+      },
+      {
+        "id": "C",
+        "text": "For each additional minute, the predicted heart rate increases by about 6 bpm.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "For each additional minute, the predicted heart rate decreases by about 6 bpm.",
+        "rationale": "The sign of the slope is positive."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The slope 6 is the predicted change in y (heart rate (bpm)) per unit of x (minutes of exercise).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "scatterplot",
+      "family:sp_interpret"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            3,
+            51
+          ],
+          [
+            4,
+            52
+          ],
+          [
+            6,
+            68
+          ],
+          [
+            9,
+            84
+          ],
+          [
+            11,
+            96
+          ],
+          [
+            12,
+            101
+          ],
+          [
+            13,
+            106
+          ]
+        ],
+        "line": {
+          "m": 6,
+          "b": 30
+        },
+        "xlabel": "minutes of exercise"
+      }
+    },
+    "answer_verification": "slope=6"
   }
 ]

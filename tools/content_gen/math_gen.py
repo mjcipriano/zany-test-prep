@@ -163,9 +163,85 @@ def _numeric_mc(rng, prompt, correct, distractor_specs, *, subskill, explanation
         raise RuntimeError(
             f"could not build enough distinct distractors for correct={correct!r}")
     ds = ds[:need]
+    if numeric and pad is None and len(ds) == need:
+        ds = _extreme_distractors(rng, prompt, correct, distractor_specs, ds, need, fmt) or ds
     options, ci, rats = shuffle_with_correct(rng, (fmt(correct), correct_note), ds)
     return mc(prompt, options, ci, rats, subskill=subskill, explanation=explanation,
               qtype=qtype, est=est, tags=tags, verify=verify, stimulus=stimulus)
+
+
+_PLAIN_NUMBER = re.compile(r"^[−-]?\$?\d[\d,]*(\.\d+)?%?$")
+
+
+# How often an eligible numeric item is rebuilt so that the right answer is the
+# largest / the smallest choice, by number of wrong answers shown. Families list
+# slips on both sides of the answer, so left alone the right answer sits in the
+# middle: the largest choice was right about 12% of the time with four choices
+# and 6% with five (chance: 25% and 20%). These rates bring both ends close to
+# chance, so "never the biggest number" stops being a usable guess.
+_EXTREME_RATE = {3: (0.15, 0.0), 4: (0.24, 0.07)}
+_SINGLE_VALUE = re.compile(r"\b(what is|what was|what will|how many|how much|how long|how far|how fast|find the|"
+                           r"calculate|compute|determine the)\b", re.I)
+_MANY_VALUES = re.compile(r"which of the following|could|possible|a solution|satisf|\bnot\b|one of|must|approximate|"
+                          r"\babout\b|closest|estimate|nearest|at least|at most|greater|less than|maximum|minimum|"
+                          r"largest|smallest|greatest|least|\bor\b|except|true|between|range|interval", re.I)
+_NEAR_MISS = "This is not what the calculation gives; work through each step again."
+
+
+def _near_values(rng, correct, taken, count, below):
+    """``count`` invented wrong values on one side of ``correct``, spaced like
+    the family's own wrong answers and kept inside the same kind of number
+    (whole, positive, a proportion below 1). Returns [] if that cannot be done."""
+    gaps = sorted({abs(v - correct) for v in taken if v != correct})
+    if not gaps:
+        return []
+    step = gaps[0]
+    whole = all(isinstance(v, int) or (isinstance(v, Fraction) and v.denominator == 1) or
+                (isinstance(v, float) and v == int(v)) for v in list(taken) + [correct])
+    if whole:
+        step = max(1, int(step))
+    positive = correct > 0 and all(v >= 0 for v in taken)
+    proportion = 0 < correct < 1 and all(0 <= v <= 1 for v in taken)
+    out = []
+    for k in rng.sample(range(1, 9), 8):
+        v = correct - step * k if below else correct + step * k
+        if isinstance(v, float):
+            v = round(v, 6)
+        if (positive and v <= 0) or (proportion and not 0 < v < 1) or v in taken or v in out:
+            continue
+        out.append(v)
+        if len(out) == count:
+            return out
+    return []
+
+
+def _extreme_distractors(rng, prompt, correct, specs, ds, need, fmt):
+    """Now and then, a set of wrong answers that leaves the right one largest
+    (or smallest); None to keep the family's own set. See ``_EXTREME_RATE``."""
+    hi, lo = _EXTREME_RATE.get(need, (0.0, 0.0))
+    u = rng.random()                     # drawn for every numeric item, so the stream does not depend on eligibility
+    if u >= hi + lo or not _SINGLE_VALUE.search(prompt) or _MANY_VALUES.search(prompt):
+        return None
+    values = [v for v, _ in specs]
+    if not all(isinstance(v, (int, float, Fraction)) and not isinstance(v, bool) for v in values):
+        return None
+    if not _PLAIN_NUMBER.match(fmt(correct)) or not all(_PLAIN_NUMBER.match(t) for t, _ in ds):
+        return None
+    want_largest = u < hi
+    side = [(v, r) for v, r in specs if (v < correct if want_largest else v > correct)]
+    seen, keep = {fmt(correct)}, []
+    for v, r in side:
+        if fmt(v) not in seen:
+            seen.add(fmt(v))
+            keep.append((fmt(v), r))
+    keep = keep[:need]
+    if len(keep) < need:
+        extra = _near_values(rng, correct, set(values), need - len(keep), below=want_largest)
+        extra = [v for v in extra if fmt(v) not in seen and _PLAIN_NUMBER.match(fmt(v))]
+        if len(extra) < need - len(keep) or len({fmt(v) for v in extra}) < len(extra):
+            return None
+        keep += [(fmt(v), _NEAR_MISS) for v in extra]
+    return keep
 
 
 def _text_mc(rng, prompt, correct, distractors, **kw):
@@ -2685,28 +2761,32 @@ def rp_ratio(rng, d):
     p, q = rng.choice([(1, 2), (2, 3), (3, 4), (2, 5), (3, 5), (1, 3), (1, 4), (3, 7), (4, 5), (5, 7), (2, 7), (5, 8)])
     if rng.random() < 0.5:
         p, q = q, p
-    ctx = rng.choice([("red", "blue", "marbles in a bag"), ("boys", "girls", "students in a class"),
-                      ("cats", "dogs", "animals at a shelter"), ("fiction", "nonfiction", "books on a shelf"),
+    ctx = rng.choice([("red marbles", "blue marbles", "marbles in a bag"), ("boys", "girls", "students in a class"),
+                      ("cats", "dogs", "animals at a shelter"),
+                      ("fiction books", "nonfiction books", "books on a shelf"),
                       ("apples", "pears", "pieces of fruit in a basket")])
     k = rng.randint(3, 30)
     a, b = p * k, q * k
     if d == "easy":
-        prompt = (f"The ratio of {ctx[0]} to {ctx[1]} {ctx[2]} is {p}:{q}. If there are {b} "
+        prompt = (f"Among the {ctx[2]}, the ratio of {ctx[0]} to {ctx[1]} is {p}:{q}. If there are {b} "
                   f"{ctx[1]}, how many {ctx[0]} are there?")
         val = a
         expl = f"{p}/{q} = x/{b}, so x = {p}·{b}/{q} = {a}."
-        ds = [(Fraction(q * b, p), "Set up the proportion with {0} matched to {1}.".format(ctx[0], p)),
+        flipped = Fraction(q * b, p)       # a count: offer it only when it comes out whole
+        ds = [(flipped if flipped.denominator == 1 else a + q,
+               "Set up the proportion with {0} matched to {1}.".format(ctx[0], p)),
               (b - (q - p) if q > p else b + (p - q), "Ratios scale multiplicatively, not by adding a difference."),
               (a + b, "That is the total, not the number of {0}.".format(ctx[0])),
               (k, "That is the scale factor; multiply it by {0}.".format(p))]
     elif d == "medium":
         total = a + b
-        prompt = (f"The ratio of {ctx[0]} to {ctx[1]} {ctx[2]} is {p}:{q}, and there are "
+        prompt = (f"Among the {ctx[2]}, the ratio of {ctx[0]} to {ctx[1]} is {p}:{q}, and there are "
                   f"{total} in all. How many {ctx[0]} are there?")
         val = a
         expl = f"The ratio has {p} + {q} = {p + q} parts; each part is {total}/{p + q} = {k}, so {ctx[0]} = {p}·{k} = {a}."
         ds = [(b, "That is the number of {0}.".format(ctx[1])),
-              (Fraction(total * p, q), "Divide the total by the sum of the ratio parts, not by {0}.".format(q)),
+              (Fraction(total * p, q) if (total * p) % q == 0 else total // q * p,
+               "Divide the total by the sum of the ratio parts, not by {0}.".format(q)),
               (k, "That is one part; multiply by {0}.".format(p)),
               (total - a + k if total - a + k != b else total - k, "Recheck: each part is {0}.".format(k))]
     else:
@@ -2715,7 +2795,7 @@ def rp_ratio(rng, d):
         # add 'add' to the first group: new ratio?
         new_a = a + add
         g = math.gcd(new_a, b)
-        prompt = (f"A collection of {ctx[2]} has {a} {ctx[0]} and {b} {ctx[1]}. How many "
+        prompt = (f"There are {a} {ctx[0]} and {b} {ctx[1]} among the {ctx[2]}. How many "
                   f"{ctx[0]} must be added so that the ratio of {ctx[0]} to {ctx[1]} becomes "
                   f"{new_a // g}:{b // g}?")
         val = add
@@ -4495,7 +4575,8 @@ def rt_special(rng, d):
             ds = [(f"{2 * n}", "That would be 2·leg; a 45-45-90 hypotenuse is leg·√2."),
                   (f"{n}√3", "√3 is for a 30-60-90 triangle, not 45-45-90."),
                   (f"{n * n}", "Don't square the leg; multiply by √2."),
-                  (f"{2 * n}√2", "The factor is √2, not 2√2.")]
+                  (f"{2 * n}√2", "The factor is √2, not 2√2."),
+                  (f"{3 * n}", "The factor is √2, about 1.41, not 3.")]
             fig = _tri_fig(n, n, "?", angle="45°", caption="45°-45°-90° triangle")
         else:
             val = 2 * n
@@ -4548,7 +4629,16 @@ rt_special.small_space = True
 
 def rt_is_right(rng, d):
     """Which set of side lengths forms a right triangle (text options)."""
-    a, b, c = _pyth_triple(rng, 30)
+    # Easy: small, familiar triples. Hard: larger ones (up to 12-35-37 and
+    # 28-45-53), where the squares have to be worked out rather than recalled.
+    if d == "hard":
+        a, b, c = rng.choice([t for t in sorted({(p * k, q * k, r * k) for p, q, r in
+                                                 [(7, 24, 25), (20, 21, 29), (12, 35, 37), (9, 40, 41),
+                                                  (28, 45, 53), (8, 15, 17), (11, 60, 61), (33, 56, 65),
+                                                  (16, 63, 65), (48, 55, 73)] for k in (1, 2, 3)})
+                              if 29 <= t[2] <= 75])
+    else:
+        a, b, c = _pyth_triple(rng, 30)
     correct = f"{a}, {b}, {c}"
     fakes = []
     for trip in [(a, b, c + 1), (a + 1, b, c), (a, b + 1, c), (a, b, c - 1), (a + 2, b, c), (a, b, c + 2)]:
@@ -4775,6 +4865,35 @@ def tr_word(rng, d):
 tr_word.small_space = True
 
 
+def tr_inverse_word(rng, d):
+    """Hard: the ratio asked for is of the *other* acute angle, or is built
+    from a side that has to be found first."""
+    adj, opp, hyp, fig = _trig_setup(rng)
+    kind = rng.choice(["other_angle", "missing_side"])
+    if kind == "other_angle":
+        prompt = (f"A {hyp}-foot ladder leans against a wall with its base {adj} feet from the wall. If β is "
+                  "the angle the ladder makes with the wall, what is sin β?")
+        val, ratio = f"{adj}/{hyp}", "sin β"
+        ds = [(f"{opp}/{hyp}", "That is the sine of the angle with the ground; for β the opposite side is the ground distance."),
+              (f"{adj}/{opp}", "That is tan β."), (f"{hyp}/{adj}", "This inverts sin β."),
+              (f"{opp}/{adj}", "That is the tangent of the angle with the ground.")]
+        expl = (f"The wall, the ground and the ladder form a right triangle. Opposite β is the ground distance "
+                f"{adj}, and the hypotenuse is {hyp}, so sin β = {val}.")
+    else:
+        prompt = (f"A ramp {hyp} feet long reaches a loading dock {opp} feet above the ground. If θ is the angle "
+                  "the ramp makes with the ground, what is tan θ?")
+        val, ratio = f"{opp}/{adj}", "tan θ"
+        ds = [(f"{opp}/{hyp}", "That is sin θ; tangent needs the horizontal distance, which must be found first."),
+              (f"{adj}/{hyp}", "That is cos θ."), (f"{adj}/{opp}", "This inverts tan θ."),
+              (f"{hyp}/{opp}", "That is the reciprocal of sin θ.")]
+        expl = (f"The horizontal distance is √({hyp}² − {opp}²) = {adj}. Then tan θ = opposite/adjacent = {val}.")
+    return _numeric_mc(rng, prompt, val, ds, subskill="sohcahtoa", explanation=expl,
+                       tags=["trigonometry", "word-problem"], fmt=str, est=110, verify=f"{ratio}={val}")
+
+
+tr_inverse_word.small_space = True
+
+
 # --------------------------------------------------------------------------- #
 # Family registry
 # --------------------------------------------------------------------------- #
@@ -4800,7 +4919,7 @@ FAMILIES = {
     },
     "functions": {
         "easy": [fn_evaluate, fn_solve_input, fn_table, fn_undefined, fn_gridin],
-        "medium": [fn_evaluate, fn_solve_input, fn_table, fn_compose_transform, fn_interpret, fn_undefined, fn_gridin],
+        "medium": [fn_evaluate, fn_solve_input, fn_table, fn_compose_transform, fn_interpret, fn_gridin],
         "hard": [fn_evaluate, fn_solve_input, fn_table, fn_compose_transform, fn_interpret, fn_gridin],
     },
     "quadratics": {
@@ -4861,7 +4980,7 @@ FAMILIES = {
     "trigonometry": {
         "easy": [tr_ratio, tr_complementary, tr_radians, tr_word],
         "medium": [tr_find_side, tr_complementary, tr_radians, tr_word],
-        "hard": [tr_find_side, tr_complementary, tr_radians, tr_word],
+        "hard": [tr_find_side, tr_complementary, tr_radians, tr_inverse_word],
     },
 }
 
@@ -5632,11 +5751,11 @@ def rp_tax_tip(rng, d):
         ds = [(Fraction(P * t, 100), f"That is the {kind} alone, not the total."), (P + t, "Percent of the bill, not a flat ${0}.".format(t)), (Fraction(P * (100 - t), 100), "A {0} is added, not subtracted.".format(kind)), (val + Fraction(P, 100), "Arithmetic slip.")]
     elif d == "medium":
         t = rng.choice([4, 5, 6, 8, 10, 12, 15, 20, 25])
-        P = rng.randint(2, 40) * (100 // math.gcd(100, 100 + t)) if False else rng.randint(2, 60)
+        P = rng.randint(30, 160)      # a jacket's price: large enough that every wrong answer is a sensible amount
         total = Fraction(P * (100 + t), 100)
-        prompt = f"After a {t}% sales tax was added, {name} paid ${num_str(total)} for a jacket. What was the price of the jacket before tax, in dollars?"
+        prompt = f"After a {t}% sales tax was added, {name} paid {_money(total)} for a jacket. What was the price of the jacket before tax, in dollars?"
         val = P
-        expl = f"total = price × (1 + {t}/100), so price = {num_str(total)} ÷ {num_str(Fraction(100 + t, 100))} = {P}."
+        expl = f"total = price × (1 + {t}/100), so price = {_money(total)} ÷ {1 + t / 100:.2f} = {_money(P)}."
         ds = [(total * Fraction(100 - t, 100), "Divide by 1.{0:02d}; don't subtract {1}%.".format(t, t)), (total - t, "The tax is a percent, not ${0}.".format(t)), (total, "That is the total with tax."), (P + 1, "Arithmetic slip.")]
     else:
         P = rng.randint(4, 40) * 5

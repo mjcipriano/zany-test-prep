@@ -66,7 +66,7 @@ class ConceptTableTests(unittest.TestCase):
         rng = random.Random(1)
         skill, rows = next(iter(concept_gen.ROWS.items()))
         terms = {concept_gen.cap(r[0]) for r in rows}
-        define = concept_gen.families(rows, "t", ["x"])[0]
+        define = concept_gen.families(rows, "t", ["x"])["easy"][0]
         for d in helpers.DIFFICULTIES:
             body = define(rng, d)
             self.assertEqual(len(body["choices"]), 4)

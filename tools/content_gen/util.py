@@ -16,6 +16,7 @@ optionally:
 from __future__ import annotations
 
 import random
+import re
 from fractions import Fraction
 
 LETTERS = ["A", "B", "C", "D", "E", "F"]
@@ -58,6 +59,15 @@ def pad_numeric_distractors(rng, correct, distractors, n, fmt=None):
     return out
 
 
+_A_BEFORE_VOWEL_NUMBER = re.compile(r"\b([Aa]) (?=(?:8\d{0,2}|8,\d{3}|11|18)(?:\.\d+)?(?:[-%\s]|$))")
+
+
+def a_an(text):
+    """"a 8% tax" -> "an 8% tax": numbers read aloud with a vowel sound (8, 80-89,
+    800-899, 8,000-8,999, 11, 18) take "an". Filled-in templates cannot know."""
+    return _A_BEFORE_VOWEL_NUMBER.sub(r"\1n ", text) if isinstance(text, str) else text
+
+
 def mc(prompt, options, correct_index, rationales, *, subskill, explanation,
        qtype="multiple_choice", est=60, tags=None, stimulus=None, verify=None):
     """Build a multiple-choice body.
@@ -79,14 +89,14 @@ def mc(prompt, options, correct_index, rationales, *, subskill, explanation,
         correct_index = keep.index(correct_index)
     choices = []
     for i, (text, rat) in enumerate(zip(options, rationales)):
-        choices.append({"id": LETTERS[i], "text": str(text), "rationale": rat})
+        choices.append({"id": LETTERS[i], "text": str(text), "rationale": a_an(rat)})
     body = {
         "question_type": qtype,
         "subskill": subskill,
-        "prompt": prompt,
+        "prompt": a_an(prompt),
         "choices": choices,
         "correct_choice": LETTERS[correct_index],
-        "explanation": explanation,
+        "explanation": a_an(explanation),
         "estimated_time_seconds": est,
         "tags": tags or [],
     }

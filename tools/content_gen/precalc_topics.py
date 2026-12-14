@@ -230,7 +230,7 @@ def ts_tangent(rng, d):
                      (f"x = {pi(F(1, 2))}" if F(b) != 1 else "x = π", "The coefficient of x shifts the asymptotes.")],
                     sub="tangent_function", tags=["trig", "tangent", "asymptotes"],
                     why=f"tan u is undefined when u = π/2. Setting {arg} = π/2 gives x = {pi(F(1, 2) / F(b))}.")
-    ang, val = rng.choice(TAN[:12])
+    ang, val = rng.choice([t for t in TAN[:12] if t[0] > F(1, 2)])      # past the first quadrant: the sign must be reasoned out
     others = [v for v in ("√3/3", "1", "√3", "−√3", "−1", "−√3/3", "0") if v != val]
     neg = ("−" + val) if not val.startswith("−") else val[1:]
     wrong = [neg] + [o for o in rng.sample(others, len(others)) if o != neg][:3]

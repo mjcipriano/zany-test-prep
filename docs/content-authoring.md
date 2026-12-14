@@ -88,6 +88,21 @@ or add a `SkillSpec` to the exam's plan (each skill is an independent easy→med
 track), then regenerate. New families need a unit test in `tools/tests/` — the harness
 (`tools/tests/helpers.py`) validates every family against the schema on every tier.
 
+### Checking quality
+
+`python tools/audit/quality_report.py` reads the built bundles and prints, per exam, the
+share of right answers in each position, how often the right answer is the longest or
+shortest choice, and how much of each tier uses question forms the other tiers do not.
+`--detail` breaks this down by skill; `--tells` lists skills where length, numeric rank
+(right answer smallest/largest) or a catch-all choice would help a guesser.
+`tools/tests/test_quality.py` holds the thresholds. Rules that follow from it:
+
+- A family listed at more than one tier must change with `difficulty`, or be listed once.
+- In a concept table, list every pair of concepts that one situation could illustrate in
+  the module's `OVERLAPS`; they will never be offered against each other.
+- Do not add an always-wrong catch-all choice ("Cannot be determined"), and do not let
+  the right answer be the one tidy, short choice among long ones.
+
 ### Practice bank
 
 Beyond the curated lessons, the generator also emits a large **practice bank**

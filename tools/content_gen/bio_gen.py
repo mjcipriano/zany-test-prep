@@ -7,8 +7,30 @@ from .concept_gen import topic
 TAGS = ["biology"]
 
 
+# Pairs of concepts too close to be offered against each other (one is a kind
+# of the other, or a situation showing one fairly shows both).
+OVERLAPS = {
+    "bio_chemistry": "hydrogen bond ~ cohesion",
+    "bio_cells": "ribosome ~ rough endoplasmic reticulum; endosymbiosis ~ mitochondrion, chloroplast",
+    "bio_membranes": ("phospholipid bilayer ~ selective permeability; aquaporin ~ facilitated diffusion, osmosis; "
+                      "active transport ~ sodium-potassium pump"),
+    "bio_enzymes": ("active site ~ substrate, induced fit; allosteric regulation ~ noncompetitive inhibitor, feedback inhibition, cofactor"),
+    "bio_energetics": ("light reactions ~ photolysis, electron transport chain; Calvin cycle ~ carbon fixation; "
+                       "electron transport chain ~ chemiosmosis, final electron acceptor; glycolysis ~ fermentation"),
+    "bio_signaling": "ligand ~ reception; signal transduction ~ phosphorylation cascade, second messenger",
+    "bio_cell_cycle": "interphase ~ S phase; cell cycle checkpoint ~ cyclin, metaphase, tumor suppressor gene",
+    "bio_heredity": "crossing over ~ linked genes",
+    "bio_expression": "semiconservative replication ~ DNA polymerase; translation ~ codon; point mutation ~ silent mutation",
+    "bio_regulation": "operon ~ repressor; transcription factor ~ cell differentiation",
+    "bio_evolution": ("natural selection ~ directional selection, stabilizing selection, disruptive selection; "
+                      "genetic drift ~ bottleneck effect, founder effect"),
+    "bio_ecology": "logistic growth ~ carrying capacity, density-dependent factor; keystone species ~ trophic cascade; invasive species ~ exponential growth",
+}
+
+
 def _t(skill, title, intro, block, extra=()):
-    return topic(skill, title, intro, block, prefix="bi_" + skill.split("_", 1)[1][:6], tags=TAGS, extra=extra)
+    return topic(skill, title, intro, block, prefix="bi_" + skill.split("_", 1)[1][:6], tags=TAGS, extra=extra,
+                 overlap=OVERLAPS.get(skill, ""))
 
 
 def _nq(rng, prompt, right, wrong, *, sub, why, tags=()):
@@ -174,7 +196,7 @@ nucleus | the organelle that houses a eukaryotic cell's DNA | Transcription take
     _t("bio_membranes", "Membranes & Transport",
        "The plasma membrane controls what enters and leaves a cell. Small nonpolar molecules cross freely; everything "
        "else needs a protein, and moving against a gradient needs energy.", """
-phospholipid bilayer | the double layer of lipids, with hydrophilic heads outward and hydrophobic tails inward, that forms a membrane | Oxygen and carbon dioxide slip directly between the lipid tails. | Ions cannot cross the oily interior without a protein. | structure
+phospholipid bilayer | the double layer of lipids, with hydrophilic heads outward and hydrophobic tails inward, that forms a membrane | In water, membrane lipids line up in two sheets with their tails tucked inside, away from the water. | Seen edge-on, a membrane shows two rows of hydrophilic heads with hydrophobic tails between them. | structure
 selective permeability | the property of a membrane that lets some substances cross more easily than others | Small nonpolar molecules cross a membrane quickly while ions do not. | A cell keeps a different mix of solutes inside than outside. | structure
 simple diffusion | the movement of molecules from higher to lower concentration directly across a membrane, without energy | Oxygen moves from the lungs into the blood. | Carbon dioxide leaves a cell where it is more concentrated. | passive
 facilitated diffusion | the movement of molecules down their concentration gradient through a membrane protein, without energy | Glucose enters a cell through a carrier protein. | Ions flow through an open channel from high concentration to low. | passive
@@ -264,12 +286,12 @@ test cross | a cross between an individual showing the dominant phenotype and a 
        "DNA is copied before a cell divides, transcribed into RNA and translated into protein. A change in the DNA "
        "sequence can change the protein.", """
 semiconservative replication | the copying of DNA so that each new molecule has one old strand and one new strand | After one round of copying, every DNA molecule contains one original strand. | Each strand of the double helix serves as a template for a new partner. | replication
-DNA polymerase | the enzyme that adds nucleotides to a growing DNA strand | An enzyme builds a new strand in the 5′ to 3′ direction and proofreads it. | Replication stops when this enzyme is inhibited. | replication
+DNA polymerase | the enzyme that adds nucleotides to a growing DNA strand | An enzyme builds a new strand in the 5′ to 3′ direction and proofreads it. | An enzyme adds nucleotides one at a time to the growing end of a new DNA strand. | replication
 helicase | the enzyme that unwinds the DNA double helix at the replication fork | Hydrogen bonds between the two strands are broken so they can be copied. | The double helix is opened ahead of the replication machinery. | replication
 transcription | the synthesis of RNA from a DNA template | RNA polymerase reads a gene and builds a complementary strand of mRNA. | In the nucleus, the information in a gene is copied into RNA. | expression
 translation | the synthesis of a polypeptide at a ribosome using the sequence of mRNA | Transfer RNAs bring amino acids to a ribosome in the order set by codons. | A chain of amino acids grows as a ribosome moves along mRNA. | expression
 RNA splicing | the removal of introns from a pre-mRNA and the joining of exons | A eukaryotic transcript is shortened before it leaves the nucleus. | Different combinations of exons give different proteins from one gene. | expression
-codon | a sequence of three mRNA nucleotides that specifies an amino acid or a stop signal | The triplet AUG signals the start of translation and codes for methionine. | Changing three bases in mRNA alters one amino acid. | expression
+codon | a sequence of three mRNA nucleotides that specifies an amino acid or a stop signal | The triplet AUG signals the start of translation and codes for methionine. | Each group of three bases in mRNA specifies one amino acid. | expression
 point mutation | a change in a single nucleotide pair of DNA | One base is replaced by another in the gene for hemoglobin, causing sickle-cell disease. | A single-letter change in a gene alters one codon. | mutation
 frameshift mutation | an insertion or deletion of nucleotides, not in a multiple of three, that shifts the reading frame | Deleting one base changes every codon that follows it. | An extra nucleotide causes a completely different amino acid sequence downstream. | mutation
 silent mutation | a change in DNA that does not change the amino acid sequence of the protein | A base is substituted, yet the new codon specifies the same amino acid. | A mutation has no effect on the protein because the genetic code is redundant. | mutation

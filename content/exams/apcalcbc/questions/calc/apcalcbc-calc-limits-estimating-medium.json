@@ -11,17 +11,17 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "estimate_limits",
-    "prompt": "The table gives values of a function f near x = -1. Based on the table, what is the limit of f(x) as x approaches -1?",
+    "prompt": "The table gives values of a function f near x = 4. Based on the table, what is the limit of f(x) as x approaches 4?",
     "choices": [
       {
         "id": "A",
-        "text": "The limit does not exist.",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "That is only the limit from the right."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "That is only the limit from the right."
+        "text": "-1",
+        "rationale": "That is only the limit from the left."
       },
       {
         "id": "C",
@@ -30,12 +30,12 @@
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "That is only the limit from the left."
+        "text": "The limit does not exist.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "From the left the values approach 0; from the right they approach 3. The one-sided limits differ, so the limit does not exist.",
+    "correct_choice": "D",
+    "explanation": "From the left the values approach -1; from the right they approach 4. The one-sided limits differ, so the limit does not exist.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -48,22 +48,22 @@
         "caption": "Selected values of f",
         "headers": [
           "x",
-          "-1.1",
-          "-1.01",
-          "-1.001",
-          "-0.999",
-          "-0.99",
-          "-0.9"
+          "3.9",
+          "3.99",
+          "3.999",
+          "4.001",
+          "4.01",
+          "4.1"
         ],
         "rows": [
           [
             "f(x)",
-            "0.1",
-            "0.01",
-            "0.001",
-            "2.999",
-            "2.99",
-            "2.9"
+            "-0.9",
+            "-0.99",
+            "-0.999",
+            "3.999",
+            "3.99",
+            "3.9"
           ]
         ]
       }
@@ -82,38 +82,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "continuity",
-    "prompt": "Let f(x) = x² + k for x < 0 and f(x) = x for x ≥ 0. For what value of k is f continuous at x = 0?",
+    "prompt": "Let f(x) = x² + k for x < 2 and f(x) = −4x + 3 for x ≥ 2. For what value of k is f continuous at x = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Check the sign when solving for k."
+        "text": "-1",
+        "rationale": "Subtract a², the value of x² at the boundary."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "Correct."
+        "text": "-5",
+        "rationale": "That is the value both pieces must share, not k itself."
       },
       {
         "id": "C",
-        "text": "-10",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "-9",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "9",
+        "rationale": "Check the sign when solving for k."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Continuity needs the pieces to agree at x = 0: 0 + k = 0, so k = 0.",
+    "correct_choice": "C",
+    "explanation": "Continuity needs the pieces to agree at x = 2: 4 + k = −5, so k = −9.",
     "estimated_time_seconds": 80,
     "tags": [
       "continuity",
       "piecewise",
       "family:lim_piecewise"
     ],
-    "answer_verification": "val=0"
+    "answer_verification": "val=-9"
   },
   {
     "question_id": "apcalcbc-calc-limits-estimating-medium-q03",
@@ -127,31 +127,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_sided_limits",
-    "prompt": "What is the limit of 3|x − 4| / (x − 4) as x approaches 4?",
+    "prompt": "What is the limit of −6|x − 5| / (x − 5) as x approaches 5 from the right?",
     "choices": [
       {
         "id": "A",
-        "text": "−3",
-        "rationale": "That is only the left-hand limit."
+        "text": "-18",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "B",
-        "text": "The limit does not exist",
-        "rationale": "Correct."
+        "text": "-24",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "That is only the right-hand limit."
+        "text": "-6",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "The quotient equals ±3 near the point, never 0."
+        "text": "-36",
+        "rationale": "This is not what the calculation gives; work through each step again."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "For x > 4 the quotient is 3; for x < 4 it is −3. The one-sided limits differ, so the limit does not exist.",
+    "correct_choice": "C",
+    "explanation": "From the right, x − 5 is positive, so |x − 5|/(x − 5) = 1 and the limit is −6.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -159,172 +159,10 @@
       "absolute-value",
       "family:lim_one_sided"
     ],
-    "answer_verification": "The limit does not exist"
+    "answer_verification": "val=-6"
   },
   {
     "question_id": "apcalcbc-calc-limits-estimating-medium-q04",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcbc-calc-limits-estimating-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "estimate_limits",
-    "prompt": "The table gives values of a function f near x = -1. Based on the table, what is the limit of f(x) as x approaches -1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7",
-        "rationale": "That is only the limit from the left."
-      },
-      {
-        "id": "B",
-        "text": "12",
-        "rationale": "That is only the limit from the right."
-      },
-      {
-        "id": "C",
-        "text": "19/2",
-        "rationale": "Averaging the one-sided limits does not give a limit."
-      },
-      {
-        "id": "D",
-        "text": "The limit does not exist.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "From the left the values approach 7; from the right they approach 12. The one-sided limits differ, so the limit does not exist.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "table",
-      "family:lim_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "-1.1",
-          "-1.01",
-          "-1.001",
-          "-0.999",
-          "-0.99",
-          "-0.9"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "7.1",
-            "7.01",
-            "7.001",
-            "11.999",
-            "11.99",
-            "11.9"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "The limit does not exist."
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-estimating-medium-q05",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcbc-calc-limits-estimating-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "Let f(x) = x² + k for x < 1 and f(x) = −4x − 5 for x ≥ 1. For what value of k is f continuous at x = 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-9",
-        "rationale": "That is the value both pieces must share, not k itself."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "Check the sign when solving for k."
-      },
-      {
-        "id": "C",
-        "text": "-8",
-        "rationale": "Subtract a², the value of x² at the boundary."
-      },
-      {
-        "id": "D",
-        "text": "-10",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Continuity needs the pieces to agree at x = 1: 1 + k = −9, so k = −10.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "continuity",
-      "piecewise",
-      "family:lim_piecewise"
-    ],
-    "answer_verification": "val=-10"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-estimating-medium-q06",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcbc-calc-limits-estimating-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_sided_limits",
-    "prompt": "What is the limit of 2|x − 4| / (x − 4) as x approaches 4 from the left?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "Simplify |x − a|/(x − a) to ±1 first."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "Check the sign of x − 4 on that side."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "The quotient is constant on each side of the point."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "From the left, x − 4 is negative, so |x − 4|/(x − 4) = −1 and the limit is −2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "one-sided",
-      "absolute-value",
-      "family:lim_one_sided"
-    ],
-    "answer_verification": "val=-2"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-estimating-medium-q07",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -339,27 +177,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "-1",
-        "rationale": "That is only the limit from the left."
-      },
-      {
-        "id": "B",
         "text": "The limit does not exist.",
         "rationale": "Correct."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "4",
         "rationale": "That is only the limit from the right."
       },
       {
-        "id": "D",
-        "text": "3/2",
+        "id": "C",
+        "text": "5/2",
         "rationale": "Averaging the one-sided limits does not give a limit."
+      },
+      {
+        "id": "D",
+        "text": "1",
+        "rationale": "That is only the limit from the left."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "From the left the values approach -1; from the right they approach 4. The one-sided limits differ, so the limit does not exist.",
+    "correct_choice": "A",
+    "explanation": "From the left the values approach 1; from the right they approach 4. The one-sided limits differ, so the limit does not exist.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -382,12 +220,174 @@
         "rows": [
           [
             "f(x)",
-            "-1.2",
-            "-1.02",
-            "-1.002",
-            "4.002",
-            "4.02",
-            "4.2"
+            "1.2",
+            "1.02",
+            "1.002",
+            "3.998",
+            "3.98",
+            "3.8"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "The limit does not exist."
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-estimating-medium-q05",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcbc-calc-limits-estimating-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "continuity",
+    "prompt": "Let f(x) = x² + k for x < 3 and f(x) = −2x − 3 for x ≥ 3. For what value of k is f continuous at x = 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-18",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "Subtract a², the value of x² at the boundary."
+      },
+      {
+        "id": "C",
+        "text": "18",
+        "rationale": "Check the sign when solving for k."
+      },
+      {
+        "id": "D",
+        "text": "-9",
+        "rationale": "That is the value both pieces must share, not k itself."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Continuity needs the pieces to agree at x = 3: 9 + k = −9, so k = −18.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "continuity",
+      "piecewise",
+      "family:lim_piecewise"
+    ],
+    "answer_verification": "val=-18"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-estimating-medium-q06",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcbc-calc-limits-estimating-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_sided_limits",
+    "prompt": "What is the limit of 3|x − 6| / (x − 6) as x approaches 6?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "The quotient equals ±3 near the point, never 0."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "That is only the right-hand limit."
+      },
+      {
+        "id": "C",
+        "text": "The limit does not exist",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−3",
+        "rationale": "That is only the left-hand limit."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "For x > 6 the quotient is 3; for x < 6 it is −3. The one-sided limits differ, so the limit does not exist.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "one-sided",
+      "absolute-value",
+      "family:lim_one_sided"
+    ],
+    "answer_verification": "The limit does not exist"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-estimating-medium-q07",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcbc-calc-limits-estimating-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "estimate_limits",
+    "prompt": "The table gives values of a function f near x = -1. Based on the table, what is the limit of f(x) as x approaches -1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−4",
+        "rationale": "Averaging the one-sided limits does not give a limit."
+      },
+      {
+        "id": "B",
+        "text": "-2",
+        "rationale": "That is only the limit from the right."
+      },
+      {
+        "id": "C",
+        "text": "The limit does not exist.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-6",
+        "rationale": "That is only the limit from the left."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "From the left the values approach -6; from the right they approach -2. The one-sided limits differ, so the limit does not exist.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "table",
+      "family:lim_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "-1.1",
+          "-1.01",
+          "-1.001",
+          "-0.999",
+          "-0.99",
+          "-0.9"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "-6.3",
+            "-6.03",
+            "-6.003",
+            "-1.997",
+            "-1.97",
+            "-1.7"
           ]
         ]
       }
@@ -406,38 +406,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "continuity",
-    "prompt": "Let f(x) = x² + k for x < 2 and f(x) = 2x + 1 for x ≥ 2. For what value of k is f continuous at x = 2?",
+    "prompt": "Let f(x) = x² + k for x < −1 and f(x) = x + 1 for x ≥ −1. For what value of k is f continuous at x = −1?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "Subtract a², the value of x² at the boundary."
+        "text": "-1",
+        "rationale": "Correct."
       },
       {
         "id": "B",
         "text": "1",
-        "rationale": "Correct."
+        "rationale": "Subtract a², the value of x² at the boundary."
       },
       {
         "id": "C",
-        "text": "5",
+        "text": "0",
         "rationale": "That is the value both pieces must share, not k itself."
       },
       {
         "id": "D",
-        "text": "-1",
-        "rationale": "Check the sign when solving for k."
+        "text": "3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Continuity needs the pieces to agree at x = 2: 4 + k = 5, so k = 1.",
+    "correct_choice": "A",
+    "explanation": "Continuity needs the pieces to agree at x = −1: 1 + k = 0, so k = −1.",
     "estimated_time_seconds": 80,
     "tags": [
       "continuity",
       "piecewise",
       "family:lim_piecewise"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "val=-1"
   },
   {
     "question_id": "apcalcbc-calc-limits-estimating-medium-q09",
@@ -451,31 +451,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_sided_limits",
-    "prompt": "What is the limit of |x − 3| / (x − 3) as x approaches 3 from the left?",
+    "prompt": "What is the limit of 6|x − 1| / (x − 1) as x approaches 1 from the right?",
     "choices": [
       {
         "id": "A",
+        "text": "7",
+        "rationale": "Simplify |x − a|/(x − a) to ±1 first."
+      },
+      {
+        "id": "B",
+        "text": "-6",
+        "rationale": "Check the sign of x − 1 on that side."
+      },
+      {
+        "id": "C",
         "text": "0",
         "rationale": "The quotient is constant on each side of the point."
       },
       {
-        "id": "B",
-        "text": "3",
-        "rationale": "Simplify |x − a|/(x − a) to ±1 first."
-      },
-      {
-        "id": "C",
-        "text": "-1",
-        "rationale": "Correct."
-      },
-      {
         "id": "D",
-        "text": "1",
-        "rationale": "Check the sign of x − 3 on that side."
+        "text": "6",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "From the left, x − 3 is negative, so |x − 3|/(x − 3) = −1 and the limit is −1.",
+    "correct_choice": "D",
+    "explanation": "From the right, x − 1 is positive, so |x − 1|/(x − 1) = 1 and the limit is 6.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -483,7 +483,7 @@
       "absolute-value",
       "family:lim_one_sided"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "val=6"
   },
   {
     "question_id": "apcalcbc-calc-limits-estimating-medium-q10",
@@ -497,31 +497,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "estimate_limits",
-    "prompt": "The table gives values of a function f near x = 2. Based on the table, what is the limit of f(x) as x approaches 2?",
+    "prompt": "The table gives values of a function f near x = 0. Based on the table, what is the limit of f(x) as x approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "That is only the limit from the right."
-      },
-      {
-        "id": "B",
-        "text": "7",
-        "rationale": "Averaging the one-sided limits does not give a limit."
-      },
-      {
-        "id": "C",
         "text": "The limit does not exist.",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "5",
+        "id": "B",
+        "text": "0",
         "rationale": "That is only the limit from the left."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "That is only the limit from the right."
+      },
+      {
+        "id": "D",
+        "text": "1",
+        "rationale": "Averaging the one-sided limits does not give a limit."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "From the left the values approach 5; from the right they approach 9. The one-sided limits differ, so the limit does not exist.",
+    "correct_choice": "A",
+    "explanation": "From the left the values approach 0; from the right they approach 2. The one-sided limits differ, so the limit does not exist.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -534,22 +534,22 @@
         "caption": "Selected values of f",
         "headers": [
           "x",
-          "1.9",
-          "1.99",
-          "1.999",
-          "2.001",
-          "2.01",
-          "2.1"
+          "-0.1",
+          "-0.01",
+          "-0.001",
+          "0.001",
+          "0.01",
+          "0.1"
         ],
         "rows": [
           [
             "f(x)",
-            "4.8",
-            "4.98",
-            "4.998",
-            "9.002",
-            "9.02",
-            "9.2"
+            "-0.3",
+            "-0.03",
+            "-0.003",
+            "2.003",
+            "2.03",
+            "2.3"
           ]
         ]
       }
@@ -568,38 +568,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "continuity",
-    "prompt": "Let f(x) = x² + k for x < −3 and f(x) = 2x − 4 for x ≥ −3. For what value of k is f continuous at x = −3?",
+    "prompt": "Let f(x) = x² + k for x < −1 and f(x) = −3x + 2 for x ≥ −1. For what value of k is f continuous at x = −1?",
     "choices": [
       {
         "id": "A",
-        "text": "-19",
-        "rationale": "Correct."
+        "text": "5",
+        "rationale": "That is the value both pieces must share, not k itself."
       },
       {
         "id": "B",
-        "text": "19",
+        "text": "-4",
         "rationale": "Check the sign when solving for k."
       },
       {
         "id": "C",
-        "text": "-1",
+        "text": "6",
         "rationale": "Subtract a², the value of x² at the boundary."
       },
       {
         "id": "D",
-        "text": "-10",
-        "rationale": "That is the value both pieces must share, not k itself."
+        "text": "4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Continuity needs the pieces to agree at x = −3: 9 + k = −10, so k = −19.",
+    "correct_choice": "D",
+    "explanation": "Continuity needs the pieces to agree at x = −1: 1 + k = 5, so k = 4.",
     "estimated_time_seconds": 80,
     "tags": [
       "continuity",
       "piecewise",
       "family:lim_piecewise"
     ],
-    "answer_verification": "val=-19"
+    "answer_verification": "val=4"
   },
   {
     "question_id": "apcalcbc-calc-limits-estimating-medium-q12",
@@ -613,7 +613,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_sided_limits",
-    "prompt": "What is the limit of 3|x − 2| / (x − 2) as x approaches 2 from the left?",
+    "prompt": "What is the limit of −4|x − 2| / (x − 2) as x approaches 2 from the right?",
     "choices": [
       {
         "id": "A",
@@ -622,22 +622,22 @@
       },
       {
         "id": "B",
-        "text": "3",
+        "text": "4",
         "rationale": "Check the sign of x − 2 on that side."
       },
       {
         "id": "C",
-        "text": "-3",
+        "text": "-4",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "6",
+        "text": "8",
         "rationale": "Simplify |x − a|/(x − a) to ±1 first."
       }
     ],
     "correct_choice": "C",
-    "explanation": "From the left, x − 2 is negative, so |x − 2|/(x − 2) = −1 and the limit is −3.",
+    "explanation": "From the right, x − 2 is positive, so |x − 2|/(x − 2) = 1 and the limit is −4.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -645,6 +645,6 @@
       "absolute-value",
       "family:lim_one_sided"
     ],
-    "answer_verification": "val=-3"
+    "answer_verification": "val=-4"
   }
 ]

@@ -11,40 +11,398 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate_limits",
-    "prompt": "What is the limit of 3x² − 2x + 6 as x approaches 3?",
+    "prompt": "What is the limit of x² + 2x + 4 as x approaches 1?",
     "choices": [
       {
         "id": "A",
-        "text": "16",
+        "text": "4",
         "rationale": "That is the slope of the curve at the point, not the limit."
       },
       {
         "id": "B",
-        "text": "27",
+        "text": "7",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "9",
-        "rationale": "Square x before multiplying by the leading coefficient."
+        "text": "3",
+        "rationale": "Substitute the given value, keeping its sign."
       },
       {
         "id": "D",
-        "text": "39",
-        "rationale": "Substitute the given value, keeping its sign."
+        "text": "8",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
     "correct_choice": "B",
-    "explanation": "A polynomial is continuous, so substitute x = 3: the limit is 27.",
+    "explanation": "A polynomial is continuous, so substitute x = 1: the limit is 7.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
       "family:lim_algebraic"
     ],
-    "answer_verification": "val=27"
+    "answer_verification": "val=7"
   },
   {
     "question_id": "apcalcbc-calc-limits-algebraic-easy-q02",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcbc-calc-limits-algebraic-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate_limits",
+    "prompt": "What is the limit of sin(7x) / (2x) as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "0/0 is indeterminate; the quotient tends to a non-zero number."
+      },
+      {
+        "id": "B",
+        "text": "7/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "1",
+        "rationale": "sin(u)/u → 1 only when the same u appears on top and bottom."
+      },
+      {
+        "id": "D",
+        "text": "2/7",
+        "rationale": "Check which coefficient belongs on top."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Since sin(u)/u → 1, sin(7x)/(2x) = (7/2)·sin(7x)/(7x) → 7/2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "trig",
+      "family:lim_trig"
+    ],
+    "answer_verification": "val=7/2"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-algebraic-easy-q03",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcbc-calc-limits-algebraic-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "limit_laws",
+    "prompt": "Suppose the limit of f(x) as x approaches 6 is −6 and the limit of g(x) as x approaches 6 is 7. What is the limit of 3f(x) + 1g(x) as x approaches 6?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-18",
+        "rationale": "Include the g(x) term."
+      },
+      {
+        "id": "B",
+        "text": "-11",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "-25",
+        "rationale": "Keep the sign of the second term."
+      },
+      {
+        "id": "D",
+        "text": "1",
+        "rationale": "Apply the constant multiples as well."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Limits of sums and constant multiples can be taken term by term: 3(−6) + 1(7) = −11.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "properties",
+      "family:lim_laws"
+    ],
+    "answer_verification": "val=-11"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-algebraic-easy-q04",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcbc-calc-limits-algebraic-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "squeeze_theorem",
+    "prompt": "Suppose −3 − (x − 1)² ≤ f(x) ≤ −3 + (x − 1)² for all x. What is the limit of f(x) as x approaches 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-5",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "-8",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "-3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-7",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Both bounds tend to −3 as x approaches 1, so f(x), trapped between them, must tend to −3 as well (squeeze theorem).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "squeeze",
+      "family:lim_squeeze"
+    ],
+    "answer_verification": "val=-3"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-algebraic-easy-q05",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcbc-calc-limits-algebraic-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate_limits",
+    "prompt": "What is the limit of −x² + 4x + 1 as x approaches −3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-8",
+        "rationale": "Square x before multiplying by the leading coefficient."
+      },
+      {
+        "id": "B",
+        "text": "-20",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "That is the slope of the curve at the point, not the limit."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Substitute the given value, keeping its sign."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "A polynomial is continuous, so substitute x = −3: the limit is −20.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "family:lim_algebraic"
+    ],
+    "answer_verification": "val=-20"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-algebraic-easy-q06",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcbc-calc-limits-algebraic-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate_limits",
+    "prompt": "What is the limit of sin(9x) / (4x) as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "0/0 is indeterminate; the quotient tends to a non-zero number."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "sin(u)/u → 1 only when the same u appears on top and bottom."
+      },
+      {
+        "id": "C",
+        "text": "9/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4/9",
+        "rationale": "Check which coefficient belongs on top."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Since sin(u)/u → 1, sin(9x)/(4x) = (9/4)·sin(9x)/(9x) → 9/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "trig",
+      "family:lim_trig"
+    ],
+    "answer_verification": "val=9/4"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-algebraic-easy-q07",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcbc-calc-limits-algebraic-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "limit_laws",
+    "prompt": "Suppose the limit of f(x) as x approaches −3 is −1 and the limit of g(x) as x approaches −3 is −1. What is the limit of 5f(x) + 2g(x) as x approaches −3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-5",
+        "rationale": "Include the g(x) term."
+      },
+      {
+        "id": "B",
+        "text": "-2",
+        "rationale": "Apply the constant multiples as well."
+      },
+      {
+        "id": "C",
+        "text": "-3",
+        "rationale": "Keep the sign of the second term."
+      },
+      {
+        "id": "D",
+        "text": "-7",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Limits of sums and constant multiples can be taken term by term: 5(−1) + 2(−1) = −7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "properties",
+      "family:lim_laws"
+    ],
+    "answer_verification": "val=-7"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-algebraic-easy-q08",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcbc-calc-limits-algebraic-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "squeeze_theorem",
+    "prompt": "Suppose 7 − (x − 4)² ≤ f(x) ≤ 7 + (x − 4)² for all x. What is the limit of f(x) as x approaches 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "Both bounds approach the same non-zero number."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "Both bounds approach the same value."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "That is where the limit is taken, not its value."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Both bounds tend to 7 as x approaches 4, so f(x), trapped between them, must tend to 7 as well (squeeze theorem).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "squeeze",
+      "family:lim_squeeze"
+    ],
+    "answer_verification": "val=7"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-algebraic-easy-q09",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcbc-calc-limits-algebraic-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate_limits",
+    "prompt": "What is the limit of 3x² − x + 1 as x approaches −1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-1",
+        "rationale": "Square x before multiplying by the leading coefficient."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "Substitute the given value, keeping its sign."
+      },
+      {
+        "id": "D",
+        "text": "-7",
+        "rationale": "That is the slope of the curve at the point, not the limit."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "A polynomial is continuous, so substitute x = −1: the limit is 5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "family:lim_algebraic"
+    ],
+    "answer_verification": "val=5"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-algebraic-easy-q10",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -89,7 +447,7 @@
     "answer_verification": "val=7/5"
   },
   {
-    "question_id": "apcalcbc-calc-limits-algebraic-easy-q03",
+    "question_id": "apcalcbc-calc-limits-algebraic-easy-q11",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -134,7 +492,7 @@
     "answer_verification": "val=-16"
   },
   {
-    "question_id": "apcalcbc-calc-limits-algebraic-easy-q04",
+    "question_id": "apcalcbc-calc-limits-algebraic-easy-q12",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -149,8 +507,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Both bounds approach the same value."
+        "text": "3",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "B",
@@ -177,363 +535,5 @@
       "family:lim_squeeze"
     ],
     "answer_verification": "val=4"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-algebraic-easy-q05",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcbc-calc-limits-algebraic-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "evaluate_limits",
-    "prompt": "What is the limit of −4x² + 5x − 2 as x approaches 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "Square x before multiplying by the leading coefficient."
-      },
-      {
-        "id": "B",
-        "text": "-46",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-27",
-        "rationale": "That is the slope of the curve at the point, not the limit."
-      },
-      {
-        "id": "D",
-        "text": "-86",
-        "rationale": "Substitute the given value, keeping its sign."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A polynomial is continuous, so substitute x = 4: the limit is −46.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "family:lim_algebraic"
-    ],
-    "answer_verification": "val=-46"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-algebraic-easy-q06",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcbc-calc-limits-algebraic-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "evaluate_limits",
-    "prompt": "What is the limit of sin(9x) / (4x) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9/4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; the quotient tends to a non-zero number."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "sin(u)/u → 1 only when the same u appears on top and bottom."
-      },
-      {
-        "id": "D",
-        "text": "4/9",
-        "rationale": "Check which coefficient belongs on top."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Since sin(u)/u → 1, sin(9x)/(4x) = (9/4)·sin(9x)/(9x) → 9/4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "trig",
-      "family:lim_trig"
-    ],
-    "answer_verification": "val=9/4"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-algebraic-easy-q07",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcbc-calc-limits-algebraic-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "limit_laws",
-    "prompt": "Suppose the limit of f(x) as x approaches 6 is 3 and the limit of g(x) as x approaches 6 is 1. What is the limit of 2f(x) + 1g(x) as x approaches 6?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "Apply the constant multiples as well."
-      },
-      {
-        "id": "B",
-        "text": "7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "Keep the sign of the second term."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "Include the g(x) term."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Limits of sums and constant multiples can be taken term by term: 2(3) + 1(1) = 7.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "properties",
-      "family:lim_laws"
-    ],
-    "answer_verification": "val=7"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-algebraic-easy-q08",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcbc-calc-limits-algebraic-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "squeeze_theorem",
-    "prompt": "Suppose −5 − (x + 1)² ≤ f(x) ≤ −5 + (x + 1)² for all x. What is the limit of f(x) as x approaches −1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "Both bounds approach the same non-zero number."
-      },
-      {
-        "id": "B",
-        "text": "-4",
-        "rationale": "Both bounds approach the same value."
-      },
-      {
-        "id": "C",
-        "text": "-5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "-1",
-        "rationale": "That is where the limit is taken, not its value."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Both bounds tend to −5 as x approaches −1, so f(x), trapped between them, must tend to −5 as well (squeeze theorem).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "squeeze",
-      "family:lim_squeeze"
-    ],
-    "answer_verification": "val=-5"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-algebraic-easy-q09",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcbc-calc-limits-algebraic-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "evaluate_limits",
-    "prompt": "What is the limit of −4x² + 3x + 1 as x approaches 5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-4",
-        "rationale": "Square x before multiplying by the leading coefficient."
-      },
-      {
-        "id": "B",
-        "text": "-84",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-114",
-        "rationale": "Substitute the given value, keeping its sign."
-      },
-      {
-        "id": "D",
-        "text": "-37",
-        "rationale": "That is the slope of the curve at the point, not the limit."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A polynomial is continuous, so substitute x = 5: the limit is −84.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "family:lim_algebraic"
-    ],
-    "answer_verification": "val=-84"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-algebraic-easy-q10",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcbc-calc-limits-algebraic-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "evaluate_limits",
-    "prompt": "What is the limit of sin(8x) / (7x) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8/7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "7/8",
-        "rationale": "Check which coefficient belongs on top."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "sin(u)/u → 1 only when the same u appears on top and bottom."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; the quotient tends to a non-zero number."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Since sin(u)/u → 1, sin(8x)/(7x) = (8/7)·sin(8x)/(8x) → 8/7.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "trig",
-      "family:lim_trig"
-    ],
-    "answer_verification": "val=8/7"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-algebraic-easy-q11",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcbc-calc-limits-algebraic-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "limit_laws",
-    "prompt": "Suppose the limit of f(x) as x approaches 2 is 6 and the limit of g(x) as x approaches 2 is 3. What is the limit of 2f(x) − 4g(x) as x approaches 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9",
-        "rationale": "Apply the constant multiples as well."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "12",
-        "rationale": "Include the g(x) term."
-      },
-      {
-        "id": "D",
-        "text": "24",
-        "rationale": "Keep the sign of the second term."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Limits of sums and constant multiples can be taken term by term: 2(6) − 4(3) = 0.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "properties",
-      "family:lim_laws"
-    ],
-    "answer_verification": "val=0"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-algebraic-easy-q12",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcbc-calc-limits-algebraic-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "squeeze_theorem",
-    "prompt": "Suppose −2 − (x − 3)² ≤ f(x) ≤ −2 + (x − 3)² for all x. What is the limit of f(x) as x approaches 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "Both bounds approach the same non-zero number."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "That is where the limit is taken, not its value."
-      },
-      {
-        "id": "C",
-        "text": "-2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "-1",
-        "rationale": "Both bounds approach the same value."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Both bounds tend to −2 as x approaches 3, so f(x), trapped between them, must tend to −2 as well (squeeze theorem).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "squeeze",
-      "family:lim_squeeze"
-    ],
-    "answer_verification": "val=-2"
   }
 ]

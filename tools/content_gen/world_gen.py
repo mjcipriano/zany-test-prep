@@ -92,10 +92,21 @@ def _make(skill):
                     sub="causation", tags=tags + ["causes"], why=f"{_cap(e[0])}{_when(e)}: {e[2]} What lay behind it: {e[3]}.")
 
     def wh_chronology(rng, d):
+        # Easy asks for the earliest of four developments, and the answer stands
+        # clear of the rest. Medium asks for the earliest or the latest and the
+        # answer has a close rival. Hard asks for the whole order.
+        first = d == "easy" or (d == "medium" and rng.random() < 0.5)
+        found = []
         for _ in range(300):
             picks = rng.sample(dated, 3 if d == "hard" else 4)
-            if len({e[1] for e in picks}) == len(picks):
+            years = sorted(e[1] for e in picks)
+            if len(set(years)) != len(years):
+                continue
+            found.append((years[1] - years[0] if first else years[-1] - years[-2], len(found), picks))
+            if d == "hard" or len(found) == min(5, max(1, len(dated) - 4)):
                 break
+        if d != "hard" and found:      # of up to five draws: the widest gap (easy) or the narrowest (medium)
+            picks = (max if d == "easy" else min)(found)[2]
         picks.sort(key=lambda e: e[1])
         listing = "; ".join(f"{_cap(e[0])}, {e[1]}" for e in picks)
         if d == "hard":
@@ -106,7 +117,6 @@ def _make(skill):
             return text(rng, "Which sequence places these developments in the correct chronological order, from earliest "
                              "to latest?", order(picks), [(w, "Check which development came first.") for w in wrong[:4]],
                         sub="chronology", tags=tags + ["chronology"], why=f"In order: {listing}.")
-        first = d == "easy" or rng.random() < 0.5
         right = picks[0] if first else picks[-1]
         shown = sorted(picks, key=lambda e: e[0])
         return text(rng, f"Which of these developments occurred {'earliest' if first else 'latest'}? "
@@ -477,7 +487,7 @@ SOURCES = dict([
            ("The Mexican Revolution", "That was unrelated to the treaty.")],
           "Resentment of the settlement helped extremists win support.")),
     _src("wh_coldwar",
-         "The Cold War was fought least in the places that named it. Europe, divided and heavily armed, stayed at "
+         "The Cold War stayed cold only where it began. Europe, divided and heavily armed, stayed at "
          "peace. The killing happened elsewhere, in Korea, Vietnam, Angola and Afghanistan, where local conflicts "
          "over land and power were fed with weapons and money by two distant patrons. For most of the world the "
          "Cold War was not cold.",

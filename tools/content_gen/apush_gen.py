@@ -588,11 +588,21 @@ def _make(period, entries=None):
                     why=f"{_cap(e[0])}{when}: {e[2]} What lay behind it: {e[3]}.")
 
     def us_chronology(rng, d):
-        for _ in range(200):
+        # Easy asks for the earliest of four developments, and the answer stands
+        # clear of the rest. Medium asks for the earliest or the latest and the
+        # answer has a close rival. Hard asks for the whole order.
+        first = d == "easy" or (d == "medium" and rng.random() < 0.5)
+        found = []
+        for _ in range(300):
             picks = rng.sample(dated, 3 if d == "hard" else 4)
             years = sorted(e[1] for e in picks)
-            if len(set(years)) == len(years):
+            if len(set(years)) != len(years):
+                continue
+            found.append((years[1] - years[0] if first else years[-1] - years[-2], len(found), picks))
+            if d == "hard" or len(found) == min(5, max(1, len(dated) - 4)):
                 break
+        if d != "hard" and found:      # of up to five draws: the widest gap (easy) or the narrowest (medium)
+            picks = (max if d == "easy" else min)(found)[2]
         picks.sort(key=lambda e: e[1])
         listing = "; ".join(f"{_cap(e[0])}, {e[1]}" for e in picks)
         if d == "hard":
@@ -605,7 +615,6 @@ def _make(period, entries=None):
                         [(w, "Check which development created the conditions for the others.") for w in wrong[:4]],
                         sub="chronology", tags=["apush", f"period_{period}", "chronology"],
                         why=f"In order: {listing}.")
-        first = d == "easy" or rng.random() < 0.5
         right = picks[0] if first else picks[-1]
         shown = sorted(picks, key=lambda e: e[0])
         return text(rng, f"Which of these developments occurred {'earliest' if first else 'latest'}? "

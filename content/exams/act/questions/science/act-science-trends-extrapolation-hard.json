@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "extrapolation",
-    "prompt": "If the stopping distance kept changing at the same rate as it did between 100 km/h and 120 km/h, its value at a speed of 140 km/h would be closest to:",
+    "prompt": "If the sound intensity kept changing at the same rate as it did between 5 m and 6 m, its value at a distance of 7 m would be closest to:",
     "choices": [
       {
         "id": "A",
-        "text": "between 102.0 m and 140.0 m",
-        "rationale": "This stays inside the measured range, but the trend carries the next value beyond the last row."
-      },
-      {
-        "id": "B",
-        "text": "178.0 m",
-        "rationale": "Correct. The last change was 38.0; adding it again to 140.0 gives 178.0."
-      },
-      {
-        "id": "C",
-        "text": "159.0 m",
+        "text": "2.0 µW/m²",
         "rationale": "This adds only half of the last change; the step size is the same as before."
       },
       {
-        "id": "D",
-        "text": "140.0 m",
+        "id": "B",
+        "text": "2.6 µW/m²",
         "rationale": "This assumes no further change, but the trend continues."
+      },
+      {
+        "id": "C",
+        "text": "between 2.6 µW/m² and 3.7 µW/m²",
+        "rationale": "This stays inside the measured range, but the trend carries the next value beyond the last row."
+      },
+      {
+        "id": "D",
+        "text": "1.5 µW/m²",
+        "rationale": "Correct. The last change was −1.1; adding it again to 2.6 gives 1.5."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The change between 100 km/h and 120 km/h is 140.0 − 102.0 = 38.0. One more step of 20 km/h adds the same change: 140.0 + (38.0) = 178.0 m.",
+    "correct_choice": "D",
+    "explanation": "The change between 5 m and 6 m is 2.6 − 3.7 = −1.1. One more step of 1 m adds the same change: 2.6 + (−1.1) = 1.5 µW/m².",
     "estimated_time_seconds": 80,
     "tags": [
       "science",
@@ -45,38 +45,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Speed and Stopping Distance",
+      "title": "Distance and Sound Intensity",
       "table": {
-        "caption": "Table 1. Distance needed for a car to stop from several speeds.",
+        "caption": "Table 1. Sound intensity measured at several distances from a speaker.",
         "headers": [
-          "Speed (km/h)",
-          "Stopping distance (m)"
+          "Distance (m)",
+          "Intensity (µW/m²)"
         ],
         "rows": [
           [
-            "40",
+            "1",
+            "92.4"
+          ],
+          [
+            "2",
             "23.1"
           ],
           [
-            "60",
-            "43.5"
+            "3",
+            "10.3"
           ],
           [
-            "80",
-            "69.8"
+            "4",
+            "5.8"
           ],
           [
-            "100",
-            "102.0"
+            "5",
+            "3.7"
           ],
           [
-            "120",
-            "140.0"
+            "6",
+            "2.6"
           ]
         ]
       }
     },
-    "answer_verification": "science:extrap;x=140;col=1"
+    "answer_verification": "science:extrap;x=7;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-hard-q02",
@@ -90,31 +94,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "series_crossing",
-    "prompt": "Based on Table 1, the two values in the table were closest to each other in which year?",
+    "prompt": "According to Table 1, in which year were native grass count and knapweed count most nearly equal?",
     "choices": [
       {
         "id": "A",
-        "text": "Cannot be determined from Table 1",
-        "rationale": "Subtracting the two columns in each row shows exactly where the gap is smallest."
+        "text": "2020",
+        "rationale": "Correct. In 2020 the values are 93 and 87, a gap of only 6."
       },
       {
         "id": "B",
-        "text": "2020",
-        "rationale": "In 2020 the gap is 16, larger than in 2022."
+        "text": "2021",
+        "rationale": "In 2021 the gap is 16, larger than in 2020."
       },
       {
         "id": "C",
-        "text": "2022",
-        "rationale": "Correct. In 2022 the values are 33 and 37, a gap of only 4."
+        "text": "2018",
+        "rationale": "In 2018 the gap is 50, larger than in 2020."
       },
       {
         "id": "D",
-        "text": "2021",
-        "rationale": "In 2021 the gap is 6, larger than in 2022."
+        "text": "2019",
+        "rationale": "In 2019 the gap is 28, larger than in 2020."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Find the difference between the two columns in each row; the smallest difference, 4, is in 2022.",
+    "correct_choice": "A",
+    "explanation": "Find the difference between the two columns in each row; the smallest difference, 6, is in 2020.",
     "estimated_time_seconds": 75,
     "tags": [
       "science",
@@ -124,39 +128,49 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Electricity Sources",
+      "title": "Native and Invasive Plants",
       "table": {
-        "caption": "Table 1. Percent of a region's electricity generated from coal and from solar power each year.",
+        "caption": "Table 1. Stems of a native grass and of an invasive knapweed counted in a 1 m² plot each summer.",
         "headers": [
           "Year",
-          "Coal (%)",
-          "Solar (%)"
+          "Native grass stems",
+          "Knapweed stems"
         ],
         "rows": [
           [
-            "2018",
-            "53",
+            "2015",
+            "133",
             "17"
           ],
           [
+            "2016",
+            "125",
+            "31"
+          ],
+          [
+            "2017",
+            "117",
+            "45"
+          ],
+          [
+            "2018",
+            "109",
+            "59"
+          ],
+          [
             "2019",
-            "48",
-            "22"
+            "101",
+            "73"
           ],
           [
             "2020",
-            "43",
-            "27"
+            "93",
+            "87"
           ],
           [
             "2021",
-            "38",
-            "32"
-          ],
-          [
-            "2022",
-            "33",
-            "37"
+            "85",
+            "101"
           ]
         ]
       }
@@ -175,31 +189,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "extrapolation",
-    "prompt": "If the rate of change shown in the last two rows of Table 1 continued, at approximately what speed would the heart rate reach 199 beats/min?",
+    "prompt": "Assume the number of native grass stems continues to change at the same rate as between 2020 and 2021. It would first fall to 66 in approximately which year?",
     "choices": [
       {
         "id": "A",
-        "text": "It would never reach 199 beats/min if the trend continued",
-        "rationale": "Continuing the change of 17 per step reaches 199 after 2 steps."
+        "text": "2025",
+        "rationale": "After 4 steps the value would be 57, not 66."
       },
       {
         "id": "B",
-        "text": "18 km/h",
-        "rationale": "After 3 steps the value would be 216, not 199."
+        "text": "2024",
+        "rationale": "Correct. Each step of 1 year changes the value by −9; 3 more steps are needed to go from 93 to 66."
       },
       {
         "id": "C",
-        "text": "16 km/h",
-        "rationale": "Correct. Each step of 2 km/h changes the value by 17; 2 more steps are needed to go from 165 to 199."
+        "text": "2023",
+        "rationale": "After 2 steps the value would be 75, not 66."
       },
       {
         "id": "D",
-        "text": "14 km/h",
-        "rationale": "After 1 step the value would be 182, not 199."
+        "text": "It would never fall to 66 if the trend continued",
+        "rationale": "Continuing the change of −9 per step reaches 66 after 3 steps."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The last change is 17 per 2 km/h. From 165, reaching 199 takes (199 − 165) ÷ (17) = 2 steps, so speed ≈ 16 km/h.",
+    "correct_choice": "B",
+    "explanation": "The last change is −9 per 1 year. From 93, reaching 66 takes (66 − 93) ÷ (−9) = 3 steps, so year ≈ 2024.",
     "estimated_time_seconds": 90,
     "tags": [
       "science",
@@ -209,42 +223,44 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Exercise Intensity and Heart Rate",
+      "title": "Native and Invasive Plants",
       "table": {
-        "caption": "Table 1. Heart rate of a volunteer walking or running on a treadmill at several speeds.",
+        "caption": "Table 1. Stems of a native grass and of an invasive knapweed counted in a 1 m² plot each summer.",
         "headers": [
-          "Treadmill speed (km/h)",
-          "Heart rate (beats/min)"
+          "Year",
+          "Native grass stems",
+          "Knapweed stems"
         ],
         "rows": [
           [
-            "2",
-            "78"
+            "2017",
+            "129",
+            "40"
           ],
           [
-            "4",
-            "95"
+            "2018",
+            "120",
+            "56"
           ],
           [
-            "6",
-            "113"
+            "2019",
+            "111",
+            "72"
           ],
           [
-            "8",
-            "130"
+            "2020",
+            "102",
+            "88"
           ],
           [
-            "10",
-            "148"
-          ],
-          [
-            "12",
-            "165"
+            "2021",
+            "93",
+            "104"
           ]
         ]
       }
     },
-    "answer_verification": "science:reach;v=199;col=1"
+    "answer_verification": "science:reach;v=66;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-hard-q04",
@@ -258,31 +274,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "According to Table 1, the total increase in the rate of photosynthesis from 100 µmol/m²/s to 600 µmol/m²/s was larger under which condition, and how much larger was it than under the other condition?",
+    "prompt": "Compare the overall change in the number of mayfly nymphs between 4 mg/L and 12 mg/L under the two conditions in Table 1. Which condition showed the larger increase, and by how much did its increase exceed the other condition's?",
     "choices": [
       {
         "id": "A",
-        "text": "High CO₂, by 18.7 bubbles/min",
-        "rationale": "18.7 is the total change for high CO₂, not the difference between the two conditions."
+        "text": "Gravel bed, by 72 nymphs",
+        "rationale": "Correct. gravel bed: 177; sand bed: 105; the difference is 72."
       },
       {
         "id": "B",
-        "text": "Low CO₂, by 5.1 bubbles/min",
-        "rationale": "The amount is right, but the larger overall change was for high CO₂."
+        "text": "Gravel bed, by 177 nymphs",
+        "rationale": "177 is the total change for gravel bed, not the difference between the two conditions."
       },
       {
         "id": "C",
-        "text": "Neither; both conditions changed by the same total amount",
-        "rationale": "The totals differ: 18.7 for high CO₂ versus 13.6 for low CO₂."
+        "text": "Sand bed, by 72 nymphs",
+        "rationale": "The amount is right, but the larger overall change was for gravel bed."
       },
       {
         "id": "D",
-        "text": "High CO₂, by 5.1 bubbles/min",
-        "rationale": "Correct. high CO₂: 18.7; low CO₂: 13.6; the difference is 5.1."
+        "text": "Neither; both conditions changed by the same total amount",
+        "rationale": "The totals differ: 177 for gravel bed versus 105 for sand bed."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Total change for low CO₂: |29.1 − 15.5| = 13.6; for high CO₂: |40.0 − 21.3| = 18.7. High CO₂ is larger by 5.1 bubbles/min.",
+    "correct_choice": "A",
+    "explanation": "Total change for gravel bed: |204 − 27| = 177; for sand bed: |121 − 16| = 105. Gravel bed is larger by 72 nymphs.",
     "estimated_time_seconds": 85,
     "tags": [
       "science",
@@ -292,44 +308,39 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Light and Photosynthesis",
+      "title": "Dissolved Oxygen and Mayflies",
       "table": {
-        "caption": "Table 1. Rate of photosynthesis of a water plant at several light intensities. Results are shown for two conditions: low CO₂ and high CO₂.",
+        "caption": "Table 1. Number of mayfly nymphs found in stream samples with several dissolved-oxygen levels. Results are shown for two conditions: gravel bed and sand bed.",
         "headers": [
-          "Light intensity (µmol/m²/s)",
-          "Bubbles per minute (bubbles/min), low CO₂",
-          "Bubbles per minute (bubbles/min), high CO₂"
+          "Dissolved oxygen (mg/L)",
+          "Mayfly count (nymphs), gravel bed",
+          "Mayfly count (nymphs), sand bed"
         ],
         "rows": [
           [
-            "100",
-            "15.5",
-            "21.3"
+            "4",
+            "27",
+            "16"
           ],
           [
-            "200",
-            "21.6",
-            "29.6"
+            "6",
+            "56",
+            "33"
           ],
           [
-            "300",
-            "24.8",
-            "34.0"
+            "8",
+            "95",
+            "56"
           ],
           [
-            "400",
-            "26.8",
-            "36.8"
+            "10",
+            "145",
+            "86"
           ],
           [
-            "500",
-            "28.1",
-            "38.6"
-          ],
-          [
-            "600",
-            "29.1",
-            "40.0"
+            "12",
+            "204",
+            "121"
           ]
         ]
       }
@@ -348,31 +359,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "According to Table 1, the rate of change of the stopping distance from 80 km/h to 100 km/h was approximately how many times its rate of change from 20 km/h to 40 km/h?",
+    "prompt": "According to Table 1, the rate of change of the rate of photosynthesis from 100 µmol/m²/s to 200 µmol/m²/s was approximately how many times its rate of change from 500 µmol/m²/s to 600 µmol/m²/s?",
     "choices": [
       {
         "id": "A",
-        "text": "24.4",
-        "rationale": "This is the change in stopping distance over the faster interval, not a ratio of rates."
+        "text": "7.1",
+        "rationale": "Correct. 0.057 ÷ 0.008 ≈ 7.1."
       },
       {
         "id": "B",
-        "text": "4.4",
-        "rationale": "This doubles the ratio; recheck the division."
+        "text": "0.14",
+        "rationale": "This is the inverse ratio (slower interval over faster)."
       },
       {
         "id": "C",
-        "text": "2.2",
-        "rationale": "Correct. 1.22 ÷ 0.565 ≈ 2.2."
+        "text": "14.2",
+        "rationale": "This doubles the ratio; recheck the division."
       },
       {
         "id": "D",
-        "text": "0.46",
-        "rationale": "This is the inverse ratio (slower interval over faster)."
+        "text": "5.7",
+        "rationale": "This is the change in photosynthesis rate over the faster interval, not a ratio of rates."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Rate over 80 km/h to 100 km/h: 1.22 m per km/h; over 20 km/h to 40 km/h: 0.565. Dividing gives about 2.2.",
+    "correct_choice": "A",
+    "explanation": "Rate over 100 µmol/m²/s to 200 µmol/m²/s: 0.057 bubbles/min per µmol/m²/s; over 500 µmol/m²/s to 600 µmol/m²/s: 0.008. Dividing gives about 7.1.",
     "estimated_time_seconds": 90,
     "tags": [
       "science",
@@ -383,38 +394,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Speed and Stopping Distance",
+      "title": "Light and Photosynthesis",
       "table": {
-        "caption": "Table 1. Distance needed for a car to stop from several speeds.",
+        "caption": "Table 1. Rate of photosynthesis of a water plant at several light intensities.",
         "headers": [
-          "Speed (km/h)",
-          "Stopping distance (m)"
+          "Light intensity (µmol/m²/s)",
+          "Bubbles per minute (bubbles/min)"
         ],
         "rows": [
           [
-            "20",
-            "7.0"
-          ],
-          [
-            "40",
-            "18.3"
-          ],
-          [
-            "60",
-            "34.0"
-          ],
-          [
-            "80",
-            "54.1"
-          ],
-          [
             "100",
-            "78.5"
+            "17.4"
+          ],
+          [
+            "200",
+            "23.1"
+          ],
+          [
+            "300",
+            "25.9"
+          ],
+          [
+            "400",
+            "27.6"
+          ],
+          [
+            "500",
+            "28.7"
+          ],
+          [
+            "600",
+            "29.5"
           ]
         ]
       }
     },
-    "answer_verification": "science:ratecmp;a=80;b=20;col=1"
+    "answer_verification": "science:ratecmp;a=100;b=500;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-hard-q06",
@@ -428,520 +443,22 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "series_crossing",
-    "prompt": "If the changes shown in the last two rows of Table 1 continue each year, bullfrog count will first be greater than leopard frog count in:",
+    "prompt": "If the changes shown in the last two rows of Table 1 continue each year, knapweed count will first be greater than native grass count in:",
     "choices": [
       {
         "id": "A",
-        "text": "Bullfrog count would never exceed leopard frog count",
-        "rationale": "Bullfrogs gains on Leopard frogs every step, so it must eventually pass it."
+        "text": "2020",
+        "rationale": "After 3 steps: Native grass stems ≈ 65, Knapweed stems ≈ 97; the crossing has already happened."
       },
       {
         "id": "B",
-        "text": "2018",
-        "rationale": "Correct. Each step Leopard frogs changes by −16 and Bullfrogs by 21; after 2 steps Bullfrogs is ahead for the first time."
-      },
-      {
-        "id": "C",
         "text": "2019",
-        "rationale": "After 3 steps: Leopard frogs ≈ 116, Bullfrogs ≈ 157; the crossing has already happened."
-      },
-      {
-        "id": "D",
-        "text": "2017",
-        "rationale": "After 1 step: Leopard frogs ≈ 148, Bullfrogs ≈ 115; Bullfrogs is still behind."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Continue both columns: Leopard frogs 164 → … (changing −16 per step) and Bullfrogs 94 → … (changing 21 per step). Bullfrogs first passes Leopard frogs after 2 steps, in 2018.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "science",
-      "trends",
-      "crossing",
-      "extrapolate",
-      "family:tr_extrapolate_crossing"
-    ],
-    "stimulus": {
-      "type": "table",
-      "title": "Two Frog Species",
-      "table": {
-        "caption": "Table 1. Counts of two frog species in a pond in the years after bullfrogs first appeared there.",
-        "headers": [
-          "Year",
-          "Leopard frogs",
-          "Bullfrogs"
-        ],
-        "rows": [
-          [
-            "2013",
-            "212",
-            "31"
-          ],
-          [
-            "2014",
-            "196",
-            "52"
-          ],
-          [
-            "2015",
-            "180",
-            "73"
-          ],
-          [
-            "2016",
-            "164",
-            "94"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "science:extrap_cross"
-  },
-  {
-    "question_id": "act-science-trends-extrapolation-hard-q07",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "science",
-    "section": "interpretation_of_data",
-    "skill": "trends_extrapolation",
-    "lesson_id": "act-science-trends-extrapolation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "extrapolation",
-    "prompt": "Suppose the trend between 60 °C and 80 °C continued at the same rate. The mass of salt that dissolved at a water temperature of 100 °C would be closest to:",
-    "choices": [
-      {
-        "id": "A",
-        "text": "between 105 g and 161 g",
-        "rationale": "This stays inside the measured range, but the trend carries the next value beyond the last row."
-      },
-      {
-        "id": "B",
-        "text": "189 g",
-        "rationale": "This adds only half of the last change; the step size is the same as before."
+        "rationale": "Correct. Each step Native grass stems changes by −9 and Knapweed stems by 11; after 2 steps Knapweed stems is ahead for the first time."
       },
       {
         "id": "C",
-        "text": "217 g",
-        "rationale": "Correct. The last change was 56; adding it again to 161 gives 217."
-      },
-      {
-        "id": "D",
-        "text": "161 g",
-        "rationale": "This assumes no further change, but the trend continues."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The change between 60 °C and 80 °C is 161 − 105 = 56. One more step of 20 °C adds the same change: 161 + (56) = 217 g.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "science",
-      "trends",
-      "extrapolate",
-      "family:tr_extrapolate_value"
-    ],
-    "stimulus": {
-      "type": "table",
-      "title": "Solubility and Temperature",
-      "table": {
-        "caption": "Table 1. Mass of a salt that dissolves in 100 g of water at several temperatures.",
-        "headers": [
-          "Water temperature (°C)",
-          "Mass dissolved (g)"
-        ],
-        "rows": [
-          [
-            "0",
-            "17"
-          ],
-          [
-            "20",
-            "33"
-          ],
-          [
-            "40",
-            "62"
-          ],
-          [
-            "60",
-            "105"
-          ],
-          [
-            "80",
-            "161"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "science:extrap;x=100;col=1"
-  },
-  {
-    "question_id": "act-science-trends-extrapolation-hard-q08",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "science",
-    "section": "interpretation_of_data",
-    "skill": "trends_extrapolation",
-    "lesson_id": "act-science-trends-extrapolation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "series_crossing",
-    "prompt": "Based on Table 1, in which year was solar share first greater than coal share?",
-    "choices": [
-      {
-        "id": "A",
         "text": "2018",
-        "rationale": "In 2018, Solar (36) was still below Coal (40)."
-      },
-      {
-        "id": "B",
-        "text": "In none of the years shown in Table 1",
-        "rationale": "Solar does exceed Coal within the table, starting in 2019."
-      },
-      {
-        "id": "C",
-        "text": "2017",
-        "rationale": "In 2017, Solar (30) was still below Coal (44)."
-      },
-      {
-        "id": "D",
-        "text": "2019",
-        "rationale": "Correct. In 2019, Solar (42) exceeds Coal (36) for the first time; the row before has 36 versus 40."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Compare the two columns row by row; 2019 is the first row where the Solar value is larger than the Coal value.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "science",
-      "trends",
-      "crossing",
-      "family:tr_crossing"
-    ],
-    "stimulus": {
-      "type": "table",
-      "title": "Electricity Sources",
-      "table": {
-        "caption": "Table 1. Percent of a region's electricity generated from coal and from solar power each year.",
-        "headers": [
-          "Year",
-          "Coal (%)",
-          "Solar (%)"
-        ],
-        "rows": [
-          [
-            "2014",
-            "56",
-            "12"
-          ],
-          [
-            "2015",
-            "52",
-            "18"
-          ],
-          [
-            "2016",
-            "48",
-            "24"
-          ],
-          [
-            "2017",
-            "44",
-            "30"
-          ],
-          [
-            "2018",
-            "40",
-            "36"
-          ],
-          [
-            "2019",
-            "36",
-            "42"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "science:first_exceed"
-  },
-  {
-    "question_id": "act-science-trends-extrapolation-hard-q09",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "science",
-    "section": "interpretation_of_data",
-    "skill": "trends_extrapolation",
-    "lesson_id": "act-science-trends-extrapolation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "extrapolation",
-    "prompt": "Assume the voltage of the battery continues to change at the same rate as between 8 h and 10 h. It would first fall to 0.36 V at approximately what time?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "16 h",
-        "rationale": "After 3 steps the value would be 0.52, not 0.36."
-      },
-      {
-        "id": "B",
-        "text": "It would never fall to 0.36 V if the trend continued",
-        "rationale": "Continuing the change of −0.16 per step reaches 0.36 after 4 steps."
-      },
-      {
-        "id": "C",
-        "text": "20 h",
-        "rationale": "After 5 steps the value would be 0.20, not 0.36."
-      },
-      {
-        "id": "D",
-        "text": "18 h",
-        "rationale": "Correct. Each step of 2 h changes the value by −0.16; 4 more steps are needed to go from 1.00 to 0.36."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The last change is −0.16 per 2 h. From 1.00, reaching 0.36 takes (0.36 − 1.00) ÷ (−0.16) = 4 steps, so time ≈ 18 h.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "science",
-      "trends",
-      "threshold",
-      "family:tr_reach_threshold"
-    ],
-    "stimulus": {
-      "type": "table",
-      "title": "Battery Voltage Over Time",
-      "table": {
-        "caption": "Table 1. Voltage of a battery after several hours of powering a lamp.",
-        "headers": [
-          "Time (h)",
-          "Voltage (V)"
-        ],
-        "rows": [
-          [
-            "0",
-            "1.54"
-          ],
-          [
-            "2",
-            "1.49"
-          ],
-          [
-            "4",
-            "1.41"
-          ],
-          [
-            "6",
-            "1.30"
-          ],
-          [
-            "8",
-            "1.16"
-          ],
-          [
-            "10",
-            "1.00"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "science:reach;v=0.36;col=1"
-  },
-  {
-    "question_id": "act-science-trends-extrapolation-hard-q10",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "science",
-    "section": "interpretation_of_data",
-    "skill": "trends_extrapolation",
-    "lesson_id": "act-science-trends-extrapolation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "trend_shape",
-    "prompt": "According to Table 1, the total decrease in the number of colonies from 0 µg/mL to 20 µg/mL was larger under which condition, and how much larger was it than under the other condition?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "37°C, by 388 colonies",
-        "rationale": "388 is the total change for 37°C, not the difference between the two conditions."
-      },
-      {
-        "id": "B",
-        "text": "30°C, by 111 colonies",
-        "rationale": "The amount is right, but the larger overall change was for 37°C."
-      },
-      {
-        "id": "C",
-        "text": "Neither; both conditions changed by the same total amount",
-        "rationale": "The totals differ: 388 for 37°C versus 277 for 30°C."
-      },
-      {
-        "id": "D",
-        "text": "37°C, by 111 colonies",
-        "rationale": "Correct. 37°C: 388; 30°C: 277; the difference is 111."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Total change for 30°C: |19 − 296| = 277; for 37°C: |26 − 414| = 388. 37°C is larger by 111 colonies.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "science",
-      "trends",
-      "conditions",
-      "family:tr_condition_trend_compare"
-    ],
-    "stimulus": {
-      "type": "table",
-      "title": "Antibiotic Dose and Bacterial Growth",
-      "table": {
-        "caption": "Table 1. Number of bacterial colonies on plates with several antibiotic concentrations. Results are shown for two conditions: 30°C and 37°C.",
-        "headers": [
-          "Antibiotic concentration (µg/mL)",
-          "Colony count (colonies), 30°C",
-          "Colony count (colonies), 37°C"
-        ],
-        "rows": [
-          [
-            "0",
-            "296",
-            "414"
-          ],
-          [
-            "5",
-            "148",
-            "207"
-          ],
-          [
-            "10",
-            "74",
-            "103"
-          ],
-          [
-            "15",
-            "37",
-            "52"
-          ],
-          [
-            "20",
-            "19",
-            "26"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "science:condtrend"
-  },
-  {
-    "question_id": "act-science-trends-extrapolation-hard-q11",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "science",
-    "section": "interpretation_of_data",
-    "skill": "trends_extrapolation",
-    "lesson_id": "act-science-trends-extrapolation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "trend_shape",
-    "prompt": "According to Table 1, the rate of change of the salinity of the water from 200 m to 300 m was approximately how many times its rate of change from 400 m to 500 m?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.39",
-        "rationale": "This is the inverse ratio (slower interval over faster)."
-      },
-      {
-        "id": "B",
-        "text": "2.6",
-        "rationale": "Correct. 0.0023 ÷ 0.0009 ≈ 2.6."
-      },
-      {
-        "id": "C",
-        "text": "0.23",
-        "rationale": "This is the change in salinity over the faster interval, not a ratio of rates."
-      },
-      {
-        "id": "D",
-        "text": "5.2",
-        "rationale": "This doubles the ratio; recheck the division."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Rate over 200 m to 300 m: 0.0023 g/kg per m; over 400 m to 500 m: 0.0009. Dividing gives about 2.6.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "science",
-      "trends",
-      "rate",
-      "intervals",
-      "family:tr_rate_compare_intervals"
-    ],
-    "stimulus": {
-      "type": "table",
-      "title": "Ocean Salinity and Depth",
-      "table": {
-        "caption": "Table 1. Salinity of seawater measured at several depths at one station.",
-        "headers": [
-          "Depth (m)",
-          "Salinity (g/kg)"
-        ],
-        "rows": [
-          [
-            "100",
-            "33.78"
-          ],
-          [
-            "200",
-            "34.16"
-          ],
-          [
-            "300",
-            "34.39"
-          ],
-          [
-            "400",
-            "34.53"
-          ],
-          [
-            "500",
-            "34.62"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "science:ratecmp;a=200;b=400;col=1"
-  },
-  {
-    "question_id": "act-science-trends-extrapolation-hard-q12",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "science",
-    "section": "interpretation_of_data",
-    "skill": "trends_extrapolation",
-    "lesson_id": "act-science-trends-extrapolation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "series_crossing",
-    "prompt": "Suppose both trends in Table 1 continue at the same rates as between the last two rows. The number of knapweed stems would first exceed the number of native grass stems in which year?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2015",
-        "rationale": "Correct. Each step Native grass stems changes by −10 and Knapweed stems by 9; after 3 steps Knapweed stems is ahead for the first time."
-      },
-      {
-        "id": "B",
-        "text": "2016",
-        "rationale": "After 4 steps: Native grass stems ≈ 40, Knapweed stems ≈ 73; the crossing has already happened."
-      },
-      {
-        "id": "C",
-        "text": "2014",
-        "rationale": "After 2 steps: Native grass stems ≈ 60, Knapweed stems ≈ 55; Knapweed stems is still behind."
+        "rationale": "After 1 step: Native grass stems ≈ 83, Knapweed stems ≈ 75; Knapweed stems is still behind."
       },
       {
         "id": "D",
@@ -949,8 +466,8 @@
         "rationale": "Knapweed stems gains on Native grass stems every step, so it must eventually pass it."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Continue both columns: Native grass stems 80 → … (changing −10 per step) and Knapweed stems 37 → … (changing 9 per step). Knapweed stems first passes Native grass stems after 3 steps, in 2015.",
+    "correct_choice": "B",
+    "explanation": "Continue both columns: Native grass stems 92 → … (changing −9 per step) and Knapweed stems 64 → … (changing 11 per step). Knapweed stems first passes Native grass stems after 2 steps, in 2019.",
     "estimated_time_seconds": 95,
     "tags": [
       "science",
@@ -971,24 +488,531 @@
         ],
         "rows": [
           [
-            "2009",
-            "110",
-            "10"
+            "2013",
+            "128",
+            "20"
           ],
           [
-            "2010",
-            "100",
+            "2014",
+            "119",
+            "31"
+          ],
+          [
+            "2015",
+            "110",
+            "42"
+          ],
+          [
+            "2016",
+            "101",
+            "53"
+          ],
+          [
+            "2017",
+            "92",
+            "64"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "science:extrap_cross"
+  },
+  {
+    "question_id": "act-science-trends-extrapolation-hard-q07",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "science",
+    "section": "interpretation_of_data",
+    "skill": "trends_extrapolation",
+    "lesson_id": "act-science-trends-extrapolation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "extrapolation",
+    "prompt": "If the tread depth kept changing at the same rate as it did between 40000 km and 50000 km, its value at a distance driven of 60000 km would be closest to:",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3.1 mm",
+        "rationale": "This adds only half of the last change; the step size is the same as before."
+      },
+      {
+        "id": "B",
+        "text": "2.6 mm",
+        "rationale": "Correct. The last change was −1.0; adding it again to 3.6 gives 2.6."
+      },
+      {
+        "id": "C",
+        "text": "between 3.6 mm and 4.6 mm",
+        "rationale": "This stays inside the measured range, but the trend carries the next value beyond the last row."
+      },
+      {
+        "id": "D",
+        "text": "3.6 mm",
+        "rationale": "This assumes no further change, but the trend continues."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The change between 40000 km and 50000 km is 3.6 − 4.6 = −1.0. One more step of 10000 km adds the same change: 3.6 + (−1.0) = 2.6 mm.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "science",
+      "trends",
+      "extrapolate",
+      "family:tr_extrapolate_value"
+    ],
+    "stimulus": {
+      "type": "table",
+      "title": "Distance Driven and Tire Wear",
+      "table": {
+        "caption": "Table 1. Tread depth of a car tire after several distances driven.",
+        "headers": [
+          "Distance driven (km)",
+          "Tread depth (mm)"
+        ],
+        "rows": [
+          [
+            "10000",
+            "7.7"
+          ],
+          [
+            "20000",
+            "6.7"
+          ],
+          [
+            "30000",
+            "5.7"
+          ],
+          [
+            "40000",
+            "4.6"
+          ],
+          [
+            "50000",
+            "3.6"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "science:extrap;x=60000;col=1"
+  },
+  {
+    "question_id": "act-science-trends-extrapolation-hard-q08",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "science",
+    "section": "interpretation_of_data",
+    "skill": "trends_extrapolation",
+    "lesson_id": "act-science-trends-extrapolation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "series_crossing",
+    "prompt": "According to Table 1, in which year were native grass count and knapweed count most nearly equal?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2016",
+        "rationale": "In 2016 the gap is 27, larger than in 2017."
+      },
+      {
+        "id": "B",
+        "text": "2019",
+        "rationale": "In 2019 the gap is 48, larger than in 2017."
+      },
+      {
+        "id": "C",
+        "text": "2017",
+        "rationale": "Correct. In 2017 the values are 57 and 55, a gap of only 2."
+      },
+      {
+        "id": "D",
+        "text": "2018",
+        "rationale": "In 2018 the gap is 23, larger than in 2017."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Find the difference between the two columns in each row; the smallest difference, 2, is in 2017.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "science",
+      "trends",
+      "crossing",
+      "family:tr_crossing"
+    ],
+    "stimulus": {
+      "type": "table",
+      "title": "Native and Invasive Plants",
+      "table": {
+        "caption": "Table 1. Stems of a native grass and of an invasive knapweed counted in a 1 m² plot each summer.",
+        "headers": [
+          "Year",
+          "Native grass stems",
+          "Knapweed stems"
+        ],
+        "rows": [
+          [
+            "2014",
+            "96",
             "19"
           ],
           [
-            "2011",
-            "90",
+            "2015",
+            "83",
+            "31"
+          ],
+          [
+            "2016",
+            "70",
+            "43"
+          ],
+          [
+            "2017",
+            "57",
+            "55"
+          ],
+          [
+            "2018",
+            "44",
+            "67"
+          ],
+          [
+            "2019",
+            "31",
+            "79"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "science:closest_pair"
+  },
+  {
+    "question_id": "act-science-trends-extrapolation-hard-q09",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "science",
+    "section": "interpretation_of_data",
+    "skill": "trends_extrapolation",
+    "lesson_id": "act-science-trends-extrapolation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "extrapolation",
+    "prompt": "Assume the temperature of the water continues to change at the same rate as between 25 min and 30 min. It would first fall to 21.8 °C at approximately what time?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It would never fall to 21.8 °C if the trend continued",
+        "rationale": "Continuing the change of −3.1 per step reaches 21.8 after 2 steps."
+      },
+      {
+        "id": "B",
+        "text": "40 min",
+        "rationale": "Correct. Each step of 5 min changes the value by −3.1; 2 more steps are needed to go from 28.0 to 21.8."
+      },
+      {
+        "id": "C",
+        "text": "35 min",
+        "rationale": "After 1 step the value would be 24.9, not 21.8."
+      },
+      {
+        "id": "D",
+        "text": "45 min",
+        "rationale": "After 3 steps the value would be 18.7, not 21.8."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The last change is −3.1 per 5 min. From 28.0, reaching 21.8 takes (21.8 − 28.0) ÷ (−3.1) = 2 steps, so time ≈ 40 min.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "science",
+      "trends",
+      "threshold",
+      "family:tr_reach_threshold"
+    ],
+    "stimulus": {
+      "type": "table",
+      "title": "Cooling Curve",
+      "table": {
+        "caption": "Table 1. Temperature of hot water in an open cup at several times after pouring.",
+        "headers": [
+          "Time since pouring (min)",
+          "Water temperature (°C)"
+        ],
+        "rows": [
+          [
+            "5",
+            "68.0"
+          ],
+          [
+            "10",
+            "52.8"
+          ],
+          [
+            "15",
+            "42.6"
+          ],
+          [
+            "20",
+            "35.7"
+          ],
+          [
+            "25",
+            "31.1"
+          ],
+          [
+            "30",
+            "28.0"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "science:reach;v=21.8;col=1"
+  },
+  {
+    "question_id": "act-science-trends-extrapolation-hard-q10",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "science",
+    "section": "interpretation_of_data",
+    "skill": "trends_extrapolation",
+    "lesson_id": "act-science-trends-extrapolation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "trend_shape",
+    "prompt": "According to Table 1, the total increase in the tire pressure from 10 °C to 50 °C was larger under which condition, and how much larger was it than under the other condition?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Tire B, by 8.7 kPa",
+        "rationale": "Correct. Tire B: 41.4; Tire A: 32.7; the difference is 8.7."
+      },
+      {
+        "id": "B",
+        "text": "Tire B, by 41.4 kPa",
+        "rationale": "41.4 is the total change for Tire B, not the difference between the two conditions."
+      },
+      {
+        "id": "C",
+        "text": "Neither; both conditions changed by the same total amount",
+        "rationale": "The totals differ: 41.4 for Tire B versus 32.7 for Tire A."
+      },
+      {
+        "id": "D",
+        "text": "Tire A, by 8.7 kPa",
+        "rationale": "The amount is right, but the larger overall change was for Tire B."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Total change for Tire A: |263.9 − 231.2| = 32.7; for Tire B: |334.8 − 293.4| = 41.4. Tire B is larger by 8.7 kPa.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "science",
+      "trends",
+      "conditions",
+      "family:tr_condition_trend_compare"
+    ],
+    "stimulus": {
+      "type": "table",
+      "title": "Temperature and Tire Pressure",
+      "table": {
+        "caption": "Table 1. Pressure in a sealed tire at several air temperatures. Results are shown for two conditions: Tire A and Tire B.",
+        "headers": [
+          "Air temperature (°C)",
+          "Pressure (kPa), Tire A",
+          "Pressure (kPa), Tire B"
+        ],
+        "rows": [
+          [
+            "10",
+            "231.2",
+            "293.4"
+          ],
+          [
+            "20",
+            "239.4",
+            "303.7"
+          ],
+          [
+            "30",
+            "247.5",
+            "314.1"
+          ],
+          [
+            "40",
+            "255.7",
+            "324.4"
+          ],
+          [
+            "50",
+            "263.9",
+            "334.8"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "science:condtrend"
+  },
+  {
+    "question_id": "act-science-trends-extrapolation-hard-q11",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "science",
+    "section": "interpretation_of_data",
+    "skill": "trends_extrapolation",
+    "lesson_id": "act-science-trends-extrapolation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "trend_shape",
+    "prompt": "Compare the two intervals in Table 1. The rate of heat loss changed about how many times as fast between 0 cm to 2 cm as between 2 cm to 4 cm?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.36",
+        "rationale": "This is the inverse ratio (slower interval over faster)."
+      },
+      {
+        "id": "B",
+        "text": "58",
+        "rationale": "This is the change in heat loss over the faster interval, not a ratio of rates."
+      },
+      {
+        "id": "C",
+        "text": "5.6",
+        "rationale": "This doubles the ratio; recheck the division."
+      },
+      {
+        "id": "D",
+        "text": "2.8",
+        "rationale": "Correct. 29 ÷ 10.5 ≈ 2.8."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Rate over 0 cm to 2 cm: 29 W per cm; over 2 cm to 4 cm: 10.5. Dividing gives about 2.8.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "science",
+      "trends",
+      "rate",
+      "intervals",
+      "family:tr_rate_compare_intervals"
+    ],
+    "stimulus": {
+      "type": "table",
+      "title": "Insulation and Heat Loss",
+      "table": {
+        "caption": "Table 1. Rate of heat loss from a heated box wrapped in several thicknesses of foam.",
+        "headers": [
+          "Foam thickness (cm)",
+          "Heat loss (W)"
+        ],
+        "rows": [
+          [
+            "0",
+            "124"
+          ],
+          [
+            "2",
+            "66"
+          ],
+          [
+            "4",
+            "45"
+          ],
+          [
+            "6",
+            "35"
+          ],
+          [
+            "8",
             "28"
           ],
           [
-            "2012",
-            "80",
-            "37"
+            "10",
+            "23"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "science:ratecmp;a=0;b=2;col=1"
+  },
+  {
+    "question_id": "act-science-trends-extrapolation-hard-q12",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "science",
+    "section": "interpretation_of_data",
+    "skill": "trends_extrapolation",
+    "lesson_id": "act-science-trends-extrapolation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "series_crossing",
+    "prompt": "Suppose both trends in Table 1 continue at the same rates as between the last two rows. The number of bullfrogs counted would first exceed the number of leopard frogs counted in which year?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2020",
+        "rationale": "After 3 steps: Leopard frogs ≈ 81, Bullfrogs ≈ 116; the crossing has already happened."
+      },
+      {
+        "id": "B",
+        "text": "2018",
+        "rationale": "After 1 step: Leopard frogs ≈ 117, Bullfrogs ≈ 88; Bullfrogs is still behind."
+      },
+      {
+        "id": "C",
+        "text": "Bullfrog count would never exceed leopard frog count",
+        "rationale": "Bullfrogs gains on Leopard frogs every step, so it must eventually pass it."
+      },
+      {
+        "id": "D",
+        "text": "2019",
+        "rationale": "Correct. Each step Leopard frogs changes by −18 and Bullfrogs by 14; after 2 steps Bullfrogs is ahead for the first time."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Continue both columns: Leopard frogs 135 → … (changing −18 per step) and Bullfrogs 74 → … (changing 14 per step). Bullfrogs first passes Leopard frogs after 2 steps, in 2019.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "science",
+      "trends",
+      "crossing",
+      "extrapolate",
+      "family:tr_extrapolate_crossing"
+    ],
+    "stimulus": {
+      "type": "table",
+      "title": "Two Frog Species",
+      "table": {
+        "caption": "Table 1. Counts of two frog species in a pond in the years after bullfrogs first appeared there.",
+        "headers": [
+          "Year",
+          "Leopard frogs",
+          "Bullfrogs"
+        ],
+        "rows": [
+          [
+            "2014",
+            "189",
+            "32"
+          ],
+          [
+            "2015",
+            "171",
+            "46"
+          ],
+          [
+            "2016",
+            "153",
+            "60"
+          ],
+          [
+            "2017",
+            "135",
+            "74"
           ]
         ]
       }

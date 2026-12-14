@@ -510,7 +510,8 @@ def tf_unit_circle(rng, d):
     wrong += [(_UNIT[th][j], f"That is {['sin', 'cos', 'tan'][j]} of the angle.") for j in range(3) if j != i]
     wrong += [(o, "Use the reference angle's exact value.") for o in rng.sample(pool, 6)]
     return text(rng, f"What is the exact value of {fn}({th})?", right, wrong, sub="unit_circle", tags=["trig", "unit-circle"],
-                why=f"On the unit circle the angle {th} gives sin = {_UNIT[th][0]}, cos = {_UNIT[th][1]}, tan = {_UNIT[th][2]}.")
+                why=(f"On the unit circle the angle {th} gives sin = {_UNIT[th][0]}, cos = {_UNIT[th][1]}, "
+                     f"tan = {_UNIT[th][2]}, so {fn}({th}) = {right}."))
 
 
 def tf_sinusoid(rng, d):

@@ -10,40 +10,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "parallel_lines",
-    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (2x + 5)° and (2x + 91)°. What is the measure of the smaller of the two angles?",
+    "subskill": "polygon_angles",
+    "prompt": "A convex polygon has 9 diagonals. How many sides does it have?",
     "choices": [
       {
         "id": "A",
-        "text": "133",
-        "rationale": "That is the larger angle."
+        "text": "7",
+        "rationale": "Check: 7·4/2 ≠ 9."
       },
       {
         "id": "B",
-        "text": "47",
+        "text": "6",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "90",
-        "rationale": "The two angles are not equal here."
+        "text": "4",
+        "rationale": "Solve n(n − 3)/2 = diagonals; don't halve the count."
       },
       {
         "id": "D",
-        "text": "21",
-        "rationale": "That is x, not an angle measure."
+        "text": "3",
+        "rationale": "That is n − 3, the diagonals per vertex."
       }
     ],
     "correct_choice": "B",
-    "explanation": "They are supplementary: 4x + 96 = 180 → x = 21. The angles are 47° and 133°; the smaller is 47°.",
-    "estimated_time_seconds": 90,
+    "explanation": "Solve n(n − 3)/2 = 9: n² − 3n − 18 = 0 → (n − 6)(n + 3) = 0 → n = 6.",
+    "estimated_time_seconds": 95,
     "tags": [
       "geometry",
-      "angles",
-      "parallel",
-      "family:ap_transversal"
+      "polygon",
+      "diagonals",
+      "family:ap_diagonals"
     ],
-    "answer_verification": "val=47"
+    "answer_verification": "n=6"
   },
   {
     "question_id": "psat-math-angles-polygons-hard-b0002",
@@ -56,40 +56,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "parallel_lines",
-    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (2x + 1)° and (2x + 111)°. What is the measure of the smaller of the two angles?",
+    "subskill": "polygon_angles",
+    "prompt": "The interior angles of a polygon sum to 2880°. How many sides does the polygon have?",
     "choices": [
       {
         "id": "A",
-        "text": "90",
-        "rationale": "The two angles are not equal here."
+        "text": "17",
+        "rationale": "Add 2 to 16."
       },
       {
         "id": "B",
-        "text": "17",
-        "rationale": "That is x, not an angle measure."
+        "text": "20",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "C",
-        "text": "145",
-        "rationale": "That is the larger angle."
+        "text": "18",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "35",
-        "rationale": "Correct."
+        "text": "16",
+        "rationale": "That is n − 2; add 2."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "They are supplementary: 4x + 112 = 180 → x = 17. The angles are 35° and 145°; the smaller is 35°.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "180(n − 2) = 2880 → n − 2 = 16 → n = 18.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "angles",
-      "parallel",
-      "family:ap_transversal"
+      "polygon",
+      "family:ap_polygon"
     ],
-    "answer_verification": "val=35"
+    "answer_verification": "val=18"
   },
   {
     "question_id": "psat-math-angles-polygons-hard-b0003",
@@ -102,641 +102,43 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "polygon_angles",
-    "prompt": "Each interior angle of a regular polygon measures 135°. How many sides does the polygon have?",
+    "subskill": "triangle_angles",
+    "prompt": "Three angles of a quadrilateral measure 120°, 84°, and 80°. What is the measure of the fourth angle?",
     "choices": [
       {
         "id": "A",
-        "text": "45",
-        "rationale": "That is the exterior angle, not the number of sides."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "8",
+        "text": "76",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "96",
+        "rationale": "The sum for a quadrilateral is 360°, not 180°."
+      },
+      {
+        "id": "C",
+        "text": "86",
+        "rationale": "Arithmetic slip."
+      },
+      {
         "id": "D",
-        "text": "6",
-        "rationale": "Recheck: 360 ÷ exterior angle gives n directly."
+        "text": "284",
+        "rationale": "Subtract that sum from 360."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Each exterior angle is 180 − 135 = 45°, and 360/45 = 8 sides.",
+    "correct_choice": "A",
+    "explanation": "A quadrilateral's angles sum to 360°: 360 − 120 − 84 − 80 = 76°.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "angles",
-      "polygon",
-      "family:ap_polygon"
+      "pairs",
+      "family:ap_pairs"
     ],
-    "answer_verification": "val=8"
+    "answer_verification": "val=76"
   },
   {
     "question_id": "psat-math-angles-polygons-hard-b0004",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polygon_angles",
-    "prompt": "A convex polygon has 20 diagonals. How many sides does it have?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9",
-        "rationale": "Check: 9·6/2 ≠ 20."
-      },
-      {
-        "id": "B",
-        "text": "5",
-        "rationale": "That is n − 3, the diagonals per vertex."
-      },
-      {
-        "id": "C",
-        "text": "10",
-        "rationale": "Solve n(n − 3)/2 = diagonals; don't halve the count."
-      },
-      {
-        "id": "D",
-        "text": "8",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Solve n(n − 3)/2 = 20: n² − 3n − 40 = 0 → (n − 8)(n + 5) = 0 → n = 8.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "polygon",
-      "diagonals",
-      "family:ap_diagonals"
-    ],
-    "answer_verification": "n=8"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0005",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "triangle_angles",
-    "prompt": "Three angles of a quadrilateral measure 120°, 119°, and 63°. What is the measure of the fourth angle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "78",
-        "rationale": "The sum for a quadrilateral is 360°, not 180°."
-      },
-      {
-        "id": "B",
-        "text": "58",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "302",
-        "rationale": "Subtract that sum from 360."
-      },
-      {
-        "id": "D",
-        "text": "68",
-        "rationale": "Arithmetic slip."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A quadrilateral's angles sum to 360°: 360 − 120 − 119 − 63 = 58°.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "angles",
-      "pairs",
-      "family:ap_pairs"
-    ],
-    "answer_verification": "val=58"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0006",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_lines",
-    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (2x + 13)° and (4x + 83)°. What is the measure of the smaller of the two angles?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "90",
-        "rationale": "The two angles are not equal here."
-      },
-      {
-        "id": "B",
-        "text": "139",
-        "rationale": "That is the larger angle."
-      },
-      {
-        "id": "C",
-        "text": "41",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "14",
-        "rationale": "That is x, not an angle measure."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "They are supplementary: 6x + 96 = 180 → x = 14. The angles are 41° and 139°; the smaller is 41°.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "angles",
-      "parallel",
-      "family:ap_transversal"
-    ],
-    "answer_verification": "val=41"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0007",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "triangle_angles",
-    "prompt": "Ray OB lies inside angle AOC, which measures 84°. If angle AOB measures (2x + 42)° and angle BOC measures x°, what is the measure of angle BOC?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "42",
-        "rationale": "That is 3x; divide by 3 to find x."
-      },
-      {
-        "id": "B",
-        "text": "21",
-        "rationale": "Both angles contain x; the coefficient is 3."
-      },
-      {
-        "id": "C",
-        "text": "14",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "70",
-        "rationale": "That is angle AOB."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "(2x + 42) + x = 84 → 3x = 42 → x = 14; angle BOC = 14°.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "angles",
-      "chase",
-      "family:ap_angle_chase"
-    ],
-    "answer_verification": "val=14"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0008",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polygon_angles",
-    "prompt": "Each interior angle of a regular polygon measures 144°. How many sides does the polygon have?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "36",
-        "rationale": "That is the exterior angle, not the number of sides."
-      },
-      {
-        "id": "B",
-        "text": "12",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "Recheck: 360 ÷ exterior angle gives n directly."
-      },
-      {
-        "id": "D",
-        "text": "10",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Each exterior angle is 180 − 144 = 36°, and 360/36 = 10 sides.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "angles",
-      "polygon",
-      "family:ap_polygon"
-    ],
-    "answer_verification": "val=10"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0009",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "triangle_angles",
-    "prompt": "The measures of the angles of a triangle are in the ratio 2:2:5. What is the measure of the largest angle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "200",
-        "rationale": "The angle sum is 180°, not 360°."
-      },
-      {
-        "id": "B",
-        "text": "20",
-        "rationale": "That is x, the common factor."
-      },
-      {
-        "id": "C",
-        "text": "100",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "40",
-        "rationale": "That is the smallest angle."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Let the angles be 2x, 2x, 5x: 9x = 180 → x = 20; largest = 5·20 = 100°.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "angles",
-      "triangle",
-      "family:ap_triangle"
-    ],
-    "answer_verification": "val=100"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0010",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_lines",
-    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (2x + 10)° and (4x + 8)°. What is the measure of the smaller of the two angles?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "64",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "27",
-        "rationale": "That is x, not an angle measure."
-      },
-      {
-        "id": "C",
-        "text": "90",
-        "rationale": "The two angles are not equal here."
-      },
-      {
-        "id": "D",
-        "text": "116",
-        "rationale": "That is the larger angle."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "They are supplementary: 6x + 18 = 180 → x = 27. The angles are 64° and 116°; the smaller is 64°.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "angles",
-      "parallel",
-      "family:ap_transversal"
-    ],
-    "answer_verification": "val=64"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0011",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "triangle_angles",
-    "prompt": "Three angles of a quadrilateral measure 113°, 106°, and 101°. What is the measure of the fourth angle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "50",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "320",
-        "rationale": "Subtract that sum from 360."
-      },
-      {
-        "id": "C",
-        "text": "40",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "60",
-        "rationale": "The sum for a quadrilateral is 360°, not 180°."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "A quadrilateral's angles sum to 360°: 360 − 113 − 106 − 101 = 40°.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "angles",
-      "pairs",
-      "family:ap_pairs"
-    ],
-    "answer_verification": "val=40"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0012",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "triangle_angles",
-    "prompt": "The measures of the angles of a triangle are in the ratio 1:3:5. What is the measure of the largest angle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "200",
-        "rationale": "The angle sum is 180°, not 360°."
-      },
-      {
-        "id": "B",
-        "text": "60",
-        "rationale": "That is the middle angle."
-      },
-      {
-        "id": "C",
-        "text": "100",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "20",
-        "rationale": "That is x, the common factor."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Let the angles be 1x, 3x, 5x: 9x = 180 → x = 20; largest = 5·20 = 100°.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "angles",
-      "triangle",
-      "family:ap_triangle"
-    ],
-    "answer_verification": "val=100"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0013",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "triangle_angles",
-    "prompt": "The measures of the angles of a triangle are in the ratio 1:4:7. What is the measure of the largest angle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "105",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "15",
-        "rationale": "That is x, the common factor."
-      },
-      {
-        "id": "C",
-        "text": "210",
-        "rationale": "The angle sum is 180°, not 360°."
-      },
-      {
-        "id": "D",
-        "text": "60",
-        "rationale": "That is the middle angle."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Let the angles be 1x, 4x, 7x: 12x = 180 → x = 15; largest = 7·15 = 105°.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "angles",
-      "triangle",
-      "family:ap_triangle"
-    ],
-    "answer_verification": "val=105"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0014",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "triangle_angles",
-    "prompt": "Ray OB lies inside angle AOC, which measures 111°. If angle AOB measures (2x + 12)° and angle BOC measures x°, what is the measure of angle BOC?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "99",
-        "rationale": "That is 3x; divide by 3 to find x."
-      },
-      {
-        "id": "B",
-        "text": "78",
-        "rationale": "That is angle AOB."
-      },
-      {
-        "id": "C",
-        "text": "99/2",
-        "rationale": "Both angles contain x; the coefficient is 3."
-      },
-      {
-        "id": "D",
-        "text": "33",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "(2x + 12) + x = 111 → 3x = 99 → x = 33; angle BOC = 33°.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "angles",
-      "chase",
-      "family:ap_angle_chase"
-    ],
-    "answer_verification": "val=33"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0015",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "triangle_angles",
-    "prompt": "Ray OB lies inside angle AOC, which measures 69°. If angle AOB measures (2x + 6)° and angle BOC measures x°, what is the measure of angle BOC?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "63",
-        "rationale": "That is 3x; divide by 3 to find x."
-      },
-      {
-        "id": "B",
-        "text": "48",
-        "rationale": "That is angle AOB."
-      },
-      {
-        "id": "C",
-        "text": "21",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "63/2",
-        "rationale": "Both angles contain x; the coefficient is 3."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "(2x + 6) + x = 69 → 3x = 63 → x = 21; angle BOC = 21°.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "angles",
-      "chase",
-      "family:ap_angle_chase"
-    ],
-    "answer_verification": "val=21"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0016",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polygon_angles",
-    "prompt": "A convex polygon has 65 diagonals. How many sides does it have?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10",
-        "rationale": "That is n − 3, the diagonals per vertex."
-      },
-      {
-        "id": "B",
-        "text": "13",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "32",
-        "rationale": "Solve n(n − 3)/2 = diagonals; don't halve the count."
-      },
-      {
-        "id": "D",
-        "text": "14",
-        "rationale": "Check: 14·11/2 ≠ 65."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Solve n(n − 3)/2 = 65: n² − 3n − 130 = 0 → (n − 13)(n + 10) = 0 → n = 13.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "polygon",
-      "diagonals",
-      "family:ap_diagonals"
-    ],
-    "answer_verification": "n=13"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0017",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -756,13 +158,13 @@
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "Check: 8·5/2 ≠ 14."
+        "text": "4",
+        "rationale": "That is n − 3, the diagonals per vertex."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "That is n − 3, the diagonals per vertex."
+        "text": "8",
+        "rationale": "Check: 8·5/2 ≠ 14."
       },
       {
         "id": "D",
@@ -782,789 +184,7 @@
     "answer_verification": "n=7"
   },
   {
-    "question_id": "psat-math-angles-polygons-hard-b0018",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polygon_angles",
-    "prompt": "A convex polygon has 77 diagonals. How many sides does it have?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "14",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "38",
-        "rationale": "Solve n(n − 3)/2 = diagonals; don't halve the count."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "Check: 15·12/2 ≠ 77."
-      },
-      {
-        "id": "D",
-        "text": "11",
-        "rationale": "That is n − 3, the diagonals per vertex."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Solve n(n − 3)/2 = 77: n² − 3n − 154 = 0 → (n − 14)(n + 11) = 0 → n = 14.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "polygon",
-      "diagonals",
-      "family:ap_diagonals"
-    ],
-    "answer_verification": "n=14"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0019",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_lines",
-    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (2x + 16)° and (2x + 24)°. What is the measure of the smaller of the two angles?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "90",
-        "rationale": "The two angles are not equal here."
-      },
-      {
-        "id": "B",
-        "text": "94",
-        "rationale": "That is the larger angle."
-      },
-      {
-        "id": "C",
-        "text": "35",
-        "rationale": "That is x, not an angle measure."
-      },
-      {
-        "id": "D",
-        "text": "86",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "They are supplementary: 4x + 40 = 180 → x = 35. The angles are 86° and 94°; the smaller is 86°.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "angles",
-      "parallel",
-      "family:ap_transversal"
-    ],
-    "answer_verification": "val=86"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0020",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "triangle_angles",
-    "prompt": "Three angles of a quadrilateral measure 123°, 67°, and 80°. What is the measure of the fourth angle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "90",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "110",
-        "rationale": "The sum for a quadrilateral is 360°, not 180°."
-      },
-      {
-        "id": "C",
-        "text": "270",
-        "rationale": "Subtract that sum from 360."
-      },
-      {
-        "id": "D",
-        "text": "100",
-        "rationale": "Arithmetic slip."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A quadrilateral's angles sum to 360°: 360 − 123 − 67 − 80 = 90°.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "angles",
-      "pairs",
-      "family:ap_pairs"
-    ],
-    "answer_verification": "val=90"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0021",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_lines",
-    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (4x + 10)° and (3x + 37)°. What is the measure of the smaller of the two angles?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "90",
-        "rationale": "The two angles are not equal here."
-      },
-      {
-        "id": "B",
-        "text": "86",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "94",
-        "rationale": "That is the larger angle."
-      },
-      {
-        "id": "D",
-        "text": "19",
-        "rationale": "That is x, not an angle measure."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "They are supplementary: 7x + 47 = 180 → x = 19. The angles are 86° and 94°; the smaller is 86°.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "angles",
-      "parallel",
-      "family:ap_transversal"
-    ],
-    "answer_verification": "val=86"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0022",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "triangle_angles",
-    "prompt": "Three angles of a quadrilateral measure 123°, 78°, and 93°. What is the measure of the fourth angle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "66",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "76",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "86",
-        "rationale": "The sum for a quadrilateral is 360°, not 180°."
-      },
-      {
-        "id": "D",
-        "text": "294",
-        "rationale": "Subtract that sum from 360."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A quadrilateral's angles sum to 360°: 360 − 123 − 78 − 93 = 66°.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "angles",
-      "pairs",
-      "family:ap_pairs"
-    ],
-    "answer_verification": "val=66"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0023",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_lines",
-    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (3x + 18)° and (4x + 57)°. What is the measure of the smaller of the two angles?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15",
-        "rationale": "That is x, not an angle measure."
-      },
-      {
-        "id": "B",
-        "text": "90",
-        "rationale": "The two angles are not equal here."
-      },
-      {
-        "id": "C",
-        "text": "63",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "117",
-        "rationale": "That is the larger angle."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "They are supplementary: 7x + 75 = 180 → x = 15. The angles are 63° and 117°; the smaller is 63°.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "angles",
-      "parallel",
-      "family:ap_transversal"
-    ],
-    "answer_verification": "val=63"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0024",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "triangle_angles",
-    "prompt": "Three angles of a quadrilateral measure 93°, 79°, and 64°. What is the measure of the fourth angle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "134",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "144",
-        "rationale": "The sum for a quadrilateral is 360°, not 180°."
-      },
-      {
-        "id": "C",
-        "text": "236",
-        "rationale": "Subtract that sum from 360."
-      },
-      {
-        "id": "D",
-        "text": "124",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "A quadrilateral's angles sum to 360°: 360 − 93 − 79 − 64 = 124°.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "angles",
-      "pairs",
-      "family:ap_pairs"
-    ],
-    "answer_verification": "val=124"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0025",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_lines",
-    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (3x + 17)° and (3x + 1)°. What is the measure of the smaller of the two angles?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "90",
-        "rationale": "The two angles are not equal here."
-      },
-      {
-        "id": "B",
-        "text": "98",
-        "rationale": "That is the larger angle."
-      },
-      {
-        "id": "C",
-        "text": "82",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "27",
-        "rationale": "That is x, not an angle measure."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "They are supplementary: 6x + 18 = 180 → x = 27. The angles are 98° and 82°; the smaller is 82°.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "angles",
-      "parallel",
-      "family:ap_transversal"
-    ],
-    "answer_verification": "val=82"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0026",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "triangle_angles",
-    "prompt": "Three angles of a quadrilateral measure 104°, 98°, and 69°. What is the measure of the fourth angle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "109",
-        "rationale": "The sum for a quadrilateral is 360°, not 180°."
-      },
-      {
-        "id": "B",
-        "text": "271",
-        "rationale": "Subtract that sum from 360."
-      },
-      {
-        "id": "C",
-        "text": "89",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "99",
-        "rationale": "Arithmetic slip."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "A quadrilateral's angles sum to 360°: 360 − 104 − 98 − 69 = 89°.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "angles",
-      "pairs",
-      "family:ap_pairs"
-    ],
-    "answer_verification": "val=89"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0027",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "triangle_angles",
-    "prompt": "The measures of the angles of a triangle are in the ratio 3:4:5. What is the measure of the largest angle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "60",
-        "rationale": "That is the middle angle."
-      },
-      {
-        "id": "B",
-        "text": "75",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "That is x, the common factor."
-      },
-      {
-        "id": "D",
-        "text": "45",
-        "rationale": "That is the smallest angle."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Let the angles be 3x, 4x, 5x: 12x = 180 → x = 15; largest = 5·15 = 75°.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "angles",
-      "triangle",
-      "family:ap_triangle"
-    ],
-    "answer_verification": "val=75"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0028",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "triangle_angles",
-    "prompt": "Three angles of a quadrilateral measure 100°, 63°, and 60°. What is the measure of the fourth angle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "137",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "157",
-        "rationale": "The sum for a quadrilateral is 360°, not 180°."
-      },
-      {
-        "id": "C",
-        "text": "147",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "223",
-        "rationale": "Subtract that sum from 360."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A quadrilateral's angles sum to 360°: 360 − 100 − 63 − 60 = 137°.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "angles",
-      "pairs",
-      "family:ap_pairs"
-    ],
-    "answer_verification": "val=137"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0029",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_lines",
-    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (4x + 4)° and (4x + 8)°. What is the measure of the smaller of the two angles?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "21",
-        "rationale": "That is x, not an angle measure."
-      },
-      {
-        "id": "B",
-        "text": "92",
-        "rationale": "That is the larger angle."
-      },
-      {
-        "id": "C",
-        "text": "90",
-        "rationale": "The two angles are not equal here."
-      },
-      {
-        "id": "D",
-        "text": "88",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "They are supplementary: 8x + 12 = 180 → x = 21. The angles are 88° and 92°; the smaller is 88°.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "angles",
-      "parallel",
-      "family:ap_transversal"
-    ],
-    "answer_verification": "val=88"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0030",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polygon_angles",
-    "prompt": "Each interior angle of a regular polygon measures 168°. How many sides does the polygon have?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "30",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "28",
-        "rationale": "Recheck: 360 ÷ exterior angle gives n directly."
-      },
-      {
-        "id": "C",
-        "text": "32",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "12",
-        "rationale": "That is the exterior angle, not the number of sides."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Each exterior angle is 180 − 168 = 12°, and 360/12 = 30 sides.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "angles",
-      "polygon",
-      "family:ap_polygon"
-    ],
-    "answer_verification": "val=30"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0031",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polygon_angles",
-    "prompt": "The interior angles of a polygon sum to 2340°. How many sides does the polygon have?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "14",
-        "rationale": "Add 2 to 13."
-      },
-      {
-        "id": "B",
-        "text": "13",
-        "rationale": "That is n − 2; add 2."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "17",
-        "rationale": "Arithmetic slip."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "180(n − 2) = 2340 → n − 2 = 13 → n = 15.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "angles",
-      "polygon",
-      "family:ap_polygon"
-    ],
-    "answer_verification": "val=15"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0032",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polygon_angles",
-    "prompt": "A convex polygon has 44 diagonals. How many sides does it have?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8",
-        "rationale": "That is n − 3, the diagonals per vertex."
-      },
-      {
-        "id": "B",
-        "text": "11",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "12",
-        "rationale": "Check: 12·9/2 ≠ 44."
-      },
-      {
-        "id": "D",
-        "text": "22",
-        "rationale": "Solve n(n − 3)/2 = diagonals; don't halve the count."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Solve n(n − 3)/2 = 44: n² − 3n − 88 = 0 → (n − 11)(n + 8) = 0 → n = 11.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "polygon",
-      "diagonals",
-      "family:ap_diagonals"
-    ],
-    "answer_verification": "n=11"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0033",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polygon_angles",
-    "prompt": "A convex polygon has 90 diagonals. How many sides does it have?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "12",
-        "rationale": "That is n − 3, the diagonals per vertex."
-      },
-      {
-        "id": "C",
-        "text": "45",
-        "rationale": "Solve n(n − 3)/2 = diagonals; don't halve the count."
-      },
-      {
-        "id": "D",
-        "text": "16",
-        "rationale": "Check: 16·13/2 ≠ 90."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Solve n(n − 3)/2 = 90: n² − 3n − 180 = 0 → (n − 15)(n + 12) = 0 → n = 15.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "polygon",
-      "diagonals",
-      "family:ap_diagonals"
-    ],
-    "answer_verification": "n=15"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0034",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "angles_polygons",
-    "lesson_id": "psat-math-angles-polygons-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "triangle_angles",
-    "prompt": "Ray OB lies inside angle AOC, which measures 56°. If angle AOB measures (4x + 1)° and angle BOC measures x°, what is the measure of angle BOC?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "11",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "45",
-        "rationale": "That is angle AOB."
-      },
-      {
-        "id": "C",
-        "text": "55/4",
-        "rationale": "Both angles contain x; the coefficient is 5."
-      },
-      {
-        "id": "D",
-        "text": "55",
-        "rationale": "That is 5x; divide by 5 to find x."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "(4x + 1) + x = 56 → 5x = 55 → x = 11; angle BOC = 11°.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "angles",
-      "chase",
-      "family:ap_angle_chase"
-    ],
-    "answer_verification": "val=11"
-  },
-  {
-    "question_id": "psat-math-angles-polygons-hard-b0035",
+    "question_id": "psat-math-angles-polygons-hard-b0005",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1610,7 +230,7 @@
     "answer_verification": "val=12"
   },
   {
-    "question_id": "psat-math-angles-polygons-hard-b0036",
+    "question_id": "psat-math-angles-polygons-hard-b0006",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1625,26 +245,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "45",
-        "rationale": "That is x, the common factor."
+        "text": "100",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
-        "text": "180",
-        "rationale": "The angle sum is 180°, not 360°."
-      },
-      {
-        "id": "C",
         "text": "90",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "180",
+        "rationale": "The angle sum is 180°, not 360°."
+      },
+      {
         "id": "D",
-        "text": "100",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "45",
+        "rationale": "That is x, the common factor."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "B",
     "explanation": "Let the angles be 1x, 1x, 2x: 4x = 180 → x = 45; largest = 2·45 = 90°.",
     "estimated_time_seconds": 90,
     "tags": [
@@ -1656,7 +276,7 @@
     "answer_verification": "val=90"
   },
   {
-    "question_id": "psat-math-angles-polygons-hard-b0037",
+    "question_id": "psat-math-angles-polygons-hard-b0007",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1671,26 +291,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "32",
-        "rationale": "That is x, not an angle measure."
-      },
-      {
-        "id": "B",
         "text": "69",
         "rationale": "Correct."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "111",
         "rationale": "That is the larger angle."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "90",
         "rationale": "The two angles are not equal here."
+      },
+      {
+        "id": "D",
+        "text": "32",
+        "rationale": "That is x, not an angle measure."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "A",
     "explanation": "They are supplementary: 5x + 20 = 180 → x = 32. The angles are 69° and 111°; the smaller is 69°.",
     "estimated_time_seconds": 90,
     "tags": [
@@ -1702,7 +322,7 @@
     "answer_verification": "val=69"
   },
   {
-    "question_id": "psat-math-angles-polygons-hard-b0038",
+    "question_id": "psat-math-angles-polygons-hard-b0008",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1713,42 +333,88 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "triangle_angles",
-    "prompt": "Three angles of a quadrilateral measure 127°, 109°, and 50°. What is the measure of the fourth angle?",
+    "prompt": "Ray OB lies inside angle AOC, which measures 132°. If angle AOB measures (4x + 57)° and angle BOC measures x°, what is the measure of angle BOC?",
     "choices": [
       {
         "id": "A",
-        "text": "286",
-        "rationale": "Subtract that sum from 360."
+        "text": "117",
+        "rationale": "That is angle AOB."
       },
       {
         "id": "B",
-        "text": "74",
-        "rationale": "Correct."
+        "text": "75/4",
+        "rationale": "Both angles contain x; the coefficient is 5."
       },
       {
         "id": "C",
-        "text": "84",
-        "rationale": "Arithmetic slip."
+        "text": "15",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "94",
-        "rationale": "The sum for a quadrilateral is 360°, not 180°."
+        "text": "75",
+        "rationale": "That is 5x; divide by 5 to find x."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "A quadrilateral's angles sum to 360°: 360 − 127 − 109 − 50 = 74°.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "(4x + 57) + x = 132 → 5x = 75 → x = 15; angle BOC = 15°.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
       "angles",
-      "pairs",
-      "family:ap_pairs"
+      "chase",
+      "family:ap_angle_chase"
     ],
-    "answer_verification": "val=74"
+    "answer_verification": "val=15"
   },
   {
-    "question_id": "psat-math-angles-polygons-hard-b0039",
+    "question_id": "psat-math-angles-polygons-hard-b0009",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polygon_angles",
+    "prompt": "A convex polygon has 77 diagonals. How many sides does it have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "13",
+        "rationale": "Check: 13·10/2 ≠ 77."
+      },
+      {
+        "id": "C",
+        "text": "14",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "11",
+        "rationale": "That is n − 3, the diagonals per vertex."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Solve n(n − 3)/2 = 77: n² − 3n − 154 = 0 → (n − 14)(n + 11) = 0 → n = 14.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "polygon",
+      "diagonals",
+      "family:ap_diagonals"
+    ],
+    "answer_verification": "n=14"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0010",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1768,8 +434,8 @@
       },
       {
         "id": "B",
-        "text": "69/2",
-        "rationale": "Both angles contain x; the coefficient is 3."
+        "text": "69",
+        "rationale": "That is 3x; divide by 3 to find x."
       },
       {
         "id": "C",
@@ -1778,8 +444,8 @@
       },
       {
         "id": "D",
-        "text": "69",
-        "rationale": "That is 3x; divide by 3 to find x."
+        "text": "69/2",
+        "rationale": "Both angles contain x; the coefficient is 3."
       }
     ],
     "correct_choice": "A",
@@ -1794,7 +460,1019 @@
     "answer_verification": "val=23"
   },
   {
-    "question_id": "psat-math-angles-polygons-hard-b0040",
+    "question_id": "psat-math-angles-polygons-hard-b0011",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polygon_angles",
+    "prompt": "A convex polygon has 77 diagonals. How many sides does it have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "14",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "38",
+        "rationale": "Solve n(n − 3)/2 = diagonals; don't halve the count."
+      },
+      {
+        "id": "C",
+        "text": "11",
+        "rationale": "That is n − 3, the diagonals per vertex."
+      },
+      {
+        "id": "D",
+        "text": "15",
+        "rationale": "Check: 15·12/2 ≠ 77."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Solve n(n − 3)/2 = 77: n² − 3n − 154 = 0 → (n − 14)(n + 11) = 0 → n = 14.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "polygon",
+      "diagonals",
+      "family:ap_diagonals"
+    ],
+    "answer_verification": "n=14"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0012",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polygon_angles",
+    "prompt": "A convex polygon has 35 diagonals. How many sides does it have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "11",
+        "rationale": "Check: 11·8/2 ≠ 35."
+      },
+      {
+        "id": "C",
+        "text": "17",
+        "rationale": "Solve n(n − 3)/2 = diagonals; don't halve the count."
+      },
+      {
+        "id": "D",
+        "text": "7",
+        "rationale": "That is n − 3, the diagonals per vertex."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Solve n(n − 3)/2 = 35: n² − 3n − 70 = 0 → (n − 10)(n + 7) = 0 → n = 10.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "polygon",
+      "diagonals",
+      "family:ap_diagonals"
+    ],
+    "answer_verification": "n=10"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0013",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_lines",
+    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (4x + 7)° and (4x + 13)°. What is the measure of the smaller of the two angles?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "93",
+        "rationale": "That is the larger angle."
+      },
+      {
+        "id": "B",
+        "text": "90",
+        "rationale": "The two angles are not equal here."
+      },
+      {
+        "id": "C",
+        "text": "87",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "20",
+        "rationale": "That is x, not an angle measure."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "They are supplementary: 8x + 20 = 180 → x = 20. The angles are 87° and 93°; the smaller is 87°.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "angles",
+      "parallel",
+      "family:ap_transversal"
+    ],
+    "answer_verification": "val=87"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0014",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polygon_angles",
+    "prompt": "Each interior angle of a regular polygon measures 108°. How many sides does the polygon have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "7",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "Recheck: 360 ÷ exterior angle gives n directly."
+      },
+      {
+        "id": "D",
+        "text": "72",
+        "rationale": "That is the exterior angle, not the number of sides."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Each exterior angle is 180 − 108 = 72°, and 360/72 = 5 sides.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "angles",
+      "polygon",
+      "family:ap_polygon"
+    ],
+    "answer_verification": "val=5"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0015",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_lines",
+    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (2x + 7)° and (2x + 49)°. What is the measure of the smaller of the two angles?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "69",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "90",
+        "rationale": "The two angles are not equal here."
+      },
+      {
+        "id": "C",
+        "text": "111",
+        "rationale": "That is the larger angle."
+      },
+      {
+        "id": "D",
+        "text": "31",
+        "rationale": "That is x, not an angle measure."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "They are supplementary: 4x + 56 = 180 → x = 31. The angles are 69° and 111°; the smaller is 69°.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "angles",
+      "parallel",
+      "family:ap_transversal"
+    ],
+    "answer_verification": "val=69"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0016",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "triangle_angles",
+    "prompt": "The measures of the angles of a triangle are in the ratio 4:5:6. What is the measure of the largest angle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12",
+        "rationale": "That is x, the common factor."
+      },
+      {
+        "id": "B",
+        "text": "48",
+        "rationale": "That is the smallest angle."
+      },
+      {
+        "id": "C",
+        "text": "60",
+        "rationale": "That is the middle angle."
+      },
+      {
+        "id": "D",
+        "text": "72",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Let the angles be 4x, 5x, 6x: 15x = 180 → x = 12; largest = 6·12 = 72°.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "angles",
+      "triangle",
+      "family:ap_triangle"
+    ],
+    "answer_verification": "val=72"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0017",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "triangle_angles",
+    "prompt": "Ray OB lies inside angle AOC, which measures 108°. If angle AOB measures (2x + 15)° and angle BOC measures x°, what is the measure of angle BOC?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "93",
+        "rationale": "That is 3x; divide by 3 to find x."
+      },
+      {
+        "id": "B",
+        "text": "93/2",
+        "rationale": "Both angles contain x; the coefficient is 3."
+      },
+      {
+        "id": "C",
+        "text": "31",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "77",
+        "rationale": "That is angle AOB."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "(2x + 15) + x = 108 → 3x = 93 → x = 31; angle BOC = 31°.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "angles",
+      "chase",
+      "family:ap_angle_chase"
+    ],
+    "answer_verification": "val=31"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0018",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polygon_angles",
+    "prompt": "Each interior angle of a regular polygon measures 144°. How many sides does the polygon have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "Recheck: 360 ÷ exterior angle gives n directly."
+      },
+      {
+        "id": "C",
+        "text": "12",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "D",
+        "text": "36",
+        "rationale": "That is the exterior angle, not the number of sides."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Each exterior angle is 180 − 144 = 36°, and 360/36 = 10 sides.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "angles",
+      "polygon",
+      "family:ap_polygon"
+    ],
+    "answer_verification": "val=10"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0019",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_lines",
+    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (2x + 15)° and (2x + 125)°. What is the measure of the smaller of the two angles?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "That is x, not an angle measure."
+      },
+      {
+        "id": "B",
+        "text": "90",
+        "rationale": "The two angles are not equal here."
+      },
+      {
+        "id": "C",
+        "text": "35",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "145",
+        "rationale": "That is the larger angle."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "They are supplementary: 4x + 140 = 180 → x = 10. The angles are 35° and 145°; the smaller is 35°.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "angles",
+      "parallel",
+      "family:ap_transversal"
+    ],
+    "answer_verification": "val=35"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0020",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polygon_angles",
+    "prompt": "A convex polygon has 20 diagonals. How many sides does it have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "That is n − 3, the diagonals per vertex."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Solve n(n − 3)/2 = diagonals; don't halve the count."
+      },
+      {
+        "id": "D",
+        "text": "9",
+        "rationale": "Check: 9·6/2 ≠ 20."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Solve n(n − 3)/2 = 20: n² − 3n − 40 = 0 → (n − 8)(n + 5) = 0 → n = 8.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "polygon",
+      "diagonals",
+      "family:ap_diagonals"
+    ],
+    "answer_verification": "n=8"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0021",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "triangle_angles",
+    "prompt": "Three angles of a quadrilateral measure 76°, 87°, and 85°. What is the measure of the fourth angle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "248",
+        "rationale": "Subtract that sum from 360."
+      },
+      {
+        "id": "B",
+        "text": "132",
+        "rationale": "The sum for a quadrilateral is 360°, not 180°."
+      },
+      {
+        "id": "C",
+        "text": "112",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "122",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "A quadrilateral's angles sum to 360°: 360 − 76 − 87 − 85 = 112°.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "angles",
+      "pairs",
+      "family:ap_pairs"
+    ],
+    "answer_verification": "val=112"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0022",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "triangle_angles",
+    "prompt": "Three angles of a quadrilateral measure 116°, 51°, and 73°. What is the measure of the fourth angle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "60",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "80",
+        "rationale": "The fourth angle isn't the average of the others."
+      },
+      {
+        "id": "C",
+        "text": "40",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "120",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "A quadrilateral's angles sum to 360°: 360 − 116 − 51 − 73 = 120°.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "angles",
+      "pairs",
+      "family:ap_pairs"
+    ],
+    "answer_verification": "val=120"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0023",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "triangle_angles",
+    "prompt": "The angles of a triangle measure (1x + 3)°, (2x + 26)°, and 73°. What is the measure of the largest angle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "73",
+        "rationale": "That is the middle angle."
+      },
+      {
+        "id": "B",
+        "text": "26",
+        "rationale": "That is x, not an angle."
+      },
+      {
+        "id": "C",
+        "text": "29",
+        "rationale": "That is the smallest angle."
+      },
+      {
+        "id": "D",
+        "text": "78",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "3x + 29 + 73 = 180 → x = 26. The angles are 29°, 78°, 73°; the largest is 78°.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "angles",
+      "triangle",
+      "family:ap_triangle"
+    ],
+    "answer_verification": "val=78"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0024",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polygon_angles",
+    "prompt": "A convex polygon has 90 diagonals. How many sides does it have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12",
+        "rationale": "That is n − 3, the diagonals per vertex."
+      },
+      {
+        "id": "B",
+        "text": "45",
+        "rationale": "Solve n(n − 3)/2 = diagonals; don't halve the count."
+      },
+      {
+        "id": "C",
+        "text": "16",
+        "rationale": "Check: 16·13/2 ≠ 90."
+      },
+      {
+        "id": "D",
+        "text": "15",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Solve n(n − 3)/2 = 90: n² − 3n − 180 = 0 → (n − 15)(n + 12) = 0 → n = 15.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "polygon",
+      "diagonals",
+      "family:ap_diagonals"
+    ],
+    "answer_verification": "n=15"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0025",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polygon_angles",
+    "prompt": "Each interior angle of a regular polygon measures 135°. How many sides does the polygon have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6",
+        "rationale": "Recheck: 360 ÷ exterior angle gives n directly."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "45",
+        "rationale": "That is the exterior angle, not the number of sides."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Each exterior angle is 180 − 135 = 45°, and 360/45 = 8 sides.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "angles",
+      "polygon",
+      "family:ap_polygon"
+    ],
+    "answer_verification": "val=8"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0026",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_lines",
+    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (2x + 2)° and (2x + 118)°. What is the measure of the smaller of the two angles?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15",
+        "rationale": "That is x, not an angle measure."
+      },
+      {
+        "id": "B",
+        "text": "148",
+        "rationale": "That is the larger angle."
+      },
+      {
+        "id": "C",
+        "text": "90",
+        "rationale": "The two angles are not equal here."
+      },
+      {
+        "id": "D",
+        "text": "32",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "They are supplementary: 4x + 120 = 180 → x = 15. The angles are 32° and 148°; the smaller is 32°.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "angles",
+      "parallel",
+      "family:ap_transversal"
+    ],
+    "answer_verification": "val=32"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0027",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_lines",
+    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (2x + 11)° and (4x + 13)°. What is the measure of the smaller of the two angles?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "117",
+        "rationale": "That is the larger angle."
+      },
+      {
+        "id": "B",
+        "text": "90",
+        "rationale": "The two angles are not equal here."
+      },
+      {
+        "id": "C",
+        "text": "63",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "26",
+        "rationale": "That is x, not an angle measure."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "They are supplementary: 6x + 24 = 180 → x = 26. The angles are 63° and 117°; the smaller is 63°.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "angles",
+      "parallel",
+      "family:ap_transversal"
+    ],
+    "answer_verification": "val=63"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0028",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "triangle_angles",
+    "prompt": "The measures of the angles of a triangle are in the ratio 1:2:3. What is the measure of the largest angle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "60",
+        "rationale": "That is the middle angle."
+      },
+      {
+        "id": "B",
+        "text": "180",
+        "rationale": "The angle sum is 180°, not 360°."
+      },
+      {
+        "id": "C",
+        "text": "90",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "30",
+        "rationale": "That is x, the common factor."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Let the angles be 1x, 2x, 3x: 6x = 180 → x = 30; largest = 3·30 = 90°.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "angles",
+      "triangle",
+      "family:ap_triangle"
+    ],
+    "answer_verification": "val=90"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0029",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "triangle_angles",
+    "prompt": "The angles of a triangle measure (3x + 8)°, (3x + 16)°, and 90°. What is the measure of the largest angle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "11",
+        "rationale": "That is x, not an angle."
+      },
+      {
+        "id": "B",
+        "text": "41",
+        "rationale": "That is the smallest angle."
+      },
+      {
+        "id": "C",
+        "text": "49",
+        "rationale": "That is the middle angle."
+      },
+      {
+        "id": "D",
+        "text": "90",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "6x + 24 + 90 = 180 → x = 11. The angles are 41°, 49°, 90°; the largest is 90°.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "angles",
+      "triangle",
+      "family:ap_triangle"
+    ],
+    "answer_verification": "val=90"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0030",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_lines",
+    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (4x + 11)° and (3x + 8)°. What is the measure of the smaller of the two angles?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "103",
+        "rationale": "That is the larger angle."
+      },
+      {
+        "id": "B",
+        "text": "77",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "90",
+        "rationale": "The two angles are not equal here."
+      },
+      {
+        "id": "D",
+        "text": "23",
+        "rationale": "That is x, not an angle measure."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "They are supplementary: 7x + 19 = 180 → x = 23. The angles are 103° and 77°; the smaller is 77°.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "angles",
+      "parallel",
+      "family:ap_transversal"
+    ],
+    "answer_verification": "val=77"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0031",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_lines",
+    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (2x + 7)° and (3x + 28)°. What is the measure of the smaller of the two angles?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "65",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "29",
+        "rationale": "That is x, not an angle measure."
+      },
+      {
+        "id": "C",
+        "text": "90",
+        "rationale": "The two angles are not equal here."
+      },
+      {
+        "id": "D",
+        "text": "115",
+        "rationale": "That is the larger angle."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "They are supplementary: 5x + 35 = 180 → x = 29. The angles are 65° and 115°; the smaller is 65°.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "angles",
+      "parallel",
+      "family:ap_transversal"
+    ],
+    "answer_verification": "val=65"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0032",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_lines",
+    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (4x + 13)° and (3x + 69)°. What is the measure of the smaller of the two angles?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "48",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "42",
+        "rationale": "That is the difference of the two angles."
+      },
+      {
+        "id": "C",
+        "text": "14",
+        "rationale": "That is x, not an angle measure."
+      },
+      {
+        "id": "D",
+        "text": "69",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "They are supplementary: 7x + 82 = 180 → x = 14. The angles are 69° and 111°; the smaller is 69°.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "angles",
+      "parallel",
+      "family:ap_transversal"
+    ],
+    "answer_verification": "val=69"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0033",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1809,8 +1487,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "11",
+        "rationale": "Add 2 to 10."
       },
       {
         "id": "B",
@@ -1819,8 +1497,8 @@
       },
       {
         "id": "C",
-        "text": "11",
-        "rationale": "Add 2 to 10."
+        "text": "12",
+        "rationale": "Correct."
       },
       {
         "id": "D",
@@ -1828,7 +1506,7 @@
         "rationale": "Arithmetic slip."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "C",
     "explanation": "180(n − 2) = 1800 → n − 2 = 10 → n = 12.",
     "estimated_time_seconds": 85,
     "tags": [
@@ -1838,5 +1516,327 @@
       "family:ap_polygon"
     ],
     "answer_verification": "val=12"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0034",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_lines",
+    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (4x + 11)° and (2x + 13)°. What is the measure of the smaller of the two angles?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "90",
+        "rationale": "The two angles are not equal here."
+      },
+      {
+        "id": "B",
+        "text": "65",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "115",
+        "rationale": "That is the larger angle."
+      },
+      {
+        "id": "D",
+        "text": "26",
+        "rationale": "That is x, not an angle measure."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "They are supplementary: 6x + 24 = 180 → x = 26. The angles are 115° and 65°; the smaller is 65°.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "angles",
+      "parallel",
+      "family:ap_transversal"
+    ],
+    "answer_verification": "val=65"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0035",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polygon_angles",
+    "prompt": "A convex polygon has 90 diagonals. How many sides does it have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "12",
+        "rationale": "That is n − 3, the diagonals per vertex."
+      },
+      {
+        "id": "D",
+        "text": "14",
+        "rationale": "Check: 14·11/2 ≠ 90."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Solve n(n − 3)/2 = 90: n² − 3n − 180 = 0 → (n − 15)(n + 12) = 0 → n = 15.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "polygon",
+      "diagonals",
+      "family:ap_diagonals"
+    ],
+    "answer_verification": "n=15"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0036",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_lines",
+    "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (2x + 12)° and (4x + 78)°. What is the measure of the smaller of the two angles?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15",
+        "rationale": "That is x, not an angle measure."
+      },
+      {
+        "id": "B",
+        "text": "138",
+        "rationale": "That is the larger angle."
+      },
+      {
+        "id": "C",
+        "text": "42",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "90",
+        "rationale": "The two angles are not equal here."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "They are supplementary: 6x + 90 = 180 → x = 15. The angles are 42° and 138°; the smaller is 42°.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "angles",
+      "parallel",
+      "family:ap_transversal"
+    ],
+    "answer_verification": "val=42"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0037",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polygon_angles",
+    "prompt": "A convex polygon has 54 diagonals. How many sides does it have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "13",
+        "rationale": "Check: 13·10/2 ≠ 54."
+      },
+      {
+        "id": "B",
+        "text": "12",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "27",
+        "rationale": "Solve n(n − 3)/2 = diagonals; don't halve the count."
+      },
+      {
+        "id": "D",
+        "text": "9",
+        "rationale": "That is n − 3, the diagonals per vertex."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Solve n(n − 3)/2 = 54: n² − 3n − 108 = 0 → (n − 12)(n + 9) = 0 → n = 12.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "polygon",
+      "diagonals",
+      "family:ap_diagonals"
+    ],
+    "answer_verification": "n=12"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0038",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "triangle_angles",
+    "prompt": "Ray OB lies inside angle AOC, which measures 136°. If angle AOB measures (2x + 46)° and angle BOC measures x°, what is the measure of angle BOC?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "90",
+        "rationale": "That is 3x; divide by 3 to find x."
+      },
+      {
+        "id": "B",
+        "text": "30",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "106",
+        "rationale": "That is angle AOB."
+      },
+      {
+        "id": "D",
+        "text": "45",
+        "rationale": "Both angles contain x; the coefficient is 3."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "(2x + 46) + x = 136 → 3x = 90 → x = 30; angle BOC = 30°.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "angles",
+      "chase",
+      "family:ap_angle_chase"
+    ],
+    "answer_verification": "val=30"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0039",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "triangle_angles",
+    "prompt": "Three angles of a quadrilateral measure 89°, 117°, and 102°. What is the measure of the fourth angle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "72",
+        "rationale": "The sum for a quadrilateral is 360°, not 180°."
+      },
+      {
+        "id": "B",
+        "text": "62",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "C",
+        "text": "52",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "308",
+        "rationale": "Subtract that sum from 360."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "A quadrilateral's angles sum to 360°: 360 − 89 − 117 − 102 = 52°.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "angles",
+      "pairs",
+      "family:ap_pairs"
+    ],
+    "answer_verification": "val=52"
+  },
+  {
+    "question_id": "psat-math-angles-polygons-hard-b0040",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "angles_polygons",
+    "lesson_id": "psat-math-angles-polygons-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "triangle_angles",
+    "prompt": "Three angles of a quadrilateral measure 86°, 124°, and 106°. What is the measure of the fourth angle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "316",
+        "rationale": "Subtract that sum from 360."
+      },
+      {
+        "id": "B",
+        "text": "54",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "C",
+        "text": "64",
+        "rationale": "The sum for a quadrilateral is 360°, not 180°."
+      },
+      {
+        "id": "D",
+        "text": "44",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "A quadrilateral's angles sum to 360°: 360 − 86 − 124 − 106 = 44°.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "angles",
+      "pairs",
+      "family:ap_pairs"
+    ],
+    "answer_verification": "val=44"
   }
 ]

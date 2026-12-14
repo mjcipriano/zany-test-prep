@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "choosing_procedures",
-    "prompt": "A researcher wants to compare or estimate the proportion of voters who favor a candidate, from one random sample. Which inference procedure is appropriate?",
+    "prompt": "A researcher wants to compare or estimate the mean salaries of graduates of two colleges, from separate random samples. Which inference procedure is appropriate?",
     "choices": [
       {
         "id": "A",
-        "text": "A one-sample t procedure for a mean",
-        "rationale": "Decide: proportions or means? One sample, two samples or pairs?"
+        "text": "A two-sample t procedure for a difference in means",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "A two-sample t procedure for a difference in means",
+        "text": "A paired t procedure for a mean difference",
         "rationale": "Decide: proportions or means? One sample, two samples or pairs?"
       },
       {
         "id": "C",
-        "text": "A one-sample z procedure for a proportion",
-        "rationale": "Correct."
+        "text": "A two-sample z procedure for a difference in proportions",
+        "rationale": "Decide: proportions or means? One sample, two samples or pairs?"
       },
       {
         "id": "D",
-        "text": "A paired t procedure for a mean difference",
+        "text": "A one-sample t procedure for a mean",
         "rationale": "Decide: proportions or means? One sample, two samples or pairs?"
       }
     ],
-    "correct_choice": "C",
-    "explanation": "One sample and a categorical variable.",
+    "correct_choice": "A",
+    "explanation": "Two independent samples and a quantitative variable.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "procedure",
       "family:p2_design"
     ],
-    "answer_verification": "A one-sample z procedure for a proportion"
+    "answer_verification": "A two-sample t procedure for a difference in means"
   },
   {
     "question_id": "apstats-stat-stat-two-proportions-hard-b0002",
@@ -56,38 +56,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "two_proportions",
-    "prompt": "In an experiment, 60 of 200 subjects given a new treatment improve, and 40 of 200 given a placebo improve. Using the pooled proportion 0.25, what is the z test statistic?",
+    "prompt": "In random samples, 250 of 500 urban residents and 200 of 500 rural residents favor a policy. The 95% confidence interval for the difference in population proportions (urban − rural) is 0.039 to 0.161. What does it suggest?",
     "choices": [
       {
         "id": "A",
-        "text": "4.62",
-        "rationale": "Recheck the standard error."
+        "text": "The two population proportions are equal",
+        "rationale": "An interval cannot prove equality."
       },
       {
         "id": "B",
-        "text": "0.1",
-        "rationale": "Divide the difference by its standard error."
+        "text": "Zero is in the interval, so a difference between the groups is not clearly shown",
+        "rationale": "Check whether 0 lies between the limits."
       },
       {
         "id": "C",
-        "text": "1.63",
-        "rationale": "Both samples contribute to the standard error."
+        "text": "95% of urban residents favor the policy more than rural residents do",
+        "rationale": "The interval is about the difference in proportions."
       },
       {
         "id": "D",
-        "text": "2.31",
+        "text": "The interval is entirely above zero, so there is convincing evidence that the urban proportion is higher",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "SE = √(0.25·0.75·(1/200 + 1/200)) = 0.0433; z = 0.1/0.0433 = 2.31.",
+    "explanation": "The interval does not contain 0, the value that would mean no difference.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "test_statistic",
-      "family:p2_test"
+      "interval",
+      "interpretation",
+      "family:p2_interval"
     ],
-    "answer_verification": "2.31"
+    "answer_verification": "The interval is entirely above zero, so there is convincing evidence that the urban proportion is higher"
   },
   {
     "question_id": "apstats-stat-stat-two-proportions-hard-b0003",
@@ -101,17 +102,335 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "two_proportions",
-    "prompt": "In random samples, 45 of 100 urban residents and 40 of 100 rural residents favor a policy. The 95% confidence interval for the difference in population proportions (urban − rural) is -0.087 to 0.187. What does it suggest?",
+    "prompt": "In random samples, 70 of 100 urban residents and 50 of 100 rural residents favor a policy. The 95% confidence interval for the difference in population proportions (urban − rural) is 0.067 to 0.333. What does it suggest?",
     "choices": [
       {
         "id": "A",
+        "text": "The interval is entirely above zero, so there is convincing evidence that the urban proportion is higher",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
         "text": "The two population proportions are equal",
         "rationale": "An interval cannot prove equality."
       },
       {
-        "id": "B",
+        "id": "C",
+        "text": "Zero is in the interval, so a difference between the groups is not clearly shown",
+        "rationale": "Check whether 0 lies between the limits."
+      },
+      {
+        "id": "D",
         "text": "95% of urban residents favor the policy more than rural residents do",
         "rationale": "The interval is about the difference in proportions."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The interval does not contain 0, the value that would mean no difference.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "interval",
+      "interpretation",
+      "family:p2_interval"
+    ],
+    "answer_verification": "The interval is entirely above zero, so there is convincing evidence that the urban proportion is higher"
+  },
+  {
+    "question_id": "apstats-stat-stat-two-proportions-hard-b0004",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_two_proportions",
+    "lesson_id": "apstats-stat-stat-two-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_proportions",
+    "prompt": "In an experiment, 60 of 100 subjects given a new treatment improve, and 40 of 100 given a placebo improve. Using the pooled proportion 0.5, what is the z test statistic?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5.66",
+        "rationale": "Recheck the standard error."
+      },
+      {
+        "id": "B",
+        "text": "2.83",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "Both samples contribute to the standard error."
+      },
+      {
+        "id": "D",
+        "text": "0.2",
+        "rationale": "Divide the difference by its standard error."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "SE = √(0.5·0.5·(1/100 + 1/100)) = 0.07071; z = 0.2/0.07071 = 2.83.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "test_statistic",
+      "family:p2_test"
+    ],
+    "answer_verification": "2.83"
+  },
+  {
+    "question_id": "apstats-stat-stat-two-proportions-hard-b0005",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_two_proportions",
+    "lesson_id": "apstats-stat-stat-two-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_proportions",
+    "prompt": "In an experiment, 120 of 400 subjects given a new treatment improve, and 80 of 400 given a placebo improve. Using the pooled proportion 0.25, what is the z test statistic?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2.31",
+        "rationale": "Both samples contribute to the standard error."
+      },
+      {
+        "id": "B",
+        "text": "3.27",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "6.53",
+        "rationale": "Recheck the standard error."
+      },
+      {
+        "id": "D",
+        "text": "0.1",
+        "rationale": "Divide the difference by its standard error."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "SE = √(0.25·0.75·(1/400 + 1/400)) = 0.03062; z = 0.1/0.03062 = 3.27.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "test_statistic",
+      "family:p2_test"
+    ],
+    "answer_verification": "3.27"
+  },
+  {
+    "question_id": "apstats-stat-stat-two-proportions-hard-b0006",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_two_proportions",
+    "lesson_id": "apstats-stat-stat-two-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_proportions",
+    "prompt": "In an experiment, 140 of 200 subjects given a new treatment improve, and 100 of 200 given a placebo improve. Using the pooled proportion 0.6, what is the z test statistic?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4.08",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "6.12",
+        "rationale": "Recheck the set-up and the arithmetic."
+      },
+      {
+        "id": "C",
+        "text": "8.16",
+        "rationale": "Recheck the standard error."
+      },
+      {
+        "id": "D",
+        "text": "12.25",
+        "rationale": "Recheck the set-up and the arithmetic."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "SE = √(0.6·0.4·(1/200 + 1/200)) = 0.04899; z = 0.2/0.04899 = 4.08.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "test_statistic",
+      "family:p2_test"
+    ],
+    "answer_verification": "4.08"
+  },
+  {
+    "question_id": "apstats-stat-stat-two-proportions-hard-b0007",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_two_proportions",
+    "lesson_id": "apstats-stat-stat-two-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_proportions",
+    "prompt": "In random samples, 225 of 500 urban residents and 200 of 500 rural residents favor a policy. The 95% confidence interval for the difference in population proportions (urban − rural) is -0.011 to 0.111. What does it suggest?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Zero is in the interval, so a difference between the groups is not clearly shown",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "The interval is entirely above zero, so there is convincing evidence that the urban proportion is higher",
+        "rationale": "Check whether 0 lies between the limits."
+      },
+      {
+        "id": "C",
+        "text": "The two population proportions are equal",
+        "rationale": "An interval cannot prove equality."
+      },
+      {
+        "id": "D",
+        "text": "95% of urban residents favor the policy more than rural residents do",
+        "rationale": "The interval is about the difference in proportions."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The interval contains 0, the value that would mean no difference.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "interval",
+      "interpretation",
+      "family:p2_interval"
+    ],
+    "answer_verification": "Zero is in the interval, so a difference between the groups is not clearly shown"
+  },
+  {
+    "question_id": "apstats-stat-stat-two-proportions-hard-b0008",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_two_proportions",
+    "lesson_id": "apstats-stat-stat-two-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_proportions",
+    "prompt": "In an experiment, 55 of 100 subjects given a new treatment improve, and 45 of 100 given a placebo improve. Using the pooled proportion 0.5, what is the z test statistic?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "Both samples contribute to the standard error."
+      },
+      {
+        "id": "B",
+        "text": "1.41",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.1",
+        "rationale": "Divide the difference by its standard error."
+      },
+      {
+        "id": "D",
+        "text": "2.83",
+        "rationale": "Recheck the standard error."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "SE = √(0.5·0.5·(1/100 + 1/100)) = 0.07071; z = 0.1/0.07071 = 1.41.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "test_statistic",
+      "family:p2_test"
+    ],
+    "answer_verification": "1.41"
+  },
+  {
+    "question_id": "apstats-stat-stat-two-proportions-hard-b0009",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_two_proportions",
+    "lesson_id": "apstats-stat-stat-two-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_proportions",
+    "prompt": "In random samples, 100 of 200 urban residents and 80 of 200 rural residents favor a policy. The 95% confidence interval for the difference in population proportions (urban − rural) is 0.003 to 0.197. What does it suggest?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "95% of urban residents favor the policy more than rural residents do",
+        "rationale": "The interval is about the difference in proportions."
+      },
+      {
+        "id": "B",
+        "text": "Zero is in the interval, so a difference between the groups is not clearly shown",
+        "rationale": "Check whether 0 lies between the limits."
+      },
+      {
+        "id": "C",
+        "text": "The interval is entirely above zero, so there is convincing evidence that the urban proportion is higher",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The two population proportions are equal",
+        "rationale": "An interval cannot prove equality."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The interval does not contain 0, the value that would mean no difference.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "interval",
+      "interpretation",
+      "family:p2_interval"
+    ],
+    "answer_verification": "The interval is entirely above zero, so there is convincing evidence that the urban proportion is higher"
+  },
+  {
+    "question_id": "apstats-stat-stat-two-proportions-hard-b0010",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_two_proportions",
+    "lesson_id": "apstats-stat-stat-two-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_proportions",
+    "prompt": "In random samples, 90 of 200 urban residents and 80 of 200 rural residents favor a policy. The 95% confidence interval for the difference in population proportions (urban − rural) is -0.047 to 0.147. What does it suggest?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "95% of urban residents favor the policy more than rural residents do",
+        "rationale": "The interval is about the difference in proportions."
+      },
+      {
+        "id": "B",
+        "text": "The two population proportions are equal",
+        "rationale": "An interval cannot prove equality."
       },
       {
         "id": "C",
@@ -136,323 +455,6 @@
     "answer_verification": "Zero is in the interval, so a difference between the groups is not clearly shown"
   },
   {
-    "question_id": "apstats-stat-stat-two-proportions-hard-b0004",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u3",
-    "skill": "stat_two_proportions",
-    "lesson_id": "apstats-stat-stat-two-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_proportions",
-    "prompt": "In an experiment, 280 of 400 subjects given a new treatment improve, and 200 of 400 given a placebo improve. Using the pooled proportion 0.6, what is the z test statistic?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "11.55",
-        "rationale": "Recheck the standard error."
-      },
-      {
-        "id": "B",
-        "text": "4.08",
-        "rationale": "Both samples contribute to the standard error."
-      },
-      {
-        "id": "C",
-        "text": "5.77",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.2",
-        "rationale": "Divide the difference by its standard error."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "SE = √(0.6·0.4·(1/400 + 1/400)) = 0.03464; z = 0.2/0.03464 = 5.77.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "test_statistic",
-      "family:p2_test"
-    ],
-    "answer_verification": "5.77"
-  },
-  {
-    "question_id": "apstats-stat-stat-two-proportions-hard-b0005",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u3",
-    "skill": "stat_two_proportions",
-    "lesson_id": "apstats-stat-stat-two-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_proportions",
-    "prompt": "In an experiment, 70 of 100 subjects given a new treatment improve, and 50 of 100 given a placebo improve. Using the pooled proportion 0.6, what is the z test statistic?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2.04",
-        "rationale": "Both samples contribute to the standard error."
-      },
-      {
-        "id": "B",
-        "text": "2.89",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "5.77",
-        "rationale": "Recheck the standard error."
-      },
-      {
-        "id": "D",
-        "text": "0.2",
-        "rationale": "Divide the difference by its standard error."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "SE = √(0.6·0.4·(1/100 + 1/100)) = 0.06928; z = 0.2/0.06928 = 2.89.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "test_statistic",
-      "family:p2_test"
-    ],
-    "answer_verification": "2.89"
-  },
-  {
-    "question_id": "apstats-stat-stat-two-proportions-hard-b0006",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u3",
-    "skill": "stat_two_proportions",
-    "lesson_id": "apstats-stat-stat-two-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_proportions",
-    "prompt": "In an experiment, 30 of 100 subjects given a new treatment improve, and 20 of 100 given a placebo improve. Using the pooled proportion 0.25, what is the z test statistic?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1.63",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "3.27",
-        "rationale": "Recheck the standard error."
-      },
-      {
-        "id": "C",
-        "text": "0.1",
-        "rationale": "Divide the difference by its standard error."
-      },
-      {
-        "id": "D",
-        "text": "1.15",
-        "rationale": "Both samples contribute to the standard error."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "SE = √(0.25·0.75·(1/100 + 1/100)) = 0.06124; z = 0.1/0.06124 = 1.63.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "test_statistic",
-      "family:p2_test"
-    ],
-    "answer_verification": "1.63"
-  },
-  {
-    "question_id": "apstats-stat-stat-two-proportions-hard-b0007",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u3",
-    "skill": "stat_two_proportions",
-    "lesson_id": "apstats-stat-stat-two-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_proportions",
-    "prompt": "In an experiment, 240 of 400 subjects given a new treatment improve, and 160 of 400 given a placebo improve. Using the pooled proportion 0.5, what is the z test statistic?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "11.31",
-        "rationale": "Recheck the standard error."
-      },
-      {
-        "id": "B",
-        "text": "5.66",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "0.2",
-        "rationale": "Divide the difference by its standard error."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "Both samples contribute to the standard error."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "SE = √(0.5·0.5·(1/400 + 1/400)) = 0.03536; z = 0.2/0.03536 = 5.66.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "test_statistic",
-      "family:p2_test"
-    ],
-    "answer_verification": "5.66"
-  },
-  {
-    "question_id": "apstats-stat-stat-two-proportions-hard-b0008",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u3",
-    "skill": "stat_two_proportions",
-    "lesson_id": "apstats-stat-stat-two-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_proportions",
-    "prompt": "In random samples, 60 of 150 urban residents and 75 of 250 rural residents favor a policy. The 95% confidence interval for the difference in population proportions (urban − rural) is 0.003 to 0.197. What does it suggest?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "95% of urban residents favor the policy more than rural residents do",
-        "rationale": "The interval is about the difference in proportions."
-      },
-      {
-        "id": "B",
-        "text": "The two population proportions are equal",
-        "rationale": "An interval cannot prove equality."
-      },
-      {
-        "id": "C",
-        "text": "Zero is in the interval, so a difference between the groups is not clearly shown",
-        "rationale": "Check whether 0 lies between the limits."
-      },
-      {
-        "id": "D",
-        "text": "The interval is entirely above zero, so there is convincing evidence that the urban proportion is higher",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The interval does not contain 0, the value that would mean no difference.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "interval",
-      "interpretation",
-      "family:p2_interval"
-    ],
-    "answer_verification": "The interval is entirely above zero, so there is convincing evidence that the urban proportion is higher"
-  },
-  {
-    "question_id": "apstats-stat-stat-two-proportions-hard-b0009",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u3",
-    "skill": "stat_two_proportions",
-    "lesson_id": "apstats-stat-stat-two-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_proportions",
-    "prompt": "In random samples, 250 of 500 urban residents and 200 of 500 rural residents favor a policy. The 95% confidence interval for the difference in population proportions (urban − rural) is 0.039 to 0.161. What does it suggest?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The two population proportions are equal",
-        "rationale": "An interval cannot prove equality."
-      },
-      {
-        "id": "B",
-        "text": "The interval is entirely above zero, so there is convincing evidence that the urban proportion is higher",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Zero is in the interval, so a difference between the groups is not clearly shown",
-        "rationale": "Check whether 0 lies between the limits."
-      },
-      {
-        "id": "D",
-        "text": "95% of urban residents favor the policy more than rural residents do",
-        "rationale": "The interval is about the difference in proportions."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The interval does not contain 0, the value that would mean no difference.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "interval",
-      "interpretation",
-      "family:p2_interval"
-    ],
-    "answer_verification": "The interval is entirely above zero, so there is convincing evidence that the urban proportion is higher"
-  },
-  {
-    "question_id": "apstats-stat-stat-two-proportions-hard-b0010",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u3",
-    "skill": "stat_two_proportions",
-    "lesson_id": "apstats-stat-stat-two-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_proportions",
-    "prompt": "In an experiment, 110 of 200 subjects given a new treatment improve, and 90 of 200 given a placebo improve. Using the pooled proportion 0.5, what is the z test statistic?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "Recheck the standard error."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "1.41",
-        "rationale": "Both samples contribute to the standard error."
-      },
-      {
-        "id": "D",
-        "text": "0.1",
-        "rationale": "Divide the difference by its standard error."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "SE = √(0.5·0.5·(1/200 + 1/200)) = 0.05; z = 0.1/0.05 = 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "test_statistic",
-      "family:p2_test"
-    ],
-    "answer_verification": "2"
-  },
-  {
     "question_id": "apstats-stat-stat-two-proportions-hard-b0011",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
@@ -464,38 +466,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "two_proportions",
-    "prompt": "In an experiment, 96 of 200 subjects given a new treatment improve, and 64 of 200 given a placebo improve. Using the pooled proportion 0.4, what is the z test statistic?",
+    "prompt": "In random samples, 50 of 100 urban residents and 40 of 100 rural residents favor a policy. The 95% confidence interval for the difference in population proportions (urban − rural) is -0.037 to 0.237. What does it suggest?",
     "choices": [
       {
         "id": "A",
-        "text": "6.53",
-        "rationale": "Recheck the standard error."
+        "text": "The interval is entirely above zero, so there is convincing evidence that the urban proportion is higher",
+        "rationale": "Check whether 0 lies between the limits."
       },
       {
         "id": "B",
-        "text": "0.16",
-        "rationale": "Divide the difference by its standard error."
+        "text": "95% of urban residents favor the policy more than rural residents do",
+        "rationale": "The interval is about the difference in proportions."
       },
       {
         "id": "C",
-        "text": "3.27",
+        "text": "Zero is in the interval, so a difference between the groups is not clearly shown",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "2.31",
-        "rationale": "Both samples contribute to the standard error."
+        "text": "The two population proportions are equal",
+        "rationale": "An interval cannot prove equality."
       }
     ],
     "correct_choice": "C",
-    "explanation": "SE = √(0.4·0.6·(1/200 + 1/200)) = 0.04899; z = 0.16/0.04899 = 3.27.",
+    "explanation": "The interval contains 0, the value that would mean no difference.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "test_statistic",
-      "family:p2_test"
+      "interval",
+      "interpretation",
+      "family:p2_interval"
     ],
-    "answer_verification": "3.27"
+    "answer_verification": "Zero is in the interval, so a difference between the groups is not clearly shown"
   },
   {
     "question_id": "apstats-stat-stat-two-proportions-hard-b0012",
@@ -509,30 +512,30 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "two_proportions",
-    "prompt": "In random samples, 40 of 100 urban residents and 30 of 100 rural residents favor a policy. The 95% confidence interval for the difference in population proportions (urban − rural) is -0.031 to 0.231. What does it suggest?",
+    "prompt": "In random samples, 75 of 150 urban residents and 100 of 250 rural residents favor a policy. The 95% confidence interval for the difference in population proportions (urban − rural) is -0 to 0.2. What does it suggest?",
     "choices": [
       {
         "id": "A",
+        "text": "95% of urban residents favor the policy more than rural residents do",
+        "rationale": "The interval is about the difference in proportions."
+      },
+      {
+        "id": "B",
         "text": "The interval is entirely above zero, so there is convincing evidence that the urban proportion is higher",
         "rationale": "Check whether 0 lies between the limits."
       },
       {
-        "id": "B",
+        "id": "C",
         "text": "Zero is in the interval, so a difference between the groups is not clearly shown",
         "rationale": "Correct."
       },
       {
-        "id": "C",
+        "id": "D",
         "text": "The two population proportions are equal",
         "rationale": "An interval cannot prove equality."
-      },
-      {
-        "id": "D",
-        "text": "95% of urban residents favor the policy more than rural residents do",
-        "rationale": "The interval is about the difference in proportions."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "C",
     "explanation": "The interval contains 0, the value that would mean no difference.",
     "estimated_time_seconds": 80,
     "tags": [

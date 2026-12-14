@@ -11,11 +11,11 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "t_tests",
-    "prompt": "A two-sided t test has t = 0.8 with 15 degrees of freedom. For this df, values beyond about ±2.1 give P < 0.05. What is the conclusion at α = 0.05?",
+    "prompt": "A two-sided t test has t = 2.9 with 12 degrees of freedom. For this df, values beyond about ±2.1 give P < 0.05. What is the conclusion at α = 0.05?",
     "choices": [
       {
         "id": "A",
-        "text": "Fail to reject H₀: the difference could plausibly be due to chance",
+        "text": "Reject H₀: the sample mean is significantly different from the hypothesized value",
         "rationale": "Correct."
       },
       {
@@ -25,7 +25,7 @@
       },
       {
         "id": "C",
-        "text": "Reject H₀: the sample mean is significantly different from the hypothesized value",
+        "text": "Fail to reject H₀: the difference could plausibly be due to chance",
         "rationale": "Compare |t| with the critical value."
       },
       {
@@ -35,14 +35,14 @@
       }
     ],
     "correct_choice": "A",
-    "explanation": "|t| = 0.8 is inside ±2.1.",
+    "explanation": "|t| = 2.9 is beyond ±2.1.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "conclusion",
       "family:tt_conclude"
     ],
-    "answer_verification": "Fail to reject H₀: the difference could plausibly be due to chance"
+    "answer_verification": "Reject H₀: the sample mean is significantly different from the hypothesized value"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-medium-b0002",
@@ -56,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "t_tests",
-    "prompt": "To test H₀: μ = 12, a random sample of 25 has mean 13.44 and standard deviation 2.4. What is the t statistic?",
+    "prompt": "To test H₀: μ = 12, a random sample of 100 has mean 9 and standard deviation 12. What is the t statistic?",
     "choices": [
       {
         "id": "A",
         "text": "−3",
-        "rationale": "Subtract the hypothesized mean from the sample mean."
+        "rationale": "Divide by the standard error."
       },
       {
         "id": "B",
-        "text": "0.6",
-        "rationale": "Divide by the standard error, s/√n."
-      },
-      {
-        "id": "C",
-        "text": "3",
+        "text": "−2.5",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "−0.25",
+        "rationale": "Divide by the standard error, s/√n."
+      },
+      {
         "id": "D",
-        "text": "1.44",
-        "rationale": "Divide by the standard error."
+        "text": "2.5",
+        "rationale": "Subtract the hypothesized mean from the sample mean."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "t = (13.44 − 12)/(2.4/√25) = 3.",
+    "correct_choice": "B",
+    "explanation": "t = (9 − 12)/(12/√100) = -2.5.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "test_statistic",
       "family:tt_stat"
     ],
-    "answer_verification": "3"
+    "answer_verification": "−2.5"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-medium-b0003",
@@ -100,39 +100,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 49, mean 12.5, SD 3; group 2 has n = 49, mean 11, SD 4. What is the standard error of the difference in sample means?",
+    "subskill": "t_tests",
+    "prompt": "To test H₀: μ = 12, a random sample of 36 has mean 11.4 and standard deviation 2.4. What is the t statistic?",
     "choices": [
       {
         "id": "A",
-        "text": "0.51",
-        "rationale": "Take the square root."
+        "text": "−1.5",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "Divide each variance by its sample size."
+        "text": "−0.6",
+        "rationale": "Divide by the standard error."
       },
       {
         "id": "C",
-        "text": "1",
-        "rationale": "Add the variances of the two means, then take one square root."
+        "text": "1.5",
+        "rationale": "Subtract the hypothesized mean from the sample mean."
       },
       {
         "id": "D",
-        "text": "0.714",
-        "rationale": "Correct."
+        "text": "−0.25",
+        "rationale": "Divide by the standard error, s/√n."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "√(3²/49 + 4²/49) = 0.714.",
+    "correct_choice": "A",
+    "explanation": "t = (11.4 − 12)/(2.4/√36) = -1.5.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "standard_error",
-      "family:tt_two"
+      "test_statistic",
+      "family:tt_stat"
     ],
-    "answer_verification": "0.714"
+    "answer_verification": "−1.5"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-medium-b0004",
@@ -146,38 +146,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 100, mean 12.5, SD 10; group 2 has n = 100, mean 11, SD 12. What is the standard error of the difference in sample means?",
+    "prompt": "Two independent random samples: group 1 has n = 100, mean 130, SD 6; group 2 has n = 100, mean 124, SD 8. What is the standard error of the difference in sample means?",
     "choices": [
       {
         "id": "A",
-        "text": "2.2",
-        "rationale": "Add the variances of the two means, then take one square root."
+        "text": "2",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "B",
-        "text": "1.562",
-        "rationale": "Correct."
+        "text": "1.4",
+        "rationale": "Add the variances of the two means, then take one square root."
       },
       {
         "id": "C",
-        "text": "2.44",
-        "rationale": "Take the square root."
+        "text": "10",
+        "rationale": "Divide each variance by its sample size."
       },
       {
         "id": "D",
-        "text": "15.62",
-        "rationale": "Divide each variance by its sample size."
+        "text": "1",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "√(10²/100 + 12²/100) = 1.562.",
+    "correct_choice": "D",
+    "explanation": "√(6²/100 + 8²/100) = 1.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "standard_error",
       "family:tt_two"
     ],
-    "answer_verification": "1.562"
+    "answer_verification": "1"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-medium-b0005",
@@ -191,38 +191,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "t_tests",
-    "prompt": "To test H₀: μ = 12, a random sample of 9 has mean 18 and standard deviation 6. What is the t statistic?",
+    "prompt": "To test H₀: μ = 100, a random sample of 100 has mean 100.6 and standard deviation 3. What is the t statistic?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1",
+        "text": "0.2",
         "rationale": "Divide by the standard error, s/√n."
       },
       {
-        "id": "C",
-        "text": "6",
+        "id": "B",
+        "text": "0.6",
         "rationale": "Divide by the standard error."
       },
       {
+        "id": "C",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "−3",
+        "text": "−2",
         "rationale": "Subtract the hypothesized mean from the sample mean."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "t = (18 − 12)/(6/√9) = 3.",
+    "correct_choice": "C",
+    "explanation": "t = (100.6 − 100)/(3/√100) = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "test_statistic",
       "family:tt_stat"
     ],
-    "answer_verification": "3"
+    "answer_verification": "2"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-medium-b0006",
@@ -235,39 +235,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 25, mean 12.5, SD 6; group 2 has n = 25, mean 11, SD 8. What is the standard error of the difference in sample means?",
+    "subskill": "t_tests",
+    "prompt": "To test H₀: μ = 30, a random sample of 25 has mean 33.6 and standard deviation 12. What is the t statistic?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "Divide each variance by its sample size."
-      },
-      {
-        "id": "B",
-        "text": "2.8",
-        "rationale": "Add the variances of the two means, then take one square root."
-      },
-      {
-        "id": "C",
-        "text": "2",
+        "text": "1.5",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "−1.5",
+        "rationale": "Subtract the hypothesized mean from the sample mean."
+      },
+      {
+        "id": "C",
+        "text": "3.6",
+        "rationale": "Divide by the standard error."
+      },
+      {
         "id": "D",
-        "text": "4",
-        "rationale": "Take the square root."
+        "text": "0.3",
+        "rationale": "Divide by the standard error, s/√n."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "√(6²/25 + 8²/25) = 2.",
+    "correct_choice": "A",
+    "explanation": "t = (33.6 − 30)/(12/√25) = 1.5.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "standard_error",
-      "family:tt_two"
+      "test_statistic",
+      "family:tt_stat"
     ],
-    "answer_verification": "2"
+    "answer_verification": "1.5"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-medium-b0007",
@@ -281,38 +281,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "t_tests",
-    "prompt": "To test H₀: μ = 12, a random sample of 25 has mean 18 and standard deviation 12. What is the t statistic?",
+    "prompt": "To test H₀: μ = 100, a random sample of 36 has mean 100.8 and standard deviation 2.4. What is the t statistic?",
     "choices": [
       {
         "id": "A",
-        "text": "0.5",
+        "text": "0.33",
         "rationale": "Divide by the standard error, s/√n."
       },
       {
         "id": "B",
-        "text": "−2.5",
-        "rationale": "Subtract the hypothesized mean from the sample mean."
-      },
-      {
-        "id": "C",
-        "text": "2.5",
+        "text": "2",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "6",
+        "id": "C",
+        "text": "0.8",
         "rationale": "Divide by the standard error."
+      },
+      {
+        "id": "D",
+        "text": "−2",
+        "rationale": "Subtract the hypothesized mean from the sample mean."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "t = (18 − 12)/(12/√25) = 2.5.",
+    "correct_choice": "B",
+    "explanation": "t = (100.8 − 100)/(2.4/√36) = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "test_statistic",
       "family:tt_stat"
     ],
-    "answer_verification": "2.5"
+    "answer_verification": "2"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-medium-b0008",
@@ -326,38 +326,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "t_tests",
-    "prompt": "To test H₀: μ = 12, a random sample of 100 has mean 10.2 and standard deviation 9. What is the t statistic?",
+    "prompt": "To test H₀: μ = 30, a random sample of 16 has mean 24.375 and standard deviation 9. What is the t statistic?",
     "choices": [
       {
         "id": "A",
-        "text": "−2",
+        "text": "−2.5",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "2",
+        "text": "2.5",
         "rationale": "Subtract the hypothesized mean from the sample mean."
       },
       {
         "id": "C",
-        "text": "−1.8",
-        "rationale": "Divide by the standard error."
+        "text": "−0.62",
+        "rationale": "Divide by the standard error, s/√n."
       },
       {
         "id": "D",
-        "text": "−0.2",
-        "rationale": "Divide by the standard error, s/√n."
+        "text": "−5.62",
+        "rationale": "Divide by the standard error."
       }
     ],
     "correct_choice": "A",
-    "explanation": "t = (10.2 − 12)/(9/√100) = -2.",
+    "explanation": "t = (24.375 − 30)/(9/√16) = -2.5.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "test_statistic",
       "family:tt_stat"
     ],
-    "answer_verification": "−2"
+    "answer_verification": "−2.5"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-medium-b0009",
@@ -370,39 +370,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 16, mean 75, SD 3; group 2 has n = 16, mean 70, SD 4. What is the standard error of the difference in sample means?",
+    "subskill": "t_tests",
+    "prompt": "To test H₀: μ = 12, a random sample of 25 has mean 14.7 and standard deviation 9. What is the t statistic?",
     "choices": [
       {
         "id": "A",
-        "text": "1.562",
-        "rationale": "Take the square root."
+        "text": "−1.5",
+        "rationale": "Subtract the hypothesized mean from the sample mean."
       },
       {
         "id": "B",
-        "text": "1.75",
-        "rationale": "Add the variances of the two means, then take one square root."
+        "text": "0.3",
+        "rationale": "Divide by the standard error, s/√n."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "Divide each variance by its sample size."
+        "text": "2.7",
+        "rationale": "Divide by the standard error."
       },
       {
         "id": "D",
-        "text": "1.25",
+        "text": "1.5",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "√(3²/16 + 4²/16) = 1.25.",
+    "explanation": "t = (14.7 − 12)/(9/√25) = 1.5.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "standard_error",
-      "family:tt_two"
+      "test_statistic",
+      "family:tt_stat"
     ],
-    "answer_verification": "1.25"
+    "answer_verification": "1.5"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-medium-b0010",
@@ -416,38 +416,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "t_tests",
-    "prompt": "To test H₀: μ = 30, a random sample of 36 has mean 29.2 and standard deviation 2.4. What is the t statistic?",
+    "prompt": "To test H₀: μ = 100, a random sample of 9 has mean 101.5 and standard deviation 3. What is the t statistic?",
     "choices": [
       {
         "id": "A",
-        "text": "−0.33",
-        "rationale": "Divide by the standard error, s/√n."
+        "text": "1.5",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−0.8",
-        "rationale": "Divide by the standard error."
+        "text": "3",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "Subtract the hypothesized mean from the sample mean."
+        "text": "0.5",
+        "rationale": "Divide by the standard error, s/√n."
       },
       {
         "id": "D",
-        "text": "−2",
-        "rationale": "Correct."
+        "text": "−1.5",
+        "rationale": "Subtract the hypothesized mean from the sample mean."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "t = (29.2 − 30)/(2.4/√36) = -2.",
+    "correct_choice": "A",
+    "explanation": "t = (101.5 − 100)/(3/√9) = 1.5.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "test_statistic",
       "family:tt_stat"
     ],
-    "answer_verification": "−2"
+    "answer_verification": "1.5"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-medium-b0011",
@@ -461,38 +461,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 100, mean 52, SD 10; group 2 has n = 100, mean 48, SD 12. What is the standard error of the difference in sample means?",
+    "prompt": "Two independent random samples: group 1 has n = 36, mean 52, SD 5; group 2 has n = 64, mean 48, SD 5. What is the standard error of the difference in sample means?",
     "choices": [
       {
         "id": "A",
-        "text": "2.2",
-        "rationale": "Add the variances of the two means, then take one square root."
+        "text": "0.042",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "B",
-        "text": "2.44",
-        "rationale": "Take the square root."
+        "text": "0.521",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "C",
-        "text": "15.62",
-        "rationale": "Divide each variance by its sample size."
+        "text": "1.042",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1.562",
-        "rationale": "Correct."
+        "text": "0.781",
+        "rationale": "Recheck the set-up and the arithmetic."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "√(10²/100 + 12²/100) = 1.562.",
+    "correct_choice": "C",
+    "explanation": "√(5²/36 + 5²/64) = 1.042.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "standard_error",
       "family:tt_two"
     ],
-    "answer_verification": "1.562"
+    "answer_verification": "1.042"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-medium-b0012",
@@ -506,37 +506,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 16, mean 130, SD 3; group 2 has n = 16, mean 124, SD 4. What is the standard error of the difference in sample means?",
+    "prompt": "Two independent random samples: group 1 has n = 36, mean 52, SD 6; group 2 has n = 64, mean 48, SD 8. What is the standard error of the difference in sample means?",
     "choices": [
       {
         "id": "A",
-        "text": "1.562",
-        "rationale": "Take the square root."
-      },
-      {
-        "id": "B",
-        "text": "1.75",
+        "text": "2",
         "rationale": "Add the variances of the two means, then take one square root."
       },
       {
+        "id": "B",
+        "text": "2.828",
+        "rationale": "Recheck the set-up and the arithmetic."
+      },
+      {
         "id": "C",
-        "text": "1.25",
+        "text": "1.414",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "5",
+        "text": "10",
         "rationale": "Divide each variance by its sample size."
       }
     ],
     "correct_choice": "C",
-    "explanation": "√(3²/16 + 4²/16) = 1.25.",
+    "explanation": "√(6²/36 + 8²/64) = 1.414.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "standard_error",
       "family:tt_two"
     ],
-    "answer_verification": "1.25"
+    "answer_verification": "1.414"
   }
 ]

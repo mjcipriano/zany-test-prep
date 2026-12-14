@@ -259,10 +259,10 @@ def si_generalize(rng, d):
         return text(rng, f"To learn whether {pop} {topic}, a researcher surveys the first 60 people who answer an "
                          f"online poll. Why might the result not represent the population?",
                     "People who choose to respond may differ from those who do not.",
-                    [("Sixty is too small a sample for any conclusion.", "Size is not the main flaw; how the sample was chosen is."),
-                     ("Surveys cannot measure opinions.", "Surveys are a standard way to measure opinions."),
-                     ("The poll was conducted online.", "The medium matters less than the fact that respondents selected themselves."),
-                     ("Random samples are always biased.", "Random selection is what prevents this kind of bias.")],
+                    [("Sixty people is too small a sample to support any conclusion at all.", "Size is not the main flaw; how the sample was chosen is."),
+                     ("A survey is not able to measure what people actually think.", "Surveys are a standard way to measure opinions."),
+                     ("The poll was conducted online instead of in person or by phone.", "The medium matters less than the fact that respondents selected themselves."),
+                     ("A random sample such as this one is always biased in some way.", "Random selection is what prevents this kind of bias; this sample was not random.")],
                     sub="generalization", tags=["inference", "bias"],
                     why="A voluntary-response sample is not random: those who opt in can differ systematically from the population.")
     return text(rng, f"A researcher wants to estimate the proportion of {pop} who {topic}. Which sampling method "
@@ -288,10 +288,10 @@ def si_design(rng, d):
         return text(rng, f"Researchers randomly assign 200 volunteers to use {t} or not, then compare the groups' "
                          f"{out}. What does random assignment make possible?",
                     f"Concluding that {t} caused any difference in {out} for these volunteers",
-                    [("Generalizing the result to every person in the country", "That would need a random sample of the country."),
-                     ("Guaranteeing that the two groups have identical results", "Random assignment balances groups; it does not fix the outcome."),
-                     ("Removing the need for a comparison group", "The comparison group is what the treatment is judged against."),
-                     ("Proving the result without collecting data", "Data are still required.")],
+                    [(f"Generalizing the result about {t} to every person in the country", "That would need a random sample of the country."),
+                     (f"Guaranteeing that the two groups end up with identical {out}", "Random assignment balances groups; it does not fix the outcome."),
+                     (f"Removing the need for a comparison group that does not use {t}", "The comparison group is what the treatment is judged against."),
+                     (f"Proving an effect on {out} without collecting any data", "Data are still required.")],
                     sub="study_design", tags=["inference", "experiment"],
                     why="Random assignment balances other factors across the groups, so a difference can be attributed to the treatment.")
     if d == "medium":
@@ -307,10 +307,10 @@ def si_design(rng, d):
     return text(rng, f"Researchers want to conclude that {t} causes a change in {out} among all students at a "
                      f"school. Which design supports that conclusion?",
                 "Randomly select students from the school, then randomly assign them to use it or not",
-                [("Ask students whether they use it and compare the two groups", "Self-chosen groups can differ in other ways."),
-                 ("Randomly select students and record who already uses it", "That supports generalizing, but not a causal claim."),
-                 ("Assign volunteers to groups by their own preference", "Neither the sample nor the assignment is random."),
-                 ("Compare this school's results with another school's", "The schools may differ in many ways.")],
+                [("Ask every student whether they already use it, then compare the users with the non-users", "Self-chosen groups can differ in other ways."),
+                 ("Randomly select students from the school, then record which of them already use it", "That supports generalizing, but not a causal claim."),
+                 ("Ask for volunteers from the school, then let each one choose a group to join", "Neither the sample nor the assignment is random."),
+                 ("Compare this school's results with those of a nearby school that does not use it", "The schools may differ in many ways.")],
                 sub="study_design", tags=["inference", "experiment"],
                 why="Random selection supports generalizing to the school; random assignment supports a causal conclusion.")
 

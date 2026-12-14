@@ -5,8 +5,29 @@ from .ap_core import table_of
 from .concept_gen import topic
 
 
+# Pairs of concepts too close to be offered against each other (one is a kind
+# of the other, or a situation showing one fairly shows both).
+OVERLAPS = {
+    "hug_thinking": "relative location ~ situation",
+    "hug_population": "Malthusian theory ~ carrying capacity",
+    "hug_migration": "forced migration ~ refugee, internally displaced person",
+    "hug_culture": "cultural landscape ~ sequent occupance",
+    "hug_language_religion": "lingua franca ~ pidgin",
+    "hug_political": "state ~ sovereignty, nation-state, multinational state; nation ~ stateless nation",
+    "hug_governance": "centrifugal force ~ balkanization, devolution",
+    "hug_agriculture": ("commercial agriculture ~ plantation agriculture, agribusiness, extensive agriculture, "
+                        "intensive agriculture; "
+                        "subsistence agriculture ~ shifting cultivation, intensive agriculture, extensive agriculture; "
+                        "intensive agriculture ~ von Thünen model"),
+    "hug_urban": "suburbanization ~ urban sprawl, edge city",
+    "hug_development": "dependency theory ~ world-systems theory, commodity dependence; sustainable development ~ ecotourism",
+    "hug_industry": "least-cost theory ~ bulk-reducing industry, bulk-gaining industry, agglomeration",
+}
+
+
 def _t(skill, title, intro, block):
-    return topic(skill, title, intro, block, prefix="hg_" + skill.split("_", 1)[1][:6], tags=["human_geography"])
+    return topic(skill, title, intro, block, prefix="hg_" + skill.split("_", 1)[1][:6], tags=["human_geography"],
+                 overlap=OVERLAPS.get(skill, ""))
 
 
 TOPICS = [

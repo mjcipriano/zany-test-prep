@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "probability_rules",
-    "prompt": "Events A and B are independent, with P(A) = 0.5 and P(B) = 0.45. What is P(A or B)?",
+    "prompt": "Events A and B are independent, with P(A) = 0.5 and P(B) = 0.35. What is P(A or B)?",
     "choices": [
       {
         "id": "A",
-        "text": "0.725",
+        "text": "0.675",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.95",
-        "rationale": "Independent events can both happen; subtract P(A and B)."
+        "text": "0.844",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "C",
-        "text": "0.775",
-        "rationale": "That is the probability that not both occur."
+        "text": "0.85",
+        "rationale": "Independent events can both happen; subtract P(A and B)."
       },
       {
         "id": "D",
-        "text": "0.225",
-        "rationale": "That is P(A and B)."
+        "text": "0.825",
+        "rationale": "That is the probability that not both occur."
       }
     ],
     "correct_choice": "A",
-    "explanation": "P(A and B) = (0.5)(0.45) = 0.225, so P(A or B) = 0.5 + 0.45 − 0.225 = 0.725.",
+    "explanation": "P(A and B) = (0.5)(0.35) = 0.175, so P(A or B) = 0.5 + 0.35 − 0.175 = 0.675.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -43,7 +43,7 @@
       "independence",
       "family:pr_rules"
     ],
-    "answer_verification": "0.725"
+    "answer_verification": "0.675"
   },
   {
     "question_id": "apstats-stat-stat-probability-hard-q02",
@@ -61,27 +61,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "No, because the two events can occur together",
-        "rationale": "That shows they are not mutually exclusive."
+        "text": "Yes, because the row totals are different",
+        "rationale": "Row totals do not decide independence."
       },
       {
         "id": "B",
-        "text": "No, because P(Defective | Morning shift) = 0.308 but P(Defective) = 0.419",
+        "text": "No, because P(Defective | Morning shift) = 0.48 but P(Defective) = 0.43",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Yes, because P(Defective | Morning shift) = 0.308 is less than 1",
-        "rationale": "Independence compares the conditional and unconditional probabilities."
+        "text": "No, because the two events can occur together",
+        "rationale": "That shows they are not mutually exclusive."
       },
       {
         "id": "D",
-        "text": "Yes, because the row totals are different",
-        "rationale": "Row totals do not decide independence."
+        "text": "Yes, because P(Defective | Morning shift) = 0.48 is less than 1",
+        "rationale": "Independence compares the conditional and unconditional probabilities."
       }
     ],
     "correct_choice": "B",
-    "explanation": "P(Defective | Morning shift) = 24/78 = 0.308; P(Defective) = 80/191 = 0.419. Events are independent only when these are equal.",
+    "explanation": "P(Defective | Morning shift) = 47/98 = 0.48; P(Defective) = 83/193 = 0.43. Events are independent only when these are equal.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -101,26 +101,26 @@
         "rows": [
           [
             "Morning shift",
-            "24",
-            "54",
-            "78"
+            "47",
+            "51",
+            "98"
           ],
           [
             "Night shift",
-            "56",
-            "57",
-            "113"
+            "36",
+            "59",
+            "95"
           ],
           [
             "Total",
-            "80",
-            "111",
-            "191"
+            "83",
+            "110",
+            "193"
           ]
         ]
       }
     },
-    "answer_verification": "No, because P(Defective | Morning shift) = 0.308 but P(Defective) = 0.419"
+    "answer_verification": "No, because P(Defective | Morning shift) = 0.48 but P(Defective) = 0.43"
   },
   {
     "question_id": "apstats-stat-stat-probability-hard-q03",
@@ -134,38 +134,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "multiplication_rule",
-    "prompt": "Each ticket wins a prize with probability 0.3, independently. If you buy 3 tickets, what is the probability that at least one wins?",
+    "prompt": "Each ticket wins a prize with probability 0.3, independently. If you buy 5 tickets, what is the probability that at least one wins?",
     "choices": [
       {
         "id": "A",
-        "text": "0.657",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0.9",
-        "rationale": "Adding overcounts the cases with more than one winner."
-      },
-      {
-        "id": "C",
-        "text": "0.027",
+        "text": "0.002",
         "rationale": "That is the probability that all win."
       },
       {
-        "id": "D",
-        "text": "0.343",
+        "id": "B",
+        "text": "0.168",
         "rationale": "That is the probability that none wins."
+      },
+      {
+        "id": "C",
+        "text": "1.5",
+        "rationale": "Adding overcounts the cases with more than one winner."
+      },
+      {
+        "id": "D",
+        "text": "0.832",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "1 − P(none) = 1 − (0.7)^3 = 0.657.",
+    "correct_choice": "D",
+    "explanation": "1 − P(none) = 1 − (0.7)^5 = 0.832.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "at_least_one",
       "family:pr_multiply"
     ],
-    "answer_verification": "0.657"
+    "answer_verification": "0.832"
   },
   {
     "question_id": "apstats-stat-stat-probability-hard-q04",
@@ -183,26 +183,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "0.95",
-        "rationale": "That is the probability that not both occur."
-      },
-      {
-        "id": "B",
-        "text": "0.4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "0.45",
         "rationale": "Independent events can both happen; subtract P(A and B)."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "0.05",
         "rationale": "That is P(A and B)."
+      },
+      {
+        "id": "C",
+        "text": "0.95",
+        "rationale": "That is the probability that not both occur."
+      },
+      {
+        "id": "D",
+        "text": "0.4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "D",
     "explanation": "P(A and B) = (0.2)(0.25) = 0.05, so P(A or B) = 0.2 + 0.25 − 0.05 = 0.4.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -225,31 +225,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "conditional_probability",
-    "prompt": "Are the events 'Treatment' and 'Improved' independent for these data?",
+    "prompt": "Are the events 'Morning shift' and 'Defective' independent for these data?",
     "choices": [
       {
         "id": "A",
-        "text": "Yes, because the row totals are different",
-        "rationale": "Row totals do not decide independence."
+        "text": "No, because P(Defective | Morning shift) = 0.414 but P(Defective) = 0.513",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "Yes, because P(Improved | Treatment) = 0.386 is less than 1",
-        "rationale": "Independence compares the conditional and unconditional probabilities."
-      },
-      {
-        "id": "C",
         "text": "No, because the two events can occur together",
         "rationale": "That shows they are not mutually exclusive."
       },
       {
+        "id": "C",
+        "text": "Yes, because P(Defective | Morning shift) = 0.414 is less than 1",
+        "rationale": "Independence compares the conditional and unconditional probabilities."
+      },
+      {
         "id": "D",
-        "text": "No, because P(Improved | Treatment) = 0.386 but P(Improved) = 0.306",
-        "rationale": "Correct."
+        "text": "Yes, because the row totals are different",
+        "rationale": "Row totals do not decide independence."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "P(Improved | Treatment) = 32/83 = 0.386; P(Improved) = 45/147 = 0.306. Events are independent only when these are equal.",
+    "correct_choice": "A",
+    "explanation": "P(Defective | Morning shift) = 41/99 = 0.414; P(Defective) = 78/152 = 0.513. Events are independent only when these are equal.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -262,33 +262,33 @@
         "caption": "Counts",
         "headers": [
           "",
-          "Improved",
-          "Did not improve",
+          "Defective",
+          "Not defective",
           "Total"
         ],
         "rows": [
           [
-            "Treatment",
-            "32",
-            "51",
-            "83"
+            "Morning shift",
+            "41",
+            "58",
+            "99"
           ],
           [
-            "Placebo",
-            "13",
-            "51",
-            "64"
+            "Night shift",
+            "37",
+            "16",
+            "53"
           ],
           [
             "Total",
-            "45",
-            "102",
-            "147"
+            "78",
+            "74",
+            "152"
           ]
         ]
       }
     },
-    "answer_verification": "No, because P(Improved | Treatment) = 0.386 but P(Improved) = 0.306"
+    "answer_verification": "No, because P(Defective | Morning shift) = 0.414 but P(Defective) = 0.513"
   },
   {
     "question_id": "apstats-stat-stat-probability-hard-q06",
@@ -302,38 +302,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "multiplication_rule",
-    "prompt": "Each ticket wins a prize with probability 0.25, independently. If you buy 3 tickets, what is the probability that at least one wins?",
+    "prompt": "Each ticket wins a prize with probability 0.1, independently. If you buy 5 tickets, what is the probability that at least one wins?",
     "choices": [
       {
         "id": "A",
-        "text": "0.016",
-        "rationale": "That is the probability that all win."
-      },
-      {
-        "id": "B",
-        "text": "0.422",
+        "text": "0.59",
         "rationale": "That is the probability that none wins."
       },
       {
+        "id": "B",
+        "text": "0",
+        "rationale": "That is the probability that all win."
+      },
+      {
         "id": "C",
-        "text": "0.75",
-        "rationale": "Adding overcounts the cases with more than one winner."
+        "text": "0.41",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.578",
-        "rationale": "Correct."
+        "text": "0.5",
+        "rationale": "Adding overcounts the cases with more than one winner."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "1 − P(none) = 1 − (0.75)^3 = 0.578.",
+    "correct_choice": "C",
+    "explanation": "1 − P(none) = 1 − (0.9)^5 = 0.41.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "at_least_one",
       "family:pr_multiply"
     ],
-    "answer_verification": "0.578"
+    "answer_verification": "0.41"
   },
   {
     "question_id": "apstats-stat-stat-probability-hard-q07",
@@ -347,31 +347,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "probability_rules",
-    "prompt": "Events A and B are independent, with P(A) = 0.4 and P(B) = 0.6. What is P(A or B)?",
+    "prompt": "Events A and B are independent, with P(A) = 0.3 and P(B) = 0.45. What is P(A or B)?",
     "choices": [
       {
         "id": "A",
-        "text": "0.76",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0.24",
-        "rationale": "That is P(A and B)."
-      },
-      {
-        "id": "C",
-        "text": "1",
+        "text": "0.75",
         "rationale": "Independent events can both happen; subtract P(A and B)."
       },
       {
+        "id": "B",
+        "text": "0.615",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.865",
+        "rationale": "That is the probability that not both occur."
+      },
+      {
         "id": "D",
-        "text": "1.52",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.135",
+        "rationale": "That is P(A and B)."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "P(A and B) = (0.4)(0.6) = 0.24, so P(A or B) = 0.4 + 0.6 − 0.24 = 0.76.",
+    "correct_choice": "B",
+    "explanation": "P(A and B) = (0.3)(0.45) = 0.135, so P(A or B) = 0.3 + 0.45 − 0.135 = 0.615.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -379,7 +379,7 @@
       "independence",
       "family:pr_rules"
     ],
-    "answer_verification": "0.76"
+    "answer_verification": "0.615"
   },
   {
     "question_id": "apstats-stat-stat-probability-hard-q08",
@@ -397,27 +397,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "Yes, because the row totals are different",
-        "rationale": "Row totals do not decide independence."
-      },
-      {
-        "id": "B",
-        "text": "Yes, because P(Bus | Juniors) = 0.326 is less than 1",
-        "rationale": "Independence compares the conditional and unconditional probabilities."
-      },
-      {
-        "id": "C",
         "text": "No, because the two events can occur together",
         "rationale": "That shows they are not mutually exclusive."
       },
       {
+        "id": "B",
+        "text": "Yes, because P(Bus | Juniors) = 0.63 is less than 1",
+        "rationale": "Independence compares the conditional and unconditional probabilities."
+      },
+      {
+        "id": "C",
+        "text": "Yes, because the row totals are different",
+        "rationale": "Row totals do not decide independence."
+      },
+      {
         "id": "D",
-        "text": "No, because P(Bus | Juniors) = 0.326 but P(Bus) = 0.343",
+        "text": "No, because P(Bus | Juniors) = 0.63 but P(Bus) = 0.507",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "P(Bus | Juniors) = 15/46 = 0.326; P(Bus) = 37/108 = 0.343. Events are independent only when these are equal.",
+    "explanation": "P(Bus | Juniors) = 51/81 = 0.63; P(Bus) = 70/138 = 0.507. Events are independent only when these are equal.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -437,26 +437,26 @@
         "rows": [
           [
             "Juniors",
-            "15",
-            "31",
-            "46"
+            "51",
+            "30",
+            "81"
           ],
           [
             "Seniors",
-            "22",
-            "40",
-            "62"
+            "19",
+            "38",
+            "57"
           ],
           [
             "Total",
-            "37",
-            "71",
-            "108"
+            "70",
+            "68",
+            "138"
           ]
         ]
       }
     },
-    "answer_verification": "No, because P(Bus | Juniors) = 0.326 but P(Bus) = 0.343"
+    "answer_verification": "No, because P(Bus | Juniors) = 0.63 but P(Bus) = 0.507"
   },
   {
     "question_id": "apstats-stat-stat-probability-hard-q09",
@@ -479,21 +479,21 @@
       },
       {
         "id": "B",
+        "text": "0.008",
+        "rationale": "That is the probability that all win."
+      },
+      {
+        "id": "C",
         "text": "0.488",
         "rationale": "Correct."
       },
       {
-        "id": "C",
+        "id": "D",
         "text": "0.6",
         "rationale": "Adding overcounts the cases with more than one winner."
-      },
-      {
-        "id": "D",
-        "text": "0.008",
-        "rationale": "That is the probability that all win."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "C",
     "explanation": "1 − P(none) = 1 − (0.8)^3 = 0.488.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -519,8 +519,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "0.93",
-        "rationale": "That is the probability that not both occur."
+        "text": "0.96",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "B",
@@ -529,13 +529,13 @@
       },
       {
         "id": "C",
-        "text": "0.55",
-        "rationale": "Independent events can both happen; subtract P(A and B)."
+        "text": "0.93",
+        "rationale": "That is the probability that not both occur."
       },
       {
         "id": "D",
-        "text": "0.07",
-        "rationale": "That is P(A and B)."
+        "text": "0.55",
+        "rationale": "Independent events can both happen; subtract P(A and B)."
       }
     ],
     "correct_choice": "B",
@@ -565,27 +565,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "Yes, because the row totals are different",
-        "rationale": "Row totals do not decide independence."
-      },
-      {
-        "id": "B",
         "text": "No, because the two events can occur together",
         "rationale": "That shows they are not mutually exclusive."
       },
       {
+        "id": "B",
+        "text": "Yes, because the row totals are different",
+        "rationale": "Row totals do not decide independence."
+      },
+      {
         "id": "C",
-        "text": "No, because P(Bus | Juniors) = 0.273 but P(Bus) = 0.402",
+        "text": "No, because P(Bus | Juniors) = 0.443 but P(Bus) = 0.489",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Yes, because P(Bus | Juniors) = 0.273 is less than 1",
+        "text": "Yes, because P(Bus | Juniors) = 0.443 is less than 1",
         "rationale": "Independence compares the conditional and unconditional probabilities."
       }
     ],
     "correct_choice": "C",
-    "explanation": "P(Bus | Juniors) = 21/77 = 0.273; P(Bus) = 51/127 = 0.402. Events are independent only when these are equal.",
+    "explanation": "P(Bus | Juniors) = 39/88 = 0.443; P(Bus) = 68/139 = 0.489. Events are independent only when these are equal.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -605,26 +605,26 @@
         "rows": [
           [
             "Juniors",
-            "21",
-            "56",
-            "77"
+            "39",
+            "49",
+            "88"
           ],
           [
             "Seniors",
-            "30",
-            "20",
-            "50"
+            "29",
+            "22",
+            "51"
           ],
           [
             "Total",
-            "51",
-            "76",
-            "127"
+            "68",
+            "71",
+            "139"
           ]
         ]
       }
     },
-    "answer_verification": "No, because P(Bus | Juniors) = 0.273 but P(Bus) = 0.402"
+    "answer_verification": "No, because P(Bus | Juniors) = 0.443 but P(Bus) = 0.489"
   },
   {
     "question_id": "apstats-stat-stat-probability-hard-q12",
@@ -638,37 +638,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "multiplication_rule",
-    "prompt": "Each ticket wins a prize with probability 0.3, independently. If you buy 5 tickets, what is the probability that at least one wins?",
+    "prompt": "Each ticket wins a prize with probability 0.25, independently. If you buy 4 tickets, what is the probability that at least one wins?",
     "choices": [
       {
         "id": "A",
-        "text": "0.832",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1.5",
+        "text": "1",
         "rationale": "Adding overcounts the cases with more than one winner."
       },
       {
+        "id": "B",
+        "text": "0.684",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "0.002",
+        "text": "0.004",
         "rationale": "That is the probability that all win."
       },
       {
         "id": "D",
-        "text": "0.168",
+        "text": "0.316",
         "rationale": "That is the probability that none wins."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "1 − P(none) = 1 − (0.7)^5 = 0.832.",
+    "correct_choice": "B",
+    "explanation": "1 − P(none) = 1 − (0.75)^4 = 0.684.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "at_least_one",
       "family:pr_multiply"
     ],
-    "answer_verification": "0.832"
+    "answer_verification": "0.684"
   }
 ]

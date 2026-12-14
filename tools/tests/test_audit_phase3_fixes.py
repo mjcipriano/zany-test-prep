@@ -445,5 +445,9 @@ class Round2Test(unittest.TestCase):
     def test_collective_items_mark_the_group_as_one_unit(self):
         for diff in ("easy", "medium", "hard"):
             for q in sample(rw_extra.pa_collective, diff):
+                if keyed(q) == "their":      # the plural contrast case ("The jurors ... their verdict")
+                    self.assertRegex(q["prompt"], r"^The (jurors|trustees|players|musicians|editors|judges|"
+                                                  r"directors|senators)\b", q["prompt"])
+                    continue
                 self.assertRegex(q["prompt"], r"as a whole|single body|one group|one voice", q["prompt"])
                 self.assertNotRegex(q["prompt"], r"\b(cast|crew|faculty)\b", q["prompt"])
