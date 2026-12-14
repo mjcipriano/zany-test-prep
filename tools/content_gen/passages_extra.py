@@ -19,7 +19,7 @@ PASSAGES2 = [
     {
         "id": 'coral_clock', "title": 'The Coral That Keeps Time',
         "text": (
-            "A coral skeleton grows in fine bands, much like the rings of a tree. In bright, warm months the coral lays down thick layers; in cooler, dimmer months the layers thin. By slicing a coral and counting these bands, researchers can read a record of past seasons stretching back centuries. Even better, the chemistry trapped in each band hints at the water's temperature when it formed. So a single old coral can serve as a kind of diary, written not in words but in stone, recording conditions long before anyone thought to measure them. The challenge is learning to read a language no one designed to be read."),
+            "A coral skeleton grows in fine bands, much like the rings of a tree. In bright, warm months the coral lays down thick layers; in cooler, dimmer months the layers thin. By slicing a coral and counting these bands, researchers can read a record of past seasons stretching back centuries. Even better, the chemistry trapped in each band hints at the water's temperature when it formed. So a single old coral can serve as a kind of diary, recording conditions long before anyone thought to measure them. The challenge is learning to read a language no one designed to be read."),
         'main_idea': (
             'Which choice best states the main idea of the passage?',
             ['Coral bands preserve a long, readable record of past ocean conditions.',
@@ -149,7 +149,7 @@ PASSAGES2 = [
     {
         "id": 'lichen_pioneer', "title": 'First on the Rock',
         "text": (
-            'When a bare rock is left exposed, the first life to arrive is often a lichen, a strange partnership of fungus and alga living as one. The fungus grips the stone and gathers moisture; the alga, sheltered inside, makes food from sunlight. Together they need no soil at all. As a lichen grows, it slowly releases acids that crack the rock surface, and its dead tissue mixes with grit to form the first thin crumbs of soil. Years later, mosses and small plants can take root in that beginning. The lichen will likely be crowded out by the very community it made possible, an unsung founder of the green world that follows.'),
+            'When a bare rock is left exposed, the first life to arrive is often a lichen, a strange partnership of fungus and alga living as one. The fungus grips the stone and gathers moisture; the alga, sheltered inside, makes food from sunlight. Together they need no soil at all. As a lichen grows, it slowly releases acids that crack the rock surface, and its dead tissue mixes with grit to form the first thin crumbs of soil. Years later, mosses and small plants can take root in that beginning. The lichen will likely be crowded out by the very community it made possible.'),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ['Lichens prepare bare rock for later plants by helping form the first soil.',
@@ -214,7 +214,7 @@ PASSAGES2 = [
     {
         "id": 'spice_route', "title": 'The Price of Pepper',
         "text": (
-            'There was a time when a handful of black pepper could rival a handful of silver. The spice grew only in distant lands, and by the time it reached a European market it had passed through many hands, each adding a markup. Merchants guarded their routes jealously and spread tall tales about how spices were harvested, partly to discourage rivals. The high prices drove sailors to seek their own sea paths to the source, voyages that redrew the map of the world. In the end, the very abundance those voyages produced made spices ordinary, and the fortunes built on rarity quietly dissolved.'),
+            'There was a time when a handful of black pepper could rival a handful of silver. The spice grew only in distant lands, and by the time it reached a European market it had passed through many hands, each adding a markup. Merchants guarded their routes jealously and spread tall tales about how spices were harvested, partly to discourage rivals. The high prices drove sailors to seek their own sea paths to the source, voyages that redrew the map of the world. In the end, the very abundance those voyages produced made spices ordinary, and the fortunes built on rarity dissolved.'),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ['Black pepper has always been a cheap and easily available kitchen ingredient.',
@@ -409,7 +409,7 @@ PASSAGES2 = [
     {
         "id": 'salt_marsh', "title": 'The Quiet Buffer',
         "text": (
-            'Where the land meets the sea, a salt marsh can look like wasteland: flat, muddy, and crossed by winding channels. Yet this drab landscape does remarkable work. Its dense grasses slow incoming waves, blunting the force of storms before they reach homes inland. The same grasses trap sediment, letting the marsh build itself upward as the sea slowly rises. Beneath the mud, roots store carbon that might otherwise warm the air. For years, marshes were drained and filled without much thought. Only later did people recognize that the unglamorous marsh had been protecting them all along, asking nothing in return.'),
+            'Where the land meets the sea, a salt marsh can look like wasteland: flat, muddy, and crossed by winding channels. Yet this drab landscape does remarkable work. Its dense grasses slow incoming waves, blunting the force of storms before they reach homes inland. The same grasses trap sediment, letting the marsh build itself upward as the sea slowly rises. Beneath the mud, roots store carbon that might otherwise warm the air. For years, marshes were drained and filled without much thought. Only later did people recognize that the unglamorous marsh had been protecting them all along.'),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ['Salt marshes are beautiful landscapes that people have always admired for their scenery.',
@@ -604,7 +604,7 @@ PASSAGES2 = [
     {
         "id": 'ice_core', "title": 'Bubbles of Old Air',
         "text": (
-            "Each winter's snowfall on a polar ice sheet does not entirely melt; it packs down, traps tiny pockets of air, and slowly turns to ice. Layer settles on layer, year after year, so that drilling deep into the ice is a way of drilling back through time. Trapped in those bubbles is a sample of the very atmosphere that existed when the snow fell, including the gases it carried. By analyzing cores pulled from kilometers down, researchers can compare today's air with the air of tens of thousands of years ago. The ice keeps no diary of dates, yet its layers, counted carefully, let scientists assign an age to each whisper of ancient air."),
+            "Each winter's snowfall on a polar ice sheet does not entirely melt; it packs down, traps tiny pockets of air, and slowly turns to ice. Layer settles on layer, year after year, so that drilling deep into the ice is a way of drilling back through time. Trapped in those bubbles is a sample of the very atmosphere that existed when the snow fell, including the gases it carried. By analyzing cores pulled from kilometers down, researchers can compare today's air with the air of tens of thousands of years ago. The ice keeps no diary of dates, yet its layers, counted carefully, let scientists assign an age to each sample of ancient air."),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ["Polar snow melts completely each summer before the next winter's snowfall.",

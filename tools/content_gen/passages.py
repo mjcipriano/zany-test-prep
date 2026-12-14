@@ -516,7 +516,7 @@ PASSAGES = [
             "change drew new riders, and by the 1890s the bicycle had become a craze. It "
             "offered something rare for the time: cheap, independent travel that needed no "
             "horse and no rails. For many people, especially those long denied easy "
-            "movement, the machine quietly widened the boundaries of daily life."),
+            "movement, the machine widened the boundaries of daily life."),
         "main_idea": (
             "Which choice best states the central idea of the passage?",
             ["The bicycle evolved through gradual improvements into a popular means of free travel.",
@@ -725,7 +725,7 @@ PASSAGES = [
             "liters on a good day, enough to supplement a village's supply. The method is "
             "not a cure-all: it works only where fog is frequent and winds are steady, and "
             "the nets need upkeep. Yet in the right place, it turns a passing cloud into a "
-            "dependable resource, using little more than gravity and patience."),
+            "dependable resource, using little more than gravity and a mesh net."),
         "main_idea": (
             "Which choice best states the central idea of the passage?",
             ["Fog nets can supply useful drinking water in suitable coastal areas, within real limits.",
