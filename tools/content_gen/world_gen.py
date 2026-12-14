@@ -522,6 +522,146 @@ SOURCES = dict([
           "Opening to trade and investment made China the leading manufacturer.")),
 ])
 
+# A second set: one passage for the second topic of each unit that has two.
+SOURCES.update(dict([
+    _src("wh_belief",
+         "Rulers of the sixteenth and seventeenth centuries rarely treated religion as a private matter. A shared "
+         "faith was a claim to legitimacy, and a rival faith inside the borders looked like a rival loyalty. The "
+         "Safavid shahs imposed Shia Islam partly to mark their subjects off from the Sunni Ottomans next door; "
+         "German princes chose Lutheranism or Catholicism for their territories and expected their subjects to "
+         "follow. Akbar's tolerance in Mughal India was the exception, and it too was a strategy: an emperor ruling "
+         "a Hindu majority could not afford to govern as the head of one community.",
+         ("What is the main argument of the passage?", "Rulers of the period used religion as a tool for strengthening their rule",
+          [("Rulers of the period kept religion out of government", "The passage says they rarely treated it as private."),
+           ("Religious tolerance was the normal policy of the period", "Akbar's tolerance is called the exception."),
+           ("The Ottomans and Safavids shared a single faith", "The passage contrasts Sunni Ottomans with Shia Safavids.")],
+          "Faith is described as a claim to legitimacy, and even tolerance is called a strategy."),
+         ("The choices of the German princes described in the passage followed which development?", "The Protestant Reformation",
+          [("The Council of Trent", "That was the Catholic Church's response, not the cause of the division."),
+           ("The Battle of Chaldiran", "That was fought between the Ottomans and the Safavids."),
+           ("The rise of Sikhism", "That took place in the Punjab.")],
+          "Luther's challenge split Western Christianity and left princes to choose a church for their lands."),
+         ("Which evidence best supports the author's claim about Akbar?", "He ended the tax on non-Muslims and appointed Hindus to high office",
+          [("He built the Taj Mahal as a tomb for his wife", "That was Shah Jahan, and it does not concern policy toward Hindus."),
+           ("He defeated the Safavids with firearms at Chaldiran", "That was an Ottoman victory."),
+           ("He required his subjects to convert to Islam", "That would contradict the tolerance the passage describes.")],
+          "Removing the tax and sharing office were practical ways to govern a Hindu majority.")),
+    _src("wh_colonial",
+         "Sugar made the Atlantic slave trade what it became. Cane had to be cut and crushed within hours, in "
+         "tropical heat, on a schedule no free worker would accept, and planters in Brazil and the Caribbean found "
+         "that it paid to work enslaved people to death and buy more. Of the roughly twelve million Africans carried "
+         "across the ocean, the large majority went to sugar colonies, not to North America. The profits financed "
+         "ships, insurers and banks in Europe, which is why arguments about ending the trade, when they came, were "
+         "arguments about the whole Atlantic economy and not only about cruelty.",
+         ("According to the passage, why did the Atlantic slave trade grow so large?", "Sugar planting depended on a constant supply of forced labor",
+          [("European states wanted to settle Africa", "The passage is about labor for American plantations."),
+           ("Free workers competed for plantation jobs", "The passage says no free worker would accept the schedule."),
+           ("North America received most enslaved Africans", "The passage says the large majority went to sugar colonies.")],
+          "The author ties the scale of the trade to the labor demands of sugar."),
+         ("The policy under which European states promoted such colonies to enrich themselves is called", "mercantilism",
+          [("the casta system", "That ranked people in Spanish colonies by ancestry."),
+           ("the encomienda system", "That granted Spanish settlers the labor of Native communities."),
+           ("feudalism", "That bound lords and vassals in medieval Europe.")],
+          "Mercantilist governments sought wealth through colonies and controlled trade."),
+         ("Which evidence would best support the author's claim about where enslaved Africans were taken?",
+          "Shipping records showing that Brazil and the Caribbean received most of those carried across the Atlantic",
+          [("Accounts of Maroon communities formed in remote areas", "Those show resistance, not destinations."),
+           ("Ledgers of the Dutch East India Company's trade in Asian spices", "Those concern a different ocean and trade."),
+           ("Reports of silver output from the mines at Potosí", "Those concern Spanish mining in the Andes.")],
+          "Destination records are direct evidence for a claim about destinations.")),
+    _src("wh_industrial",
+         "Britain industrialized first, and for a long time historians explained this by British inventiveness. The "
+         "explanation runs into trouble when one notices that China had coal, skilled artisans and busy markets as "
+         "well. A more convincing account looks at prices. British wages were high and British coal was cheap and "
+         "close to the surface, so a machine that replaced workers by burning fuel paid for itself there and almost "
+         "nowhere else. Once the machines existed and improved, they made sense in other countries too, which is how "
+         "governments in Japan, Egypt and Russia came to import a revolution that began as a response to local costs.",
+         ("What is the main argument of the passage?", "Industrialization began in Britain because machines were unusually profitable there",
+          [("Britain industrialized because its people were more inventive", "The author calls that explanation troubled."),
+           ("China lacked the coal needed to industrialize", "The passage says China had coal."),
+           ("Industrialization never spread beyond Britain", "The last sentence describes its spread.")],
+          "High wages and cheap coal made labor-saving machines pay in Britain."),
+         ("Which is an example of a government importing industrialization, as the last sentence describes?", "The Meiji Restoration",
+          [("The publication of The Communist Manifesto", "That was a call to workers, not a government program."),
+           ("The growth of labor unions", "Unions were organized by workers."),
+           ("The Taiping Rebellion", "That was an uprising against the Qing dynasty.")],
+          "Japan's new government deliberately built railways, factories and shipyards on Western models."),
+         ("Which evidence best supports the author's explanation?", "Early steam engines spread fastest in the British districts where coal was cheapest",
+          [("Britain produced many talented inventors", "That supports the explanation the author questions."),
+           ("China printed paper money centuries earlier", "That does not bear on wages or fuel costs."),
+           ("British factory workers later formed unions", "That is a result of industrialization, not a cause.")],
+          "If cost drove adoption, machines should appear first where fuel was cheapest.")),
+    _src("wh_responses",
+         "The millions who left India and China in the nineteenth century are often left out of the story of global "
+         "migration, which tends to be told as a European one. They went to cut sugar in Mauritius, Fiji and the "
+         "Caribbean, to lay track in the American West and East Africa, to mine tin in Malaya. Most signed contracts "
+         "of indenture, a few years of labor for passage and a wage, and many never earned the passage home. Where "
+         "they settled, they built temples, shops and newspapers of their own. Governments in the places they "
+         "arrived answered with laws, of which the Chinese Exclusion Act and the White Australia policy are only the "
+         "best known.",
+         ("What is the main point of the passage?", "Asian laborers were a large part of nineteenth-century migration and met legal barriers",
+          [("Only Europeans migrated in large numbers in this period", "The author says that version leaves people out."),
+           ("Indentured workers usually returned home wealthy", "The passage says many never earned the passage home."),
+           ("Receiving governments welcomed Asian migrants", "The passage ends with laws passed against them.")],
+          "The author restores Indian and Chinese migrants to the story and notes the response to them."),
+         ("The neighborhoods with 'temples, shops and newspapers of their own' are examples of", "ethnic enclaves",
+          [("Maroon communities", "Those were settlements of people who had escaped slavery."),
+           ("spheres of influence", "Those were zones of foreign commercial privilege, as in China."),
+           ("settler colonies", "Those were territories taken over by colonists from an imperial power.")],
+          "Migrants who settle together and keep their institutions form ethnic enclaves."),
+         ("Which evidence best supports the claim that governments 'answered with laws'?", "The United States barred Chinese laborers from immigrating in 1882",
+          [("Indian workers signed contracts of indenture", "That describes the terms of migration."),
+           ("Chinese workers helped build railroads", "That describes the migrants' work."),
+           ("Migrants sent money home to their families", "That concerns the migrants, not the governments.")],
+          "An exclusion law is a direct example of a legal response.")),
+    _src("wh_wwii",
+         "The dictatorships of the 1930s are sometimes described as a return to older tyranny. They were closer to "
+         "the opposite. Fascist Italy, Nazi Germany and the Soviet Union under Stalin all depended on tools that had "
+         "barely existed a generation before: radio and film that reached every village, a single mass party, "
+         "schools and youth leagues run by the state, and police who kept files on ordinary people. An "
+         "eighteenth-century king wanted obedience and taxes. These governments wanted enthusiasm, and they had the "
+         "means to demand it, which is the sense of the word totalitarian.",
+         ("What is the main claim of the passage?", "The dictatorships of the 1930s used modern methods to control whole societies",
+          [("The dictatorships of the 1930s copied eighteenth-century kings", "The author says they were closer to the opposite."),
+           ("The dictatorships of the 1930s avoided mass media", "Radio and film are named as their tools."),
+           ("The dictatorships of the 1930s asked only for taxes", "That is what the author says kings wanted.")],
+          "New tools let these states demand participation, not just obedience."),
+         ("Which was an example of one of these governments directing its whole economy?", "The Soviet Five-Year Plans",
+          [("The Treaty of Versailles", "That was the peace settlement of 1919."),
+           ("The mandate system", "That placed former Ottoman and German lands under British and French control."),
+           ("The Marshall Plan", "That was postwar American aid to Western Europe.")],
+          "Stalin's plans set production targets for the entire Soviet economy."),
+         ("Which evidence best supports the author's contrast between these governments and earlier monarchies?",
+          "Mass rallies and youth organizations that citizens were expected to join",
+          [("Kings who claimed to rule by divine right", "That describes the earlier monarchies only."),
+           ("Armies paid for by taxes on peasants", "Both kinds of state taxed and kept armies."),
+           ("Borders fixed by treaties among great powers", "That does not distinguish the two kinds of rule.")],
+          "Required participation shows a demand for enthusiasm, which is the author's distinction.")),
+    _src("wh_decolonization",
+         "Independence came to most of Asia and Africa within about twenty years of 1945, and it is tempting to "
+         "treat that as one event. The routes differed a great deal. Britain left India after negotiation, though "
+         "the partition that accompanied its departure killed hundreds of thousands. Ghana's independence was won "
+         "largely by strikes, boycotts and elections. Where a colony held many European settlers, as Algeria and "
+         "Kenya did, the colonial power fought, and the wars were long and brutal. What the new states shared "
+         "afterward was a problem: borders drawn by empires, enclosing peoples who had not chosen one another.",
+         ("What is the main argument of the passage?", "Colonies reached independence by different paths but faced a common problem afterward",
+          [("Every colony won independence through a long war", "India and Ghana are given as other paths."),
+           ("Decolonization was complete before 1945", "The passage dates it to the twenty years after 1945."),
+           ("The new states redrew their borders to match their peoples", "The passage says they inherited imperial borders.")],
+          "The author stresses varied routes and a shared inheritance of colonial borders."),
+         ("The leader most closely associated with the path the passage describes for Ghana was", "Kwame Nkrumah",
+          [("Ho Chi Minh", "He led the Vietnamese struggle against France."),
+           ("Jomo Kenyatta", "He was the leader of independent Kenya."),
+           ("Gamal Abdel Nasser", "He was the leader of Egypt during the Suez Crisis.")],
+          "Nkrumah organized the strikes and won the elections that led to independence in 1957."),
+         ("Which evidence best supports the author's claim about colonies with many European settlers?",
+          "France fought for eight years before leaving Algeria",
+          [("India and Pakistan became independent in 1947", "India is the passage's example of negotiation."),
+           ("Ghana became independent under an elected government", "Ghana is the example of a largely peaceful path."),
+           ("Many new states joined the Non-Aligned Movement", "That concerns foreign policy after independence.")],
+          "Algeria had a large settler population, and France fought from 1954 to 1962 to keep it.")),
+]))
+
 FAMILIES = {}
 for _skill in TOPICS:
     _fns = _make(_skill) + ([SOURCES[_skill]] if _skill in SOURCES else [])
