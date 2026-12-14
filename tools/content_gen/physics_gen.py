@@ -41,6 +41,22 @@ def q(rng, prompt, val, unit, wrong, **kw):
     spare = [(val * k, "Recheck each factor in the calculation.") for k in (2, 0.5, 4, 0.25, 10, 0.1, 3)]
     if not val:
         spare = [(k, "Recheck each factor in the calculation.") for k in (1, 2, 5, 10)]
+    # Answers are chosen to come out round, and a wrong formula usually does not,
+    # so "pick the tidy number" would work too often. When every wrong answer
+    # that would be shown is longer than the right one, usually trade the
+    # longest for a slipped-factor value that is just as tidy.
+    f = _u(unit)
+    shown = []
+    for v, why in wrong:
+        if f(v) != f(val) and f(v) not in {f(x) for x, _ in shown}:
+            shown.append((v, why))
+    shown = shown[:3]
+    if len(shown) == 3 and all(len(f(v)) > len(f(val)) for v, _ in shown) and rng.random() < 0.7:
+        tidy = [s for s in spare if len(f(s[0])) <= len(f(val)) and f(s[0]) != f(val)
+                and f(s[0]) not in {f(v) for v, _ in shown}]
+        if tidy:
+            longest = max(shown, key=lambda t: len(f(t[0])))
+            wrong = [t for t in shown if t is not longest] + [tidy[0]] + [longest]
     return num(rng, prompt, val, list(wrong) + spare, fmt=_u(unit), **kw)
 
 
