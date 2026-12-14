@@ -165,7 +165,15 @@ PASSAGES2 = [
     {
         "id": 'lichen_pioneer', "title": 'First on the Rock',
         "text": (
-            'When a bare rock is left exposed, the first life to arrive is often a lichen, a strange partnership of fungus and alga living as one. The fungus grips the stone and gathers moisture; the alga, sheltered inside, makes food from sunlight. Together they need no soil at all. As a lichen grows, it slowly releases acids that crack the rock surface, and its dead tissue mixes with grit to form the first thin crumbs of soil. Years later, mosses and small plants can take root in that beginning. The lichen will likely be crowded out by the very community it made possible.'),
+            "When a rock face is left bare, by a landslide or a retreating glacier, the first living thing to "
+            "settle on it is often a lichen. A lichen is not one organism but two, a fungus and an alga "
+            "living as a single body. The fungus grips the stone and gathers what moisture there is; the "
+            "alga, sheltered inside, makes food from sunlight. Together they need no soil at all, which is "
+            "the whole of their advantage. They grow slowly, some kinds less than a millimeter a year. As a "
+            "lichen grows it releases weak acids that crack the rock surface, and when parts of it die, the "
+            "dead tissue mixes with grit to form the first thin crumbs of soil. Years later, mosses and then "
+            "small plants can take root in that beginning. They do not return the favor. Taller plants shade "
+            "the rock, and the lichen will likely be crowded out by the very community it made possible."),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ['Lichens prepare bare rock for later plants by helping form the first soil.',
@@ -230,7 +238,15 @@ PASSAGES2 = [
     {
         "id": 'spice_route', "title": 'The Price of Pepper',
         "text": (
-            'There was a time when a handful of black pepper could rival a handful of silver. The spice grew only in distant lands, and by the time it reached a European market it had passed through many hands, each adding a markup. Merchants guarded their routes jealously and spread tall tales about how spices were harvested, partly to discourage rivals. The high prices drove sailors to seek their own sea paths to the source, voyages that redrew the map of the world. In the end, the very abundance those voyages produced made spices ordinary, and the fortunes built on rarity dissolved.'),
+            "There was a time when a handful of black pepper could rival a handful of silver. Pepper grew "
+            "only in distant lands, chiefly on the southwest coast of India, and by the time it reached a "
+            "European market it had passed through many hands, Indian, Arab, and Venetian, each adding a "
+            "markup. Merchants guarded their routes jealously and spread tall tales about how spices were "
+            "harvested, partly to discourage rivals; cinnamon, buyers were told, had to be stolen from the "
+            "nests of enormous birds. The high prices drove sailors to seek their own sea paths to the "
+            "source, and those voyages, around Africa and across the Atlantic, redrew the map of the world. "
+            "They also undid the trade that had inspired them. Once ships could carry pepper home by the ton, "
+            "it stopped being rare, and the fortunes that had been built on its rarity dissolved."),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ['Black pepper has always been a cheap and easily available kitchen ingredient.',
@@ -295,7 +311,15 @@ PASSAGES2 = [
     {
         "id": 'echo_bat', "title": 'Seeing With Sound',
         "text": (
-            "A bat hunting in pitch darkness does not bump into things. It calls out, often at pitches too high for humans to hear, and listens for the echoes that bounce back. From the delay between call and echo, the bat judges how far away an object is; from subtle shifts in the returning sound, it can tell whether the object is moving toward it or away. A moth's fluttering wing returns a different echo than a still leaf. So precise is this sense that some bats can snatch an insect from the air in total darkness. The world the bat perceives is built entirely of sound, a picture painted with echoes."),
+            "A bat hunting in pitch darkness does not bump into things. It calls out, usually at pitches too "
+            "high for humans to hear, and listens for the echoes that bounce back. From the delay between "
+            "call and echo, the bat judges how far away an object is; from subtle shifts in the pitch of the "
+            "returning sound, it can tell whether the object is moving toward it or away. Texture comes "
+            "through as well. A moth's fluttering wing returns a different echo than a still leaf. As a bat "
+            "closes on its prey it calls faster and faster, up to two hundred times a second, so that its "
+            "information is never more than a few milliseconds old, and with it some bats can snatch an "
+            "insect from the air in total darkness. Some moths, for their part, have ears tuned to exactly "
+            "those frequencies, and drop out of the sky when they hear a bat coming."),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ['Bats produce sounds that humans can easily hear during the night.',
@@ -349,7 +373,7 @@ PASSAGES2 = [
             ['the statement that subtle shifts in the returning sound reveal motion toward or away',
               'the statement that bats call at pitches too high for humans to hear',
               'the statement that the bat judges distance from the delay of the echo',
-              'the statement that the world the bat perceives is built entirely of sound, a picture painted with echoes'],
+              'the statement that a bat closing on its prey calls up to two hundred times a second'],
             0,
             ['Correct. Shifts in the returning sound directly indicate motion.',
               'The pitch of the call does not address motion sensing.',
@@ -360,7 +384,17 @@ PASSAGES2 = [
     {
         "id": 'ledger_zero', "title": 'The Number That Was Nothing',
         "text": (
-            'For much of history, there was no symbol for nothing. People counted sheep and coins easily enough, but the idea of writing down an empty amount seemed pointless, even unsettling. The breakthrough came when mathematicians treated zero not as the absence of a number but as a number in its own right, one that could be added, subtracted, and used to hold a place in larger figures. With zero, the difference between 5 and 50 could be written clearly, and long calculations grew far simpler. A concept that once felt like a riddle became the quiet hinge on which much of modern mathematics turns.'),
+            "For much of history there was no symbol for nothing. People counted sheep and coins easily "
+            "enough, but the idea of writing down an empty amount seemed pointless, even unsettling; the "
+            "Greeks, who were excellent at geometry, argued about whether nothing could be something. "
+            "Babylonian scribes left a gap, and later a pair of wedges, to show an empty column, but that was "
+            "punctuation, not a number. The breakthrough came in India, where by the seventh century "
+            "mathematicians were treating zero as a number in its own right, one that could be added, "
+            "subtracted, and used to hold a place in larger figures. With zero, the difference between 5 and "
+            "50 could be written clearly, and long calculations grew far simpler. The idea reached Europe by "
+            "way of Arabic scholars, and met resistance there from merchants who trusted Roman numerals. A "
+            "concept that once felt like a riddle is now the hinge on which our whole way of writing numbers "
+            "turns."),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ['Mathematicians decided that zero should be removed entirely from written calculations.',
@@ -425,7 +459,16 @@ PASSAGES2 = [
     {
         "id": 'salt_marsh', "title": 'The Quiet Buffer',
         "text": (
-            'Where the land meets the sea, a salt marsh can look like wasteland: flat, muddy, and crossed by winding channels. Yet this drab landscape does remarkable work. Its dense grasses slow incoming waves, blunting the force of storms before they reach homes inland. The same grasses trap sediment, letting the marsh build itself upward as the sea slowly rises. Beneath the mud, roots store carbon that might otherwise warm the air. For years, marshes were drained and filled without much thought. Only later did people recognize that the unglamorous marsh had been protecting them all along.'),
+            "Where the land meets the sea, a salt marsh can look like wasteland: flat, muddy, cut by winding "
+            "channels, and smelling of sulfur at low tide. For a long time that is how it was treated. "
+            "Marshes were drained for pasture and filled for ports and housing without much thought; around "
+            "San Francisco Bay, most of the original tidal marsh is gone. What was lost turned out to be "
+            "useful. Dense marsh grasses slow incoming waves, blunting the force of storms before they reach "
+            "homes inland. The same grasses trap sediment, letting the marsh build itself upward as the sea "
+            "slowly rises. Beneath the mud, roots store carbon that might otherwise warm the air. After "
+            "Hurricane Sandy struck the northeastern United States in 2012, researchers estimated that "
+            "coastal wetlands had prevented hundreds of millions of dollars in flood damage, a figure that "
+            "surprised people who had thought of them as empty land."),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ['Salt marshes are beautiful landscapes that people have always admired for their scenery.',
@@ -490,7 +533,15 @@ PASSAGES2 = [
     {
         "id": 'letter_home', "title": 'The Unsent Letter',
         "text": (
-            'Tomas wrote the letter three times before he stopped trying to send it. In the first version he was cheerful, listing the small triumphs of his new city as if homesickness were a thing he had outgrown. In the second he was honest, and the page filled with everything he missed until it embarrassed him. The third version said almost nothing at all. He kept that one folded in a drawer. Months later he found it again and realized the words he could not send had still done their work: writing them had let him admit, if only to himself, how far from home he truly felt.'),
+            "Tomas wrote the letter three times before he stopped trying to send it. In the first version he "
+            "was cheerful. He listed the small triumphs of his new city, the bus route he had figured out, "
+            "the bakery where they knew his order, as if homesickness were a thing he had outgrown. In the "
+            "second he was honest, and the page filled with everything he missed, down to the sound of the "
+            "gate at his mother's house, until it embarrassed him. The third version said almost nothing at "
+            "all: the weather, a question about his sister's exams. He kept that one, folded in a drawer with "
+            "his spare keys. Months later, looking for the keys, he found it and read it standing up. It was "
+            "the second version he remembered, though he had thrown that one away. Writing it, he thought, "
+            "was the only time he had admitted, even to himself, how far from home he felt."),
         'main_idea': (
             'Which choice best states the main idea of the passage?',
             ['Tomas writes the letters mainly to impress the friends in his new city.',
@@ -555,7 +606,16 @@ PASSAGES2 = [
     {
         "id": 'vote_paper', "title": 'The Secret Ballot',
         "text": (
-            'It is easy to assume voting has always been private, but for a long time it was not. In many places people voted aloud or by a show of hands, in full view of employers, landlords, and neighbors. That openness invited pressure: a worker might think twice before voting against a boss who could see the choice. Reformers pushed for a printed ballot, marked alone and dropped in a box, so that no one need fear retaliation for an honest vote. The change seemed minor, a mere matter of paper, yet it shifted real power toward the ordinary voter, who could now decide without an audience.'),
+            "It is easy to assume that voting has always been private. For a long time it was not. In much of "
+            "Britain and the United States, well into the nineteenth century, people voted aloud or by a show "
+            "of hands, in full view of employers, landlords, and neighbors. That openness invited pressure: a "
+            "worker might think twice before voting against a boss who could see the choice, and a tenant "
+            "against a landlord. Votes were also easy to buy when the buyer could watch what he was paying "
+            "for. Reformers pushed for a printed ballot, marked alone and dropped in a box, so that no one "
+            "need fear retaliation for an honest vote. Several Australian colonies adopted one in 1856, "
+            "Britain followed in 1872, and American states began to in the late 1880s. Opponents called "
+            "secret voting cowardly and unmanly. The change looks minor, a matter of paper and a curtain, yet "
+            "it shifted real power toward the ordinary voter, who could now decide without an audience."),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ['Reformers opposed the printed ballot as an unnecessary change.',
@@ -620,7 +680,16 @@ PASSAGES2 = [
     {
         "id": 'ice_core', "title": 'Bubbles of Old Air',
         "text": (
-            "Each winter's snowfall on a polar ice sheet does not entirely melt; it packs down, traps tiny pockets of air, and slowly turns to ice. Layer settles on layer, year after year, so that drilling deep into the ice is a way of drilling back through time. Trapped in those bubbles is a sample of the very atmosphere that existed when the snow fell, including the gases it carried. By analyzing cores pulled from kilometers down, researchers can compare today's air with the air of tens of thousands of years ago. The ice keeps no diary of dates, yet its layers, counted carefully, let scientists assign an age to each sample of ancient air."),
+            "Each year's snowfall on a polar ice sheet does not entirely melt. It packs down under the next "
+            "year's snow, traps tiny pockets of air, and slowly turns to ice. Layer settles on layer, so that "
+            "drilling deep into the ice is a way of drilling back through time. Trapped in the bubbles is a "
+            "sample of the very atmosphere that existed when the snow fell, including the carbon dioxide and "
+            "methane it carried. By analyzing cores pulled from kilometers down, researchers can compare "
+            "today's air with the air of tens of thousands of years ago; the longest continuous record, from "
+            "a site in East Antarctica, reaches back about eight hundred thousand years. Dating a given slice "
+            "takes work. Near the surface the yearly layers can be counted like tree rings, but deep in the "
+            "sheet they are squeezed too thin to see, and ages have to be estimated from how ice flows and "
+            "checked against layers of ash from known volcanic eruptions."),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ["Polar snow melts completely each summer before the next winter's snowfall.",
@@ -673,8 +742,8 @@ PASSAGES2 = [
             'Which detail best supports the claim that ice cores capture air from the distant past?',
             ['the statement that drilling deep into the ice sheet is a way of drilling back through time',
               'the statement that the bubbles hold the very atmosphere that existed when the snow fell',
-              "the statement that each winter's snowfall does not entirely melt",
-              'the statement that the ice keeps no diary of dates'],
+              "the statement that each year's snowfall does not entirely melt",
+              'the statement that deep layers are squeezed too thin to see'],
             1,
             ["The 'drilling back through time' image is a metaphor, less direct than the bubble detail.",
               'Correct. The bubbles holding the atmosphere of when the snow fell directly captures past air.',
@@ -685,7 +754,15 @@ PASSAGES2 = [
     {
         "id": 'market_day', "title": 'The Stall That Listened',
         "text": (
-            "Every Saturday, Mr. Owusu set out the same vegetables on the same table, and for years his stall was just one among many. What set him apart, his daughter noticed, was not his prices but his memory. He recalled which customer's child disliked onions, who was cooking for a crowd that weekend, who had been ill and needed something gentle. He would set aside a perfect tomato for one regular and toss an extra handful of beans to another. People did not return only for the produce; they returned because, at his stall, they were known. When he finally retired, the market felt larger and lonelier, though not a single other stall had closed."),
+            "Every Saturday Mr. Owusu set out the same vegetables on the same folding table, and for years "
+            "his stall was just one among many. His prices were not the lowest. What set him apart, his "
+            "daughter noticed when she was old enough to work the scale, was his memory. He recalled which "
+            "customer's child disliked onions, who was cooking for a crowd that weekend, who had been ill and "
+            "needed something gentle. He would set aside a perfect tomato for one regular and toss an extra "
+            "handful of beans into another's bag, and he never mentioned either. She asked him once how he "
+            "kept it all straight, and he looked at her as if she had asked how he remembered his own "
+            "address. People did not come back only for the produce. When he finally retired, the market felt "
+            "larger and lonelier, though not a single other stall had closed."),
         'main_idea': (
             'Which choice best states the main idea of the passage?',
             ['The market declined because several stalls closed at around the same time.',
@@ -750,7 +827,16 @@ PASSAGES2 = [
     {
         "id": 'river_delta', "title": 'Land Made of Mud',
         "text": (
-            'A great river carries more than water; it carries soil, scoured from distant hills and ground into fine particles. Where the river finally slows and meets the sea, it can no longer hold this load, and the sediment settles out, building flat new land called a delta. Over centuries a delta can grow seaward, fanning into a maze of channels and islands. But the process depends on a steady supply of mud. When dams upstream trap that sediment, the delta is starved; waves carry off more land than the river replaces, and the coastline begins to retreat. What looks like permanent ground is, in truth, a balance constantly being rebuilt.'),
+            "A great river carries more than water. It carries soil, scoured from distant hills and ground "
+            "into fine particles. Where the river finally slows and meets the sea, it can no longer hold this "
+            "load, and the sediment settles out, building flat new land called a delta. Over centuries a "
+            "delta can grow seaward, fanning into a maze of channels and islands; much of southern Louisiana "
+            "was laid down this way by the Mississippi. But the process depends on a steady supply of mud. "
+            "When dams upstream trap that sediment, the delta is starved: waves carry off more land than the "
+            "river replaces, and the coastline begins to retreat. The Nile delta, which grew for thousands of "
+            "years, has been eroding since the Aswan High Dam was completed in 1970. Delta land also sinks "
+            "under its own weight as the mud compacts, so a delta that is not being added to is losing ground "
+            "in two directions at once."),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ['A delta is built by river sediment and shrinks when that supply is cut off.',
