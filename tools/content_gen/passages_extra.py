@@ -19,7 +19,15 @@ PASSAGES2 = [
     {
         "id": 'coral_clock', "title": 'The Coral That Keeps Time',
         "text": (
-            "A coral skeleton grows in fine bands, much like the rings of a tree. In bright, warm months the coral lays down thick layers; in cooler, dimmer months the layers thin. By slicing a coral and counting these bands, researchers can read a record of past seasons stretching back centuries. Even better, the chemistry trapped in each band hints at the water's temperature when it formed. So a single old coral can serve as a kind of diary, recording conditions long before anyone thought to measure them. The challenge is learning to read a language no one designed to be read."),
+            "A coral skeleton grows in fine bands, much like the rings of a tree. In bright, warm months the "
+            "coral lays down thick layers; in cooler, dimmer months the layers thin. By drilling out a core "
+            "from a large coral, slicing it, and counting the bands under X-ray, researchers can read a "
+            "record of past seasons stretching back centuries. The bands hold more than a count of years. The "
+            "chemistry trapped in each band hints at the water's temperature when it formed, because the mix "
+            "of elements a coral takes up shifts slightly as the sea warms or cools. So a single old coral "
+            "can serve as a kind of diary, recording conditions long before anyone thought to measure them. "
+            "Reading it takes care. Bands blur, a coral that was sick or shaded grows oddly, and the chemical "
+            "signal has to be checked against stretches of time for which thermometer readings exist."),
         'main_idea': (
             'Which choice best states the main idea of the passage?',
             ['Coral bands preserve a long, readable record of past ocean conditions.',
@@ -70,7 +78,7 @@ PASSAGES2 = [
             "Here 'a record of past seasons' means a preserved account of them."),
         'evidence': (
             'Which detail best supports the idea that coral bands reveal past water temperature?',
-            ['the statement that reading the bands is like reading a language no one designed to be read',
+            ['the statement that bands blur and that reading the record takes care',
               "the statement that the chemistry trapped in each band hints at the water's temperature",
               'the statement that a coral skeleton grows in fine bands like tree rings',
               'the statement that the record can stretch back several centuries'],
@@ -84,7 +92,15 @@ PASSAGES2 = [
     {
         "id": 'canal_locks', "title": 'Stairs for Boats',
         "text": (
-            'Rivers do not run level, and for centuries that simple fact blocked boats from traveling far inland. The lock changed things. A lock is a chamber with gates at each end; a boat enters, the gates close, and water is let in or drained out until the boat rises or falls to the next stretch of river. String several locks together, and a vessel can climb a hillside the way a person climbs a staircase. The engineering is humble, relying on nothing more exotic than gravity and patience, yet it knit distant towns into trading partners and turned shallow rivers into highways of commerce.'),
+            "Rivers do not run level, and for centuries that simple fact kept boats from traveling far "
+            "inland. A stretch of rapids or a mill weir was the end of the line. The lock changed this. A "
+            "lock is a chamber with a gate at each end; a boat enters, the gates close behind it, and water "
+            "is let in or drained out until the boat has risen or fallen to the level of the next stretch. "
+            "String several locks together and a vessel can climb a hillside the way a person climbs a "
+            "staircase, one step at a time. The engineering is humble, relying on nothing more exotic than "
+            "gravity and patience. No pump is involved; the water runs downhill on its own. Yet locks knit "
+            "distant towns into trading partners, and in eighteenth-century England they turned shallow "
+            "rivers and hand-dug canals into the roads on which coal and pottery moved."),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ['Locks required rare and costly materials that few towns could ever afford.',
@@ -137,7 +153,7 @@ PASSAGES2 = [
             'Which detail best supports the claim that locks rely on simple means?',
             ['the statement that a boat enters a chamber with gates at each end and the gates close behind it',
               'the statement that distant towns became trading partners',
-              'the statement that shallow rivers became highways of commerce',
+              'the statement that shallow rivers became roads for coal and pottery',
               'the statement that the lock relies on nothing more exotic than gravity and patience'],
             3,
             ['The chamber description explains how a lock works, not its simplicity.',

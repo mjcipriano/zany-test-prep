@@ -79,8 +79,8 @@ PASSAGES = [
         "evidence": (
             "Which detail best supports the idea that the octopus cannot perceive its own display?",
             ["the statement that the octopus is colorblind and cannot see the hues it makes",
-             "the statement that the octopus has no bones and, oddly, almost no color of its own",
-             "the statement that its color can bloom or vanish in less than a second",
+             "the statement that the octopus has no bones and almost no color of its own",
+             "the statement that its color can appear or fade in well under a second",
              "the statement that each sac of pigment is ringed by a band of muscle"],
             0,
             ["Correct. Colorblindness directly explains why it cannot see the hues it makes.",
@@ -583,15 +583,16 @@ PASSAGES = [
     {
         "id": "microplastic", "title": "Small Pieces, Wide Reach",
         "text": (
-            "Plastic does not simply vanish. Exposed to sunlight and waves, a bottle or "
-            "bag breaks into ever-smaller fragments until the pieces are too tiny to see. "
-            "These microplastics have turned up in river water, in Arctic ice, and even "
-            "in the bodies of fish and birds. Because the particles are so small, "
-            "filtering them out of the ocean is nearly impossible. Researchers caution "
-            "that the full effects on health are not yet clear, and they warn against "
-            "easy conclusions. What is clear is that the cheapest fix is also the "
-            "simplest: keeping plastic out of the environment in the first place, before "
-            "it can shatter into pieces no net can catch."),
+            "Plastic does not go away; it gets smaller. Sunlight makes a bottle or a bag brittle, waves knock "
+            "it about, and it breaks into fragments, and the fragments into smaller ones, until the pieces "
+            "are too tiny to see. These microplastics have turned up in river water, in Arctic ice, and in "
+            "the bodies of fish and birds. They have been found in table salt and in human blood. Because the "
+            "particles are so small and so widely spread, filtering them out of the ocean is nearly "
+            "impossible. What they do to a body is another matter. Researchers caution that the effects on "
+            "health are not yet clear, and they warn against easy conclusions in either direction. The "
+            "practical point does not depend on settling that. Once a bag has had time to shatter into pieces "
+            "no net can catch, nothing can be done about it, so the cheapest fix is also the simplest one: "
+            "keep the plastic out of the environment in the first place."),
         "main_idea": (
             "Which choice best states the central idea of the passage?",
             ["Plastic breaks into tiny, far-spread particles that resist removal, so prevention is best.",
@@ -653,15 +654,17 @@ PASSAGES = [
     {
         "id": "alexandria", "title": "A House for Every Book",
         "text": (
-            "The ancient library at Alexandria aimed at something audacious: to gather a "
-            "copy of every book in the world. Ships docking at the harbor were searched, "
-            "and any scrolls aboard were copied; sometimes the library kept the original "
-            "and returned the copy. Scholars from distant lands came to read, argue, and "
-            "write, and the collection may have held hundreds of thousands of scrolls. We "
-            "know less than we would like about how the library declined, and popular "
-            "stories of a single great fire oversimplify a slow loss across centuries. "
-            "Still, the idea behind it endured. The dream of one place that holds all "
-            "knowledge has reappeared, in new forms, ever since."),
+            "The library at Alexandria, founded under the Ptolemies around 300 BCE, aimed at something "
+            "audacious: a copy of every book in the world. The methods were not gentle. Ships docking at the "
+            "harbor were searched, and any scrolls aboard were taken to be copied; ancient writers say the "
+            "library sometimes kept the original and sent the copy back to the ship. Scholars came from "
+            "distant lands to read, argue, and write, on a royal salary, and the collection may have held "
+            "hundreds of thousands of scrolls. We know less than we would like about how the library "
+            "declined. The popular story has it burning in a single great fire, and the usual suspects are "
+            "Julius Caesar, a Christian mob, or an Arab general, depending on who is telling it. What the "
+            "evidence suggests is a slow loss across centuries, as funding shrank, scholars were expelled, "
+            "and papyrus rotted in a damp climate. The idea behind it lasted longer than the scrolls did. "
+            "People have kept trying to build one place that holds everything."),
         "main_idea": (
             "Which choice best states the central idea of the passage?",
             ["The library pursued a sweeping goal of universal knowledge whose ideal outlived it.",
@@ -723,14 +726,16 @@ PASSAGES = [
     {
         "id": "fog", "title": "Catching Water From Air",
         "text": (
-            "In a few dry coastal regions, drinking water can be harvested from fog. Tall "
-            "mesh nets are strung across hillsides where moist air rolls in from the sea. "
-            "As the fog drifts through, droplets cling to the mesh, merge, and trickle "
-            "down into troughs and storage tanks. A single large net can collect many "
-            "liters on a good day, enough to supplement a village's supply. The method is "
-            "not a cure-all: it works only where fog is frequent and winds are steady, and "
-            "the nets need upkeep. Yet in the right place, it turns a passing cloud into a "
-            "dependable resource, using little more than gravity and a mesh net."),
+            "In a few dry coastal regions, drinking water is harvested from fog. The best-known projects are "
+            "in the hills above Chile's Atacama Desert and in southwestern Morocco, places where almost no "
+            "rain falls but moist air rolls in from the sea most mornings. Tall mesh nets are strung across "
+            "the hillsides. As the fog drifts through, droplets cling to the mesh, merge, and trickle down "
+            "into troughs and then into storage tanks. A single large net can collect many liters on a good "
+            "day, enough to supplement a village's supply and to spare someone a long walk to a well. The "
+            "method is not a cure-all. It works only where fog is frequent and winds are steady, the nets "
+            "tear and clog and need upkeep, and in a still, clear week they collect nothing. In the right "
+            "place, though, it is hard to think of a cheaper source of clean water: there are no pumps, and "
+            "gravity does the delivering."),
         "main_idea": (
             "Which choice best states the central idea of the passage?",
             ["Fog nets can supply useful drinking water in suitable coastal areas, within real limits.",
@@ -792,14 +797,14 @@ PASSAGES = [
     {
         "id": "mapmaker", "title": "The Edge of the Map",
         "text": (
-            "Old maps are full of guesses. Where knowledge ran out, mapmakers filled the "
-            "blank spaces with mountains they had never seen and coastlines that bent the "
-            "wrong way. Some added sea monsters, less from belief than from a need to "
-            "decorate the unknown. As explorers returned with measurements, the guesses "
-            "were slowly corrected, and the monsters swam off the page. But a finished, "
-            "accurate map can hide how hard it was to make. Every clean line was once a "
-            "question, settled only by someone willing to sail past the edge of what was "
-            "known and come back with an answer."),
+            "Old maps are full of guesses. Where knowledge ran out, mapmakers filled the blank spaces with "
+            "mountain ranges nobody had seen and coastlines that bent the wrong way; California was drawn as "
+            "an island for more than a century. Some added sea monsters, less from belief than from a wish to "
+            "decorate the unknown, and because customers liked them. As explorers returned with measurements, "
+            "the guesses were slowly corrected, and the monsters disappeared from the oceans. A finished, "
+            "accurate map hides all of this. It does not show how long a coast was wrong before it was right, "
+            "or who went to look. Every clean line on it was once a question, and it was settled only when "
+            "someone sailed past the edge of what was known and came back with an answer."),
         "main_idea": (
             "Which choice best states the central idea of the passage?",
             ["Accurate maps were achieved gradually, replacing guesses with hard-won measurements.",
@@ -861,14 +866,16 @@ PASSAGES = [
     {
         "id": "honeybee", "title": "Dances in the Dark",
         "text": (
-            "A foraging honeybee that finds a rich patch of flowers cannot simply tell the "
-            "hive where to go. Instead, it dances. On the vertical comb, in darkness, the "
-            "bee runs a straight line while waggling its body, then loops back to repeat "
-            "the move. The angle of that straight run, measured against the pull of "
-            "gravity, encodes the direction of the flowers relative to the sun. The length "
-            "of the run signals distance. Watching bees crowd around and follow, "
-            "researchers realized they were seeing a kind of symbolic language, one that "
-            "passes precise information without sight, sound, or a single spoken word."),
+            "A foraging honeybee that finds a rich patch of flowers has no way of simply telling the hive "
+            "where to go. It dances instead. On the vertical face of the comb, in the dark, the bee runs a "
+            "short straight line while waggling its abdomen, loops back, and runs the line again. Other "
+            "foragers crowd in close and follow with their antennae. The angle of the straight run, measured "
+            "against the pull of gravity, encodes the direction of the flowers relative to the sun: straight "
+            "up the comb means fly toward the sun, and thirty degrees to the right of vertical means thirty "
+            "degrees to the right of it. The length of the run signals distance. Karl von Frisch, the "
+            "Austrian zoologist who worked this out in the 1940s, tested it by moving feeding dishes and "
+            "watching where the recruits turned up. Few of his colleagues believed him at first. An insect "
+            "appeared to be using a symbol, with no sight or sound involved."),
         "main_idea": (
             "Which choice best states the central idea of the passage?",
             ["The honeybee's waggle dance is a symbolic code for a food source's direction and distance.",
@@ -919,7 +926,7 @@ PASSAGES = [
             ["the statement that the length of the bee's straight run signals distance",
              "the statement that the bee dances on a vertical comb in total darkness",
              "the statement that other bees crowd around the dancer and follow its movements closely",
-             "the statement that the dance passes its information without any sound"],
+             "the statement that no sight or sound is involved in the dance"],
             0,
             ["Correct. Run length signaling distance directly supports the distance claim.",
              "The setting does not address distance.",
@@ -930,14 +937,15 @@ PASSAGES = [
     {
         "id": "glass", "title": "The Endless Material",
         "text": (
-            "Glass has a quiet superpower: it can be melted down and remade again and "
-            "again without losing quality. A bottle recycled today can become a bottle "
-            "next month, then another after that, in a loop that, in principle, never "
-            "wears out. Compared with this ideal, reality lags. Much glass still ends up "
-            "in landfills because collection is uneven and because mixing colors lowers "
-            "the value of the recycled material. Sorting by color and keeping glass out of "
-            "general trash would let more of it re-enter the loop. The material is willing; "
-            "it is our systems, the author suggests, that need redesigning."),
+            "Glass can be melted down and remade again and again without losing quality, which is more than "
+            "can be said for paper or most plastics. A bottle recycled today can be a bottle again next "
+            "month, and again after that, in a loop that in principle never wears out. Compared with this "
+            "ideal, reality lags. Much glass still ends up in landfills because collection is uneven and "
+            "because mixing colors lowers the value of the recycled material; a batch of clear glass with "
+            "green shards in it is of little use to a maker of clear bottles. Glass is also heavy, so hauling "
+            "it any distance can cost more than it fetches. Sorting by color at the curb and keeping glass "
+            "out of the general trash would let more of it re-enter the loop. The material is not the "
+            "obstacle. It is our systems, the author suggests, that need redesigning."),
         "main_idea": (
             "Which choice best states the central idea of the passage?",
             ["Glass is endlessly recyclable in principle, but flawed systems keep much of it from reuse.",
@@ -988,7 +996,7 @@ PASSAGES = [
             ["the statement that much glass ends up in landfills because collection is uneven",
              "the statement that a bottle recycled today can become a bottle next month",
              "the statement that glass can be melted down and remade again and again without losing quality",
-             "the statement that the material is willing while our systems need redesigning"],
+             "the statement that our systems, not the material, need redesigning"],
             0,
             ["Correct. Uneven collection sending glass to landfills shows a system limitation.",
              "This describes the ideal, not the limit.",
@@ -999,15 +1007,15 @@ PASSAGES = [
     {
         "id": "lighthouse", "title": "Keeping the Light",
         "text": (
-            "For centuries, a lighthouse meant a keeper. Someone had to climb the tower "
-            "each night, trim the wick, polish the lens, and wind the clockwork that "
-            "turned the light. Storms made the work dangerous, and isolation made it "
-            "lonely, but ships depended on that faithful beam. In the twentieth century, "
-            "automation arrived. Electric lamps, timers, and remote sensors took over the "
-            "tasks one by one, and keepers were gradually withdrawn. The lights still "
-            "shine, more reliably than ever, yet something human slipped away with the "
-            "last keeper. The machines kept the promise of the light; they could not keep "
-            "its company."),
+            "For centuries a lighthouse meant a keeper. Someone had to climb the tower every evening, trim "
+            "the wick, polish the lens, and wind the clockwork that turned the light, and then stay awake to "
+            "see that it kept turning. Storms made the work dangerous and the isolation made it lonely; "
+            "keepers on rock stations might go weeks without a supply boat. Ships depended on that faithful "
+            "beam all the same. In the twentieth century automation arrived. Electric lamps, timers, and "
+            "remote sensors took over the tasks one by one, and the keepers were gradually withdrawn, nearly "
+            "all of those in the United States by the 1990s. The lights still shine, more reliably than ever. "
+            "Nobody, though, is looking out from them now. A keeper could notice a boat in trouble, or a fog "
+            "coming in before the instruments did, and an automatic lamp can only turn."),
         "main_idea": (
             "Which choice best states the central idea of the passage?",
             ["Automation made lighthouses more reliable but ended the human role of the keeper.",
@@ -1069,14 +1077,15 @@ PASSAGES = [
     {
         "id": "seedbank", "title": "A Vault for Seeds",
         "text": (
-            "Deep inside a frozen mountain, a vault holds something more valuable than "
-            "gold: seeds. Hundreds of thousands of varieties of crops, gathered from "
-            "around the world, rest in sealed packets at temperatures far below freezing. "
-            "The cold slows the seeds' aging to a crawl, so that even after decades they "
-            "can still sprout. The vault is a backup. If a war, flood, or disease wipes "
-            "out a crop somewhere, a sample can be withdrawn and grown again. Its keepers "
-            "hope it will rarely be needed, the way one hopes never to use a fire "
-            "extinguisher. Its value lies precisely in being ready and almost never used."),
+            "Inside a frozen mountain on the Norwegian island of Spitsbergen, about eight hundred miles from "
+            "the North Pole, a vault holds seeds. Hundreds of thousands of varieties of crops, sent by "
+            "countries all over the world, rest there in sealed foil packets at temperatures far below "
+            "freezing. The cold slows the seeds' aging to a crawl, so that even after decades they can still "
+            "sprout. The vault is a backup. If a war, a flood, or a disease wipes out a crop collection "
+            "somewhere, samples can be withdrawn and grown again. Its keepers hope it will rarely be needed, "
+            "the way one hopes never to use a fire extinguisher. It has been needed once so far: in 2015, "
+            "researchers who had been forced to abandon a seed bank near Aleppo, in Syria, asked for their "
+            "deposits back and replanted them in Lebanon and Morocco."),
         "main_idea": (
             "Which choice best states the central idea of the passage?",
             ["A frozen seed vault preserves crop diversity as a backup against future losses.",
