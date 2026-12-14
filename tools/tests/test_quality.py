@@ -333,3 +333,38 @@ class ReadingPassageTests(unittest.TestCase):
         for _ in range(200):
             body = registry.run_family(chem_gen.gs_solubility, rng, "medium")
             self.assertNotEqual(right(body), "C₆H₁₄")
+
+
+class HistorySourceTests(unittest.TestCase):
+    def test_every_world_history_topic_has_a_source_passage(self):
+        self.assertEqual([s for s in world_gen.FAMILIES if s not in world_gen.SOURCES], [])
+        for skill, fn in world_gen.SOURCES.items():
+            for d in registry.DIFFICULTIES:
+                body = registry.run_family(fn, random.Random(1), d)
+                self.assertEqual(len(set(texts(body))), 4, (skill, d))
+
+    def test_us_history_periods_with_a_second_passage(self):
+        for period in (1, 5, 7, 9):
+            pools = apush_gen.SOURCES[period]
+            self.assertEqual({d: len(v) for d, v in pools.items()}, {"easy": 2, "medium": 2, "hard": 4})
+            passages = {str(it.stim) for d in pools for it in pools[d]}
+            self.assertEqual(len(passages), 2, period)
+            for d in pools:
+                for it in pools[d]:
+                    self.assertEqual(len({it.right} | {w for w, _ in it.wrong}), 4, it.prompt)
+
+
+class PhysicsTidyNumberTests(unittest.TestCase):
+    def test_the_right_answer_is_not_reliably_the_shortest(self):
+        from content_gen import physics_gen
+        rng = random.Random(12)
+        shortest = n = 0
+        for by in physics_gen.FAMILIES.values():
+            for d in registry.DIFFICULTIES:
+                for fn in by[d]:
+                    for _ in range(6):
+                        body = registry.run_family(fn, rng, d)
+                        lens = [len(t) for t in texts(body)]
+                        n += 1
+                        shortest += (len(right(body)) == min(lens)) / lens.count(min(lens))
+        self.assertLess(shortest / n, 0.36)

@@ -30,7 +30,7 @@ no network.
     20 / 60 / 1,920; Calculus BC 26 / 78 / 2,496; Statistics 16 / 48 / 1,136
     (the five-unit course examined from May 2027); Physics 1 17 / 51 / 1,419;
     Chemistry 19 / 57 / 1,587; Biology 12 / 36 / 864; U.S. History 16 / 48 / 1,056;
-    World History 15 / 45 / 1,045; U.S. Government 10 / 30 / 720; Psychology
+    World History 15 / 45 / 1,048; U.S. Government 10 / 30 / 720; Psychology
     13 / 39 / 936; Human Geography 11 / 33 / 792. Free-response questions are
     not covered.
   - No copyrighted College Board or ACT, Inc. material.

@@ -42,7 +42,25 @@ way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
   solvent hexane offered as the thing most soluble in hexane; fixed). Seven older passages
   lost a flourish at the end where no question depended on it; the other 62 older passages
   keep their original, more polished voice.
-- Content versions: SAT/ACT 2.7.0, PSAT 1.1.0, AP Chemistry 1.2.0.
+- **Older passages rewritten.** The 32 short passages of the first set were rewritten in the
+  same plainer, reported voice, with checked specifics added (the 1817 draisine, Svalbard and
+  the 2015 Aleppo withdrawal, von Frisch, EPICA's 800,000 years, the Aswan dam and the Nile
+  delta). Every detail a question relies on was kept, and nine options that cited removed
+  sentences were rewritten. The 37 longer passages of sets 2 and 3 were read and left as they
+  are apart from four endings: they are denser, already varied in form, and their evidence
+  questions quote them word for word.
+- **Read by hand, second round:** all Biology (129), Psychology (146) and Human Geography (142)
+  definitions; two were tightened (lipid, secularism). A further sample of 32 numeric items
+  turned up two bad premises (a wheel "spinning at 0 rad/s", a 300 m/s crosswind), both fixed.
+- **More history passages.** AP World History: six new source passages, so every topic has one
+  (15, up from 9). AP U.S. History: four more (20, up from 16), giving periods 1 and 9 a
+  second passage and the Reconstruction and World War II topics a second as well.
+- **Cues.** AP Physics: when every wrong answer would be longer than the round right one, the
+  longest is usually traded for an equally tidy slipped-factor value (two of three flagged
+  topics cleared; Newton's laws is still at 50%). The new passages' right answers are now the
+  longest choice 19% of the time. Rhetorical synthesis (33 items) still favors the longest.
+- Content versions: SAT/ACT 2.7.0, PSAT 1.1.0, AP Chemistry/Physics 1/U.S. History 1.2.0,
+  AP Biology/World History/Human Geography 1.1.0.
 
 ## Earlier: v3.2.0
 
