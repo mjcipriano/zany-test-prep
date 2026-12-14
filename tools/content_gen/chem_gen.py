@@ -2416,7 +2416,7 @@ def gs_solubility(rng, d):
                     sub="solubility", tags=["solutions", "imf"],
                     why=f"{right} is ionic or polar, so it forms strong attractions with polar water molecules.")
     if d == "medium":
-        right = rng.choice(nonpolar)
+        right = rng.choice([s for s in nonpolar if s != "C₆H₁₄"])      # not the solvent itself
         return text(rng, "Which substance is most soluble in hexane, C₆H₁₄, a nonpolar solvent?", right,
                     [(w, "Ionic and strongly polar substances attract each other far more than they attract hexane.") for w in rng.sample([s for s in likes_water], 3)],
                     sub="solubility", tags=["solutions", "imf"],

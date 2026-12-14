@@ -283,3 +283,53 @@ class BundleTellTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReadingPassageTests(unittest.TestCase):
+    SKILLS = ("main_idea", "inference", "structure", "wic", "evidence")
+
+    def test_every_passage_is_used_once_per_skill(self):
+        from content_gen import passages
+        items = list(range(len(passages.PASSAGES)))[::-1]          # stand-ins, hardest first
+        for per_lesson in ([14, 14, 14], [20, 20, 20]):
+            stack, bank = passages.split_reading(items, per_lesson)
+            used = stack + [x for tier in bank.values() for x in tier]
+            self.assertEqual(sorted(used), sorted(items))
+            self.assertEqual(len(stack), sum(per_lesson))
+            # popped from the end, the easy lesson comes first and stays inside the easiest band
+            easy = stack[::-1][:per_lesson[0]]
+            self.assertLessEqual(max(easy), len(items) // 3 - 1)
+            hard = stack[::-1][-per_lesson[2]:]
+            self.assertGreaterEqual(min(hard), 2 * (len(items) // 3))
+
+    def test_new_passages_have_five_sound_questions(self):
+        from content_gen import passages_new
+        self.assertEqual(len(passages_new.PASSAGES4), 15)
+        longest = total = 0
+        for p in passages_new.PASSAGES4:
+            self.assertTrue(90 <= len(p["text"].split()) <= 230, p["id"])
+            for skill in self.SKILLS:
+                prompt, options, correct, notes, why = p[skill]
+                self.assertEqual(len(set(options)), 4, (p["id"], skill))
+                self.assertEqual(len(notes), 4)
+                self.assertTrue(notes[correct].startswith("Correct."))
+                lens = [len(o) for o in options]
+                total += 1
+                longest += lens[correct] == max(lens)
+                self.assertLess(lens[correct], 1.3 * max(l for i, l in enumerate(lens) if i != correct),
+                                (p["id"], skill))
+        self.assertLess(longest / total, 0.45)
+
+    def test_new_passages_do_not_close_on_stock_phrasing(self):
+        from content_gen import passages_new
+        stock = re.compile(r"tapestry|testament to|delve|quietly|a reminder that|in other words|more than just|"
+                           r"not just|ultimately|remarkabl|fascinating|whisper|symphony", re.I)
+        for p in passages_new.PASSAGES4:
+            self.assertIsNone(stock.search(p["text"]), p["id"])
+
+    def test_a_solvent_is_never_offered_as_its_own_solute(self):
+        from content_gen import chem_gen
+        rng = random.Random(5)
+        for _ in range(200):
+            body = registry.run_family(chem_gen.gs_solubility, rng, "medium")
+            self.assertNotEqual(right(body), "C₆H₁₄")
