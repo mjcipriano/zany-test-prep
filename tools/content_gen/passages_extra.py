@@ -901,7 +901,16 @@ PASSAGES2 = [
     {
         "id": 'clock_towns', "title": 'When Noon Moved',
         "text": (
-            "Before railroads, every town kept its own time, set by the sun overhead at noon. A traveler crossing the country adjusted a watch town by town, and no one minded a few minutes' difference. Railroads made the patchwork intolerable. Trains ran on schedules, and a schedule means nothing if each station defines noon differently; a missed connection could be a matter of life and death. So the railways carved the land into broad zones, each agreeing to share a single time. People grumbled at first about clocks that no longer matched the sun, but the convenience won out. The hour on the wall had become a public agreement rather than a private reading of the sky."),
+            "Before railroads, every town kept its own time, set by the sun overhead at noon. When it was "
+            "twelve o'clock in Chicago it was eleven fifty in St. Louis and twelve thirty-one in Pittsburgh. "
+            "A traveler crossing the country adjusted a watch town by town, and no one minded a few minutes' "
+            "difference. Railroads made the patchwork intolerable. Trains ran on schedules, and a schedule "
+            "means little if each station defines noon differently. A large depot might hang a row of clocks, "
+            "one for each line that used it. The confusion was more than a nuisance: where two trains shared "
+            "a single track, a missed connection or a misread timetable could be a matter of life and death. "
+            "So the railways carved the land into broad zones, each agreeing to share a single time. People "
+            "grumbled at first about clocks that no longer matched the sun, and a few cities held out for "
+            "years. The convenience won out, and noon stopped being something you could check by looking up."),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ['Railroads drove the shift from local sun time to shared, standardized time zones.',
@@ -966,7 +975,16 @@ PASSAGES2 = [
     {
         "id": 'seed_wind', "title": 'Travelers Without Legs',
         "text": (
-            "A plant cannot walk, yet its seeds must somehow leave the shadow of the parent and find open ground. Evolution has answered this need with a surprising range of tricks. Some seeds grow papery wings and spin away on the wind like tiny helicopters. Others wear hooks that snag the fur of passing animals, hitching a ride for miles. Still others hide inside sweet fruit, counting on an animal to eat them and carry them off, depositing them far away. Each method is a kind of bargain struck with the world around the plant. The seed that travels farthest is often the one with the best chance to grow where the parent's shade cannot reach."),
+            "A plant cannot walk, yet its seeds must somehow leave the shadow of the parent and find open "
+            "ground. A seedling that sprouts under its own parent competes with it for light and water, and "
+            "usually loses. Plants have arrived at a surprising range of ways around the problem. Maple seeds "
+            "grow papery wings and spin away on the wind like tiny helicopters. Burdock seeds wear hooks that "
+            "snag the fur of passing animals and ride for miles; the inventor of Velcro got the idea from "
+            "picking them off his dog. Other seeds hide inside sweet fruit, counting on an animal to eat them "
+            "and carry them off, depositing them far away with a helping of fertilizer. A few plants do the "
+            "throwing themselves: the pods of the touch-me-not burst at a brush and fling their seeds a meter "
+            "or more. None of these methods is reliable for any single seed. Most land in the wrong place and "
+            "die, which is one reason a single plant makes so many."),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ['Seeds always grow best directly beneath the shade of the parent plant.',
@@ -1031,7 +1049,16 @@ PASSAGES2 = [
     {
         "id": 'almanac_farm', "title": 'Reading the Weather Before Radio',
         "text": (
-            "Long before satellites mapped storms from orbit, farmers learned to read the sky and the land for signs of coming weather. A ring of haze around the moon, the smell of soil before rain, the behavior of swallows flying low: such clues were gathered into almanacs and passed down through families. Much of this folk knowledge was unreliable, mixing keen observation with superstition. Yet some of it held real wisdom, since the conditions that produce a hazy moon truly can precede rain. Modern forecasting has not so much replaced this older watching as absorbed its best parts, trading the rooster's crow for the radar's sweep."),
+            "Long before satellites mapped storms from orbit, farmers learned to read the sky and the land "
+            "for signs of coming weather. A ring of haze around the moon, the smell of soil before rain, "
+            "swallows flying low: such clues were gathered into almanacs and passed down through families. "
+            "Much of this folk knowledge was unreliable. It mixed keen observation with superstition, and a "
+            "groundhog's shadow tells nobody anything about March. Yet some of it held real wisdom. The halo "
+            "around a hazy moon is made by ice crystals in high, thin cloud, and that kind of cloud often "
+            "runs a day ahead of a storm front, so the conditions that produce a hazy moon truly can precede "
+            "rain. Swallows fly low before rain because the insects they hunt do. Modern forecasting has not "
+            "so much replaced this older watching as absorbed its best parts, trading the rooster's crow for "
+            "the radar's sweep."),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ['Folk weather signs mixed superstition with genuine insight that modern forecasting absorbed.',
@@ -1096,7 +1123,15 @@ PASSAGES2 = [
     {
         "id": 'kelp_forest', "title": 'Forests Beneath the Waves',
         "text": (
-            'Off some cool, rocky coasts grow forests that no hiker will ever walk through. Giant kelp, anchored to the seafloor, can stretch dozens of meters toward the surface, swaying in the current like trees in wind. These kelp forests shelter fish, snails, and otters, much as a woodland shelters birds and deer. The kelp grows astonishingly fast, sometimes half a meter in a single day, drinking sunlight near the surface. But the forest is fragile. Where otters vanish, sea urchins multiply and graze the kelp down to bare rock, leaving a barren the divers call an urchin desert. A single missing animal can unmake a whole forest.'),
+            "Off some cool, rocky coasts grow forests that no hiker will ever walk through. Giant kelp, "
+            "anchored to the seafloor, can stretch dozens of meters toward the surface, swaying in the "
+            "current the way trees move in wind. These kelp forests shelter fish, snails, and otters, much as "
+            "a woodland shelters birds and deer. Kelp grows fast, sometimes half a meter in a single day in "
+            "good light. But the forest is easier to lose than its size suggests. Sea urchins eat kelp, and "
+            "sea otters eat urchins. Where otters vanish, as they did along much of the Pacific coast when "
+            "they were hunted for their fur, urchins multiply and graze the kelp down to bare rock, leaving "
+            "what divers call an urchin barren. A barren can last for decades. The urchins that made it do "
+            "not starve when the kelp is gone; they slow down and wait, and eat any new growth as it appears."),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ['Giant kelp grows so slowly that it can take many years to reach the surface.',
