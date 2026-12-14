@@ -80,6 +80,7 @@ void main() {
       // The feedback panel can push the choices out of view, so look for
       // them while scrolling instead of assuming Choice A is still on screen.
       String? pickedLabel;
+      var sawCheckIcon = false;
       final marked = <String>{};
       final list = tester.state<ScrollableState>(find.byType(Scrollable).first);
       for (var y = 0.0; ; y += 100) {
@@ -91,6 +92,9 @@ void main() {
         if (pickedLabel == null && a.evaluate().isNotEmpty) {
           pickedLabel = tester.getSemantics(a.first).label;
         }
+        sawCheckIcon =
+            sawCheckIcon ||
+            find.byIcon(Icons.check_circle_rounded).evaluate().isNotEmpty;
         for (final e
             in find
                 .bySemanticsLabel(
@@ -118,7 +122,7 @@ void main() {
         expect(find.text('Not quite'), findsOneWidget);
       }
       // Never colour alone: the result also shows as a check / cross icon.
-      expect(find.byIcon(Icons.check_circle_rounded), findsWidgets);
+      expect(sawCheckIcon, isTrue);
       handle.dispose();
     });
 
