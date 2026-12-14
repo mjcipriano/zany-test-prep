@@ -20,14 +20,16 @@ PASSAGES = [
     {
         "id": "octopus", "title": "The Color of Thought",
         "text": (
-            "An octopus has no bones and, oddly, almost no color of its own. Yet in "
-            "less than a second it can flush deep red with alarm or fade to match the "
-            "speckled gray of a stone. Beneath its skin lie millions of tiny sacs of "
-            "pigment, each ringed by muscle. When the muscles pull, the sacs widen and "
-            "color blooms; when they relax, the color vanishes. Stranger still, the "
-            "octopus is colorblind, so it cannot see the very hues it produces. Some "
-            "researchers suspect its skin itself senses light, letting the animal paint "
-            "a disguise it can never admire."),
+            "An octopus has no bones and, more surprisingly, almost no color of its own. What it has is "
+            "control. In well under a second it can flush deep red or fade to the speckled gray of the stone "
+            "it is sitting on. Just beneath its skin lie millions of tiny sacs of pigment, each one ringed by "
+            "muscle. When the muscles pull, a sac is stretched wide and its color shows; when they relax, the "
+            "sac shrinks to a dot too small to notice. None of this would be so puzzling except that the "
+            "octopus is colorblind. Its eyes have a single kind of light receptor, and it cannot see the hues "
+            "it produces. How it matches a background it cannot see in color has not been settled. One clue "
+            "is that the skin itself contains the same light-sensitive proteins found in eyes, and some "
+            "researchers suspect that the skin senses light directly and helps the animal build a disguise it "
+            "will never see."),
         "main_idea": (
             "Which choice best states the main idea of the passage?",
             ["The octopus changes color through a muscular pigment system it cannot itself see.",
@@ -90,15 +92,15 @@ PASSAGES = [
     {
         "id": "press", "title": "Letters of Lead",
         "text": (
-            "Before the 1450s, a book in Europe was copied by hand, a task that could "
-            "occupy a scribe for a year. Johannes Gutenberg changed that arithmetic. By "
-            "casting individual letters in metal, he could arrange them into a page, "
-            "print hundreds of copies, then rearrange the same letters for the next "
-            "page. The cost of a book did not fall overnight, and many scholars still "
-            "prized handwritten volumes. But within fifty years, presses across the "
-            "continent had produced millions of books. Ideas that once crept from city "
-            "to city now traveled in bulk, and a reader in one town could hold the exact "
-            "words read by a stranger far away."),
+            "Before the 1450s, a book in Europe was copied by hand, and a long one could occupy a scribe for "
+            "a year. Johannes Gutenberg, a goldsmith in Mainz, changed that arithmetic. He cast individual "
+            "letters in metal, so that a printer could arrange them into a page, print a few hundred copies, "
+            "and then break the page up and use the same letters for the next one. It is easy to overstate "
+            "how fast things changed. The cost of a book did not fall overnight, early printers went bankrupt "
+            "with some regularity, and many scholars still prized handwritten volumes a generation later. But "
+            "within fifty years, presses across the continent had produced millions of books. Ideas that had "
+            "crept from city to city in a traveler's bag now went out by the cartload, and a reader in Kraków "
+            "could hold the same words, on the same page, as a reader in Lisbon."),
         "main_idea": (
             "Which choice best states the central idea of the passage?",
             ["Gutenberg's reusable metal type made books far easier to reproduce and to spread.",
@@ -160,15 +162,15 @@ PASSAGES = [
     {
         "id": "tardigrade", "title": "The Survivor",
         "text": (
-            "Smaller than a grain of salt, the tardigrade looks almost comical, plodding "
-            "on eight stubby legs. Its talent, however, is anything but ordinary. When "
-            "its surroundings dry out, the creature expels most of its water and curls "
-            "into a husk called a tun. In this state it can endure boiling heat, the "
-            "vacuum of space, and doses of radiation that would kill nearly any other "
-            "animal. Years later, a single drop of water can revive it. Scientists are "
-            "still untangling how the tardigrade protects its cells, but one clue is a "
-            "special set of proteins that seem to harden into glass, cradling delicate "
-            "structures until water returns."),
+            "The tardigrade is smaller than a grain of salt and looks faintly comical, a plump tube plodding "
+            "along on eight stubby legs. It lives in the film of water on moss, and moss dries out. When that "
+            "happens the animal pulls in its legs, expels nearly all of its water, and curls into a husk "
+            "called a tun. A tun does not eat or move, and by most measures it is not doing anything at all. "
+            "It can also be boiled, frozen, exposed to the vacuum of space, and hit with doses of radiation "
+            "that would kill nearly any other animal. Years later, a single drop of water can revive it. How "
+            "the cells survive being dried is still being worked out. One clue is a set of proteins, found "
+            "only in tardigrades, that seem to harden into a kind of glass as the water leaves, cradling the "
+            "delicate structures inside each cell until it returns."),
         "main_idea": (
             "Which choice best states the main idea of the passage?",
             ["The tardigrade endures extreme conditions by drying into a protected, revivable state.",
@@ -230,14 +232,15 @@ PASSAGES = [
     {
         "id": "violin", "title": "The Borrowed Violin",
         "text": (
-            "Nadia had practiced on a school instrument so battered that two of its pegs "
-            "slipped during every lesson. When her teacher handed her a loaner violin for "
-            "the recital, she nearly refused; it felt wrong to play something so fine. But "
-            "as she drew the bow across the strings, the tone opened like a window onto a "
-            "bright street. Notes she had fought for all year now arrived easily, as if "
-            "the instrument had been waiting for her. Afterward, returning it to its case, "
-            "she understood that her old struggles had not been wasted. The fine violin "
-            "had simply revealed the player she had quietly become."),
+            "Nadia had practiced all year on a school violin so battered that two of its pegs slipped during "
+            "every lesson. An hour before the recital her teacher handed her a loaner, and she nearly refused "
+            "it. The varnish was the color of tea. It felt wrong to play something that fine. She tuned it "
+            "anyway, and when she drew the bow across the strings the sound was so much bigger than she "
+            "expected that she stopped and looked at her teacher, who was busy with someone else. On stage, "
+            "notes she had fought for all year arrived easily, each one where she put it. Afterward she laid "
+            "the violin back in its case and fastened the two small latches. She thought about the school "
+            "instrument and its slipping pegs, and it occurred to her for the first time that a year of "
+            "wrestling with that one was the reason this one had seemed easy."),
         "main_idea": (
             "Which choice best captures the main idea of the passage?",
             ["A fine instrument reveals the skill Nadia had built through her earlier struggle.",
@@ -299,14 +302,15 @@ PASSAGES = [
     {
         "id": "birdsong", "title": "Songs With Accents",
         "text": (
-            "A white-crowned sparrow raised near San Francisco does not sing quite like "
-            "one raised a hundred miles north. The basic melody is the same, but small "
-            "flourishes differ from place to place, forming what biologists call song "
-            "dialects. Young sparrows learn these dialects by listening to adult males "
-            "during a brief window in their first months. A bird that hears no song in "
-            "that window grows up to sing a thin, simplified tune. The dialects can drift "
-            "over generations, much as human accents do, so a recording made decades ago "
-            "may sound subtly foreign to the birds singing in the same meadow today."),
+            "A white-crowned sparrow raised near San Francisco does not sing quite like one raised a hundred "
+            "miles up the coast. The basic melody is the same, but the trills and buzzes at the end differ "
+            "from place to place, and biologists who know the birds can tell where a recording was made. They "
+            "call these local versions song dialects. A young male picks up his dialect by listening to adult "
+            "males during a brief window in his first months, well before he sings a note himself. A bird "
+            "that hears no song in that window, as experiments with hand-raised chicks have shown, grows up "
+            "to sing a thin, simplified tune and never corrects it. The dialects are not fixed. They drift "
+            "over generations, much as human accents do, and a recording made decades ago can sound subtly "
+            "foreign when it is played back to the birds now singing in the same meadow."),
         "main_idea": (
             "Which choice best states the central idea of the passage?",
             ["Sparrows learn local song dialects that vary by place and shift across generations.",
@@ -368,15 +372,16 @@ PASSAGES = [
     {
         "id": "sleep", "title": "The Night Shift of the Brain",
         "text": (
-            "Sleep can look like idleness, but the brain is busy. During deep sleep, "
-            "waves of electrical activity sweep across the cortex, and researchers think "
-            "these waves help move the day's memories into longer-term storage. In one "
-            "line of experiments, students who slept after studying a list of words "
-            "remembered more of them than students who stayed awake the same number of "
-            "hours. Sleep may also clear away molecular waste that builds up while we are "
-            "awake. None of this means more sleep is always better; the relationship "
-            "appears to follow a curve, with both too little and too much linked to poorer "
-            "performance. What the brain seems to need is enough, at the right times."),
+            "Sleep can look like idleness, but the brain is busy during it. In deep sleep, slow waves of "
+            "electrical activity sweep across the cortex, and researchers think these waves help move the "
+            "day's memories into longer-term storage. The evidence is fairly direct. In one line of "
+            "experiments, students who slept after studying a list of words remembered more of them than "
+            "students who stayed awake for the same number of hours. Sleep may also clear away molecular "
+            "waste that builds up in the brain while we are awake; in mice, at least, the fluid that rinses "
+            "brain tissue flows much faster during sleep. None of this means that more sleep is always "
+            "better. In large surveys the relationship follows a curve, with both too little and too much "
+            "linked to poorer performance, and nobody is sure whether long sleep causes problems or merely "
+            "accompanies them. What the studies agree on is that the brain needs enough, at the right times."),
         "main_idea": (
             "Which choice best states the main idea of the passage?",
             ["Sleep is an active process that supports memory and brain upkeep, in the right amount.",
@@ -438,15 +443,15 @@ PASSAGES = [
     {
         "id": "soil", "title": "Gifts of the Volcano",
         "text": (
-            "It seems strange that people would farm in the shadow of a volcano, but many "
-            "do, and for good reason. When a volcano erupts, it scatters ash rich in "
-            "minerals such as potassium and phosphorus. Over years, this ash breaks down "
-            "into some of the most fertile soil on Earth. Crops planted in it can grow "
-            "unusually well, which is why slopes near certain volcanoes are crowded with "
-            "farms and villages. The bargain is uneasy: the same mountain that feeds the "
-            "fields can also threaten them. Farmers weigh the steady gift of rich soil "
-            "against the rare but real danger overhead, and generation after generation, "
-            "many choose to stay."),
+            "It seems strange that anyone would farm in the shadow of a volcano, but a great many people do. "
+            "The slopes of Etna in Sicily are terraced with vineyards and lemon groves; the land around "
+            "Merapi, on Java, is some of the most densely settled farmland in the world. The reason is "
+            "underfoot. When a volcano erupts, it scatters ash rich in minerals such as potassium and "
+            "phosphorus, and over years that ash breaks down into unusually fertile soil. Crops planted in it "
+            "grow well, which is why slopes near certain volcanoes are crowded with farms and villages. The "
+            "bargain is an uneasy one, since the same mountain that feeds the fields can bury them. Farmers "
+            "weigh a harvest they can count on every year against a danger that may not arrive in their "
+            "lifetimes, and generation after generation, many of them stay."),
         "main_idea": (
             "Which choice best states the central idea of the passage?",
             ["Volcanic ash builds fertile soil, drawing farmers despite the danger of eruptions.",
@@ -508,15 +513,15 @@ PASSAGES = [
     {
         "id": "bicycle", "title": "The Machine That Walked",
         "text": (
-            "The earliest ancestor of the bicycle had no pedals at all. Built in 1817, it "
-            "was a wooden frame on two wheels that a rider straddled and pushed along with "
-            "the feet, like walking while seated. People mocked it, and rutted roads made "
-            "it impractical, so it soon faded. Decades passed before inventors added "
-            "pedals, then a chain, then air-filled tires that smoothed the ride. Each "
-            "change drew new riders, and by the 1890s the bicycle had become a craze. It "
-            "offered something rare for the time: cheap, independent travel that needed no "
-            "horse and no rails. For many people, especially those long denied easy "
-            "movement, the machine widened the boundaries of daily life."),
+            "The earliest ancestor of the bicycle had no pedals at all. Built in Germany in 1817, it was a "
+            "wooden frame on two wheels that a rider straddled and pushed along with the feet, like walking "
+            "while seated. People mocked it, the rutted roads of the day made it impractical, and within a "
+            "few years it had faded. Decades passed before inventors added pedals, at first fixed directly to "
+            "the front wheel, then a chain that drove the rear one, then air-filled tires that smoothed the "
+            "ride. Each change drew new riders, and by the 1890s the bicycle had become a craze. It offered "
+            "something rare for the time: cheap, independent travel that needed no horse and no rails. For "
+            "many people, and particularly for women, who had seldom been able to go anywhere alone, the "
+            "machine widened the boundaries of daily life."),
         "main_idea": (
             "Which choice best states the central idea of the passage?",
             ["The bicycle evolved through gradual improvements into a popular means of free travel.",
