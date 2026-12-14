@@ -1454,6 +1454,34 @@ def build_reading(skill: str, rng: random.Random):
     return [_reading_q(p, skill, qtype, est, rng) for p in ordered]
 
 
+def split_reading(items, per_lesson):
+    """Share one skill's passage questions between its three lessons and its bank.
+
+    ``items`` come from ``build_reading`` (hardest first). The passages are cut
+    into three equal bands by reading difficulty. Each lesson takes
+    ``per_lesson`` questions spread evenly across its own band, and the rest of
+    the band goes to that tier's practice bank, so every authored passage is
+    used and the hard lesson draws on the densest third.
+
+    Returns ``(stack, bank)``: ``stack`` is popped from the end by the lesson
+    builder (easy lesson first); ``bank`` maps a tier index to its extra items.
+    """
+    ordered = items[::-1]                       # easiest first
+    size = len(ordered) // 3
+    bands = [ordered[:size], ordered[size:2 * size], ordered[2 * size:]]
+    lessons, bank = [], {}
+    for tier, (band, take) in enumerate(zip(bands, per_lesson)):
+        take = min(take, len(band))
+        picked = {round(i * (len(band) - 1) / max(1, take - 1)) for i in range(take)} if take > 1 else {0}
+        k = 0
+        while len(picked) < take:               # rounding collisions on a short band
+            picked.add(k)
+            k += 1
+        lessons += [band[i] for i in sorted(picked)]
+        bank[tier] = [band[i] for i in range(len(band)) if i not in picked]
+    return lessons[::-1], bank
+
+
 def _pair_complexity(pair) -> float:
     """Combined prose density of both texts in a pair (see _passage_complexity)."""
     return (_passage_complexity({"text": pair["text_a"]})
