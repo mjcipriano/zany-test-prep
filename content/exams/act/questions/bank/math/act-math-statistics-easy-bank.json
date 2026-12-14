@@ -11,43 +11,43 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "The data set 11, 13, 14, 23, 34 has mean 19 and median 14. If the value 65 is added to the set, which statistic changes by more?",
+    "prompt": "The mean of four numbers is 14. Three of the numbers are 5, 23, 24. What is the fourth number?",
     "choices": [
       {
         "id": "A",
-        "text": "Neither changes, because one value cannot affect a summary statistic.",
-        "rationale": "Every value affects the mean."
+        "text": "52",
+        "rationale": "That is the sum of the three known numbers."
       },
       {
         "id": "B",
-        "text": "The mean, which increases from 19 to 80/3.",
-        "rationale": "Correct."
+        "text": "52/3",
+        "rationale": "The mean of the three shown isn't the missing value."
       },
       {
         "id": "C",
-        "text": "The median, which increases from 14 to 65.",
-        "rationale": "The median is the middle value; it does not jump to the new value."
+        "text": "4",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The median, which increases from 14 to 37/2.",
-        "rationale": "The median moves only to 37/2; the mean moves to 80/3."
+        "text": "56",
+        "rationale": "That is the total of all four; subtract the three shown."
       },
       {
         "id": "E",
-        "text": "Both change by the same amount.",
-        "rationale": "The mean is pulled by the outlier much more than the median."
+        "text": "14",
+        "rationale": "That is the mean itself, not the missing number."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "New mean = (95 + 65)/6 = 80/3; new median = 37/2. The mean changes far more.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "The four numbers total 14×4 = 56; 56 − 52 = 4.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "outlier",
-      "family:st_outlier_effect"
+      "mean",
+      "family:st_missing_value"
     ],
-    "answer_verification": "mean 19->80/3, median 14->37/2"
+    "answer_verification": "missing=4"
   },
   {
     "question_id": "act-math-statistics-easy-b0002",
@@ -59,48 +59,1763 @@
     "lesson_id": "act-math-statistics-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The mean of four numbers is 7. Three of the numbers are 4, 10, 2. What is the fourth number?",
+    "question_type": "data_interpretation",
+    "subskill": "spread",
+    "prompt": "The table shows how many responses in two groups took each value (Group A: 13 responses, Group B: 15). Which group's data has the greater standard deviation?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
+        "text": "Group A, because it has more responses at a single value.",
+        "rationale": "A tall peak at the center indicates less spread."
+      },
+      {
+        "id": "B",
+        "text": "Group A, because its responses cluster near the center.",
+        "rationale": "Clustering near the center means a SMALLER standard deviation."
+      },
+      {
+        "id": "C",
+        "text": "Group B, because its mean is larger.",
+        "rationale": "Standard deviation measures spread, not the size of the mean."
+      },
+      {
+        "id": "D",
+        "text": "The groups have the same standard deviation, because they have the same values.",
+        "rationale": "The frequencies differ, so the spreads differ."
+      },
+      {
+        "id": "E",
+        "text": "Group B, because its responses are spread farther from the center.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Group B has many responses at the extreme values and few in the middle, so its spread (standard deviation) is larger.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "table",
+      "standard-deviation",
+      "family:st_compare_tables"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Number of responses by value",
+        "headers": [
+          "Value",
+          "Group A",
+          "Group B"
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "7"
+          ],
+          [
+            "2",
+            "2",
+            "2"
+          ],
+          [
+            "3",
+            "8",
+            "1"
+          ],
+          [
+            "4",
+            "3",
+            "1"
+          ],
+          [
+            "5",
+            "0",
+            "4"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "wide=B"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0003",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spread",
+    "prompt": "The scores on a quiz were 20, 16, 28, 42, 6, 5. What is the range of the scores?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "39/2",
+        "rationale": "This is the mean, not the range."
+      },
+      {
+        "id": "B",
+        "text": "20",
+        "rationale": "This is the median, not the range."
+      },
+      {
+        "id": "C",
+        "text": "37",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "47",
+        "rationale": "Subtract the least from the greatest; don't add."
+      },
+      {
+        "id": "E",
+        "text": "42",
+        "rationale": "This is the greatest value, not the range."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Range = greatest − least = 42 − 5 = 37.",
+    "estimated_time_seconds": 65,
+    "tags": [
+      "statistics",
+      "range",
+      "family:st_spread"
+    ],
+    "answer_verification": "range=37"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0004",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "spread",
+    "prompt": "The table shows how many responses in two groups took each value (Group A: 12 responses, Group B: 14). Which group's data has the greater standard deviation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The groups have the same standard deviation, because they have the same values.",
+        "rationale": "The frequencies differ, so the spreads differ."
+      },
+      {
+        "id": "B",
+        "text": "Group A, because its responses cluster near the center.",
+        "rationale": "Clustering near the center means a SMALLER standard deviation."
+      },
+      {
+        "id": "C",
+        "text": "Group B, because its mean is larger.",
+        "rationale": "Standard deviation measures spread, not the size of the mean."
+      },
+      {
+        "id": "D",
+        "text": "Group B, because its responses are spread farther from the center.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "Group A, because it has more responses at a single value.",
+        "rationale": "A tall peak at the center indicates less spread."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Group B has many responses at the extreme values and few in the middle, so its spread (standard deviation) is larger.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "table",
+      "standard-deviation",
+      "family:st_compare_tables"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Number of responses by value",
+        "headers": [
+          "Value",
+          "Group A",
+          "Group B"
+        ],
+        "rows": [
+          [
+            "1",
+            "1",
+            "5"
+          ],
+          [
+            "2",
+            "2",
+            "2"
+          ],
+          [
+            "3",
+            "6",
+            "0"
+          ],
+          [
+            "4",
+            "3",
+            "1"
+          ],
+          [
+            "5",
+            "0",
+            "6"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "wide=B"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0005",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "mean_median_mode",
+    "prompt": "The table summarizes data about children. How many children are represented in the table in total?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "22",
+        "rationale": "Arithmetic slip; recheck the sum."
+      },
+      {
+        "id": "B",
+        "text": "47",
+        "rationale": "That is the total of all the values, not the number of children."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Add the frequencies, not the values."
+      },
+      {
+        "id": "D",
+        "text": "9",
+        "rationale": "That is one frequency, not the total."
+      },
+      {
+        "id": "E",
+        "text": "21",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Add the frequencies: 9 + 1 + 8 + 3 = 21.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "table",
+      "family:st_frequency_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Siblings",
+          "Number of children"
+        ],
+        "rows": [
+          [
+            "1",
+            "9"
+          ],
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3",
+            "8"
+          ],
+          [
+            "4",
+            "3"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=21"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0006",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "What is the mean (average) of the data set 18, 25, 12, 10, 15?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "80",
+        "rationale": "This is the sum; divide by the count."
+      },
+      {
+        "id": "B",
+        "text": "15",
+        "rationale": "This is the median, not the mean."
+      },
+      {
+        "id": "C",
+        "text": "17",
+        "rationale": "Recheck the sum before dividing."
+      },
+      {
+        "id": "D",
+        "text": "16",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "22",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Mean = sum ÷ count = 80 ÷ 5 = 16.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "statistics",
+      "mean",
+      "family:st_center_list"
+    ],
+    "answer_verification": "mean=16"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0007",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "mean_median_mode",
+    "prompt": "The table summarizes data for 28 children. What is the mode of the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "28",
+        "rationale": "That is the number of children."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "The mode is the most frequent value, not the largest."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "1",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "E",
+        "text": "8",
+        "rationale": "That is the frequency, not the value that occurs most."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The mode is the value with the greatest frequency: 2 (frequency 8).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "table",
+      "family:st_frequency_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Siblings",
+          "Number of children"
+        ],
+        "rows": [
+          [
+            "1",
+            "7"
+          ],
+          [
+            "2",
+            "8"
+          ],
+          [
+            "3",
+            "7"
+          ],
+          [
+            "4",
+            "6"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=2"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0008",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spread",
+    "prompt": "What is the third quartile of the data set 46, 32, 58, 12, 41, 26, 25, 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "89/2",
+        "rationale": "Recheck the median of the half."
+      },
+      {
+        "id": "B",
+        "text": "87/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "37/2",
+        "rationale": "That is the first quartile."
+      },
+      {
+        "id": "D",
+        "text": "58",
+        "rationale": "That is the minimum/maximum, not a quartile."
+      },
+      {
+        "id": "E",
+        "text": "29",
+        "rationale": "That is the median (second quartile)."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Order the data: 2, 12, 25, 26, 32, 41, 46, 58. The median is 29; the third quartile is the median of the upper half: 87/2.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "statistics",
+      "quartiles",
+      "family:st_quartiles"
+    ],
+    "answer_verification": "q1=37/2,q3=87/2"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0009",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spread",
+    "prompt": "What is the range of the data set 37, 29, 29, 42, 25, 4, 26?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "29",
+        "rationale": "This is the median, not the range."
+      },
+      {
+        "id": "B",
+        "text": "42",
+        "rationale": "This is the greatest value, not the range."
+      },
+      {
+        "id": "C",
+        "text": "46",
+        "rationale": "Subtract the least from the greatest; don't add."
+      },
+      {
+        "id": "D",
+        "text": "38",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "192/7",
+        "rationale": "This is the mean, not the range."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Range = greatest − least = 42 − 4 = 38.",
+    "estimated_time_seconds": 65,
+    "tags": [
+      "statistics",
+      "range",
+      "family:st_spread"
+    ],
+    "answer_verification": "range=38"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0010",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "The mean of four numbers is 18. Three of the numbers are 13, 27, 24. What is the fourth number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "16",
-        "rationale": "That is the sum of the three known numbers."
-      },
-      {
-        "id": "C",
-        "text": "7",
-        "rationale": "That is the mean itself, not the missing number."
-      },
-      {
-        "id": "D",
-        "text": "28",
+        "text": "72",
         "rationale": "That is the total of all four; subtract the three shown."
       },
       {
-        "id": "E",
-        "text": "16/3",
+        "id": "C",
+        "text": "64",
+        "rationale": "That is the sum of the three known numbers."
+      },
+      {
+        "id": "D",
+        "text": "64/3",
         "rationale": "The mean of the three shown isn't the missing value."
+      },
+      {
+        "id": "E",
+        "text": "18",
+        "rationale": "That is the mean itself, not the missing number."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The four numbers total 7×4 = 28; 28 − 16 = 12.",
+    "explanation": "The four numbers total 18×4 = 72; 72 − 64 = 8.",
     "estimated_time_seconds": 90,
     "tags": [
       "statistics",
       "mean",
       "family:st_missing_value"
     ],
-    "answer_verification": "missing=12"
+    "answer_verification": "missing=8"
   },
   {
-    "question_id": "act-math-statistics-easy-b0003",
+    "question_id": "act-math-statistics-easy-b0011",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "spread",
+    "prompt": "The table shows how many responses in two groups took each value (Group A: 16 responses, Group B: 17). Which group's data has the greater standard deviation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Group B, because its mean is larger.",
+        "rationale": "Standard deviation measures spread, not the size of the mean."
+      },
+      {
+        "id": "B",
+        "text": "The groups have the same standard deviation, because they have the same values.",
+        "rationale": "The frequencies differ, so the spreads differ."
+      },
+      {
+        "id": "C",
+        "text": "Group A, because its responses cluster near the center.",
+        "rationale": "Clustering near the center means a SMALLER standard deviation."
+      },
+      {
+        "id": "D",
+        "text": "Group A, because it has more responses at a single value.",
+        "rationale": "A tall peak at the center indicates less spread."
+      },
+      {
+        "id": "E",
+        "text": "Group B, because its responses are spread farther from the center.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Group B has many responses at the extreme values and few in the middle, so its spread (standard deviation) is larger.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "table",
+      "standard-deviation",
+      "family:st_compare_tables"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Number of responses by value",
+        "headers": [
+          "Value",
+          "Group A",
+          "Group B"
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "6"
+          ],
+          [
+            "2",
+            "4",
+            "3"
+          ],
+          [
+            "3",
+            "10",
+            "1"
+          ],
+          [
+            "4",
+            "2",
+            "1"
+          ],
+          [
+            "5",
+            "0",
+            "6"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "wide=B"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0012",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "spread",
+    "prompt": "The table shows how many responses in two groups took each value (Group A: 13 responses, Group B: 17). Which group's data has the greater standard deviation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Group B, because its mean is larger.",
+        "rationale": "Standard deviation measures spread, not the size of the mean."
+      },
+      {
+        "id": "B",
+        "text": "Group A, because its responses cluster near the center.",
+        "rationale": "Clustering near the center means a SMALLER standard deviation."
+      },
+      {
+        "id": "C",
+        "text": "Group A, because it has more responses at a single value.",
+        "rationale": "A tall peak at the center indicates less spread."
+      },
+      {
+        "id": "D",
+        "text": "Group B, because its responses are spread farther from the center.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "The groups have the same standard deviation, because they have the same values.",
+        "rationale": "The frequencies differ, so the spreads differ."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Group B has many responses at the extreme values and few in the middle, so its spread (standard deviation) is larger.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "table",
+      "standard-deviation",
+      "family:st_compare_tables"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Number of responses by value",
+        "headers": [
+          "Value",
+          "Group A",
+          "Group B"
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "6"
+          ],
+          [
+            "2",
+            "4",
+            "1"
+          ],
+          [
+            "3",
+            "7",
+            "1"
+          ],
+          [
+            "4",
+            "2",
+            "3"
+          ],
+          [
+            "5",
+            "0",
+            "6"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "wide=B"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0013",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "The mean of four numbers is 18. Three of the numbers are 26, 11, 14. What is the fourth number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "21",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "17",
+        "rationale": "The mean of the three shown isn't the missing value."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "E",
+        "text": "18",
+        "rationale": "That is the mean itself, not the missing number."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The four numbers total 18×4 = 72; 72 − 51 = 21.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "mean",
+      "family:st_missing_value"
+    ],
+    "answer_verification": "missing=21"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0014",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "mean_median_mode",
+    "prompt": "The table summarizes data about children. How many children are represented in the table in total?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "43",
+        "rationale": "That is the total of all the values, not the number of children."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "Add the frequencies, not the values."
+      },
+      {
+        "id": "C",
+        "text": "28",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "8",
+        "rationale": "That is one frequency, not the total."
+      },
+      {
+        "id": "E",
+        "text": "29",
+        "rationale": "Arithmetic slip; recheck the sum."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Add the frequencies: 7 + 7 + 6 + 8 = 28.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "table",
+      "family:st_frequency_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Siblings",
+          "Number of children"
+        ],
+        "rows": [
+          [
+            "0",
+            "7"
+          ],
+          [
+            "1",
+            "7"
+          ],
+          [
+            "2",
+            "6"
+          ],
+          [
+            "3",
+            "8"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=28"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0015",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "mean_median_mode",
+    "prompt": "The table summarizes data for 17 children. What is the mode of the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "That is the frequency, not the value that occurs most."
+      },
+      {
+        "id": "C",
+        "text": "17",
+        "rationale": "That is the number of children."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "That value occurs least often."
+      },
+      {
+        "id": "E",
+        "text": "9",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The mode is the value with the greatest frequency: 4 (frequency 8).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "table",
+      "family:st_frequency_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Siblings",
+          "Number of children"
+        ],
+        "rows": [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "2",
+            "4"
+          ],
+          [
+            "3",
+            "2"
+          ],
+          [
+            "4",
+            "8"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=4"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0016",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "The mean of four numbers is 17. Three of the numbers are 15, 11, 21. What is the fourth number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "21",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "17",
+        "rationale": "That is the mean itself, not the missing number."
+      },
+      {
+        "id": "C",
+        "text": "47",
+        "rationale": "That is the sum of the three known numbers."
+      },
+      {
+        "id": "D",
+        "text": "68",
+        "rationale": "That is the total of all four; subtract the three shown."
+      },
+      {
+        "id": "E",
+        "text": "47/3",
+        "rationale": "The mean of the three shown isn't the missing value."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The four numbers total 17×4 = 68; 68 − 47 = 21.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "mean",
+      "family:st_missing_value"
+    ],
+    "answer_verification": "missing=21"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0017",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spread",
+    "prompt": "What is the first quartile of the data set 30, 54, 19, 13, 30, 57, 13, 23?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "13",
+        "rationale": "That is the minimum/maximum, not a quartile."
+      },
+      {
+        "id": "B",
+        "text": "42",
+        "rationale": "That is the third quartile."
+      },
+      {
+        "id": "C",
+        "text": "53/2",
+        "rationale": "That is the median (second quartile)."
+      },
+      {
+        "id": "D",
+        "text": "17",
+        "rationale": "Recheck the median of the half."
+      },
+      {
+        "id": "E",
+        "text": "16",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Order the data: 13, 13, 19, 23, 30, 30, 54, 57. The median is 53/2; the first quartile is the median of the lower half: 16.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "statistics",
+      "quartiles",
+      "family:st_quartiles"
+    ],
+    "answer_verification": "q1=16,q3=42"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0018",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "The data set 10, 12, 19, 22, 32, 33, 40 has mean 24 and median 22. If the value 100 is added to the set, which statistic changes by more?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Neither changes, because one value cannot affect a summary statistic.",
+        "rationale": "Every value affects the mean."
+      },
+      {
+        "id": "B",
+        "text": "The mean, which increases from 24 to 67/2.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "The median, which increases from 22 to 100.",
+        "rationale": "The median is the middle value; it does not jump to the new value."
+      },
+      {
+        "id": "D",
+        "text": "The median, which increases from 22 to 27.",
+        "rationale": "The median moves only to 27; the mean moves to 67/2."
+      },
+      {
+        "id": "E",
+        "text": "Both change by the same amount.",
+        "rationale": "The mean is pulled by the outlier much more than the median."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "New mean = (168 + 100)/8 = 67/2; new median = 27. The mean changes far more.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "statistics",
+      "outlier",
+      "family:st_outlier_effect"
+    ],
+    "answer_verification": "mean 24->67/2, median 22->27"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0019",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "The mean of the data set 8, 26, 32, 36, 38 is 28. If 3 is added to every value, what is the new mean?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "28",
+        "rationale": "The mean shifts by the same amount as the data."
+      },
+      {
+        "id": "B",
+        "text": "31",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "143/5",
+        "rationale": "Every value increases by 3, so the mean does too (not by 3/5)."
+      },
+      {
+        "id": "D",
+        "text": "59/2",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "E",
+        "text": "84",
+        "rationale": "The values are shifted, not multiplied."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Adding 3 to every value adds 3 to the mean: 28 + 3 = 31.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "statistics",
+      "mean",
+      "change",
+      "family:st_change_effect"
+    ],
+    "answer_verification": "val=31"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0020",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spread",
+    "prompt": "What is the range of the data set 45, 20, 27, 28, 2, 30, 34?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "28",
+        "rationale": "This is the median, not the range."
+      },
+      {
+        "id": "B",
+        "text": "43",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "47",
+        "rationale": "Subtract the least from the greatest; don't add."
+      },
+      {
+        "id": "D",
+        "text": "45",
+        "rationale": "This is the greatest value, not the range."
+      },
+      {
+        "id": "E",
+        "text": "186/7",
+        "rationale": "This is the mean, not the range."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Range = greatest − least = 45 − 2 = 43.",
+    "estimated_time_seconds": 65,
+    "tags": [
+      "statistics",
+      "range",
+      "family:st_spread"
+    ],
+    "answer_verification": "range=43"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0021",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "spread",
+    "prompt": "The table shows how many responses in two groups took each value (Group A: 17 responses, Group B: 17). Which group's data has the greater standard deviation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Group A, because it has more responses at a single value.",
+        "rationale": "A tall peak at the center indicates less spread."
+      },
+      {
+        "id": "B",
+        "text": "Group B, because its responses are spread farther from the center.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Group B, because its mean is larger.",
+        "rationale": "Standard deviation measures spread, not the size of the mean."
+      },
+      {
+        "id": "D",
+        "text": "The groups have the same standard deviation, because they have the same values.",
+        "rationale": "The frequencies differ, so the spreads differ."
+      },
+      {
+        "id": "E",
+        "text": "Group A, because its responses cluster near the center.",
+        "rationale": "Clustering near the center means a SMALLER standard deviation."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Group B has many responses at the extreme values and few in the middle, so its spread (standard deviation) is larger.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "table",
+      "standard-deviation",
+      "family:st_compare_tables"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Number of responses by value",
+        "headers": [
+          "Value",
+          "Group A",
+          "Group B"
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "8"
+          ],
+          [
+            "2",
+            "4",
+            "2"
+          ],
+          [
+            "3",
+            "8",
+            "0"
+          ],
+          [
+            "4",
+            "4",
+            "3"
+          ],
+          [
+            "5",
+            "1",
+            "4"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "wide=B"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0022",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spread",
+    "prompt": "What is the first quartile of the data set 49, 38, 27, 42, 56, 22, 58, 46?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "44",
+        "rationale": "That is the median (second quartile)."
+      },
+      {
+        "id": "B",
+        "text": "67/2",
+        "rationale": "Recheck the median of the half."
+      },
+      {
+        "id": "C",
+        "text": "65/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "105/2",
+        "rationale": "That is the third quartile."
+      },
+      {
+        "id": "E",
+        "text": "22",
+        "rationale": "That is the minimum/maximum, not a quartile."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Order the data: 22, 27, 38, 42, 46, 49, 56, 58. The median is 44; the first quartile is the median of the lower half: 65/2.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "statistics",
+      "quartiles",
+      "family:st_quartiles"
+    ],
+    "answer_verification": "q1=65/2,q3=105/2"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0023",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "The ages of 5 volunteers are 18, 13, 2, 13, 12. What is the median age?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "58/5",
+        "rationale": "This is the mean, not the median."
+      },
+      {
+        "id": "B",
+        "text": "13",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "16",
+        "rationale": "This is the range, not the median."
+      },
+      {
+        "id": "D",
+        "text": "17",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "E",
+        "text": "2",
+        "rationale": "The median is the middle value of the ordered data, not the smallest."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Order the data: 2, 12, 13, 13, 18. The middle value is 13.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "statistics",
+      "median",
+      "family:st_center_list"
+    ],
+    "answer_verification": "median=13"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0024",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spread",
+    "prompt": "What is the range of the data set 24, 10, 39, 36, 33?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "49",
+        "rationale": "Subtract the least from the greatest; don't add."
+      },
+      {
+        "id": "B",
+        "text": "29",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "142/5",
+        "rationale": "This is the mean, not the range."
+      },
+      {
+        "id": "D",
+        "text": "39",
+        "rationale": "This is the greatest value, not the range."
+      },
+      {
+        "id": "E",
+        "text": "33",
+        "rationale": "This is the median, not the range."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Range = greatest − least = 39 − 10 = 29.",
+    "estimated_time_seconds": 65,
+    "tags": [
+      "statistics",
+      "range",
+      "family:st_spread"
+    ],
+    "answer_verification": "range=29"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0025",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "The data set 16, 18, 22, 27, 37 has mean 24 and median 22. If the value 91 is added to the set, which statistic changes by more?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The median, which increases from 22 to 91.",
+        "rationale": "The median is the middle value; it does not jump to the new value."
+      },
+      {
+        "id": "B",
+        "text": "The median, which increases from 22 to 49/2.",
+        "rationale": "The median moves only to 49/2; the mean moves to 211/6."
+      },
+      {
+        "id": "C",
+        "text": "Neither changes, because one value cannot affect a summary statistic.",
+        "rationale": "Every value affects the mean."
+      },
+      {
+        "id": "D",
+        "text": "Both change by the same amount.",
+        "rationale": "The mean is pulled by the outlier much more than the median."
+      },
+      {
+        "id": "E",
+        "text": "The mean, which increases from 24 to 211/6.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "New mean = (120 + 91)/6 = 211/6; new median = 49/2. The mean changes far more.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "statistics",
+      "outlier",
+      "family:st_outlier_effect"
+    ],
+    "answer_verification": "mean 24->211/6, median 22->49/2"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0026",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "mean_median_mode",
+    "prompt": "The table summarizes data for 12 students. What is the mode of the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "The mode is the most frequent value, not the largest."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "1",
+        "rationale": "That value occurs least often."
+      },
+      {
+        "id": "D",
+        "text": "12",
+        "rationale": "That is the number of students."
+      },
+      {
+        "id": "E",
+        "text": "5",
+        "rationale": "That is the frequency, not the value that occurs most."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The mode is the value with the greatest frequency: 2 (frequency 5).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "table",
+      "family:st_frequency_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Number of pets",
+          "Number of students"
+        ],
+        "rows": [
+          [
+            "0",
+            "3"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "5"
+          ],
+          [
+            "3",
+            "3"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=2"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0027",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "mean_median_mode",
+    "prompt": "The table summarizes data about games. How many games are represented in the table in total?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "22",
+        "rationale": "Arithmetic slip; recheck the sum."
+      },
+      {
+        "id": "B",
+        "text": "21",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "9",
+        "rationale": "That is one frequency, not the total."
+      },
+      {
+        "id": "D",
+        "text": "57",
+        "rationale": "That is the total of all the values, not the number of games."
+      },
+      {
+        "id": "E",
+        "text": "10",
+        "rationale": "Add the frequencies, not the values."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Add the frequencies: 2 + 9 + 3 + 7 = 21.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "table",
+      "family:st_frequency_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Goals scored",
+          "Number of games"
+        ],
+        "rows": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "9"
+          ],
+          [
+            "3",
+            "3"
+          ],
+          [
+            "4",
+            "7"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=21"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0028",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spread",
+    "prompt": "What is the first quartile of the data set 18, 32, 38, 22, 39, 51, 34, 8?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "77/2",
+        "rationale": "That is the third quartile."
+      },
+      {
+        "id": "B",
+        "text": "33",
+        "rationale": "That is the median (second quartile)."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "That is the minimum/maximum, not a quartile."
+      },
+      {
+        "id": "D",
+        "text": "21",
+        "rationale": "Recheck the median of the half."
+      },
+      {
+        "id": "E",
+        "text": "20",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Order the data: 8, 18, 22, 32, 34, 38, 39, 51. The median is 33; the first quartile is the median of the lower half: 20.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "statistics",
+      "quartiles",
+      "family:st_quartiles"
+    ],
+    "answer_verification": "q1=20,q3=77/2"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0029",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "statistics",
+    "lesson_id": "act-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "The mean of the data set 6, 15, 17, 36, 41 is 23. If 2 is added to every value, what is the new mean?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "25",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "117/5",
+        "rationale": "Every value increases by 2, so the mean does too (not by 2/5)."
+      },
+      {
+        "id": "C",
+        "text": "23",
+        "rationale": "The mean shifts by the same amount as the data."
+      },
+      {
+        "id": "D",
+        "text": "46",
+        "rationale": "The values are shifted, not multiplied."
+      },
+      {
+        "id": "E",
+        "text": "45/2",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Adding 2 to every value adds 2 to the mean: 23 + 2 = 25.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "statistics",
+      "mean",
+      "change",
+      "family:st_change_effect"
+    ],
+    "answer_verification": "val=25"
+  },
+  {
+    "question_id": "act-math-statistics-easy-b0030",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -150,7 +1865,7 @@
     "answer_verification": "range=27"
   },
   {
-    "question_id": "act-math-statistics-easy-b0004",
+    "question_id": "act-math-statistics-easy-b0031",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -239,7 +1954,7 @@
     "answer_verification": "wide=A"
   },
   {
-    "question_id": "act-math-statistics-easy-b0005",
+    "question_id": "act-math-statistics-easy-b0032",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -289,7 +2004,7 @@
     "answer_verification": "missing=34"
   },
   {
-    "question_id": "act-math-statistics-easy-b0006",
+    "question_id": "act-math-statistics-easy-b0033",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -340,7 +2055,7 @@
     "answer_verification": "val=31"
   },
   {
-    "question_id": "act-math-statistics-easy-b0007",
+    "question_id": "act-math-statistics-easy-b0034",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -418,7 +2133,7 @@
     "answer_verification": "val=3"
   },
   {
-    "question_id": "act-math-statistics-easy-b0008",
+    "question_id": "act-math-statistics-easy-b0035",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -468,7 +2183,7 @@
     "answer_verification": "mean 15->64/3, median 15->15"
   },
   {
-    "question_id": "act-math-statistics-easy-b0009",
+    "question_id": "act-math-statistics-easy-b0036",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -519,7 +2234,7 @@
     "answer_verification": "val=23"
   },
   {
-    "question_id": "act-math-statistics-easy-b0010",
+    "question_id": "act-math-statistics-easy-b0037",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -569,7 +2284,7 @@
     "answer_verification": "range=17"
   },
   {
-    "question_id": "act-math-statistics-easy-b0011",
+    "question_id": "act-math-statistics-easy-b0038",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -619,7 +2334,7 @@
     "answer_verification": "median=9"
   },
   {
-    "question_id": "act-math-statistics-easy-b0012",
+    "question_id": "act-math-statistics-easy-b0039",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -669,7 +2384,7 @@
     "answer_verification": "range=38"
   },
   {
-    "question_id": "act-math-statistics-easy-b0013",
+    "question_id": "act-math-statistics-easy-b0040",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -719,7 +2434,7 @@
     "answer_verification": "median=15"
   },
   {
-    "question_id": "act-math-statistics-easy-b0014",
+    "question_id": "act-math-statistics-easy-b0041",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -769,7 +2484,7 @@
     "answer_verification": "range=34"
   },
   {
-    "question_id": "act-math-statistics-easy-b0015",
+    "question_id": "act-math-statistics-easy-b0042",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -819,7 +2534,7 @@
     "answer_verification": "range=32"
   },
   {
-    "question_id": "act-math-statistics-easy-b0016",
+    "question_id": "act-math-statistics-easy-b0043",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -869,7 +2584,7 @@
     "answer_verification": "q1=17/2,q3=87/2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0017",
+    "question_id": "act-math-statistics-easy-b0044",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -919,7 +2634,7 @@
     "answer_verification": "missing=9"
   },
   {
-    "question_id": "act-math-statistics-easy-b0018",
+    "question_id": "act-math-statistics-easy-b0045",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -970,7 +2685,7 @@
     "answer_verification": "val=32"
   },
   {
-    "question_id": "act-math-statistics-easy-b0019",
+    "question_id": "act-math-statistics-easy-b0046",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1020,7 +2735,7 @@
     "answer_verification": "range=29"
   },
   {
-    "question_id": "act-math-statistics-easy-b0020",
+    "question_id": "act-math-statistics-easy-b0047",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1070,7 +2785,7 @@
     "answer_verification": "mean=16"
   },
   {
-    "question_id": "act-math-statistics-easy-b0021",
+    "question_id": "act-math-statistics-easy-b0048",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1148,7 +2863,7 @@
     "answer_verification": "val=1"
   },
   {
-    "question_id": "act-math-statistics-easy-b0022",
+    "question_id": "act-math-statistics-easy-b0049",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1198,7 +2913,7 @@
     "answer_verification": "q1=32,q3=99/2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0023",
+    "question_id": "act-math-statistics-easy-b0050",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1248,7 +2963,7 @@
     "answer_verification": "range=33"
   },
   {
-    "question_id": "act-math-statistics-easy-b0024",
+    "question_id": "act-math-statistics-easy-b0051",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1298,7 +3013,7 @@
     "answer_verification": "missing=4"
   },
   {
-    "question_id": "act-math-statistics-easy-b0025",
+    "question_id": "act-math-statistics-easy-b0052",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1348,7 +3063,7 @@
     "answer_verification": "mean 24->145/4, median 16->23"
   },
   {
-    "question_id": "act-math-statistics-easy-b0026",
+    "question_id": "act-math-statistics-easy-b0053",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1426,7 +3141,7 @@
     "answer_verification": "val=16"
   },
   {
-    "question_id": "act-math-statistics-easy-b0027",
+    "question_id": "act-math-statistics-easy-b0054",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1515,7 +3230,7 @@
     "answer_verification": "wide=B"
   },
   {
-    "question_id": "act-math-statistics-easy-b0028",
+    "question_id": "act-math-statistics-easy-b0055",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1604,7 +3319,7 @@
     "answer_verification": "wide=A"
   },
   {
-    "question_id": "act-math-statistics-easy-b0029",
+    "question_id": "act-math-statistics-easy-b0056",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1654,7 +3369,7 @@
     "answer_verification": "q1=39/2,q3=48"
   },
   {
-    "question_id": "act-math-statistics-easy-b0030",
+    "question_id": "act-math-statistics-easy-b0057",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1704,7 +3419,7 @@
     "answer_verification": "missing=34"
   },
   {
-    "question_id": "act-math-statistics-easy-b0031",
+    "question_id": "act-math-statistics-easy-b0058",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1754,7 +3469,7 @@
     "answer_verification": "median=15"
   },
   {
-    "question_id": "act-math-statistics-easy-b0032",
+    "question_id": "act-math-statistics-easy-b0059",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1804,7 +3519,7 @@
     "answer_verification": "q1=33/2,q3=111/2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0033",
+    "question_id": "act-math-statistics-easy-b0060",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1854,7 +3569,7 @@
     "answer_verification": "mean 26->273/8, median 28->59/2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0034",
+    "question_id": "act-math-statistics-easy-b0061",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1905,7 +3620,7 @@
     "answer_verification": "val=37"
   },
   {
-    "question_id": "act-math-statistics-easy-b0035",
+    "question_id": "act-math-statistics-easy-b0062",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1955,7 +3670,7 @@
     "answer_verification": "median=11"
   },
   {
-    "question_id": "act-math-statistics-easy-b0036",
+    "question_id": "act-math-statistics-easy-b0063",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2044,7 +3759,7 @@
     "answer_verification": "wide=A"
   },
   {
-    "question_id": "act-math-statistics-easy-b0037",
+    "question_id": "act-math-statistics-easy-b0064",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2094,7 +3809,7 @@
     "answer_verification": "range=34"
   },
   {
-    "question_id": "act-math-statistics-easy-b0038",
+    "question_id": "act-math-statistics-easy-b0065",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2172,7 +3887,7 @@
     "answer_verification": "val=3"
   },
   {
-    "question_id": "act-math-statistics-easy-b0039",
+    "question_id": "act-math-statistics-easy-b0066",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2222,7 +3937,7 @@
     "answer_verification": "mean 25->32, median 29->59/2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0040",
+    "question_id": "act-math-statistics-easy-b0067",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2311,7 +4026,7 @@
     "answer_verification": "wide=A"
   },
   {
-    "question_id": "act-math-statistics-easy-b0041",
+    "question_id": "act-math-statistics-easy-b0068",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2361,7 +4076,7 @@
     "answer_verification": "mean 23->215/6, median 23->24"
   },
   {
-    "question_id": "act-math-statistics-easy-b0042",
+    "question_id": "act-math-statistics-easy-b0069",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2411,7 +4126,7 @@
     "answer_verification": "missing=6"
   },
   {
-    "question_id": "act-math-statistics-easy-b0043",
+    "question_id": "act-math-statistics-easy-b0070",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2461,7 +4176,7 @@
     "answer_verification": "missing=26"
   },
   {
-    "question_id": "act-math-statistics-easy-b0044",
+    "question_id": "act-math-statistics-easy-b0071",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2511,7 +4226,7 @@
     "answer_verification": "missing=1"
   },
   {
-    "question_id": "act-math-statistics-easy-b0045",
+    "question_id": "act-math-statistics-easy-b0072",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2561,7 +4276,7 @@
     "answer_verification": "mean=13"
   },
   {
-    "question_id": "act-math-statistics-easy-b0046",
+    "question_id": "act-math-statistics-easy-b0073",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2612,7 +4327,7 @@
     "answer_verification": "val=26"
   },
   {
-    "question_id": "act-math-statistics-easy-b0047",
+    "question_id": "act-math-statistics-easy-b0074",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2662,7 +4377,7 @@
     "answer_verification": "range=30"
   },
   {
-    "question_id": "act-math-statistics-easy-b0048",
+    "question_id": "act-math-statistics-easy-b0075",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2712,7 +4427,7 @@
     "answer_verification": "mean 25->112/3, median 29->59/2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0049",
+    "question_id": "act-math-statistics-easy-b0076",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2762,7 +4477,7 @@
     "answer_verification": "q1=13,q3=101/2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0050",
+    "question_id": "act-math-statistics-easy-b0077",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2813,7 +4528,7 @@
     "answer_verification": "val=24"
   },
   {
-    "question_id": "act-math-statistics-easy-b0051",
+    "question_id": "act-math-statistics-easy-b0078",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2863,7 +4578,7 @@
     "answer_verification": "missing=2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0052",
+    "question_id": "act-math-statistics-easy-b0079",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2913,7 +4628,7 @@
     "answer_verification": "mean 27->211/6, median 28->61/2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0053",
+    "question_id": "act-math-statistics-easy-b0080",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2964,7 +4679,7 @@
     "answer_verification": "val=24"
   },
   {
-    "question_id": "act-math-statistics-easy-b0054",
+    "question_id": "act-math-statistics-easy-b0081",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3014,7 +4729,7 @@
     "answer_verification": "range=29"
   },
   {
-    "question_id": "act-math-statistics-easy-b0055",
+    "question_id": "act-math-statistics-easy-b0082",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3064,7 +4779,7 @@
     "answer_verification": "range=26"
   },
   {
-    "question_id": "act-math-statistics-easy-b0056",
+    "question_id": "act-math-statistics-easy-b0083",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3142,7 +4857,7 @@
     "answer_verification": "val=17"
   },
   {
-    "question_id": "act-math-statistics-easy-b0057",
+    "question_id": "act-math-statistics-easy-b0084",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3220,7 +4935,7 @@
     "answer_verification": "val=1"
   },
   {
-    "question_id": "act-math-statistics-easy-b0058",
+    "question_id": "act-math-statistics-easy-b0085",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3270,7 +4985,7 @@
     "answer_verification": "range=33"
   },
   {
-    "question_id": "act-math-statistics-easy-b0059",
+    "question_id": "act-math-statistics-easy-b0086",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3320,7 +5035,7 @@
     "answer_verification": "missing=8"
   },
   {
-    "question_id": "act-math-statistics-easy-b0060",
+    "question_id": "act-math-statistics-easy-b0087",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3370,7 +5085,7 @@
     "answer_verification": "median=10"
   },
   {
-    "question_id": "act-math-statistics-easy-b0061",
+    "question_id": "act-math-statistics-easy-b0088",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3421,7 +5136,7 @@
     "answer_verification": "val=23"
   },
   {
-    "question_id": "act-math-statistics-easy-b0062",
+    "question_id": "act-math-statistics-easy-b0089",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3471,7 +5186,7 @@
     "answer_verification": "range=32"
   },
   {
-    "question_id": "act-math-statistics-easy-b0063",
+    "question_id": "act-math-statistics-easy-b0090",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3521,7 +5236,7 @@
     "answer_verification": "missing=10"
   },
   {
-    "question_id": "act-math-statistics-easy-b0064",
+    "question_id": "act-math-statistics-easy-b0091",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3571,7 +5286,7 @@
     "answer_verification": "median=12"
   },
   {
-    "question_id": "act-math-statistics-easy-b0065",
+    "question_id": "act-math-statistics-easy-b0092",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3621,7 +5336,7 @@
     "answer_verification": "mean=16"
   },
   {
-    "question_id": "act-math-statistics-easy-b0066",
+    "question_id": "act-math-statistics-easy-b0093",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3671,7 +5386,7 @@
     "answer_verification": "q1=14,q3=38"
   },
   {
-    "question_id": "act-math-statistics-easy-b0067",
+    "question_id": "act-math-statistics-easy-b0094",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3721,7 +5436,7 @@
     "answer_verification": "missing=23"
   },
   {
-    "question_id": "act-math-statistics-easy-b0068",
+    "question_id": "act-math-statistics-easy-b0095",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3771,7 +5486,7 @@
     "answer_verification": "q1=23/2,q3=101/2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0069",
+    "question_id": "act-math-statistics-easy-b0096",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3821,7 +5536,7 @@
     "answer_verification": "range=24"
   },
   {
-    "question_id": "act-math-statistics-easy-b0070",
+    "question_id": "act-math-statistics-easy-b0097",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3871,7 +5586,7 @@
     "answer_verification": "q1=13,q3=53/2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0071",
+    "question_id": "act-math-statistics-easy-b0098",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3949,7 +5664,7 @@
     "answer_verification": "val=18"
   },
   {
-    "question_id": "act-math-statistics-easy-b0072",
+    "question_id": "act-math-statistics-easy-b0099",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3999,7 +5714,7 @@
     "answer_verification": "mean 34->331/8, median 38->38"
   },
   {
-    "question_id": "act-math-statistics-easy-b0073",
+    "question_id": "act-math-statistics-easy-b0100",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4088,7 +5803,7 @@
     "answer_verification": "wide=B"
   },
   {
-    "question_id": "act-math-statistics-easy-b0074",
+    "question_id": "act-math-statistics-easy-b0101",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4139,7 +5854,7 @@
     "answer_verification": "val=35"
   },
   {
-    "question_id": "act-math-statistics-easy-b0075",
+    "question_id": "act-math-statistics-easy-b0102",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4189,7 +5904,7 @@
     "answer_verification": "median=12"
   },
   {
-    "question_id": "act-math-statistics-easy-b0076",
+    "question_id": "act-math-statistics-easy-b0103",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4239,7 +5954,7 @@
     "answer_verification": "q1=10,q3=39"
   },
   {
-    "question_id": "act-math-statistics-easy-b0077",
+    "question_id": "act-math-statistics-easy-b0104",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4289,7 +6004,7 @@
     "answer_verification": "mean=17"
   },
   {
-    "question_id": "act-math-statistics-easy-b0078",
+    "question_id": "act-math-statistics-easy-b0105",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4367,7 +6082,7 @@
     "answer_verification": "val=25"
   },
   {
-    "question_id": "act-math-statistics-easy-b0079",
+    "question_id": "act-math-statistics-easy-b0106",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4417,7 +6132,7 @@
     "answer_verification": "mean=14"
   },
   {
-    "question_id": "act-math-statistics-easy-b0080",
+    "question_id": "act-math-statistics-easy-b0107",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4467,7 +6182,7 @@
     "answer_verification": "mean 19->251/8, median 16->18"
   },
   {
-    "question_id": "act-math-statistics-easy-b0081",
+    "question_id": "act-math-statistics-easy-b0108",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4518,7 +6233,7 @@
     "answer_verification": "val=26"
   },
   {
-    "question_id": "act-math-statistics-easy-b0082",
+    "question_id": "act-math-statistics-easy-b0109",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4568,7 +6283,7 @@
     "answer_verification": "missing=1"
   },
   {
-    "question_id": "act-math-statistics-easy-b0083",
+    "question_id": "act-math-statistics-easy-b0110",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4619,7 +6334,7 @@
     "answer_verification": "val=37"
   },
   {
-    "question_id": "act-math-statistics-easy-b0084",
+    "question_id": "act-math-statistics-easy-b0111",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4669,7 +6384,7 @@
     "answer_verification": "mean 20->92/3, median 23->47/2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0085",
+    "question_id": "act-math-statistics-easy-b0112",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4747,7 +6462,7 @@
     "answer_verification": "val=3"
   },
   {
-    "question_id": "act-math-statistics-easy-b0086",
+    "question_id": "act-math-statistics-easy-b0113",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4797,7 +6512,7 @@
     "answer_verification": "missing=27"
   },
   {
-    "question_id": "act-math-statistics-easy-b0087",
+    "question_id": "act-math-statistics-easy-b0114",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4886,7 +6601,7 @@
     "answer_verification": "wide=A"
   },
   {
-    "question_id": "act-math-statistics-easy-b0088",
+    "question_id": "act-math-statistics-easy-b0115",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4936,7 +6651,7 @@
     "answer_verification": "mean 22->129/4, median 19->45/2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0089",
+    "question_id": "act-math-statistics-easy-b0116",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5014,7 +6729,7 @@
     "answer_verification": "val=3"
   },
   {
-    "question_id": "act-math-statistics-easy-b0090",
+    "question_id": "act-math-statistics-easy-b0117",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5064,7 +6779,7 @@
     "answer_verification": "q1=13/2,q3=37"
   },
   {
-    "question_id": "act-math-statistics-easy-b0091",
+    "question_id": "act-math-statistics-easy-b0118",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5153,7 +6868,7 @@
     "answer_verification": "wide=B"
   },
   {
-    "question_id": "act-math-statistics-easy-b0092",
+    "question_id": "act-math-statistics-easy-b0119",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5203,7 +6918,7 @@
     "answer_verification": "mean 26->37, median 29->63/2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0093",
+    "question_id": "act-math-statistics-easy-b0120",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5292,7 +7007,7 @@
     "answer_verification": "wide=B"
   },
   {
-    "question_id": "act-math-statistics-easy-b0094",
+    "question_id": "act-math-statistics-easy-b0121",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5342,7 +7057,7 @@
     "answer_verification": "missing=31"
   },
   {
-    "question_id": "act-math-statistics-easy-b0095",
+    "question_id": "act-math-statistics-easy-b0122",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5392,7 +7107,7 @@
     "answer_verification": "missing=3"
   },
   {
-    "question_id": "act-math-statistics-easy-b0096",
+    "question_id": "act-math-statistics-easy-b0123",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5442,7 +7157,7 @@
     "answer_verification": "mean 25->279/8, median 26->27"
   },
   {
-    "question_id": "act-math-statistics-easy-b0097",
+    "question_id": "act-math-statistics-easy-b0124",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5492,7 +7207,7 @@
     "answer_verification": "missing=25"
   },
   {
-    "question_id": "act-math-statistics-easy-b0098",
+    "question_id": "act-math-statistics-easy-b0125",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5581,7 +7296,7 @@
     "answer_verification": "wide=A"
   },
   {
-    "question_id": "act-math-statistics-easy-b0099",
+    "question_id": "act-math-statistics-easy-b0126",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5670,7 +7385,7 @@
     "answer_verification": "wide=A"
   },
   {
-    "question_id": "act-math-statistics-easy-b0100",
+    "question_id": "act-math-statistics-easy-b0127",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5721,7 +7436,7 @@
     "answer_verification": "val=25"
   },
   {
-    "question_id": "act-math-statistics-easy-b0101",
+    "question_id": "act-math-statistics-easy-b0128",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5810,7 +7525,7 @@
     "answer_verification": "wide=B"
   },
   {
-    "question_id": "act-math-statistics-easy-b0102",
+    "question_id": "act-math-statistics-easy-b0129",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5860,7 +7575,7 @@
     "answer_verification": "q1=43/2,q3=42"
   },
   {
-    "question_id": "act-math-statistics-easy-b0103",
+    "question_id": "act-math-statistics-easy-b0130",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5910,7 +7625,7 @@
     "answer_verification": "mean 21->103/3, median 18->37/2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0104",
+    "question_id": "act-math-statistics-easy-b0131",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5960,7 +7675,7 @@
     "answer_verification": "q1=29/2,q3=29"
   },
   {
-    "question_id": "act-math-statistics-easy-b0105",
+    "question_id": "act-math-statistics-easy-b0132",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6010,7 +7725,7 @@
     "answer_verification": "range=26"
   },
   {
-    "question_id": "act-math-statistics-easy-b0106",
+    "question_id": "act-math-statistics-easy-b0133",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6060,7 +7775,7 @@
     "answer_verification": "median=20"
   },
   {
-    "question_id": "act-math-statistics-easy-b0107",
+    "question_id": "act-math-statistics-easy-b0134",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6138,7 +7853,7 @@
     "answer_verification": "val=17"
   },
   {
-    "question_id": "act-math-statistics-easy-b0108",
+    "question_id": "act-math-statistics-easy-b0135",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6188,7 +7903,7 @@
     "answer_verification": "missing=27"
   },
   {
-    "question_id": "act-math-statistics-easy-b0109",
+    "question_id": "act-math-statistics-easy-b0136",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6266,7 +7981,7 @@
     "answer_verification": "val=19"
   },
   {
-    "question_id": "act-math-statistics-easy-b0110",
+    "question_id": "act-math-statistics-easy-b0137",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6316,7 +8031,7 @@
     "answer_verification": "mean 27->253/6, median 30->65/2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0111",
+    "question_id": "act-math-statistics-easy-b0138",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6366,7 +8081,7 @@
     "answer_verification": "mean 20->175/6, median 17->19"
   },
   {
-    "question_id": "act-math-statistics-easy-b0112",
+    "question_id": "act-math-statistics-easy-b0139",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6416,7 +8131,7 @@
     "answer_verification": "range=30"
   },
   {
-    "question_id": "act-math-statistics-easy-b0113",
+    "question_id": "act-math-statistics-easy-b0140",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6467,7 +8182,7 @@
     "answer_verification": "val=32"
   },
   {
-    "question_id": "act-math-statistics-easy-b0114",
+    "question_id": "act-math-statistics-easy-b0141",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6517,7 +8232,7 @@
     "answer_verification": "missing=5"
   },
   {
-    "question_id": "act-math-statistics-easy-b0115",
+    "question_id": "act-math-statistics-easy-b0142",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6568,7 +8283,7 @@
     "answer_verification": "val=31"
   },
   {
-    "question_id": "act-math-statistics-easy-b0116",
+    "question_id": "act-math-statistics-easy-b0143",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6618,7 +8333,7 @@
     "answer_verification": "range=41"
   },
   {
-    "question_id": "act-math-statistics-easy-b0117",
+    "question_id": "act-math-statistics-easy-b0144",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6707,7 +8422,7 @@
     "answer_verification": "wide=B"
   },
   {
-    "question_id": "act-math-statistics-easy-b0118",
+    "question_id": "act-math-statistics-easy-b0145",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6757,7 +8472,7 @@
     "answer_verification": "mean 26->40, median 25->55/2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0119",
+    "question_id": "act-math-statistics-easy-b0146",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6807,7 +8522,7 @@
     "answer_verification": "range=33"
   },
   {
-    "question_id": "act-math-statistics-easy-b0120",
+    "question_id": "act-math-statistics-easy-b0147",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6896,7 +8611,7 @@
     "answer_verification": "wide=A"
   },
   {
-    "question_id": "act-math-statistics-easy-b0121",
+    "question_id": "act-math-statistics-easy-b0148",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6985,7 +8700,7 @@
     "answer_verification": "wide=A"
   },
   {
-    "question_id": "act-math-statistics-easy-b0122",
+    "question_id": "act-math-statistics-easy-b0149",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7035,7 +8750,7 @@
     "answer_verification": "q1=47/2,q3=89/2"
   },
   {
-    "question_id": "act-math-statistics-easy-b0123",
+    "question_id": "act-math-statistics-easy-b0150",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7085,7 +8800,7 @@
     "answer_verification": "q1=8,q3=29"
   },
   {
-    "question_id": "act-math-statistics-easy-b0124",
+    "question_id": "act-math-statistics-easy-b0151",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7174,7 +8889,7 @@
     "answer_verification": "wide=A"
   },
   {
-    "question_id": "act-math-statistics-easy-b0125",
+    "question_id": "act-math-statistics-easy-b0152",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7263,7 +8978,7 @@
     "answer_verification": "wide=B"
   },
   {
-    "question_id": "act-math-statistics-easy-b0126",
+    "question_id": "act-math-statistics-easy-b0153",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7313,7 +9028,7 @@
     "answer_verification": "missing=12"
   },
   {
-    "question_id": "act-math-statistics-easy-b0127",
+    "question_id": "act-math-statistics-easy-b0154",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7402,7 +9117,7 @@
     "answer_verification": "wide=B"
   },
   {
-    "question_id": "act-math-statistics-easy-b0128",
+    "question_id": "act-math-statistics-easy-b0155",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7452,7 +9167,7 @@
     "answer_verification": "median=15"
   },
   {
-    "question_id": "act-math-statistics-easy-b0129",
+    "question_id": "act-math-statistics-easy-b0156",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7502,7 +9217,7 @@
     "answer_verification": "median=11"
   },
   {
-    "question_id": "act-math-statistics-easy-b0130",
+    "question_id": "act-math-statistics-easy-b0157",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7591,7 +9306,7 @@
     "answer_verification": "wide=A"
   },
   {
-    "question_id": "act-math-statistics-easy-b0131",
+    "question_id": "act-math-statistics-easy-b0158",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7680,7 +9395,7 @@
     "answer_verification": "wide=A"
   },
   {
-    "question_id": "act-math-statistics-easy-b0132",
+    "question_id": "act-math-statistics-easy-b0159",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7730,7 +9445,7 @@
     "answer_verification": "missing=16"
   },
   {
-    "question_id": "act-math-statistics-easy-b0133",
+    "question_id": "act-math-statistics-easy-b0160",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7778,1596 +9493,5 @@
       "family:st_missing_value"
     ],
     "answer_verification": "missing=8"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0134",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "A sample of 5 packages had weights, in pounds, of 20, 9, 4, 11, 26. What is the mean weight?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "14",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "11",
-        "rationale": "This is the median, not the mean."
-      },
-      {
-        "id": "E",
-        "text": "7",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Mean = sum ÷ count = 70 ÷ 5 = 14.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "statistics",
-      "mean",
-      "family:st_center_list"
-    ],
-    "answer_verification": "mean=14"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0135",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The data set 15, 15, 22, 30, 31, 34, 35 has mean 26 and median 30. If the value 103 is added to the set, which statistic changes by more?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The mean, which increases from 26 to 285/8.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "The median, which increases from 30 to 61/2.",
-        "rationale": "The median moves only to 61/2; the mean moves to 285/8."
-      },
-      {
-        "id": "C",
-        "text": "Both change by the same amount.",
-        "rationale": "The mean is pulled by the outlier much more than the median."
-      },
-      {
-        "id": "D",
-        "text": "The median, which increases from 30 to 103.",
-        "rationale": "The median is the middle value; it does not jump to the new value."
-      },
-      {
-        "id": "E",
-        "text": "Neither changes, because one value cannot affect a summary statistic.",
-        "rationale": "Every value affects the mean."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "New mean = (182 + 103)/8 = 285/8; new median = 61/2. The mean changes far more.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "statistics",
-      "outlier",
-      "family:st_outlier_effect"
-    ],
-    "answer_verification": "mean 26->285/8, median 30->61/2"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0136",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The mean of four numbers is 19. Three of the numbers are 11, 8, 25. What is the fourth number?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "32",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "76",
-        "rationale": "That is the total of all four; subtract the three shown."
-      },
-      {
-        "id": "C",
-        "text": "19",
-        "rationale": "That is the mean itself, not the missing number."
-      },
-      {
-        "id": "D",
-        "text": "44/3",
-        "rationale": "The mean of the three shown isn't the missing value."
-      },
-      {
-        "id": "E",
-        "text": "44",
-        "rationale": "That is the sum of the three known numbers."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The four numbers total 19×4 = 76; 76 − 44 = 32.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "mean",
-      "family:st_missing_value"
-    ],
-    "answer_verification": "missing=32"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0137",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data for 20 games. What is the mode of the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7",
-        "rationale": "That is the frequency, not the value that occurs most."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "The mode is the most frequent value, not the largest."
-      },
-      {
-        "id": "C",
-        "text": "-2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "20",
-        "rationale": "That is the number of games."
-      },
-      {
-        "id": "E",
-        "text": "1",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "The mode is the value with the greatest frequency: 1 (frequency 7).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "table",
-      "family:st_frequency_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Goals scored",
-          "Number of games"
-        ],
-        "rows": [
-          [
-            "1",
-            "7"
-          ],
-          [
-            "2",
-            "6"
-          ],
-          [
-            "3",
-            "6"
-          ],
-          [
-            "4",
-            "1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=1"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0138",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The data set 12, 17, 19, 27, 30, 32, 38 has mean 25 and median 27. If the value 76 is added to the set, which statistic changes by more?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Both change by the same amount.",
-        "rationale": "The mean is pulled by the outlier much more than the median."
-      },
-      {
-        "id": "B",
-        "text": "The mean, which increases from 25 to 251/8.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "The median, which increases from 27 to 57/2.",
-        "rationale": "The median moves only to 57/2; the mean moves to 251/8."
-      },
-      {
-        "id": "D",
-        "text": "The median, which increases from 27 to 76.",
-        "rationale": "The median is the middle value; it does not jump to the new value."
-      },
-      {
-        "id": "E",
-        "text": "Neither changes, because one value cannot affect a summary statistic.",
-        "rationale": "Every value affects the mean."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "New mean = (175 + 76)/8 = 251/8; new median = 57/2. The mean changes far more.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "statistics",
-      "outlier",
-      "family:st_outlier_effect"
-    ],
-    "answer_verification": "mean 25->251/8, median 27->57/2"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0139",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The mean of four numbers is 14. Three of the numbers are 2, 30, 21. What is the fourth number?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "53/3",
-        "rationale": "The mean of the three shown isn't the missing value."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "14",
-        "rationale": "That is the mean itself, not the missing number."
-      },
-      {
-        "id": "D",
-        "text": "56",
-        "rationale": "That is the total of all four; subtract the three shown."
-      },
-      {
-        "id": "E",
-        "text": "53",
-        "rationale": "That is the sum of the three known numbers."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The four numbers total 14×4 = 56; 56 − 53 = 3.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "mean",
-      "family:st_missing_value"
-    ],
-    "answer_verification": "missing=3"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0140",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "What is the range of the data set 21, 35, 32, 17, 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "21",
-        "rationale": "This is the median, not the range."
-      },
-      {
-        "id": "B",
-        "text": "31",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "39",
-        "rationale": "Subtract the least from the greatest; don't add."
-      },
-      {
-        "id": "D",
-        "text": "109/5",
-        "rationale": "This is the mean, not the range."
-      },
-      {
-        "id": "E",
-        "text": "35",
-        "rationale": "This is the greatest value, not the range."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Range = greatest − least = 35 − 4 = 31.",
-    "estimated_time_seconds": 65,
-    "tags": [
-      "statistics",
-      "range",
-      "family:st_spread"
-    ],
-    "answer_verification": "range=31"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0141",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "What is the median of the data set 16, 21, 13, 12, 5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "13",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "5",
-        "rationale": "The median is the middle value of the ordered data, not the smallest."
-      },
-      {
-        "id": "C",
-        "text": "17",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "16",
-        "rationale": "This is the range, not the median."
-      },
-      {
-        "id": "E",
-        "text": "67/5",
-        "rationale": "This is the mean, not the median."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Order the data: 5, 12, 13, 16, 21. The middle value is 13.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "statistics",
-      "median",
-      "family:st_center_list"
-    ],
-    "answer_verification": "median=13"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0142",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "spread",
-    "prompt": "The table shows how many responses in two groups took each value (Group A: 15 responses, Group B: 19). Which group's data has the greater standard deviation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Group B, because its mean is larger.",
-        "rationale": "Standard deviation measures spread, not the size of the mean."
-      },
-      {
-        "id": "B",
-        "text": "Group A, because it has more responses at a single value.",
-        "rationale": "A tall peak at the center indicates less spread."
-      },
-      {
-        "id": "C",
-        "text": "The groups have the same standard deviation, because they have the same values.",
-        "rationale": "The frequencies differ, so the spreads differ."
-      },
-      {
-        "id": "D",
-        "text": "Group B, because its responses are spread farther from the center.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "Group A, because its responses cluster near the center.",
-        "rationale": "Clustering near the center means a SMALLER standard deviation."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Group B has many responses at the extreme values and few in the middle, so its spread (standard deviation) is larger.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "table",
-      "standard-deviation",
-      "family:st_compare_tables"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Number of responses by value",
-        "headers": [
-          "Value",
-          "Group A",
-          "Group B"
-        ],
-        "rows": [
-          [
-            "1",
-            "0",
-            "7"
-          ],
-          [
-            "2",
-            "2",
-            "2"
-          ],
-          [
-            "3",
-            "10",
-            "0"
-          ],
-          [
-            "4",
-            "2",
-            "3"
-          ],
-          [
-            "5",
-            "1",
-            "7"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "wide=B"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0143",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "What is the range of the data set 43, 27, 4, 9, 10, 39, 5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "47",
-        "rationale": "Subtract the least from the greatest; don't add."
-      },
-      {
-        "id": "B",
-        "text": "43",
-        "rationale": "This is the greatest value, not the range."
-      },
-      {
-        "id": "C",
-        "text": "39",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "10",
-        "rationale": "This is the median, not the range."
-      },
-      {
-        "id": "E",
-        "text": "137/7",
-        "rationale": "This is the mean, not the range."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Range = greatest − least = 43 − 4 = 39.",
-    "estimated_time_seconds": 65,
-    "tags": [
-      "statistics",
-      "range",
-      "family:st_spread"
-    ],
-    "answer_verification": "range=39"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0144",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The data set 17, 17, 22, 24, 32, 33, 37 has mean 26 and median 24. If the value 88 is added to the set, which statistic changes by more?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The mean, which increases from 26 to 135/4.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "The median, which increases from 24 to 28.",
-        "rationale": "The median moves only to 28; the mean moves to 135/4."
-      },
-      {
-        "id": "C",
-        "text": "Both change by the same amount.",
-        "rationale": "The mean is pulled by the outlier much more than the median."
-      },
-      {
-        "id": "D",
-        "text": "The median, which increases from 24 to 88.",
-        "rationale": "The median is the middle value; it does not jump to the new value."
-      },
-      {
-        "id": "E",
-        "text": "Neither changes, because one value cannot affect a summary statistic.",
-        "rationale": "Every value affects the mean."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "New mean = (182 + 88)/8 = 135/4; new median = 28. The mean changes far more.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "statistics",
-      "outlier",
-      "family:st_outlier_effect"
-    ],
-    "answer_verification": "mean 26->135/4, median 24->28"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0145",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "The scores on a quiz were 18, 12, 40, 14, 32. What is the range of the scores?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "116/5",
-        "rationale": "This is the mean, not the range."
-      },
-      {
-        "id": "B",
-        "text": "28",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "52",
-        "rationale": "Subtract the least from the greatest; don't add."
-      },
-      {
-        "id": "D",
-        "text": "18",
-        "rationale": "This is the median, not the range."
-      },
-      {
-        "id": "E",
-        "text": "40",
-        "rationale": "This is the greatest value, not the range."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Range = greatest − least = 40 − 12 = 28.",
-    "estimated_time_seconds": 65,
-    "tags": [
-      "statistics",
-      "range",
-      "family:st_spread"
-    ],
-    "answer_verification": "range=28"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0146",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The mean of four numbers is 9. Three of the numbers are 7, 20, 5. What is the fourth number?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "32/3",
-        "rationale": "The mean of the three shown isn't the missing value."
-      },
-      {
-        "id": "C",
-        "text": "32",
-        "rationale": "That is the sum of the three known numbers."
-      },
-      {
-        "id": "D",
-        "text": "36",
-        "rationale": "That is the total of all four; subtract the three shown."
-      },
-      {
-        "id": "E",
-        "text": "9",
-        "rationale": "That is the mean itself, not the missing number."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The four numbers total 9×4 = 36; 36 − 32 = 4.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "mean",
-      "family:st_missing_value"
-    ],
-    "answer_verification": "missing=4"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0147",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data for 19 games. What is the mode of the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "19",
-        "rationale": "That is the number of games."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "The mode is the most frequent value, not the largest."
-      },
-      {
-        "id": "C",
-        "text": "-3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "That is the frequency, not the value that occurs most."
-      },
-      {
-        "id": "E",
-        "text": "0",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "The mode is the value with the greatest frequency: 0 (frequency 7).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "table",
-      "family:st_frequency_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Goals scored",
-          "Number of games"
-        ],
-        "rows": [
-          [
-            "0",
-            "7"
-          ],
-          [
-            "1",
-            "6"
-          ],
-          [
-            "2",
-            "4"
-          ],
-          [
-            "3",
-            "2"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=0"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0148",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "spread",
-    "prompt": "The table shows how many responses in two groups took each value (Group A: 15 responses, Group B: 16). Which group's data has the greater standard deviation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Group A, because its responses are spread farther from the center.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Group B, because it has more responses at a single value.",
-        "rationale": "A tall peak at the center indicates less spread."
-      },
-      {
-        "id": "C",
-        "text": "Group B, because its responses cluster near the center.",
-        "rationale": "Clustering near the center means a SMALLER standard deviation."
-      },
-      {
-        "id": "D",
-        "text": "The groups have the same standard deviation, because they have the same values.",
-        "rationale": "The frequencies differ, so the spreads differ."
-      },
-      {
-        "id": "E",
-        "text": "Group A, because its mean is larger.",
-        "rationale": "Standard deviation measures spread, not the size of the mean."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Group A has many responses at the extreme values and few in the middle, so its spread (standard deviation) is larger.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "table",
-      "standard-deviation",
-      "family:st_compare_tables"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Number of responses by value",
-        "headers": [
-          "Value",
-          "Group A",
-          "Group B"
-        ],
-        "rows": [
-          [
-            "1",
-            "6",
-            "1"
-          ],
-          [
-            "2",
-            "3",
-            "3"
-          ],
-          [
-            "3",
-            "1",
-            "7"
-          ],
-          [
-            "4",
-            "1",
-            "4"
-          ],
-          [
-            "5",
-            "4",
-            "1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "wide=A"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0149",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The numbers of points Maya scored in 5 games were 25, 19, 23, 2, 6. What was the mean number of points per game?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "75",
-        "rationale": "This is the sum; divide by the count."
-      },
-      {
-        "id": "B",
-        "text": "16",
-        "rationale": "Recheck the sum before dividing."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "23",
-        "rationale": "This is the range, not the mean."
-      },
-      {
-        "id": "E",
-        "text": "19",
-        "rationale": "This is the median, not the mean."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Mean = sum ÷ count = 75 ÷ 5 = 15.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "statistics",
-      "mean",
-      "family:st_center_list"
-    ],
-    "answer_verification": "mean=15"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0150",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The mean of four numbers is 20. Three of the numbers are 30, 18, 14. What is the fourth number?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "62/3",
-        "rationale": "The mean of the three shown isn't the missing value."
-      },
-      {
-        "id": "B",
-        "text": "80",
-        "rationale": "That is the total of all four; subtract the three shown."
-      },
-      {
-        "id": "C",
-        "text": "20",
-        "rationale": "That is the mean itself, not the missing number."
-      },
-      {
-        "id": "D",
-        "text": "62",
-        "rationale": "That is the sum of the three known numbers."
-      },
-      {
-        "id": "E",
-        "text": "18",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "The four numbers total 20×4 = 80; 80 − 62 = 18.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "mean",
-      "family:st_missing_value"
-    ],
-    "answer_verification": "missing=18"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0151",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "What is the range of the data set 44, 25, 20, 38, 35?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "162/5",
-        "rationale": "This is the mean, not the range."
-      },
-      {
-        "id": "B",
-        "text": "44",
-        "rationale": "This is the greatest value, not the range."
-      },
-      {
-        "id": "C",
-        "text": "24",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "64",
-        "rationale": "Subtract the least from the greatest; don't add."
-      },
-      {
-        "id": "E",
-        "text": "35",
-        "rationale": "This is the median, not the range."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Range = greatest − least = 44 − 20 = 24.",
-    "estimated_time_seconds": 65,
-    "tags": [
-      "statistics",
-      "range",
-      "family:st_spread"
-    ],
-    "answer_verification": "range=24"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0152",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The mean of four numbers is 14. Three of the numbers are 6, 12, 13. What is the fourth number?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "14",
-        "rationale": "That is the mean itself, not the missing number."
-      },
-      {
-        "id": "B",
-        "text": "31/3",
-        "rationale": "The mean of the three shown isn't the missing value."
-      },
-      {
-        "id": "C",
-        "text": "31",
-        "rationale": "That is the sum of the three known numbers."
-      },
-      {
-        "id": "D",
-        "text": "25",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "56",
-        "rationale": "That is the total of all four; subtract the three shown."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The four numbers total 14×4 = 56; 56 − 31 = 25.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "mean",
-      "family:st_missing_value"
-    ],
-    "answer_verification": "missing=25"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0153",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The mean of four numbers is 13. Three of the numbers are 20, 3, 19. What is the fourth number?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "42",
-        "rationale": "That is the sum of the three known numbers."
-      },
-      {
-        "id": "B",
-        "text": "13",
-        "rationale": "That is the mean itself, not the missing number."
-      },
-      {
-        "id": "C",
-        "text": "10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "52",
-        "rationale": "That is the total of all four; subtract the three shown."
-      },
-      {
-        "id": "E",
-        "text": "14",
-        "rationale": "The mean of the three shown isn't the missing value."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The four numbers total 13×4 = 52; 52 − 42 = 10.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "mean",
-      "family:st_missing_value"
-    ],
-    "answer_verification": "missing=10"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0154",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The mean of four numbers is 16. Three of the numbers are 2, 12, 17. What is the fourth number?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "31",
-        "rationale": "That is the sum of the three known numbers."
-      },
-      {
-        "id": "B",
-        "text": "16",
-        "rationale": "That is the mean itself, not the missing number."
-      },
-      {
-        "id": "C",
-        "text": "31/3",
-        "rationale": "The mean of the three shown isn't the missing value."
-      },
-      {
-        "id": "D",
-        "text": "33",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "64",
-        "rationale": "That is the total of all four; subtract the three shown."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The four numbers total 16×4 = 64; 64 − 31 = 33.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "mean",
-      "family:st_missing_value"
-    ],
-    "answer_verification": "missing=33"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0155",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "spread",
-    "prompt": "The table shows how many responses in two groups took each value (Group A: 15 responses, Group B: 17). Which group's data has the greater standard deviation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The groups have the same standard deviation, because they have the same values.",
-        "rationale": "The frequencies differ, so the spreads differ."
-      },
-      {
-        "id": "B",
-        "text": "Group B, because it has more responses at a single value.",
-        "rationale": "A tall peak at the center indicates less spread."
-      },
-      {
-        "id": "C",
-        "text": "Group B, because its responses cluster near the center.",
-        "rationale": "Clustering near the center means a SMALLER standard deviation."
-      },
-      {
-        "id": "D",
-        "text": "Group A, because its responses are spread farther from the center.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "Group A, because its mean is larger.",
-        "rationale": "Standard deviation measures spread, not the size of the mean."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Group A has many responses at the extreme values and few in the middle, so its spread (standard deviation) is larger.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "table",
-      "standard-deviation",
-      "family:st_compare_tables"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Number of responses by value",
-        "headers": [
-          "Value",
-          "Group A",
-          "Group B"
-        ],
-        "rows": [
-          [
-            "1",
-            "5",
-            "1"
-          ],
-          [
-            "2",
-            "1",
-            "3"
-          ],
-          [
-            "3",
-            "1",
-            "10"
-          ],
-          [
-            "4",
-            "1",
-            "2"
-          ],
-          [
-            "5",
-            "7",
-            "1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "wide=A"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0156",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "The scores on a quiz were 15, 33, 11, 38, 45. What is the range of the scores?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "33",
-        "rationale": "This is the median, not the range."
-      },
-      {
-        "id": "B",
-        "text": "34",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "56",
-        "rationale": "Subtract the least from the greatest; don't add."
-      },
-      {
-        "id": "D",
-        "text": "142/5",
-        "rationale": "This is the mean, not the range."
-      },
-      {
-        "id": "E",
-        "text": "45",
-        "rationale": "This is the greatest value, not the range."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Range = greatest − least = 45 − 11 = 34.",
-    "estimated_time_seconds": 65,
-    "tags": [
-      "statistics",
-      "range",
-      "family:st_spread"
-    ],
-    "answer_verification": "range=34"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0157",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data for 26 games. What is the mode of the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "The mode is the most frequent value, not the largest."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "That value occurs least often."
-      },
-      {
-        "id": "D",
-        "text": "9",
-        "rationale": "That is the frequency, not the value that occurs most."
-      },
-      {
-        "id": "E",
-        "text": "26",
-        "rationale": "That is the number of games."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The mode is the value with the greatest frequency: 3 (frequency 9).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "table",
-      "family:st_frequency_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Goals scored",
-          "Number of games"
-        ],
-        "rows": [
-          [
-            "1",
-            "7"
-          ],
-          [
-            "2",
-            "5"
-          ],
-          [
-            "3",
-            "9"
-          ],
-          [
-            "4",
-            "5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=3"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0158",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The mean of the data set 4, 15, 35, 35, 41 is 26. If 5 is added to every value, what is the new mean?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "27",
-        "rationale": "Every value increases by 5, so the mean does too (not by 5/5)."
-      },
-      {
-        "id": "B",
-        "text": "26",
-        "rationale": "The mean shifts by the same amount as the data."
-      },
-      {
-        "id": "C",
-        "text": "31",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "130",
-        "rationale": "The values are shifted, not multiplied."
-      },
-      {
-        "id": "E",
-        "text": "21",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Adding 5 to every value adds 5 to the mean: 26 + 5 = 31.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "statistics",
-      "mean",
-      "change",
-      "family:st_change_effect"
-    ],
-    "answer_verification": "val=31"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0159",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "The scores on a quiz were 15, 2, 17, 16, 3, 8. What is the range of the scores?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "61/6",
-        "rationale": "This is the mean, not the range."
-      },
-      {
-        "id": "B",
-        "text": "17",
-        "rationale": "This is the greatest value, not the range."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "12",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "E",
-        "text": "19",
-        "rationale": "Subtract the least from the greatest; don't add."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Range = greatest − least = 17 − 2 = 15.",
-    "estimated_time_seconds": 65,
-    "tags": [
-      "statistics",
-      "range",
-      "family:st_spread"
-    ],
-    "answer_verification": "range=15"
-  },
-  {
-    "question_id": "act-math-statistics-easy-b0160",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "statistics",
-    "lesson_id": "act-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "spread",
-    "prompt": "The table shows how many responses in two groups took each value (Group A: 18 responses, Group B: 19). Which group's data has the greater standard deviation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Group B, because its mean is larger.",
-        "rationale": "Standard deviation measures spread, not the size of the mean."
-      },
-      {
-        "id": "B",
-        "text": "Group A, because its responses cluster near the center.",
-        "rationale": "Clustering near the center means a SMALLER standard deviation."
-      },
-      {
-        "id": "C",
-        "text": "The groups have the same standard deviation, because they have the same values.",
-        "rationale": "The frequencies differ, so the spreads differ."
-      },
-      {
-        "id": "D",
-        "text": "Group A, because it has more responses at a single value.",
-        "rationale": "A tall peak at the center indicates less spread."
-      },
-      {
-        "id": "E",
-        "text": "Group B, because its responses are spread farther from the center.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "Group B has many responses at the extreme values and few in the middle, so its spread (standard deviation) is larger.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "table",
-      "standard-deviation",
-      "family:st_compare_tables"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Number of responses by value",
-        "headers": [
-          "Value",
-          "Group A",
-          "Group B"
-        ],
-        "rows": [
-          [
-            "1",
-            "1",
-            "6"
-          ],
-          [
-            "2",
-            "3",
-            "3"
-          ],
-          [
-            "3",
-            "10",
-            "2"
-          ],
-          [
-            "4",
-            "3",
-            "2"
-          ],
-          [
-            "5",
-            "1",
-            "6"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "wide=B"
   }
 ]

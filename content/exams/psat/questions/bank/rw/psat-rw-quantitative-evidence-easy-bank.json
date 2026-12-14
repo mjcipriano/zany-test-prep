@@ -11,62 +11,57 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "quantitative_evidence",
-    "prompt": "A journalist writes that Falcons showed the kind of growth in points scored the region hoped for.\n\nWhich choice most accurately uses data from the table to support the statement?",
+    "prompt": "A researcher argues that Metal improved far more than Paper in share recycled between 2018 and 2022.\n\nWhich finding from the table most directly supports the claim?",
     "choices": [
       {
         "id": "A",
-        "text": "From 2018 to 2022, Falcons climbed from 20 to 22 points, up roughly 2 percent.",
-        "rationale": "2 is the change in points, not a percent; the percent change is 10%."
+        "text": "Metal and Paper both rose by about 4 percent.",
+        "rationale": "Paper changed by +3 percent, not 4."
       },
       {
         "id": "B",
-        "text": "From 2018 to 2022, Falcons climbed from 20 to 22 points, up roughly 10 percent.",
-        "rationale": "Correct. (22 − 20) ÷ 20 = 10% growth."
+        "text": "In 2022, Metal recorded 31 percent and Paper recorded 28 percent, so Paper improved more.",
+        "rationale": "The 2022 values alone do not show change; Metal gained 4 and Paper rose by 3."
       },
       {
         "id": "C",
-        "text": "From 2018 to 2022, Falcons climbed from 20 to 22 points, up roughly 20 percent.",
-        "rationale": "The percent change is 10%, not double that."
+        "text": "Paper rose by 4 percent while Metal rose by 3 percent.",
+        "rationale": "This swaps the two groups."
       },
       {
         "id": "D",
-        "text": "From 2018 to 2022, Falcons climbed from 20 to 22 points, up roughly 9 percent.",
-        "rationale": "This divides by the later value instead of the starting value."
+        "text": "From 2018 to 2022, Metal gained 4 percent and Paper rose 3 percent.",
+        "rationale": "Correct. The changes are read directly from the two rows for each group."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Percent change = (new − old) ÷ old × 100; compute it from the table's starting value.",
+    "correct_choice": "D",
+    "explanation": "Compute each group's change from its own two values before comparing the two groups.",
     "estimated_time_seconds": 80,
     "tags": [
       "reading",
       "evidence",
       "quantitative",
-      "family:qe_percent_change"
+      "family:qe_two_groups"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Points scored (points)",
+        "caption": "Share recycled (percent)",
         "headers": [
-          "Team",
-          "2018",
-          "2022"
+          "Year",
+          "Metal",
+          "Paper"
         ],
         "rows": [
           [
-            "Falcons",
-            "20",
-            "22"
+            "2018",
+            "27",
+            "25"
           ],
           [
-            "Herons",
-            "25",
-            "31"
-          ],
-          [
-            "Badgers",
-            "20",
-            "30"
+            "2022",
+            "31",
+            "28"
           ]
         ]
       }
@@ -84,57 +79,62 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "quantitative_evidence",
-    "prompt": "A researcher argues that Downtown improved far more than Hillside in monthly visitor count between 2018 and 2022.\n\nWhich finding from the table most directly supports the claim?",
+    "prompt": "A report claims that solar installations in the county rose every single year from 2016 to 2019.\n\nWhich finding from the table most directly contradicts the claim?",
     "choices": [
       {
         "id": "A",
-        "text": "Downtown and Hillside both rose by about 4 thousand.",
-        "rationale": "Hillside changed by +3 thousand, not 4."
+        "text": "In 2017 the value fell to 88 units from 93 units the year before.",
+        "rationale": "Correct. 2017 breaks the pattern: the value fell that year."
       },
       {
         "id": "B",
-        "text": "In 2022, Downtown recorded 49 thousand and Hillside recorded 23 thousand, so Hillside improved more.",
-        "rationale": "The 2022 values alone do not show change; Downtown gained 4 and Hillside rose by 3."
+        "text": "The figure for 2019 (111 units) is higher than the figure for 2018 (103 units).",
+        "rationale": "This year follows the claimed pattern."
       },
       {
         "id": "C",
-        "text": "Hillside rose by 4 thousand while Downtown rose by 3 thousand.",
-        "rationale": "This swaps the two groups."
+        "text": "In 2018 the value rose to 103 units from 88 units.",
+        "rationale": "This year follows the claimed pattern, so it does not contradict the report."
       },
       {
         "id": "D",
-        "text": "From 2018 to 2022, Downtown gained 4 thousand and Hillside rose 3 thousand.",
-        "rationale": "Correct. The changes are read directly from the two rows for each group."
+        "text": "Over the whole period the value rose from 93 to 111 units.",
+        "rationale": "The overall change is consistent with the claim; only a single year's reversal contradicts 'every year'."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Compute each group's change from its own two values before comparing the two groups.",
+    "correct_choice": "A",
+    "explanation": "A claim about 'every year' is refuted by any single year that moves the other way.",
     "estimated_time_seconds": 80,
     "tags": [
       "reading",
       "evidence",
       "quantitative",
-      "family:qe_two_groups"
+      "family:qe_contradict_year"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Monthly visitor count (thousand)",
+        "caption": "Solar installations in the county (units)",
         "headers": [
           "Year",
-          "Downtown",
-          "Hillside"
+          "Solar installations"
         ],
         "rows": [
           [
-            "2018",
-            "45",
-            "20"
+            "2016",
+            "93"
           ],
           [
-            "2022",
-            "49",
-            "23"
+            "2017",
+            "88"
+          ],
+          [
+            "2018",
+            "103"
+          ],
+          [
+            "2019",
+            "111"
           ]
         ]
       }
@@ -152,31 +152,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "quantitative_evidence",
-    "prompt": "A writer argues that Oats lags well behind the other crops in yield per acre.\n\nWhich choice most effectively uses data from the table to support the writer's claim?",
+    "prompt": "A writer argues that Riverside lags well behind the other branches in monthly visitor count.\n\nWhich choice most effectively uses data from the table to support the writer's claim?",
     "choices": [
       {
         "id": "A",
-        "text": "Oats recorded 26 bushels, the lowest value of any crop in the table.",
-        "rationale": "Correct. Oats's figure is the lowest in the table, which is exactly what the claim needs."
+        "text": "Riverside recorded 22 thousand, the lowest value of any branch in the table.",
+        "rationale": "Correct. Riverside's figure is the lowest in the table, which is exactly what the claim needs."
       },
       {
         "id": "B",
-        "text": "Oats recorded 31 bushels, the lowest value of any crop in the table.",
-        "rationale": "The table shows 26 bushels for Oats, not 31."
+        "text": "Harbor recorded 30 thousand, placing it near the middle of the branches shown.",
+        "rationale": "Harbor's value says nothing about Riverside."
       },
       {
         "id": "C",
-        "text": "Barley recorded 47 bushels, placing it near the middle of the crops shown.",
-        "rationale": "Barley's value says nothing about Oats."
+        "text": "Harbor recorded the lowest value, 30 thousand, with Riverside next at 22 thousand.",
+        "rationale": "Harbor is not the lowest; Riverside is, at 22 thousand."
       },
       {
         "id": "D",
-        "text": "Barley recorded the lowest value, 47 bushels, with Oats next at 26 bushels.",
-        "rationale": "Barley is not the lowest; Oats is, at 26 bushels."
+        "text": "Riverside recorded 27 thousand, the lowest value of any branch in the table.",
+        "rationale": "The table shows 22 thousand for Riverside, not 27."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The claim concerns Oats specifically, so the supporting data must be Oats's own value and its rank among the others.",
+    "explanation": "The claim concerns Riverside specifically, so the supporting data must be Riverside's own value and its rank among the others.",
     "estimated_time_seconds": 80,
     "tags": [
       "reading",
@@ -187,23 +187,23 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Yield per acre by crop (bushels)",
+        "caption": "Monthly visitor count by branch (thousand)",
         "headers": [
-          "Crop",
-          "Yield per acre"
+          "Branch",
+          "Monthly visitor count"
         ],
         "rows": [
           [
-            "Rye",
-            "51"
+            "Downtown",
+            "60"
           ],
           [
-            "Oats",
-            "26"
+            "Riverside",
+            "22"
           ],
           [
-            "Barley",
-            "47"
+            "Harbor",
+            "30"
           ]
         ]
       }
@@ -221,57 +221,62 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "quantitative_evidence",
-    "prompt": "A researcher argues that Metal improved far more than Plastic in share recycled between 2019 and 2022.\n\nWhich finding from the table most directly supports the claim?",
+    "prompt": "A researcher claims that the gap between East and West in share of households with solar panels has been closing.\n\nWhich finding from the table most directly supports the claim?",
     "choices": [
       {
         "id": "A",
-        "text": "Metal rose by 4 percent while Plastic fell by 2 percent.",
-        "rationale": "Correct. The changes are read directly from the two rows for each group."
+        "text": "The gap between East and West widened from 19 percent in 2017 to 23 percent in 2019.",
+        "rationale": "The gap actually narrowed to 7 percent."
       },
       {
         "id": "B",
-        "text": "In 2022, Metal recorded 32 percent and Plastic recorded 31 percent, so Plastic improved more.",
-        "rationale": "The 2022 values alone do not show change; Metal gained 4 and Plastic fell by 2."
+        "text": "West rose by 8 percent over the period while East fell by 4 percent.",
+        "rationale": "Correct. The statement matches the two columns year by year."
       },
       {
         "id": "C",
-        "text": "Plastic rose by 4 percent while Metal fell by 2 percent.",
-        "rationale": "This swaps the two groups."
+        "text": "East rose every year while West fell, so East pulled further ahead over the period.",
+        "rationale": "West rose and East fell, the opposite of this statement."
       },
       {
         "id": "D",
-        "text": "Metal and Plastic both rose by about 4 percent.",
-        "rationale": "Plastic changed by -2 percent, not 4."
+        "text": "West exceeded East in 2019, finishing at 44 percent to East's 51 percent.",
+        "rationale": "East was still ahead in 2019, 51 to 44."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Compute each group's change from its own two values before comparing the two groups.",
+    "correct_choice": "B",
+    "explanation": "Compare the two columns in each row; note which is larger and how the difference changes over time.",
     "estimated_time_seconds": 80,
     "tags": [
       "reading",
       "evidence",
       "quantitative",
-      "family:qe_two_groups"
+      "family:qe_compare_two"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Share recycled (percent)",
+        "caption": "Share of households with solar panels (percent)",
         "headers": [
           "Year",
-          "Metal",
-          "Plastic"
+          "West",
+          "East"
         ],
         "rows": [
           [
-            "2019",
-            "28",
-            "33"
+            "2017",
+            "36",
+            "55"
           ],
           [
-            "2022",
-            "32",
-            "31"
+            "2018",
+            "39",
+            "53"
+          ],
+          [
+            "2019",
+            "44",
+            "51"
           ]
         ]
       }
@@ -289,30 +294,30 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "quantitative_evidence",
-    "prompt": "A researcher argues that Glass improved far more than Metal in share recycled between 2018 and 2023.\n\nWhich statement is best supported by the data in the table?",
+    "prompt": "A researcher argues that Riverside improved far more than Downtown in monthly visitor count between 2017 and 2022.\n\nWhich finding from the table most directly supports the claim?",
     "choices": [
       {
         "id": "A",
-        "text": "Metal rose by 6 percent while Glass rose by 1 percent.",
-        "rationale": "This swaps the two groups."
+        "text": "In 2022, Riverside recorded 53 thousand and Downtown recorded 42 thousand, so Downtown improved more.",
+        "rationale": "The 2022 values alone do not show change; Riverside gained 8 and Downtown fell by 4."
       },
       {
         "id": "B",
-        "text": "In 2023, Glass recorded 35 percent and Metal recorded 32 percent, so Metal improved more.",
-        "rationale": "The 2023 values alone do not show change; Glass gained 6 and Metal rose by 1."
+        "text": "Riverside and Downtown both rose by about 8 thousand.",
+        "rationale": "Downtown changed by -4 thousand, not 8."
       },
       {
         "id": "C",
-        "text": "Glass and Metal both rose by about 6 percent.",
-        "rationale": "Metal changed by +1 percent, not 6."
+        "text": "Riverside's figure climbed 8 thousand; Downtown's fell 4 thousand.",
+        "rationale": "Correct. The changes are read directly from the two rows for each group."
       },
       {
         "id": "D",
-        "text": "Glass' figure climbed 6 percent; Metal's rose 1 percent.",
-        "rationale": "Correct. The changes are read directly from the two rows for each group."
+        "text": "Downtown rose by 8 thousand while Riverside fell by 4 thousand.",
+        "rationale": "This swaps the two groups."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "C",
     "explanation": "Compute each group's change from its own two values before comparing the two groups.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -324,22 +329,22 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Share recycled (percent)",
+        "caption": "Monthly visitor count (thousand)",
         "headers": [
           "Year",
-          "Glass",
-          "Metal"
+          "Riverside",
+          "Downtown"
         ],
         "rows": [
           [
-            "2018",
-            "29",
-            "31"
+            "2017",
+            "45",
+            "46"
           ],
           [
-            "2023",
-            "35",
-            "32"
+            "2022",
+            "53",
+            "42"
           ]
         ]
       }
@@ -357,609 +362,30 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "quantitative_evidence",
-    "prompt": "A researcher claims that the gap between Hillside and Riverside in monthly visitor count has been closing.\n\nWhich choice best uses data from the table to support the researcher's claim?",
+    "prompt": "A report claims that one crop stood out from the others in yield per acre.\n\nWhich choice most effectively uses data from the table to support the claim?",
     "choices": [
       {
         "id": "A",
-        "text": "Hillside rose every year while Riverside fell, so Hillside pulled further ahead over the period.",
-        "rationale": "Riverside rose and Hillside fell, the opposite of this statement."
+        "text": "Every crop recorded roughly the same yield per acre, within a few bushels of 40 bushels.",
+        "rationale": "The values range from 30 to 40 bushels, so they are not roughly the same."
       },
       {
         "id": "B",
-        "text": "The gap between Hillside and Riverside widened from 20 thousand in 2020 to 24 thousand in 2022.",
-        "rationale": "The gap actually narrowed to 10 thousand."
-      },
-      {
-        "id": "C",
-        "text": "Hillside stayed ahead in every year, but its lead shrank from 20 to 10 thousand.",
-        "rationale": "Correct. The statement matches the two columns year by year."
-      },
-      {
-        "id": "D",
-        "text": "Riverside exceeded Hillside in 2022, finishing at 40 thousand to Hillside's 50 thousand.",
-        "rationale": "Hillside was still ahead in 2022, 50 to 40."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Compare the two columns in each row; note which is larger and how the difference changes over time.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_compare_two"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Monthly visitor count (thousand)",
-        "headers": [
-          "Year",
-          "Riverside",
-          "Hillside"
-        ],
-        "rows": [
-          [
-            "2020",
-            "34",
-            "54"
-          ],
-          [
-            "2021",
-            "36",
-            "52"
-          ],
-          [
-            "2022",
-            "40",
-            "50"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0007",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A report claims that annual rainfall in the city rose every single year from 2018 to 2021.\n\nWhich finding from the table most directly contradicts the claim?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "In 2021 the value fell to 125 millimeters from 130 millimeters the year before.",
-        "rationale": "Correct. 2021 breaks the pattern: the value fell that year."
-      },
-      {
-        "id": "B",
-        "text": "The figure for 2020 (130 millimeters) is higher than the figure for 2019 (122 millimeters).",
-        "rationale": "This year follows the claimed pattern."
-      },
-      {
-        "id": "C",
-        "text": "In 2019 the value rose to 122 millimeters from 112 millimeters.",
-        "rationale": "This year follows the claimed pattern, so it does not contradict the report."
-      },
-      {
-        "id": "D",
-        "text": "Over the whole period the value rose from 112 to 125 millimeters.",
-        "rationale": "The overall change is consistent with the claim; only a single year's reversal contradicts 'every year'."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A claim about 'every year' is refuted by any single year that moves the other way.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_contradict_year"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Annual rainfall in the city (millimeters)",
-        "headers": [
-          "Year",
-          "Annual rainfall"
-        ],
-        "rows": [
-          [
-            "2018",
-            "112"
-          ],
-          [
-            "2019",
-            "122"
-          ],
-          [
-            "2020",
-            "130"
-          ],
-          [
-            "2021",
-            "125"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0008",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A researcher argues that Barley improved far more than Rye in yield per acre between 2019 and 2024.\n\nWhich choice best uses data from the table to support the researcher's claim?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "In 2024, Barley recorded 43 bushels and Rye recorded 53 bushels, so Rye improved more.",
-        "rationale": "The 2024 values alone do not show change; Barley gained 10 and Rye rose by 3."
-      },
-      {
-        "id": "B",
-        "text": "Barley and Rye both rose by about 10 bushels.",
-        "rationale": "Rye changed by +3 bushels, not 10."
-      },
-      {
-        "id": "C",
-        "text": "Barley's figure climbed 10 bushels; Rye's rose 3 bushels.",
-        "rationale": "Correct. The changes are read directly from the two rows for each group."
-      },
-      {
-        "id": "D",
-        "text": "Rye rose by 10 bushels while Barley rose by 3 bushels.",
-        "rationale": "This swaps the two groups."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Compute each group's change from its own two values before comparing the two groups.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_two_groups"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Yield per acre (bushels)",
-        "headers": [
-          "Year",
-          "Barley",
-          "Rye"
-        ],
-        "rows": [
-          [
-            "2019",
-            "33",
-            "50"
-          ],
-          [
-            "2024",
-            "43",
-            "53"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0009",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A journalist writes that Barley showed the kind of growth in yield per acre the region hoped for.\n\nWhich choice most accurately uses data from the table to support the statement?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "From 2019 to 2022, Barley climbed from 50 to 55 bushels, up roughly 9 percent.",
-        "rationale": "This divides by the later value instead of the starting value."
-      },
-      {
-        "id": "B",
-        "text": "From 2019 to 2022, Barley climbed from 50 to 55 bushels, up roughly 5 percent.",
-        "rationale": "5 is the change in bushels, not a percent; the percent change is 10%."
-      },
-      {
-        "id": "C",
-        "text": "From 2019 to 2022, Barley climbed from 50 to 55 bushels, up roughly 10 percent.",
-        "rationale": "Correct. (55 − 50) ÷ 50 = 10% growth."
-      },
-      {
-        "id": "D",
-        "text": "From 2019 to 2022, Barley climbed from 50 to 55 bushels, up roughly 20 percent.",
-        "rationale": "The percent change is 10%, not double that."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Percent change = (new − old) ÷ old × 100; compute it from the table's starting value.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_percent_change"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Yield per acre (bushels)",
-        "headers": [
-          "Crop",
-          "2019",
-          "2022"
-        ],
-        "rows": [
-          [
-            "Barley",
-            "50",
-            "55"
-          ],
-          [
-            "Wheat",
-            "50",
-            "75"
-          ],
-          [
-            "Oats",
-            "50",
-            "75"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0010",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A journalist writes that Badgers showed the kind of growth in points scored the region hoped for.\n\nWhich statement about the table's data is accurate?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "From 2018 to 2024, Badgers climbed from 40 to 48 points, up roughly 8 percent.",
-        "rationale": "8 is the change in points, not a percent; the percent change is 20%."
-      },
-      {
-        "id": "B",
-        "text": "From 2018 to 2024, Badgers climbed from 40 to 48 points, up roughly 20 percent.",
-        "rationale": "Correct. (48 − 40) ÷ 40 = 20% growth."
-      },
-      {
-        "id": "C",
-        "text": "From 2018 to 2024, Badgers climbed from 40 to 48 points, up roughly 17 percent.",
-        "rationale": "This divides by the later value instead of the starting value."
-      },
-      {
-        "id": "D",
-        "text": "From 2018 to 2024, Badgers climbed from 40 to 48 points, up roughly 40 percent.",
-        "rationale": "The percent change is 20%, not double that."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Percent change = (new − old) ÷ old × 100; compute it from the table's starting value.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_percent_change"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Points scored (points)",
-        "headers": [
-          "Team",
-          "2018",
-          "2024"
-        ],
-        "rows": [
-          [
-            "Badgers",
-            "40",
-            "48"
-          ],
-          [
-            "Comets",
-            "20",
-            "24"
-          ],
-          [
-            "Otters",
-            "20",
-            "22"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0011",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A columnist claims that the share of households with solar panels improved for every region between 2021 and 2023.\n\nWhich finding from the table most effectively undermines the claim?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "South improved by 11 percent, one of the gains the columnist points to.",
-        "rationale": "This is consistent with the claim; it does not undermine it."
-      },
-      {
-        "id": "B",
-        "text": "Central rose from 63 to 78 percent between 2021 and 2023, the pattern the columnist describes.",
-        "rationale": "This supports the claim rather than weakening it."
-      },
-      {
-        "id": "C",
-        "text": "West declined by 6 percent over the period.",
-        "rationale": "Correct. One category moved the opposite way, which directly contradicts the claim that every category improved."
-      },
-      {
-        "id": "D",
-        "text": "The average across all regions was higher in 2023 than in 2021, as the columnist suggests.",
-        "rationale": "An average can rise even when one category falls; it does not test the word 'every'."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "A claim about 'every' category is disproved by a single category that moved the other way; find the row whose value fell.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_undermine"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Share of households with solar panels (percent)",
-        "headers": [
-          "Region",
-          "2021",
-          "2023"
-        ],
-        "rows": [
-          [
-            "Central",
-            "63",
-            "78"
-          ],
-          [
-            "South",
-            "35",
-            "46"
-          ],
-          [
-            "West",
-            "31",
-            "25"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0012",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A columnist claims that the share recycled improved for every material between 2019 and 2023.\n\nWhich finding from the table most effectively undermines the claim?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Metal fell from 26 to 22 percent, so not every material improved.",
-        "rationale": "Correct. One category moved the opposite way, which directly contradicts the claim that every category improved."
-      },
-      {
-        "id": "B",
-        "text": "The average across all materials was higher in 2023 than in 2019, as the columnist suggests.",
-        "rationale": "An average can rise even when one category falls; it does not test the word 'every'."
-      },
-      {
-        "id": "C",
-        "text": "Plastic improved by 4 percent, one of the gains the columnist points to.",
-        "rationale": "This is consistent with the claim; it does not undermine it."
-      },
-      {
-        "id": "D",
-        "text": "Paper rose from 47 to 53 percent between 2019 and 2023, the pattern the columnist describes.",
-        "rationale": "This supports the claim rather than weakening it."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A claim about 'every' category is disproved by a single category that moved the other way; find the row whose value fell.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_undermine"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Share recycled (percent)",
-        "headers": [
-          "Material",
-          "2019",
-          "2023"
-        ],
-        "rows": [
-          [
-            "Paper",
-            "47",
-            "53"
-          ],
-          [
-            "Plastic",
-            "40",
-            "44"
-          ],
-          [
-            "Metal",
-            "26",
-            "22"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0013",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A columnist claims that the monthly visitor count improved for every branch between 2021 and 2024.\n\nWhich choice uses data from the table to most directly challenge the columnist's claim?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Downtown declined by 3 thousand over the period.",
-        "rationale": "Correct. One category moved the opposite way, which directly contradicts the claim that every category improved."
-      },
-      {
-        "id": "B",
-        "text": "Riverside improved by 4 thousand, one of the gains the columnist points to.",
-        "rationale": "This is consistent with the claim; it does not undermine it."
-      },
-      {
-        "id": "C",
-        "text": "The average across all branches was higher in 2024 than in 2021, as the columnist suggests.",
-        "rationale": "An average can rise even when one category falls; it does not test the word 'every'."
-      },
-      {
-        "id": "D",
-        "text": "Hillside rose from 22 to 28 thousand between 2021 and 2024, the pattern the columnist describes.",
-        "rationale": "This supports the claim rather than weakening it."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A claim about 'every' category is disproved by a single category that moved the other way; find the row whose value fell.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_undermine"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Monthly visitor count (thousand)",
-        "headers": [
-          "Branch",
-          "2021",
-          "2024"
-        ],
-        "rows": [
-          [
-            "Hillside",
-            "22",
-            "28"
-          ],
-          [
-            "Riverside",
-            "66",
-            "70"
-          ],
-          [
-            "Downtown",
-            "34",
-            "31"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0014",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A student argues that the monthly visitor count varied considerably across the branches studied.\n\nWhich statement about the data in the table is accurate?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Downtown had the highest monthly visitor count, at 76 thousand, while Eastgate had the lowest, at 32 thousand.",
+        "text": "At 40 bushels, Corn exceeded the lowest crop, Rye, by 10 bushels.",
         "rationale": "Correct. These figures are read directly from the table and compare the highest and lowest values."
       },
       {
-        "id": "B",
-        "text": "Every branch recorded roughly the same monthly visitor count, within a few thousand of 76 thousand.",
-        "rationale": "The values range from 32 to 76 thousand, so they are not roughly the same."
-      },
-      {
         "id": "C",
-        "text": "Harbor led all branches with 67 thousand, ahead of Downtown at 76 thousand.",
-        "rationale": "Harbor was second; Downtown had the highest value, 76 thousand."
+        "text": "Barley led all crops with 34 bushels, ahead of Corn at 40 bushels.",
+        "rationale": "Barley was second; Corn had the highest value, 40 bushels."
       },
       {
         "id": "D",
-        "text": "Eastgate had the highest monthly visitor count, at 32 thousand, while Downtown had the lowest, at 76 thousand.",
-        "rationale": "This reverses the table: Downtown had the highest value and Eastgate the lowest."
+        "text": "Rye had the highest yield per acre, at 30 bushels, while Corn had the lowest, at 40 bushels.",
+        "rationale": "This reverses the table: Corn had the highest value and Rye the lowest."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "B",
     "explanation": "Find the largest and smallest values in the table and check each statement's numbers against them.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -967,358 +393,6 @@
       "evidence",
       "quantitative",
       "family:qe_category_max"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Monthly visitor count by branch (thousand)",
-        "headers": [
-          "Branch",
-          "Monthly visitor count"
-        ],
-        "rows": [
-          [
-            "Eastgate",
-            "32"
-          ],
-          [
-            "Downtown",
-            "76"
-          ],
-          [
-            "Harbor",
-            "67"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0015",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A writer argues that Hillside lags well behind the other branches in monthly visitor count.\n\nWhich choice most effectively uses data from the table to support the writer's claim?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Hillside recorded 31 thousand, the lowest value of any branch in the table.",
-        "rationale": "The table shows 28 thousand for Hillside, not 31."
-      },
-      {
-        "id": "B",
-        "text": "Downtown recorded 51 thousand, placing it near the middle of the branches shown.",
-        "rationale": "Downtown's value says nothing about Hillside."
-      },
-      {
-        "id": "C",
-        "text": "Hillside recorded 28 thousand, the lowest value of any branch in the table.",
-        "rationale": "Correct. Hillside's figure is the lowest in the table, which is exactly what the claim needs."
-      },
-      {
-        "id": "D",
-        "text": "Downtown recorded the lowest value, 51 thousand, with Hillside next at 28 thousand.",
-        "rationale": "Downtown is not the lowest; Hillside is, at 28 thousand."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The claim concerns Hillside specifically, so the supporting data must be Hillside's own value and its rank among the others.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_support_point"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Monthly visitor count by branch (thousand)",
-        "headers": [
-          "Branch",
-          "Monthly visitor count"
-        ],
-        "rows": [
-          [
-            "Hillside",
-            "28"
-          ],
-          [
-            "Downtown",
-            "51"
-          ],
-          [
-            "Riverside",
-            "64"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0016",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A researcher argues that South improved far more than Central in share of households with solar panels between 2018 and 2022.\n\nWhich statement is best supported by the data in the table?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "South's figure climbed 10 percent; Central's fell 4 percent.",
-        "rationale": "Correct. The changes are read directly from the two rows for each group."
-      },
-      {
-        "id": "B",
-        "text": "South and Central both rose by about 10 percent.",
-        "rationale": "Central changed by -4 percent, not 10."
-      },
-      {
-        "id": "C",
-        "text": "In 2022, South recorded 57 percent and Central recorded 26 percent, so Central improved more.",
-        "rationale": "The 2022 values alone do not show change; South gained 10 and Central fell by 4."
-      },
-      {
-        "id": "D",
-        "text": "Central rose by 10 percent while South fell by 4 percent.",
-        "rationale": "This swaps the two groups."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Compute each group's change from its own two values before comparing the two groups.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_two_groups"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Share of households with solar panels (percent)",
-        "headers": [
-          "Year",
-          "South",
-          "Central"
-        ],
-        "rows": [
-          [
-            "2018",
-            "47",
-            "30"
-          ],
-          [
-            "2022",
-            "57",
-            "26"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0017",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A columnist claims that the points scored improved for every team between 2020 and 2024.\n\nWhich choice uses data from the table to most directly challenge the columnist's claim?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The average across all teams was higher in 2024 than in 2020, as the columnist suggests.",
-        "rationale": "An average can rise even when one category falls; it does not test the word 'every'."
-      },
-      {
-        "id": "B",
-        "text": "Falcons improved by 3 points, one of the gains the columnist points to.",
-        "rationale": "This is consistent with the claim; it does not undermine it."
-      },
-      {
-        "id": "C",
-        "text": "Comets fell from 45 to 37 points, so not every team improved.",
-        "rationale": "Correct. One category moved the opposite way, which directly contradicts the claim that every category improved."
-      },
-      {
-        "id": "D",
-        "text": "Otters rose from 45 to 56 points between 2020 and 2024, the pattern the columnist describes.",
-        "rationale": "This supports the claim rather than weakening it."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "A claim about 'every' category is disproved by a single category that moved the other way; find the row whose value fell.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_undermine"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Points scored (points)",
-        "headers": [
-          "Team",
-          "2020",
-          "2024"
-        ],
-        "rows": [
-          [
-            "Comets",
-            "45",
-            "37"
-          ],
-          [
-            "Otters",
-            "45",
-            "56"
-          ],
-          [
-            "Falcons",
-            "56",
-            "59"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0018",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A researcher claims that the gap between Glass and Plastic in share recycled has been closing.\n\nWhich finding from the table most directly supports the claim?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Glass rose every year while Plastic fell, so Glass pulled further ahead over the period.",
-        "rationale": "Plastic rose and Glass fell, the opposite of this statement."
-      },
-      {
-        "id": "B",
-        "text": "Plastic rose by 6 percent over the period while Glass fell by 4 percent.",
-        "rationale": "Correct. The statement matches the two columns year by year."
-      },
-      {
-        "id": "C",
-        "text": "The gap between Glass and Plastic widened from 21 percent in 2018 to 25 percent in 2020.",
-        "rationale": "The gap actually narrowed to 11 percent."
-      },
-      {
-        "id": "D",
-        "text": "Plastic exceeded Glass in 2020, finishing at 40 percent to Glass' 51 percent.",
-        "rationale": "Glass was still ahead in 2020, 51 to 40."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Compare the two columns in each row; note which is larger and how the difference changes over time.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_compare_two"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Share recycled (percent)",
-        "headers": [
-          "Year",
-          "Plastic",
-          "Glass"
-        ],
-        "rows": [
-          [
-            "2018",
-            "34",
-            "55"
-          ],
-          [
-            "2019",
-            "37",
-            "53"
-          ],
-          [
-            "2020",
-            "40",
-            "51"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0019",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A writer argues that Barley leads the other crops in yield per acre.\n\nWhich data point from the table best supports the claim?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Barley recorded 79 bushels, the highest value of any crop in the table.",
-        "rationale": "The table shows 82 bushels for Barley, not 79."
-      },
-      {
-        "id": "B",
-        "text": "Corn recorded 48 bushels, placing it near the middle of the crops shown.",
-        "rationale": "Corn's value says nothing about Barley."
-      },
-      {
-        "id": "C",
-        "text": "At 82 bushels, Barley was 34 bushels above the next-highest crop, Corn.",
-        "rationale": "Correct. Barley's figure is the highest in the table, which is exactly what the claim needs."
-      },
-      {
-        "id": "D",
-        "text": "Corn recorded the highest value, 48 bushels, with Barley next at 82 bushels.",
-        "rationale": "Corn is not the highest; Barley is, at 82 bushels."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The claim concerns Barley specifically, so the supporting data must be Barley's own value and its rank among the others.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_support_point"
     ],
     "stimulus": {
       "type": "table",
@@ -1331,378 +405,22 @@
         "rows": [
           [
             "Barley",
-            "82"
-          ],
-          [
-            "Rye",
-            "24"
+            "34"
           ],
           [
             "Corn",
-            "48"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0020",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A writer argues that Oak leads the other species in seedling survival rate.\n\nWhich data point from the table best supports the claim?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Elm recorded 23 percent, placing it near the middle of the species shown.",
-        "rationale": "Elm's value says nothing about Oak."
-      },
-      {
-        "id": "B",
-        "text": "Elm recorded the highest value, 23 percent, with Oak next at 59 percent.",
-        "rationale": "Elm is not the highest; Oak is, at 59 percent."
-      },
-      {
-        "id": "C",
-        "text": "Oak recorded 56 percent, the highest value of any species in the table.",
-        "rationale": "The table shows 59 percent for Oak, not 56."
-      },
-      {
-        "id": "D",
-        "text": "Oak recorded 59 percent, the highest value of any species in the table.",
-        "rationale": "Correct. Oak's figure is the highest in the table, which is exactly what the claim needs."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The claim concerns Oak specifically, so the supporting data must be Oak's own value and its rank among the others.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_support_point"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Seedling survival rate by species (percent)",
-        "headers": [
-          "Species",
-          "Seedling survival rate"
-        ],
-        "rows": [
-          [
-            "Maple",
-            "21"
-          ],
-          [
-            "Oak",
-            "59"
-          ],
-          [
-            "Elm",
-            "23"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0021",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A journalist writes that Harbor showed the kind of growth in monthly visitor count the region hoped for.\n\nWhich choice most accurately uses data from the table to support the statement?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Harbor rose from 25 to 31 thousand, an increase of about 6 percent.",
-        "rationale": "6 is the change in thousand, not a percent; the percent change is 24%."
-      },
-      {
-        "id": "B",
-        "text": "Harbor rose from 25 to 31 thousand, an increase of about 19 percent.",
-        "rationale": "This divides by the later value instead of the starting value."
-      },
-      {
-        "id": "C",
-        "text": "Harbor rose from 25 to 31 thousand, an increase of about 24 percent.",
-        "rationale": "Correct. (31 − 25) ÷ 25 = 24% growth."
-      },
-      {
-        "id": "D",
-        "text": "Harbor rose from 25 to 31 thousand, an increase of about 48 percent.",
-        "rationale": "The percent change is 24%, not double that."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Percent change = (new − old) ÷ old × 100; compute it from the table's starting value.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_percent_change"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Monthly visitor count (thousand)",
-        "headers": [
-          "Branch",
-          "2019",
-          "2023"
-        ],
-        "rows": [
-          [
-            "Harbor",
-            "25",
-            "31"
-          ],
-          [
-            "Riverside",
-            "40",
-            "60"
-          ],
-          [
-            "Hillside",
-            "25",
-            "31"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0022",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A columnist claims that the share recycled improved for every material between 2020 and 2024.\n\nWhich finding from the table most effectively undermines the claim?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Plastic rose from 40 to 44 percent between 2020 and 2024, the pattern the columnist describes.",
-        "rationale": "This supports the claim rather than weakening it."
-      },
-      {
-        "id": "B",
-        "text": "For Glass, the 2024 figure (34 percent) is lower than the 2020 figure (43 percent).",
-        "rationale": "Correct. One category moved the opposite way, which directly contradicts the claim that every category improved."
-      },
-      {
-        "id": "C",
-        "text": "Paper improved by 8 percent, one of the gains the columnist points to.",
-        "rationale": "This is consistent with the claim; it does not undermine it."
-      },
-      {
-        "id": "D",
-        "text": "The average across all materials was higher in 2024 than in 2020, as the columnist suggests.",
-        "rationale": "An average can rise even when one category falls; it does not test the word 'every'."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A claim about 'every' category is disproved by a single category that moved the other way; find the row whose value fell.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_undermine"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Share recycled (percent)",
-        "headers": [
-          "Material",
-          "2020",
-          "2024"
-        ],
-        "rows": [
-          [
-            "Plastic",
-            "40",
-            "44"
-          ],
-          [
-            "Paper",
-            "32",
             "40"
           ],
           [
-            "Glass",
-            "43",
-            "34"
+            "Rye",
+            "30"
           ]
         ]
       }
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0023",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A columnist claims that the share recycled improved for every material between 2020 and 2024.\n\nWhich choice uses data from the table to most directly challenge the columnist's claim?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The average across all materials was higher in 2024 than in 2020, as the columnist suggests.",
-        "rationale": "An average can rise even when one category falls; it does not test the word 'every'."
-      },
-      {
-        "id": "B",
-        "text": "Metal improved by 15 percent, one of the gains the columnist points to.",
-        "rationale": "This is consistent with the claim; it does not undermine it."
-      },
-      {
-        "id": "C",
-        "text": "Textiles declined by 6 percent over the period.",
-        "rationale": "Correct. One category moved the opposite way, which directly contradicts the claim that every category improved."
-      },
-      {
-        "id": "D",
-        "text": "Paper rose from 41 to 45 percent between 2020 and 2024, the pattern the columnist describes.",
-        "rationale": "This supports the claim rather than weakening it."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "A claim about 'every' category is disproved by a single category that moved the other way; find the row whose value fell.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_undermine"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Share recycled (percent)",
-        "headers": [
-          "Material",
-          "2020",
-          "2024"
-        ],
-        "rows": [
-          [
-            "Paper",
-            "41",
-            "45"
-          ],
-          [
-            "Metal",
-            "32",
-            "47"
-          ],
-          [
-            "Textiles",
-            "40",
-            "34"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0024",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "reading_writing",
-    "section": "information_and_ideas",
-    "skill": "quantitative_evidence",
-    "lesson_id": "psat-rw-quantitative-evidence-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "quantitative_evidence",
-    "prompt": "A researcher argues that Maple improved far more than Pine in seedling survival rate between 2017 and 2022.\n\nWhich choice best uses data from the table to support the researcher's claim?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "In 2022, Maple recorded 36 percent and Pine recorded 42 percent, so Pine improved more.",
-        "rationale": "The 2022 values alone do not show change; Maple gained 12 and Pine fell by 2."
-      },
-      {
-        "id": "B",
-        "text": "Maple's figure climbed 12 percent; Pine's fell 2 percent.",
-        "rationale": "Correct. The changes are read directly from the two rows for each group."
-      },
-      {
-        "id": "C",
-        "text": "Maple and Pine both rose by about 12 percent.",
-        "rationale": "Pine changed by -2 percent, not 12."
-      },
-      {
-        "id": "D",
-        "text": "Pine rose by 12 percent while Maple fell by 2 percent.",
-        "rationale": "This swaps the two groups."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Compute each group's change from its own two values before comparing the two groups.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "reading",
-      "evidence",
-      "quantitative",
-      "family:qe_two_groups"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Seedling survival rate (percent)",
-        "headers": [
-          "Year",
-          "Maple",
-          "Pine"
-        ],
-        "rows": [
-          [
-            "2017",
-            "24",
-            "44"
-          ],
-          [
-            "2022",
-            "36",
-            "42"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0025",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0007",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -1775,7 +493,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0026",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0008",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -1844,7 +562,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0027",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0009",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -1917,7 +635,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0028",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0010",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -1986,7 +704,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0029",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0011",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -2059,7 +777,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0030",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0012",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -2128,7 +846,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0031",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0013",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -2201,7 +919,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0032",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0014",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -2269,7 +987,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0033",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0015",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -2342,7 +1060,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0034",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0016",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -2415,7 +1133,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0035",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0017",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -2488,7 +1206,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0036",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0018",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -2561,7 +1279,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0037",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0019",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -2634,7 +1352,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0038",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0020",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -2703,7 +1421,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0039",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0021",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -2776,7 +1494,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0040",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0022",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -2849,7 +1567,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0041",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0023",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -2917,7 +1635,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0042",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0024",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -2990,7 +1708,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0043",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0025",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -3063,7 +1781,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0044",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0026",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -3132,7 +1850,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0045",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0027",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -3205,7 +1923,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0046",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0028",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -3273,7 +1991,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0047",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0029",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -3346,7 +2064,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0048",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0030",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -3419,7 +2137,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0049",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0031",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -3488,7 +2206,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0050",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0032",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -3556,7 +2274,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0051",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0033",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -3629,7 +2347,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0052",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0034",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -3702,7 +2420,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0053",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0035",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -3771,7 +2489,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0054",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0036",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -3844,7 +2562,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0055",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0037",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -3912,7 +2630,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0056",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0038",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -3985,7 +2703,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0057",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0039",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -4054,7 +2772,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0058",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0040",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -4127,7 +2845,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0059",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0041",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -4195,7 +2913,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0060",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0042",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -4268,7 +2986,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0061",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0043",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -4341,7 +3059,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0062",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0044",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -4410,7 +3128,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0063",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0045",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -4483,7 +3201,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0064",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0046",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -4556,7 +3274,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0065",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0047",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -4629,7 +3347,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0066",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0048",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -4702,7 +3420,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0067",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0049",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -4775,7 +3493,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0068",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0050",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -4844,7 +3562,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0069",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0051",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -4917,7 +3635,7 @@
     }
   },
   {
-    "question_id": "psat-rw-quantitative-evidence-easy-b0070",
+    "question_id": "psat-rw-quantitative-evidence-easy-b0052",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "reading_writing",
@@ -4979,6 +3697,1303 @@
             "2024",
             "41",
             "21"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0053",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A researcher claims that the gap between Herons and Comets in points scored has been closing.\n\nWhich finding from the table most directly supports the claim?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The gap between Herons and Comets widened from 15 points in 2017 to 19 points in 2019.",
+        "rationale": "The gap actually narrowed to 5 points."
+      },
+      {
+        "id": "B",
+        "text": "Herons rose every year while Comets fell, so Herons pulled further ahead over the period.",
+        "rationale": "Comets rose and Herons fell, the opposite of this statement."
+      },
+      {
+        "id": "C",
+        "text": "The gap between Herons and Comets narrowed from 15 points in 2017 to 5 points in 2019.",
+        "rationale": "Correct. The statement matches the two columns year by year."
+      },
+      {
+        "id": "D",
+        "text": "Comets exceeded Herons in 2019, finishing at 55 points to Herons' 60 points.",
+        "rationale": "Herons was still ahead in 2019, 60 to 55."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Compare the two columns in each row; note which is larger and how the difference changes over time.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_compare_two"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Points scored (points)",
+        "headers": [
+          "Year",
+          "Comets",
+          "Herons"
+        ],
+        "rows": [
+          [
+            "2017",
+            "47",
+            "62"
+          ],
+          [
+            "2018",
+            "50",
+            "60"
+          ],
+          [
+            "2019",
+            "55",
+            "60"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0054",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A researcher claims that the gap between Glass and Paper in share recycled has been closing.\n\nWhich statement is best supported by the data in the table?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Glass stayed ahead in every year, but its lead shrank from 23 to 15 percent.",
+        "rationale": "Correct. The statement matches the two columns year by year."
+      },
+      {
+        "id": "B",
+        "text": "Paper exceeded Glass in 2019, finishing at 42 percent to Glass' 57 percent.",
+        "rationale": "Glass was still ahead in 2019, 57 to 42."
+      },
+      {
+        "id": "C",
+        "text": "Glass rose every year while Paper fell, so Glass pulled further ahead over the period.",
+        "rationale": "Paper rose and Glass fell, the opposite of this statement."
+      },
+      {
+        "id": "D",
+        "text": "The gap between Glass and Paper widened from 23 percent in 2017 to 27 percent in 2019.",
+        "rationale": "The gap actually narrowed to 15 percent."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Compare the two columns in each row; note which is larger and how the difference changes over time.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_compare_two"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Share recycled (percent)",
+        "headers": [
+          "Year",
+          "Paper",
+          "Glass"
+        ],
+        "rows": [
+          [
+            "2017",
+            "36",
+            "59"
+          ],
+          [
+            "2018",
+            "38",
+            "58"
+          ],
+          [
+            "2019",
+            "42",
+            "57"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0055",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A columnist claims that the monthly visitor count improved for every branch between 2020 and 2022.\n\nWhich choice uses data from the table to most directly challenge the columnist's claim?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Downtown improved by 15 thousand, one of the gains the columnist points to.",
+        "rationale": "This is consistent with the claim; it does not undermine it."
+      },
+      {
+        "id": "B",
+        "text": "Eastgate declined by 8 thousand over the period.",
+        "rationale": "Correct. One category moved the opposite way, which directly contradicts the claim that every category improved."
+      },
+      {
+        "id": "C",
+        "text": "Harbor rose from 48 to 61 thousand between 2020 and 2022, the pattern the columnist describes.",
+        "rationale": "This supports the claim rather than weakening it."
+      },
+      {
+        "id": "D",
+        "text": "The average across all branches was higher in 2022 than in 2020, as the columnist suggests.",
+        "rationale": "An average can rise even when one category falls; it does not test the word 'every'."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "A claim about 'every' category is disproved by a single category that moved the other way; find the row whose value fell.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_undermine"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Monthly visitor count (thousand)",
+        "headers": [
+          "Branch",
+          "2020",
+          "2022"
+        ],
+        "rows": [
+          [
+            "Harbor",
+            "48",
+            "61"
+          ],
+          [
+            "Downtown",
+            "56",
+            "71"
+          ],
+          [
+            "Eastgate",
+            "62",
+            "54"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0056",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A journalist writes that Corn showed the kind of growth in yield per acre the region hoped for.\n\nWhich choice most accurately uses data from the table to support the statement?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Corn's figure grew by about 100 percent, from 80 to 120 bushels.",
+        "rationale": "The percent change is 50%, not double that."
+      },
+      {
+        "id": "B",
+        "text": "Corn's figure grew by about 50 percent, from 80 to 120 bushels.",
+        "rationale": "Correct. (120 − 80) ÷ 80 = 50% growth."
+      },
+      {
+        "id": "C",
+        "text": "Corn's figure grew by about 33 percent, from 80 to 120 bushels.",
+        "rationale": "This divides by the later value instead of the starting value."
+      },
+      {
+        "id": "D",
+        "text": "Corn's figure grew by about 40 percent, from 80 to 120 bushels.",
+        "rationale": "40 is the change in bushels, not a percent; the percent change is 50%."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Percent change = (new − old) ÷ old × 100; compute it from the table's starting value.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_percent_change"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Yield per acre (bushels)",
+        "headers": [
+          "Crop",
+          "2019",
+          "2022"
+        ],
+        "rows": [
+          [
+            "Barley",
+            "50",
+            "60"
+          ],
+          [
+            "Corn",
+            "80",
+            "120"
+          ],
+          [
+            "Rye",
+            "60",
+            "75"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0057",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A journalist writes that Riverside showed the kind of growth in monthly visitor count the region hoped for.\n\nWhich choice most accurately uses data from the table to support the statement?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Riverside rose from 80 to 88 thousand, an increase of about 10 percent.",
+        "rationale": "Correct. (88 − 80) ÷ 80 = 10% growth."
+      },
+      {
+        "id": "B",
+        "text": "Riverside rose from 80 to 88 thousand, an increase of about 8 percent.",
+        "rationale": "8 is the change in thousand, not a percent; the percent change is 10%."
+      },
+      {
+        "id": "C",
+        "text": "Riverside rose from 80 to 88 thousand, an increase of about 20 percent.",
+        "rationale": "The percent change is 10%, not double that."
+      },
+      {
+        "id": "D",
+        "text": "Riverside rose from 80 to 88 thousand, an increase of about 9 percent.",
+        "rationale": "This divides by the later value instead of the starting value."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Percent change = (new − old) ÷ old × 100; compute it from the table's starting value.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_percent_change"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Monthly visitor count (thousand)",
+        "headers": [
+          "Branch",
+          "2019",
+          "2023"
+        ],
+        "rows": [
+          [
+            "Harbor",
+            "60",
+            "90"
+          ],
+          [
+            "Downtown",
+            "40",
+            "60"
+          ],
+          [
+            "Riverside",
+            "80",
+            "88"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0058",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A columnist claims that the seedling survival rate improved for every species between 2021 and 2024.\n\nWhich choice uses data from the table to most directly challenge the columnist's claim?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Elm declined by 8 percent over the period.",
+        "rationale": "Correct. One category moved the opposite way, which directly contradicts the claim that every category improved."
+      },
+      {
+        "id": "B",
+        "text": "The average across all species was higher in 2024 than in 2021, as the columnist suggests.",
+        "rationale": "An average can rise even when one category falls; it does not test the word 'every'."
+      },
+      {
+        "id": "C",
+        "text": "Oak rose from 44 to 54 percent between 2021 and 2024, the pattern the columnist describes.",
+        "rationale": "This supports the claim rather than weakening it."
+      },
+      {
+        "id": "D",
+        "text": "Pine improved by 7 percent, one of the gains the columnist points to.",
+        "rationale": "This is consistent with the claim; it does not undermine it."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "A claim about 'every' category is disproved by a single category that moved the other way; find the row whose value fell.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_undermine"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Seedling survival rate (percent)",
+        "headers": [
+          "Species",
+          "2021",
+          "2024"
+        ],
+        "rows": [
+          [
+            "Oak",
+            "44",
+            "54"
+          ],
+          [
+            "Pine",
+            "32",
+            "39"
+          ],
+          [
+            "Elm",
+            "56",
+            "48"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0059",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A report claims that one crop stood out from the others in yield per acre.\n\nWhich statement about the data in the table is accurate?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Every crop recorded roughly the same yield per acre, within a few bushels of 88 bushels.",
+        "rationale": "The values range from 17 to 88 bushels, so they are not roughly the same."
+      },
+      {
+        "id": "B",
+        "text": "Oats had the highest yield per acre, at 88 bushels, while Rye had the lowest, at 17 bushels.",
+        "rationale": "Correct. These figures are read directly from the table and compare the highest and lowest values."
+      },
+      {
+        "id": "C",
+        "text": "Wheat led all crops with 55 bushels, ahead of Oats at 88 bushels.",
+        "rationale": "Wheat was second; Oats had the highest value, 88 bushels."
+      },
+      {
+        "id": "D",
+        "text": "Rye had the highest yield per acre, at 17 bushels, while Oats had the lowest, at 88 bushels.",
+        "rationale": "This reverses the table: Oats had the highest value and Rye the lowest."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Find the largest and smallest values in the table and check each statement's numbers against them.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_category_max"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Yield per acre by crop (bushels)",
+        "headers": [
+          "Crop",
+          "Yield per acre"
+        ],
+        "rows": [
+          [
+            "Rye",
+            "17"
+          ],
+          [
+            "Oats",
+            "88"
+          ],
+          [
+            "Wheat",
+            "55"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0060",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A report claims that ticket sales in the festival rose every single year from 2017 to 2020.\n\nWhich finding from the table most directly contradicts the claim?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The figure for 2020 (100 thousand) is higher than the figure for 2019 (87 thousand).",
+        "rationale": "This year follows the claimed pattern."
+      },
+      {
+        "id": "B",
+        "text": "In 2018 the value rose to 92 thousand from 88 thousand.",
+        "rationale": "This year follows the claimed pattern, so it does not contradict the report."
+      },
+      {
+        "id": "C",
+        "text": "Over the whole period the value rose from 88 to 100 thousand.",
+        "rationale": "The overall change is consistent with the claim; only a single year's reversal contradicts 'every year'."
+      },
+      {
+        "id": "D",
+        "text": "The figure for 2019 (87 thousand) is lower than the figure for 2018 (92 thousand).",
+        "rationale": "Correct. 2019 breaks the pattern: the value fell that year."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "A claim about 'every year' is refuted by any single year that moves the other way.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_contradict_year"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Ticket sales in the festival (thousand)",
+        "headers": [
+          "Year",
+          "Ticket sales"
+        ],
+        "rows": [
+          [
+            "2017",
+            "88"
+          ],
+          [
+            "2018",
+            "92"
+          ],
+          [
+            "2019",
+            "87"
+          ],
+          [
+            "2020",
+            "100"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0061",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A researcher claims that the gap between Metal and Glass in share recycled has been closing.\n\nWhich finding from the table most directly supports the claim?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Glass exceeded Metal in 2019, finishing at 63 percent to Metal's 70 percent.",
+        "rationale": "Metal was still ahead in 2019, 70 to 63."
+      },
+      {
+        "id": "B",
+        "text": "The gap between Metal and Glass widened from 17 percent in 2017 to 21 percent in 2019.",
+        "rationale": "The gap actually narrowed to 7 percent."
+      },
+      {
+        "id": "C",
+        "text": "Metal stayed ahead in every year, but its lead shrank from 17 to 7 percent.",
+        "rationale": "Correct. The statement matches the two columns year by year."
+      },
+      {
+        "id": "D",
+        "text": "Metal rose every year while Glass fell, so Metal pulled further ahead over the period.",
+        "rationale": "Glass rose and Metal fell, the opposite of this statement."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Compare the two columns in each row; note which is larger and how the difference changes over time.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_compare_two"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Share recycled (percent)",
+        "headers": [
+          "Year",
+          "Glass",
+          "Metal"
+        ],
+        "rows": [
+          [
+            "2017",
+            "57",
+            "74"
+          ],
+          [
+            "2018",
+            "60",
+            "72"
+          ],
+          [
+            "2019",
+            "63",
+            "70"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0062",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A student argues that the seedling survival rate varied considerably across the species studied.\n\nWhich statement about the data in the table is accurate?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Oak had the highest seedling survival rate, at 72 percent, while Birch had the lowest, at 48 percent.",
+        "rationale": "Correct. These figures are read directly from the table and compare the highest and lowest values."
+      },
+      {
+        "id": "B",
+        "text": "Maple led all species with 66 percent, ahead of Oak at 72 percent.",
+        "rationale": "Maple was second; Oak had the highest value, 72 percent."
+      },
+      {
+        "id": "C",
+        "text": "Birch had the highest seedling survival rate, at 48 percent, while Oak had the lowest, at 72 percent.",
+        "rationale": "This reverses the table: Oak had the highest value and Birch the lowest."
+      },
+      {
+        "id": "D",
+        "text": "Every species recorded roughly the same seedling survival rate, within a few percent of 72 percent.",
+        "rationale": "The values range from 48 to 72 percent, so they are not roughly the same."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Find the largest and smallest values in the table and check each statement's numbers against them.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_category_max"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Seedling survival rate by species (percent)",
+        "headers": [
+          "Species",
+          "Seedling survival rate"
+        ],
+        "rows": [
+          [
+            "Maple",
+            "66"
+          ],
+          [
+            "Birch",
+            "48"
+          ],
+          [
+            "Oak",
+            "72"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0063",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A journalist writes that Oats showed the kind of growth in yield per acre the region hoped for.\n\nWhich choice most accurately uses data from the table to support the statement?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Oats' figure grew by about 20 percent, from 80 to 88 bushels.",
+        "rationale": "The percent change is 10%, not double that."
+      },
+      {
+        "id": "B",
+        "text": "Oats' figure grew by about 10 percent, from 80 to 88 bushels.",
+        "rationale": "Correct. (88 − 80) ÷ 80 = 10% growth."
+      },
+      {
+        "id": "C",
+        "text": "Oats' figure grew by about 9 percent, from 80 to 88 bushels.",
+        "rationale": "This divides by the later value instead of the starting value."
+      },
+      {
+        "id": "D",
+        "text": "Oats' figure grew by about 8 percent, from 80 to 88 bushels.",
+        "rationale": "8 is the change in bushels, not a percent; the percent change is 10%."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Percent change = (new − old) ÷ old × 100; compute it from the table's starting value.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_percent_change"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Yield per acre (bushels)",
+        "headers": [
+          "Crop",
+          "2018",
+          "2023"
+        ],
+        "rows": [
+          [
+            "Barley",
+            "80",
+            "88"
+          ],
+          [
+            "Rye",
+            "40",
+            "60"
+          ],
+          [
+            "Oats",
+            "80",
+            "88"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0064",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A researcher claims that recycling rate in the town climbed steadily from 2017 to 2020.\n\nWhich finding from the table most directly supports the claim?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "In some years the value moved down and in others up, rather than in a single direction.",
+        "rationale": "Every year moves the same direction, so this misreads the table."
+      },
+      {
+        "id": "B",
+        "text": "From 2017 to 2020, the value increased every year, going from 16 to 22 percent.",
+        "rationale": "Correct. This matches the steady, one-direction trend across every year shown."
+      },
+      {
+        "id": "C",
+        "text": "The value held steady near 16 percent for most of the span before a single change late in 2020.",
+        "rationale": "The table shows the value changing every year, not holding steady."
+      },
+      {
+        "id": "D",
+        "text": "It peaked in 2019 at 20 percent and then reversed course for the rest of the period.",
+        "rationale": "The largest value is at an endpoint, not the middle year."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The supporting statement must reflect the table's actual, consistent trend across all the years shown.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_trend"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Recycling rate in the town (percent)",
+        "headers": [
+          "Year",
+          "Recycling rate"
+        ],
+        "rows": [
+          [
+            "2017",
+            "16"
+          ],
+          [
+            "2018",
+            "18"
+          ],
+          [
+            "2019",
+            "20"
+          ],
+          [
+            "2020",
+            "22"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0065",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A researcher claims that the gap between South and North in share of households with solar panels has been closing.\n\nWhich choice best uses data from the table to support the researcher's claim?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The gap between South and North widened from 24 percent in 2017 to 28 percent in 2019.",
+        "rationale": "The gap actually narrowed to 18 percent."
+      },
+      {
+        "id": "B",
+        "text": "South rose every year while North fell, so South pulled further ahead over the period.",
+        "rationale": "North rose and South fell, the opposite of this statement."
+      },
+      {
+        "id": "C",
+        "text": "North rose by 4 percent over the period while South fell by 2 percent.",
+        "rationale": "Correct. The statement matches the two columns year by year."
+      },
+      {
+        "id": "D",
+        "text": "North exceeded South in 2019, finishing at 35 percent to South's 53 percent.",
+        "rationale": "South was still ahead in 2019, 53 to 35."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Compare the two columns in each row; note which is larger and how the difference changes over time.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_compare_two"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Share of households with solar panels (percent)",
+        "headers": [
+          "Year",
+          "North",
+          "South"
+        ],
+        "rows": [
+          [
+            "2017",
+            "31",
+            "55"
+          ],
+          [
+            "2018",
+            "35",
+            "53"
+          ],
+          [
+            "2019",
+            "35",
+            "53"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0066",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A report claims that one branch stood out from the others in monthly visitor count.\n\nWhich choice most effectively uses data from the table to support the claim?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Eastgate had the highest monthly visitor count, at 18 thousand, while Hillside had the lowest, at 75 thousand.",
+        "rationale": "This reverses the table: Hillside had the highest value and Eastgate the lowest."
+      },
+      {
+        "id": "B",
+        "text": "Harbor led all branches with 39 thousand, ahead of Hillside at 75 thousand.",
+        "rationale": "Harbor was second; Hillside had the highest value, 75 thousand."
+      },
+      {
+        "id": "C",
+        "text": "Hillside's figure (75 thousand) was 57 thousand higher than Eastgate's.",
+        "rationale": "Correct. These figures are read directly from the table and compare the highest and lowest values."
+      },
+      {
+        "id": "D",
+        "text": "Every branch recorded roughly the same monthly visitor count, within a few thousand of 75 thousand.",
+        "rationale": "The values range from 18 to 75 thousand, so they are not roughly the same."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Find the largest and smallest values in the table and check each statement's numbers against them.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_category_max"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Monthly visitor count by branch (thousand)",
+        "headers": [
+          "Branch",
+          "Monthly visitor count"
+        ],
+        "rows": [
+          [
+            "Hillside",
+            "75"
+          ],
+          [
+            "Harbor",
+            "39"
+          ],
+          [
+            "Eastgate",
+            "18"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0067",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A researcher argues that North improved far more than East in share of households with solar panels between 2019 and 2024.\n\nWhich finding from the table most directly supports the claim?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "North and East both rose by about 8 percent.",
+        "rationale": "East changed by -4 percent, not 8."
+      },
+      {
+        "id": "B",
+        "text": "In 2024, North recorded 47 percent and East recorded 31 percent, so East improved more.",
+        "rationale": "The 2024 values alone do not show change; North gained 8 and East fell by 4."
+      },
+      {
+        "id": "C",
+        "text": "North rose by 8 percent while East fell by 4 percent.",
+        "rationale": "Correct. The changes are read directly from the two rows for each group."
+      },
+      {
+        "id": "D",
+        "text": "East rose by 8 percent while North fell by 4 percent.",
+        "rationale": "This swaps the two groups."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Compute each group's change from its own two values before comparing the two groups.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_two_groups"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Share of households with solar panels (percent)",
+        "headers": [
+          "Year",
+          "North",
+          "East"
+        ],
+        "rows": [
+          [
+            "2019",
+            "39",
+            "35"
+          ],
+          [
+            "2024",
+            "47",
+            "31"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0068",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A researcher claims that the gap between Harbor and Downtown in monthly visitor count has been closing.\n\nWhich finding from the table most directly supports the claim?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Harbor rose every year while Downtown fell, so Harbor pulled further ahead over the period.",
+        "rationale": "Downtown rose and Harbor fell, the opposite of this statement."
+      },
+      {
+        "id": "B",
+        "text": "Harbor stayed ahead in every year, but its lead shrank from 19 to 13 thousand.",
+        "rationale": "Correct. The statement matches the two columns year by year."
+      },
+      {
+        "id": "C",
+        "text": "Downtown exceeded Harbor in 2020, finishing at 36 thousand to Harbor's 49 thousand.",
+        "rationale": "Harbor was still ahead in 2020, 49 to 36."
+      },
+      {
+        "id": "D",
+        "text": "The gap between Harbor and Downtown widened from 19 thousand in 2018 to 23 thousand in 2020.",
+        "rationale": "The gap actually narrowed to 13 thousand."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Compare the two columns in each row; note which is larger and how the difference changes over time.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_compare_two"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Monthly visitor count (thousand)",
+        "headers": [
+          "Year",
+          "Downtown",
+          "Harbor"
+        ],
+        "rows": [
+          [
+            "2018",
+            "32",
+            "51"
+          ],
+          [
+            "2019",
+            "34",
+            "49"
+          ],
+          [
+            "2020",
+            "36",
+            "49"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0069",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A researcher claims that average commute in the metro area fell steadily from 2018 to 2021.\n\nWhich choice best uses data from the table to support the researcher's claim?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The value held steady near 65 minutes for most of the span before a single change late in 2021.",
+        "rationale": "The table shows the value changing every year, not holding steady."
+      },
+      {
+        "id": "B",
+        "text": "The value declined each year, moving from 65 to 56 minutes over the period.",
+        "rationale": "Correct. This matches the steady, one-direction trend across every year shown."
+      },
+      {
+        "id": "C",
+        "text": "It peaked in 2020 at 59 minutes and then reversed course for the rest of the period.",
+        "rationale": "The largest value is at an endpoint, not the middle year."
+      },
+      {
+        "id": "D",
+        "text": "In some years the value moved up and in others down, rather than in a single direction.",
+        "rationale": "Every year moves the same direction, so this misreads the table."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The supporting statement must reflect the table's actual, consistent trend across all the years shown.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_trend"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Average commute in the metro area (minutes)",
+        "headers": [
+          "Year",
+          "Average commute"
+        ],
+        "rows": [
+          [
+            "2018",
+            "65"
+          ],
+          [
+            "2019",
+            "62"
+          ],
+          [
+            "2020",
+            "59"
+          ],
+          [
+            "2021",
+            "56"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "psat-rw-quantitative-evidence-easy-b0070",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "reading_writing",
+    "section": "information_and_ideas",
+    "skill": "quantitative_evidence",
+    "lesson_id": "psat-rw-quantitative-evidence-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "quantitative_evidence",
+    "prompt": "A researcher claims that solar installations in the county grew steadily from 2017 to 2020.\n\nWhich finding from the table most directly supports the claim?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The value increased each year, moving from 27 to 51 units over the period.",
+        "rationale": "Correct. This matches the steady, one-direction trend across every year shown."
+      },
+      {
+        "id": "B",
+        "text": "The value held steady near 27 units for most of the span before a single change late in 2020.",
+        "rationale": "The table shows the value changing every year, not holding steady."
+      },
+      {
+        "id": "C",
+        "text": "It peaked in 2019 at 43 units and then reversed course for the rest of the period.",
+        "rationale": "The largest value is at an endpoint, not the middle year."
+      },
+      {
+        "id": "D",
+        "text": "In some years the value moved down and in others up, rather than in a single direction.",
+        "rationale": "Every year moves the same direction, so this misreads the table."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The supporting statement must reflect the table's actual, consistent trend across all the years shown.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "reading",
+      "evidence",
+      "quantitative",
+      "family:qe_trend"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Solar installations in the county (units)",
+        "headers": [
+          "Year",
+          "Solar installations"
+        ],
+        "rows": [
+          [
+            "2017",
+            "27"
+          ],
+          [
+            "2018",
+            "35"
+          ],
+          [
+            "2019",
+            "43"
+          ],
+          [
+            "2020",
+            "51"
           ]
         ]
       }

@@ -11,36 +11,36 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_equations",
-    "prompt": "A thermostat keeps the room temperature within 10 degrees of 125 degrees. Which of the following is the greatest acceptable temperature, in degrees?",
+    "prompt": "A thermostat keeps the room temperature within 1 degrees of 165 degrees. Which of the following is the greatest acceptable temperature, in degrees?",
     "choices": [
       {
         "id": "A",
-        "text": "135",
+        "text": "166",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "125",
+        "text": "165",
         "rationale": "The target itself is acceptable but not the greatest."
       },
       {
         "id": "C",
-        "text": "115",
+        "text": "164",
         "rationale": "That is the least acceptable value."
       },
       {
         "id": "D",
-        "text": "10",
-        "rationale": "That is the tolerance, not a value."
+        "text": "167",
+        "rationale": "The tolerance is 1, not 2."
       },
       {
         "id": "E",
-        "text": "145",
-        "rationale": "The tolerance is 10, not 20."
+        "text": "1",
+        "rationale": "That is the tolerance, not a value."
       }
     ],
     "correct_choice": "A",
-    "explanation": "|T − 125| ≤ 10 gives 115 ≤ T ≤ 135; the greatest is 135.",
+    "explanation": "|T − 165| ≤ 1 gives 164 ≤ T ≤ 166; the greatest is 166.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
@@ -48,7 +48,7 @@
       "model",
       "family:ab_model"
     ],
-    "answer_verification": "max=135"
+    "answer_verification": "max=166"
   },
   {
     "question_id": "act-math-absolute-value-medium-b0002",
@@ -62,36 +62,36 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_equations",
-    "prompt": "Which of the following describes all values of x that satisfy |x − 12| ≥ 7?",
+    "prompt": "Which of the following describes all values of x that satisfy |x − 11| ≥ 9?",
     "choices": [
       {
         "id": "A",
-        "text": "x ≥ 19",
-        "rationale": "The left branch x ≤ 5 is also part of the solution."
+        "text": "x ≥ 2 or x ≤ 20",
+        "rationale": "The inequality directions are reversed."
       },
       {
         "id": "B",
-        "text": "x ≤ 5 and x ≥ 19",
-        "rationale": "No x satisfies both; the branches are joined by 'or'."
-      },
-      {
-        "id": "C",
-        "text": "x ≤ 5 or x ≥ 19",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "5 ≤ x ≤ 19",
+        "text": "2 ≤ x ≤ 20",
         "rationale": "That is the solution of |x − a| ≤ c; ≥ gives the outside."
       },
       {
+        "id": "C",
+        "text": "x ≥ 20",
+        "rationale": "The left branch x ≤ 2 is also part of the solution."
+      },
+      {
+        "id": "D",
+        "text": "x ≤ 2 and x ≥ 20",
+        "rationale": "No x satisfies both; the branches are joined by 'or'."
+      },
+      {
         "id": "E",
-        "text": "x ≥ 5 or x ≤ 19",
-        "rationale": "The inequality directions are reversed."
+        "text": "x ≤ 2 or x ≥ 20",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "|x − a| ≥ c means x − a ≥ c or x − a ≤ −c: x ≥ 19 or x ≤ 5.",
+    "correct_choice": "E",
+    "explanation": "|x − a| ≥ c means x − a ≥ c or x − a ≤ −c: x ≥ 20 or x ≤ 2.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
@@ -99,7 +99,7 @@
       "inequality",
       "family:ab_inequality"
     ],
-    "answer_verification": "x ≤ 5 or x ≥ 19"
+    "answer_verification": "x ≤ 2 or x ≥ 20"
   },
   {
     "question_id": "act-math-absolute-value-medium-b0003",
@@ -113,36 +113,392 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_equations",
-    "prompt": "Which of the following describes all values of x that satisfy |x − 1| ≥ 1?",
+    "prompt": "If x = −7, what is the value of |5x − 3| − 6?",
     "choices": [
       {
         "id": "A",
-        "text": "x ≤ 0 or x ≥ 2",
+        "text": "32",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "x ≥ 2",
-        "rationale": "The left branch x ≤ 0 is also part of the solution."
+        "text": "-44",
+        "rationale": "Take the absolute value of −38 before adding −6."
       },
       {
         "id": "C",
-        "text": "0 ≤ x ≤ 2",
+        "text": "31",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "26",
+        "rationale": "The absolute value covers the whole expression 5x − 3."
+      },
+      {
+        "id": "E",
+        "text": "44",
+        "rationale": "The absolute value covers only 5x − 3, not the −6 term."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "|5(−7) − 3| − 6 = |−38| − 6 = 38 − 6 = 32.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "absolute-value",
+      "evaluate",
+      "family:ab_evaluate"
+    ],
+    "answer_verification": "val=32"
+  },
+  {
+    "question_id": "act-math-absolute-value-medium-b0004",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "absolute_value",
+    "lesson_id": "act-math-absolute-value-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_equations",
+    "prompt": "If x = −8, what is the value of |3x + 10| + 9?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "23",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "-5",
+        "rationale": "Take the absolute value of −14 before adding 9."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "The absolute value covers only 3x + 10, not the 9 term."
+      },
+      {
+        "id": "D",
+        "text": "24",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "E",
+        "text": "43",
+        "rationale": "The absolute value covers the whole expression 3x + 10."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "|3(−8) + 10| + 9 = |−14| + 9 = 14 + 9 = 23.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "absolute-value",
+      "evaluate",
+      "family:ab_evaluate"
+    ],
+    "answer_verification": "val=23"
+  },
+  {
+    "question_id": "act-math-absolute-value-medium-b0005",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "absolute_value",
+    "lesson_id": "act-math-absolute-value-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_equations",
+    "prompt": "If |3x − 9| = 6, what is the least possible value of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "Off by one; re-solve both linear cases."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "This is the center (b ÷ k); add or subtract c ÷ k to get x."
+      },
+      {
+        "id": "D",
+        "text": "-9",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "E",
+        "text": "5",
+        "rationale": "This is the greatest solution."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "3x − 9 = 6 or 3x − 9 = −6. Solving, x = 5 or x = 1; the least is 1.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "absolute-value",
+      "family:ab_solve"
+    ],
+    "answer_verification": "|3x-9|=6"
+  },
+  {
+    "question_id": "act-math-absolute-value-medium-b0006",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "absolute_value",
+    "lesson_id": "act-math-absolute-value-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_equations",
+    "prompt": "What is the maximum value of f(x) = −|x − 10| − 5?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "The constant keeps its sign."
+      },
+      {
+        "id": "B",
+        "text": "-5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "-15",
+        "rationale": "Don't multiply a by h."
+      },
+      {
+        "id": "D",
+        "text": "-6",
+        "rationale": "The maximum is k alone."
+      },
+      {
+        "id": "E",
+        "text": "10",
+        "rationale": "That is where the maximum occurs."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "−1|x − 10| is at most 0, so f(x) is at most −5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "absolute-value",
+      "graph",
+      "family:ab_vertex"
+    ],
+    "answer_verification": "h=10,k=-5"
+  },
+  {
+    "question_id": "act-math-absolute-value-medium-b0007",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "absolute_value",
+    "lesson_id": "act-math-absolute-value-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_equations",
+    "prompt": "If x = 8, what is the value of |4x − 1| + 9?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "40",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "41",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "39",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "22",
+        "rationale": "Check the sign of the outside term."
+      },
+      {
+        "id": "E",
+        "text": "37",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "|4(8) − 1| + 9 = |31| + 9 = 31 + 9 = 40.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "absolute-value",
+      "evaluate",
+      "family:ab_evaluate"
+    ],
+    "answer_verification": "val=40"
+  },
+  {
+    "question_id": "act-math-absolute-value-medium-b0008",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "absolute_value",
+    "lesson_id": "act-math-absolute-value-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_equations",
+    "prompt": "A thermostat keeps the room temperature within 3 degrees of 290 degrees. Which of the following is the greatest acceptable temperature, in degrees?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "293",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "296",
+        "rationale": "The tolerance is 3, not 6."
+      },
+      {
+        "id": "C",
+        "text": "290",
+        "rationale": "The target itself is acceptable but not the greatest."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "That is the tolerance, not a value."
+      },
+      {
+        "id": "E",
+        "text": "287",
+        "rationale": "That is the least acceptable value."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "|T − 290| ≤ 3 gives 287 ≤ T ≤ 293; the greatest is 293.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "absolute-value",
+      "model",
+      "family:ab_model"
+    ],
+    "answer_verification": "max=293"
+  },
+  {
+    "question_id": "act-math-absolute-value-medium-b0009",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "absolute_value",
+    "lesson_id": "act-math-absolute-value-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_equations",
+    "prompt": "What is the minimum value of f(x) = 2|x + 2| + 15?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "11",
+        "rationale": "Don't multiply a by h."
+      },
+      {
+        "id": "B",
+        "text": "15",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "17",
+        "rationale": "The minimum is k alone."
+      },
+      {
+        "id": "D",
+        "text": "-2",
+        "rationale": "That is where the minimum occurs."
+      },
+      {
+        "id": "E",
+        "text": "-15",
+        "rationale": "The constant keeps its sign."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "2|x + 2| is at least 0, so f(x) is at least 15.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "absolute-value",
+      "graph",
+      "family:ab_vertex"
+    ],
+    "answer_verification": "h=-2,k=15"
+  },
+  {
+    "question_id": "act-math-absolute-value-medium-b0010",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "absolute_value",
+    "lesson_id": "act-math-absolute-value-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_equations",
+    "prompt": "Which of the following describes all values of x that satisfy |x − 12| ≥ 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x ≤ 8 and x ≥ 16",
+        "rationale": "No x satisfies both; the branches are joined by 'or'."
+      },
+      {
+        "id": "B",
+        "text": "x ≥ 8 or x ≤ 16",
+        "rationale": "The inequality directions are reversed."
+      },
+      {
+        "id": "C",
+        "text": "8 ≤ x ≤ 16",
         "rationale": "That is the solution of |x − a| ≤ c; ≥ gives the outside."
       },
       {
         "id": "D",
-        "text": "x ≤ 0 and x ≥ 2",
-        "rationale": "No x satisfies both; the branches are joined by 'or'."
+        "text": "x ≥ 16",
+        "rationale": "The left branch x ≤ 8 is also part of the solution."
       },
       {
         "id": "E",
-        "text": "x ≥ 0 or x ≤ 2",
-        "rationale": "The inequality directions are reversed."
+        "text": "x ≤ 8 or x ≥ 16",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "|x − a| ≥ c means x − a ≥ c or x − a ≤ −c: x ≥ 2 or x ≤ 0.",
+    "correct_choice": "E",
+    "explanation": "|x − a| ≥ c means x − a ≥ c or x − a ≤ −c: x ≥ 16 or x ≤ 8.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
@@ -150,10 +506,214 @@
       "inequality",
       "family:ab_inequality"
     ],
-    "answer_verification": "x ≤ 0 or x ≥ 2"
+    "answer_verification": "x ≤ 8 or x ≥ 16"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0004",
+    "question_id": "act-math-absolute-value-medium-b0011",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "absolute_value",
+    "lesson_id": "act-math-absolute-value-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_equations",
+    "prompt": "A machine part must have a length within 3 millimeters of 270 millimeters. Which of the following is the greatest acceptable length, in millimeters?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "267",
+        "rationale": "That is the least acceptable value."
+      },
+      {
+        "id": "B",
+        "text": "276",
+        "rationale": "The tolerance is 3, not 6."
+      },
+      {
+        "id": "C",
+        "text": "273",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "That is the tolerance, not a value."
+      },
+      {
+        "id": "E",
+        "text": "270",
+        "rationale": "The target itself is acceptable but not the greatest."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "|L − 270| ≤ 3 gives 267 ≤ L ≤ 273; the greatest is 273.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "absolute-value",
+      "model",
+      "family:ab_model"
+    ],
+    "answer_verification": "max=273"
+  },
+  {
+    "question_id": "act-math-absolute-value-medium-b0012",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "absolute_value",
+    "lesson_id": "act-math-absolute-value-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_equations",
+    "prompt": "If x = −6, what is the value of |5x − 3| − 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-34",
+        "rationale": "Take the absolute value of −33 before adding −1."
+      },
+      {
+        "id": "B",
+        "text": "22",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "20",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "32",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "26",
+        "rationale": "The absolute value covers the whole expression 5x − 3."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "|5(−6) − 3| − 1 = |−33| − 1 = 33 − 1 = 32.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "absolute-value",
+      "evaluate",
+      "family:ab_evaluate"
+    ],
+    "answer_verification": "val=32"
+  },
+  {
+    "question_id": "act-math-absolute-value-medium-b0013",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "absolute_value",
+    "lesson_id": "act-math-absolute-value-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_equations",
+    "prompt": "Which of the following describes all values of x that satisfy |x − 13| ≥ 6?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x ≤ 7 or x ≥ 19",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "x ≥ 7 or x ≤ 19",
+        "rationale": "The inequality directions are reversed."
+      },
+      {
+        "id": "C",
+        "text": "7 ≤ x ≤ 19",
+        "rationale": "That is the solution of |x − a| ≤ c; ≥ gives the outside."
+      },
+      {
+        "id": "D",
+        "text": "x ≥ 19",
+        "rationale": "The left branch x ≤ 7 is also part of the solution."
+      },
+      {
+        "id": "E",
+        "text": "x ≤ 7 and x ≥ 19",
+        "rationale": "No x satisfies both; the branches are joined by 'or'."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "|x − a| ≥ c means x − a ≥ c or x − a ≤ −c: x ≥ 19 or x ≤ 7.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "absolute-value",
+      "inequality",
+      "family:ab_inequality"
+    ],
+    "answer_verification": "x ≤ 7 or x ≥ 19"
+  },
+  {
+    "question_id": "act-math-absolute-value-medium-b0014",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "absolute_value",
+    "lesson_id": "act-math-absolute-value-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_equations",
+    "prompt": "The acceptable values of x are those with −14 < x < 2. Which inequality represents this?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "|x + 6| > 8",
+        "rationale": "This describes values outside the interval."
+      },
+      {
+        "id": "B",
+        "text": "|x + 6| < 16",
+        "rationale": "The radius is half the width of the interval."
+      },
+      {
+        "id": "C",
+        "text": "|x − 6| < 8",
+        "rationale": "The center is -6, so the expression is x − (-6)."
+      },
+      {
+        "id": "D",
+        "text": "|x + 14| < 16",
+        "rationale": "Center the inequality at the midpoint, not the endpoint."
+      },
+      {
+        "id": "E",
+        "text": "|x + 6| < 8",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "The interval is centered at (−14 + 2)/2 = -6 with half-width 8: |x + 6| < 8.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "absolute-value",
+      "interval",
+      "family:ab_distance_form"
+    ],
+    "answer_verification": "|x + 6| < 8"
+  },
+  {
+    "question_id": "act-math-absolute-value-medium-b0015",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -204,7 +764,7 @@
     "answer_verification": "x ≤ -12 or x ≥ -2"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0005",
+    "question_id": "act-math-absolute-value-medium-b0016",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -255,7 +815,7 @@
     "answer_verification": "|x + 8| ≤ 5"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0006",
+    "question_id": "act-math-absolute-value-medium-b0017",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -306,7 +866,7 @@
     "answer_verification": "|x + 6| ≤ 1"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0007",
+    "question_id": "act-math-absolute-value-medium-b0018",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -357,7 +917,7 @@
     "answer_verification": "x ≤ -1 or x ≥ 1"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0008",
+    "question_id": "act-math-absolute-value-medium-b0019",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -408,7 +968,7 @@
     "answer_verification": "h=-1,k=-4"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0009",
+    "question_id": "act-math-absolute-value-medium-b0020",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -459,7 +1019,7 @@
     "answer_verification": "h=-4,k=-6"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0010",
+    "question_id": "act-math-absolute-value-medium-b0021",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -509,7 +1069,7 @@
     "answer_verification": "|3x-30|=9"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0011",
+    "question_id": "act-math-absolute-value-medium-b0022",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -520,87 +1080,36 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_equations",
-    "prompt": "Which of the following describes all values of x that satisfy |x − 8| ≥ 8?",
+    "prompt": "Which of the following describes all values of x that satisfy |x − 1| ≥ 9?",
     "choices": [
       {
         "id": "A",
-        "text": "0 ≤ x ≤ 16",
+        "text": "−8 ≤ x ≤ 10",
         "rationale": "That is the solution of |x − a| ≤ c; ≥ gives the outside."
       },
       {
         "id": "B",
-        "text": "x ≤ 0 or x ≥ 16",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "x ≥ 0 or x ≤ 16",
-        "rationale": "The inequality directions are reversed."
-      },
-      {
-        "id": "D",
-        "text": "x ≤ 0 and x ≥ 16",
-        "rationale": "No x satisfies both; the branches are joined by 'or'."
-      },
-      {
-        "id": "E",
-        "text": "x ≥ 16",
-        "rationale": "The left branch x ≤ 0 is also part of the solution."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "|x − a| ≥ c means x − a ≥ c or x − a ≤ −c: x ≥ 16 or x ≤ 0.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "algebra",
-      "absolute-value",
-      "inequality",
-      "family:ab_inequality"
-    ],
-    "answer_verification": "x ≤ 0 or x ≥ 16"
-  },
-  {
-    "question_id": "act-math-absolute-value-medium-b0012",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "absolute_value",
-    "lesson_id": "act-math-absolute-value-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_equations",
-    "prompt": "Which of the following describes all values of x that satisfy |x + 4| ≥ 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x ≥ −1",
-        "rationale": "The left branch x ≤ −7 is also part of the solution."
-      },
-      {
-        "id": "B",
-        "text": "x ≥ −7 or x ≤ −1",
+        "text": "x ≥ −8 or x ≤ 10",
         "rationale": "The inequality directions are reversed."
       },
       {
         "id": "C",
-        "text": "x ≤ −7 or x ≥ −1",
+        "text": "x ≤ −8 or x ≥ 10",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−7 ≤ x ≤ −1",
-        "rationale": "That is the solution of |x − a| ≤ c; ≥ gives the outside."
+        "text": "x ≤ −8 and x ≥ 10",
+        "rationale": "No x satisfies both; the branches are joined by 'or'."
       },
       {
         "id": "E",
-        "text": "x ≤ −7 and x ≥ −1",
-        "rationale": "No x satisfies both; the branches are joined by 'or'."
+        "text": "x ≥ 10",
+        "rationale": "The left branch x ≤ −8 is also part of the solution."
       }
     ],
     "correct_choice": "C",
-    "explanation": "|x − a| ≥ c means x − a ≥ c or x − a ≤ −c: x ≥ −1 or x ≤ −7.",
+    "explanation": "|x − a| ≥ c means x − a ≥ c or x − a ≤ −c: x ≥ 10 or x ≤ −8.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
@@ -608,10 +1117,10 @@
       "inequality",
       "family:ab_inequality"
     ],
-    "answer_verification": "x ≤ -7 or x ≥ -1"
+    "answer_verification": "x ≤ -8 or x ≥ 10"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0013",
+    "question_id": "act-math-absolute-value-medium-b0023",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -622,47 +1131,47 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_equations",
-    "prompt": "If x = −8, what is the value of |3x + 8| − 10?",
+    "prompt": "For what value of x does f(x) = 2|x − 3| − 6 reach its minimum value?",
     "choices": [
       {
         "id": "A",
-        "text": "-26",
-        "rationale": "Take the absolute value of −16 before adding −10."
-      },
-      {
-        "id": "B",
-        "text": "22",
-        "rationale": "The absolute value covers the whole expression 3x + 8."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "12",
+        "text": "2",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
+        "id": "B",
+        "text": "-6",
+        "rationale": "That is the minimum value, not where it occurs."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "That is the opposite of the minimum value."
+      },
+      {
         "id": "E",
-        "text": "26",
-        "rationale": "The absolute value covers only 3x + 8, not the −10 term."
+        "text": "-3",
+        "rationale": "Set x − h = 0; the sign flips from what is written."
       }
     ],
     "correct_choice": "C",
-    "explanation": "|3(−8) + 8| − 10 = |−16| − 10 = 16 − 10 = 6.",
-    "estimated_time_seconds": 85,
+    "explanation": "The absolute value is 0 exactly when x − 3 = 0, i.e. x = 3.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "absolute-value",
-      "evaluate",
-      "family:ab_evaluate"
+      "graph",
+      "family:ab_vertex"
     ],
-    "answer_verification": "val=6"
+    "answer_verification": "h=3,k=-6"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0014",
+    "question_id": "act-math-absolute-value-medium-b0024",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -673,31 +1182,87 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_equations",
-    "prompt": "Which absolute-value inequality has the solution set −1 ≤ x ≤ 1?",
+    "prompt": "For what value of x does f(x) = 2|x − 7| + 12 reach its minimum value?",
     "choices": [
       {
         "id": "A",
-        "text": "|x + 0| ≤ 1",
-        "rationale": "Correct."
+        "text": "-12",
+        "rationale": "That is the opposite of the minimum value."
       },
       {
         "id": "B",
-        "text": "|x + 1| ≤ 2",
+        "text": "-7",
+        "rationale": "Set x − h = 0; the sign flips from what is written."
+      },
+      {
+        "id": "C",
+        "text": "12",
+        "rationale": "That is the minimum value, not where it occurs."
+      },
+      {
+        "id": "D",
+        "text": "7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "19",
+        "rationale": "Don't add the two constants."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The absolute value is 0 exactly when x − 7 = 0, i.e. x = 7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "absolute-value",
+      "graph",
+      "family:ab_vertex"
+    ],
+    "answer_verification": "h=7,k=12"
+  },
+  {
+    "question_id": "act-math-absolute-value-medium-b0025",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "absolute_value",
+    "lesson_id": "act-math-absolute-value-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_equations",
+    "prompt": "Which absolute-value inequality has the solution set −1 ≤ x ≤ 9?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "|x + 4| ≤ 5",
+        "rationale": "The center is 4, so the expression is x − (4)."
+      },
+      {
+        "id": "B",
+        "text": "|x + 1| ≤ 10",
         "rationale": "Center the inequality at the midpoint, not the endpoint."
       },
       {
         "id": "C",
-        "text": "|x + 0| ≥ 1",
+        "text": "|x − 4| ≥ 5",
         "rationale": "This describes values outside the interval."
       },
       {
         "id": "D",
-        "text": "|x + 0| ≤ 2",
+        "text": "|x − 4| ≤ 5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "|x − 4| ≤ 10",
         "rationale": "The radius is half the width of the interval."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The interval is centered at (−1 + 1)/2 = 0 with half-width 1: |x + 0| ≤ 1.",
+    "correct_choice": "D",
+    "explanation": "The interval is centered at (−1 + 9)/2 = 4 with half-width 5: |x − 4| ≤ 5.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
@@ -705,10 +1270,10 @@
       "interval",
       "family:ab_distance_form"
     ],
-    "answer_verification": "|x + 0| ≤ 1"
+    "answer_verification": "|x − 4| ≤ 5"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0015",
+    "question_id": "act-math-absolute-value-medium-b0026",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -719,47 +1284,47 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_equations",
-    "prompt": "Which of the following describes all values of x that satisfy |x − 15| ≥ 7?",
+    "prompt": "The acceptable values of x are those with −10 < x < −2. Which inequality represents this?",
     "choices": [
       {
         "id": "A",
-        "text": "x ≤ 8 or x ≥ 22",
-        "rationale": "Correct."
+        "text": "|x + 6| > 4",
+        "rationale": "This describes values outside the interval."
       },
       {
         "id": "B",
-        "text": "x ≤ 8 and x ≥ 22",
-        "rationale": "No x satisfies both; the branches are joined by 'or'."
+        "text": "|x − 6| < 4",
+        "rationale": "The center is -6, so the expression is x − (-6)."
       },
       {
         "id": "C",
-        "text": "x ≥ 8 or x ≤ 22",
-        "rationale": "The inequality directions are reversed."
+        "text": "|x + 6| < 4",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x ≥ 22",
-        "rationale": "The left branch x ≤ 8 is also part of the solution."
+        "text": "|x + 10| < 8",
+        "rationale": "Center the inequality at the midpoint, not the endpoint."
       },
       {
         "id": "E",
-        "text": "8 ≤ x ≤ 22",
-        "rationale": "That is the solution of |x − a| ≤ c; ≥ gives the outside."
+        "text": "|x + 6| < 8",
+        "rationale": "The radius is half the width of the interval."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "|x − a| ≥ c means x − a ≥ c or x − a ≤ −c: x ≥ 22 or x ≤ 8.",
+    "correct_choice": "C",
+    "explanation": "The interval is centered at (−10 + −2)/2 = -6 with half-width 4: |x + 6| < 4.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "absolute-value",
-      "inequality",
-      "family:ab_inequality"
+      "interval",
+      "family:ab_distance_form"
     ],
-    "answer_verification": "x ≤ 8 or x ≥ 22"
+    "answer_verification": "|x + 6| < 4"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0016",
+    "question_id": "act-math-absolute-value-medium-b0027",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -770,47 +1335,47 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_equations",
-    "prompt": "Which of the following describes all values of x that satisfy |x + 8| ≥ 8?",
+    "prompt": "A bottling line fills bottles to within 1 milliliters of 130 milliliters. Which of the following is the greatest acceptable volume, in milliliters?",
     "choices": [
       {
         "id": "A",
-        "text": "x ≥ −16 or x ≤ 0",
-        "rationale": "The inequality directions are reversed."
+        "text": "1",
+        "rationale": "That is the tolerance, not a value."
       },
       {
         "id": "B",
-        "text": "x ≥ 0",
-        "rationale": "The left branch x ≤ −16 is also part of the solution."
+        "text": "130",
+        "rationale": "The target itself is acceptable but not the greatest."
       },
       {
         "id": "C",
-        "text": "x ≤ −16 and x ≥ 0",
-        "rationale": "No x satisfies both; the branches are joined by 'or'."
+        "text": "132",
+        "rationale": "The tolerance is 1, not 2."
       },
       {
         "id": "D",
-        "text": "−16 ≤ x ≤ 0",
-        "rationale": "That is the solution of |x − a| ≤ c; ≥ gives the outside."
+        "text": "129",
+        "rationale": "That is the least acceptable value."
       },
       {
         "id": "E",
-        "text": "x ≤ −16 or x ≥ 0",
+        "text": "131",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "E",
-    "explanation": "|x − a| ≥ c means x − a ≥ c or x − a ≤ −c: x ≥ 0 or x ≤ −16.",
-    "estimated_time_seconds": 85,
+    "explanation": "|v − 130| ≤ 1 gives 129 ≤ v ≤ 131; the greatest is 131.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "absolute-value",
-      "inequality",
-      "family:ab_inequality"
+      "model",
+      "family:ab_model"
     ],
-    "answer_verification": "x ≤ -16 or x ≥ 0"
+    "answer_verification": "max=131"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0017",
+    "question_id": "act-math-absolute-value-medium-b0028",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -861,7 +1426,7 @@
     "answer_verification": "x ≤ 3 or x ≥ 19"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0018",
+    "question_id": "act-math-absolute-value-medium-b0029",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -912,7 +1477,7 @@
     "answer_verification": "h=5,k=-3"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0019",
+    "question_id": "act-math-absolute-value-medium-b0030",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -963,7 +1528,7 @@
     "answer_verification": "h=-8,k=-9"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0020",
+    "question_id": "act-math-absolute-value-medium-b0031",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1014,7 +1579,7 @@
     "answer_verification": "max=181"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0021",
+    "question_id": "act-math-absolute-value-medium-b0032",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1064,7 +1629,7 @@
     "answer_verification": "|6x-48|=12"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0022",
+    "question_id": "act-math-absolute-value-medium-b0033",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1115,7 +1680,7 @@
     "answer_verification": "x ≤ -3 or x ≥ 15"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0023",
+    "question_id": "act-math-absolute-value-medium-b0034",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1166,7 +1731,7 @@
     "answer_verification": "h=2,k=5"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0024",
+    "question_id": "act-math-absolute-value-medium-b0035",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1217,7 +1782,7 @@
     "answer_verification": "h=-3,k=-14"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0025",
+    "question_id": "act-math-absolute-value-medium-b0036",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1268,7 +1833,7 @@
     "answer_verification": "val=4"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0026",
+    "question_id": "act-math-absolute-value-medium-b0037",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1319,7 +1884,7 @@
     "answer_verification": "x ≤ -7 or x ≥ 7"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0027",
+    "question_id": "act-math-absolute-value-medium-b0038",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1369,7 +1934,7 @@
     "answer_verification": "|2x-8|=10"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0028",
+    "question_id": "act-math-absolute-value-medium-b0039",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1420,7 +1985,7 @@
     "answer_verification": "h=-9,k=15"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0029",
+    "question_id": "act-math-absolute-value-medium-b0040",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1471,7 +2036,7 @@
     "answer_verification": "|x − 5| < 1"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0030",
+    "question_id": "act-math-absolute-value-medium-b0041",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1521,7 +2086,7 @@
     "answer_verification": "|5x-55|=10"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0031",
+    "question_id": "act-math-absolute-value-medium-b0042",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1572,7 +2137,7 @@
     "answer_verification": "h=11,k=-2"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0032",
+    "question_id": "act-math-absolute-value-medium-b0043",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1622,7 +2187,7 @@
     "answer_verification": "|2x-18|=6"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0033",
+    "question_id": "act-math-absolute-value-medium-b0044",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1673,7 +2238,7 @@
     "answer_verification": "|x − 14| < 4"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0034",
+    "question_id": "act-math-absolute-value-medium-b0045",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1724,7 +2289,7 @@
     "answer_verification": "h=-9,k=-2"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0035",
+    "question_id": "act-math-absolute-value-medium-b0046",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1775,7 +2340,7 @@
     "answer_verification": "x ≤ 3 or x ≥ 21"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0036",
+    "question_id": "act-math-absolute-value-medium-b0047",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1825,7 +2390,7 @@
     "answer_verification": "|5x-10|=25"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0037",
+    "question_id": "act-math-absolute-value-medium-b0048",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1876,7 +2441,7 @@
     "answer_verification": "h=11,k=4"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0038",
+    "question_id": "act-math-absolute-value-medium-b0049",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1927,7 +2492,7 @@
     "answer_verification": "x ≤ 6 or x ≥ 20"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0039",
+    "question_id": "act-math-absolute-value-medium-b0050",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1978,7 +2543,7 @@
     "answer_verification": "|x − 11| < 7"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0040",
+    "question_id": "act-math-absolute-value-medium-b0051",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2029,7 +2594,7 @@
     "answer_verification": "|x − 5| ≤ 4"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0041",
+    "question_id": "act-math-absolute-value-medium-b0052",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2079,7 +2644,7 @@
     "answer_verification": "|5x-30|=20"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0042",
+    "question_id": "act-math-absolute-value-medium-b0053",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2130,7 +2695,7 @@
     "answer_verification": "h=11,k=-3"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0043",
+    "question_id": "act-math-absolute-value-medium-b0054",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2181,7 +2746,7 @@
     "answer_verification": "val=17"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0044",
+    "question_id": "act-math-absolute-value-medium-b0055",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2232,7 +2797,7 @@
     "answer_verification": "x ≤ 0 or x ≥ 4"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0045",
+    "question_id": "act-math-absolute-value-medium-b0056",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2283,7 +2848,7 @@
     "answer_verification": "x ≤ 1 or x ≥ 9"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0046",
+    "question_id": "act-math-absolute-value-medium-b0057",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2334,7 +2899,7 @@
     "answer_verification": "val=18"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0047",
+    "question_id": "act-math-absolute-value-medium-b0058",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2385,7 +2950,7 @@
     "answer_verification": "max=260"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0048",
+    "question_id": "act-math-absolute-value-medium-b0059",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2435,7 +3000,7 @@
     "answer_verification": "|4x-20|=8"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0049",
+    "question_id": "act-math-absolute-value-medium-b0060",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2486,7 +3051,7 @@
     "answer_verification": "x ≤ 9 or x ≥ 17"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0050",
+    "question_id": "act-math-absolute-value-medium-b0061",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2532,7 +3097,7 @@
     "answer_verification": "|x + 0| < 8"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0051",
+    "question_id": "act-math-absolute-value-medium-b0062",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2583,7 +3148,7 @@
     "answer_verification": "x ≤ 3 or x ≥ 7"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0052",
+    "question_id": "act-math-absolute-value-medium-b0063",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2634,7 +3199,7 @@
     "answer_verification": "|x − 9| < 5"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0053",
+    "question_id": "act-math-absolute-value-medium-b0064",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2685,7 +3250,7 @@
     "answer_verification": "x ≤ -11 or x ≥ -5"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0054",
+    "question_id": "act-math-absolute-value-medium-b0065",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2736,7 +3301,7 @@
     "answer_verification": "val=48"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0055",
+    "question_id": "act-math-absolute-value-medium-b0066",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2787,7 +3352,7 @@
     "answer_verification": "|x − 22| ≤ 7"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0056",
+    "question_id": "act-math-absolute-value-medium-b0067",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2838,7 +3403,7 @@
     "answer_verification": "|x − 18| < 5"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0057",
+    "question_id": "act-math-absolute-value-medium-b0068",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2889,7 +3454,7 @@
     "answer_verification": "x ≤ 10 or x ≥ 20"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0058",
+    "question_id": "act-math-absolute-value-medium-b0069",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2940,7 +3505,7 @@
     "answer_verification": "|x − 16| ≤ 5"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0059",
+    "question_id": "act-math-absolute-value-medium-b0070",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2991,7 +3556,7 @@
     "answer_verification": "max=123"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0060",
+    "question_id": "act-math-absolute-value-medium-b0071",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3042,7 +3607,7 @@
     "answer_verification": "max=140"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0061",
+    "question_id": "act-math-absolute-value-medium-b0072",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3092,7 +3657,7 @@
     "answer_verification": "|2x-10|=14"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0062",
+    "question_id": "act-math-absolute-value-medium-b0073",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3143,7 +3708,7 @@
     "answer_verification": "h=2,k=10"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0063",
+    "question_id": "act-math-absolute-value-medium-b0074",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3194,7 +3759,7 @@
     "answer_verification": "|x − 8| < 4"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0064",
+    "question_id": "act-math-absolute-value-medium-b0075",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3244,7 +3809,7 @@
     "answer_verification": "|5x-25|=15"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0065",
+    "question_id": "act-math-absolute-value-medium-b0076",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3294,7 +3859,7 @@
     "answer_verification": "|6x-42|=6"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0066",
+    "question_id": "act-math-absolute-value-medium-b0077",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3345,7 +3910,7 @@
     "answer_verification": "x ≤ -2 or x ≥ 8"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0067",
+    "question_id": "act-math-absolute-value-medium-b0078",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3396,7 +3961,7 @@
     "answer_verification": "val=1"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0068",
+    "question_id": "act-math-absolute-value-medium-b0079",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3447,7 +4012,7 @@
     "answer_verification": "val=4"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0069",
+    "question_id": "act-math-absolute-value-medium-b0080",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3498,7 +4063,7 @@
     "answer_verification": "val=11"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0070",
+    "question_id": "act-math-absolute-value-medium-b0081",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3549,7 +4114,7 @@
     "answer_verification": "x ≤ 7 or x ≥ 9"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0071",
+    "question_id": "act-math-absolute-value-medium-b0082",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3600,7 +4165,7 @@
     "answer_verification": "val=27"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0072",
+    "question_id": "act-math-absolute-value-medium-b0083",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3650,7 +4215,7 @@
     "answer_verification": "|6x-66|=36"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0073",
+    "question_id": "act-math-absolute-value-medium-b0084",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3701,7 +4266,7 @@
     "answer_verification": "val=18"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0074",
+    "question_id": "act-math-absolute-value-medium-b0085",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3752,7 +4317,7 @@
     "answer_verification": "val=1"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0075",
+    "question_id": "act-math-absolute-value-medium-b0086",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3803,7 +4368,7 @@
     "answer_verification": "h=-5,k=5"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0076",
+    "question_id": "act-math-absolute-value-medium-b0087",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3854,7 +4419,7 @@
     "answer_verification": "h=-10,k=-12"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0077",
+    "question_id": "act-math-absolute-value-medium-b0088",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3905,7 +4470,7 @@
     "answer_verification": "|x − 19| < 7"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0078",
+    "question_id": "act-math-absolute-value-medium-b0089",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3956,7 +4521,7 @@
     "answer_verification": "val=24"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0079",
+    "question_id": "act-math-absolute-value-medium-b0090",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4007,7 +4572,7 @@
     "answer_verification": "h=-5,k=10"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0080",
+    "question_id": "act-math-absolute-value-medium-b0091",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4058,7 +4623,7 @@
     "answer_verification": "max=48"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0081",
+    "question_id": "act-math-absolute-value-medium-b0092",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4108,7 +4673,7 @@
     "answer_verification": "|5x-60|=15"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0082",
+    "question_id": "act-math-absolute-value-medium-b0093",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4159,7 +4724,7 @@
     "answer_verification": "x ≤ -13 or x ≥ -1"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0083",
+    "question_id": "act-math-absolute-value-medium-b0094",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4210,7 +4775,7 @@
     "answer_verification": "h=7,k=12"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0084",
+    "question_id": "act-math-absolute-value-medium-b0095",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4261,7 +4826,7 @@
     "answer_verification": "|x − 9| ≤ 2"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0085",
+    "question_id": "act-math-absolute-value-medium-b0096",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4312,7 +4877,7 @@
     "answer_verification": "max=268"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0086",
+    "question_id": "act-math-absolute-value-medium-b0097",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4363,7 +4928,7 @@
     "answer_verification": "val=6"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0087",
+    "question_id": "act-math-absolute-value-medium-b0098",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4414,7 +4979,7 @@
     "answer_verification": "val=3"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0088",
+    "question_id": "act-math-absolute-value-medium-b0099",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4465,7 +5030,7 @@
     "answer_verification": "x ≤ -6 or x ≥ -2"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0089",
+    "question_id": "act-math-absolute-value-medium-b0100",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4516,7 +5081,7 @@
     "answer_verification": "val=22"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0090",
+    "question_id": "act-math-absolute-value-medium-b0101",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4567,7 +5132,7 @@
     "answer_verification": "max=92"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0091",
+    "question_id": "act-math-absolute-value-medium-b0102",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4618,7 +5183,7 @@
     "answer_verification": "h=8,k=1"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0092",
+    "question_id": "act-math-absolute-value-medium-b0103",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4669,7 +5234,7 @@
     "answer_verification": "|x − 6| ≤ 7"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0093",
+    "question_id": "act-math-absolute-value-medium-b0104",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4720,7 +5285,7 @@
     "answer_verification": "max=263"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0094",
+    "question_id": "act-math-absolute-value-medium-b0105",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4770,7 +5335,7 @@
     "answer_verification": "|3x-15|=24"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0095",
+    "question_id": "act-math-absolute-value-medium-b0106",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4781,36 +5346,36 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_equations",
-    "prompt": "Which of the following describes all values of x that satisfy |x + 3| ≥ 6?",
+    "prompt": "Which of the following describes all values of x that satisfy |x + 4| ≥ 3?",
     "choices": [
       {
         "id": "A",
-        "text": "x ≥ −9 or x ≤ 3",
-        "rationale": "The inequality directions are reversed."
-      },
-      {
-        "id": "B",
-        "text": "x ≤ −9 or x ≥ 3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "x ≥ 3",
-        "rationale": "The left branch x ≤ −9 is also part of the solution."
-      },
-      {
-        "id": "D",
-        "text": "x ≤ −9 and x ≥ 3",
+        "text": "x ≤ −7 and x ≥ −1",
         "rationale": "No x satisfies both; the branches are joined by 'or'."
       },
       {
-        "id": "E",
-        "text": "−9 ≤ x ≤ 3",
+        "id": "B",
+        "text": "−7 ≤ x ≤ −1",
         "rationale": "That is the solution of |x − a| ≤ c; ≥ gives the outside."
+      },
+      {
+        "id": "C",
+        "text": "x ≥ −7 or x ≤ −1",
+        "rationale": "The inequality directions are reversed."
+      },
+      {
+        "id": "D",
+        "text": "x ≥ −1",
+        "rationale": "The left branch x ≤ −7 is also part of the solution."
+      },
+      {
+        "id": "E",
+        "text": "x ≤ −7 or x ≥ −1",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "|x − a| ≥ c means x − a ≥ c or x − a ≤ −c: x ≥ 3 or x ≤ −9.",
+    "correct_choice": "E",
+    "explanation": "|x − a| ≥ c means x − a ≥ c or x − a ≤ −c: x ≥ −1 or x ≤ −7.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
@@ -4818,10 +5383,10 @@
       "inequality",
       "family:ab_inequality"
     ],
-    "answer_verification": "x ≤ -9 or x ≥ 3"
+    "answer_verification": "x ≤ -7 or x ≥ -1"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0096",
+    "question_id": "act-math-absolute-value-medium-b0107",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4832,189 +5397,36 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_equations",
-    "prompt": "A bottling line fills bottles to within 1 milliliters of 105 milliliters. Which of the following is the greatest acceptable volume, in milliliters?",
+    "prompt": "If x = 3, what is the value of |3x + 3| + 9?",
     "choices": [
       {
         "id": "A",
-        "text": "106",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "107",
-        "rationale": "The tolerance is 1, not 2."
-      },
-      {
-        "id": "C",
-        "text": "105",
-        "rationale": "The target itself is acceptable but not the greatest."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "That is the tolerance, not a value."
-      },
-      {
-        "id": "E",
-        "text": "104",
-        "rationale": "That is the least acceptable value."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "|v − 105| ≤ 1 gives 104 ≤ v ≤ 106; the greatest is 106.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "absolute-value",
-      "model",
-      "family:ab_model"
-    ],
-    "answer_verification": "max=106"
-  },
-  {
-    "question_id": "act-math-absolute-value-medium-b0097",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "absolute_value",
-    "lesson_id": "act-math-absolute-value-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_equations",
-    "prompt": "For what value of x does f(x) = −3|x − 3| + 3 reach its maximum value?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
+        "text": "18",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
-        "text": "13",
+        "text": "27",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
-        "text": "-3",
-        "rationale": "Set x − h = 0; the sign flips from what is written."
+        "text": "23",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
         "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "6",
-        "rationale": "Don't add the two constants."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The absolute value is 0 exactly when x − 3 = 0, i.e. x = 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "absolute-value",
-      "graph",
-      "family:ab_vertex"
-    ],
-    "answer_verification": "h=3,k=3"
-  },
-  {
-    "question_id": "act-math-absolute-value-medium-b0098",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "absolute_value",
-    "lesson_id": "act-math-absolute-value-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_equations",
-    "prompt": "The acceptable values of x are those with 18 ≤ x ≤ 34. Which inequality represents this?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "|x − 26| ≤ 8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "|x − 18| ≤ 16",
-        "rationale": "Center the inequality at the midpoint, not the endpoint."
-      },
-      {
-        "id": "C",
-        "text": "|x + 26| ≤ 8",
-        "rationale": "The center is 26, so the expression is x − (26)."
-      },
-      {
-        "id": "D",
-        "text": "|x − 26| ≤ 16",
-        "rationale": "The radius is half the width of the interval."
-      },
-      {
-        "id": "E",
-        "text": "|x − 26| ≥ 8",
-        "rationale": "This describes values outside the interval."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The interval is centered at (18 + 34)/2 = 26 with half-width 8: |x − 26| ≤ 8.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "algebra",
-      "absolute-value",
-      "interval",
-      "family:ab_distance_form"
-    ],
-    "answer_verification": "|x − 26| ≤ 8"
-  },
-  {
-    "question_id": "act-math-absolute-value-medium-b0099",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "absolute_value",
-    "lesson_id": "act-math-absolute-value-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_equations",
-    "prompt": "If x = 7, what is the value of |5x + 1| + 9?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "45",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "42",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "51",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "27",
         "rationale": "Check the sign of the outside term."
       },
       {
         "id": "E",
-        "text": "50",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "21",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "|5(7) + 1| + 9 = |36| + 9 = 36 + 9 = 45.",
+    "correct_choice": "E",
+    "explanation": "|3(3) + 3| + 9 = |12| + 9 = 12 + 9 = 21.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
@@ -5022,10 +5434,10 @@
       "evaluate",
       "family:ab_evaluate"
     ],
-    "answer_verification": "val=45"
+    "answer_verification": "val=21"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0100",
+    "question_id": "act-math-absolute-value-medium-b0108",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5036,47 +5448,47 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_equations",
-    "prompt": "Which of the following describes all values of x that satisfy |x + 1| ≥ 3?",
+    "prompt": "If x = 9, what is the value of |6x − 1| + 10?",
     "choices": [
       {
         "id": "A",
-        "text": "x ≥ 2",
-        "rationale": "The left branch x ≤ −4 is also part of the solution."
+        "text": "58",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
-        "text": "x ≥ −4 or x ≤ 2",
-        "rationale": "The inequality directions are reversed."
+        "text": "43",
+        "rationale": "Check the sign of the outside term."
       },
       {
         "id": "C",
-        "text": "x ≤ −4 or x ≥ 2",
-        "rationale": "Correct."
+        "text": "67",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "x ≤ −4 and x ≥ 2",
-        "rationale": "No x satisfies both; the branches are joined by 'or'."
+        "text": "66",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "E",
-        "text": "−4 ≤ x ≤ 2",
-        "rationale": "That is the solution of |x − a| ≤ c; ≥ gives the outside."
+        "text": "63",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "|x − a| ≥ c means x − a ≥ c or x − a ≤ −c: x ≥ 2 or x ≤ −4.",
+    "correct_choice": "E",
+    "explanation": "|6(9) − 1| + 10 = |53| + 10 = 53 + 10 = 63.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "absolute-value",
-      "inequality",
-      "family:ab_inequality"
+      "evaluate",
+      "family:ab_evaluate"
     ],
-    "answer_verification": "x ≤ -4 or x ≥ 2"
+    "answer_verification": "val=63"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0101",
+    "question_id": "act-math-absolute-value-medium-b0109",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5087,47 +5499,98 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_equations",
-    "prompt": "What is the minimum value of f(x) = 2|x + 5| − 8?",
+    "prompt": "A bottling line fills bottles to within 5 milliliters of 90 milliliters. Which of the following is the greatest acceptable volume, in milliliters?",
     "choices": [
       {
         "id": "A",
-        "text": "-18",
-        "rationale": "Don't multiply a by h."
-      },
-      {
-        "id": "B",
-        "text": "-8",
+        "text": "95",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "100",
+        "rationale": "The tolerance is 5, not 10."
+      },
+      {
         "id": "C",
-        "text": "8",
-        "rationale": "The constant keeps its sign."
+        "text": "90",
+        "rationale": "The target itself is acceptable but not the greatest."
       },
       {
         "id": "D",
-        "text": "-6",
-        "rationale": "The minimum is k alone."
+        "text": "85",
+        "rationale": "That is the least acceptable value."
       },
       {
         "id": "E",
-        "text": "-5",
-        "rationale": "That is where the minimum occurs."
+        "text": "5",
+        "rationale": "That is the tolerance, not a value."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "2|x + 5| is at least 0, so f(x) is at least −8.",
+    "correct_choice": "A",
+    "explanation": "|v − 90| ≤ 5 gives 85 ≤ v ≤ 95; the greatest is 95.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "absolute-value",
-      "graph",
-      "family:ab_vertex"
+      "model",
+      "family:ab_model"
     ],
-    "answer_verification": "h=-5,k=-8"
+    "answer_verification": "max=95"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0102",
+    "question_id": "act-math-absolute-value-medium-b0110",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "absolute_value",
+    "lesson_id": "act-math-absolute-value-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_equations",
+    "prompt": "If x = 8, what is the value of |3x − 4| + 5?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "23",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "24",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "25",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "15",
+        "rationale": "Check the sign of the outside term."
+      },
+      {
+        "id": "E",
+        "text": "30",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "|3(8) − 4| + 5 = |20| + 5 = 20 + 5 = 25.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "absolute-value",
+      "evaluate",
+      "family:ab_evaluate"
+    ],
+    "answer_verification": "val=25"
+  },
+  {
+    "question_id": "act-math-absolute-value-medium-b0111",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5178,7 +5641,7 @@
     "answer_verification": "|x − 12| < 7"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0103",
+    "question_id": "act-math-absolute-value-medium-b0112",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5229,7 +5692,7 @@
     "answer_verification": "val=-4"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0104",
+    "question_id": "act-math-absolute-value-medium-b0113",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5280,7 +5743,7 @@
     "answer_verification": "x ≤ 13 or x ≥ 15"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0105",
+    "question_id": "act-math-absolute-value-medium-b0114",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5331,7 +5794,7 @@
     "answer_verification": "x ≤ 10 or x ≥ 14"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0106",
+    "question_id": "act-math-absolute-value-medium-b0115",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5381,7 +5844,7 @@
     "answer_verification": "|6x-60|=24"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0107",
+    "question_id": "act-math-absolute-value-medium-b0116",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5431,7 +5894,7 @@
     "answer_verification": "|6x-60|=42"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0108",
+    "question_id": "act-math-absolute-value-medium-b0117",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5482,7 +5945,7 @@
     "answer_verification": "val=31"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0109",
+    "question_id": "act-math-absolute-value-medium-b0118",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5533,7 +5996,7 @@
     "answer_verification": "h=9,k=12"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0110",
+    "question_id": "act-math-absolute-value-medium-b0119",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5583,7 +6046,7 @@
     "answer_verification": "|6x-24|=30"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0111",
+    "question_id": "act-math-absolute-value-medium-b0120",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5634,7 +6097,7 @@
     "answer_verification": "val=14"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0112",
+    "question_id": "act-math-absolute-value-medium-b0121",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5685,7 +6148,7 @@
     "answer_verification": "max=127"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0113",
+    "question_id": "act-math-absolute-value-medium-b0122",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5736,7 +6199,7 @@
     "answer_verification": "x ≤ 4 or x ≥ 6"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0114",
+    "question_id": "act-math-absolute-value-medium-b0123",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5787,7 +6250,7 @@
     "answer_verification": "max=213"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0115",
+    "question_id": "act-math-absolute-value-medium-b0124",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5838,7 +6301,7 @@
     "answer_verification": "h=-4,k=-4"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0116",
+    "question_id": "act-math-absolute-value-medium-b0125",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5889,7 +6352,7 @@
     "answer_verification": "|x + 12| ≤ 5"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0117",
+    "question_id": "act-math-absolute-value-medium-b0126",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5940,7 +6403,7 @@
     "answer_verification": "x ≤ -8 or x ≥ 2"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0118",
+    "question_id": "act-math-absolute-value-medium-b0127",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5991,7 +6454,7 @@
     "answer_verification": "x ≤ -4 or x ≥ 10"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0119",
+    "question_id": "act-math-absolute-value-medium-b0128",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6042,7 +6505,7 @@
     "answer_verification": "val=-1"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0120",
+    "question_id": "act-math-absolute-value-medium-b0129",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6093,7 +6556,7 @@
     "answer_verification": "h=6,k=-15"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0121",
+    "question_id": "act-math-absolute-value-medium-b0130",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6144,7 +6607,7 @@
     "answer_verification": "val=26"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0122",
+    "question_id": "act-math-absolute-value-medium-b0131",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6195,7 +6658,7 @@
     "answer_verification": "val=33"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0123",
+    "question_id": "act-math-absolute-value-medium-b0132",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6246,7 +6709,7 @@
     "answer_verification": "x ≤ -9 or x ≥ -5"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0124",
+    "question_id": "act-math-absolute-value-medium-b0133",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6297,7 +6760,7 @@
     "answer_verification": "x ≤ 1 or x ≥ 11"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0125",
+    "question_id": "act-math-absolute-value-medium-b0134",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6348,7 +6811,7 @@
     "answer_verification": "max=240"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0126",
+    "question_id": "act-math-absolute-value-medium-b0135",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6399,7 +6862,7 @@
     "answer_verification": "|x + 8| ≤ 4"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0127",
+    "question_id": "act-math-absolute-value-medium-b0136",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6450,7 +6913,7 @@
     "answer_verification": "max=218"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0128",
+    "question_id": "act-math-absolute-value-medium-b0137",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6500,7 +6963,7 @@
     "answer_verification": "|6x-30|=24"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0129",
+    "question_id": "act-math-absolute-value-medium-b0138",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6551,7 +7014,7 @@
     "answer_verification": "h=3,k=13"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0130",
+    "question_id": "act-math-absolute-value-medium-b0139",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6601,7 +7064,7 @@
     "answer_verification": "|2x-8|=8"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0131",
+    "question_id": "act-math-absolute-value-medium-b0140",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6652,7 +7115,7 @@
     "answer_verification": "|x + 2| < 4"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0132",
+    "question_id": "act-math-absolute-value-medium-b0141",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6703,7 +7166,7 @@
     "answer_verification": "val=46"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0133",
+    "question_id": "act-math-absolute-value-medium-b0142",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6754,7 +7217,7 @@
     "answer_verification": "val=14"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0134",
+    "question_id": "act-math-absolute-value-medium-b0143",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6804,7 +7267,7 @@
     "answer_verification": "|5x-35|=35"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0135",
+    "question_id": "act-math-absolute-value-medium-b0144",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6855,7 +7318,7 @@
     "answer_verification": "val=33"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0136",
+    "question_id": "act-math-absolute-value-medium-b0145",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6906,7 +7369,7 @@
     "answer_verification": "val=32"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0137",
+    "question_id": "act-math-absolute-value-medium-b0146",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6957,7 +7420,7 @@
     "answer_verification": "max=80"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0138",
+    "question_id": "act-math-absolute-value-medium-b0147",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7008,7 +7471,7 @@
     "answer_verification": "|x − 13| < 7"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0139",
+    "question_id": "act-math-absolute-value-medium-b0148",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7059,7 +7522,7 @@
     "answer_verification": "h=1,k=15"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0140",
+    "question_id": "act-math-absolute-value-medium-b0149",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7110,7 +7573,7 @@
     "answer_verification": "x ≤ 12 or x ≥ 18"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0141",
+    "question_id": "act-math-absolute-value-medium-b0150",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7161,7 +7624,7 @@
     "answer_verification": "x ≤ 4 or x ≥ 20"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0142",
+    "question_id": "act-math-absolute-value-medium-b0151",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7212,7 +7675,7 @@
     "answer_verification": "max=291"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0143",
+    "question_id": "act-math-absolute-value-medium-b0152",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7263,7 +7726,7 @@
     "answer_verification": "|x − 13| ≤ 1"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0144",
+    "question_id": "act-math-absolute-value-medium-b0153",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7314,7 +7777,7 @@
     "answer_verification": "|x − 21| < 8"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0145",
+    "question_id": "act-math-absolute-value-medium-b0154",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7365,7 +7828,7 @@
     "answer_verification": "val=6"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0146",
+    "question_id": "act-math-absolute-value-medium-b0155",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7415,7 +7878,7 @@
     "answer_verification": "|2x-16|=10"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0147",
+    "question_id": "act-math-absolute-value-medium-b0156",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7465,7 +7928,7 @@
     "answer_verification": "|5x-20|=35"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0148",
+    "question_id": "act-math-absolute-value-medium-b0157",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7516,7 +7979,7 @@
     "answer_verification": "val=14"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0149",
+    "question_id": "act-math-absolute-value-medium-b0158",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7566,7 +8029,7 @@
     "answer_verification": "|4x-8|=32"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0150",
+    "question_id": "act-math-absolute-value-medium-b0159",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7617,7 +8080,7 @@
     "answer_verification": "|x + 3| < 7"
   },
   {
-    "question_id": "act-math-absolute-value-medium-b0151",
+    "question_id": "act-math-absolute-value-medium-b0160",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7666,461 +8129,5 @@
       "family:ab_inequality"
     ],
     "answer_verification": "x ≤ -2 or x ≥ 10"
-  },
-  {
-    "question_id": "act-math-absolute-value-medium-b0152",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "absolute_value",
-    "lesson_id": "act-math-absolute-value-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_equations",
-    "prompt": "A machine part must have a length within 5 millimeters of 145 millimeters. Which of the following is the greatest acceptable length, in millimeters?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "145",
-        "rationale": "The target itself is acceptable but not the greatest."
-      },
-      {
-        "id": "B",
-        "text": "140",
-        "rationale": "That is the least acceptable value."
-      },
-      {
-        "id": "C",
-        "text": "155",
-        "rationale": "The tolerance is 5, not 10."
-      },
-      {
-        "id": "D",
-        "text": "150",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "5",
-        "rationale": "That is the tolerance, not a value."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "|L − 145| ≤ 5 gives 140 ≤ L ≤ 150; the greatest is 150.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "absolute-value",
-      "model",
-      "family:ab_model"
-    ],
-    "answer_verification": "max=150"
-  },
-  {
-    "question_id": "act-math-absolute-value-medium-b0153",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "absolute_value",
-    "lesson_id": "act-math-absolute-value-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_equations",
-    "prompt": "If x = 2, what is the value of |3x − 12| + 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "The absolute value covers only 3x − 12, not the 4 term."
-      },
-      {
-        "id": "C",
-        "text": "-2",
-        "rationale": "Take the absolute value of −6 before adding 4."
-      },
-      {
-        "id": "D",
-        "text": "8",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "E",
-        "text": "5",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "|3(2) − 12| + 4 = |−6| + 4 = 6 + 4 = 10.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "algebra",
-      "absolute-value",
-      "evaluate",
-      "family:ab_evaluate"
-    ],
-    "answer_verification": "val=10"
-  },
-  {
-    "question_id": "act-math-absolute-value-medium-b0154",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "absolute_value",
-    "lesson_id": "act-math-absolute-value-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_equations",
-    "prompt": "Which of the following describes all values of x that satisfy |x + 1| ≥ 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x ≥ 0",
-        "rationale": "The left branch x ≤ −2 is also part of the solution."
-      },
-      {
-        "id": "B",
-        "text": "x ≤ −2 or x ≥ 0",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "x ≥ −2 or x ≤ 0",
-        "rationale": "The inequality directions are reversed."
-      },
-      {
-        "id": "D",
-        "text": "−2 ≤ x ≤ 0",
-        "rationale": "That is the solution of |x − a| ≤ c; ≥ gives the outside."
-      },
-      {
-        "id": "E",
-        "text": "x ≤ −2 and x ≥ 0",
-        "rationale": "No x satisfies both; the branches are joined by 'or'."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "|x − a| ≥ c means x − a ≥ c or x − a ≤ −c: x ≥ 0 or x ≤ −2.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "algebra",
-      "absolute-value",
-      "inequality",
-      "family:ab_inequality"
-    ],
-    "answer_verification": "x ≤ -2 or x ≥ 0"
-  },
-  {
-    "question_id": "act-math-absolute-value-medium-b0155",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "absolute_value",
-    "lesson_id": "act-math-absolute-value-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_equations",
-    "prompt": "If |6x − 42| = 36, what is the least possible value of x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "13",
-        "rationale": "This is the greatest solution."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "Divide by 6 after isolating 6x."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "Off by one; re-solve both linear cases."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "This is the center (b ÷ k); add or subtract c ÷ k to get x."
-      },
-      {
-        "id": "E",
-        "text": "1",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "6x − 42 = 36 or 6x − 42 = −36. Solving, x = 13 or x = 1; the least is 1.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "algebra",
-      "absolute-value",
-      "family:ab_solve"
-    ],
-    "answer_verification": "|6x-42|=36"
-  },
-  {
-    "question_id": "act-math-absolute-value-medium-b0156",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "absolute_value",
-    "lesson_id": "act-math-absolute-value-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_equations",
-    "prompt": "If |3x − 36| = 12, what is the least possible value of x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "This is the center (b ÷ k); add or subtract c ÷ k to get x."
-      },
-      {
-        "id": "B",
-        "text": "16",
-        "rationale": "This is the greatest solution."
-      },
-      {
-        "id": "C",
-        "text": "24",
-        "rationale": "Divide by 3 after isolating 3x."
-      },
-      {
-        "id": "D",
-        "text": "9",
-        "rationale": "Off by one; re-solve both linear cases."
-      },
-      {
-        "id": "E",
-        "text": "8",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "3x − 36 = 12 or 3x − 36 = −12. Solving, x = 16 or x = 8; the least is 8.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "algebra",
-      "absolute-value",
-      "family:ab_solve"
-    ],
-    "answer_verification": "|3x-36|=12"
-  },
-  {
-    "question_id": "act-math-absolute-value-medium-b0157",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "absolute_value",
-    "lesson_id": "act-math-absolute-value-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_equations",
-    "prompt": "A machine part must have a length within 5 millimeters of 140 millimeters. Which of the following is the greatest acceptable length, in millimeters?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "135",
-        "rationale": "That is the least acceptable value."
-      },
-      {
-        "id": "B",
-        "text": "140",
-        "rationale": "The target itself is acceptable but not the greatest."
-      },
-      {
-        "id": "C",
-        "text": "150",
-        "rationale": "The tolerance is 5, not 10."
-      },
-      {
-        "id": "D",
-        "text": "145",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "5",
-        "rationale": "That is the tolerance, not a value."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "|L − 140| ≤ 5 gives 135 ≤ L ≤ 145; the greatest is 145.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "absolute-value",
-      "model",
-      "family:ab_model"
-    ],
-    "answer_verification": "max=145"
-  },
-  {
-    "question_id": "act-math-absolute-value-medium-b0158",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "absolute_value",
-    "lesson_id": "act-math-absolute-value-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_equations",
-    "prompt": "If x = 2, what is the value of |4x + 5| − 6?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "79",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "55",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "19",
-        "rationale": "Check the sign of the outside term."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "91",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "|4(2) + 5| − 6 = |13| − 6 = 13 − 6 = 7.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "algebra",
-      "absolute-value",
-      "evaluate",
-      "family:ab_evaluate"
-    ],
-    "answer_verification": "val=7"
-  },
-  {
-    "question_id": "act-math-absolute-value-medium-b0159",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "absolute_value",
-    "lesson_id": "act-math-absolute-value-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_equations",
-    "prompt": "If |2x − 24| = 12, what is the least possible value of x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "This is the center (b ÷ k); add or subtract c ÷ k to get x."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "18",
-        "rationale": "This is the greatest solution."
-      },
-      {
-        "id": "E",
-        "text": "7",
-        "rationale": "Off by one; re-solve both linear cases."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "2x − 24 = 12 or 2x − 24 = −12. Solving, x = 18 or x = 6; the least is 6.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "algebra",
-      "absolute-value",
-      "family:ab_solve"
-    ],
-    "answer_verification": "|2x-24|=12"
-  },
-  {
-    "question_id": "act-math-absolute-value-medium-b0160",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "absolute_value",
-    "lesson_id": "act-math-absolute-value-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_equations",
-    "prompt": "For what value of x does f(x) = 3|x − 7| − 14 reach its minimum value?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-7",
-        "rationale": "Set x − h = 0; the sign flips from what is written."
-      },
-      {
-        "id": "B",
-        "text": "7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "14",
-        "rationale": "That is the opposite of the minimum value."
-      },
-      {
-        "id": "D",
-        "text": "9",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "E",
-        "text": "-14",
-        "rationale": "That is the minimum value, not where it occurs."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The absolute value is 0 exactly when x − 7 = 0, i.e. x = 7.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "absolute-value",
-      "graph",
-      "family:ab_vertex"
-    ],
-    "answer_verification": "h=7,k=-14"
   }
 ]

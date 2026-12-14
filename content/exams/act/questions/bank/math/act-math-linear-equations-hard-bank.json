@@ -11,44 +11,44 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "two_variable",
-    "prompt": "The number of members m in a club grows at a constant rate. After 6 months it is 65 members, and after 12 months it is 95 members. Which equation gives m in terms of the number of months t?",
+    "prompt": "If y = 6x/(x + 4), and the quantities are positive, which of the following expresses x in terms of y?",
     "choices": [
       {
         "id": "A",
-        "text": "m = 30t + 35",
-        "rationale": "Divide the change 30 by the 6 months it took."
+        "text": "x = 4y/(6 − y)",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "m = 35t + 5",
-        "rationale": "This swaps the rate and the starting value."
+        "text": "x = (6 − y)/(4y)",
+        "rationale": "This is the reciprocal of the correct expression."
       },
       {
         "id": "C",
-        "text": "m = 5t + 65",
-        "rationale": "65 is the value at t = 6, not at t = 0."
+        "text": "x = y(x + 4)/6",
+        "rationale": "x must not appear on the right side."
       },
       {
         "id": "D",
-        "text": "m = 5t − 35",
-        "rationale": "The starting value is added, not subtracted."
+        "text": "x = 4y/(y − 6)",
+        "rationale": "Sign slip when factoring out x."
       },
       {
         "id": "E",
-        "text": "m = 5t + 35",
-        "rationale": "Correct."
+        "text": "x = 4y/6",
+        "rationale": "The y-term on the x side must be moved before dividing."
       }
     ],
-    "correct_choice": "E",
-    "explanation": "Rate = (95 − 65)/(12 − 6) = 5 per month. Then 65 = 5·6 + b gives b = 35, so m = 5t + 35.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Multiply out: y(x + 4) = 6x → yx + 4y = 6x → 4y = 6x − yx = x(6 − y) → x = 4y/(6 − y).",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "linear",
-      "model",
-      "family:le_model_equation"
+      "literal",
+      "family:le_literal"
     ],
-    "answer_verification": "model m = 5t + 35"
+    "answer_verification": "literal fraction: x = 4y/(6 − y)"
   },
   {
     "question_id": "act-math-linear-equations-hard-b0002",
@@ -60,45 +60,74 @@
     "lesson_id": "act-math-linear-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "In the equation 6x + 12 = −15, what is the value of x?",
+    "question_type": "data_interpretation",
+    "subskill": "two_variable",
+    "prompt": "The table gives values of y for four values of x; when x = 8, y = −7. Which equation relates x and y?",
     "choices": [
       {
         "id": "A",
-        "text": "-1/2",
-        "rationale": "Subtract the constant; don't add it."
+        "text": "y = −8x + 9",
+        "rationale": "Divide the change in y by the change in x; the x-values are not 1 apart."
       },
       {
         "id": "B",
-        "text": "-9/2",
-        "rationale": "Correct: substituting back makes both sides equal."
+        "text": "y = −2x + 21",
+        "rationale": "21 is y when x = -6, not when x = 0."
       },
       {
         "id": "C",
-        "text": "9/2",
-        "rationale": "Sign slip when dividing."
+        "text": "y = 2x + 9",
+        "rationale": "Check the sign of the slope."
       },
       {
         "id": "D",
-        "text": "-27",
-        "rationale": "This is 6x; divide by 6."
+        "text": "y = 9x − 2",
+        "rationale": "The slope and the constant are swapped."
       },
       {
         "id": "E",
-        "text": "-2/9",
-        "rationale": "This inverts the final division."
+        "text": "y = −2x + 9",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Subtract 12: 6x = −27. Divide by 6: x = -9/2.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "E",
+    "explanation": "Between rows, y changes by −8 when x changes by 4: slope −2. Then 21 = −2·-6 + b gives b = 9: y = −2x + 9.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "linear",
-      "family:le_two_step"
+      "table",
+      "family:le_table_equation"
     ],
-    "answer_verification": "6x + 12 = -15 at x=-9/2"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of x and y",
+        "headers": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            "-6",
+            "21"
+          ],
+          [
+            "-2",
+            "13"
+          ],
+          [
+            "0",
+            "9"
+          ],
+          [
+            "8",
+            "-7"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "y=-2x+(9)"
   },
   {
     "question_id": "act-math-linear-equations-hard-b0003",
@@ -111,45 +140,44 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "two_variable",
-    "prompt": "Which of the following is an equation of the line that passes through the points (−2, −11) and (1, −2) in the xy-plane?",
+    "subskill": "one_variable",
+    "prompt": "If 9x + 6 = −39, what is the value of −9x − 6?",
     "choices": [
       {
         "id": "A",
-        "text": "y = 3x − 11",
-        "rationale": "−11 is y at x = −2, not the intercept."
+        "text": "-51",
+        "rationale": "Sign slip when solving for x."
       },
       {
         "id": "B",
-        "text": "y = 3x + 5",
-        "rationale": "Sign slip when solving for the intercept."
+        "text": "-5",
+        "rationale": "That is x itself; substitute it into the expression."
       },
       {
         "id": "C",
-        "text": "y = 9x − 5",
-        "rationale": "Divide the change in y by the change in x to get the slope."
-      },
-      {
-        "id": "D",
-        "text": "y = 3x − 5",
+        "text": "39",
         "rationale": "Correct."
       },
       {
+        "id": "D",
+        "text": "-57",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
         "id": "E",
-        "text": "y = −3x − 5",
-        "rationale": "The slope's sign is wrong; subtract in the same order."
+        "text": "-45",
+        "rationale": "This is not what the calculation gives; work through each step again."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Slope = (−2 − (−11))/(1 − (−2)) = 3. Then −11 = 3(−2) + b gives b = −5, so y = 3x − 5.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "Solve: 9x = −45, so x = −5. Then −9x − 6 = −9·(−5) − 6 = 39.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "linear",
-      "equation",
-      "family:le_line_equation"
+      "family:le_expression_value"
     ],
-    "answer_verification": "y=3x+(-5) through (-2,-11)"
+    "answer_verification": "x=-5; -9x - 6=39"
   },
   {
     "question_id": "act-math-linear-equations-hard-b0004",
@@ -162,45 +190,45 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "slope_intercept",
-    "prompt": "What is the slope of the line that passes through the points (−1, 10) and (14, 1) in the xy-plane?",
+    "subskill": "one_variable",
+    "prompt": "(5x + 4)/2 = (x − 5)/2\nWhat value of x makes the equation true?",
     "choices": [
       {
         "id": "A",
-        "text": "-5/3",
-        "rationale": "This is run over rise; slope is rise over run."
-      },
-      {
-        "id": "B",
-        "text": "-3/5",
+        "text": "-9/4",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "-3/2",
+        "rationale": "Subtract the x-terms; don't add them."
+      },
+      {
         "id": "C",
-        "text": "11/13",
-        "rationale": "Subtract the coordinates; don't add them."
+        "text": "-4/9",
+        "rationale": "This inverts the final division."
       },
       {
         "id": "D",
-        "text": "-9",
-        "rationale": "That is only the change in y; divide by the change in x."
+        "text": "9/4",
+        "rationale": "Sign slip."
       },
       {
         "id": "E",
-        "text": "3/5",
-        "rationale": "Sign slip; subtract the coordinates in the same order."
+        "text": "-1/4",
+        "rationale": "The constant moves with the opposite sign."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Slope = (y₂ − y₁)/(x₂ − x₁) = (1 − (10))/(14 − (−1)) = −9/15 = -3/5.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Cross-multiply: 2(5x + 4) = 2(x − 5) → 10x + 8 = 2x − 10 → 8x = −18 → x = -9/4.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "linear",
-      "slope",
-      "family:le_slope_points"
+      "fractions",
+      "family:le_fraction_eq"
     ],
-    "answer_verification": "(1-10)/(14--1)=-3/5"
+    "answer_verification": "x=-9/4 in (5x + 4)/2 = (x - 5)/2"
   },
   {
     "question_id": "act-math-linear-equations-hard-b0005",
@@ -213,44 +241,45 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "If 5x − 5 = −45, what is the value of −2x − 12?",
+    "subskill": "two_variable",
+    "prompt": "The temperature T, in degrees, of a tank rises at a constant rate. After 4 minutes it is 52 degrees, and after 7 minutes it is 82 degrees. Which equation gives T in terms of the number of minutes t?",
     "choices": [
       {
         "id": "A",
-        "text": "78",
-        "rationale": "Substitute x, not the whole equation's right side."
+        "text": "T = 10t + 52",
+        "rationale": "52 is the value at t = 4, not at t = 0."
       },
       {
         "id": "B",
-        "text": "-28",
-        "rationale": "Sign slip when solving for x."
+        "text": "T = 10t − 12",
+        "rationale": "The starting value is added, not subtracted."
       },
       {
         "id": "C",
-        "text": "-8",
-        "rationale": "That is x itself; substitute it into the expression."
+        "text": "T = 30t + 12",
+        "rationale": "Divide the change 30 by the 3 minutes it took."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "T = 12t + 10",
+        "rationale": "This swaps the rate and the starting value."
       },
       {
         "id": "E",
-        "text": "28",
-        "rationale": "Check the sign of the constant term."
+        "text": "T = 10t + 12",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Solve: 5x = −40, so x = −8. Then −2x − 12 = −2·(−8) − 12 = 4.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "E",
+    "explanation": "Rate = (82 − 52)/(7 − 4) = 10 per minute. Then 52 = 10·4 + b gives b = 12, so T = 10t + 12.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "linear",
-      "family:le_expression_value"
+      "model",
+      "family:le_model_equation"
     ],
-    "answer_verification": "x=-8; -2x - 12=4"
+    "answer_verification": "model T = 10t + 12"
   },
   {
     "question_id": "act-math-linear-equations-hard-b0006",
@@ -263,48 +292,330 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "(6x + 8)/3 = (6x − 9)/2\nWhat value of x makes the equation true?",
+    "subskill": "slope_intercept",
+    "prompt": "What is the slope of the line that passes through the points (4, 10) and (8, 9) in the xy-plane?",
     "choices": [
       {
         "id": "A",
-        "text": "43/6",
+        "text": "-1",
+        "rationale": "That is only the change in y; divide by the change in x."
+      },
+      {
+        "id": "B",
+        "text": "-1/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "1/4",
+        "rationale": "Sign slip; subtract the coordinates in the same order."
+      },
+      {
+        "id": "D",
+        "text": "-4",
+        "rationale": "This is run over rise; slope is rise over run."
+      },
+      {
+        "id": "E",
+        "text": "19/12",
+        "rationale": "Subtract the coordinates; don't add them."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Slope = (y₂ − y₁)/(x₂ − x₁) = (9 − (10))/(8 − (4)) = −1/4 = -1/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "slope",
+      "family:le_slope_points"
+    ],
+    "answer_verification": "(9-10)/(8-4)=-1/4"
+  },
+  {
+    "question_id": "act-math-linear-equations-hard-b0007",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "act-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "10x + 12 = 2x − 18\nWhat is the solution to the given equation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-5/2",
+        "rationale": "This divides by a + c instead of a − c."
+      },
+      {
+        "id": "B",
+        "text": "15/4",
+        "rationale": "Sign slip when moving terms across the equals sign."
+      },
+      {
+        "id": "C",
+        "text": "-15/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-30",
+        "rationale": "This is 8x, not x; divide by 8."
+      },
+      {
+        "id": "E",
+        "text": "-3/4",
+        "rationale": "The constant moves with the opposite sign."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Collect the x-terms: 10x − (2x) = −18 − (12), so 8x = −30. Divide by 8: x = -15/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "family:le_both_sides"
+    ],
+    "answer_verification": "x=-15/4 satisfies 10x + 12 = 2x - 18"
+  },
+  {
+    "question_id": "act-math-linear-equations-hard-b0008",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "act-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "Line k contains the points (2, −8) and (11, −11). What is the slope of line k?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-1/3",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "-43/30",
-        "rationale": "Subtract the x-terms; don't add them."
+        "text": "1/3",
+        "rationale": "Sign slip; subtract the coordinates in the same order."
       },
       {
         "id": "C",
-        "text": "6/43",
-        "rationale": "This inverts the final division."
+        "text": "-19/13",
+        "rationale": "Subtract the coordinates; don't add them."
       },
       {
         "id": "D",
-        "text": "-43/6",
-        "rationale": "Sign slip."
+        "text": "-3",
+        "rationale": "This is run over rise; slope is rise over run."
       },
       {
         "id": "E",
-        "text": "11/6",
-        "rationale": "The constant moves with the opposite sign."
+        "text": "-16/3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Cross-multiply: 2(6x + 8) = 3(6x − 9) → 12x + 16 = 18x − 27 → −6x = −43 → x = 43/6.",
+    "explanation": "Slope = (y₂ − y₁)/(x₂ − x₁) = (−11 − (−8))/(11 − (2)) = −3/9 = -1/3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "slope",
+      "family:le_slope_points"
+    ],
+    "answer_verification": "(-11--8)/(11-2)=-1/3"
+  },
+  {
+    "question_id": "act-math-linear-equations-hard-b0009",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "act-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "two_variable",
+    "prompt": "The table shows four pairs of values of x and y that satisfy a linear equation (x = -2 gives y = −18). Which equation is it?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = −6x − 6",
+        "rationale": "Check the sign of the slope."
+      },
+      {
+        "id": "B",
+        "text": "y = 6x − 6",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "y = −6x + 6",
+        "rationale": "The slope and the constant are swapped."
+      },
+      {
+        "id": "D",
+        "text": "y = 6x − 18",
+        "rationale": "−18 is y when x = -2, not when x = 0."
+      },
+      {
+        "id": "E",
+        "text": "y = 12x − 6",
+        "rationale": "Divide the change in y by the change in x; the x-values are not 1 apart."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Between rows, y changes by 12 when x changes by 2: slope 6. Then −18 = 6·-2 + b gives b = −6: y = 6x − 6.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "linear",
-      "fractions",
-      "family:le_fraction_eq"
+      "table",
+      "family:le_table_equation"
     ],
-    "answer_verification": "x=43/6 in (6x + 8)/3 = (6x - 9)/2"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of x and y",
+        "headers": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            "-2",
+            "-18"
+          ],
+          [
+            "0",
+            "-6"
+          ],
+          [
+            "2",
+            "6"
+          ],
+          [
+            "8",
+            "42"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "y=6x+(-6)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0007",
+    "question_id": "act-math-linear-equations-hard-b0010",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "act-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_variable",
+    "prompt": "The point (k, −1) lies on the graph of 7x + 4y = −60 in the xy-plane. What is the value of k?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-56",
+        "rationale": "Divide by the coefficient of x."
+      },
+      {
+        "id": "B",
+        "text": "-8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "Sign slip when isolating k."
+      },
+      {
+        "id": "D",
+        "text": "-64/7",
+        "rationale": "Subtract −4; don't add it."
+      },
+      {
+        "id": "E",
+        "text": "-1",
+        "rationale": "That is the y-coordinate."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Substitute y = −1: 7k − 4 = −60, so k = −8.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "point",
+      "family:le_point_on_line"
+    ],
+    "answer_verification": "(-8,-1) on 7x+(4)y=-60"
+  },
+  {
+    "question_id": "act-math-linear-equations-hard-b0011",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "act-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_variable",
+    "prompt": "Which of the following is an equation of the line that passes through the points (−2, 24) and (−1, 17) in the xy-plane?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = −7x + 10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "y = 7x + 10",
+        "rationale": "The slope's sign is wrong; subtract in the same order."
+      },
+      {
+        "id": "C",
+        "text": "y = −7x + 11",
+        "rationale": "Divide the change in y by the change in x to get the slope."
+      },
+      {
+        "id": "D",
+        "text": "y = −7x − 10",
+        "rationale": "Sign slip when solving for the intercept."
+      },
+      {
+        "id": "E",
+        "text": "y = −7x + 24",
+        "rationale": "24 is y at x = −2, not the intercept."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Slope = (17 − (24))/(−1 − (−2)) = −7. Then 24 = −7(−2) + b gives b = 10, so y = −7x + 10.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "linear",
+      "equation",
+      "family:le_line_equation"
+    ],
+    "answer_verification": "y=-7x+(10) through (-2,24)"
+  },
+  {
+    "question_id": "act-math-linear-equations-hard-b0012",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -355,7 +666,7 @@
     "answer_verification": "x=-7/3 in (3x - 2)/5 = (6x + 5)/5"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0008",
+    "question_id": "act-math-linear-equations-hard-b0013",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -406,7 +717,7 @@
     "answer_verification": "y-int=-9"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0009",
+    "question_id": "act-math-linear-equations-hard-b0014",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -452,7 +763,7 @@
     "answer_verification": "literal axby: y = (2 − 6x)/6"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0010",
+    "question_id": "act-math-linear-equations-hard-b0015",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -503,7 +814,7 @@
     "answer_verification": "literal axby: y = (30 − 2x)/9"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0011",
+    "question_id": "act-math-linear-equations-hard-b0016",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -553,7 +864,7 @@
     "answer_verification": "x=-5/9 satisfies -5x + 17 = 4x + 22"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0012",
+    "question_id": "act-math-linear-equations-hard-b0017",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -632,7 +943,7 @@
     "answer_verification": "y=-5x+(-7)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0013",
+    "question_id": "act-math-linear-equations-hard-b0018",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -683,7 +994,7 @@
     "answer_verification": "literal fraction: x = 19y/(3 − y)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0014",
+    "question_id": "act-math-linear-equations-hard-b0019",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -762,7 +1073,7 @@
     "answer_verification": "y=-6x+(4)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0015",
+    "question_id": "act-math-linear-equations-hard-b0020",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -813,7 +1124,7 @@
     "answer_verification": "x=-6 in 2(x + 6) = -5(x + 6)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0016",
+    "question_id": "act-math-linear-equations-hard-b0021",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -864,7 +1175,7 @@
     "answer_verification": "x=9 in 7(x - 8) = 1(x - 2)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0017",
+    "question_id": "act-math-linear-equations-hard-b0022",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -915,7 +1226,7 @@
     "answer_verification": "slope=16"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0018",
+    "question_id": "act-math-linear-equations-hard-b0023",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -966,7 +1277,7 @@
     "answer_verification": "model m = 9t + 23"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0019",
+    "question_id": "act-math-linear-equations-hard-b0024",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1018,7 +1329,7 @@
     "answer_verification": "v=11t+2"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0020",
+    "question_id": "act-math-linear-equations-hard-b0025",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1069,7 +1380,7 @@
     "answer_verification": "given slope -4/3; perpendicular -> 3/4"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0021",
+    "question_id": "act-math-linear-equations-hard-b0026",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1120,7 +1431,7 @@
     "answer_verification": "slope=23"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0022",
+    "question_id": "act-math-linear-equations-hard-b0027",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1199,7 +1510,7 @@
     "answer_verification": "y=2x+(-6)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0023",
+    "question_id": "act-math-linear-equations-hard-b0028",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1250,7 +1561,7 @@
     "answer_verification": "intercept=400"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0024",
+    "question_id": "act-math-linear-equations-hard-b0029",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1301,7 +1612,7 @@
     "answer_verification": "model c = 2n + 27"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0025",
+    "question_id": "act-math-linear-equations-hard-b0030",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1352,7 +1663,7 @@
     "answer_verification": "intercept=320"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0026",
+    "question_id": "act-math-linear-equations-hard-b0031",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1403,7 +1714,7 @@
     "answer_verification": "given slope -1/2; perpendicular -> 2"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0027",
+    "question_id": "act-math-linear-equations-hard-b0032",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1453,7 +1764,7 @@
     "answer_verification": "x=16/5 satisfies 4x - 19 = -x - 3"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0028",
+    "question_id": "act-math-linear-equations-hard-b0033",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1504,7 +1815,7 @@
     "answer_verification": "x-int=3/8"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0029",
+    "question_id": "act-math-linear-equations-hard-b0034",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1554,7 +1865,7 @@
     "answer_verification": "9x + 6 = 21 at x=5/3"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0030",
+    "question_id": "act-math-linear-equations-hard-b0035",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1605,7 +1916,7 @@
     "answer_verification": "y=3x+(-3) through (6,15)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0031",
+    "question_id": "act-math-linear-equations-hard-b0036",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1656,7 +1967,7 @@
     "answer_verification": "x-int=11/6"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0032",
+    "question_id": "act-math-linear-equations-hard-b0037",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1707,7 +2018,7 @@
     "answer_verification": "model h = 4t + 18"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0033",
+    "question_id": "act-math-linear-equations-hard-b0038",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1758,7 +2069,7 @@
     "answer_verification": "(8,1) on 5x+(-2)y=38"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0034",
+    "question_id": "act-math-linear-equations-hard-b0039",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1809,7 +2120,7 @@
     "answer_verification": "(8,-8) on 7x+(-1)y=64"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0035",
+    "question_id": "act-math-linear-equations-hard-b0040",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1860,7 +2171,7 @@
     "answer_verification": "(-5--9)/(-13--8)=-4/5"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0036",
+    "question_id": "act-math-linear-equations-hard-b0041",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1911,7 +2222,7 @@
     "answer_verification": "model T = 12t + 10"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0037",
+    "question_id": "act-math-linear-equations-hard-b0042",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1962,7 +2273,7 @@
     "answer_verification": "y-int=-6"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0038",
+    "question_id": "act-math-linear-equations-hard-b0043",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2013,7 +2324,7 @@
     "answer_verification": "model h = 8t + 13"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0039",
+    "question_id": "act-math-linear-equations-hard-b0044",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2064,7 +2375,7 @@
     "answer_verification": "(5,-6) on 6x+(7)y=-12"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0040",
+    "question_id": "act-math-linear-equations-hard-b0045",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2115,7 +2426,7 @@
     "answer_verification": "(8,2) on 6x+(-6)y=36"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0041",
+    "question_id": "act-math-linear-equations-hard-b0046",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2166,7 +2477,7 @@
     "answer_verification": "x=0 in 5(x + 1) = -5(x - 1)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0042",
+    "question_id": "act-math-linear-equations-hard-b0047",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2217,7 +2528,7 @@
     "answer_verification": "given slope 9/4; parallel -> 9/4"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0043",
+    "question_id": "act-math-linear-equations-hard-b0048",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2268,7 +2579,7 @@
     "answer_verification": "literal formula: W = (P − 7L)/4"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0044",
+    "question_id": "act-math-linear-equations-hard-b0049",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2319,7 +2630,7 @@
     "answer_verification": "x-int=2/3"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0045",
+    "question_id": "act-math-linear-equations-hard-b0050",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2370,7 +2681,7 @@
     "answer_verification": "(15-3)/(-17--2)=-4/5"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0046",
+    "question_id": "act-math-linear-equations-hard-b0051",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2421,7 +2732,7 @@
     "answer_verification": "(-6-0)/(17-2)=-2/5"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0047",
+    "question_id": "act-math-linear-equations-hard-b0052",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2472,7 +2783,7 @@
     "answer_verification": "x=-11/2 in (2x - 8)/4 = (4x + 3)/4"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0048",
+    "question_id": "act-math-linear-equations-hard-b0053",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2523,7 +2834,7 @@
     "answer_verification": "slope=22"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0049",
+    "question_id": "act-math-linear-equations-hard-b0054",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2574,7 +2885,7 @@
     "answer_verification": "x=7/16 in (4x - 1)/2 = (2x + 1)/5"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0050",
+    "question_id": "act-math-linear-equations-hard-b0055",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2625,7 +2936,7 @@
     "answer_verification": "given slope 4/3; parallel -> 4/3"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0051",
+    "question_id": "act-math-linear-equations-hard-b0056",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2676,7 +2987,7 @@
     "answer_verification": "x=-73 in 6(x - 4) = 7(x + 7)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0052",
+    "question_id": "act-math-linear-equations-hard-b0057",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2726,7 +3037,7 @@
     "answer_verification": "x=-28/3 satisfies -8x + 8 = -5x + 36"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0053",
+    "question_id": "act-math-linear-equations-hard-b0058",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2778,7 +3089,7 @@
     "answer_verification": "v=33t+78"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0054",
+    "question_id": "act-math-linear-equations-hard-b0059",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2828,7 +3139,7 @@
     "answer_verification": "3x - 23 = -9 at x=14/3"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0055",
+    "question_id": "act-math-linear-equations-hard-b0060",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2879,7 +3190,7 @@
     "answer_verification": "model T = 12t + 6"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0056",
+    "question_id": "act-math-linear-equations-hard-b0061",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2930,7 +3241,7 @@
     "answer_verification": "x=-3/10 in (5x - 6)/5 = (5x - 3)/3"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0057",
+    "question_id": "act-math-linear-equations-hard-b0062",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2981,7 +3292,7 @@
     "answer_verification": "slope=53"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0058",
+    "question_id": "act-math-linear-equations-hard-b0063",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3032,7 +3343,7 @@
     "answer_verification": "(2,-5) on 8x+(-5)y=41"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0059",
+    "question_id": "act-math-linear-equations-hard-b0064",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3083,7 +3394,7 @@
     "answer_verification": "slope=55"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0060",
+    "question_id": "act-math-linear-equations-hard-b0065",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3134,7 +3445,7 @@
     "answer_verification": "literal formula: W = (P − 5L)/9"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0061",
+    "question_id": "act-math-linear-equations-hard-b0066",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3185,7 +3496,7 @@
     "answer_verification": "(-6,8) on 7x+(-5)y=-82"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0062",
+    "question_id": "act-math-linear-equations-hard-b0067",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3237,7 +3548,7 @@
     "answer_verification": "v=16t+16"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0063",
+    "question_id": "act-math-linear-equations-hard-b0068",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3288,7 +3599,7 @@
     "answer_verification": "x=27/7 in (4x - 6)/3 = (2x + 8)/5"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0064",
+    "question_id": "act-math-linear-equations-hard-b0069",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3339,7 +3650,7 @@
     "answer_verification": "y=-2x+(12) through (-3,18)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0065",
+    "question_id": "act-math-linear-equations-hard-b0070",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3390,7 +3701,7 @@
     "answer_verification": "(-2,4) on 4x+(3)y=4"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0066",
+    "question_id": "act-math-linear-equations-hard-b0071",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3440,7 +3751,7 @@
     "answer_verification": "7x + 11 = 17 at x=6/7"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0067",
+    "question_id": "act-math-linear-equations-hard-b0072",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3491,7 +3802,7 @@
     "answer_verification": "x=30/11 in (2x - 5)/5 = (3x - 8)/2"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0068",
+    "question_id": "act-math-linear-equations-hard-b0073",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3542,7 +3853,7 @@
     "answer_verification": "given slope 3/8; perpendicular -> -8/3"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0069",
+    "question_id": "act-math-linear-equations-hard-b0074",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3592,7 +3903,7 @@
     "answer_verification": "0.2x + 3 = -0.2 at x=-16"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0070",
+    "question_id": "act-math-linear-equations-hard-b0075",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3643,7 +3954,7 @@
     "answer_verification": "y=-1x+(12) through (6,6)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0071",
+    "question_id": "act-math-linear-equations-hard-b0076",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3694,7 +4005,7 @@
     "answer_verification": "intercept=360"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0072",
+    "question_id": "act-math-linear-equations-hard-b0077",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3745,7 +4056,7 @@
     "answer_verification": "x=-13/3 in (2x + 2)/4 = (3x + 8)/3"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0073",
+    "question_id": "act-math-linear-equations-hard-b0078",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3796,7 +4107,7 @@
     "answer_verification": "x=1 in 6(x - 5) = -6(x + 3)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0074",
+    "question_id": "act-math-linear-equations-hard-b0079",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3847,7 +4158,7 @@
     "answer_verification": "y-int=-14"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0075",
+    "question_id": "act-math-linear-equations-hard-b0080",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3897,7 +4208,7 @@
     "answer_verification": "x=-9; 8x + 1=-71"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0076",
+    "question_id": "act-math-linear-equations-hard-b0081",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3947,7 +4258,7 @@
     "answer_verification": "2x + 19 = 2 at x=-17/2"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0077",
+    "question_id": "act-math-linear-equations-hard-b0082",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3998,7 +4309,7 @@
     "answer_verification": "y=6x+(-11) through (3,7)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0078",
+    "question_id": "act-math-linear-equations-hard-b0083",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4049,7 +4360,7 @@
     "answer_verification": "x=21/5 in (3x - 9)/2 = (x + 3)/4"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0079",
+    "question_id": "act-math-linear-equations-hard-b0084",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4099,7 +4410,7 @@
     "answer_verification": "x/9 + 20 = 19 at x=-9"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0080",
+    "question_id": "act-math-linear-equations-hard-b0085",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4150,7 +4461,7 @@
     "answer_verification": "x=-1/3 in (2x - 3)/3 = (5x - 2)/3"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0081",
+    "question_id": "act-math-linear-equations-hard-b0086",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4201,7 +4512,7 @@
     "answer_verification": "(2,-9) on 8x+(9)y=-65"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0082",
+    "question_id": "act-math-linear-equations-hard-b0087",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4251,7 +4562,7 @@
     "answer_verification": "x=-11/12 satisfies 10x - 21 = -2x - 32"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0083",
+    "question_id": "act-math-linear-equations-hard-b0088",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4302,7 +4613,7 @@
     "answer_verification": "model h = 6t + 4"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0084",
+    "question_id": "act-math-linear-equations-hard-b0089",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4353,7 +4664,7 @@
     "answer_verification": "x=7 in 6(x + 3) = 4(x + 8)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0085",
+    "question_id": "act-math-linear-equations-hard-b0090",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4404,7 +4715,7 @@
     "answer_verification": "literal axby: y = (9 − 7x)/6"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0086",
+    "question_id": "act-math-linear-equations-hard-b0091",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4454,7 +4765,7 @@
     "answer_verification": "x/9 - 5 = 7 at x=108"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0087",
+    "question_id": "act-math-linear-equations-hard-b0092",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4504,7 +4815,7 @@
     "answer_verification": "x=-17/13 satisfies -8x - 1 = 5x + 16"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0088",
+    "question_id": "act-math-linear-equations-hard-b0093",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4554,7 +4865,7 @@
     "answer_verification": "x=9/5 satisfies 3x + 5 = 8x - 4"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0089",
+    "question_id": "act-math-linear-equations-hard-b0094",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4605,7 +4916,7 @@
     "answer_verification": "x=1 in (4x + 6)/4 = (2x + 8)/4"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0090",
+    "question_id": "act-math-linear-equations-hard-b0095",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4656,7 +4967,7 @@
     "answer_verification": "literal formula: W = (P − 5L)/2"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0091",
+    "question_id": "act-math-linear-equations-hard-b0096",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4707,7 +5018,7 @@
     "answer_verification": "y-int=13"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0092",
+    "question_id": "act-math-linear-equations-hard-b0097",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4759,7 +5070,7 @@
     "answer_verification": "v=18t+61"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0093",
+    "question_id": "act-math-linear-equations-hard-b0098",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4809,7 +5120,7 @@
     "answer_verification": "x=-1/17 satisfies 9x + 19 = -8x + 18"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0094",
+    "question_id": "act-math-linear-equations-hard-b0099",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4860,7 +5171,7 @@
     "answer_verification": "y=-7x+(-7) through (4,-35)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0095",
+    "question_id": "act-math-linear-equations-hard-b0100",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4911,7 +5222,7 @@
     "answer_verification": "slope=20"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0096",
+    "question_id": "act-math-linear-equations-hard-b0101",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4961,7 +5272,7 @@
     "answer_verification": "x/5 - 13 = -16 at x=-15"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0097",
+    "question_id": "act-math-linear-equations-hard-b0102",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5012,7 +5323,7 @@
     "answer_verification": "y=2x+(2) through (-1,0)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0098",
+    "question_id": "act-math-linear-equations-hard-b0103",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5063,7 +5374,7 @@
     "answer_verification": "given slope 4; perpendicular -> -1/4"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0099",
+    "question_id": "act-math-linear-equations-hard-b0104",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5114,7 +5425,7 @@
     "answer_verification": "given slope 2; parallel -> 2"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0100",
+    "question_id": "act-math-linear-equations-hard-b0105",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5165,7 +5476,7 @@
     "answer_verification": "(3,8) on 9x+(9)y=99"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0101",
+    "question_id": "act-math-linear-equations-hard-b0106",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5216,7 +5527,7 @@
     "answer_verification": "intercept=290"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0102",
+    "question_id": "act-math-linear-equations-hard-b0107",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5268,7 +5579,7 @@
     "answer_verification": "v=22t+23"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0103",
+    "question_id": "act-math-linear-equations-hard-b0108",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5319,7 +5630,7 @@
     "answer_verification": "x=23/9 in 4(x - 2) = -5(x - 3)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0104",
+    "question_id": "act-math-linear-equations-hard-b0109",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5370,7 +5681,7 @@
     "answer_verification": "(-4,9) on 8x+(3)y=-5"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0105",
+    "question_id": "act-math-linear-equations-hard-b0110",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5420,7 +5731,7 @@
     "answer_verification": "6x + 11 = 2 at x=-3/2"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0106",
+    "question_id": "act-math-linear-equations-hard-b0111",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5471,7 +5782,7 @@
     "answer_verification": "given slope -3/4; perpendicular -> 4/3"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0107",
+    "question_id": "act-math-linear-equations-hard-b0112",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5522,7 +5833,7 @@
     "answer_verification": "x=-26/5 in 3(x + 2) = -2(x + 10)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0108",
+    "question_id": "act-math-linear-equations-hard-b0113",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5573,7 +5884,7 @@
     "answer_verification": "model h = 12t + 33"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0109",
+    "question_id": "act-math-linear-equations-hard-b0114",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5624,7 +5935,7 @@
     "answer_verification": "model c = 9n + 18"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0110",
+    "question_id": "act-math-linear-equations-hard-b0115",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5675,7 +5986,7 @@
     "answer_verification": "x=11/13 in (2x + 1)/5 = (6x - 4)/2"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0111",
+    "question_id": "act-math-linear-equations-hard-b0116",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5726,7 +6037,7 @@
     "answer_verification": "given slope -2/3; perpendicular -> 3/2"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0112",
+    "question_id": "act-math-linear-equations-hard-b0117",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5777,7 +6088,7 @@
     "answer_verification": "literal formula: W = (P − 6L)/4"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0113",
+    "question_id": "act-math-linear-equations-hard-b0118",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5828,7 +6139,7 @@
     "answer_verification": "(-22-6)/(-9--1)=7/2"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0114",
+    "question_id": "act-math-linear-equations-hard-b0119",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5879,7 +6190,7 @@
     "answer_verification": "x=4/5 in (7x - 9)/2 = (2x - 5)/2"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0115",
+    "question_id": "act-math-linear-equations-hard-b0120",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5930,7 +6241,7 @@
     "answer_verification": "intercept=180"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0116",
+    "question_id": "act-math-linear-equations-hard-b0121",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5980,7 +6291,7 @@
     "answer_verification": "x=10; -3x + 10=-20"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0117",
+    "question_id": "act-math-linear-equations-hard-b0122",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6032,7 +6343,7 @@
     "answer_verification": "v=33t+76"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0118",
+    "question_id": "act-math-linear-equations-hard-b0123",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6083,7 +6394,7 @@
     "answer_verification": "given slope 9/4; perpendicular -> -4/9"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0119",
+    "question_id": "act-math-linear-equations-hard-b0124",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6134,7 +6445,7 @@
     "answer_verification": "(-1,7) on 4x+(6)y=38"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0120",
+    "question_id": "act-math-linear-equations-hard-b0125",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6185,7 +6496,7 @@
     "answer_verification": "y-int=-4"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0121",
+    "question_id": "act-math-linear-equations-hard-b0126",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6236,7 +6547,7 @@
     "answer_verification": "x=22/3 in 2(x + 9) = -7(x - 12)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0122",
+    "question_id": "act-math-linear-equations-hard-b0127",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6286,7 +6597,7 @@
     "answer_verification": "x=9/4 satisfies -8x + 12 = -4x + 3"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0123",
+    "question_id": "act-math-linear-equations-hard-b0128",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6336,7 +6647,7 @@
     "answer_verification": "3x + 6 = -14 at x=-20/3"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0124",
+    "question_id": "act-math-linear-equations-hard-b0129",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6386,7 +6697,7 @@
     "answer_verification": "x=15/7 satisfies 2x + 24 = -5x + 39"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0125",
+    "question_id": "act-math-linear-equations-hard-b0130",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6437,7 +6748,7 @@
     "answer_verification": "(3-9)/(-2-8)=3/5"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0126",
+    "question_id": "act-math-linear-equations-hard-b0131",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6488,7 +6799,7 @@
     "answer_verification": "x=25/4 in 7(x - 1) = 3(x + 6)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0127",
+    "question_id": "act-math-linear-equations-hard-b0132",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6539,7 +6850,7 @@
     "answer_verification": "given slope -1/3; perpendicular -> 3"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0128",
+    "question_id": "act-math-linear-equations-hard-b0133",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6590,7 +6901,7 @@
     "answer_verification": "slope=48"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0129",
+    "question_id": "act-math-linear-equations-hard-b0134",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6641,7 +6952,7 @@
     "answer_verification": "y-int=-1"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0130",
+    "question_id": "act-math-linear-equations-hard-b0135",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6691,7 +7002,7 @@
     "answer_verification": "x=9/16 satisfies 11x + 8 = -5x + 17"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0131",
+    "question_id": "act-math-linear-equations-hard-b0136",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6742,7 +7053,7 @@
     "answer_verification": "(2,2) on 9x+(-2)y=14"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0132",
+    "question_id": "act-math-linear-equations-hard-b0137",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6792,7 +7103,7 @@
     "answer_verification": "2x + 12 = 29 at x=17/2"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0133",
+    "question_id": "act-math-linear-equations-hard-b0138",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6843,7 +7154,7 @@
     "answer_verification": "slope=32"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0134",
+    "question_id": "act-math-linear-equations-hard-b0139",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6894,7 +7205,7 @@
     "answer_verification": "x=-25/4 in 5(x + 6) = 1(x + 5)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0135",
+    "question_id": "act-math-linear-equations-hard-b0140",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6945,7 +7256,7 @@
     "answer_verification": "model h = 8t + 30"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0136",
+    "question_id": "act-math-linear-equations-hard-b0141",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7024,7 +7335,7 @@
     "answer_verification": "y=-1x+(2)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0137",
+    "question_id": "act-math-linear-equations-hard-b0142",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7075,7 +7386,7 @@
     "answer_verification": "intercept=550"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0138",
+    "question_id": "act-math-linear-equations-hard-b0143",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7126,7 +7437,7 @@
     "answer_verification": "(1,4) on 3x+(-7)y=-25"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0139",
+    "question_id": "act-math-linear-equations-hard-b0144",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7205,7 +7516,7 @@
     "answer_verification": "y=-6x+(-2)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0140",
+    "question_id": "act-math-linear-equations-hard-b0145",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7284,7 +7595,7 @@
     "answer_verification": "y=5x+(-9)"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0141",
+    "question_id": "act-math-linear-equations-hard-b0146",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7334,7 +7645,7 @@
     "answer_verification": "8x - 2 = 7 at x=9/8"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0142",
+    "question_id": "act-math-linear-equations-hard-b0147",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7384,7 +7695,7 @@
     "answer_verification": "x=8; 7x - 18=38"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0143",
+    "question_id": "act-math-linear-equations-hard-b0148",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7435,7 +7746,7 @@
     "answer_verification": "model m = 12t + 24"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0144",
+    "question_id": "act-math-linear-equations-hard-b0149",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7487,7 +7798,7 @@
     "answer_verification": "v=27t+57"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0145",
+    "question_id": "act-math-linear-equations-hard-b0150",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7537,7 +7848,7 @@
     "answer_verification": "x=-5/2 satisfies -5x + 9 = x + 24"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0146",
+    "question_id": "act-math-linear-equations-hard-b0151",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7588,7 +7899,7 @@
     "answer_verification": "x=-5/3 in (6x + 5)/5 = (6x + 8)/2"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0147",
+    "question_id": "act-math-linear-equations-hard-b0152",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7639,7 +7950,7 @@
     "answer_verification": "(-13--7)/(-20-1)=2/7"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0148",
+    "question_id": "act-math-linear-equations-hard-b0153",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7690,7 +8001,7 @@
     "answer_verification": "model c = 8n + 12"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0149",
+    "question_id": "act-math-linear-equations-hard-b0154",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7741,7 +8052,7 @@
     "answer_verification": "intercept=530"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0150",
+    "question_id": "act-math-linear-equations-hard-b0155",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7792,7 +8103,7 @@
     "answer_verification": "x-int=-7/2"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0151",
+    "question_id": "act-math-linear-equations-hard-b0156",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7844,7 +8155,7 @@
     "answer_verification": "v=38t+79"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0152",
+    "question_id": "act-math-linear-equations-hard-b0157",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7894,7 +8205,7 @@
     "answer_verification": "5x - 4 = 15 at x=19/5"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0153",
+    "question_id": "act-math-linear-equations-hard-b0158",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7945,7 +8256,7 @@
     "answer_verification": "given slope -9/8; perpendicular -> 8/9"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0154",
+    "question_id": "act-math-linear-equations-hard-b0159",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7996,7 +8307,7 @@
     "answer_verification": "model h = 10t + 39"
   },
   {
-    "question_id": "act-math-linear-equations-hard-b0155",
+    "question_id": "act-math-linear-equations-hard-b0160",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -8045,260 +8356,5 @@
       "family:le_fraction_eq"
     ],
     "answer_verification": "x=-7 in (5x + 2)/2 = (6x + 9)/2"
-  },
-  {
-    "question_id": "act-math-linear-equations-hard-b0156",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "act-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "slope_intercept",
-    "prompt": "The balance B, in dollars, of a gift card after it has been used to buy n coffees is B = 320 − 57n. Which of the following is the best interpretation of the number 57 in this context?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "the price, in dollars, of one coffee",
-        "rationale": "The coefficient of the variable is the rate of change."
-      },
-      {
-        "id": "B",
-        "text": "the balance remaining on the card after n coffees",
-        "rationale": "The total is the output of the equation, not a single constant."
-      },
-      {
-        "id": "C",
-        "text": "the change in n for each 1-dollar change in cost",
-        "rationale": "This reverses the roles of input and output."
-      },
-      {
-        "id": "D",
-        "text": "the balance of the card before any coffees were bought",
-        "rationale": "That describes the constant term (the value when the variable is 0)."
-      },
-      {
-        "id": "E",
-        "text": "the number of coffees that have been bought with the card",
-        "rationale": "The variable itself is not a fixed number in the equation."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "In a linear model the coefficient of n is the rate of change: the price, in dollars, of one coffee.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "linear",
-      "interpret",
-      "family:le_interpret"
-    ],
-    "answer_verification": "slope=57"
-  },
-  {
-    "question_id": "act-math-linear-equations-hard-b0157",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "act-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_variable",
-    "prompt": "The number of members m in a club grows at a constant rate. After 5 months it is 38 members, and after 10 months it is 58 members. Which equation gives m in terms of the number of months t?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "m = 20t + 18",
-        "rationale": "Divide the change 20 by the 5 months it took."
-      },
-      {
-        "id": "B",
-        "text": "m = 4t + 38",
-        "rationale": "38 is the value at t = 5, not at t = 0."
-      },
-      {
-        "id": "C",
-        "text": "m = 18t + 4",
-        "rationale": "This swaps the rate and the starting value."
-      },
-      {
-        "id": "D",
-        "text": "m = 4t − 18",
-        "rationale": "The starting value is added, not subtracted."
-      },
-      {
-        "id": "E",
-        "text": "m = 4t + 18",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "Rate = (58 − 38)/(10 − 5) = 4 per month. Then 38 = 4·5 + b gives b = 18, so m = 4t + 18.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "algebra",
-      "linear",
-      "model",
-      "family:le_model_equation"
-    ],
-    "answer_verification": "model m = 4t + 18"
-  },
-  {
-    "question_id": "act-math-linear-equations-hard-b0158",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "act-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "slope_intercept",
-    "prompt": "A line in the xy-plane passes through the points (−8, −2) and (−3, 8). What is the y-coordinate of the y-intercept of the line?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "That is the slope, not an intercept."
-      },
-      {
-        "id": "B",
-        "text": "-7",
-        "rationale": "That is the x-intercept."
-      },
-      {
-        "id": "C",
-        "text": "-14",
-        "rationale": "Sign slip when solving for the intercept."
-      },
-      {
-        "id": "D",
-        "text": "-2",
-        "rationale": "That is a coordinate of a given point, not the intercept."
-      },
-      {
-        "id": "E",
-        "text": "14",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "Slope = (8 − (−2))/(−3 − (−8)) = 2. Then −2 = 2·(−8) + b gives b = 14.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "algebra",
-      "linear",
-      "intercept",
-      "family:le_intercepts"
-    ],
-    "answer_verification": "y-int=14"
-  },
-  {
-    "question_id": "act-math-linear-equations-hard-b0159",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "act-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "−5x − 13 = 5x + 9\nWhat value of x makes the equation true?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "39/5",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "-11/5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "22",
-        "rationale": "This is −10x, not x; divide by −10."
-      },
-      {
-        "id": "D",
-        "text": "11/5",
-        "rationale": "This divides by a + c instead of a − c."
-      },
-      {
-        "id": "E",
-        "text": "2/5",
-        "rationale": "The constant moves with the opposite sign."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Collect the x-terms: −5x − (5x) = 9 − (−13), so −10x = 22. Divide by −10: x = -11/5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "linear",
-      "family:le_both_sides"
-    ],
-    "answer_verification": "x=-11/5 satisfies -5x - 13 = 5x + 9"
-  },
-  {
-    "question_id": "act-math-linear-equations-hard-b0160",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "act-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "two_variable",
-    "prompt": "A printer works at a constant rate. After 1 minutes it has printed 11 pages, and after 7 minutes it has printed 53 pages. How many pages were there at time 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "7",
-        "rationale": "That is the rate, not the starting amount."
-      },
-      {
-        "id": "C",
-        "text": "4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "E",
-        "text": "11",
-        "rationale": "That is the amount at time 1, not time 0."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Rate = (53 − 11)/(7 − 1) = 7; starting amount = 11 − 7·1 = 4.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "algebra",
-      "linear",
-      "rate",
-      "word-problem",
-      "family:le_rate_word"
-    ],
-    "answer_verification": "v=7t+4"
   }
 ]

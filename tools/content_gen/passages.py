@@ -1511,4 +1511,7 @@ PASSAGES.extend(PASSAGES2)
 PAIRED.extend(PAIRED2)
 from .passages_more import PASSAGES3, PAIRED3  # noqa: E402
 PASSAGES.extend(PASSAGES3)
+
+from .passages_new import PASSAGES4  # noqa: E402
+PASSAGES.extend(PASSAGES4)
 PAIRED.extend(PAIRED3)

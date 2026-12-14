@@ -10,40 +10,44 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "parallel_perpendicular",
-    "prompt": "Which of the following is an equation of the line through (−1, 7) that is parallel to the line y = −5x − 2?",
+    "subskill": "points_on_lines",
+    "prompt": "The point (6, 5) is rotated 180° about the origin. What are the coordinates of its image?",
     "choices": [
       {
         "id": "A",
-        "text": "y = −5x + 7",
-        "rationale": "7 is y at x = −1, not the intercept."
+        "text": "(5, 6)",
+        "rationale": "A 180° rotation doesn't swap coordinates."
       },
       {
         "id": "B",
-        "text": "y = −5x + 2",
-        "rationale": "Correct."
+        "text": "(−6, 5)",
+        "rationale": "Both coordinates change sign."
       },
       {
         "id": "C",
-        "text": "y = 5x + 12",
-        "rationale": "A parallel line has the same slope, −5."
+        "text": "(−5, 6)",
+        "rationale": "That is a 90° rotation."
       },
       {
         "id": "D",
-        "text": "y = −5x − 2",
-        "rationale": "That is the original line's intercept; use the given point."
+        "text": "(6, −5)",
+        "rationale": "Both coordinates change sign."
+      },
+      {
+        "id": "E",
+        "text": "(−6, −5)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Slope −5 (parallel). 7 = −5·(−1) + b gives b = 2: y = −5x + 2.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "E",
+    "explanation": "A 180° rotation about the origin negates both coordinates.",
+    "estimated_time_seconds": 85,
     "tags": [
       "coordinate",
-      "line",
-      "parallel",
-      "family:cg_lines"
+      "transformation",
+      "family:cg_transform"
     ],
-    "answer_verification": "y = −5x + 2"
+    "answer_verification": "(−6, −5)"
   },
   {
     "question_id": "act-math-coordinate-geometry-hard-b0002",
@@ -56,37 +60,842 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "parallel_perpendicular",
-    "prompt": "Which of the following is an equation of the line through (−3, −16) that is parallel to the line y = 5x + 10?",
+    "subskill": "distance_midpoint",
+    "prompt": "What is the area of the triangle in the standard (x, y) coordinate plane with vertices (−4, −6), (2, −3), and (−2, −2)?",
     "choices": [
       {
         "id": "A",
-        "text": "y = 5x + 10",
-        "rationale": "That is the original line's intercept; use the given point."
+        "text": "24",
+        "rationale": "The enclosing box is larger than the triangle."
       },
       {
         "id": "B",
-        "text": "y = −5x − 31",
-        "rationale": "A parallel line has the same slope, 5."
+        "text": "10",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "C",
-        "text": "y = 5x − 16",
-        "rationale": "−16 is y at x = −3, not the intercept."
+        "text": "18",
+        "rationale": "Take half of the shoelace sum."
       },
       {
         "id": "D",
-        "text": "y = 5x − 1",
+        "text": "12",
+        "rationale": "The triangle is not a right triangle with those legs."
+      },
+      {
+        "id": "E",
+        "text": "9",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Use the shoelace formula: ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| = ½·18 = 9.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "coordinate",
+      "area",
+      "family:cg_area_coords"
+    ],
+    "answer_verification": "area=9"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0003",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "distance_midpoint",
+    "prompt": "What is the distance between (5, 7) and (8, −2) in the standard (x, y) coordinate plane?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12",
+        "rationale": "Use the Pythagorean form, not the sum of differences."
+      },
+      {
+        "id": "B",
+        "text": "9√10",
+        "rationale": "Simplify the radical carefully: √90 = 3√10."
+      },
+      {
+        "id": "C",
+        "text": "3√10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "√72",
+        "rationale": "Add the squared differences."
+      },
+      {
+        "id": "E",
+        "text": "√12",
+        "rationale": "Square the differences before adding."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "d = √(3² + 9²) = √90 = 3√10.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "coordinate",
+      "distance",
+      "radical",
+      "family:cg_distance"
+    ],
+    "answer_verification": "3√10"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0004",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "distance_midpoint",
+    "prompt": "What is the distance between (−4, −6) and (0, −10) in the standard (x, y) coordinate plane?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "√8",
+        "rationale": "Square the differences before adding."
+      },
+      {
+        "id": "B",
+        "text": "√33",
+        "rationale": "Recompute the sum of the squared differences."
+      },
+      {
+        "id": "C",
+        "text": "16√2",
+        "rationale": "Simplify the radical carefully: √32 = 4√2."
+      },
+      {
+        "id": "D",
+        "text": "4√2",
         "rationale": "Correct."
       },
       {
         "id": "E",
-        "text": "y = 5x + 1",
-        "rationale": "Sign slip solving for the intercept."
+        "text": "8",
+        "rationale": "Use the Pythagorean form, not the sum of differences."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Slope 5 (parallel). −16 = 5·(−3) + b gives b = −1: y = 5x − 1.",
+    "explanation": "d = √(4² + 4²) = √32 = 4√2.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "coordinate",
+      "distance",
+      "radical",
+      "family:cg_distance"
+    ],
+    "answer_verification": "4√2"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0005",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "circle_equation",
+    "prompt": "The equation x² + y² + 4x + 18y − 36 = 0 represents a circle in the standard (x, y) coordinate plane. What is the radius of the circle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "14",
+        "rationale": "Complete the square for both x and y."
+      },
+      {
+        "id": "B",
+        "text": "121",
+        "rationale": "That is r²."
+      },
+      {
+        "id": "C",
+        "text": "22",
+        "rationale": "That is the diameter."
+      },
+      {
+        "id": "D",
+        "text": "11",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "36",
+        "rationale": "The constant term is not the radius; complete the square."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Complete the square: (x + 2)² + (y + 9)² = 121, so r = 11.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "coordinate",
+      "circle",
+      "family:cg_circle"
+    ],
+    "answer_verification": "r=11"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0006",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "distance_midpoint",
+    "prompt": "What is the distance between (2, −3) and (5, −6) in the standard (x, y) coordinate plane?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3√2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "9√2",
+        "rationale": "Simplify the radical carefully: √18 = 3√2."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "Use the Pythagorean form, not the sum of differences."
+      },
+      {
+        "id": "D",
+        "text": "√6",
+        "rationale": "Square the differences before adding."
+      },
+      {
+        "id": "E",
+        "text": "√19",
+        "rationale": "Recompute the sum of the squared differences."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "d = √(3² + 3²) = √18 = 3√2.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "coordinate",
+      "distance",
+      "radical",
+      "family:cg_distance"
+    ],
+    "answer_verification": "3√2"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0007",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "points_on_lines",
+    "prompt": "The point (−6, 5) is reflected across the line y = x. What are the coordinates of its image?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(6, 5)",
+        "rationale": "That is a reflection across the y-axis."
+      },
+      {
+        "id": "B",
+        "text": "(−6, −5)",
+        "rationale": "That is a reflection across the x-axis."
+      },
+      {
+        "id": "C",
+        "text": "(6, −5)",
+        "rationale": "That is a reflection through the origin."
+      },
+      {
+        "id": "D",
+        "text": "(−5, 6)",
+        "rationale": "Swapping is all that happens; the signs don't change."
+      },
+      {
+        "id": "E",
+        "text": "(5, −6)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Reflecting across y = x swaps the coordinates.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "coordinate",
+      "transformation",
+      "family:cg_transform"
+    ],
+    "answer_verification": "(5, −6)"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0008",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "circle_equation",
+    "prompt": "The equation x² + y² − 2x − 4y − 20 = 0 represents a circle in the standard (x, y) coordinate plane. What is the radius of the circle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "That is the diameter."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "Complete the square for both x and y."
+      },
+      {
+        "id": "C",
+        "text": "25",
+        "rationale": "That is r²."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "20",
+        "rationale": "The constant term is not the radius; complete the square."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Complete the square: (x − 1)² + (y − 2)² = 25, so r = 5.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "coordinate",
+      "circle",
+      "family:cg_circle"
+    ],
+    "answer_verification": "r=5"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0009",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "points_on_lines",
+    "prompt": "The point (4, 3) is rotated 90° counterclockwise about the origin. What are the coordinates of its image?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−4, 3)",
+        "rationale": "That is a reflection across the y-axis."
+      },
+      {
+        "id": "B",
+        "text": "(3, 4)",
+        "rationale": "That is a reflection across y = x."
+      },
+      {
+        "id": "C",
+        "text": "(−3, 4)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "(3, −4)",
+        "rationale": "That is a 90° clockwise rotation."
+      },
+      {
+        "id": "E",
+        "text": "(−4, −3)",
+        "rationale": "That is a 180° rotation."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "A 90° counterclockwise rotation maps (x, y) to (−y, x).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "coordinate",
+      "transformation",
+      "family:cg_transform"
+    ],
+    "answer_verification": "(−3, 4)"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0010",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "points_on_lines",
+    "prompt": "The point (−3, −9) is rotated 180° about the origin. What are the coordinates of its image?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(9, −3)",
+        "rationale": "That is a 90° rotation."
+      },
+      {
+        "id": "B",
+        "text": "(3, 9)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(−9, −3)",
+        "rationale": "A 180° rotation doesn't swap coordinates."
+      },
+      {
+        "id": "D",
+        "text": "(−3, 9)",
+        "rationale": "Both coordinates change sign."
+      },
+      {
+        "id": "E",
+        "text": "(3, −9)",
+        "rationale": "Both coordinates change sign."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "A 180° rotation about the origin negates both coordinates.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "coordinate",
+      "transformation",
+      "family:cg_transform"
+    ],
+    "answer_verification": "(3, 9)"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0011",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "circle_equation",
+    "prompt": "The equation x² + y² + 4x − 18y + 4 = 0 represents a circle in the standard (x, y) coordinate plane. What is the radius of the circle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "11",
+        "rationale": "Complete the square for both x and y."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "The constant term is not the radius; complete the square."
+      },
+      {
+        "id": "C",
+        "text": "18",
+        "rationale": "That is the diameter."
+      },
+      {
+        "id": "D",
+        "text": "9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "81",
+        "rationale": "That is r²."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Complete the square: (x + 2)² + (y − 9)² = 81, so r = 9.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "coordinate",
+      "circle",
+      "family:cg_circle"
+    ],
+    "answer_verification": "r=9"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0012",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "circle_equation",
+    "prompt": "The equation x² + y² − 8x − 2y − 8 = 0 represents a circle in the standard (x, y) coordinate plane. What is the center of the circle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(4, −1)",
+        "rationale": "Check the sign of the y-coordinate."
+      },
+      {
+        "id": "B",
+        "text": "(−8, −2)",
+        "rationale": "Halve the coefficients of x and y."
+      },
+      {
+        "id": "C",
+        "text": "(−4, −1)",
+        "rationale": "The center coordinates are half the x- and y-coefficients with the opposite sign."
+      },
+      {
+        "id": "D",
+        "text": "(8, 2)",
+        "rationale": "Halve the coefficients and flip their signs."
+      },
+      {
+        "id": "E",
+        "text": "(4, 1)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Group and complete the square: (x − 4)² + (y − 1)² = 25; the center is (4, 1).",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "coordinate",
+      "circle",
+      "family:cg_circle"
+    ],
+    "answer_verification": "(4, 1)"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0013",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "points_on_lines",
+    "prompt": "The point (−6, 9) is reflected across the line y = x. What are the coordinates of its image?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−9, 6)",
+        "rationale": "Swapping is all that happens; the signs don't change."
+      },
+      {
+        "id": "B",
+        "text": "(−6, −9)",
+        "rationale": "That is a reflection across the x-axis."
+      },
+      {
+        "id": "C",
+        "text": "(6, 9)",
+        "rationale": "That is a reflection across the y-axis."
+      },
+      {
+        "id": "D",
+        "text": "(9, −6)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "(6, −9)",
+        "rationale": "That is a reflection through the origin."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Reflecting across y = x swaps the coordinates.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "coordinate",
+      "transformation",
+      "family:cg_transform"
+    ],
+    "answer_verification": "(9, −6)"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0014",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "distance_midpoint",
+    "prompt": "What is the distance between (−2, 1) and (2, −3) in the standard (x, y) coordinate plane?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "√8",
+        "rationale": "Square the differences before adding."
+      },
+      {
+        "id": "B",
+        "text": "16√2",
+        "rationale": "Simplify the radical carefully: √32 = 4√2."
+      },
+      {
+        "id": "C",
+        "text": "4√2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "8",
+        "rationale": "Use the Pythagorean form, not the sum of differences."
+      },
+      {
+        "id": "E",
+        "text": "√33",
+        "rationale": "Recompute the sum of the squared differences."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "d = √(4² + 4²) = √32 = 4√2.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "coordinate",
+      "distance",
+      "radical",
+      "family:cg_distance"
+    ],
+    "answer_verification": "4√2"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0015",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_perpendicular",
+    "prompt": "Which of the following is an equation of the line through (−9, −7) that is perpendicular to the line y = 3x − 6?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = (1/3)x − 4",
+        "rationale": "The perpendicular slope is the NEGATIVE reciprocal."
+      },
+      {
+        "id": "B",
+        "text": "y = 3x + 20",
+        "rationale": "A perpendicular line has slope −1/3, not 3."
+      },
+      {
+        "id": "C",
+        "text": "y = (-1/3)x − 10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "y = (-3)x − 34",
+        "rationale": "Take the reciprocal as well as changing the sign."
+      },
+      {
+        "id": "E",
+        "text": "y = (-1/3)x − 7",
+        "rationale": "−7 is y at x = −9, not the intercept."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Perpendicular slope −1/3 = -1/3. −7 = (-1/3)(−9) + b gives b = -10: y = (-1/3)x − 10.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "coordinate",
+      "line",
+      "perpendicular",
+      "family:cg_lines"
+    ],
+    "answer_verification": "y = (-1/3)x − 10"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0016",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "points_on_lines",
+    "prompt": "The point (−5, 4) is rotated 180° about the origin. What are the coordinates of its image?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−5, −4)",
+        "rationale": "Both coordinates change sign."
+      },
+      {
+        "id": "B",
+        "text": "(5, 4)",
+        "rationale": "Both coordinates change sign."
+      },
+      {
+        "id": "C",
+        "text": "(4, −5)",
+        "rationale": "A 180° rotation doesn't swap coordinates."
+      },
+      {
+        "id": "D",
+        "text": "(−4, −5)",
+        "rationale": "That is a 90° rotation."
+      },
+      {
+        "id": "E",
+        "text": "(5, −4)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "A 180° rotation about the origin negates both coordinates.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "coordinate",
+      "transformation",
+      "family:cg_transform"
+    ],
+    "answer_verification": "(5, −4)"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0017",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "points_on_lines",
+    "prompt": "Points (3, −18), (4, −24), and (5, k) lie on the same line in the standard (x, y) coordinate plane. What is the value of k?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-54",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "-66",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "-30",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-36",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "E",
+        "text": "-48",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Slope from the first two points: (−24 − (−18))/(4 − (3)) = −6. Then k = −18 + −6(5 − (3)) = −30.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "coordinate",
+      "collinear",
+      "family:cg_point_on_line"
+    ],
+    "answer_verification": "k=-30"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0018",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_perpendicular",
+    "prompt": "Which of the following is an equation of the line through (−3, 21) that is parallel to the line y = −6x − 7?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = −6x − 7",
+        "rationale": "That is the original line's intercept; use the given point."
+      },
+      {
+        "id": "B",
+        "text": "y = 6x + 39",
+        "rationale": "A parallel line has the same slope, −6."
+      },
+      {
+        "id": "C",
+        "text": "y = −6x + 3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "y = −6x − 3",
+        "rationale": "Sign slip solving for the intercept."
+      },
+      {
+        "id": "E",
+        "text": "y = −6x + 21",
+        "rationale": "21 is y at x = −3, not the intercept."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Slope −6 (parallel). 21 = −6·(−3) + b gives b = 3: y = −6x + 3.",
     "estimated_time_seconds": 95,
     "tags": [
       "coordinate",
@@ -94,10 +903,1268 @@
       "parallel",
       "family:cg_lines"
     ],
-    "answer_verification": "y = 5x − 1"
+    "answer_verification": "y = −6x + 3"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0003",
+    "question_id": "act-math-coordinate-geometry-hard-b0019",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "distance_midpoint",
+    "prompt": "What is the distance between (−6, −3) and (−2, −7) in the standard (x, y) coordinate plane?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4√2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "Use the Pythagorean form, not the sum of differences."
+      },
+      {
+        "id": "C",
+        "text": "16√2",
+        "rationale": "Simplify the radical carefully: √32 = 4√2."
+      },
+      {
+        "id": "D",
+        "text": "√8",
+        "rationale": "Square the differences before adding."
+      },
+      {
+        "id": "E",
+        "text": "√33",
+        "rationale": "Recompute the sum of the squared differences."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "d = √(4² + 4²) = √32 = 4√2.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "coordinate",
+      "distance",
+      "radical",
+      "family:cg_distance"
+    ],
+    "answer_verification": "4√2"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0020",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_perpendicular",
+    "prompt": "Which of the following is an equation of the line through (−3, −9) that is perpendicular to the line y = 3x − 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = (-3)x − 18",
+        "rationale": "Take the reciprocal as well as changing the sign."
+      },
+      {
+        "id": "B",
+        "text": "y = (1/3)x − 8",
+        "rationale": "The perpendicular slope is the NEGATIVE reciprocal."
+      },
+      {
+        "id": "C",
+        "text": "y = 3x",
+        "rationale": "A perpendicular line has slope −1/3, not 3."
+      },
+      {
+        "id": "D",
+        "text": "y = (-1/3)x − 10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "y = (-1/3)x − 9",
+        "rationale": "−9 is y at x = −3, not the intercept."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Perpendicular slope −1/3 = -1/3. −9 = (-1/3)(−3) + b gives b = -10: y = (-1/3)x − 10.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "coordinate",
+      "line",
+      "perpendicular",
+      "family:cg_lines"
+    ],
+    "answer_verification": "y = (-1/3)x − 10"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0021",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_perpendicular",
+    "prompt": "In the standard (x, y) coordinate plane, what is the distance between the parallel lines y = (4/3)x + 2 and y = (4/3)x − 33?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "18",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "35",
+        "rationale": "That is the vertical gap; divide by √(1 + m²)."
+      },
+      {
+        "id": "C",
+        "text": "7",
+        "rationale": "√(1 + m²) = 5/3, not 5."
+      },
+      {
+        "id": "D",
+        "text": "21",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "28",
+        "rationale": "Use the denominator of the slope, not the numerator, after simplifying."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Distance = |b₁ − b₂|/√(1 + m²) = 35/√(1 + (4/3)²) = 35/(5/3) = 21.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "coordinate",
+      "distance",
+      "parallel",
+      "family:cg_parallel_distance"
+    ],
+    "answer_verification": "val=21"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0022",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "distance_midpoint",
+    "prompt": "What is the distance between (−6, 4) and (−5, 1) in the standard (x, y) coordinate plane?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2√10",
+        "rationale": "Simplify the radical carefully: √10 = √10."
+      },
+      {
+        "id": "B",
+        "text": "√8",
+        "rationale": "Add the squared differences."
+      },
+      {
+        "id": "C",
+        "text": "√4",
+        "rationale": "Square the differences before adding."
+      },
+      {
+        "id": "D",
+        "text": "√10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "4",
+        "rationale": "Use the Pythagorean form, not the sum of differences."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "d = √(1² + 3²) = √10 = √10.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "coordinate",
+      "distance",
+      "radical",
+      "family:cg_distance"
+    ],
+    "answer_verification": "√10"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0023",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "points_on_lines",
+    "prompt": "The point (−6, 3) is reflected across the line y = x. What are the coordinates of its image?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(6, −3)",
+        "rationale": "That is a reflection through the origin."
+      },
+      {
+        "id": "B",
+        "text": "(6, 3)",
+        "rationale": "That is a reflection across the y-axis."
+      },
+      {
+        "id": "C",
+        "text": "(−3, 6)",
+        "rationale": "Swapping is all that happens; the signs don't change."
+      },
+      {
+        "id": "D",
+        "text": "(−6, −3)",
+        "rationale": "That is a reflection across the x-axis."
+      },
+      {
+        "id": "E",
+        "text": "(3, −6)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Reflecting across y = x swaps the coordinates.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "coordinate",
+      "transformation",
+      "family:cg_transform"
+    ],
+    "answer_verification": "(3, −6)"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0024",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_perpendicular",
+    "prompt": "In the standard (x, y) coordinate plane, what is the distance between the parallel lines y = (12/5)x + 6 and y = (12/5)x − 98?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "104",
+        "rationale": "That is the vertical gap; divide by √(1 + m²)."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "√(1 + m²) = 13/5, not 13."
+      },
+      {
+        "id": "C",
+        "text": "40",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "96",
+        "rationale": "Use the denominator of the slope, not the numerator, after simplifying."
+      },
+      {
+        "id": "E",
+        "text": "48",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Distance = |b₁ − b₂|/√(1 + m²) = 104/√(1 + (12/5)²) = 104/(13/5) = 40.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "coordinate",
+      "distance",
+      "parallel",
+      "family:cg_parallel_distance"
+    ],
+    "answer_verification": "val=40"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0025",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "distance_midpoint",
+    "prompt": "What is the distance between (6, −5) and (10, −9) in the standard (x, y) coordinate plane?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8",
+        "rationale": "Use the Pythagorean form, not the sum of differences."
+      },
+      {
+        "id": "B",
+        "text": "√33",
+        "rationale": "Recompute the sum of the squared differences."
+      },
+      {
+        "id": "C",
+        "text": "16√2",
+        "rationale": "Simplify the radical carefully: √32 = 4√2."
+      },
+      {
+        "id": "D",
+        "text": "√8",
+        "rationale": "Square the differences before adding."
+      },
+      {
+        "id": "E",
+        "text": "4√2",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "d = √(4² + 4²) = √32 = 4√2.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "coordinate",
+      "distance",
+      "radical",
+      "family:cg_distance"
+    ],
+    "answer_verification": "4√2"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0026",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "points_on_lines",
+    "prompt": "The point (−6, 7) is rotated 90° counterclockwise about the origin. What are the coordinates of its image?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(6, −7)",
+        "rationale": "That is a 180° rotation."
+      },
+      {
+        "id": "B",
+        "text": "(7, 6)",
+        "rationale": "That is a 90° clockwise rotation."
+      },
+      {
+        "id": "C",
+        "text": "(7, −6)",
+        "rationale": "That is a reflection across y = x."
+      },
+      {
+        "id": "D",
+        "text": "(−7, −6)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "(6, 7)",
+        "rationale": "That is a reflection across the y-axis."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "A 90° counterclockwise rotation maps (x, y) to (−y, x).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "coordinate",
+      "transformation",
+      "family:cg_transform"
+    ],
+    "answer_verification": "(−7, −6)"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0027",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "distance_midpoint",
+    "prompt": "What is the area of the triangle in the standard (x, y) coordinate plane with vertices (2, −6), (10, −6), and (−1, 0)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "21",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "19",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "24",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "17",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "E",
+        "text": "23",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Use the shoelace formula: ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| = ½·48 = 24.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "coordinate",
+      "area",
+      "family:cg_area_coords"
+    ],
+    "answer_verification": "area=24"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0028",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "distance_midpoint",
+    "prompt": "What is the distance between (−2, −2) and (3, −7) in the standard (x, y) coordinate plane?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "Use the Pythagorean form, not the sum of differences."
+      },
+      {
+        "id": "B",
+        "text": "25√2",
+        "rationale": "Simplify the radical carefully: √50 = 5√2."
+      },
+      {
+        "id": "C",
+        "text": "5√2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "√51",
+        "rationale": "Recompute the sum of the squared differences."
+      },
+      {
+        "id": "E",
+        "text": "√10",
+        "rationale": "Square the differences before adding."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "d = √(5² + 5²) = √50 = 5√2.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "coordinate",
+      "distance",
+      "radical",
+      "family:cg_distance"
+    ],
+    "answer_verification": "5√2"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0029",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "distance_midpoint",
+    "prompt": "What is the area of the triangle in the standard (x, y) coordinate plane with vertices (−4, −6), (4, −6), and (−5, −1)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "20",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "22",
+        "rationale": "The triangle is not a right triangle with those legs."
+      },
+      {
+        "id": "C",
+        "text": "40",
+        "rationale": "Take half of the shoelace sum."
+      },
+      {
+        "id": "D",
+        "text": "21",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "E",
+        "text": "17",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Use the shoelace formula: ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| = ½·40 = 20.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "coordinate",
+      "area",
+      "family:cg_area_coords"
+    ],
+    "answer_verification": "area=20"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0030",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_perpendicular",
+    "prompt": "In the standard (x, y) coordinate plane, what is the distance between the parallel lines y = (15/8)x + 6 and y = (15/8)x + 57?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "45",
+        "rationale": "Use the denominator of the slope, not the numerator, after simplifying."
+      },
+      {
+        "id": "B",
+        "text": "51",
+        "rationale": "That is the vertical gap; divide by √(1 + m²)."
+      },
+      {
+        "id": "C",
+        "text": "27",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "D",
+        "text": "24",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "3",
+        "rationale": "√(1 + m²) = 17/8, not 17."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Distance = |b₁ − b₂|/√(1 + m²) = 51/√(1 + (15/8)²) = 51/(17/8) = 24.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "coordinate",
+      "distance",
+      "parallel",
+      "family:cg_parallel_distance"
+    ],
+    "answer_verification": "val=24"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0031",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "distance_midpoint",
+    "prompt": "What is the area of the triangle in the standard (x, y) coordinate plane with vertices (4, −1), (6, −2), and (8, 3)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "The enclosing box is larger than the triangle."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "The triangle is not a right triangle with those legs."
+      },
+      {
+        "id": "E",
+        "text": "12",
+        "rationale": "Take half of the shoelace sum."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Use the shoelace formula: ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| = ½·12 = 6.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "coordinate",
+      "area",
+      "family:cg_area_coords"
+    ],
+    "answer_verification": "area=6"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0032",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "points_on_lines",
+    "prompt": "The point (−1, −9) is reflected across the line y = x. What are the coordinates of its image?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(1, 9)",
+        "rationale": "That is a reflection through the origin."
+      },
+      {
+        "id": "B",
+        "text": "(1, −9)",
+        "rationale": "That is a reflection across the y-axis."
+      },
+      {
+        "id": "C",
+        "text": "(9, 1)",
+        "rationale": "Swapping is all that happens; the signs don't change."
+      },
+      {
+        "id": "D",
+        "text": "(−1, 9)",
+        "rationale": "That is a reflection across the x-axis."
+      },
+      {
+        "id": "E",
+        "text": "(−9, −1)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Reflecting across y = x swaps the coordinates.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "coordinate",
+      "transformation",
+      "family:cg_transform"
+    ],
+    "answer_verification": "(−9, −1)"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0033",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "distance_midpoint",
+    "prompt": "Segment PQ has endpoints P(−3, 1) and Q(−2, 4). What is the midpoint of PQ?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(-5, 5)",
+        "rationale": "Divide the sums by 2."
+      },
+      {
+        "id": "B",
+        "text": "(5/2, -5/2)",
+        "rationale": "The x-coordinate comes from the x-values."
+      },
+      {
+        "id": "C",
+        "text": "(-5/2, 5/2)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "(1/2, 3/2)",
+        "rationale": "Average the coordinates: add, then halve."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Midpoint = ((−3 + −2)/2, (1 + 4)/2) = (-5/2, 5/2).",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "coordinate",
+      "midpoint",
+      "family:cg_midpoint"
+    ],
+    "answer_verification": "(-5/2, 5/2)"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0034",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "distance_midpoint",
+    "prompt": "What is the area of the triangle in the standard (x, y) coordinate plane with vertices (−3, 0), (1, 1), and (−5, 4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "18",
+        "rationale": "Take half of the shoelace sum."
+      },
+      {
+        "id": "B",
+        "text": "16",
+        "rationale": "The enclosing box is larger than the triangle."
+      },
+      {
+        "id": "C",
+        "text": "9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "10",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "E",
+        "text": "8",
+        "rationale": "The triangle is not a right triangle with those legs."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Use the shoelace formula: ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| = ½·18 = 9.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "coordinate",
+      "area",
+      "family:cg_area_coords"
+    ],
+    "answer_verification": "area=9"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0035",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_perpendicular",
+    "prompt": "In the standard (x, y) coordinate plane, what is the distance between the parallel lines y = (12/5)x − 5 and y = (12/5)x + 99?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "40",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "96",
+        "rationale": "Use the denominator of the slope, not the numerator, after simplifying."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "√(1 + m²) = 13/5, not 13."
+      },
+      {
+        "id": "D",
+        "text": "104",
+        "rationale": "That is the vertical gap; divide by √(1 + m²)."
+      },
+      {
+        "id": "E",
+        "text": "48",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Distance = |b₁ − b₂|/√(1 + m²) = 104/√(1 + (12/5)²) = 104/(13/5) = 40.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "coordinate",
+      "distance",
+      "parallel",
+      "family:cg_parallel_distance"
+    ],
+    "answer_verification": "val=40"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0036",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "points_on_lines",
+    "prompt": "Points (−6, 31), (−1, 6), and (−4, k) lie on the same line in the standard (x, y) coordinate plane. What is the value of k?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "20",
+        "rationale": "Include the intercept."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "Multiply the x-change by the slope, not by 1."
+      },
+      {
+        "id": "C",
+        "text": "21",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-19",
+        "rationale": "Check the sign of the slope."
+      },
+      {
+        "id": "E",
+        "text": "16",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Slope from the first two points: (6 − (31))/(−1 − (−6)) = −5. Then k = 31 + −5(−4 − (−6)) = 21.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "coordinate",
+      "collinear",
+      "family:cg_point_on_line"
+    ],
+    "answer_verification": "k=21"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0037",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "distance_midpoint",
+    "prompt": "Segment PQ has endpoints P(7, 7) and Q(4, 14). What is the midpoint of PQ?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(21/2, 11/2)",
+        "rationale": "The x-coordinate comes from the x-values."
+      },
+      {
+        "id": "B",
+        "text": "(-11/2, -21/2)",
+        "rationale": "Sign slip."
+      },
+      {
+        "id": "C",
+        "text": "(-3/2, 7/2)",
+        "rationale": "Average the coordinates: add, then halve."
+      },
+      {
+        "id": "D",
+        "text": "(11/2, 21/2)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "(11, 21)",
+        "rationale": "Divide the sums by 2."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Midpoint = ((7 + 4)/2, (7 + 14)/2) = (11/2, 21/2).",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "coordinate",
+      "midpoint",
+      "family:cg_midpoint"
+    ],
+    "answer_verification": "(11/2, 21/2)"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0038",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_perpendicular",
+    "prompt": "Which of the following is an equation of the line through (6, −13) that is parallel to the line y = −3x + 6?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = −3x + 5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "y = −3x − 13",
+        "rationale": "−13 is y at x = 6, not the intercept."
+      },
+      {
+        "id": "C",
+        "text": "y = −3x − 5",
+        "rationale": "Sign slip solving for the intercept."
+      },
+      {
+        "id": "D",
+        "text": "y = −3x + 6",
+        "rationale": "That is the original line's intercept; use the given point."
+      },
+      {
+        "id": "E",
+        "text": "y = 3x − 31",
+        "rationale": "A parallel line has the same slope, −3."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Slope −3 (parallel). −13 = −3·(6) + b gives b = 5: y = −3x + 5.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "coordinate",
+      "line",
+      "parallel",
+      "family:cg_lines"
+    ],
+    "answer_verification": "y = −3x + 5"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0039",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_perpendicular",
+    "prompt": "In the standard (x, y) coordinate plane, what is the distance between the parallel lines y = (15/8)x + 10 and y = (15/8)x + 27?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "17",
+        "rationale": "That is the vertical gap; divide by √(1 + m²)."
+      },
+      {
+        "id": "C",
+        "text": "1",
+        "rationale": "√(1 + m²) = 17/8, not 17."
+      },
+      {
+        "id": "D",
+        "text": "15",
+        "rationale": "Use the denominator of the slope, not the numerator, after simplifying."
+      },
+      {
+        "id": "E",
+        "text": "9",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Distance = |b₁ − b₂|/√(1 + m²) = 17/√(1 + (15/8)²) = 17/(17/8) = 8.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "coordinate",
+      "distance",
+      "parallel",
+      "family:cg_parallel_distance"
+    ],
+    "answer_verification": "val=8"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0040",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "circle_equation",
+    "prompt": "The equation x² + y² − 18x − 2y − 62 = 0 represents a circle in the standard (x, y) coordinate plane. What is the center of the circle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(18, 2)",
+        "rationale": "Halve the coefficients and flip their signs."
+      },
+      {
+        "id": "B",
+        "text": "(−18, −2)",
+        "rationale": "Halve the coefficients of x and y."
+      },
+      {
+        "id": "C",
+        "text": "(9, −1)",
+        "rationale": "Check the sign of the y-coordinate."
+      },
+      {
+        "id": "D",
+        "text": "(9, 1)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "(−9, −1)",
+        "rationale": "The center coordinates are half the x- and y-coefficients with the opposite sign."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Group and complete the square: (x − 9)² + (y − 1)² = 144; the center is (9, 1).",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "coordinate",
+      "circle",
+      "family:cg_circle"
+    ],
+    "answer_verification": "(9, 1)"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0041",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_perpendicular",
+    "prompt": "Which of the following is an equation of the line through (−3, −15) that is parallel to the line y = 4x + 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = 4x + 3",
+        "rationale": "Sign slip solving for the intercept."
+      },
+      {
+        "id": "B",
+        "text": "y = −4x − 27",
+        "rationale": "A parallel line has the same slope, 4."
+      },
+      {
+        "id": "C",
+        "text": "y = 4x + 1",
+        "rationale": "That is the original line's intercept; use the given point."
+      },
+      {
+        "id": "D",
+        "text": "y = 4x − 3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "y = 4x − 15",
+        "rationale": "−15 is y at x = −3, not the intercept."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Slope 4 (parallel). −15 = 4·(−3) + b gives b = −3: y = 4x − 3.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "coordinate",
+      "line",
+      "parallel",
+      "family:cg_lines"
+    ],
+    "answer_verification": "y = 4x − 3"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0042",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parallel_perpendicular",
+    "prompt": "Which of the following is an equation of the line through (−4, −13) that is parallel to the line y = 3x − 7?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = 3x − 1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "y = 3x − 13",
+        "rationale": "−13 is y at x = −4, not the intercept."
+      },
+      {
+        "id": "C",
+        "text": "y = 3x + 1",
+        "rationale": "Sign slip solving for the intercept."
+      },
+      {
+        "id": "D",
+        "text": "y = 3x − 7",
+        "rationale": "That is the original line's intercept; use the given point."
+      },
+      {
+        "id": "E",
+        "text": "y = −3x − 25",
+        "rationale": "A parallel line has the same slope, 3."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Slope 3 (parallel). −13 = 3·(−4) + b gives b = −1: y = 3x − 1.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "coordinate",
+      "line",
+      "parallel",
+      "family:cg_lines"
+    ],
+    "answer_verification": "y = 3x − 1"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0043",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "points_on_lines",
+    "prompt": "Points (−3, 25), (2, −5), and (−1, k) lie on the same line in the standard (x, y) coordinate plane. What is the value of k?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "Check the sign of the slope."
+      },
+      {
+        "id": "C",
+        "text": "-8",
+        "rationale": "Multiply the x-change by the slope, not by 1."
+      },
+      {
+        "id": "D",
+        "text": "13",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "6",
+        "rationale": "Include the intercept."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Slope from the first two points: (−5 − (25))/(2 − (−3)) = −6. Then k = 25 + −6(−1 − (−3)) = 13.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "coordinate",
+      "collinear",
+      "family:cg_point_on_line"
+    ],
+    "answer_verification": "k=13"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0044",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -148,7 +2215,7 @@
     "answer_verification": "2√5"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0004",
+    "question_id": "act-math-coordinate-geometry-hard-b0045",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -199,7 +2266,7 @@
     "answer_verification": "3√10"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0005",
+    "question_id": "act-math-coordinate-geometry-hard-b0046",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -249,7 +2316,7 @@
     "answer_verification": "r=9"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0006",
+    "question_id": "act-math-coordinate-geometry-hard-b0047",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -299,7 +2366,7 @@
     "answer_verification": "(1, 3)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0007",
+    "question_id": "act-math-coordinate-geometry-hard-b0048",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -349,7 +2416,7 @@
     "answer_verification": "(-19/2, -15/2)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0008",
+    "question_id": "act-math-coordinate-geometry-hard-b0049",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -399,7 +2466,7 @@
     "answer_verification": "area=24"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0009",
+    "question_id": "act-math-coordinate-geometry-hard-b0050",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -449,7 +2516,7 @@
     "answer_verification": "(−4, 8)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0010",
+    "question_id": "act-math-coordinate-geometry-hard-b0051",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -499,7 +2566,7 @@
     "answer_verification": "area=9"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0011",
+    "question_id": "act-math-coordinate-geometry-hard-b0052",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -549,7 +2616,7 @@
     "answer_verification": "k=-13"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0012",
+    "question_id": "act-math-coordinate-geometry-hard-b0053",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -599,7 +2666,7 @@
     "answer_verification": "r=10"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0013",
+    "question_id": "act-math-coordinate-geometry-hard-b0054",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -650,7 +2717,7 @@
     "answer_verification": "y = (-1/4)x − 1"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0014",
+    "question_id": "act-math-coordinate-geometry-hard-b0055",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -700,7 +2767,7 @@
     "answer_verification": "(−5, 8)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0015",
+    "question_id": "act-math-coordinate-geometry-hard-b0056",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -750,7 +2817,7 @@
     "answer_verification": "(17/2, 23/2)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0016",
+    "question_id": "act-math-coordinate-geometry-hard-b0057",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -800,7 +2867,7 @@
     "answer_verification": "(13/2, -25/2)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0017",
+    "question_id": "act-math-coordinate-geometry-hard-b0058",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -851,7 +2918,7 @@
     "answer_verification": "y = (1/2)x + 2"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0018",
+    "question_id": "act-math-coordinate-geometry-hard-b0059",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -901,7 +2968,7 @@
     "answer_verification": "area=18"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0019",
+    "question_id": "act-math-coordinate-geometry-hard-b0060",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -952,7 +3019,7 @@
     "answer_verification": "y = −6x − 5"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0020",
+    "question_id": "act-math-coordinate-geometry-hard-b0061",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1003,7 +3070,7 @@
     "answer_verification": "y = (-1/5)x − 5"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0021",
+    "question_id": "act-math-coordinate-geometry-hard-b0062",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1053,7 +3120,7 @@
     "answer_verification": "(7, −8)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0022",
+    "question_id": "act-math-coordinate-geometry-hard-b0063",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1103,7 +3170,7 @@
     "answer_verification": "(7, 3)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0023",
+    "question_id": "act-math-coordinate-geometry-hard-b0064",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1153,7 +3220,7 @@
     "answer_verification": "r=6"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0024",
+    "question_id": "act-math-coordinate-geometry-hard-b0065",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1203,7 +3270,7 @@
     "answer_verification": "k=-4"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0025",
+    "question_id": "act-math-coordinate-geometry-hard-b0066",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1253,7 +3320,7 @@
     "answer_verification": "(5, 3)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0026",
+    "question_id": "act-math-coordinate-geometry-hard-b0067",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1304,7 +3371,7 @@
     "answer_verification": "√10"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0027",
+    "question_id": "act-math-coordinate-geometry-hard-b0068",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1355,7 +3422,7 @@
     "answer_verification": "√5"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0028",
+    "question_id": "act-math-coordinate-geometry-hard-b0069",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1405,7 +3472,7 @@
     "answer_verification": "k=-40"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0029",
+    "question_id": "act-math-coordinate-geometry-hard-b0070",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1456,7 +3523,7 @@
     "answer_verification": "3√10"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0030",
+    "question_id": "act-math-coordinate-geometry-hard-b0071",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1502,7 +3569,7 @@
     "answer_verification": "y = −2x + 2"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0031",
+    "question_id": "act-math-coordinate-geometry-hard-b0072",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1553,7 +3620,7 @@
     "answer_verification": "3√10"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0032",
+    "question_id": "act-math-coordinate-geometry-hard-b0073",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1603,7 +3670,7 @@
     "answer_verification": "(−7, 3)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0033",
+    "question_id": "act-math-coordinate-geometry-hard-b0074",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1654,7 +3721,7 @@
     "answer_verification": "√13"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0034",
+    "question_id": "act-math-coordinate-geometry-hard-b0075",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1704,7 +3771,7 @@
     "answer_verification": "(−6, 6)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0035",
+    "question_id": "act-math-coordinate-geometry-hard-b0076",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1754,7 +3821,7 @@
     "answer_verification": "r=10"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0036",
+    "question_id": "act-math-coordinate-geometry-hard-b0077",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1804,7 +3871,7 @@
     "answer_verification": "(−9, 2)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0037",
+    "question_id": "act-math-coordinate-geometry-hard-b0078",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1854,7 +3921,7 @@
     "answer_verification": "(3, 9)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0038",
+    "question_id": "act-math-coordinate-geometry-hard-b0079",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1904,7 +3971,7 @@
     "answer_verification": "(2, 3)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0039",
+    "question_id": "act-math-coordinate-geometry-hard-b0080",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1954,7 +4021,7 @@
     "answer_verification": "(5, −8)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0040",
+    "question_id": "act-math-coordinate-geometry-hard-b0081",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2004,7 +4071,7 @@
     "answer_verification": "(−7, 1)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0041",
+    "question_id": "act-math-coordinate-geometry-hard-b0082",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2054,7 +4121,7 @@
     "answer_verification": "k=-7"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0042",
+    "question_id": "act-math-coordinate-geometry-hard-b0083",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2104,7 +4171,7 @@
     "answer_verification": "(9/2, 9/2)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0043",
+    "question_id": "act-math-coordinate-geometry-hard-b0084",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2155,7 +4222,7 @@
     "answer_verification": "√10"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0044",
+    "question_id": "act-math-coordinate-geometry-hard-b0085",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2205,7 +4272,7 @@
     "answer_verification": "k=14"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0045",
+    "question_id": "act-math-coordinate-geometry-hard-b0086",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2255,7 +4322,7 @@
     "answer_verification": "(−8, 9)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0046",
+    "question_id": "act-math-coordinate-geometry-hard-b0087",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2305,7 +4372,7 @@
     "answer_verification": "r=7"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0047",
+    "question_id": "act-math-coordinate-geometry-hard-b0088",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2356,7 +4423,7 @@
     "answer_verification": "y = (-1/5)x + 4"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0048",
+    "question_id": "act-math-coordinate-geometry-hard-b0089",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2406,7 +4473,7 @@
     "answer_verification": "(−8, −9)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0049",
+    "question_id": "act-math-coordinate-geometry-hard-b0090",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2457,7 +4524,7 @@
     "answer_verification": "y = (-1/2)x − 3"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0050",
+    "question_id": "act-math-coordinate-geometry-hard-b0091",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2508,7 +4575,7 @@
     "answer_verification": "√10"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0051",
+    "question_id": "act-math-coordinate-geometry-hard-b0092",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2558,7 +4625,7 @@
     "answer_verification": "k=75"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0052",
+    "question_id": "act-math-coordinate-geometry-hard-b0093",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2608,7 +4675,7 @@
     "answer_verification": "(−7, −3)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0053",
+    "question_id": "act-math-coordinate-geometry-hard-b0094",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2658,7 +4725,7 @@
     "answer_verification": "k=1"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0054",
+    "question_id": "act-math-coordinate-geometry-hard-b0095",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2708,7 +4775,7 @@
     "answer_verification": "area=20"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0055",
+    "question_id": "act-math-coordinate-geometry-hard-b0096",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2719,147 +4786,46 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "points_on_lines",
-    "prompt": "The point (−5, 4) is rotated 180° about the origin. What are the coordinates of its image?",
+    "prompt": "The point (5, 8) is rotated 90° counterclockwise about the origin. What are the coordinates of its image?",
     "choices": [
       {
         "id": "A",
-        "text": "(−5, −4)",
-        "rationale": "Both coordinates change sign."
-      },
-      {
-        "id": "B",
-        "text": "(5, 4)",
-        "rationale": "Both coordinates change sign."
-      },
-      {
-        "id": "C",
-        "text": "(4, −5)",
-        "rationale": "A 180° rotation doesn't swap coordinates."
-      },
-      {
-        "id": "D",
-        "text": "(5, −4)",
+        "text": "(−8, 5)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "(−5, −8)",
+        "rationale": "That is a 180° rotation."
+      },
+      {
+        "id": "C",
+        "text": "(8, 5)",
+        "rationale": "That is a reflection across y = x."
+      },
+      {
+        "id": "D",
+        "text": "(8, −5)",
+        "rationale": "That is a 90° clockwise rotation."
+      },
+      {
         "id": "E",
-        "text": "(−4, −5)",
-        "rationale": "That is a 90° rotation."
+        "text": "(−5, 8)",
+        "rationale": "That is a reflection across the y-axis."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "A 180° rotation about the origin negates both coordinates.",
+    "correct_choice": "A",
+    "explanation": "A 90° counterclockwise rotation maps (x, y) to (−y, x).",
     "estimated_time_seconds": 85,
     "tags": [
       "coordinate",
       "transformation",
       "family:cg_transform"
     ],
-    "answer_verification": "(5, −4)"
+    "answer_verification": "(−8, 5)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0056",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "distance_midpoint",
-    "prompt": "What is the area of the triangle in the standard (x, y) coordinate plane with vertices (2, 2), (8, 7), and (0, 6)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "17",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "18",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "12",
-        "rationale": "The triangle is not a right triangle with those legs."
-      },
-      {
-        "id": "D",
-        "text": "34",
-        "rationale": "Take half of the shoelace sum."
-      },
-      {
-        "id": "E",
-        "text": "24",
-        "rationale": "The enclosing box is larger than the triangle."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Use the shoelace formula: ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| = ½·34 = 17.",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "coordinate",
-      "area",
-      "family:cg_area_coords"
-    ],
-    "answer_verification": "area=17"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0057",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_perpendicular",
-    "prompt": "In the standard (x, y) coordinate plane, what is the distance between the parallel lines y = (12/5)x − 8 and y = (12/5)x − 21?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "12",
-        "rationale": "Use the denominator of the slope, not the numerator, after simplifying."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "√(1 + m²) = 13/5, not 13."
-      },
-      {
-        "id": "D",
-        "text": "13",
-        "rationale": "That is the vertical gap; divide by √(1 + m²)."
-      },
-      {
-        "id": "E",
-        "text": "6",
-        "rationale": "Arithmetic slip."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Distance = |b₁ − b₂|/√(1 + m²) = 13/√(1 + (12/5)²) = 13/(13/5) = 5.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "coordinate",
-      "distance",
-      "parallel",
-      "family:cg_parallel_distance"
-    ],
-    "answer_verification": "val=5"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0058",
+    "question_id": "act-math-coordinate-geometry-hard-b0097",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2870,46 +4836,96 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "circle_equation",
-    "prompt": "The equation x² + y² − 8x − 8y − 32 = 0 represents a circle in the standard (x, y) coordinate plane. What is the center of the circle?",
+    "prompt": "The equation x² + y² − 16x − 2y + 16 = 0 represents a circle in the standard (x, y) coordinate plane. What is the radius of the circle?",
     "choices": [
       {
         "id": "A",
-        "text": "(4, 4)",
-        "rationale": "Correct."
+        "text": "16",
+        "rationale": "The constant term is not the radius; complete the square."
       },
       {
         "id": "B",
-        "text": "(4, −4)",
-        "rationale": "Check the sign of the y-coordinate."
+        "text": "7",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "(−8, −8)",
-        "rationale": "Halve the coefficients of x and y."
+        "text": "49",
+        "rationale": "That is r²."
       },
       {
         "id": "D",
-        "text": "(8, 8)",
-        "rationale": "Halve the coefficients and flip their signs."
+        "text": "14",
+        "rationale": "That is the diameter."
       },
       {
         "id": "E",
-        "text": "(−4, −4)",
-        "rationale": "The center coordinates are half the x- and y-coefficients with the opposite sign."
+        "text": "9",
+        "rationale": "Complete the square for both x and y."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Group and complete the square: (x − 4)² + (y − 4)² = 64; the center is (4, 4).",
+    "correct_choice": "B",
+    "explanation": "Complete the square: (x − 8)² + (y − 1)² = 49, so r = 7.",
     "estimated_time_seconds": 100,
     "tags": [
       "coordinate",
       "circle",
       "family:cg_circle"
     ],
-    "answer_verification": "(4, 4)"
+    "answer_verification": "r=7"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0059",
+    "question_id": "act-math-coordinate-geometry-hard-b0098",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "circle_equation",
+    "prompt": "The equation x² + y² − 14x − 8y + 61 = 0 represents a circle in the standard (x, y) coordinate plane. What is the radius of the circle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "That is r²."
+      },
+      {
+        "id": "C",
+        "text": "61",
+        "rationale": "The constant term is not the radius; complete the square."
+      },
+      {
+        "id": "D",
+        "text": "11",
+        "rationale": "Complete the square for both x and y."
+      },
+      {
+        "id": "E",
+        "text": "2",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Complete the square: (x − 7)² + (y − 4)² = 4, so r = 2.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "coordinate",
+      "circle",
+      "family:cg_circle"
+    ],
+    "answer_verification": "r=2"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0099",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2919,150 +4935,97 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "distance_midpoint",
-    "prompt": "What is the distance between (−6, 7) and (−4, 4) in the standard (x, y) coordinate plane?",
+    "subskill": "points_on_lines",
+    "prompt": "The point (−5, 3) is rotated 90° counterclockwise about the origin. What are the coordinates of its image?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Use the Pythagorean form, not the sum of differences."
+        "text": "(5, 3)",
+        "rationale": "That is a reflection across the y-axis."
       },
       {
         "id": "B",
-        "text": "√13",
+        "text": "(3, −5)",
+        "rationale": "That is a reflection across y = x."
+      },
+      {
+        "id": "C",
+        "text": "(−3, −5)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "(5, −3)",
+        "rationale": "That is a 180° rotation."
+      },
+      {
+        "id": "E",
+        "text": "(3, 5)",
+        "rationale": "That is a 90° clockwise rotation."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "A 90° counterclockwise rotation maps (x, y) to (−y, x).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "coordinate",
+      "transformation",
+      "family:cg_transform"
+    ],
+    "answer_verification": "(−3, −5)"
+  },
+  {
+    "question_id": "act-math-coordinate-geometry-hard-b0100",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "coordinate_geometry",
+    "lesson_id": "act-math-coordinate-geometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "points_on_lines",
+    "prompt": "Points (3, −9), (0, 6), and (−5, k) lie on the same line in the standard (x, y) coordinate plane. What is the value of k?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "25",
+        "rationale": "Include the intercept."
+      },
+      {
+        "id": "B",
+        "text": "31",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "√5",
-        "rationale": "Square the differences before adding."
-      },
-      {
-        "id": "D",
-        "text": "2√13",
-        "rationale": "Simplify the radical carefully: √13 = √13."
-      },
-      {
-        "id": "E",
-        "text": "√14",
-        "rationale": "Recompute the sum of the squared differences."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "d = √(2² + 3²) = √13 = √13.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "coordinate",
-      "distance",
-      "radical",
-      "family:cg_distance"
-    ],
-    "answer_verification": "√13"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0060",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_perpendicular",
-    "prompt": "In the standard (x, y) coordinate plane, what is the distance between the parallel lines y = (8/15)x − 2 and y = (8/15)x − 70?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "68",
-        "rationale": "That is the vertical gap; divide by √(1 + m²)."
-      },
-      {
-        "id": "B",
-        "text": "32",
-        "rationale": "Use the denominator of the slope, not the numerator, after simplifying."
-      },
-      {
-        "id": "C",
-        "text": "64",
+        "text": "26",
         "rationale": "Arithmetic slip."
       },
       {
         "id": "D",
-        "text": "60",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "Multiply the x-change by the slope, not by 1."
       },
       {
         "id": "E",
-        "text": "4",
-        "rationale": "√(1 + m²) = 17/15, not 17."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Distance = |b₁ − b₂|/√(1 + m²) = 68/√(1 + (8/15)²) = 68/(17/15) = 60.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "coordinate",
-      "distance",
-      "parallel",
-      "family:cg_parallel_distance"
-    ],
-    "answer_verification": "val=60"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0061",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "distance_midpoint",
-    "prompt": "What is the distance between (2, −2) and (5, −11) in the standard (x, y) coordinate plane?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "Use the Pythagorean form, not the sum of differences."
-      },
-      {
-        "id": "B",
-        "text": "3√10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "√12",
-        "rationale": "Square the differences before adding."
-      },
-      {
-        "id": "D",
-        "text": "√72",
-        "rationale": "Add the squared differences."
-      },
-      {
-        "id": "E",
-        "text": "9√10",
-        "rationale": "Simplify the radical carefully: √90 = 3√10."
+        "text": "-19",
+        "rationale": "Check the sign of the slope."
       }
     ],
     "correct_choice": "B",
-    "explanation": "d = √(3² + 9²) = √90 = 3√10.",
-    "estimated_time_seconds": 90,
+    "explanation": "Slope from the first two points: (6 − (−9))/(0 − (3)) = −5. Then k = −9 + −5(−5 − (3)) = 31.",
+    "estimated_time_seconds": 95,
     "tags": [
       "coordinate",
-      "distance",
-      "radical",
-      "family:cg_distance"
+      "collinear",
+      "family:cg_point_on_line"
     ],
-    "answer_verification": "3√10"
+    "answer_verification": "k=31"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0062",
+    "question_id": "act-math-coordinate-geometry-hard-b0101",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3112,7 +5075,7 @@
     "answer_verification": "(-5/2, 13/2)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0063",
+    "question_id": "act-math-coordinate-geometry-hard-b0102",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3162,7 +5125,7 @@
     "answer_verification": "(−1, 6)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0064",
+    "question_id": "act-math-coordinate-geometry-hard-b0103",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3213,7 +5176,7 @@
     "answer_verification": "val=48"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0065",
+    "question_id": "act-math-coordinate-geometry-hard-b0104",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3263,7 +5226,7 @@
     "answer_verification": "k=-7"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0066",
+    "question_id": "act-math-coordinate-geometry-hard-b0105",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3313,7 +5276,7 @@
     "answer_verification": "k=22"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0067",
+    "question_id": "act-math-coordinate-geometry-hard-b0106",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3363,7 +5326,7 @@
     "answer_verification": "(-5/2, 21/2)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0068",
+    "question_id": "act-math-coordinate-geometry-hard-b0107",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3414,7 +5377,7 @@
     "answer_verification": "y = (-1/2)x − 2"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0069",
+    "question_id": "act-math-coordinate-geometry-hard-b0108",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3464,7 +5427,7 @@
     "answer_verification": "(5, 7)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0070",
+    "question_id": "act-math-coordinate-geometry-hard-b0109",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3514,7 +5477,7 @@
     "answer_verification": "(−5, 6)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0071",
+    "question_id": "act-math-coordinate-geometry-hard-b0110",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3564,7 +5527,7 @@
     "answer_verification": "area=2"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0072",
+    "question_id": "act-math-coordinate-geometry-hard-b0111",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3615,7 +5578,7 @@
     "answer_verification": "2√5"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0073",
+    "question_id": "act-math-coordinate-geometry-hard-b0112",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3665,7 +5628,7 @@
     "answer_verification": "area=10"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0074",
+    "question_id": "act-math-coordinate-geometry-hard-b0113",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3715,7 +5678,7 @@
     "answer_verification": "(−7, 4)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0075",
+    "question_id": "act-math-coordinate-geometry-hard-b0114",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3766,7 +5729,7 @@
     "answer_verification": "y = −5x + 9"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0076",
+    "question_id": "act-math-coordinate-geometry-hard-b0115",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3817,7 +5780,7 @@
     "answer_verification": "y = (1/3)x + 10"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0077",
+    "question_id": "act-math-coordinate-geometry-hard-b0116",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3868,7 +5831,7 @@
     "answer_verification": "√13"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0078",
+    "question_id": "act-math-coordinate-geometry-hard-b0117",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3919,7 +5882,7 @@
     "answer_verification": "3√5"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0079",
+    "question_id": "act-math-coordinate-geometry-hard-b0118",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3969,7 +5932,7 @@
     "answer_verification": "area=9"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0080",
+    "question_id": "act-math-coordinate-geometry-hard-b0119",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4019,7 +5982,7 @@
     "answer_verification": "r=12"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0081",
+    "question_id": "act-math-coordinate-geometry-hard-b0120",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4069,7 +6032,7 @@
     "answer_verification": "r=11"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0082",
+    "question_id": "act-math-coordinate-geometry-hard-b0121",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4120,7 +6083,7 @@
     "answer_verification": "val=24"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0083",
+    "question_id": "act-math-coordinate-geometry-hard-b0122",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4171,7 +6134,7 @@
     "answer_verification": "val=32"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0084",
+    "question_id": "act-math-coordinate-geometry-hard-b0123",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4221,7 +6184,7 @@
     "answer_verification": "(-7/2, -15/2)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0085",
+    "question_id": "act-math-coordinate-geometry-hard-b0124",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4271,7 +6234,7 @@
     "answer_verification": "r=3"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0086",
+    "question_id": "act-math-coordinate-geometry-hard-b0125",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4322,7 +6285,7 @@
     "answer_verification": "5√2"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0087",
+    "question_id": "act-math-coordinate-geometry-hard-b0126",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4373,7 +6336,7 @@
     "answer_verification": "√13"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0088",
+    "question_id": "act-math-coordinate-geometry-hard-b0127",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4424,7 +6387,7 @@
     "answer_verification": "2√5"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0089",
+    "question_id": "act-math-coordinate-geometry-hard-b0128",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4474,7 +6437,7 @@
     "answer_verification": "(1, −6)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0090",
+    "question_id": "act-math-coordinate-geometry-hard-b0129",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4524,7 +6487,7 @@
     "answer_verification": "(1, −2)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0091",
+    "question_id": "act-math-coordinate-geometry-hard-b0130",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4574,7 +6537,7 @@
     "answer_verification": "k=36"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0092",
+    "question_id": "act-math-coordinate-geometry-hard-b0131",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4624,7 +6587,7 @@
     "answer_verification": "k=-90"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0093",
+    "question_id": "act-math-coordinate-geometry-hard-b0132",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4674,7 +6637,7 @@
     "answer_verification": "k=12"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0094",
+    "question_id": "act-math-coordinate-geometry-hard-b0133",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4724,7 +6687,7 @@
     "answer_verification": "(−6, 4)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0095",
+    "question_id": "act-math-coordinate-geometry-hard-b0134",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4774,7 +6737,7 @@
     "answer_verification": "area=9"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0096",
+    "question_id": "act-math-coordinate-geometry-hard-b0135",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4824,7 +6787,7 @@
     "answer_verification": "(5/2, -3/2)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0097",
+    "question_id": "act-math-coordinate-geometry-hard-b0136",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4874,7 +6837,7 @@
     "answer_verification": "k=14"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0098",
+    "question_id": "act-math-coordinate-geometry-hard-b0137",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4924,7 +6887,7 @@
     "answer_verification": "(4, 8)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0099",
+    "question_id": "act-math-coordinate-geometry-hard-b0138",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4974,7 +6937,7 @@
     "answer_verification": "k=25"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0100",
+    "question_id": "act-math-coordinate-geometry-hard-b0139",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5024,7 +6987,7 @@
     "answer_verification": "r=12"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0101",
+    "question_id": "act-math-coordinate-geometry-hard-b0140",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5074,7 +7037,7 @@
     "answer_verification": "area=8"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0102",
+    "question_id": "act-math-coordinate-geometry-hard-b0141",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5124,7 +7087,7 @@
     "answer_verification": "k=-10"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0103",
+    "question_id": "act-math-coordinate-geometry-hard-b0142",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5174,7 +7137,7 @@
     "answer_verification": "k=16"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0104",
+    "question_id": "act-math-coordinate-geometry-hard-b0143",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5225,7 +7188,7 @@
     "answer_verification": "y = −5x − 4"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0105",
+    "question_id": "act-math-coordinate-geometry-hard-b0144",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5275,7 +7238,7 @@
     "answer_verification": "area=1"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0106",
+    "question_id": "act-math-coordinate-geometry-hard-b0145",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5325,7 +7288,7 @@
     "answer_verification": "area=5"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0107",
+    "question_id": "act-math-coordinate-geometry-hard-b0146",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5376,7 +7339,7 @@
     "answer_verification": "val=6"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0108",
+    "question_id": "act-math-coordinate-geometry-hard-b0147",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5427,7 +7390,7 @@
     "answer_verification": "y = −7x − 5"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0109",
+    "question_id": "act-math-coordinate-geometry-hard-b0148",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5477,7 +7440,7 @@
     "answer_verification": "(-21/2, -5/2)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0110",
+    "question_id": "act-math-coordinate-geometry-hard-b0149",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5527,7 +7490,7 @@
     "answer_verification": "(-9/2, -1/2)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0111",
+    "question_id": "act-math-coordinate-geometry-hard-b0150",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5578,7 +7541,7 @@
     "answer_verification": "y = (1/3)x + 5"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0112",
+    "question_id": "act-math-coordinate-geometry-hard-b0151",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5629,7 +7592,7 @@
     "answer_verification": "2√10"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0113",
+    "question_id": "act-math-coordinate-geometry-hard-b0152",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5680,7 +7643,7 @@
     "answer_verification": "3√2"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0114",
+    "question_id": "act-math-coordinate-geometry-hard-b0153",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5730,7 +7693,7 @@
     "answer_verification": "(11/2, 11/2)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0115",
+    "question_id": "act-math-coordinate-geometry-hard-b0154",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5781,7 +7744,7 @@
     "answer_verification": "val=30"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0116",
+    "question_id": "act-math-coordinate-geometry-hard-b0155",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5832,7 +7795,7 @@
     "answer_verification": "2√2"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0117",
+    "question_id": "act-math-coordinate-geometry-hard-b0156",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5882,7 +7845,7 @@
     "answer_verification": "(−7, −9)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0118",
+    "question_id": "act-math-coordinate-geometry-hard-b0157",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5932,7 +7895,7 @@
     "answer_verification": "(−4, −1)"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0119",
+    "question_id": "act-math-coordinate-geometry-hard-b0158",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5983,7 +7946,7 @@
     "answer_verification": "2√2"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0120",
+    "question_id": "act-math-coordinate-geometry-hard-b0159",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6033,7 +7996,7 @@
     "answer_verification": "k=5"
   },
   {
-    "question_id": "act-math-coordinate-geometry-hard-b0121",
+    "question_id": "act-math-coordinate-geometry-hard-b0160",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6081,1951 +8044,5 @@
       "family:cg_point_on_line"
     ],
     "answer_verification": "k=60"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0122",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "circle_equation",
-    "prompt": "The equation x² + y² − 2x + 12y − 107 = 0 represents a circle in the standard (x, y) coordinate plane. What is the center of the circle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−2, 12)",
-        "rationale": "Halve the coefficients of x and y."
-      },
-      {
-        "id": "B",
-        "text": "(1, 6)",
-        "rationale": "Check the sign of the y-coordinate."
-      },
-      {
-        "id": "C",
-        "text": "(1, −6)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "(2, −12)",
-        "rationale": "Halve the coefficients and flip their signs."
-      },
-      {
-        "id": "E",
-        "text": "(−1, 6)",
-        "rationale": "The center coordinates are half the x- and y-coefficients with the opposite sign."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Group and complete the square: (x − 1)² + (y + 6)² = 144; the center is (1, −6).",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "coordinate",
-      "circle",
-      "family:cg_circle"
-    ],
-    "answer_verification": "(1, −6)"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0123",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_perpendicular",
-    "prompt": "In the standard (x, y) coordinate plane, what is the distance between the parallel lines y = (4/3)x + 0 and y = (4/3)x + 15?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "12",
-        "rationale": "Use the denominator of the slope, not the numerator, after simplifying."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "15",
-        "rationale": "That is the vertical gap; divide by √(1 + m²)."
-      },
-      {
-        "id": "E",
-        "text": "3",
-        "rationale": "√(1 + m²) = 5/3, not 5."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Distance = |b₁ − b₂|/√(1 + m²) = 15/√(1 + (4/3)²) = 15/(5/3) = 9.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "coordinate",
-      "distance",
-      "parallel",
-      "family:cg_parallel_distance"
-    ],
-    "answer_verification": "val=9"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0124",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "points_on_lines",
-    "prompt": "Points (−4, 24), (−1, 9), and (−5, k) lie on the same line in the standard (x, y) coordinate plane. What is the value of k?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "29",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "33",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "53",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "61",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "E",
-        "text": "45",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Slope from the first two points: (9 − (24))/(−1 − (−4)) = −5. Then k = 24 + −5(−5 − (−4)) = 29.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "coordinate",
-      "collinear",
-      "family:cg_point_on_line"
-    ],
-    "answer_verification": "k=29"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0125",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_perpendicular",
-    "prompt": "In the standard (x, y) coordinate plane, what is the distance between the parallel lines y = (3/4)x + 1 and y = (3/4)x − 9?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "√(1 + m²) = 5/4, not 5."
-      },
-      {
-        "id": "B",
-        "text": "18",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "Use the denominator of the slope, not the numerator, after simplifying."
-      },
-      {
-        "id": "D",
-        "text": "10",
-        "rationale": "That is the vertical gap; divide by √(1 + m²)."
-      },
-      {
-        "id": "E",
-        "text": "8",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "Distance = |b₁ − b₂|/√(1 + m²) = 10/√(1 + (3/4)²) = 10/(5/4) = 8.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "coordinate",
-      "distance",
-      "parallel",
-      "family:cg_parallel_distance"
-    ],
-    "answer_verification": "val=8"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0126",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "distance_midpoint",
-    "prompt": "What is the area of the triangle in the standard (x, y) coordinate plane with vertices (−3, 0), (3, 2), and (1, 7)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "14",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "17",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "15",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Use the shoelace formula: ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| = ½·34 = 17.",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "coordinate",
-      "area",
-      "family:cg_area_coords"
-    ],
-    "answer_verification": "area=17"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0127",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "distance_midpoint",
-    "prompt": "What is the area of the triangle in the standard (x, y) coordinate plane with vertices (−6, 0), (−1, 1), and (−8, 4)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10",
-        "rationale": "The triangle is not a right triangle with those legs."
-      },
-      {
-        "id": "B",
-        "text": "12",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "11",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "22",
-        "rationale": "Take half of the shoelace sum."
-      },
-      {
-        "id": "E",
-        "text": "20",
-        "rationale": "The enclosing box is larger than the triangle."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Use the shoelace formula: ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| = ½·22 = 11.",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "coordinate",
-      "area",
-      "family:cg_area_coords"
-    ],
-    "answer_verification": "area=11"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0128",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "distance_midpoint",
-    "prompt": "What is the area of the triangle in the standard (x, y) coordinate plane with vertices (−3, 2), (3, −3), and (−3, 5)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "11",
-        "rationale": "The triangle is not a right triangle with those legs."
-      },
-      {
-        "id": "D",
-        "text": "18",
-        "rationale": "Take half of the shoelace sum."
-      },
-      {
-        "id": "E",
-        "text": "7",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Use the shoelace formula: ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| = ½·18 = 9.",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "coordinate",
-      "area",
-      "family:cg_area_coords"
-    ],
-    "answer_verification": "area=9"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0129",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "circle_equation",
-    "prompt": "The equation x² + y² + 12x − 8y − 12 = 0 represents a circle in the standard (x, y) coordinate plane. What is the radius of the circle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "16",
-        "rationale": "That is the diameter."
-      },
-      {
-        "id": "B",
-        "text": "64",
-        "rationale": "That is r²."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "12",
-        "rationale": "The constant term is not the radius; complete the square."
-      },
-      {
-        "id": "E",
-        "text": "10",
-        "rationale": "Complete the square for both x and y."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Complete the square: (x + 6)² + (y − 4)² = 64, so r = 8.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "coordinate",
-      "circle",
-      "family:cg_circle"
-    ],
-    "answer_verification": "r=8"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0130",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "circle_equation",
-    "prompt": "The equation x² + y² − 2x + 16y − 56 = 0 represents a circle in the standard (x, y) coordinate plane. What is the radius of the circle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "11",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "56",
-        "rationale": "The constant term is not the radius; complete the square."
-      },
-      {
-        "id": "C",
-        "text": "22",
-        "rationale": "That is the diameter."
-      },
-      {
-        "id": "D",
-        "text": "9",
-        "rationale": "Complete the square for both x and y."
-      },
-      {
-        "id": "E",
-        "text": "121",
-        "rationale": "That is r²."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Complete the square: (x − 1)² + (y + 8)² = 121, so r = 11.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "coordinate",
-      "circle",
-      "family:cg_circle"
-    ],
-    "answer_verification": "r=11"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0131",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_perpendicular",
-    "prompt": "Which of the following is an equation of the line through (8, 6) that is perpendicular to the line y = 4x − 10?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "y = (-4)x + 38",
-        "rationale": "Take the reciprocal as well as changing the sign."
-      },
-      {
-        "id": "B",
-        "text": "y = (-1/4)x + 8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "y = 4x − 26",
-        "rationale": "A perpendicular line has slope −1/4, not 4."
-      },
-      {
-        "id": "D",
-        "text": "y = (-1/4)x + 6",
-        "rationale": "6 is y at x = 8, not the intercept."
-      },
-      {
-        "id": "E",
-        "text": "y = (1/4)x + 4",
-        "rationale": "The perpendicular slope is the NEGATIVE reciprocal."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Perpendicular slope −1/4 = -1/4. 6 = (-1/4)(8) + b gives b = 8: y = (-1/4)x + 8.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "coordinate",
-      "line",
-      "perpendicular",
-      "family:cg_lines"
-    ],
-    "answer_verification": "y = (-1/4)x + 8"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0132",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_perpendicular",
-    "prompt": "Which of the following is an equation of the line through (5, −6) that is parallel to the line y = −3x − 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "y = −3x − 9",
-        "rationale": "Sign slip solving for the intercept."
-      },
-      {
-        "id": "B",
-        "text": "y = 3x − 21",
-        "rationale": "A parallel line has the same slope, −3."
-      },
-      {
-        "id": "C",
-        "text": "y = −3x − 6",
-        "rationale": "−6 is y at x = 5, not the intercept."
-      },
-      {
-        "id": "D",
-        "text": "y = −3x + 9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "y = −3x − 2",
-        "rationale": "That is the original line's intercept; use the given point."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Slope −3 (parallel). −6 = −3·(5) + b gives b = 9: y = −3x + 9.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "coordinate",
-      "line",
-      "parallel",
-      "family:cg_lines"
-    ],
-    "answer_verification": "y = −3x + 9"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0133",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "points_on_lines",
-    "prompt": "The point (−1, −8) is reflected across the line y = x. What are the coordinates of its image?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−8, −1)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(−1, 8)",
-        "rationale": "That is a reflection across the x-axis."
-      },
-      {
-        "id": "C",
-        "text": "(8, 1)",
-        "rationale": "Swapping is all that happens; the signs don't change."
-      },
-      {
-        "id": "D",
-        "text": "(1, −8)",
-        "rationale": "That is a reflection across the y-axis."
-      },
-      {
-        "id": "E",
-        "text": "(1, 8)",
-        "rationale": "That is a reflection through the origin."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Reflecting across y = x swaps the coordinates.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "coordinate",
-      "transformation",
-      "family:cg_transform"
-    ],
-    "answer_verification": "(−8, −1)"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0134",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "distance_midpoint",
-    "prompt": "What is the distance between (−2, 7) and (0, 4) in the standard (x, y) coordinate plane?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2√13",
-        "rationale": "Simplify the radical carefully: √13 = √13."
-      },
-      {
-        "id": "B",
-        "text": "√5",
-        "rationale": "Square the differences before adding."
-      },
-      {
-        "id": "C",
-        "text": "√14",
-        "rationale": "Recompute the sum of the squared differences."
-      },
-      {
-        "id": "D",
-        "text": "√13",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "5",
-        "rationale": "Use the Pythagorean form, not the sum of differences."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "d = √(2² + 3²) = √13 = √13.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "coordinate",
-      "distance",
-      "radical",
-      "family:cg_distance"
-    ],
-    "answer_verification": "√13"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0135",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "circle_equation",
-    "prompt": "The equation x² + y² − 8x − 12y − 12 = 0 represents a circle in the standard (x, y) coordinate plane. What is the radius of the circle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10",
-        "rationale": "Complete the square for both x and y."
-      },
-      {
-        "id": "B",
-        "text": "16",
-        "rationale": "That is the diameter."
-      },
-      {
-        "id": "C",
-        "text": "12",
-        "rationale": "The constant term is not the radius; complete the square."
-      },
-      {
-        "id": "D",
-        "text": "64",
-        "rationale": "That is r²."
-      },
-      {
-        "id": "E",
-        "text": "8",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "Complete the square: (x − 4)² + (y − 6)² = 64, so r = 8.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "coordinate",
-      "circle",
-      "family:cg_circle"
-    ],
-    "answer_verification": "r=8"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0136",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_perpendicular",
-    "prompt": "In the standard (x, y) coordinate plane, what is the distance between the parallel lines y = (15/8)x − 8 and y = (15/8)x − 110?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "√(1 + m²) = 17/8, not 17."
-      },
-      {
-        "id": "B",
-        "text": "48",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "54",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "102",
-        "rationale": "That is the vertical gap; divide by √(1 + m²)."
-      },
-      {
-        "id": "E",
-        "text": "90",
-        "rationale": "Use the denominator of the slope, not the numerator, after simplifying."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Distance = |b₁ − b₂|/√(1 + m²) = 102/√(1 + (15/8)²) = 102/(17/8) = 48.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "coordinate",
-      "distance",
-      "parallel",
-      "family:cg_parallel_distance"
-    ],
-    "answer_verification": "val=48"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0137",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "points_on_lines",
-    "prompt": "The point (−9, 2) is rotated 180° about the origin. What are the coordinates of its image?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−9, −2)",
-        "rationale": "Both coordinates change sign."
-      },
-      {
-        "id": "B",
-        "text": "(2, −9)",
-        "rationale": "A 180° rotation doesn't swap coordinates."
-      },
-      {
-        "id": "C",
-        "text": "(9, −2)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "(−2, −9)",
-        "rationale": "That is a 90° rotation."
-      },
-      {
-        "id": "E",
-        "text": "(9, 2)",
-        "rationale": "Both coordinates change sign."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "A 180° rotation about the origin negates both coordinates.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "coordinate",
-      "transformation",
-      "family:cg_transform"
-    ],
-    "answer_verification": "(9, −2)"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0138",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "distance_midpoint",
-    "prompt": "Segment PQ has endpoints P(−2, 1) and Q(−5, 6). What is the midpoint of PQ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(-3/2, 5/2)",
-        "rationale": "Average the coordinates: add, then halve."
-      },
-      {
-        "id": "B",
-        "text": "(7/2, -7/2)",
-        "rationale": "The x-coordinate comes from the x-values."
-      },
-      {
-        "id": "C",
-        "text": "(-7/2, 7/2)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "(-7, 7)",
-        "rationale": "Divide the sums by 2."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Midpoint = ((−2 + −5)/2, (1 + 6)/2) = (-7/2, 7/2).",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "coordinate",
-      "midpoint",
-      "family:cg_midpoint"
-    ],
-    "answer_verification": "(-7/2, 7/2)"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0139",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "points_on_lines",
-    "prompt": "The point (−9, −1) is rotated 90° counterclockwise about the origin. What are the coordinates of its image?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(1, −9)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(9, 1)",
-        "rationale": "That is a 180° rotation."
-      },
-      {
-        "id": "C",
-        "text": "(9, −1)",
-        "rationale": "That is a reflection across the y-axis."
-      },
-      {
-        "id": "D",
-        "text": "(−1, −9)",
-        "rationale": "That is a reflection across y = x."
-      },
-      {
-        "id": "E",
-        "text": "(−1, 9)",
-        "rationale": "That is a 90° clockwise rotation."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A 90° counterclockwise rotation maps (x, y) to (−y, x).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "coordinate",
-      "transformation",
-      "family:cg_transform"
-    ],
-    "answer_verification": "(1, −9)"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0140",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "distance_midpoint",
-    "prompt": "What is the distance between (1, 0) and (4, −3) in the standard (x, y) coordinate plane?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "√6",
-        "rationale": "Square the differences before adding."
-      },
-      {
-        "id": "B",
-        "text": "3√2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "√19",
-        "rationale": "Recompute the sum of the squared differences."
-      },
-      {
-        "id": "D",
-        "text": "9√2",
-        "rationale": "Simplify the radical carefully: √18 = 3√2."
-      },
-      {
-        "id": "E",
-        "text": "6",
-        "rationale": "Use the Pythagorean form, not the sum of differences."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "d = √(3² + 3²) = √18 = 3√2.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "coordinate",
-      "distance",
-      "radical",
-      "family:cg_distance"
-    ],
-    "answer_verification": "3√2"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0141",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "points_on_lines",
-    "prompt": "Points (−4, 15), (−2, 9), and (−6, k) lie on the same line in the standard (x, y) coordinate plane. What is the value of k?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "21",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "19",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "18",
-        "rationale": "Include the intercept."
-      },
-      {
-        "id": "D",
-        "text": "-15",
-        "rationale": "Check the sign of the slope."
-      },
-      {
-        "id": "E",
-        "text": "5",
-        "rationale": "Multiply the x-change by the slope, not by 1."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Slope from the first two points: (9 − (15))/(−2 − (−4)) = −3. Then k = 15 + −3(−6 − (−4)) = 21.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "coordinate",
-      "collinear",
-      "family:cg_point_on_line"
-    ],
-    "answer_verification": "k=21"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0142",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "distance_midpoint",
-    "prompt": "What is the area of the triangle in the standard (x, y) coordinate plane with vertices (6, 6), (10, 8), and (7, 12)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "The triangle is not a right triangle with those legs."
-      },
-      {
-        "id": "B",
-        "text": "22",
-        "rationale": "Take half of the shoelace sum."
-      },
-      {
-        "id": "C",
-        "text": "21",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "24",
-        "rationale": "The enclosing box is larger than the triangle."
-      },
-      {
-        "id": "E",
-        "text": "11",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "Use the shoelace formula: ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| = ½·22 = 11.",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "coordinate",
-      "area",
-      "family:cg_area_coords"
-    ],
-    "answer_verification": "area=11"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0143",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "circle_equation",
-    "prompt": "The equation x² + y² + 4x + 12y − 41 = 0 represents a circle in the standard (x, y) coordinate plane. What is the center of the circle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−2, −6)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(4, 12)",
-        "rationale": "Halve the coefficients of x and y."
-      },
-      {
-        "id": "C",
-        "text": "(2, 6)",
-        "rationale": "The center coordinates are half the x- and y-coefficients with the opposite sign."
-      },
-      {
-        "id": "D",
-        "text": "(−4, −12)",
-        "rationale": "Halve the coefficients and flip their signs."
-      },
-      {
-        "id": "E",
-        "text": "(−2, 6)",
-        "rationale": "Check the sign of the y-coordinate."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Group and complete the square: (x + 2)² + (y + 6)² = 81; the center is (−2, −6).",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "coordinate",
-      "circle",
-      "family:cg_circle"
-    ],
-    "answer_verification": "(−2, −6)"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0144",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "points_on_lines",
-    "prompt": "The point (4, 9) is rotated 180° about the origin. What are the coordinates of its image?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−4, −9)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(−4, 9)",
-        "rationale": "Both coordinates change sign."
-      },
-      {
-        "id": "C",
-        "text": "(−9, 4)",
-        "rationale": "That is a 90° rotation."
-      },
-      {
-        "id": "D",
-        "text": "(4, −9)",
-        "rationale": "Both coordinates change sign."
-      },
-      {
-        "id": "E",
-        "text": "(9, 4)",
-        "rationale": "A 180° rotation doesn't swap coordinates."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A 180° rotation about the origin negates both coordinates.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "coordinate",
-      "transformation",
-      "family:cg_transform"
-    ],
-    "answer_verification": "(−4, −9)"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0145",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "circle_equation",
-    "prompt": "The equation x² + y² − 4x + 2y − 31 = 0 represents a circle in the standard (x, y) coordinate plane. What is the radius of the circle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Complete the square for both x and y."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "12",
-        "rationale": "That is the diameter."
-      },
-      {
-        "id": "D",
-        "text": "31",
-        "rationale": "The constant term is not the radius; complete the square."
-      },
-      {
-        "id": "E",
-        "text": "36",
-        "rationale": "That is r²."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Complete the square: (x − 2)² + (y + 1)² = 36, so r = 6.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "coordinate",
-      "circle",
-      "family:cg_circle"
-    ],
-    "answer_verification": "r=6"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0146",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_perpendicular",
-    "prompt": "Which of the following is an equation of the line through (−5, 19) that is parallel to the line y = −4x + 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "y = −4x + 1",
-        "rationale": "That is the original line's intercept; use the given point."
-      },
-      {
-        "id": "B",
-        "text": "y = −4x − 1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "y = 4x + 39",
-        "rationale": "A parallel line has the same slope, −4."
-      },
-      {
-        "id": "D",
-        "text": "y = −4x + 19",
-        "rationale": "19 is y at x = −5, not the intercept."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Slope −4 (parallel). 19 = −4·(−5) + b gives b = −1: y = −4x − 1.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "coordinate",
-      "line",
-      "parallel",
-      "family:cg_lines"
-    ],
-    "answer_verification": "y = −4x − 1"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0147",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "points_on_lines",
-    "prompt": "Points (6, −28), (9, −43), and (10, k) lie on the same line in the standard (x, y) coordinate plane. What is the value of k?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-50",
-        "rationale": "Include the intercept."
-      },
-      {
-        "id": "B",
-        "text": "-42",
-        "rationale": "Multiply the x-change by the slope, not by 1."
-      },
-      {
-        "id": "C",
-        "text": "-53",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "-48",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "52",
-        "rationale": "Check the sign of the slope."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Slope from the first two points: (−43 − (−28))/(9 − (6)) = −5. Then k = −28 + −5(10 − (6)) = −48.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "coordinate",
-      "collinear",
-      "family:cg_point_on_line"
-    ],
-    "answer_verification": "k=-48"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0148",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "points_on_lines",
-    "prompt": "The point (8, 3) is reflected across the line y = x. What are the coordinates of its image?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(3, 8)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(−8, −3)",
-        "rationale": "That is a reflection through the origin."
-      },
-      {
-        "id": "C",
-        "text": "(−8, 3)",
-        "rationale": "That is a reflection across the y-axis."
-      },
-      {
-        "id": "D",
-        "text": "(8, −3)",
-        "rationale": "That is a reflection across the x-axis."
-      },
-      {
-        "id": "E",
-        "text": "(−3, −8)",
-        "rationale": "Swapping is all that happens; the signs don't change."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Reflecting across y = x swaps the coordinates.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "coordinate",
-      "transformation",
-      "family:cg_transform"
-    ],
-    "answer_verification": "(3, 8)"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0149",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "distance_midpoint",
-    "prompt": "What is the area of the triangle in the standard (x, y) coordinate plane with vertices (3, 6), (6, 2), and (3, 14)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "14",
-        "rationale": "The triangle is not a right triangle with those legs."
-      },
-      {
-        "id": "B",
-        "text": "12",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "13",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "E",
-        "text": "24",
-        "rationale": "Take half of the shoelace sum."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Use the shoelace formula: ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| = ½·24 = 12.",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "coordinate",
-      "area",
-      "family:cg_area_coords"
-    ],
-    "answer_verification": "area=12"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0150",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "distance_midpoint",
-    "prompt": "Segment PQ has endpoints P(8, 1) and Q(1, 0). What is the midpoint of PQ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(9/2, 1/2)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(-7/2, -1/2)",
-        "rationale": "Average the coordinates: add, then halve."
-      },
-      {
-        "id": "C",
-        "text": "(1/2, 9/2)",
-        "rationale": "The x-coordinate comes from the x-values."
-      },
-      {
-        "id": "D",
-        "text": "(9, 1)",
-        "rationale": "Divide the sums by 2."
-      },
-      {
-        "id": "E",
-        "text": "(-9/2, -1/2)",
-        "rationale": "Sign slip."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Midpoint = ((8 + 1)/2, (1 + 0)/2) = (9/2, 1/2).",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "coordinate",
-      "midpoint",
-      "family:cg_midpoint"
-    ],
-    "answer_verification": "(9/2, 1/2)"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0151",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_perpendicular",
-    "prompt": "Which of the following is an equation of the line through (5, 18) that is parallel to the line y = 4x − 9?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "y = 4x + 2",
-        "rationale": "Sign slip solving for the intercept."
-      },
-      {
-        "id": "B",
-        "text": "y = −4x + 38",
-        "rationale": "A parallel line has the same slope, 4."
-      },
-      {
-        "id": "C",
-        "text": "y = 4x − 2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "y = 4x − 9",
-        "rationale": "That is the original line's intercept; use the given point."
-      },
-      {
-        "id": "E",
-        "text": "y = 4x + 18",
-        "rationale": "18 is y at x = 5, not the intercept."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Slope 4 (parallel). 18 = 4·(5) + b gives b = −2: y = 4x − 2.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "coordinate",
-      "line",
-      "parallel",
-      "family:cg_lines"
-    ],
-    "answer_verification": "y = 4x − 2"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0152",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "distance_midpoint",
-    "prompt": "What is the area of the triangle in the standard (x, y) coordinate plane with vertices (6, −1), (14, −1), and (6, 5)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "26",
-        "rationale": "The triangle is not a right triangle with those legs."
-      },
-      {
-        "id": "B",
-        "text": "48",
-        "rationale": "Take half of the shoelace sum."
-      },
-      {
-        "id": "C",
-        "text": "25",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "24",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "23",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Use the shoelace formula: ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| = ½·48 = 24.",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "coordinate",
-      "area",
-      "family:cg_area_coords"
-    ],
-    "answer_verification": "area=24"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0153",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "distance_midpoint",
-    "prompt": "What is the area of the triangle in the standard (x, y) coordinate plane with vertices (−3, 0), (4, 2), and (−7, 2)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "11",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "The triangle is not a right triangle with those legs."
-      },
-      {
-        "id": "E",
-        "text": "4",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Use the shoelace formula: ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| = ½·22 = 11.",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "coordinate",
-      "area",
-      "family:cg_area_coords"
-    ],
-    "answer_verification": "area=11"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0154",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "points_on_lines",
-    "prompt": "Points (0, 2), (−5, 17), and (−6, k) lie on the same line in the standard (x, y) coordinate plane. What is the value of k?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "18",
-        "rationale": "Include the intercept."
-      },
-      {
-        "id": "B",
-        "text": "-16",
-        "rationale": "Check the sign of the slope."
-      },
-      {
-        "id": "C",
-        "text": "20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "16",
-        "rationale": "Multiply the x-change by the slope, not by 1."
-      },
-      {
-        "id": "E",
-        "text": "17",
-        "rationale": "Arithmetic slip."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Slope from the first two points: (17 − (2))/(−5 − (0)) = −3. Then k = 2 + −3(−6 − (0)) = 20.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "coordinate",
-      "collinear",
-      "family:cg_point_on_line"
-    ],
-    "answer_verification": "k=20"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0155",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "circle_equation",
-    "prompt": "The equation x² + y² − 2x − 6y − 90 = 0 represents a circle in the standard (x, y) coordinate plane. What is the radius of the circle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "90",
-        "rationale": "The constant term is not the radius; complete the square."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Complete the square for both x and y."
-      },
-      {
-        "id": "C",
-        "text": "20",
-        "rationale": "That is the diameter."
-      },
-      {
-        "id": "D",
-        "text": "100",
-        "rationale": "That is r²."
-      },
-      {
-        "id": "E",
-        "text": "10",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "Complete the square: (x − 1)² + (y − 3)² = 100, so r = 10.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "coordinate",
-      "circle",
-      "family:cg_circle"
-    ],
-    "answer_verification": "r=10"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0156",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "circle_equation",
-    "prompt": "The equation x² + y² + 2x − 14y + 41 = 0 represents a circle in the standard (x, y) coordinate plane. What is the center of the circle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−1, −7)",
-        "rationale": "Check the sign of the y-coordinate."
-      },
-      {
-        "id": "B",
-        "text": "(−1, 7)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "(1, −7)",
-        "rationale": "The center coordinates are half the x- and y-coefficients with the opposite sign."
-      },
-      {
-        "id": "D",
-        "text": "(2, −14)",
-        "rationale": "Halve the coefficients of x and y."
-      },
-      {
-        "id": "E",
-        "text": "(−2, 14)",
-        "rationale": "Halve the coefficients and flip their signs."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Group and complete the square: (x + 1)² + (y − 7)² = 9; the center is (−1, 7).",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "coordinate",
-      "circle",
-      "family:cg_circle"
-    ],
-    "answer_verification": "(−1, 7)"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0157",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "distance_midpoint",
-    "prompt": "Segment PQ has endpoints P(−4, 1) and Q(−7, 10). What is the midpoint of PQ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(11/2, -11/2)",
-        "rationale": "The x-coordinate comes from the x-values."
-      },
-      {
-        "id": "B",
-        "text": "(-11/2, 11/2)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "(-3/2, 9/2)",
-        "rationale": "Average the coordinates: add, then halve."
-      },
-      {
-        "id": "D",
-        "text": "(-11, 11)",
-        "rationale": "Divide the sums by 2."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Midpoint = ((−4 + −7)/2, (1 + 10)/2) = (-11/2, 11/2).",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "coordinate",
-      "midpoint",
-      "family:cg_midpoint"
-    ],
-    "answer_verification": "(-11/2, 11/2)"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0158",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_perpendicular",
-    "prompt": "Which of the following is an equation of the line through (12, 4) that is perpendicular to the line y = −4x − 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "y = (4)x − 44",
-        "rationale": "Take the reciprocal as well as changing the sign."
-      },
-      {
-        "id": "B",
-        "text": "y = (1/4)x + 4",
-        "rationale": "4 is y at x = 12, not the intercept."
-      },
-      {
-        "id": "C",
-        "text": "y = (-1/4)x + 7",
-        "rationale": "The perpendicular slope is the NEGATIVE reciprocal."
-      },
-      {
-        "id": "D",
-        "text": "y = (1/4)x + 1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "y = −4x + 52",
-        "rationale": "A perpendicular line has slope −1/−4, not −4."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Perpendicular slope −1/−4 = 1/4. 4 = (1/4)(12) + b gives b = 1: y = (1/4)x + 1.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "coordinate",
-      "line",
-      "perpendicular",
-      "family:cg_lines"
-    ],
-    "answer_verification": "y = (1/4)x + 1"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0159",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "distance_midpoint",
-    "prompt": "What is the area of the triangle in the standard (x, y) coordinate plane with vertices (3, −3), (10, −5), and (4, 5)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "28",
-        "rationale": "The triangle is not a right triangle with those legs."
-      },
-      {
-        "id": "B",
-        "text": "58",
-        "rationale": "Take half of the shoelace sum."
-      },
-      {
-        "id": "C",
-        "text": "29",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "30",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "E",
-        "text": "56",
-        "rationale": "The enclosing box is larger than the triangle."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Use the shoelace formula: ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| = ½·58 = 29.",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "coordinate",
-      "area",
-      "family:cg_area_coords"
-    ],
-    "answer_verification": "area=29"
-  },
-  {
-    "question_id": "act-math-coordinate-geometry-hard-b0160",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "coordinate_geometry",
-    "lesson_id": "act-math-coordinate-geometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parallel_perpendicular",
-    "prompt": "In the standard (x, y) coordinate plane, what is the distance between the parallel lines y = (8/15)x − 8 and y = (8/15)x + 128?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "120",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "128",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "136",
-        "rationale": "That is the vertical gap; divide by √(1 + m²)."
-      },
-      {
-        "id": "D",
-        "text": "64",
-        "rationale": "Use the denominator of the slope, not the numerator, after simplifying."
-      },
-      {
-        "id": "E",
-        "text": "8",
-        "rationale": "√(1 + m²) = 17/15, not 17."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Distance = |b₁ − b₂|/√(1 + m²) = 136/√(1 + (8/15)²) = 136/(17/15) = 120.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "coordinate",
-      "distance",
-      "parallel",
-      "family:cg_parallel_distance"
-    ],
-    "answer_verification": "val=120"
   }
 ]

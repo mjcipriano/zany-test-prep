@@ -11,71 +11,71 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, what is the total number of bikes for all 4 stores combined?",
+    "prompt": "The table shows tickets for 4 days, but the value for Thu is missing. If the total for all 4 is 186, what is the missing value?",
     "choices": [
       {
         "id": "A",
-        "text": "30",
-        "rationale": "That is the mean, not the total."
+        "text": "46",
+        "rationale": "That is the mean, not necessarily the missing value."
       },
       {
         "id": "B",
-        "text": "135",
-        "rationale": "This double-counts the smallest value."
+        "text": "186",
+        "rationale": "That is the total, not the missing value."
       },
       {
         "id": "C",
-        "text": "111",
-        "rationale": "This omits the smallest value."
+        "text": "131",
+        "rationale": "That is the sum of the other rows, not the missing one."
       },
       {
         "id": "D",
-        "text": "45",
-        "rationale": "This is only the largest single value."
+        "text": "55",
+        "rationale": "Correct."
       },
       {
         "id": "E",
-        "text": "123",
-        "rationale": "Correct."
+        "text": "88",
+        "rationale": "Subtract every known row from the total."
       }
     ],
-    "correct_choice": "E",
-    "explanation": "Add the values: 12 + 39 + 45 + 27 = 123.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "D",
+    "explanation": "186 − (57 + 33 + 41) = 55.",
+    "estimated_time_seconds": 75,
     "tags": [
       "data",
       "table",
-      "family:da_read"
+      "family:da_mean_from_table"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Bike sales by store",
+        "caption": "Daily ticket sales",
         "headers": [
-          "Store",
-          "Bikes sold"
+          "Day",
+          "Tickets sold"
         ],
         "rows": [
           [
-            "North",
-            "12"
+            "Mon",
+            "57"
           ],
           [
-            "South",
-            "39"
+            "Tue",
+            "33"
           ],
           [
-            "East",
-            "45"
+            "Wed",
+            "41"
           ],
           [
-            "West",
-            "27"
+            "Thu",
+            "?"
           ]
         ]
       }
     },
-    "answer_verification": "val=123"
+    "answer_verification": "missing=55"
   },
   {
     "question_id": "act-math-data-analysis-easy-b0002",
@@ -89,36 +89,513 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of centimeters recorded for 4 plants, 167 in all. Which of the following statements is supported by the data?",
+    "prompt": "Based on the table, how many more millimeters of rain does the greatest month have than the least?",
     "choices": [
       {
         "id": "A",
-        "text": "The total number of centimeters for all 4 plants is 181.",
-        "rationale": "The values sum to 167."
+        "text": "46",
+        "rationale": "This is only the greatest value."
       },
       {
         "id": "B",
-        "text": "B recorded fewer centimeters than D recorded.",
-        "rationale": "B has 57, far more than D's 32."
+        "text": "21",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "A recorded the greatest number of centimeters of any plant.",
-        "rationale": "B has 57, more than A."
+        "text": "23",
+        "rationale": "Recheck the subtraction."
       },
       {
         "id": "D",
-        "text": "B recorded more centimeters than any other plant.",
+        "text": "71",
+        "rationale": "Subtract; don't add."
+      },
+      {
+        "id": "E",
+        "text": "151",
+        "rationale": "This is the total, not the difference."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Greatest 46 − least 25 = 21.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "data",
+      "table",
+      "family:da_read"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Monthly rainfall",
+        "headers": [
+          "Month",
+          "Rainfall (mm)"
+        ],
+        "rows": [
+          [
+            "Jan",
+            "46"
+          ],
+          [
+            "Feb",
+            "25"
+          ],
+          [
+            "Mar",
+            "37"
+          ],
+          [
+            "Apr",
+            "43"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=21"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0003",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "graphs",
+    "prompt": "The table shows a constant rate. What is the rate, in dollars per item?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "B",
+        "text": "1/8",
+        "rationale": "Divide the second column by the first, not the reverse."
+      },
+      {
+        "id": "C",
+        "text": "16",
+        "rationale": "Recheck the division."
+      },
+      {
+        "id": "D",
+        "text": "8",
         "rationale": "Correct."
       },
       {
         "id": "E",
-        "text": "D recorded more centimeters than any other plant.",
-        "rationale": "D has the least value, 32."
+        "text": "24",
+        "rationale": "That is a value from the table, not the rate."
       }
     ],
     "correct_choice": "D",
-    "explanation": "B has the largest value in the table (57).",
+    "explanation": "Divide any row: 24 ÷ 3 = 8 dollars per item.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "data",
+      "table",
+      "rate",
+      "family:da_rate_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Recorded values",
+        "headers": [
+          "Number of items",
+          "Cost (dollars)"
+        ],
+        "rows": [
+          [
+            "3",
+            "24"
+          ],
+          [
+            "4",
+            "32"
+          ],
+          [
+            "5",
+            "40"
+          ],
+          [
+            "9",
+            "72"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "r=8,val=8"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0004",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "graphs",
+    "prompt": "The table shows a constant rate. What is the rate, in gallons per minute?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "B",
+        "text": "1/9",
+        "rationale": "Divide the second column by the first, not the reverse."
+      },
+      {
+        "id": "C",
+        "text": "9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "11",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "E",
+        "text": "18",
+        "rationale": "Recheck the division."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Divide any row: 9 ÷ 1 = 9 gallons per minute.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "data",
+      "table",
+      "rate",
+      "family:da_rate_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Recorded values",
+        "headers": [
+          "Minutes",
+          "Gallons pumped"
+        ],
+        "rows": [
+          [
+            "1",
+            "9"
+          ],
+          [
+            "2",
+            "18"
+          ],
+          [
+            "7",
+            "63"
+          ],
+          [
+            "8",
+            "72"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "r=9,val=9"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0005",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows points for 4 teams split into girls and boys (357 in all). What is the combined total for Bears?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "64",
+        "rationale": "That is only the boys value."
+      },
+      {
+        "id": "B",
+        "text": "49",
+        "rationale": "Add the two columns; don't subtract."
+      },
+      {
+        "id": "C",
+        "text": "15",
+        "rationale": "That is only the girls value."
+      },
+      {
+        "id": "D",
+        "text": "89",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "E",
+        "text": "79",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "15 + 64 = 79.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "data",
+      "table",
+      "two-series",
+      "family:da_two_series"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Points scored by girls and boys",
+        "headers": [
+          "Team",
+          "Girls",
+          "Boys"
+        ],
+        "rows": [
+          [
+            "Hawks",
+            "56",
+            "59"
+          ],
+          [
+            "Bears",
+            "15",
+            "64"
+          ],
+          [
+            "Otters",
+            "34",
+            "26"
+          ],
+          [
+            "Lynx",
+            "67",
+            "36"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=79"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0006",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows millimeters of rain for 4 months, but the value for Mar is missing. If the total for all 4 is 110, what is the missing value?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "110",
+        "rationale": "That is the total, not the missing value."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "100",
+        "rationale": "That is the sum of the other rows, not the missing one."
+      },
+      {
+        "id": "D",
+        "text": "27",
+        "rationale": "That is the mean, not necessarily the missing value."
+      },
+      {
+        "id": "E",
+        "text": "23",
+        "rationale": "Subtract every known row from the total."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "110 − (13 + 45 + 42) = 10.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "data",
+      "table",
+      "family:da_mean_from_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Monthly rainfall",
+        "headers": [
+          "Month",
+          "Rainfall (mm)"
+        ],
+        "rows": [
+          [
+            "Jan",
+            "13"
+          ],
+          [
+            "Feb",
+            "45"
+          ],
+          [
+            "Mar",
+            "?"
+          ],
+          [
+            "Apr",
+            "42"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "missing=10"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0007",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of points recorded for 4 teams, 270 in all. Which of the following statements is supported by the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Bears recorded more points than any other team.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Hawks recorded the greatest number of points of any team.",
+        "rationale": "Bears has 87, more than Hawks."
+      },
+      {
+        "id": "C",
+        "text": "The total number of points for all 4 teams is 289.",
+        "rationale": "The values sum to 270."
+      },
+      {
+        "id": "D",
+        "text": "Otters recorded more points than any other team.",
+        "rationale": "Otters has the least value, 40."
+      },
+      {
+        "id": "E",
+        "text": "Bears recorded fewer points than Otters recorded.",
+        "rationale": "Bears has 87, far more than Otters's 40."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Bears has the largest value in the table (87).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "table",
+      "statement",
+      "family:da_statement"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Points scored",
+        "headers": [
+          "Team",
+          "Points scored"
+        ],
+        "rows": [
+          [
+            "Hawks",
+            "85"
+          ],
+          [
+            "Bears",
+            "87"
+          ],
+          [
+            "Otters",
+            "40"
+          ],
+          [
+            "Lynx",
+            "58"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "statement"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0008",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of centimeters recorded for 4 plants, 139 in all. Which of the following statements is supported by the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "A recorded more centimeters than any other plant.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "B recorded the greatest number of centimeters of any plant.",
+        "rationale": "A has 61, more than B."
+      },
+      {
+        "id": "C",
+        "text": "The total number of centimeters for all 4 plants is 156.",
+        "rationale": "The values sum to 139."
+      },
+      {
+        "id": "D",
+        "text": "D recorded more centimeters than any other plant.",
+        "rationale": "D has the least value, 15."
+      },
+      {
+        "id": "E",
+        "text": "A recorded fewer centimeters than D recorded.",
+        "rationale": "A has 61, far more than D's 15."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "A has the largest value in the table (61).",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -137,19 +614,19 @@
         "rows": [
           [
             "A",
-            "43"
+            "61"
           ],
           [
             "B",
-            "57"
+            "41"
           ],
           [
             "C",
-            "35"
+            "22"
           ],
           [
             "D",
-            "32"
+            "15"
           ]
         ]
       }
@@ -157,7 +634,7 @@
     "answer_verification": "statement"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0003",
+    "question_id": "act-math-data-analysis-easy-b0009",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -168,36 +645,271 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows tickets for 4 days, but the value for Tue is missing. If the total for all 4 is 205, what is the missing value?",
+    "prompt": "Based on the table, how many more centimeters does the greatest plant have than the least?",
     "choices": [
       {
         "id": "A",
-        "text": "92",
+        "text": "61",
+        "rationale": "Subtract; don't add."
+      },
+      {
+        "id": "B",
+        "text": "27",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "29",
+        "rationale": "Recheck the subtraction."
+      },
+      {
+        "id": "D",
+        "text": "44",
+        "rationale": "This is only the greatest value."
+      },
+      {
+        "id": "E",
+        "text": "138",
+        "rationale": "This is the total, not the difference."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Greatest 44 − least 17 = 27.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "data",
+      "table",
+      "family:da_read"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Plant heights",
+        "headers": [
+          "Plant",
+          "Height (cm)"
+        ],
+        "rows": [
+          [
+            "A",
+            "40"
+          ],
+          [
+            "B",
+            "17"
+          ],
+          [
+            "C",
+            "37"
+          ],
+          [
+            "D",
+            "44"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=27"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0010",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of millimeters of rain for 4 months in 2023 and 2024 (a total of 209 in 2023 and 237 in 2024). Which month had the greatest increase in millimeters of rain from 2023 to 2024?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Feb",
+        "rationale": "Feb changed by 4, which is not the greatest increase."
+      },
+      {
+        "id": "B",
+        "text": "Mar",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Jan",
+        "rationale": "Jan changed by 1, which is not the greatest increase."
+      },
+      {
+        "id": "D",
+        "text": "Apr",
+        "rationale": "Apr changed by 0, which is not the greatest increase."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Compute 2024 − 2023 for each row; Mar increased by 23, the most.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "data",
+      "table",
+      "compare",
+      "family:da_two_year"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Monthly rainfall, 2023 and 2024",
+        "headers": [
+          "Month",
+          "2023",
+          "2024"
+        ],
+        "rows": [
+          [
+            "Jan",
+            "29",
+            "30"
+          ],
+          [
+            "Feb",
+            "70",
+            "74"
+          ],
+          [
+            "Mar",
+            "71",
+            "94"
+          ],
+          [
+            "Apr",
+            "39",
+            "39"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Mar"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0011",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows bikes for 4 stores, but the value for North is missing. If the total for all 4 is 160, what is the missing value?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "85",
         "rationale": "Subtract every known row from the total."
       },
       {
         "id": "B",
-        "text": "154",
-        "rationale": "That is the sum of the other rows, not the missing one."
+        "text": "59",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "205",
+        "text": "40",
+        "rationale": "That is the mean, not necessarily the missing value."
+      },
+      {
+        "id": "D",
+        "text": "160",
+        "rationale": "That is the total, not the missing value."
+      },
+      {
+        "id": "E",
+        "text": "101",
+        "rationale": "That is the sum of the other rows, not the missing one."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "160 − (48 + 26 + 27) = 59.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "data",
+      "table",
+      "family:da_mean_from_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Bike sales by store",
+        "headers": [
+          "Store",
+          "Bikes sold"
+        ],
+        "rows": [
+          [
+            "North",
+            "?"
+          ],
+          [
+            "South",
+            "48"
+          ],
+          [
+            "East",
+            "26"
+          ],
+          [
+            "West",
+            "27"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "missing=59"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0012",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows tickets for 4 days, but the value for Tue is missing. If the total for all 4 is 141, what is the missing value?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "105",
+        "rationale": "That is the sum of the other rows, not the missing one."
+      },
+      {
+        "id": "B",
+        "text": "35",
+        "rationale": "That is the mean, not necessarily the missing value."
+      },
+      {
+        "id": "C",
+        "text": "141",
         "rationale": "That is the total, not the missing value."
       },
       {
         "id": "D",
-        "text": "46",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "36",
+        "rationale": "Correct."
       },
       {
         "id": "E",
-        "text": "51",
-        "rationale": "Correct."
+        "text": "57",
+        "rationale": "Subtract every known row from the total."
       }
     ],
-    "correct_choice": "E",
-    "explanation": "205 − (56 + 57 + 41) = 51.",
+    "correct_choice": "D",
+    "explanation": "141 − (36 + 21 + 48) = 36.",
     "estimated_time_seconds": 75,
     "tags": [
       "data",
@@ -215,7 +927,7 @@
         "rows": [
           [
             "Mon",
-            "56"
+            "36"
           ],
           [
             "Tue",
@@ -223,19 +935,2267 @@
           ],
           [
             "Wed",
-            "57"
+            "21"
           ],
           [
             "Thu",
-            "41"
+            "48"
           ]
         ]
       }
     },
-    "answer_verification": "missing=51"
+    "answer_verification": "missing=36"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0004",
+    "question_id": "act-math-data-analysis-easy-b0013",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows tickets for 4 days split into girls and boys (338 in all). What is the combined total for Tue?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "17",
+        "rationale": "That is only the boys value."
+      },
+      {
+        "id": "B",
+        "text": "83",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "49",
+        "rationale": "Add the two columns; don't subtract."
+      },
+      {
+        "id": "D",
+        "text": "93",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "E",
+        "text": "66",
+        "rationale": "That is only the girls value."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "66 + 17 = 83.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "data",
+      "table",
+      "two-series",
+      "family:da_two_series"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Daily ticket sales by girls and boys",
+        "headers": [
+          "Day",
+          "Girls",
+          "Boys"
+        ],
+        "rows": [
+          [
+            "Mon",
+            "73",
+            "68"
+          ],
+          [
+            "Tue",
+            "66",
+            "17"
+          ],
+          [
+            "Wed",
+            "36",
+            "13"
+          ],
+          [
+            "Thu",
+            "33",
+            "32"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=83"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0014",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "Based on the table, what is the total number of points for all 4 teams combined?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "40",
+        "rationale": "This is only the largest single value."
+      },
+      {
+        "id": "B",
+        "text": "161",
+        "rationale": "This double-counts the smallest value."
+      },
+      {
+        "id": "C",
+        "text": "34",
+        "rationale": "That is the mean, not the total."
+      },
+      {
+        "id": "D",
+        "text": "115",
+        "rationale": "This omits the smallest value."
+      },
+      {
+        "id": "E",
+        "text": "138",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Add the values: 40 + 39 + 23 + 36 = 138.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "data",
+      "table",
+      "family:da_read"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Points scored",
+        "headers": [
+          "Team",
+          "Points scored"
+        ],
+        "rows": [
+          [
+            "Hawks",
+            "40"
+          ],
+          [
+            "Bears",
+            "39"
+          ],
+          [
+            "Otters",
+            "23"
+          ],
+          [
+            "Lynx",
+            "36"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=138"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0015",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows centimeters for 4 plants split into year 1 and year 2 (344 in all). What is the combined total for D?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "39",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "27",
+        "rationale": "That is only the year 2 value."
+      },
+      {
+        "id": "C",
+        "text": "15",
+        "rationale": "Add the two columns; don't subtract."
+      },
+      {
+        "id": "D",
+        "text": "12",
+        "rationale": "That is only the year 1 value."
+      },
+      {
+        "id": "E",
+        "text": "49",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "12 + 27 = 39.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "data",
+      "table",
+      "two-series",
+      "family:da_two_series"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Plant heights by year 1 and year 2",
+        "headers": [
+          "Plant",
+          "Year 1",
+          "Year 2"
+        ],
+        "rows": [
+          [
+            "A",
+            "62",
+            "66"
+          ],
+          [
+            "B",
+            "52",
+            "59"
+          ],
+          [
+            "C",
+            "47",
+            "19"
+          ],
+          [
+            "D",
+            "12",
+            "27"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=39"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0016",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "Based on the table, what is the combined number of millimeters of rain for Jan and Feb?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "62",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "128",
+        "rationale": "Only two of the months are asked about."
+      },
+      {
+        "id": "C",
+        "text": "83",
+        "rationale": "Add only the two requested rows."
+      },
+      {
+        "id": "D",
+        "text": "21",
+        "rationale": "That is one row only."
+      },
+      {
+        "id": "E",
+        "text": "20",
+        "rationale": "Add the two values; don't subtract."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "21 + 41 = 62.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "data",
+      "table",
+      "family:da_read"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Monthly rainfall",
+        "headers": [
+          "Month",
+          "Rainfall (mm)"
+        ],
+        "rows": [
+          [
+            "Jan",
+            "21"
+          ],
+          [
+            "Feb",
+            "41"
+          ],
+          [
+            "Mar",
+            "41"
+          ],
+          [
+            "Apr",
+            "25"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=62"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0017",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of bikes for 4 stores in 2023 and 2024 (a total of 142 in 2023 and 145 in 2024). Which store had the greatest increase in bikes from 2023 to 2024?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "West",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "East",
+        "rationale": "East changed by −16, which is not the greatest increase."
+      },
+      {
+        "id": "C",
+        "text": "South",
+        "rationale": "South changed by 13, which is not the greatest increase."
+      },
+      {
+        "id": "D",
+        "text": "North",
+        "rationale": "North changed by −19, which is not the greatest increase."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Compute 2024 − 2023 for each row; West increased by 25, the most.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "data",
+      "table",
+      "compare",
+      "family:da_two_year"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Bike sales by store, 2023 and 2024",
+        "headers": [
+          "Store",
+          "2023",
+          "2024"
+        ],
+        "rows": [
+          [
+            "North",
+            "52",
+            "33"
+          ],
+          [
+            "South",
+            "21",
+            "34"
+          ],
+          [
+            "East",
+            "21",
+            "5"
+          ],
+          [
+            "West",
+            "48",
+            "73"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "West"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0018",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of millimeters of rain recorded for 4 months, 134 in all. Which of the following statements is supported by the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Jan recorded more millimeters of rain than any other month.",
+        "rationale": "Jan has the least value, 15."
+      },
+      {
+        "id": "B",
+        "text": "Apr recorded fewer millimeters of rain than Jan recorded.",
+        "rationale": "Apr has 52, far more than Jan's 15."
+      },
+      {
+        "id": "C",
+        "text": "Feb recorded the greatest number of millimeters of rain of any month.",
+        "rationale": "Apr has 52, more than Feb."
+      },
+      {
+        "id": "D",
+        "text": "The total number of millimeters of rain for all 4 months is 153.",
+        "rationale": "The values sum to 134."
+      },
+      {
+        "id": "E",
+        "text": "Apr recorded more millimeters of rain than any other month.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Apr has the largest value in the table (52).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "table",
+      "statement",
+      "family:da_statement"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Monthly rainfall",
+        "headers": [
+          "Month",
+          "Rainfall (mm)"
+        ],
+        "rows": [
+          [
+            "Jan",
+            "15"
+          ],
+          [
+            "Feb",
+            "40"
+          ],
+          [
+            "Mar",
+            "27"
+          ],
+          [
+            "Apr",
+            "52"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "statement"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0019",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of centimeters for 4 plants in 2023 and 2024 (a total of 214 in 2023 and 164 in 2024). Which plant had the greatest increase in centimeters from 2023 to 2024?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "C",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "D",
+        "rationale": "D changed by −8, which is not the greatest increase."
+      },
+      {
+        "id": "C",
+        "text": "A",
+        "rationale": "A changed by −17, which is not the greatest increase."
+      },
+      {
+        "id": "D",
+        "text": "B",
+        "rationale": "B changed by −23, which is not the greatest increase."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Compute 2024 − 2023 for each row; C increased by -2, the most.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "data",
+      "table",
+      "compare",
+      "family:da_two_year"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Plant heights, 2023 and 2024",
+        "headers": [
+          "Plant",
+          "2023",
+          "2024"
+        ],
+        "rows": [
+          [
+            "A",
+            "66",
+            "49"
+          ],
+          [
+            "B",
+            "59",
+            "36"
+          ],
+          [
+            "C",
+            "31",
+            "29"
+          ],
+          [
+            "D",
+            "58",
+            "50"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "C"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0020",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows points for 4 teams split into girls and boys (272 in all). What is the combined total for Otters?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "19",
+        "rationale": "Add the two columns; don't subtract."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "That is only the girls value."
+      },
+      {
+        "id": "C",
+        "text": "39",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "9",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "E",
+        "text": "29",
+        "rationale": "That is only the boys value."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "10 + 29 = 39.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "data",
+      "table",
+      "two-series",
+      "family:da_two_series"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Points scored by girls and boys",
+        "headers": [
+          "Team",
+          "Girls",
+          "Boys"
+        ],
+        "rows": [
+          [
+            "Hawks",
+            "40",
+            "33"
+          ],
+          [
+            "Bears",
+            "22",
+            "64"
+          ],
+          [
+            "Otters",
+            "10",
+            "29"
+          ],
+          [
+            "Lynx",
+            "52",
+            "22"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=39"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0021",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table groups 51 items by price (dollars). How many items have a price of at least 20?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "14",
+        "rationale": "The interval 15–19 is below the cutoff."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "22",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "39",
+        "rationale": "That counts the intervals below the cutoff."
+      },
+      {
+        "id": "E",
+        "text": "12",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Add the frequencies of the intervals from 20–24 upward: 12 = 12.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "data",
+      "table",
+      "histogram",
+      "family:da_interval_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Price (dollars)",
+          "Number of items"
+        ],
+        "rows": [
+          [
+            "0–4",
+            "9"
+          ],
+          [
+            "5–9",
+            "14"
+          ],
+          [
+            "10–14",
+            "14"
+          ],
+          [
+            "15–19",
+            "2"
+          ],
+          [
+            "20–24",
+            "12"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=12"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0022",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of bikes for 4 stores in 2021 and 2022 (a total of 197 in 2021 and 213 in 2022). Which store had the greatest increase in bikes from 2021 to 2022?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "East",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "South",
+        "rationale": "South changed by 8, which is not the greatest increase."
+      },
+      {
+        "id": "C",
+        "text": "North",
+        "rationale": "North changed by −25, which is not the greatest increase."
+      },
+      {
+        "id": "D",
+        "text": "West",
+        "rationale": "West changed by 12, which is not the greatest increase."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Compute 2022 − 2021 for each row; East increased by 21, the most.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "data",
+      "table",
+      "compare",
+      "family:da_two_year"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Bike sales by store, 2021 and 2022",
+        "headers": [
+          "Store",
+          "2021",
+          "2022"
+        ],
+        "rows": [
+          [
+            "North",
+            "34",
+            "9"
+          ],
+          [
+            "South",
+            "69",
+            "77"
+          ],
+          [
+            "East",
+            "52",
+            "73"
+          ],
+          [
+            "West",
+            "42",
+            "54"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "East"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0023",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of bikes recorded for 4 stores, 182 in all. Which of the following statements is supported by the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "South recorded more bikes than any other store.",
+        "rationale": "South has the least value, 20."
+      },
+      {
+        "id": "B",
+        "text": "North recorded more bikes than any other store.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "West recorded the greatest number of bikes of any store.",
+        "rationale": "North has 83, more than West."
+      },
+      {
+        "id": "D",
+        "text": "The total number of bikes for all 4 stores is 200.",
+        "rationale": "The values sum to 182."
+      },
+      {
+        "id": "E",
+        "text": "North recorded fewer bikes than South recorded.",
+        "rationale": "North has 83, far more than South's 20."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "North has the largest value in the table (83).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "table",
+      "statement",
+      "family:da_statement"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Bike sales by store",
+        "headers": [
+          "Store",
+          "Bikes sold"
+        ],
+        "rows": [
+          [
+            "North",
+            "83"
+          ],
+          [
+            "South",
+            "20"
+          ],
+          [
+            "East",
+            "24"
+          ],
+          [
+            "West",
+            "55"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "statement"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0024",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "According to the table, which is the greatest number of bikes recorded for a single store?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15",
+        "rationale": "This is the least value."
+      },
+      {
+        "id": "B",
+        "text": "33",
+        "rationale": "This is the second-largest value."
+      },
+      {
+        "id": "C",
+        "text": "111",
+        "rationale": "That is the total of all values."
+      },
+      {
+        "id": "D",
+        "text": "47",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "27",
+        "rationale": "This is the average, not the maximum."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The largest value in the table is 47 (East).",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "data",
+      "table",
+      "family:da_read"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Bike sales by store",
+        "headers": [
+          "Store",
+          "Bikes sold"
+        ],
+        "rows": [
+          [
+            "North",
+            "33"
+          ],
+          [
+            "South",
+            "15"
+          ],
+          [
+            "East",
+            "47"
+          ],
+          [
+            "West",
+            "16"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=47"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0025",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows bikes for 4 stores split into morning and afternoon (274 in all). What is the combined total for West?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "72",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "B",
+        "text": "22",
+        "rationale": "That is only the afternoon value."
+      },
+      {
+        "id": "C",
+        "text": "40",
+        "rationale": "That is only the morning value."
+      },
+      {
+        "id": "D",
+        "text": "62",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "18",
+        "rationale": "Add the two columns; don't subtract."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "40 + 22 = 62.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "data",
+      "table",
+      "two-series",
+      "family:da_two_series"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Bike sales by store by morning and afternoon",
+        "headers": [
+          "Store",
+          "Morning",
+          "Afternoon"
+        ],
+        "rows": [
+          [
+            "North",
+            "26",
+            "52"
+          ],
+          [
+            "South",
+            "52",
+            "37"
+          ],
+          [
+            "East",
+            "34",
+            "11"
+          ],
+          [
+            "West",
+            "40",
+            "22"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=62"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0026",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of millimeters of rain recorded for 4 months, 213 in all. Which of the following statements is supported by the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Mar recorded more millimeters of rain than any other month.",
+        "rationale": "Mar has the least value, 28."
+      },
+      {
+        "id": "B",
+        "text": "Jan recorded the greatest number of millimeters of rain of any month.",
+        "rationale": "Apr has 87, more than Jan."
+      },
+      {
+        "id": "C",
+        "text": "Apr recorded fewer millimeters of rain than Mar recorded.",
+        "rationale": "Apr has 87, far more than Mar's 28."
+      },
+      {
+        "id": "D",
+        "text": "The total number of millimeters of rain for all 4 months is 232.",
+        "rationale": "The values sum to 213."
+      },
+      {
+        "id": "E",
+        "text": "Apr recorded more millimeters of rain than any other month.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Apr has the largest value in the table (87).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "table",
+      "statement",
+      "family:da_statement"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Monthly rainfall",
+        "headers": [
+          "Month",
+          "Rainfall (mm)"
+        ],
+        "rows": [
+          [
+            "Jan",
+            "61"
+          ],
+          [
+            "Feb",
+            "37"
+          ],
+          [
+            "Mar",
+            "28"
+          ],
+          [
+            "Apr",
+            "87"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "statement"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0027",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of millimeters of rain recorded for 4 months, 242 in all. Which of the following statements is supported by the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Feb recorded fewer millimeters of rain than Apr recorded.",
+        "rationale": "Feb has 90, far more than Apr's 38."
+      },
+      {
+        "id": "B",
+        "text": "Feb recorded more millimeters of rain than any other month.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Jan recorded the greatest number of millimeters of rain of any month.",
+        "rationale": "Feb has 90, more than Jan."
+      },
+      {
+        "id": "D",
+        "text": "The total number of millimeters of rain for all 4 months is 251.",
+        "rationale": "The values sum to 242."
+      },
+      {
+        "id": "E",
+        "text": "Apr recorded more millimeters of rain than any other month.",
+        "rationale": "Apr has the least value, 38."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Feb has the largest value in the table (90).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "table",
+      "statement",
+      "family:da_statement"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Monthly rainfall",
+        "headers": [
+          "Month",
+          "Rainfall (mm)"
+        ],
+        "rows": [
+          [
+            "Jan",
+            "68"
+          ],
+          [
+            "Feb",
+            "90"
+          ],
+          [
+            "Mar",
+            "46"
+          ],
+          [
+            "Apr",
+            "38"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "statement"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0028",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of bikes recorded for 4 stores, 184 in all. Which of the following statements is supported by the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "East recorded fewer bikes than West recorded.",
+        "rationale": "East has 79, far more than West's 21."
+      },
+      {
+        "id": "B",
+        "text": "The total number of bikes for all 4 stores is 193.",
+        "rationale": "The values sum to 184."
+      },
+      {
+        "id": "C",
+        "text": "West recorded more bikes than any other store.",
+        "rationale": "West has the least value, 21."
+      },
+      {
+        "id": "D",
+        "text": "South recorded the greatest number of bikes of any store.",
+        "rationale": "East has 79, more than South."
+      },
+      {
+        "id": "E",
+        "text": "East recorded more bikes than any other store.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "East has the largest value in the table (79).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "table",
+      "statement",
+      "family:da_statement"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Bike sales by store",
+        "headers": [
+          "Store",
+          "Bikes sold"
+        ],
+        "rows": [
+          [
+            "North",
+            "37"
+          ],
+          [
+            "South",
+            "47"
+          ],
+          [
+            "East",
+            "79"
+          ],
+          [
+            "West",
+            "21"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "statement"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0029",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows centimeters for 4 plants split into year 1 and year 2 (345 in all). What is the combined total for B?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "77",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "47",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "15",
+        "rationale": "Add the two columns; don't subtract."
+      },
+      {
+        "id": "D",
+        "text": "46",
+        "rationale": "That is only the year 2 value."
+      },
+      {
+        "id": "E",
+        "text": "31",
+        "rationale": "That is only the year 1 value."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "31 + 46 = 77.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "data",
+      "table",
+      "two-series",
+      "family:da_two_series"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Plant heights by year 1 and year 2",
+        "headers": [
+          "Plant",
+          "Year 1",
+          "Year 2"
+        ],
+        "rows": [
+          [
+            "A",
+            "19",
+            "77"
+          ],
+          [
+            "B",
+            "31",
+            "46"
+          ],
+          [
+            "C",
+            "37",
+            "73"
+          ],
+          [
+            "D",
+            "36",
+            "26"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=77"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0030",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of tickets for 4 days in 2022 and 2023 (a total of 209 in 2022 and 179 in 2023). Which day had the greatest increase in tickets from 2022 to 2023?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Thu",
+        "rationale": "Thu changed by −11, which is not the greatest increase."
+      },
+      {
+        "id": "B",
+        "text": "Tue",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Wed",
+        "rationale": "Wed changed by −20, which is not the greatest increase."
+      },
+      {
+        "id": "D",
+        "text": "Mon",
+        "rationale": "Mon changed by −17, which is not the greatest increase."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Compute 2023 − 2022 for each row; Tue increased by 18, the most.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "data",
+      "table",
+      "compare",
+      "family:da_two_year"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Daily ticket sales, 2022 and 2023",
+        "headers": [
+          "Day",
+          "2022",
+          "2023"
+        ],
+        "rows": [
+          [
+            "Mon",
+            "49",
+            "32"
+          ],
+          [
+            "Tue",
+            "80",
+            "98"
+          ],
+          [
+            "Wed",
+            "52",
+            "32"
+          ],
+          [
+            "Thu",
+            "28",
+            "17"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Tue"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0031",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "graphs",
+    "prompt": "The table shows a constant rate. What is the rate, in gallons per minute?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/5",
+        "rationale": "Divide the second column by the first, not the reverse."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "That is a value from the table, not the rate."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "E",
+        "text": "5",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Divide any row: 10 ÷ 2 = 5 gallons per minute.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "data",
+      "table",
+      "rate",
+      "family:da_rate_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Recorded values",
+        "headers": [
+          "Minutes",
+          "Gallons pumped"
+        ],
+        "rows": [
+          [
+            "2",
+            "10"
+          ],
+          [
+            "4",
+            "20"
+          ],
+          [
+            "5",
+            "25"
+          ],
+          [
+            "6",
+            "30"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "r=5,val=5"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0032",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "graphs",
+    "prompt": "The table shows a constant rate. What is the rate, in gallons per minute?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "14",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "28",
+        "rationale": "Recheck the division."
+      },
+      {
+        "id": "C",
+        "text": "1/14",
+        "rationale": "Divide the second column by the first, not the reverse."
+      },
+      {
+        "id": "D",
+        "text": "56",
+        "rationale": "Divide by the change in the first column too."
+      },
+      {
+        "id": "E",
+        "text": "13",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Divide any row: 14 ÷ 1 = 14 gallons per minute.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "data",
+      "table",
+      "rate",
+      "family:da_rate_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Recorded values",
+        "headers": [
+          "Minutes",
+          "Gallons pumped"
+        ],
+        "rows": [
+          [
+            "1",
+            "14"
+          ],
+          [
+            "5",
+            "70"
+          ],
+          [
+            "7",
+            "98"
+          ],
+          [
+            "9",
+            "126"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "r=14,val=14"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0033",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows tickets for 4 days, but the value for Tue is missing. If the total for all 4 is 124, what is the missing value?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "25",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "99",
+        "rationale": "That is the sum of the other rows, not the missing one."
+      },
+      {
+        "id": "C",
+        "text": "124",
+        "rationale": "That is the total, not the missing value."
+      },
+      {
+        "id": "D",
+        "text": "52",
+        "rationale": "Subtract every known row from the total."
+      },
+      {
+        "id": "E",
+        "text": "31",
+        "rationale": "That is the mean, not necessarily the missing value."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "124 − (27 + 41 + 31) = 25.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "data",
+      "table",
+      "family:da_mean_from_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Daily ticket sales",
+        "headers": [
+          "Day",
+          "Tickets sold"
+        ],
+        "rows": [
+          [
+            "Mon",
+            "27"
+          ],
+          [
+            "Tue",
+            "?"
+          ],
+          [
+            "Wed",
+            "41"
+          ],
+          [
+            "Thu",
+            "31"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "missing=25"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0034",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "graphs",
+    "prompt": "The table shows a constant rate. What is the rate, in miles per hour?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "1/7",
+        "rationale": "Divide the second column by the first, not the reverse."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "21",
+        "rationale": "That is a value from the table, not the rate."
+      },
+      {
+        "id": "E",
+        "text": "14",
+        "rationale": "Divide by the change in the first column too."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Divide any row: 21 ÷ 3 = 7 miles per hour.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "data",
+      "table",
+      "rate",
+      "family:da_rate_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Recorded values",
+        "headers": [
+          "Time (hours)",
+          "Distance (miles)"
+        ],
+        "rows": [
+          [
+            "3",
+            "21"
+          ],
+          [
+            "5",
+            "35"
+          ],
+          [
+            "6",
+            "42"
+          ],
+          [
+            "9",
+            "63"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "r=7,val=7"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0035",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "graphs",
+    "prompt": "The table shows a constant rate. What is the rate, in miles per hour?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "Recheck the division."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "That is a value from the table, not the rate."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "1/2",
+        "rationale": "Divide the second column by the first, not the reverse."
+      },
+      {
+        "id": "E",
+        "text": "3",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Divide any row: 10 ÷ 5 = 2 miles per hour.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "data",
+      "table",
+      "rate",
+      "family:da_rate_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Recorded values",
+        "headers": [
+          "Time (hours)",
+          "Distance (miles)"
+        ],
+        "rows": [
+          [
+            "5",
+            "10"
+          ],
+          [
+            "6",
+            "12"
+          ],
+          [
+            "7",
+            "14"
+          ],
+          [
+            "9",
+            "18"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "r=2,val=2"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0036",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows tickets for 4 days, but the value for Mon is missing. If the total for all 4 is 190, what is the missing value?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "47",
+        "rationale": "That is the mean, not necessarily the missing value."
+      },
+      {
+        "id": "B",
+        "text": "22",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "168",
+        "rationale": "That is the sum of the other rows, not the missing one."
+      },
+      {
+        "id": "D",
+        "text": "71",
+        "rationale": "Subtract every known row from the total."
+      },
+      {
+        "id": "E",
+        "text": "190",
+        "rationale": "That is the total, not the missing value."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "190 − (59 + 60 + 49) = 22.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "data",
+      "table",
+      "family:da_mean_from_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Daily ticket sales",
+        "headers": [
+          "Day",
+          "Tickets sold"
+        ],
+        "rows": [
+          [
+            "Mon",
+            "?"
+          ],
+          [
+            "Tue",
+            "59"
+          ],
+          [
+            "Wed",
+            "60"
+          ],
+          [
+            "Thu",
+            "49"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "missing=22"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0037",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows points for 4 teams, but the value for Lynx is missing. If the total for all 4 is 127, what is the missing value?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "58",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "36",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "14",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "31",
+        "rationale": "That is the mean, not necessarily the missing value."
+      },
+      {
+        "id": "E",
+        "text": "25",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "127 − (36 + 13 + 20) = 58.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "data",
+      "table",
+      "family:da_mean_from_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Points scored",
+        "headers": [
+          "Team",
+          "Points scored"
+        ],
+        "rows": [
+          [
+            "Hawks",
+            "36"
+          ],
+          [
+            "Bears",
+            "13"
+          ],
+          [
+            "Otters",
+            "20"
+          ],
+          [
+            "Lynx",
+            "?"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "missing=58"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0038",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table groups 33 items by price (dollars). How many items have a price of at least 40?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "Include all higher intervals too."
+      },
+      {
+        "id": "B",
+        "text": "14",
+        "rationale": "That counts the intervals below the cutoff."
+      },
+      {
+        "id": "C",
+        "text": "26",
+        "rationale": "That excludes only one interval."
+      },
+      {
+        "id": "D",
+        "text": "19",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "29",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Add the frequencies of the intervals from 40–49 upward: 7 + 8 + 4 = 19.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "data",
+      "table",
+      "histogram",
+      "family:da_interval_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Price (dollars)",
+          "Number of items"
+        ],
+        "rows": [
+          [
+            "20–29",
+            "7"
+          ],
+          [
+            "30–39",
+            "7"
+          ],
+          [
+            "40–49",
+            "7"
+          ],
+          [
+            "50–59",
+            "8"
+          ],
+          [
+            "60–69",
+            "4"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=19"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0039",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows millimeters of rain for 4 months split into online and in store (316 in all). What is the combined total for Mar?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "11",
+        "rationale": "That is only the in store value."
+      },
+      {
+        "id": "B",
+        "text": "43",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "33",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "21",
+        "rationale": "Add the two columns; don't subtract."
+      },
+      {
+        "id": "E",
+        "text": "32",
+        "rationale": "That is only the online value."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "32 + 11 = 43.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "data",
+      "table",
+      "two-series",
+      "family:da_two_series"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Monthly rainfall by online and in store",
+        "headers": [
+          "Month",
+          "Online",
+          "In store"
+        ],
+        "rows": [
+          [
+            "Jan",
+            "48",
+            "19"
+          ],
+          [
+            "Feb",
+            "60",
+            "46"
+          ],
+          [
+            "Mar",
+            "32",
+            "11"
+          ],
+          [
+            "Apr",
+            "40",
+            "60"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=43"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0040",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table groups 40 students by score. How many students have a score of at least 50?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "14",
+        "rationale": "The interval 40–49 is below the cutoff."
+      },
+      {
+        "id": "B",
+        "text": "35",
+        "rationale": "That counts the intervals below the cutoff."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "E",
+        "text": "5",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Add the frequencies of the intervals from 50–59 upward: 5 = 5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "data",
+      "table",
+      "histogram",
+      "family:da_interval_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Score",
+          "Number of students"
+        ],
+        "rows": [
+          [
+            "10–19",
+            "12"
+          ],
+          [
+            "20–29",
+            "3"
+          ],
+          [
+            "30–39",
+            "11"
+          ],
+          [
+            "40–49",
+            "9"
+          ],
+          [
+            "50–59",
+            "5"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=5"
+  },
+  {
+    "question_id": "act-math-data-analysis-easy-b0041",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -314,7 +3274,7 @@
     "answer_verification": "r=6,val=6"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0005",
+    "question_id": "act-math-data-analysis-easy-b0042",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -397,7 +3357,7 @@
     "answer_verification": "val=27"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0006",
+    "question_id": "act-math-data-analysis-easy-b0043",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -475,7 +3435,7 @@
     "answer_verification": "val=63"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0007",
+    "question_id": "act-math-data-analysis-easy-b0044",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -553,7 +3513,7 @@
     "answer_verification": "missing=17"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0008",
+    "question_id": "act-math-data-analysis-easy-b0045",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -636,7 +3596,7 @@
     "answer_verification": "val=9"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0009",
+    "question_id": "act-math-data-analysis-easy-b0046",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -715,7 +3675,7 @@
     "answer_verification": "Hawks"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0010",
+    "question_id": "act-math-data-analysis-easy-b0047",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -794,7 +3754,7 @@
     "answer_verification": "r=11,val=11"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0011",
+    "question_id": "act-math-data-analysis-easy-b0048",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -873,7 +3833,7 @@
     "answer_verification": "statement"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0012",
+    "question_id": "act-math-data-analysis-easy-b0049",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -952,7 +3912,7 @@
     "answer_verification": "statement"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0013",
+    "question_id": "act-math-data-analysis-easy-b0050",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1030,7 +3990,7 @@
     "answer_verification": "val=141"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0014",
+    "question_id": "act-math-data-analysis-easy-b0051",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1114,7 +4074,7 @@
     "answer_verification": "val=67"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0015",
+    "question_id": "act-math-data-analysis-easy-b0052",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1198,7 +4158,7 @@
     "answer_verification": "val=57"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0016",
+    "question_id": "act-math-data-analysis-easy-b0053",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1276,7 +4236,7 @@
     "answer_verification": "missing=22"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0017",
+    "question_id": "act-math-data-analysis-easy-b0054",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1355,7 +4315,7 @@
     "answer_verification": "South"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0018",
+    "question_id": "act-math-data-analysis-easy-b0055",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1439,7 +4399,7 @@
     "answer_verification": "val=114"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0019",
+    "question_id": "act-math-data-analysis-easy-b0056",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1518,7 +4478,7 @@
     "answer_verification": "Thu"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0020",
+    "question_id": "act-math-data-analysis-easy-b0057",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1597,7 +4557,7 @@
     "answer_verification": "r=9,val=9"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0021",
+    "question_id": "act-math-data-analysis-easy-b0058",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1675,7 +4635,7 @@
     "answer_verification": "val=29"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0022",
+    "question_id": "act-math-data-analysis-easy-b0059",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1754,7 +4714,7 @@
     "answer_verification": "r=2,val=2"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0023",
+    "question_id": "act-math-data-analysis-easy-b0060",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1838,7 +4798,7 @@
     "answer_verification": "val=77"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0024",
+    "question_id": "act-math-data-analysis-easy-b0061",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1917,7 +4877,7 @@
     "answer_verification": "statement"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0025",
+    "question_id": "act-math-data-analysis-easy-b0062",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1996,7 +4956,7 @@
     "answer_verification": "Feb"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0026",
+    "question_id": "act-math-data-analysis-easy-b0063",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2075,7 +5035,7 @@
     "answer_verification": "r=4,val=4"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0027",
+    "question_id": "act-math-data-analysis-easy-b0064",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2154,7 +5114,7 @@
     "answer_verification": "East"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0028",
+    "question_id": "act-math-data-analysis-easy-b0065",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2238,7 +5198,7 @@
     "answer_verification": "val=64"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0029",
+    "question_id": "act-math-data-analysis-easy-b0066",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2317,7 +5277,7 @@
     "answer_verification": "statement"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0030",
+    "question_id": "act-math-data-analysis-easy-b0067",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2396,7 +5356,7 @@
     "answer_verification": "r=11,val=11"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0031",
+    "question_id": "act-math-data-analysis-easy-b0068",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2475,7 +5435,7 @@
     "answer_verification": "South"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0032",
+    "question_id": "act-math-data-analysis-easy-b0069",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2554,7 +5514,7 @@
     "answer_verification": "statement"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0033",
+    "question_id": "act-math-data-analysis-easy-b0070",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2633,7 +5593,7 @@
     "answer_verification": "r=5,val=5"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0034",
+    "question_id": "act-math-data-analysis-easy-b0071",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2717,7 +5677,7 @@
     "answer_verification": "val=73"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0035",
+    "question_id": "act-math-data-analysis-easy-b0072",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2795,7 +5755,7 @@
     "answer_verification": "val=32"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0036",
+    "question_id": "act-math-data-analysis-easy-b0073",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2873,7 +5833,7 @@
     "answer_verification": "missing=39"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0037",
+    "question_id": "act-math-data-analysis-easy-b0074",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2957,7 +5917,7 @@
     "answer_verification": "val=86"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0038",
+    "question_id": "act-math-data-analysis-easy-b0075",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3040,7 +6000,7 @@
     "answer_verification": "val=27"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0039",
+    "question_id": "act-math-data-analysis-easy-b0076",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3123,7 +6083,7 @@
     "answer_verification": "val=5"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0040",
+    "question_id": "act-math-data-analysis-easy-b0077",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3201,7 +6161,7 @@
     "answer_verification": "val=148"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0041",
+    "question_id": "act-math-data-analysis-easy-b0078",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3279,7 +6239,7 @@
     "answer_verification": "missing=22"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0042",
+    "question_id": "act-math-data-analysis-easy-b0079",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3362,7 +6322,7 @@
     "answer_verification": "val=23"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0043",
+    "question_id": "act-math-data-analysis-easy-b0080",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3441,7 +6401,7 @@
     "answer_verification": "r=10,val=10"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0044",
+    "question_id": "act-math-data-analysis-easy-b0081",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3520,7 +6480,7 @@
     "answer_verification": "A"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0045",
+    "question_id": "act-math-data-analysis-easy-b0082",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3604,7 +6564,7 @@
     "answer_verification": "val=114"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0046",
+    "question_id": "act-math-data-analysis-easy-b0083",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3688,7 +6648,7 @@
     "answer_verification": "val=112"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0047",
+    "question_id": "act-math-data-analysis-easy-b0084",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3771,7 +6731,7 @@
     "answer_verification": "val=4"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0048",
+    "question_id": "act-math-data-analysis-easy-b0085",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3849,7 +6809,7 @@
     "answer_verification": "val=49"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0049",
+    "question_id": "act-math-data-analysis-easy-b0086",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3933,7 +6893,7 @@
     "answer_verification": "val=56"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0050",
+    "question_id": "act-math-data-analysis-easy-b0087",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4012,7 +6972,7 @@
     "answer_verification": "statement"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0051",
+    "question_id": "act-math-data-analysis-easy-b0088",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4096,7 +7056,7 @@
     "answer_verification": "val=137"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0052",
+    "question_id": "act-math-data-analysis-easy-b0089",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4179,7 +7139,7 @@
     "answer_verification": "val=9"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0053",
+    "question_id": "act-math-data-analysis-easy-b0090",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4258,7 +7218,7 @@
     "answer_verification": "West"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0054",
+    "question_id": "act-math-data-analysis-easy-b0091",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4336,7 +7296,7 @@
     "answer_verification": "val=30"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0055",
+    "question_id": "act-math-data-analysis-easy-b0092",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4414,7 +7374,7 @@
     "answer_verification": "val=57"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0056",
+    "question_id": "act-math-data-analysis-easy-b0093",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4493,7 +7453,7 @@
     "answer_verification": "statement"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0057",
+    "question_id": "act-math-data-analysis-easy-b0094",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4572,7 +7532,7 @@
     "answer_verification": "statement"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0058",
+    "question_id": "act-math-data-analysis-easy-b0095",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4655,7 +7615,7 @@
     "answer_verification": "val=7"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0059",
+    "question_id": "act-math-data-analysis-easy-b0096",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4739,7 +7699,7 @@
     "answer_verification": "val=91"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0060",
+    "question_id": "act-math-data-analysis-easy-b0097",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4817,7 +7777,7 @@
     "answer_verification": "val=23"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0061",
+    "question_id": "act-math-data-analysis-easy-b0098",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4896,7 +7856,7 @@
     "answer_verification": "r=12,val=12"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0062",
+    "question_id": "act-math-data-analysis-easy-b0099",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4974,7 +7934,7 @@
     "answer_verification": "missing=29"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0063",
+    "question_id": "act-math-data-analysis-easy-b0100",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5058,7 +8018,7 @@
     "answer_verification": "val=78"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0064",
+    "question_id": "act-math-data-analysis-easy-b0101",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5137,7 +8097,7 @@
     "answer_verification": "r=7,val=7"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0065",
+    "question_id": "act-math-data-analysis-easy-b0102",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5220,7 +8180,7 @@
     "answer_verification": "val=12"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0066",
+    "question_id": "act-math-data-analysis-easy-b0103",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5303,7 +8263,7 @@
     "answer_verification": "val=41"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0067",
+    "question_id": "act-math-data-analysis-easy-b0104",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5382,7 +8342,7 @@
     "answer_verification": "Mar"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0068",
+    "question_id": "act-math-data-analysis-easy-b0105",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5461,7 +8421,7 @@
     "answer_verification": "r=11,val=11"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0069",
+    "question_id": "act-math-data-analysis-easy-b0106",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5544,7 +8504,7 @@
     "answer_verification": "val=8"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0070",
+    "question_id": "act-math-data-analysis-easy-b0107",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5628,7 +8588,7 @@
     "answer_verification": "val=153"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0071",
+    "question_id": "act-math-data-analysis-easy-b0108",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5707,7 +8667,7 @@
     "answer_verification": "Jan"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0072",
+    "question_id": "act-math-data-analysis-easy-b0109",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5785,7 +8745,7 @@
     "answer_verification": "val=41"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0073",
+    "question_id": "act-math-data-analysis-easy-b0110",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5864,7 +8824,7 @@
     "answer_verification": "statement"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0074",
+    "question_id": "act-math-data-analysis-easy-b0111",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5948,7 +8908,7 @@
     "answer_verification": "val=134"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0075",
+    "question_id": "act-math-data-analysis-easy-b0112",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6026,7 +8986,7 @@
     "answer_verification": "val=99"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0076",
+    "question_id": "act-math-data-analysis-easy-b0113",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6109,7 +9069,7 @@
     "answer_verification": "val=37"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0077",
+    "question_id": "act-math-data-analysis-easy-b0114",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6187,7 +9147,7 @@
     "answer_verification": "val=51"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0078",
+    "question_id": "act-math-data-analysis-easy-b0115",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6265,7 +9225,7 @@
     "answer_verification": "val=59"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0079",
+    "question_id": "act-math-data-analysis-easy-b0116",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6344,7 +9304,7 @@
     "answer_verification": "statement"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0080",
+    "question_id": "act-math-data-analysis-easy-b0117",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6423,7 +9383,7 @@
     "answer_verification": "statement"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0081",
+    "question_id": "act-math-data-analysis-easy-b0118",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6501,7 +9461,7 @@
     "answer_verification": "missing=19"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0082",
+    "question_id": "act-math-data-analysis-easy-b0119",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6580,7 +9540,7 @@
     "answer_verification": "r=7,val=7"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0083",
+    "question_id": "act-math-data-analysis-easy-b0120",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6664,7 +9624,7 @@
     "answer_verification": "val=144"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0084",
+    "question_id": "act-math-data-analysis-easy-b0121",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6742,7 +9702,7 @@
     "answer_verification": "val=100"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0085",
+    "question_id": "act-math-data-analysis-easy-b0122",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6821,7 +9781,7 @@
     "answer_verification": "statement"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0086",
+    "question_id": "act-math-data-analysis-easy-b0123",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6900,7 +9860,7 @@
     "answer_verification": "r=12,val=12"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0087",
+    "question_id": "act-math-data-analysis-easy-b0124",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6978,7 +9938,7 @@
     "answer_verification": "missing=14"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0088",
+    "question_id": "act-math-data-analysis-easy-b0125",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7057,7 +10017,7 @@
     "answer_verification": "West"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0089",
+    "question_id": "act-math-data-analysis-easy-b0126",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7140,7 +10100,7 @@
     "answer_verification": "val=11"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0090",
+    "question_id": "act-math-data-analysis-easy-b0127",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7224,7 +10184,7 @@
     "answer_verification": "val=92"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0091",
+    "question_id": "act-math-data-analysis-easy-b0128",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7303,7 +10263,7 @@
     "answer_verification": "r=10,val=10"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0092",
+    "question_id": "act-math-data-analysis-easy-b0129",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7382,7 +10342,7 @@
     "answer_verification": "statement"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0093",
+    "question_id": "act-math-data-analysis-easy-b0130",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7460,7 +10420,7 @@
     "answer_verification": "missing=53"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0094",
+    "question_id": "act-math-data-analysis-easy-b0131",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7544,7 +10504,7 @@
     "answer_verification": "val=151"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0095",
+    "question_id": "act-math-data-analysis-easy-b0132",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7622,7 +10582,7 @@
     "answer_verification": "val=56"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0096",
+    "question_id": "act-math-data-analysis-easy-b0133",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7701,7 +10661,7 @@
     "answer_verification": "r=12,val=12"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0097",
+    "question_id": "act-math-data-analysis-easy-b0134",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7779,7 +10739,7 @@
     "answer_verification": "missing=37"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0098",
+    "question_id": "act-math-data-analysis-easy-b0135",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7857,7 +10817,7 @@
     "answer_verification": "missing=54"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0099",
+    "question_id": "act-math-data-analysis-easy-b0136",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -7936,7 +10896,7 @@
     "answer_verification": "statement"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0100",
+    "question_id": "act-math-data-analysis-easy-b0137",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -8015,7 +10975,7 @@
     "answer_verification": "r=5,val=5"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0101",
+    "question_id": "act-math-data-analysis-easy-b0138",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -8093,7 +11053,7 @@
     "answer_verification": "val=35"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0102",
+    "question_id": "act-math-data-analysis-easy-b0139",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -8172,7 +11132,7 @@
     "answer_verification": "Bears"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0103",
+    "question_id": "act-math-data-analysis-easy-b0140",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -8256,7 +11216,7 @@
     "answer_verification": "val=59"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0104",
+    "question_id": "act-math-data-analysis-easy-b0141",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -8334,7 +11294,7 @@
     "answer_verification": "val=59"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0105",
+    "question_id": "act-math-data-analysis-easy-b0142",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -8413,7 +11373,7 @@
     "answer_verification": "r=5,val=5"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0106",
+    "question_id": "act-math-data-analysis-easy-b0143",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -8492,7 +11452,7 @@
     "answer_verification": "statement"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0107",
+    "question_id": "act-math-data-analysis-easy-b0144",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -8571,7 +11531,7 @@
     "answer_verification": "r=6,val=6"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0108",
+    "question_id": "act-math-data-analysis-easy-b0145",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -8654,7 +11614,7 @@
     "answer_verification": "val=20"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0109",
+    "question_id": "act-math-data-analysis-easy-b0146",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -8733,7 +11693,7 @@
     "answer_verification": "Jan"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0110",
+    "question_id": "act-math-data-analysis-easy-b0147",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -8812,7 +11772,7 @@
     "answer_verification": "r=13,val=13"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0111",
+    "question_id": "act-math-data-analysis-easy-b0148",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -8895,7 +11855,7 @@
     "answer_verification": "val=23"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0112",
+    "question_id": "act-math-data-analysis-easy-b0149",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -8973,7 +11933,7 @@
     "answer_verification": "missing=12"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0113",
+    "question_id": "act-math-data-analysis-easy-b0150",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -9057,7 +12017,7 @@
     "answer_verification": "val=78"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0114",
+    "question_id": "act-math-data-analysis-easy-b0151",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -9136,7 +12096,7 @@
     "answer_verification": "r=7,val=7"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0115",
+    "question_id": "act-math-data-analysis-easy-b0152",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -9215,7 +12175,7 @@
     "answer_verification": "Feb"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0116",
+    "question_id": "act-math-data-analysis-easy-b0153",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -9299,7 +12259,7 @@
     "answer_verification": "val=83"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0117",
+    "question_id": "act-math-data-analysis-easy-b0154",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -9383,7 +12343,7 @@
     "answer_verification": "val=79"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0118",
+    "question_id": "act-math-data-analysis-easy-b0155",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -9461,7 +12421,7 @@
     "answer_verification": "missing=54"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0119",
+    "question_id": "act-math-data-analysis-easy-b0156",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -9539,7 +12499,7 @@
     "answer_verification": "val=51"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0120",
+    "question_id": "act-math-data-analysis-easy-b0157",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -9623,7 +12583,7 @@
     "answer_verification": "val=41"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0121",
+    "question_id": "act-math-data-analysis-easy-b0158",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -9701,7 +12661,7 @@
     "answer_verification": "missing=19"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0122",
+    "question_id": "act-math-data-analysis-easy-b0159",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -9780,7 +12740,7 @@
     "answer_verification": "r=3,val=3"
   },
   {
-    "question_id": "act-math-data-analysis-easy-b0123",
+    "question_id": "act-math-data-analysis-easy-b0160",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -9852,2961 +12812,6 @@
           [
             "D",
             "88"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "statement"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0124",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of bikes for 4 stores in 2022 and 2023 (a total of 196 in 2022 and 239 in 2023). Which store had the greatest increase in bikes from 2022 to 2023?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "West",
-        "rationale": "West changed by 18, which is not the greatest increase."
-      },
-      {
-        "id": "B",
-        "text": "East",
-        "rationale": "East changed by −16, which is not the greatest increase."
-      },
-      {
-        "id": "C",
-        "text": "South",
-        "rationale": "South changed by 16, which is not the greatest increase."
-      },
-      {
-        "id": "D",
-        "text": "North",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Compute 2023 − 2022 for each row; North increased by 25, the most.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "data",
-      "table",
-      "compare",
-      "family:da_two_year"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Bike sales by store, 2022 and 2023",
-        "headers": [
-          "Store",
-          "2022",
-          "2023"
-        ],
-        "rows": [
-          [
-            "North",
-            "45",
-            "70"
-          ],
-          [
-            "South",
-            "21",
-            "37"
-          ],
-          [
-            "East",
-            "58",
-            "42"
-          ],
-          [
-            "West",
-            "72",
-            "90"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "North"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0125",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table groups 30 students by score. How many students have a score of at least 55?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "That counts the intervals below the cutoff."
-      },
-      {
-        "id": "B",
-        "text": "18",
-        "rationale": "That excludes only one interval."
-      },
-      {
-        "id": "C",
-        "text": "12",
-        "rationale": "Include all higher intervals too."
-      },
-      {
-        "id": "D",
-        "text": "30",
-        "rationale": "The interval 50–54 is below the cutoff."
-      },
-      {
-        "id": "E",
-        "text": "26",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "Add the frequencies of the intervals from 55–59 upward: 12 + 4 + 4 + 6 = 26.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "data",
-      "table",
-      "histogram",
-      "family:da_interval_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Score",
-          "Number of students"
-        ],
-        "rows": [
-          [
-            "50–54",
-            "4"
-          ],
-          [
-            "55–59",
-            "12"
-          ],
-          [
-            "60–64",
-            "4"
-          ],
-          [
-            "65–69",
-            "4"
-          ],
-          [
-            "70–74",
-            "6"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=26"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0126",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "graphs",
-    "prompt": "The table shows a constant rate. What is the rate, in miles per hour?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "That is a value from the table, not the rate."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "1/2",
-        "rationale": "Divide the second column by the first, not the reverse."
-      },
-      {
-        "id": "E",
-        "text": "4",
-        "rationale": "Recheck the division."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Divide any row: 6 ÷ 3 = 2 miles per hour.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "data",
-      "table",
-      "rate",
-      "family:da_rate_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Recorded values",
-        "headers": [
-          "Time (hours)",
-          "Distance (miles)"
-        ],
-        "rows": [
-          [
-            "3",
-            "6"
-          ],
-          [
-            "4",
-            "8"
-          ],
-          [
-            "5",
-            "10"
-          ],
-          [
-            "8",
-            "16"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "r=2,val=2"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0127",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of points for 4 teams in 2021 and 2022 (a total of 147 in 2021 and 136 in 2022). Which team had the greatest increase in points from 2021 to 2022?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Bears",
-        "rationale": "Bears changed by −19, which is not the greatest increase."
-      },
-      {
-        "id": "B",
-        "text": "Lynx",
-        "rationale": "Lynx changed by 0, which is not the greatest increase."
-      },
-      {
-        "id": "C",
-        "text": "Otters",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Hawks",
-        "rationale": "Hawks changed by −7, which is not the greatest increase."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Compute 2022 − 2021 for each row; Otters increased by 15, the most.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "data",
-      "table",
-      "compare",
-      "family:da_two_year"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Points scored, 2021 and 2022",
-        "headers": [
-          "Team",
-          "2021",
-          "2022"
-        ],
-        "rows": [
-          [
-            "Hawks",
-            "29",
-            "22"
-          ],
-          [
-            "Bears",
-            "28",
-            "9"
-          ],
-          [
-            "Otters",
-            "31",
-            "46"
-          ],
-          [
-            "Lynx",
-            "59",
-            "59"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Otters"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0128",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows centimeters for 4 plants, but the value for B is missing. If the total for all 4 is 100, what is the missing value?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "25",
-        "rationale": "That is the mean, not necessarily the missing value."
-      },
-      {
-        "id": "B",
-        "text": "18",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "23",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "20",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "E",
-        "text": "26",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "100 − (31 + 25 + 18) = 26.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "data",
-      "table",
-      "family:da_mean_from_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Plant heights",
-        "headers": [
-          "Plant",
-          "Height (cm)"
-        ],
-        "rows": [
-          [
-            "A",
-            "31"
-          ],
-          [
-            "B",
-            "?"
-          ],
-          [
-            "C",
-            "25"
-          ],
-          [
-            "D",
-            "18"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "missing=26"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0129",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table groups 37 members by age. How many members have a age of at least 30?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "17",
-        "rationale": "That counts the intervals below the cutoff."
-      },
-      {
-        "id": "B",
-        "text": "31",
-        "rationale": "That excludes only one interval."
-      },
-      {
-        "id": "C",
-        "text": "20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "Include all higher intervals too."
-      },
-      {
-        "id": "E",
-        "text": "27",
-        "rationale": "The interval 25–29 is below the cutoff."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Add the frequencies of the intervals from 30–34 upward: 6 + 5 + 9 = 20.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "data",
-      "table",
-      "histogram",
-      "family:da_interval_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Age",
-          "Number of members"
-        ],
-        "rows": [
-          [
-            "20–24",
-            "10"
-          ],
-          [
-            "25–29",
-            "7"
-          ],
-          [
-            "30–34",
-            "6"
-          ],
-          [
-            "35–39",
-            "5"
-          ],
-          [
-            "40–44",
-            "9"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=20"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0130",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "graphs",
-    "prompt": "The table shows a constant rate. What is the rate, in gallons per minute?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "1/10",
-        "rationale": "Divide the second column by the first, not the reverse."
-      },
-      {
-        "id": "C",
-        "text": "20",
-        "rationale": "Divide by the change in the first column too."
-      },
-      {
-        "id": "D",
-        "text": "10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "8",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Divide any row: 10 ÷ 1 = 10 gallons per minute.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "data",
-      "table",
-      "rate",
-      "family:da_rate_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Recorded values",
-        "headers": [
-          "Minutes",
-          "Gallons pumped"
-        ],
-        "rows": [
-          [
-            "1",
-            "10"
-          ],
-          [
-            "3",
-            "30"
-          ],
-          [
-            "5",
-            "50"
-          ],
-          [
-            "7",
-            "70"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "r=10,val=10"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0131",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows tickets for 4 days split into girls and boys (417 in all). What is the combined total for Wed?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "24",
-        "rationale": "That is only the boys value."
-      },
-      {
-        "id": "B",
-        "text": "104",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "56",
-        "rationale": "Add the two columns; don't subtract."
-      },
-      {
-        "id": "D",
-        "text": "114",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "E",
-        "text": "80",
-        "rationale": "That is only the girls value."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "80 + 24 = 104.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "data",
-      "table",
-      "two-series",
-      "family:da_two_series"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Daily ticket sales by girls and boys",
-        "headers": [
-          "Day",
-          "Girls",
-          "Boys"
-        ],
-        "rows": [
-          [
-            "Mon",
-            "20",
-            "71"
-          ],
-          [
-            "Tue",
-            "78",
-            "76"
-          ],
-          [
-            "Wed",
-            "80",
-            "24"
-          ],
-          [
-            "Thu",
-            "19",
-            "49"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=104"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0132",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of millimeters of rain recorded for 4 months, 185 in all. Which of the following statements is supported by the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Mar recorded more millimeters of rain than any other month.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Apr recorded the greatest number of millimeters of rain of any month.",
-        "rationale": "Mar has 83, more than Apr."
-      },
-      {
-        "id": "C",
-        "text": "Mar recorded fewer millimeters of rain than Feb recorded.",
-        "rationale": "Mar has 83, far more than Feb's 13."
-      },
-      {
-        "id": "D",
-        "text": "Feb recorded more millimeters of rain than any other month.",
-        "rationale": "Feb has the least value, 13."
-      },
-      {
-        "id": "E",
-        "text": "The total number of millimeters of rain for all 4 months is 190.",
-        "rationale": "The values sum to 185."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Mar has the largest value in the table (83).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "statement",
-      "family:da_statement"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Monthly rainfall",
-        "headers": [
-          "Month",
-          "Rainfall (mm)"
-        ],
-        "rows": [
-          [
-            "Jan",
-            "15"
-          ],
-          [
-            "Feb",
-            "13"
-          ],
-          [
-            "Mar",
-            "83"
-          ],
-          [
-            "Apr",
-            "74"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "statement"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0133",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows centimeters for 4 plants, but the value for D is missing. If the total for all 4 is 127, what is the missing value?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "47",
-        "rationale": "Subtract every known row from the total."
-      },
-      {
-        "id": "B",
-        "text": "98",
-        "rationale": "That is the sum of the other rows, not the missing one."
-      },
-      {
-        "id": "C",
-        "text": "127",
-        "rationale": "That is the total, not the missing value."
-      },
-      {
-        "id": "D",
-        "text": "29",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "31",
-        "rationale": "That is the mean, not necessarily the missing value."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "127 − (57 + 18 + 23) = 29.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "data",
-      "table",
-      "family:da_mean_from_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Plant heights",
-        "headers": [
-          "Plant",
-          "Height (cm)"
-        ],
-        "rows": [
-          [
-            "A",
-            "57"
-          ],
-          [
-            "B",
-            "18"
-          ],
-          [
-            "C",
-            "23"
-          ],
-          [
-            "D",
-            "?"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "missing=29"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0134",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "Based on the table, what is the total number of centimeters for all 4 plants combined?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "114",
-        "rationale": "This omits the smallest value."
-      },
-      {
-        "id": "B",
-        "text": "43",
-        "rationale": "This is only the largest single value."
-      },
-      {
-        "id": "C",
-        "text": "136",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "E",
-        "text": "34",
-        "rationale": "That is the mean, not the total."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Add the values: 43 + 34 + 22 + 37 = 136.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "data",
-      "table",
-      "family:da_read"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Plant heights",
-        "headers": [
-          "Plant",
-          "Height (cm)"
-        ],
-        "rows": [
-          [
-            "A",
-            "43"
-          ],
-          [
-            "B",
-            "34"
-          ],
-          [
-            "C",
-            "22"
-          ],
-          [
-            "D",
-            "37"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=136"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0135",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of bikes for 4 stores in 2022 and 2023 (a total of 212 in 2022 and 220 in 2023). Which store had the greatest increase in bikes from 2022 to 2023?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "South",
-        "rationale": "South changed by −13, which is not the greatest increase."
-      },
-      {
-        "id": "B",
-        "text": "West",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "East",
-        "rationale": "East changed by −12, which is not the greatest increase."
-      },
-      {
-        "id": "D",
-        "text": "North",
-        "rationale": "North changed by 10, which is not the greatest increase."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Compute 2023 − 2022 for each row; West increased by 23, the most.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "data",
-      "table",
-      "compare",
-      "family:da_two_year"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Bike sales by store, 2022 and 2023",
-        "headers": [
-          "Store",
-          "2022",
-          "2023"
-        ],
-        "rows": [
-          [
-            "North",
-            "70",
-            "80"
-          ],
-          [
-            "South",
-            "55",
-            "42"
-          ],
-          [
-            "East",
-            "53",
-            "41"
-          ],
-          [
-            "West",
-            "34",
-            "57"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "West"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0136",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of points recorded for 4 teams, 267 in all. Which of the following statements is supported by the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Bears recorded fewer points than Otters recorded.",
-        "rationale": "Bears has 83, far more than Otters's 57."
-      },
-      {
-        "id": "B",
-        "text": "Bears recorded more points than any other team.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Hawks recorded the greatest number of points of any team.",
-        "rationale": "Bears has 83, more than Hawks."
-      },
-      {
-        "id": "D",
-        "text": "Otters recorded more points than any other team.",
-        "rationale": "Otters has the least value, 57."
-      },
-      {
-        "id": "E",
-        "text": "The total number of points for all 4 teams is 283.",
-        "rationale": "The values sum to 267."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Bears has the largest value in the table (83).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "statement",
-      "family:da_statement"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Points scored",
-        "headers": [
-          "Team",
-          "Points scored"
-        ],
-        "rows": [
-          [
-            "Hawks",
-            "66"
-          ],
-          [
-            "Bears",
-            "83"
-          ],
-          [
-            "Otters",
-            "57"
-          ],
-          [
-            "Lynx",
-            "61"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "statement"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0137",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of bikes recorded for 4 stores, 218 in all. Which of the following statements is supported by the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "East recorded fewer bikes than West recorded.",
-        "rationale": "East has 89, far more than West's 18."
-      },
-      {
-        "id": "B",
-        "text": "The total number of bikes for all 4 stores is 231.",
-        "rationale": "The values sum to 218."
-      },
-      {
-        "id": "C",
-        "text": "South recorded the greatest number of bikes of any store.",
-        "rationale": "East has 89, more than South."
-      },
-      {
-        "id": "D",
-        "text": "East recorded more bikes than any other store.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "West recorded more bikes than any other store.",
-        "rationale": "West has the least value, 18."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "East has the largest value in the table (89).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "statement",
-      "family:da_statement"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Bike sales by store",
-        "headers": [
-          "Store",
-          "Bikes sold"
-        ],
-        "rows": [
-          [
-            "North",
-            "53"
-          ],
-          [
-            "South",
-            "58"
-          ],
-          [
-            "East",
-            "89"
-          ],
-          [
-            "West",
-            "18"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "statement"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0138",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "Based on the table, what is the combined number of millimeters of rain for Mar and Apr?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "50",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "35",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "20",
-        "rationale": "Add the two values; don't subtract."
-      },
-      {
-        "id": "E",
-        "text": "15",
-        "rationale": "That is one row only."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "15 + 35 = 50.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "data",
-      "table",
-      "family:da_read"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Monthly rainfall",
-        "headers": [
-          "Month",
-          "Rainfall (mm)"
-        ],
-        "rows": [
-          [
-            "Jan",
-            "19"
-          ],
-          [
-            "Feb",
-            "55"
-          ],
-          [
-            "Mar",
-            "15"
-          ],
-          [
-            "Apr",
-            "35"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=50"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0139",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of millimeters of rain for 4 months in 2023 and 2024 (a total of 161 in 2023 and 151 in 2024). Which month had the greatest increase in millimeters of rain from 2023 to 2024?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Jan",
-        "rationale": "Jan changed by 5, which is not the greatest increase."
-      },
-      {
-        "id": "B",
-        "text": "Apr",
-        "rationale": "Apr changed by −13, which is not the greatest increase."
-      },
-      {
-        "id": "C",
-        "text": "Mar",
-        "rationale": "Mar changed by −11, which is not the greatest increase."
-      },
-      {
-        "id": "D",
-        "text": "Feb",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Compute 2024 − 2023 for each row; Feb increased by 9, the most.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "data",
-      "table",
-      "compare",
-      "family:da_two_year"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Monthly rainfall, 2023 and 2024",
-        "headers": [
-          "Month",
-          "2023",
-          "2024"
-        ],
-        "rows": [
-          [
-            "Jan",
-            "70",
-            "75"
-          ],
-          [
-            "Feb",
-            "22",
-            "31"
-          ],
-          [
-            "Mar",
-            "31",
-            "20"
-          ],
-          [
-            "Apr",
-            "38",
-            "25"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Feb"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0140",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of bikes recorded for 4 stores, 229 in all. Which of the following statements is supported by the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "South recorded the greatest number of bikes of any store.",
-        "rationale": "West has 83, more than South."
-      },
-      {
-        "id": "B",
-        "text": "East recorded more bikes than any other store.",
-        "rationale": "East has the least value, 13."
-      },
-      {
-        "id": "C",
-        "text": "The total number of bikes for all 4 stores is 234.",
-        "rationale": "The values sum to 229."
-      },
-      {
-        "id": "D",
-        "text": "West recorded fewer bikes than East recorded.",
-        "rationale": "West has 83, far more than East's 13."
-      },
-      {
-        "id": "E",
-        "text": "West recorded more bikes than any other store.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "West has the largest value in the table (83).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "statement",
-      "family:da_statement"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Bike sales by store",
-        "headers": [
-          "Store",
-          "Bikes sold"
-        ],
-        "rows": [
-          [
-            "North",
-            "55"
-          ],
-          [
-            "South",
-            "78"
-          ],
-          [
-            "East",
-            "13"
-          ],
-          [
-            "West",
-            "83"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "statement"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0141",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of bikes recorded for 4 stores, 85 in all. Which of the following statements is supported by the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The total number of bikes for all 4 stores is 99.",
-        "rationale": "The values sum to 85."
-      },
-      {
-        "id": "B",
-        "text": "East recorded more bikes than any other store.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "East recorded fewer bikes than West recorded.",
-        "rationale": "East has 26, far more than West's 18."
-      },
-      {
-        "id": "D",
-        "text": "West recorded more bikes than any other store.",
-        "rationale": "West has the least value, 18."
-      },
-      {
-        "id": "E",
-        "text": "North recorded the greatest number of bikes of any store.",
-        "rationale": "East has 26, more than North."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "East has the largest value in the table (26).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "statement",
-      "family:da_statement"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Bike sales by store",
-        "headers": [
-          "Store",
-          "Bikes sold"
-        ],
-        "rows": [
-          [
-            "North",
-            "22"
-          ],
-          [
-            "South",
-            "19"
-          ],
-          [
-            "East",
-            "26"
-          ],
-          [
-            "West",
-            "18"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "statement"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0142",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of points recorded for 4 teams, 176 in all. Which of the following statements is supported by the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Hawks recorded more points than any other team.",
-        "rationale": "Hawks has the least value, 19."
-      },
-      {
-        "id": "B",
-        "text": "Lynx recorded the greatest number of points of any team.",
-        "rationale": "Otters has 65, more than Lynx."
-      },
-      {
-        "id": "C",
-        "text": "Otters recorded fewer points than Hawks recorded.",
-        "rationale": "Otters has 65, far more than Hawks's 19."
-      },
-      {
-        "id": "D",
-        "text": "The total number of points for all 4 teams is 185.",
-        "rationale": "The values sum to 176."
-      },
-      {
-        "id": "E",
-        "text": "Otters recorded more points than any other team.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "Otters has the largest value in the table (65).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "statement",
-      "family:da_statement"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Points scored",
-        "headers": [
-          "Team",
-          "Points scored"
-        ],
-        "rows": [
-          [
-            "Hawks",
-            "19"
-          ],
-          [
-            "Bears",
-            "32"
-          ],
-          [
-            "Otters",
-            "65"
-          ],
-          [
-            "Lynx",
-            "60"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "statement"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0143",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "graphs",
-    "prompt": "The table shows a constant rate. What is the rate, in gallons per minute?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "1/11",
-        "rationale": "Divide the second column by the first, not the reverse."
-      },
-      {
-        "id": "C",
-        "text": "22",
-        "rationale": "Divide by the change in the first column too."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "E",
-        "text": "11",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "Divide any row: 11 ÷ 1 = 11 gallons per minute.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "data",
-      "table",
-      "rate",
-      "family:da_rate_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Recorded values",
-        "headers": [
-          "Minutes",
-          "Gallons pumped"
-        ],
-        "rows": [
-          [
-            "1",
-            "11"
-          ],
-          [
-            "3",
-            "33"
-          ],
-          [
-            "6",
-            "66"
-          ],
-          [
-            "8",
-            "88"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "r=11,val=11"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0144",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "graphs",
-    "prompt": "The table shows a constant rate. What is the rate, in dollars per item?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/9",
-        "rationale": "Divide the second column by the first, not the reverse."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "54",
-        "rationale": "That is a value from the table, not the rate."
-      },
-      {
-        "id": "D",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "18",
-        "rationale": "Recheck the division."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Divide any row: 54 ÷ 6 = 9 dollars per item.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "data",
-      "table",
-      "rate",
-      "family:da_rate_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Recorded values",
-        "headers": [
-          "Number of items",
-          "Cost (dollars)"
-        ],
-        "rows": [
-          [
-            "6",
-            "54"
-          ],
-          [
-            "7",
-            "63"
-          ],
-          [
-            "8",
-            "72"
-          ],
-          [
-            "9",
-            "81"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "r=9,val=9"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0145",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "Based on the table, how many more bikes does the greatest store have than the least?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "144",
-        "rationale": "This is the total, not the difference."
-      },
-      {
-        "id": "B",
-        "text": "44",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "66",
-        "rationale": "Subtract; don't add."
-      },
-      {
-        "id": "D",
-        "text": "46",
-        "rationale": "Recheck the subtraction."
-      },
-      {
-        "id": "E",
-        "text": "55",
-        "rationale": "This is only the greatest value."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Greatest 55 − least 11 = 44.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "data",
-      "table",
-      "family:da_read"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Bike sales by store",
-        "headers": [
-          "Store",
-          "Bikes sold"
-        ],
-        "rows": [
-          [
-            "North",
-            "29"
-          ],
-          [
-            "South",
-            "55"
-          ],
-          [
-            "East",
-            "11"
-          ],
-          [
-            "West",
-            "49"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=44"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0146",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "graphs",
-    "prompt": "The table shows a constant rate. What is the rate, in dollars per item?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "18",
-        "rationale": "Recheck the division."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "1/9",
-        "rationale": "Divide the second column by the first, not the reverse."
-      },
-      {
-        "id": "E",
-        "text": "27",
-        "rationale": "Divide by the change in the first column too."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Divide any row: 9 ÷ 1 = 9 dollars per item.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "data",
-      "table",
-      "rate",
-      "family:da_rate_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Recorded values",
-        "headers": [
-          "Number of items",
-          "Cost (dollars)"
-        ],
-        "rows": [
-          [
-            "1",
-            "9"
-          ],
-          [
-            "4",
-            "36"
-          ],
-          [
-            "6",
-            "54"
-          ],
-          [
-            "9",
-            "81"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "r=9,val=9"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0147",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table groups 44 members by age. How many members have a age of at least 40?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "17",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "19",
-        "rationale": "The interval 35–39 is below the cutoff."
-      },
-      {
-        "id": "C",
-        "text": "32",
-        "rationale": "That counts the intervals below the cutoff."
-      },
-      {
-        "id": "D",
-        "text": "12",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "13",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Add the frequencies of the intervals from 40–44 upward: 12 = 12.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "data",
-      "table",
-      "histogram",
-      "family:da_interval_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Age",
-          "Number of members"
-        ],
-        "rows": [
-          [
-            "20–24",
-            "8"
-          ],
-          [
-            "25–29",
-            "4"
-          ],
-          [
-            "30–34",
-            "13"
-          ],
-          [
-            "35–39",
-            "7"
-          ],
-          [
-            "40–44",
-            "12"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=12"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0148",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of centimeters for 4 plants in 2021 and 2022 (a total of 233 in 2021 and 291 in 2022). Which plant had the greatest increase in centimeters from 2021 to 2022?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "C",
-        "rationale": "C changed by 16, which is not the greatest increase."
-      },
-      {
-        "id": "B",
-        "text": "B",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "D",
-        "rationale": "D changed by 7, which is not the greatest increase."
-      },
-      {
-        "id": "D",
-        "text": "A",
-        "rationale": "A changed by 10, which is not the greatest increase."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Compute 2022 − 2021 for each row; B increased by 25, the most.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "data",
-      "table",
-      "compare",
-      "family:da_two_year"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Plant heights, 2021 and 2022",
-        "headers": [
-          "Plant",
-          "2021",
-          "2022"
-        ],
-        "rows": [
-          [
-            "A",
-            "63",
-            "73"
-          ],
-          [
-            "B",
-            "42",
-            "67"
-          ],
-          [
-            "C",
-            "67",
-            "83"
-          ],
-          [
-            "D",
-            "61",
-            "68"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "B"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0149",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows bikes for 4 stores, but the value for South is missing. If the total for all 4 is 131, what is the missing value?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "52",
-        "rationale": "Subtract every known row from the total."
-      },
-      {
-        "id": "B",
-        "text": "29",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "131",
-        "rationale": "That is the total, not the missing value."
-      },
-      {
-        "id": "D",
-        "text": "32",
-        "rationale": "That is the mean, not necessarily the missing value."
-      },
-      {
-        "id": "E",
-        "text": "102",
-        "rationale": "That is the sum of the other rows, not the missing one."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "131 − (50 + 23 + 29) = 29.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "data",
-      "table",
-      "family:da_mean_from_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Bike sales by store",
-        "headers": [
-          "Store",
-          "Bikes sold"
-        ],
-        "rows": [
-          [
-            "North",
-            "50"
-          ],
-          [
-            "South",
-            "?"
-          ],
-          [
-            "East",
-            "23"
-          ],
-          [
-            "West",
-            "29"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "missing=29"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0150",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "Based on the table, what is the combined number of millimeters of rain for Feb and Mar?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "19",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "41",
-        "rationale": "That is one row only."
-      },
-      {
-        "id": "C",
-        "text": "30",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "96",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "14",
-        "rationale": "Add the two values; don't subtract."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "41 + 55 = 96.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "data",
-      "table",
-      "family:da_read"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Monthly rainfall",
-        "headers": [
-          "Month",
-          "Rainfall (mm)"
-        ],
-        "rows": [
-          [
-            "Jan",
-            "11"
-          ],
-          [
-            "Feb",
-            "41"
-          ],
-          [
-            "Mar",
-            "55"
-          ],
-          [
-            "Apr",
-            "53"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=96"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0151",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "graphs",
-    "prompt": "The table shows a constant rate. What is the rate, in gallons per minute?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "27",
-        "rationale": "Divide by the change in the first column too."
-      },
-      {
-        "id": "B",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "18",
-        "rationale": "Recheck the division."
-      },
-      {
-        "id": "D",
-        "text": "1/9",
-        "rationale": "Divide the second column by the first, not the reverse."
-      },
-      {
-        "id": "E",
-        "text": "10",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Divide any row: 9 ÷ 1 = 9 gallons per minute.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "data",
-      "table",
-      "rate",
-      "family:da_rate_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Recorded values",
-        "headers": [
-          "Minutes",
-          "Gallons pumped"
-        ],
-        "rows": [
-          [
-            "1",
-            "9"
-          ],
-          [
-            "4",
-            "36"
-          ],
-          [
-            "5",
-            "45"
-          ],
-          [
-            "8",
-            "72"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "r=9,val=9"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0152",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows bikes for 4 stores split into year 1 and year 2 (330 in all). What is the combined total for West?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "52",
-        "rationale": "That is only the year 2 value."
-      },
-      {
-        "id": "B",
-        "text": "73",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "41",
-        "rationale": "Add the two columns; don't subtract."
-      },
-      {
-        "id": "D",
-        "text": "11",
-        "rationale": "That is only the year 1 value."
-      },
-      {
-        "id": "E",
-        "text": "63",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "11 + 52 = 63.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "data",
-      "table",
-      "two-series",
-      "family:da_two_series"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Bike sales by store by year 1 and year 2",
-        "headers": [
-          "Store",
-          "Year 1",
-          "Year 2"
-        ],
-        "rows": [
-          [
-            "North",
-            "23",
-            "71"
-          ],
-          [
-            "South",
-            "14",
-            "64"
-          ],
-          [
-            "East",
-            "34",
-            "61"
-          ],
-          [
-            "West",
-            "11",
-            "52"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=63"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0153",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows bikes for 4 stores split into girls and boys (392 in all). What is the combined total for North?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "50",
-        "rationale": "That is only the boys value."
-      },
-      {
-        "id": "B",
-        "text": "71",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "29",
-        "rationale": "Add the two columns; don't subtract."
-      },
-      {
-        "id": "D",
-        "text": "21",
-        "rationale": "That is only the girls value."
-      },
-      {
-        "id": "E",
-        "text": "81",
-        "rationale": "Arithmetic slip."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "21 + 50 = 71.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "data",
-      "table",
-      "two-series",
-      "family:da_two_series"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Bike sales by store by girls and boys",
-        "headers": [
-          "Store",
-          "Girls",
-          "Boys"
-        ],
-        "rows": [
-          [
-            "North",
-            "21",
-            "50"
-          ],
-          [
-            "South",
-            "19",
-            "62"
-          ],
-          [
-            "East",
-            "74",
-            "65"
-          ],
-          [
-            "West",
-            "55",
-            "46"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=71"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0154",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table groups 43 commuters by minutes. How many commuters have a minutes of at least 115?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "22",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "23",
-        "rationale": "That counts the intervals below the cutoff."
-      },
-      {
-        "id": "D",
-        "text": "13",
-        "rationale": "Include all higher intervals too."
-      },
-      {
-        "id": "E",
-        "text": "30",
-        "rationale": "That excludes only one interval."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Add the frequencies of the intervals from 115–119 upward: 13 + 7 = 20.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "data",
-      "table",
-      "histogram",
-      "family:da_interval_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Minutes",
-          "Number of commuters"
-        ],
-        "rows": [
-          [
-            "100–104",
-            "14"
-          ],
-          [
-            "105–109",
-            "6"
-          ],
-          [
-            "110–114",
-            "3"
-          ],
-          [
-            "115–119",
-            "13"
-          ],
-          [
-            "120–124",
-            "7"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=20"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0155",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of millimeters of rain for 4 months in 2022 and 2023 (a total of 229 in 2022 and 241 in 2023). Which month had the greatest increase in millimeters of rain from 2022 to 2023?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Mar",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Jan",
-        "rationale": "Jan changed by 11, which is not the greatest increase."
-      },
-      {
-        "id": "C",
-        "text": "Feb",
-        "rationale": "Feb changed by −13, which is not the greatest increase."
-      },
-      {
-        "id": "D",
-        "text": "Apr",
-        "rationale": "Apr changed by 1, which is not the greatest increase."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Compute 2023 − 2022 for each row; Mar increased by 13, the most.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "data",
-      "table",
-      "compare",
-      "family:da_two_year"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Monthly rainfall, 2022 and 2023",
-        "headers": [
-          "Month",
-          "2022",
-          "2023"
-        ],
-        "rows": [
-          [
-            "Jan",
-            "41",
-            "52"
-          ],
-          [
-            "Feb",
-            "57",
-            "44"
-          ],
-          [
-            "Mar",
-            "76",
-            "89"
-          ],
-          [
-            "Apr",
-            "55",
-            "56"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Mar"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0156",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows tickets for 4 days split into girls and boys (466 in all). What is the combined total for Mon?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "21",
-        "rationale": "Add the two columns; don't subtract."
-      },
-      {
-        "id": "B",
-        "text": "79",
-        "rationale": "That is only the boys value."
-      },
-      {
-        "id": "C",
-        "text": "58",
-        "rationale": "That is only the girls value."
-      },
-      {
-        "id": "D",
-        "text": "137",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "147",
-        "rationale": "Arithmetic slip."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "58 + 79 = 137.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "data",
-      "table",
-      "two-series",
-      "family:da_two_series"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Daily ticket sales by girls and boys",
-        "headers": [
-          "Day",
-          "Girls",
-          "Boys"
-        ],
-        "rows": [
-          [
-            "Mon",
-            "58",
-            "79"
-          ],
-          [
-            "Tue",
-            "17",
-            "71"
-          ],
-          [
-            "Wed",
-            "39",
-            "63"
-          ],
-          [
-            "Thu",
-            "65",
-            "74"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=137"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0157",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of points recorded for 4 teams, 114 in all. Which of the following statements is supported by the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Hawks recorded fewer points than Bears recorded.",
-        "rationale": "Hawks has 42, far more than Bears's 19."
-      },
-      {
-        "id": "B",
-        "text": "Hawks recorded more points than any other team.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "The total number of points for all 4 teams is 121.",
-        "rationale": "The values sum to 114."
-      },
-      {
-        "id": "D",
-        "text": "Bears recorded more points than any other team.",
-        "rationale": "Bears has the least value, 19."
-      },
-      {
-        "id": "E",
-        "text": "Lynx recorded the greatest number of points of any team.",
-        "rationale": "Hawks has 42, more than Lynx."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Hawks has the largest value in the table (42).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "statement",
-      "family:da_statement"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Points scored",
-        "headers": [
-          "Team",
-          "Points scored"
-        ],
-        "rows": [
-          [
-            "Hawks",
-            "42"
-          ],
-          [
-            "Bears",
-            "19"
-          ],
-          [
-            "Otters",
-            "26"
-          ],
-          [
-            "Lynx",
-            "27"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "statement"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0158",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "Based on the table, what is the total number of bikes for all 4 stores combined?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "98",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "128",
-        "rationale": "This omits the smallest value."
-      },
-      {
-        "id": "C",
-        "text": "158",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "49",
-        "rationale": "This is only the largest single value."
-      },
-      {
-        "id": "E",
-        "text": "39",
-        "rationale": "That is the mean, not the total."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Add the values: 30 + 49 + 31 + 48 = 158.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "data",
-      "table",
-      "family:da_read"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Bike sales by store",
-        "headers": [
-          "Store",
-          "Bikes sold"
-        ],
-        "rows": [
-          [
-            "North",
-            "30"
-          ],
-          [
-            "South",
-            "49"
-          ],
-          [
-            "East",
-            "31"
-          ],
-          [
-            "West",
-            "48"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=158"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0159",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table groups 53 members by age. How many members have a age of at least 60?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7",
-        "rationale": "Include all higher intervals too."
-      },
-      {
-        "id": "B",
-        "text": "46",
-        "rationale": "That excludes only one interval."
-      },
-      {
-        "id": "C",
-        "text": "20",
-        "rationale": "That counts the intervals below the cutoff."
-      },
-      {
-        "id": "D",
-        "text": "33",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "39",
-        "rationale": "The interval 40–59 is below the cutoff."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Add the frequencies of the intervals from 60–79 upward: 7 + 13 + 13 = 33.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "data",
-      "table",
-      "histogram",
-      "family:da_interval_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Age",
-          "Number of members"
-        ],
-        "rows": [
-          [
-            "20–39",
-            "14"
-          ],
-          [
-            "40–59",
-            "6"
-          ],
-          [
-            "60–79",
-            "7"
-          ],
-          [
-            "80–99",
-            "13"
-          ],
-          [
-            "100–119",
-            "13"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=33"
-  },
-  {
-    "question_id": "act-math-data-analysis-easy-b0160",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of bikes recorded for 4 stores, 186 in all. Which of the following statements is supported by the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "South recorded fewer bikes than East recorded.",
-        "rationale": "South has 72, far more than East's 24."
-      },
-      {
-        "id": "B",
-        "text": "South recorded more bikes than any other store.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "East recorded more bikes than any other store.",
-        "rationale": "East has the least value, 24."
-      },
-      {
-        "id": "D",
-        "text": "The total number of bikes for all 4 stores is 199.",
-        "rationale": "The values sum to 186."
-      },
-      {
-        "id": "E",
-        "text": "North recorded the greatest number of bikes of any store.",
-        "rationale": "South has 72, more than North."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "South has the largest value in the table (72).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "statement",
-      "family:da_statement"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Bike sales by store",
-        "headers": [
-          "Store",
-          "Bikes sold"
-        ],
-        "rows": [
-          [
-            "North",
-            "46"
-          ],
-          [
-            "South",
-            "72"
-          ],
-          [
-            "East",
-            "24"
-          ],
-          [
-            "West",
-            "44"
           ]
         ]
       }
