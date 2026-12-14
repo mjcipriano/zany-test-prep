@@ -3844,7 +3844,7 @@ _SYNTHESIS = [
       "Enrollment has grown each year since."],
      "convey both the threat and the response",
      "With only 200 fluent speakers left, a school began teaching the language to children in 2020, and enrollment has grown every year since.",
-     ["In 2020 a school began teaching the language to children, and the number enrolling in those classes has grown each year.",
+     ["In 2020 a local school began teaching the language to children, and the number of students enrolling in those classes has grown each year since.",
       "With only about 200 fluent speakers still living, the language is in real danger of disappearing within a generation.",
       "A language, which is a shared system that lets a community communicate, can fade once its fluent speakers grow few."]),
     ("a solar farm",
@@ -3899,7 +3899,7 @@ _SYNTHESIS = [
      "emphasize speed and cost",
      "Printing each wall in under a day and at roughly half the material cost of brick, the project delivered its first ten homes this year.",
      ["The very first ten homes built by the project were finished and occupied by families earlier this year.",
-      "Using a large printer, crews are able to build each individual wall of a house in well under twenty-four hours.",
+      "Using a large printer mounted on rails, crews are able to build each individual wall of a house in well under twenty-four hours of work.",
       "3D printing, which forms objects by adding material layer upon layer, is now being applied to houses as well."]),
 ]
 

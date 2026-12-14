@@ -368,3 +368,22 @@ class PhysicsTidyNumberTests(unittest.TestCase):
                         n += 1
                         shortest += (len(right(body)) == min(lens)) / lens.count(min(lens))
         self.assertLess(shortest / n, 0.36)
+
+
+class SynthesisLengthTests(unittest.TestCase):
+    """The sentence that meets the goal must not be given away by its length."""
+
+    def test_right_sentence_is_not_usually_the_longest(self):
+        from content_gen import rw_gen
+        items = rw_gen._SYNTHESIS
+        longest = sum(len(c) >= max(len(w) for w in ws) for _, _, _, c, ws in items)
+        shortest = sum(len(c) <= min(len(w) for w in ws) for _, _, _, c, ws in items)
+        self.assertLess(longest / len(items), 0.36)
+        self.assertLess(shortest / len(items), 0.40)
+
+    def test_hard_tier_is_not_all_longest(self):
+        from content_gen import rw_gen
+        dense = sorted(rw_gen._SYNTHESIS,
+                       key=lambda it: len(it[3]) + sum(len(n) for n in it[1]))[-11:]
+        longest = sum(len(c) >= max(len(w) for w in ws) for _, _, _, c, ws in dense)
+        self.assertLess(longest, 6)

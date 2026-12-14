@@ -58,7 +58,8 @@ way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 - **Cues.** AP Physics: when every wrong answer would be longer than the round right one, the
   longest is usually traded for an equally tidy slipped-factor value (two of three flagged
   topics cleared; Newton's laws is still at 50%). The new passages' right answers are now the
-  longest choice 19% of the time. Rhetorical synthesis (33 items) still favors the longest.
+  longest choice 19% of the time. In rhetorical synthesis one wrong
+  sentence was lengthened in 13 of the 33 items, so the right one is the longest in 8 (was 21).
 - Content versions: SAT/ACT 2.7.0, PSAT 1.1.0, AP Chemistry/Physics 1/U.S. History 1.2.0,
   AP Biology/World History/Human Geography 1.1.0.
 
