@@ -10,39 +10,59 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "electrolysis",
-    "prompt": "A current of 9.65 A flows for 2,000 s through a solution containing Ag⁺. What mass of silver is deposited? (F = 96,500 C/mol e⁻; molar mass of silver = 108 g/mol)",
+    "subskill": "free_energy_cell",
+    "prompt": "A galvanic cell built from Pb and Zn electrodes has E°cell = 0.63 V, and two moles of electrons are transferred per mole of reaction. What is ΔG° for the cell reaction? (F = 96,500 C/mol e⁻)",
     "choices": [
       {
         "id": "A",
-        "text": "21.6 g",
-        "rationale": "Correct."
+        "text": "122 kJ",
+        "rationale": "A positive E° corresponds to a negative ΔG°."
       },
       {
         "id": "B",
-        "text": "0.2 g",
-        "rationale": "That is the number of moles; multiply by the molar mass."
+        "text": "−122 kJ",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "43.2 g",
-        "rationale": "Divide the moles of electrons by the charge on the ion."
+        "text": "−122000 kJ",
+        "rationale": "Convert joules to kilojoules."
       },
       {
         "id": "D",
-        "text": "10.8 g",
-        "rationale": "Each Ag⁺ ion needs 1 electron."
+        "text": "−61 kJ",
+        "rationale": "Include n = 2 moles of electrons."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "0.2 mol e⁻ ÷ 1 = 0.2 mol silver; × 108 g/mol = 21.6 g.",
+    "correct_choice": "B",
+    "explanation": "ΔG° = −nFE° = −(2)(96,500)(0.63) = −121,590 J ≈ −122 kJ.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
-      "electrolysis",
-      "family:te_electrolysis"
+      "gibbs",
+      "family:te_cell"
     ],
-    "answer_verification": "val=21.6 g"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Standard reduction potentials",
+        "headers": [
+          "Half-reaction",
+          "E° (V)"
+        ],
+        "rows": [
+          [
+            "Pb²⁺(aq) + 2e⁻ → Pb(s)",
+            "−0.13"
+          ],
+          [
+            "Zn²⁺(aq) + 2e⁻ → Zn(s)",
+            "−0.76"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=−122 kJ"
   },
   {
     "question_id": "apchem-chem-electrochemistry-hard-b0002",
@@ -56,31 +76,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "free_energy_cell",
-    "prompt": "A galvanic cell built from Cu and Mg electrodes has E°cell = 2.71 V, and two moles of electrons are transferred per mole of reaction. What is ΔG° for the cell reaction? (F = 96,500 C/mol e⁻)",
+    "prompt": "A galvanic cell built from Cu and Zn electrodes has E°cell = 1.10 V, and two moles of electrons are transferred per mole of reaction. What is ΔG° for the cell reaction? (F = 96,500 C/mol e⁻)",
     "choices": [
       {
         "id": "A",
-        "text": "−523 kJ",
+        "text": "−212 kJ",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "523 kJ",
-        "rationale": "A positive E° corresponds to a negative ΔG°."
-      },
-      {
-        "id": "C",
-        "text": "−523000 kJ",
+        "text": "−212000 kJ",
         "rationale": "Convert joules to kilojoules."
       },
       {
+        "id": "C",
+        "text": "212 kJ",
+        "rationale": "A positive E° corresponds to a negative ΔG°."
+      },
+      {
         "id": "D",
-        "text": "−262 kJ",
+        "text": "−106 kJ",
         "rationale": "Include n = 2 moles of electrons."
       }
     ],
     "correct_choice": "A",
-    "explanation": "ΔG° = −nFE° = −(2)(96,500)(2.71) = −523,030 J ≈ −523 kJ.",
+    "explanation": "ΔG° = −nFE° = −(2)(96,500)(1.10) = −212,300 J ≈ −212 kJ.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
@@ -101,13 +121,13 @@
             "+0.34"
           ],
           [
-            "Mg²⁺(aq) + 2e⁻ → Mg(s)",
-            "−2.37"
+            "Zn²⁺(aq) + 2e⁻ → Zn(s)",
+            "−0.76"
           ]
         ]
       }
     },
-    "answer_verification": "val=−523 kJ"
+    "answer_verification": "val=−212 kJ"
   },
   {
     "question_id": "apchem-chem-electrochemistry-hard-b0003",
@@ -121,38 +141,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "electrolysis",
-    "prompt": "A current of 4.825 A flows for 2,000 s through a solution containing Ni²⁺. What mass of nickel is deposited? (F = 96,500 C/mol e⁻; molar mass of nickel = 59 g/mol)",
+    "prompt": "A current of 9.65 A flows for 6,000 s through a solution containing Ni²⁺. What mass of nickel is deposited? (F = 96,500 C/mol e⁻; molar mass of nickel = 59 g/mol)",
     "choices": [
       {
         "id": "A",
-        "text": "11.8 g",
+        "text": "70.8 g",
         "rationale": "Divide the moles of electrons by the charge on the ion."
       },
       {
         "id": "B",
-        "text": "2.95 g",
+        "text": "17.7 g",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.05 g",
-        "rationale": "That is the number of moles; multiply by the molar mass."
+        "text": "35.4 g",
+        "rationale": "Each Ni²⁺ ion needs 2 electrons."
       },
       {
         "id": "D",
-        "text": "5.9 g",
-        "rationale": "Each Ni²⁺ ion needs 2 electrons."
+        "text": "0.3 g",
+        "rationale": "That is the number of moles; multiply by the molar mass."
       }
     ],
     "correct_choice": "B",
-    "explanation": "0.1 mol e⁻ ÷ 2 = 0.05 mol nickel; × 59 g/mol = 2.95 g.",
+    "explanation": "0.6 mol e⁻ ÷ 2 = 0.3 mol nickel; × 59 g/mol = 17.7 g.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
       "electrolysis",
       "family:te_electrolysis"
     ],
-    "answer_verification": "val=2.95 g"
+    "answer_verification": "val=17.7 g"
   },
   {
     "question_id": "apchem-chem-electrochemistry-hard-b0004",
@@ -166,38 +186,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "electrolysis",
-    "prompt": "A current of 96.5 A flows for 1,000 s through a solution containing Au³⁺. What mass of gold is deposited? (F = 96,500 C/mol e⁻; molar mass of gold = 197 g/mol)",
+    "prompt": "A current of 19.3 A flows for 2,500 s through a solution containing Al³⁺. What mass of aluminum is deposited? (F = 96,500 C/mol e⁻; molar mass of aluminum = 27 g/mol)",
     "choices": [
       {
         "id": "A",
-        "text": "591 g",
-        "rationale": "Divide the moles of electrons by the charge on the ion."
+        "text": "4.5 g",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "197 g",
-        "rationale": "Each Au³⁺ ion needs 3 electrons."
+        "text": "40.5 g",
+        "rationale": "Divide the moles of electrons by the charge on the ion."
       },
       {
         "id": "C",
-        "text": "0.333 g",
+        "text": "0.167 g",
         "rationale": "That is the number of moles; multiply by the molar mass."
       },
       {
         "id": "D",
-        "text": "65.7 g",
-        "rationale": "Correct."
+        "text": "13.5 g",
+        "rationale": "Each Al³⁺ ion needs 3 electrons."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "1 mol e⁻ ÷ 3 = 0.3333 mol gold; × 197 g/mol = 65.667 g.",
+    "correct_choice": "A",
+    "explanation": "0.5 mol e⁻ ÷ 3 = 0.1667 mol aluminum; × 27 g/mol = 4.5 g.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
       "electrolysis",
       "family:te_electrolysis"
     ],
-    "answer_verification": "val=65.7 g"
+    "answer_verification": "val=4.5 g"
   },
   {
     "question_id": "apchem-chem-electrochemistry-hard-b0005",
@@ -215,26 +235,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "−204 kJ",
-        "rationale": "Include n = 2 moles of electrons."
-      },
-      {
-        "id": "B",
-        "text": "−409 kJ",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "−409000 kJ",
         "rationale": "Convert joules to kilojoules."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "409 kJ",
         "rationale": "A positive E° corresponds to a negative ΔG°."
+      },
+      {
+        "id": "C",
+        "text": "−409 kJ",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−204 kJ",
+        "rationale": "Include n = 2 moles of electrons."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "C",
     "explanation": "ΔG° = −nFE° = −(2)(96,500)(2.12) = −409,160 J ≈ −409 kJ.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -280,18 +300,18 @@
     "choices": [
       {
         "id": "A",
-        "text": "−76 kJ",
-        "rationale": "Include n = 2 moles of electrons."
-      },
-      {
-        "id": "B",
         "text": "−151000 kJ",
         "rationale": "Convert joules to kilojoules."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "−151 kJ",
         "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−76 kJ",
+        "rationale": "Include n = 2 moles of electrons."
       },
       {
         "id": "D",
@@ -299,7 +319,7 @@
         "rationale": "A positive E° corresponds to a negative ΔG°."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "B",
     "explanation": "ΔG° = −nFE° = −(2)(96,500)(0.78) = −150,540 J ≈ −151 kJ.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -340,59 +360,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "free_energy_cell",
-    "prompt": "A galvanic cell built from Pb and Ni electrodes has E°cell = 0.12 V, and two moles of electrons are transferred per mole of reaction. What is ΔG° for the cell reaction? (F = 96,500 C/mol e⁻)",
+    "subskill": "electrolysis",
+    "prompt": "A current of 19.3 A flows for 2,500 s through a solution containing Au³⁺. What mass of gold is deposited? (F = 96,500 C/mol e⁻; molar mass of gold = 197 g/mol)",
     "choices": [
       {
         "id": "A",
-        "text": "−23000 kJ",
-        "rationale": "Convert joules to kilojoules."
+        "text": "295.5 g",
+        "rationale": "Divide the moles of electrons by the charge on the ion."
       },
       {
         "id": "B",
-        "text": "−23 kJ",
-        "rationale": "Correct."
+        "text": "0.167 g",
+        "rationale": "That is the number of moles; multiply by the molar mass."
       },
       {
         "id": "C",
-        "text": "−12 kJ",
-        "rationale": "Include n = 2 moles of electrons."
+        "text": "32.8 g",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "23 kJ",
-        "rationale": "A positive E° corresponds to a negative ΔG°."
+        "text": "98.5 g",
+        "rationale": "Each Au³⁺ ion needs 3 electrons."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "ΔG° = −nFE° = −(2)(96,500)(0.12) = −23,160 J ≈ −23 kJ.",
+    "correct_choice": "C",
+    "explanation": "0.5 mol e⁻ ÷ 3 = 0.1667 mol gold; × 197 g/mol = 32.833 g.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
-      "gibbs",
-      "family:te_cell"
+      "electrolysis",
+      "family:te_electrolysis"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Standard reduction potentials",
-        "headers": [
-          "Half-reaction",
-          "E° (V)"
-        ],
-        "rows": [
-          [
-            "Pb²⁺(aq) + 2e⁻ → Pb(s)",
-            "−0.13"
-          ],
-          [
-            "Ni²⁺(aq) + 2e⁻ → Ni(s)",
-            "−0.25"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=−23 kJ"
+    "answer_verification": "val=32.8 g"
   },
   {
     "question_id": "apchem-chem-electrochemistry-hard-b0008",
@@ -405,32 +405,77 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "free_energy_cell",
-    "prompt": "A galvanic cell built from Cu and Pb electrodes has E°cell = 0.47 V, and two moles of electrons are transferred per mole of reaction. What is ΔG° for the cell reaction? (F = 96,500 C/mol e⁻)",
+    "subskill": "electrolysis",
+    "prompt": "A current of 9.65 A flows for 2,000 s through a solution containing Ni²⁺. What mass of nickel is deposited? (F = 96,500 C/mol e⁻; molar mass of nickel = 59 g/mol)",
     "choices": [
       {
         "id": "A",
-        "text": "−91 kJ",
+        "text": "5.9 g",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−91000 kJ",
-        "rationale": "Convert joules to kilojoules."
+        "text": "0.1 g",
+        "rationale": "That is the number of moles; multiply by the molar mass."
       },
       {
         "id": "C",
-        "text": "−46 kJ",
-        "rationale": "Include n = 2 moles of electrons."
+        "text": "23.6 g",
+        "rationale": "Divide the moles of electrons by the charge on the ion."
       },
       {
         "id": "D",
-        "text": "91 kJ",
+        "text": "11.8 g",
+        "rationale": "Each Ni²⁺ ion needs 2 electrons."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "0.2 mol e⁻ ÷ 2 = 0.1 mol nickel; × 59 g/mol = 5.9 g.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "electrochemistry",
+      "electrolysis",
+      "family:te_electrolysis"
+    ],
+    "answer_verification": "val=5.9 g"
+  },
+  {
+    "question_id": "apchem-chem-electrochemistry-hard-b0009",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "thermodynamics",
+    "skill": "electrochemistry",
+    "lesson_id": "apchem-chem-electrochemistry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "free_energy_cell",
+    "prompt": "A galvanic cell built from Cu and Mg electrodes has E°cell = 2.71 V, and two moles of electrons are transferred per mole of reaction. What is ΔG° for the cell reaction? (F = 96,500 C/mol e⁻)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−523 kJ",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−262 kJ",
+        "rationale": "Include n = 2 moles of electrons."
+      },
+      {
+        "id": "C",
+        "text": "−523000 kJ",
+        "rationale": "Convert joules to kilojoules."
+      },
+      {
+        "id": "D",
+        "text": "523 kJ",
         "rationale": "A positive E° corresponds to a negative ΔG°."
       }
     ],
     "correct_choice": "A",
-    "explanation": "ΔG° = −nFE° = −(2)(96,500)(0.47) = −90,710 J ≈ −91 kJ.",
+    "explanation": "ΔG° = −nFE° = −(2)(96,500)(2.71) = −523,030 J ≈ −523 kJ.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
@@ -451,16 +496,301 @@
             "+0.34"
           ],
           [
-            "Pb²⁺(aq) + 2e⁻ → Pb(s)",
-            "−0.13"
+            "Mg²⁺(aq) + 2e⁻ → Mg(s)",
+            "−2.37"
           ]
         ]
       }
     },
-    "answer_verification": "val=−91 kJ"
+    "answer_verification": "val=−523 kJ"
   },
   {
-    "question_id": "apchem-chem-electrochemistry-hard-b0009",
+    "question_id": "apchem-chem-electrochemistry-hard-b0010",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "thermodynamics",
+    "skill": "electrochemistry",
+    "lesson_id": "apchem-chem-electrochemistry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "electrolysis",
+    "prompt": "A current of 9.65 A flows for 3,000 s through a solution containing Zn²⁺. What mass of zinc is deposited? (F = 96,500 C/mol e⁻; molar mass of zinc = 65 g/mol)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.15 g",
+        "rationale": "That is the number of moles; multiply by the molar mass."
+      },
+      {
+        "id": "B",
+        "text": "9.75 g",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "19.5 g",
+        "rationale": "Each Zn²⁺ ion needs 2 electrons."
+      },
+      {
+        "id": "D",
+        "text": "39 g",
+        "rationale": "Divide the moles of electrons by the charge on the ion."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "0.3 mol e⁻ ÷ 2 = 0.15 mol zinc; × 65 g/mol = 9.75 g.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "electrochemistry",
+      "electrolysis",
+      "family:te_electrolysis"
+    ],
+    "answer_verification": "val=9.75 g"
+  },
+  {
+    "question_id": "apchem-chem-electrochemistry-hard-b0011",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "thermodynamics",
+    "skill": "electrochemistry",
+    "lesson_id": "apchem-chem-electrochemistry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "free_energy_cell",
+    "prompt": "A galvanic cell built from Zn and Mg electrodes has E°cell = 1.61 V, and two moles of electrons are transferred per mole of reaction. What is ΔG° for the cell reaction? (F = 96,500 C/mol e⁻)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−311 kJ",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "311 kJ",
+        "rationale": "A positive E° corresponds to a negative ΔG°."
+      },
+      {
+        "id": "C",
+        "text": "−156 kJ",
+        "rationale": "Include n = 2 moles of electrons."
+      },
+      {
+        "id": "D",
+        "text": "−311000 kJ",
+        "rationale": "Convert joules to kilojoules."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "ΔG° = −nFE° = −(2)(96,500)(1.61) = −310,730 J ≈ −311 kJ.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "electrochemistry",
+      "gibbs",
+      "family:te_cell"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Standard reduction potentials",
+        "headers": [
+          "Half-reaction",
+          "E° (V)"
+        ],
+        "rows": [
+          [
+            "Zn²⁺(aq) + 2e⁻ → Zn(s)",
+            "−0.76"
+          ],
+          [
+            "Mg²⁺(aq) + 2e⁻ → Mg(s)",
+            "−2.37"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=−311 kJ"
+  },
+  {
+    "question_id": "apchem-chem-electrochemistry-hard-b0012",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "thermodynamics",
+    "skill": "electrochemistry",
+    "lesson_id": "apchem-chem-electrochemistry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "electrolysis",
+    "prompt": "A current of 9.65 A flows for 3,000 s through a solution containing Cu²⁺. What mass of copper is deposited? (F = 96,500 C/mol e⁻; molar mass of copper = 64 g/mol)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.15 g",
+        "rationale": "That is the number of moles; multiply by the molar mass."
+      },
+      {
+        "id": "B",
+        "text": "38.4 g",
+        "rationale": "Divide the moles of electrons by the charge on the ion."
+      },
+      {
+        "id": "C",
+        "text": "9.6 g",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "19.2 g",
+        "rationale": "Each Cu²⁺ ion needs 2 electrons."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "0.3 mol e⁻ ÷ 2 = 0.15 mol copper; × 64 g/mol = 9.6 g.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "electrochemistry",
+      "electrolysis",
+      "family:te_electrolysis"
+    ],
+    "answer_verification": "val=9.6 g"
+  },
+  {
+    "question_id": "apchem-chem-electrochemistry-hard-b0013",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "thermodynamics",
+    "skill": "electrochemistry",
+    "lesson_id": "apchem-chem-electrochemistry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "free_energy_cell",
+    "prompt": "A galvanic cell built from Ni and Zn electrodes has E°cell = 0.51 V, and two moles of electrons are transferred per mole of reaction. What is ΔG° for the cell reaction? (F = 96,500 C/mol e⁻)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−49 kJ",
+        "rationale": "Include n = 2 moles of electrons."
+      },
+      {
+        "id": "B",
+        "text": "−98 kJ",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "98 kJ",
+        "rationale": "A positive E° corresponds to a negative ΔG°."
+      },
+      {
+        "id": "D",
+        "text": "−98000 kJ",
+        "rationale": "Convert joules to kilojoules."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "ΔG° = −nFE° = −(2)(96,500)(0.51) = −98,430 J ≈ −98 kJ.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "electrochemistry",
+      "gibbs",
+      "family:te_cell"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Standard reduction potentials",
+        "headers": [
+          "Half-reaction",
+          "E° (V)"
+        ],
+        "rows": [
+          [
+            "Ni²⁺(aq) + 2e⁻ → Ni(s)",
+            "−0.25"
+          ],
+          [
+            "Zn²⁺(aq) + 2e⁻ → Zn(s)",
+            "−0.76"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=−98 kJ"
+  },
+  {
+    "question_id": "apchem-chem-electrochemistry-hard-b0014",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "thermodynamics",
+    "skill": "electrochemistry",
+    "lesson_id": "apchem-chem-electrochemistry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "free_energy_cell",
+    "prompt": "A galvanic cell built from Pb and Mg electrodes has E°cell = 2.24 V, and two moles of electrons are transferred per mole of reaction. What is ΔG° for the cell reaction? (F = 96,500 C/mol e⁻)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "432 kJ",
+        "rationale": "A positive E° corresponds to a negative ΔG°."
+      },
+      {
+        "id": "B",
+        "text": "−216 kJ",
+        "rationale": "Include n = 2 moles of electrons."
+      },
+      {
+        "id": "C",
+        "text": "−432 kJ",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−432000 kJ",
+        "rationale": "Convert joules to kilojoules."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "ΔG° = −nFE° = −(2)(96,500)(2.24) = −432,320 J ≈ −432 kJ.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "electrochemistry",
+      "gibbs",
+      "family:te_cell"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Standard reduction potentials",
+        "headers": [
+          "Half-reaction",
+          "E° (V)"
+        ],
+        "rows": [
+          [
+            "Pb²⁺(aq) + 2e⁻ → Pb(s)",
+            "−0.13"
+          ],
+          [
+            "Mg²⁺(aq) + 2e⁻ → Mg(s)",
+            "−2.37"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=−432 kJ"
+  },
+  {
+    "question_id": "apchem-chem-electrochemistry-hard-b0015",
     "exam_id": "apchem",
     "exam_name": "AP Chem",
     "domain": "chemistry",
@@ -475,13 +805,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "−57 kJ",
-        "rationale": "Include n = 2 moles of electrons."
+        "text": "−114 kJ",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−114 kJ",
-        "rationale": "Correct."
+        "text": "114 kJ",
+        "rationale": "A positive E° corresponds to a negative ΔG°."
       },
       {
         "id": "C",
@@ -490,11 +820,11 @@
       },
       {
         "id": "D",
-        "text": "114 kJ",
-        "rationale": "A positive E° corresponds to a negative ΔG°."
+        "text": "−57 kJ",
+        "rationale": "Include n = 2 moles of electrons."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "A",
     "explanation": "ΔG° = −nFE° = −(2)(96,500)(0.59) = −113,870 J ≈ −114 kJ.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -525,7 +855,7 @@
     "answer_verification": "val=−114 kJ"
   },
   {
-    "question_id": "apchem-chem-electrochemistry-hard-b0010",
+    "question_id": "apchem-chem-electrochemistry-hard-b0016",
     "exam_id": "apchem",
     "exam_name": "AP Chem",
     "domain": "chemistry",
@@ -536,52 +866,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "electrolysis",
-    "prompt": "A current of 19.3 A flows for 1,000 s through a solution containing Cu²⁺. What mass of copper is deposited? (F = 96,500 C/mol e⁻; molar mass of copper = 64 g/mol)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12.8 g",
-        "rationale": "Each Cu²⁺ ion needs 2 electrons."
-      },
-      {
-        "id": "B",
-        "text": "6.4 g",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "25.6 g",
-        "rationale": "Divide the moles of electrons by the charge on the ion."
-      },
-      {
-        "id": "D",
-        "text": "0.1 g",
-        "rationale": "That is the number of moles; multiply by the molar mass."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "0.2 mol e⁻ ÷ 2 = 0.1 mol copper; × 64 g/mol = 6.4 g.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "electrochemistry",
-      "electrolysis",
-      "family:te_electrolysis"
-    ],
-    "answer_verification": "val=6.4 g"
-  },
-  {
-    "question_id": "apchem-chem-electrochemistry-hard-b0011",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "thermodynamics",
-    "skill": "electrochemistry",
-    "lesson_id": "apchem-chem-electrochemistry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "electrolysis",
-    "prompt": "A current of 1.93 A flows for 5,000 s through a solution containing Zn²⁺. What mass of zinc is deposited? (F = 96,500 C/mol e⁻; molar mass of zinc = 65 g/mol)",
+    "prompt": "A current of 9.65 A flows for 1,000 s through a solution containing Zn²⁺. What mass of zinc is deposited? (F = 96,500 C/mol e⁻; molar mass of zinc = 65 g/mol)",
     "choices": [
       {
         "id": "A",
@@ -595,16 +880,16 @@
       },
       {
         "id": "C",
-        "text": "13 g",
-        "rationale": "Divide the moles of electrons by the charge on the ion."
+        "text": "3.25 g",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "3.25 g",
-        "rationale": "Correct."
+        "text": "13 g",
+        "rationale": "Divide the moles of electrons by the charge on the ion."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "C",
     "explanation": "0.1 mol e⁻ ÷ 2 = 0.05 mol zinc; × 65 g/mol = 3.25 g.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -613,310 +898,5 @@
       "family:te_electrolysis"
     ],
     "answer_verification": "val=3.25 g"
-  },
-  {
-    "question_id": "apchem-chem-electrochemistry-hard-b0012",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "thermodynamics",
-    "skill": "electrochemistry",
-    "lesson_id": "apchem-chem-electrochemistry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "free_energy_cell",
-    "prompt": "A galvanic cell built from Pb and Fe electrodes has E°cell = 0.31 V, and two moles of electrons are transferred per mole of reaction. What is ΔG° for the cell reaction? (F = 96,500 C/mol e⁻)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "60 kJ",
-        "rationale": "A positive E° corresponds to a negative ΔG°."
-      },
-      {
-        "id": "B",
-        "text": "−60000 kJ",
-        "rationale": "Convert joules to kilojoules."
-      },
-      {
-        "id": "C",
-        "text": "−30 kJ",
-        "rationale": "Include n = 2 moles of electrons."
-      },
-      {
-        "id": "D",
-        "text": "−60 kJ",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "ΔG° = −nFE° = −(2)(96,500)(0.31) = −59,830 J ≈ −60 kJ.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "electrochemistry",
-      "gibbs",
-      "family:te_cell"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Standard reduction potentials",
-        "headers": [
-          "Half-reaction",
-          "E° (V)"
-        ],
-        "rows": [
-          [
-            "Pb²⁺(aq) + 2e⁻ → Pb(s)",
-            "−0.13"
-          ],
-          [
-            "Fe²⁺(aq) + 2e⁻ → Fe(s)",
-            "−0.44"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=−60 kJ"
-  },
-  {
-    "question_id": "apchem-chem-electrochemistry-hard-b0013",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "thermodynamics",
-    "skill": "electrochemistry",
-    "lesson_id": "apchem-chem-electrochemistry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "free_energy_cell",
-    "prompt": "A galvanic cell built from Fe and Mg electrodes has E°cell = 1.93 V, and two moles of electrons are transferred per mole of reaction. What is ΔG° for the cell reaction? (F = 96,500 C/mol e⁻)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−372 kJ",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−186 kJ",
-        "rationale": "Include n = 2 moles of electrons."
-      },
-      {
-        "id": "C",
-        "text": "372 kJ",
-        "rationale": "A positive E° corresponds to a negative ΔG°."
-      },
-      {
-        "id": "D",
-        "text": "−372000 kJ",
-        "rationale": "Convert joules to kilojoules."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "ΔG° = −nFE° = −(2)(96,500)(1.93) = −372,490 J ≈ −372 kJ.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "electrochemistry",
-      "gibbs",
-      "family:te_cell"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Standard reduction potentials",
-        "headers": [
-          "Half-reaction",
-          "E° (V)"
-        ],
-        "rows": [
-          [
-            "Fe²⁺(aq) + 2e⁻ → Fe(s)",
-            "−0.44"
-          ],
-          [
-            "Mg²⁺(aq) + 2e⁻ → Mg(s)",
-            "−2.37"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=−372 kJ"
-  },
-  {
-    "question_id": "apchem-chem-electrochemistry-hard-b0014",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "thermodynamics",
-    "skill": "electrochemistry",
-    "lesson_id": "apchem-chem-electrochemistry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "electrolysis",
-    "prompt": "A current of 9.65 A flows for 10,000 s through a solution containing Ni²⁺. What mass of nickel is deposited? (F = 96,500 C/mol e⁻; molar mass of nickel = 59 g/mol)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "29.5 g",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0.5 g",
-        "rationale": "That is the number of moles; multiply by the molar mass."
-      },
-      {
-        "id": "C",
-        "text": "59 g",
-        "rationale": "Each Ni²⁺ ion needs 2 electrons."
-      },
-      {
-        "id": "D",
-        "text": "118 g",
-        "rationale": "Divide the moles of electrons by the charge on the ion."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "1 mol e⁻ ÷ 2 = 0.5 mol nickel; × 59 g/mol = 29.5 g.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "electrochemistry",
-      "electrolysis",
-      "family:te_electrolysis"
-    ],
-    "answer_verification": "val=29.5 g"
-  },
-  {
-    "question_id": "apchem-chem-electrochemistry-hard-b0015",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "thermodynamics",
-    "skill": "electrochemistry",
-    "lesson_id": "apchem-chem-electrochemistry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "free_energy_cell",
-    "prompt": "A galvanic cell built from Pb and Zn electrodes has E°cell = 0.63 V, and two moles of electrons are transferred per mole of reaction. What is ΔG° for the cell reaction? (F = 96,500 C/mol e⁻)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−61 kJ",
-        "rationale": "Include n = 2 moles of electrons."
-      },
-      {
-        "id": "B",
-        "text": "−122000 kJ",
-        "rationale": "Convert joules to kilojoules."
-      },
-      {
-        "id": "C",
-        "text": "−122 kJ",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "122 kJ",
-        "rationale": "A positive E° corresponds to a negative ΔG°."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "ΔG° = −nFE° = −(2)(96,500)(0.63) = −121,590 J ≈ −122 kJ.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "electrochemistry",
-      "gibbs",
-      "family:te_cell"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Standard reduction potentials",
-        "headers": [
-          "Half-reaction",
-          "E° (V)"
-        ],
-        "rows": [
-          [
-            "Pb²⁺(aq) + 2e⁻ → Pb(s)",
-            "−0.13"
-          ],
-          [
-            "Zn²⁺(aq) + 2e⁻ → Zn(s)",
-            "−0.76"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=−122 kJ"
-  },
-  {
-    "question_id": "apchem-chem-electrochemistry-hard-b0016",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "thermodynamics",
-    "skill": "electrochemistry",
-    "lesson_id": "apchem-chem-electrochemistry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "free_energy_cell",
-    "prompt": "A galvanic cell built from Fe and Zn electrodes has E°cell = 0.32 V, and two moles of electrons are transferred per mole of reaction. What is ΔG° for the cell reaction? (F = 96,500 C/mol e⁻)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "62 kJ",
-        "rationale": "A positive E° corresponds to a negative ΔG°."
-      },
-      {
-        "id": "B",
-        "text": "−62000 kJ",
-        "rationale": "Convert joules to kilojoules."
-      },
-      {
-        "id": "C",
-        "text": "−62 kJ",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "−31 kJ",
-        "rationale": "Include n = 2 moles of electrons."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "ΔG° = −nFE° = −(2)(96,500)(0.32) = −61,760 J ≈ −62 kJ.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "electrochemistry",
-      "gibbs",
-      "family:te_cell"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Standard reduction potentials",
-        "headers": [
-          "Half-reaction",
-          "E° (V)"
-        ],
-        "rows": [
-          [
-            "Fe²⁺(aq) + 2e⁻ → Fe(s)",
-            "−0.44"
-          ],
-          [
-            "Zn²⁺(aq) + 2e⁻ → Zn(s)",
-            "−0.76"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=−62 kJ"
   }
 ]

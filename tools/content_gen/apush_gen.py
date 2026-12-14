@@ -1100,6 +1100,136 @@ SOURCES_B = {
 }
 
 # which topic of each split period the first passage (SOURCES) belongs to
+# A third set: a second passage for periods 1 and 9 and a third for periods 5 and 7.
+_R1 = _p("Before 1492 there was no single 'Native America.' The peoples of the continent lived in very different ways "
+         "because they lived in very different places. In the Southwest, the Pueblo irrigated maize in permanent "
+         "towns. On the Great Plains and in the Great Basin, where farming was unreliable, bands moved with the "
+         "seasons and the game. Along the Mississippi, maize supported cities; Cahokia, near present-day St. Louis, "
+         "may have held more people around 1100 than any city in what became the United States would until the late "
+         "1700s. Europeans who described 'the Indians' as one people were describing their own unfamiliarity.")
+_R5 = _p("Reconstruction is often remembered as a failure, and by 1877 its enemies had indeed undone much of it. That "
+         "judgment can hide how radical the attempt was. Within five years of the end of slavery, the Constitution "
+         "had been amended to make the freedpeople citizens and to bar states from denying men the vote because of "
+         "race; some two thousand Black men held public office in the South, from county sheriff to United States "
+         "senator. No other society that abolished slavery in the nineteenth century went so far so quickly. The "
+         "amendments survived the retreat, unenforced, and a later generation of lawyers would build the civil "
+         "rights movement's case on them.")
+_R7 = _p("The Second World War did what the New Deal had not: it ended the Depression. Federal spending during the "
+         "war was many times what it had been in 1939, and unemployment, still above fourteen percent in 1940, all "
+         "but disappeared. The mobilization changed who worked and where. Some six million women took jobs outside "
+         "the home, many in factories; Black Americans left the rural South for war plants in Detroit, Los Angeles "
+         "and Oakland, and pressed, with some success, for an end to discrimination in defense hiring. The same "
+         "government that opened these doors confined more than a hundred thousand Japanese Americans in camps.")
+_R9 = _p("The end of the Cold War did not bring the quiet many Americans expected. The Berlin Wall fell in 1989 and "
+         "the Soviet Union dissolved two years later, leaving the United States without a rival of comparable "
+         "power. In those same years American forces led a coalition that drove Iraq out of Kuwait. The decade that "
+         "followed was one of arguments about what that power was for: intervention in Somalia and the Balkans, "
+         "trade agreements such as NAFTA, an economy tied ever more closely to others. The attacks of September 11, "
+         "2001, ended the argument for a time. They replaced it with wars in Afghanistan and Iraq, and with a new "
+         "one at home, over how much liberty a government may trade for security.")
+
+SOURCES_C = {
+    1: {"easy": [Item("According to the passage, why did Native societies differ so much from one another?",
+                      "They adapted to very different environments",
+                      [("They spoke the same language", "The passage stresses difference, not a shared language."),
+                       ("They had been separated by European settlement", "The passage describes the period before 1492."),
+                       ("They all depended on hunting bison", "Only some Plains peoples did; others farmed maize.")],
+                      "The author says they lived in different ways because they lived in different places.", _R1)],
+        "medium": [Item("Which crop does the passage identify as the basis of settled life in the Southwest and along the Mississippi?",
+                        "Maize",
+                        [("Wheat", "Wheat came to the Americas with Europeans."),
+                         ("Sugar", "Sugar was a plantation crop introduced after contact."),
+                         ("Tobacco", "Tobacco became the Chesapeake's cash crop in the 1600s.")],
+                        "The passage names maize for both the Pueblo towns and the Mississippian cities.", _R1)],
+        "hard": [Item("Which evidence best supports the author's claim about Cahokia?",
+                      "Large earthen mounds and the remains of dense housing near the Mississippi",
+                      [("Spanish missions built among the Pueblo", "Those date from after European contact."),
+                       ("Horses used by hunters on the Great Plains", "Horses arrived with the Spanish."),
+                       ("Fur-trading posts along the St. Lawrence", "Those were French and came centuries later.")],
+                      "Archaeological remains of a large settlement are direct evidence of a city.", _R1),
+                 Item("The last sentence of the passage most directly challenges the idea that",
+                      "Native Americans shared a single culture and way of life",
+                      [("maize cultivation spread north from Mexico", "The passage does not dispute that."),
+                       ("Europeans carried new diseases to the Americas", "Disease is not discussed."),
+                       ("the Pueblo practiced irrigation", "The passage states that they did.")],
+                      "Calling 'the Indians' one people is described as a sign of European unfamiliarity.", _R1)]},
+    5: {"easy": [Item("What is the main point of the passage?",
+                      "Reconstruction, though largely reversed, was a bold experiment with lasting constitutional results",
+                      [("Reconstruction achieved nothing of importance", "The author calls the attempt radical and its amendments lasting."),
+                       ("Reconstruction ended because its goals had been met", "The passage says its enemies undid much of it."),
+                       ("Reconstruction was less ambitious than emancipation elsewhere", "The passage says no other society went so far so quickly.")],
+                      "The author grants the reversal and insists on how far the attempt went.", _R5)],
+        "medium": [Item("Which amendment barred states 'from denying men the vote because of race'?",
+                        "The Fifteenth Amendment",
+                        [("The Thirteenth Amendment", "That abolished slavery."),
+                         ("The Fourteenth Amendment", "That defined citizenship and guaranteed equal protection."),
+                         ("The Nineteenth Amendment", "That guaranteed women the vote in 1920.")],
+                        "The Fifteenth Amendment, ratified in 1870, concerned voting and race.", _R5)],
+        "hard": [Item("Which evidence best supports the claim that by 1877 Reconstruction's enemies 'had undone much of it'?",
+                      "The withdrawal of the last federal troops from the South after a disputed election",
+                      [("The creation of the Freedmen's Bureau", "That was an early Reconstruction measure."),
+                       ("The ratification of the Fourteenth Amendment", "That was one of Reconstruction's achievements."),
+                       ("The election of Black senators from Mississippi", "That shows Reconstruction at work.")],
+                      "The Compromise of 1877 ended federal protection of Reconstruction governments.", _R5),
+                 Item("The last sentence of the passage refers most directly to which later development?",
+                      "Brown v. Board of Education, decided under the Fourteenth Amendment",
+                      [("Plessy v. Ferguson", "That decision upheld segregation."),
+                       ("The Dawes Act", "That concerned Native American land."),
+                       ("The Social Security Act", "That created old-age pensions.")],
+                      "Twentieth-century civil rights cases rested on the Reconstruction amendments.", _R5)]},
+    7: {"easy": [Item("According to the passage, what ended the Great Depression?",
+                      "Government spending on the war",
+                      [("The first hundred days of the New Deal", "The passage says the war did what the New Deal had not."),
+                       ("The stock market's recovery in 1930", "No such recovery is described."),
+                       ("A sharp cut in federal spending", "Spending rose many times over.")],
+                      "The first sentence credits the war, and the second points to federal spending.", _R7)],
+        "medium": [Item("The pressure 'for an end to discrimination in defense hiring' led most directly to",
+                        "an executive order banning discrimination in defense industries",
+                        [("the Civil Rights Act of 1964", "That came more than twenty years later."),
+                         ("the Wagner Act", "That 1935 law protected the right to organize unions."),
+                         ("the GI Bill", "That gave benefits to returning veterans.")],
+                        "In 1941 Franklin Roosevelt issued such an order after A. Philip Randolph threatened a march on Washington.", _R7)],
+        "hard": [Item("Which evidence best supports the claim that mobilization 'changed who worked and where'?",
+                      "The movement of Black southerners to industrial cities in the North and West",
+                      [("The Japanese attack on Pearl Harbor", "That brought the United States into the war."),
+                       ("The passage of the Social Security Act", "That was a New Deal law of 1935."),
+                       ("The use of atomic bombs against Japan", "That ended the war.")],
+                      "Wartime migration to defense plants changed both the workforce and its location.", _R7),
+                 Item("The final sentence of the passage refers to a policy carried out under",
+                      "Executive Order 9066",
+                      [("the Lend-Lease Act", "That supplied arms to nations fighting the Axis."),
+                       ("the Immigration Act of 1924", "That set national-origins quotas."),
+                       ("the court-packing plan", "That was a 1937 proposal to enlarge the Supreme Court.")],
+                      "The 1942 order led to the removal and confinement of Japanese Americans.", _R7)]},
+    9: {"easy": [Item("According to the passage, what followed the end of the Cold War?",
+                      "Debate over how the United States should use its power abroad",
+                      [("A long period of quiet in foreign affairs", "The passage says the quiet many expected did not come."),
+                       ("The rise of a new rival of equal strength", "The passage says there was no comparable rival."),
+                       ("An end to American trade with other countries", "The passage describes closer economic ties.")],
+                      "The decade is described as one of arguments about what American power was for.", _R9)],
+        "medium": [Item("The 'new one at home' in the last sentence refers most directly to debate over",
+                        "the USA PATRIOT Act and government surveillance",
+                        [("the Americans with Disabilities Act", "That 1990 law barred discrimination."),
+                         ("the welfare reform law of 1996", "That concerned aid to poor families."),
+                         ("the Affordable Care Act", "That concerned health insurance.")],
+                        "After 2001 Congress broadened surveillance powers, raising questions about liberty and security.", _R9)],
+        "hard": [Item("Which evidence best supports the claim that the economy became 'tied ever more closely to others'?",
+                      "The removal of most trade barriers among the United States, Canada and Mexico",
+                      [("Sharp cuts in federal income tax rates in 1981", "That was domestic tax policy."),
+                       ("Secret arms sales in the Iran–Contra affair", "That was a political scandal."),
+                       ("Time limits on welfare benefits", "That was domestic social policy.")],
+                      "NAFTA is the passage's own example of closer economic ties.", _R9),
+                 Item("Which earlier development most resembles the debate described in the final sentence?",
+                      "The Alien and Sedition Acts, passed amid fear of war with France",
+                      [("The Homestead Act", "That offered western land to settlers."),
+                       ("The Pure Food and Drug Act", "That regulated food and medicine."),
+                       ("The Interstate Highway Act", "That funded a road network.")],
+                      "In 1798, as after 2001, fear of a foreign threat led to limits on liberties at home.", _R9)]},
+}
+for _per, _tiers in SOURCES_C.items():
+    for _d, _items in _tiers.items():
+        SOURCES[_per][_d] = SOURCES[_per][_d] + _items
+
 SOURCE_TOPIC = {2: "founding", 3: "independence", 4: "jacksonian", 5: "civil_war", 6: "industry_labor",
                 7: "depression_war", 8: "rights_reform"}
 

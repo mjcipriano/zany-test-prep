@@ -127,6 +127,13 @@ class Builder:
         self.pool_cursor = {k: 0 for k in self.pools}
         self.reading = {key: passages.build_reading(key, self.rng)
                         for key in ("main_idea", "inference", "evidence", "structure", "wic")}
+        # each skill's lessons take an even spread of its difficulty band; the
+        # rest of the band becomes that tier's practice bank (see split_reading)
+        self.reading_bank = {}
+        for spec in self.plan.skills:
+            if spec.kind == "reading":
+                self.reading[spec.source], self.reading_bank[spec.skill] = passages.split_reading(
+                    self.reading[spec.source], [n for _, n in spec.tiers])
         self.cross_text = passages.build_cross_text(self.rng)
         self._skill_rngs = {}
         self.lessons = []
@@ -263,6 +270,20 @@ class Builder:
     # ---- practice bank ---------------------------------------------------
     def build_bank(self):
         for spec in self.plan.skills:
+            if spec.kind == "reading":
+                domain, _ = self.skill_index[spec.skill]
+                util.set_option_count(self.plan.option_count_for(domain))
+                for tier, (diff, _n) in enumerate(spec.tiers):
+                    lid = self.lesson_id(spec, diff)
+                    qs = []
+                    for body in self.reading_bank[spec.skill].get(tier, []):
+                        for tf in self.plan.transforms:
+                            body = tf(body, domain, self.rng)
+                        self.seen.add(item_signature(body))
+                        qs.append(self.finalize(body, spec.skill, lid, f"{lid}-b{len(qs) + 1:04d}", diff))
+                    if qs:
+                        self.bank_files[f"{lid}-bank"] = (domain, qs)
+                continue
             if spec.kind != "family" or spec.skill in self.plan.no_bank_skills:
                 continue
             domain, _ = self.skill_index[spec.skill]

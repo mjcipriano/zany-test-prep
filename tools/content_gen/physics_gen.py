@@ -41,6 +41,22 @@ def q(rng, prompt, val, unit, wrong, **kw):
     spare = [(val * k, "Recheck each factor in the calculation.") for k in (2, 0.5, 4, 0.25, 10, 0.1, 3)]
     if not val:
         spare = [(k, "Recheck each factor in the calculation.") for k in (1, 2, 5, 10)]
+    # Answers are chosen to come out round, and a wrong formula usually does not,
+    # so "pick the tidy number" would work too often. When every wrong answer
+    # that would be shown is longer than the right one, usually trade the
+    # longest for a slipped-factor value that is just as tidy.
+    f = _u(unit)
+    shown = []
+    for v, why in wrong:
+        if f(v) != f(val) and f(v) not in {f(x) for x, _ in shown}:
+            shown.append((v, why))
+    shown = shown[:3]
+    if len(shown) == 3 and all(len(f(v)) > len(f(val)) for v, _ in shown) and rng.random() < 0.7:
+        tidy = [s for s in spare if len(f(s[0])) <= len(f(val)) and f(s[0]) != f(val)
+                and f(s[0]) not in {f(v) for v, _ in shown}]
+        if tidy:
+            longest = max(shown, key=lambda t: len(f(t[0])))
+            wrong = [t for t in shown if t is not longest] + [tidy[0]] + [longest]
     return num(rng, prompt, val, list(wrong) + spare, fmt=_u(unit), **kw)
 
 
@@ -1130,7 +1146,7 @@ def tr_kinematics(rng, d):
                      [(w / r, "v = rω."), (w, "Multiply by the radius."), (r * w * w, "That is the centripetal acceleration.")],
                      sub="rotational_kinematics", tags=["rotation", "kinematics"],
                      why=f"v = rω = ({r})({w}) = {dec(r * w)} m/s.")
-        return q(rng, f"A wheel spinning at {w0} rad/s speeds up with a constant angular acceleration of "
+        return q(rng, f"A wheel {'starting from rest' if w0 == 0 else f'spinning at {w0} rad/s'} speeds up with a constant angular acceleration of "
                       f"{al} rad/s² for {t} s. What is its final angular speed?", w0 + al * t, "rad/s",
                  [(al * t, "Add the initial angular speed."), (w0 + al, "Multiply the acceleration by the time."),
                   (w0 * t + al, "Use ω = ω₀ + αt.")],
@@ -1139,7 +1155,7 @@ def tr_kinematics(rng, d):
     if d == "medium":
         t = rng.choice([2, 4])
         th = w0 * t + al * t * t // 2
-        return q(rng, f"A wheel spinning at {w0} rad/s speeds up with a constant angular acceleration of "
+        return q(rng, f"A wheel {'starting from rest' if w0 == 0 else f'spinning at {w0} rad/s'} speeds up with a constant angular acceleration of "
                       f"{al} rad/s² for {t} s. Through what angle does it turn during this time?", th, "rad",
                  [(w0 * t, "Include the ½αt² term."), (w0 * t + al * t * t, "The second term is ½αt²."),
                   (w0 + al * t, "That is the final angular speed.")],
@@ -1883,12 +1899,15 @@ def kn_vectors(rng, d):
                  sub="vectors", tags=["kinematics", "vectors", "displacement"],
                  why=f"The two legs are perpendicular: √({a}² + {b}²) = {h} km.")
     if rng.random() < 0.5:
-        return q(rng, f"A plane flies with an airspeed of {b * 10} m/s due north while a wind blows due east at "
-                      f"{a * 10} m/s. What is the plane's speed relative to the ground?", h * 10, "m/s",
-                 [((a + b) * 10, "Perpendicular velocities add as vectors, not as plain numbers."),
-                  ((b - a) * 10, "Subtracting applies only to opposite directions."), (b * 10, "The wind adds a perpendicular component.")],
+        # airspeed, crosswind, ground speed: Pythagorean triples with a wind an aircraft could actually meet
+        air, wind, ground = rng.choice([(120, 50, 130), (240, 70, 250), (84, 13, 85), (60, 11, 61), (112, 15, 113),
+                                        (144, 17, 145), (80, 18, 82), (180, 19, 181)])
+        return q(rng, f"A plane flies with an airspeed of {air} m/s due north while a wind blows due east at "
+                      f"{wind} m/s. What is the plane's speed relative to the ground?", ground, "m/s",
+                 [(air + wind, "Perpendicular velocities add as vectors, not as plain numbers."),
+                  (air - wind, "Subtracting applies only to opposite directions."), (air, "The wind adds a perpendicular component.")],
                  sub="relative_velocity", tags=["kinematics", "vectors", "relative"],
-                 why=f"The velocities are perpendicular: √({b * 10}² + {a * 10}²) = {h * 10} m/s.")
+                 why=f"The velocities are perpendicular: √({air}² + {wind}²) = {ground} m/s.")
     w, vb, vc = rng.choice([(60, 3, 2), (80, 4, 3), (120, 4, 1.5), (100, 5, 2), (90, 3, 1), (200, 5, 4), (150, 3, 2)])
     t = w / vb
     return q(rng, f"A boat points straight across a river {w} m wide and moves at {vb} m/s relative to the water. "

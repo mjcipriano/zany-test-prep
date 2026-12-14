@@ -111,7 +111,7 @@ pilgrimage | a journey to a place considered sacred | Millions of Muslims travel
 ethnic enclave | a neighborhood where one ethnic group is concentrated and maintains its culture | A city district has shops, signs and newspapers in Chinese. | Immigrants from one country cluster in a few blocks with their own restaurants and places of worship. | ethnicity
 ethnic cleansing | the forced removal of an ethnic group from a territory | Militias drive all members of a minority out of a region. | A government expels an entire people to make an area ethnically uniform. | ethnicity
 toponym | a place name | A town is called "New Amsterdam" by its Dutch founders. | Street names in a city record the heroes of a past era. | language
-secularism | the decline of religious influence in public life | Church attendance falls and laws are made without reference to religion. | A state removes religious instruction from its public schools. | religion
+secularism | a way of life or a policy in which religion plays little part in public affairs | Church attendance falls and laws are made without reference to religion. | A state removes religious instruction from its public schools. | religion
 """),
     # ---- Unit 4 ---------------------------------------------------------------------------------
     _t("hug_political", "States, Nations & Boundaries",

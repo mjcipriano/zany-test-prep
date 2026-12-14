@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = −6x + 27. Which of the following statements about the data point (13, −50) is true?",
+    "prompt": "The scatterplot shows heart rate (bpm) versus minutes of exercise for x-values from 1 to 13, with line of best fit y = 5x + 3. A student uses the model to predict y when x = 27. Which statement best describes this prediction?",
     "choices": [
       {
         "id": "A",
-        "text": "The actual y-value is 1 greater than the value predicted by the line.",
+        "text": "It is an extrapolation beyond the observed data, so it may be unreliable.",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "The actual y-value is 1 less than the value predicted by the line.",
-        "rationale": "The line predicts −51; the actual −50 is above it."
+        "text": "It is reliable because the model gives an exact value, y = 138, at x = 27.",
+        "rationale": "A value from the model is not automatically reliable outside the data's range."
       },
       {
         "id": "C",
-        "text": "The point lies exactly on the line of best fit, so its actual and predicted y-values are equal.",
-        "rationale": "The line predicts −51, not −50."
+        "text": "It cannot be computed because x = 27 does not appear among the data points.",
+        "rationale": "The equation can be evaluated at any x; the issue is reliability."
       },
       {
         "id": "D",
-        "text": "The value predicted by the line at x = 13 is −50, the same as the actual y-value.",
-        "rationale": "−50 is the actual value; the prediction is −51."
+        "text": "It is an interpolation within the range of the observed data, so it is reliable.",
+        "rationale": "x = 27 is beyond the largest observed x-value, 13."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Predicted y = −51; actual = −50; the difference is 1.",
-    "estimated_time_seconds": 95,
+    "explanation": "x = 27 lies outside the observed range (1 to 13), so using the model there is extrapolation.",
+    "estimated_time_seconds": 85,
     "tags": [
       "data",
       "scatterplot",
-      "residual",
-      "family:sp_residual"
+      "association",
+      "family:sp_association"
     ],
     "stimulus": {
       "type": "figure",
@@ -50,42 +50,42 @@
         "caption": "Scatterplot with line of best fit",
         "points": [
           [
+            1,
+            7
+          ],
+          [
             2,
-            13
+            12
           ],
           [
             3,
-            9
+            16
           ],
           [
             4,
-            1
+            23
           ],
           [
-            6,
-            -8
-          ],
-          [
-            9,
-            -26
+            5,
+            26
           ],
           [
             11,
-            -37
+            59
           ],
           [
             13,
-            -50
+            69
           ]
         ],
         "line": {
-          "m": -6,
-          "b": 27
+          "m": 5,
+          "b": 3
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "res=1"
+    "answer_verification": "extrapolate x=27"
   },
   {
     "question_id": "sat-math-scatterplots-hard-b0002",

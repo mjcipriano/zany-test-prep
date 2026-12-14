@@ -283,3 +283,107 @@ class BundleTellTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReadingPassageTests(unittest.TestCase):
+    SKILLS = ("main_idea", "inference", "structure", "wic", "evidence")
+
+    def test_every_passage_is_used_once_per_skill(self):
+        from content_gen import passages
+        items = list(range(len(passages.PASSAGES)))[::-1]          # stand-ins, hardest first
+        for per_lesson in ([14, 14, 14], [20, 20, 20]):
+            stack, bank = passages.split_reading(items, per_lesson)
+            used = stack + [x for tier in bank.values() for x in tier]
+            self.assertEqual(sorted(used), sorted(items))
+            self.assertEqual(len(stack), sum(per_lesson))
+            # popped from the end, the easy lesson comes first and stays inside the easiest band
+            easy = stack[::-1][:per_lesson[0]]
+            self.assertLessEqual(max(easy), len(items) // 3 - 1)
+            hard = stack[::-1][-per_lesson[2]:]
+            self.assertGreaterEqual(min(hard), 2 * (len(items) // 3))
+
+    def test_new_passages_have_five_sound_questions(self):
+        from content_gen import passages_new
+        self.assertEqual(len(passages_new.PASSAGES4), 15)
+        longest = total = 0
+        for p in passages_new.PASSAGES4:
+            self.assertTrue(90 <= len(p["text"].split()) <= 230, p["id"])
+            for skill in self.SKILLS:
+                prompt, options, correct, notes, why = p[skill]
+                self.assertEqual(len(set(options)), 4, (p["id"], skill))
+                self.assertEqual(len(notes), 4)
+                self.assertTrue(notes[correct].startswith("Correct."))
+                lens = [len(o) for o in options]
+                total += 1
+                longest += lens[correct] == max(lens)
+                self.assertLess(lens[correct], 1.3 * max(l for i, l in enumerate(lens) if i != correct),
+                                (p["id"], skill))
+        self.assertLess(longest / total, 0.45)
+
+    def test_new_passages_do_not_close_on_stock_phrasing(self):
+        from content_gen import passages_new
+        stock = re.compile(r"tapestry|testament to|delve|quietly|a reminder that|in other words|more than just|"
+                           r"not just|ultimately|remarkabl|fascinating|whisper|symphony", re.I)
+        for p in passages_new.PASSAGES4:
+            self.assertIsNone(stock.search(p["text"]), p["id"])
+
+    def test_a_solvent_is_never_offered_as_its_own_solute(self):
+        from content_gen import chem_gen
+        rng = random.Random(5)
+        for _ in range(200):
+            body = registry.run_family(chem_gen.gs_solubility, rng, "medium")
+            self.assertNotEqual(right(body), "C₆H₁₄")
+
+
+class HistorySourceTests(unittest.TestCase):
+    def test_every_world_history_topic_has_a_source_passage(self):
+        self.assertEqual([s for s in world_gen.FAMILIES if s not in world_gen.SOURCES], [])
+        for skill, fn in world_gen.SOURCES.items():
+            for d in registry.DIFFICULTIES:
+                body = registry.run_family(fn, random.Random(1), d)
+                self.assertEqual(len(set(texts(body))), 4, (skill, d))
+
+    def test_us_history_periods_with_a_second_passage(self):
+        for period in (1, 5, 7, 9):
+            pools = apush_gen.SOURCES[period]
+            self.assertEqual({d: len(v) for d, v in pools.items()}, {"easy": 2, "medium": 2, "hard": 4})
+            passages = {str(it.stim) for d in pools for it in pools[d]}
+            self.assertEqual(len(passages), 2, period)
+            for d in pools:
+                for it in pools[d]:
+                    self.assertEqual(len({it.right} | {w for w, _ in it.wrong}), 4, it.prompt)
+
+
+class PhysicsTidyNumberTests(unittest.TestCase):
+    def test_the_right_answer_is_not_reliably_the_shortest(self):
+        from content_gen import physics_gen
+        rng = random.Random(12)
+        shortest = n = 0
+        for by in physics_gen.FAMILIES.values():
+            for d in registry.DIFFICULTIES:
+                for fn in by[d]:
+                    for _ in range(6):
+                        body = registry.run_family(fn, rng, d)
+                        lens = [len(t) for t in texts(body)]
+                        n += 1
+                        shortest += (len(right(body)) == min(lens)) / lens.count(min(lens))
+        self.assertLess(shortest / n, 0.36)
+
+
+class SynthesisLengthTests(unittest.TestCase):
+    """The sentence that meets the goal must not be given away by its length."""
+
+    def test_right_sentence_is_not_usually_the_longest(self):
+        from content_gen import rw_gen
+        items = rw_gen._SYNTHESIS
+        longest = sum(len(c) >= max(len(w) for w in ws) for _, _, _, c, ws in items)
+        shortest = sum(len(c) <= min(len(w) for w in ws) for _, _, _, c, ws in items)
+        self.assertLess(longest / len(items), 0.36)
+        self.assertLess(shortest / len(items), 0.40)
+
+    def test_hard_tier_is_not_all_longest(self):
+        from content_gen import rw_gen
+        dense = sorted(rw_gen._SYNTHESIS,
+                       key=lambda it: len(it[3]) + sum(len(n) for n in it[1]))[-11:]
+        longest = sum(len(c) >= max(len(w) for w in ws) for _, _, _, c, ws in dense)
+        self.assertLess(longest, 6)

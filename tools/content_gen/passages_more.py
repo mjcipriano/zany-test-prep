@@ -830,19 +830,16 @@ PASSAGES3 = [
     {
         "id": "moraine", "title": "Stones Out of Place",
         "text": (
-            "Travelers across the farmland of the northern plains sometimes notice a "
-            "boulder the size of a cart sitting alone in a field, miles from any rock of "
-            "its kind. Farmers once called such stones 'erratics,' and the name was apt: "
-            "nothing in the surrounding geology could explain how they got there. The "
-            "explanation lay to the north. During the last ice age, sheets of ice more "
-            "than a kilometer thick crept south, plucking rock from the bedrock beneath "
-            "and carrying it, frozen in place, for hundreds of kilometers. When the "
-            "climate warmed and the ice melted, everything it carried dropped where it "
-            "stood. The ridges of gravel that mark the farthest advance of the ice, called "
-            "moraines, now run across the landscape like the rim of a dried puddle. By "
-            "matching an erratic's minerals to the bedrock where they originate, "
-            "geologists can trace the path of ice that vanished ten thousand years ago, "
-            "reading a map drawn by something that no longer exists."),
+            "Travelers across the farmland of the northern plains sometimes notice a boulder the size of a "
+            "cart sitting alone in a field, miles from any rock of its kind. Farmers once called such stones "
+            "'erratics,' and the name was apt: nothing in the surrounding geology could explain how they got "
+            "there. The explanation lay to the north. During the last ice age, sheets of ice more than a "
+            "kilometer thick crept south, plucking rock from the bedrock beneath and carrying it, frozen in "
+            "place, for hundreds of kilometers. When the climate warmed and the ice melted, everything it "
+            "carried dropped where it stood. The ridges of gravel that mark the farthest advance of the ice, "
+            "called moraines, now run across the landscape like the rim of a dried puddle. By matching an "
+            "erratic's minerals to the bedrock where they originate, geologists can trace the path of ice "
+            "that vanished ten thousand years ago."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
             ["Farmers of the northern plains have long struggled to clear the enormous boulders that litter their fields and block their plows.",
@@ -1643,19 +1640,16 @@ PASSAGES3 = [
     {
         "id": "kelp_otter", "title": "The Otter's Shadow",
         "text": (
-            "Along parts of the northern Pacific coast, forests of kelp rise thirty "
-            "meters from the seafloor, sheltering fish, crabs, and the young of many "
-            "open-water species. In the twentieth century, some of these forests vanished, "
-            "leaving stretches of bare rock that ecologists called urchin barrens. The "
-            "cause was not pollution or warming water but the absence of a single "
-            "predator. Sea otters, hunted nearly to extinction for their fur, had once "
-            "eaten enormous quantities of sea urchins. Without otters, urchin populations "
-            "exploded, and the urchins, which graze on kelp, mowed the forests down. Where "
-            "otters were later reintroduced, the sequence ran in reverse: urchins "
-            "declined, kelp recovered, and within a decade fish returned. The otter is "
-            "what ecologists call a keystone species, an organism whose influence on its "
-            "ecosystem is far larger than its numbers would suggest. Remove the keystone "
-            "and the arch does not weaken gradually. It falls."),
+            "Along parts of the northern Pacific coast, forests of kelp rise thirty meters from the seafloor, "
+            "sheltering fish, crabs, and the young of many open-water species. In the twentieth century, some "
+            "of these forests vanished, leaving stretches of bare rock that ecologists called urchin barrens. "
+            "The cause was not pollution or warming water but the absence of a single predator. Sea otters, "
+            "hunted nearly to extinction for their fur, had once eaten enormous quantities of sea urchins. "
+            "Without otters, urchin populations exploded, and the urchins, which graze on kelp, mowed the "
+            "forests down. Where otters were later reintroduced, the sequence ran in reverse: urchins "
+            "declined, kelp recovered, and within a decade fish returned. The otter is what ecologists call a "
+            "keystone species, an organism whose influence on its ecosystem is far larger than its numbers "
+            "would suggest. Remove the keystone and the arch does not weaken gradually. It falls."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
             ["Pollution and warming water destroyed the kelp forests of the northern Pacific coast during the twentieth century.",
@@ -2011,19 +2005,17 @@ PASSAGES3 = [
     {
         "id": "one_face", "title": "The Moon's Hidden Side",
         "text": (
-            "No one on Earth had seen the far side of the Moon until a spacecraft "
-            "photographed it in 1959, and the reason is not that the Moon fails to "
-            "rotate. It rotates exactly once for every orbit it completes, so that the "
-            "same hemisphere always faces us. This coincidence is not a coincidence. "
-            "Early in its history the Moon spun faster, but Earth's gravity raised a "
-            "slight bulge in its body, and that bulge, dragged along by the Moon's "
-            "rotation, was pulled back by Earth's gravity in a way that acted as a brake. "
-            "Over hundreds of millions of years the spin slowed until the bulge pointed "
-            "steadily at Earth and the braking stopped. Astronomers call the result tidal "
-            "locking, and it is common: most large moons in the solar system show one "
-            "face to their planets. Earth is subject to the same effect from the Moon. "
-            "Our days are lengthening by about two milliseconds per century, which is why "
-            "the Moon, patient as it is, has not yet managed to lock us."),
+            "No one on Earth had seen the far side of the Moon until a spacecraft photographed it in 1959, "
+            "and the reason is not that the Moon fails to rotate. It rotates exactly once for every orbit it "
+            "completes, so that the same hemisphere always faces us. This coincidence is not a coincidence. "
+            "Early in its history the Moon spun faster, but Earth's gravity raised a slight bulge in its "
+            "body, and that bulge, dragged along by the Moon's rotation, was pulled back by Earth's gravity "
+            "in a way that acted as a brake. Over hundreds of millions of years the spin slowed until the "
+            "bulge pointed steadily at Earth and the braking stopped. Astronomers call the result tidal "
+            "locking, and it is common: most large moons in the solar system show one face to their planets. "
+            "Earth is subject to the same effect from the Moon. Our days are lengthening by about two "
+            "milliseconds per century, far too slowly for the Earth to have become locked to the Moon in "
+            "turn."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
             ["The Moon does not rotate, which is why its far side could not be seen until a spacecraft photographed it.",
@@ -2235,22 +2227,18 @@ PASSAGES3 = [
     {
         "id": "free_sample", "title": "The Price of a Gift",
         "text": (
-            "Grocery stores do not give away cubes of cheese on toothpicks out of "
-            "generosity. The practice exploits one of the most reliable regularities in "
-            "human behavior: a person who receives something, even something trivial and "
-            "unrequested, feels obliged to give something back. In one field experiment, "
-            "waiters who left a single mint with the bill saw tips rise by about three "
-            "percent. Two mints raised tips by fourteen percent. The most striking result "
-            "came when the waiter left one mint, began to walk away, then turned back and "
-            "offered a second 'for you especially.' Tips rose by twenty-three percent, "
-            "though the customers received exactly what the two-mint group had received. "
-            "The difference lay in the apparent intention. A gift that seems personal "
-            "creates a larger debt than one that seems routine. The obligation operates "
-            "below the level of argument; customers who were later told about the "
-            "experiment generally insisted the mints had not affected them. "
-            "Anthropologists have documented the same pull in societies with no "
-            "restaurants and no mints. The gift, it seems, has always come with a "
-            "string."),
+            "Grocery stores do not give away cubes of cheese on toothpicks out of generosity. The practice "
+            "exploits one of the most reliable regularities in human behavior: a person who receives "
+            "something, even something trivial and unrequested, feels obliged to give something back. In one "
+            "field experiment, waiters who left a single mint with the bill saw tips rise by about three "
+            "percent. Two mints raised tips by fourteen percent. The most striking result came when the "
+            "waiter left one mint, began to walk away, then turned back and offered a second 'for you "
+            "especially.' Tips rose by twenty-three percent, though the customers received exactly what the "
+            "two-mint group had received. The difference lay in the apparent intention. A gift that seems "
+            "personal creates a larger debt than one that seems routine. The obligation operates below the "
+            "level of argument; customers who were later told about the experiment generally insisted the "
+            "mints had not affected them. Anthropologists have documented the same pull in societies with no "
+            "restaurants and no mints."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
             ["Restaurants can reliably increase their tips by instructing waiters to leave exactly two mints with every bill they present.",
@@ -2312,19 +2300,16 @@ PASSAGES3 = [
     {
         "id": "lichen_rock", "title": "First on the Stone",
         "text": (
-            "On a fresh lava flow or a boulder newly exposed by a retreating glacier, the "
-            "first living thing to arrive is usually something most people would not "
-            "notice: a gray or orange crust, flat as paint, called a lichen. A lichen is "
-            "not one organism but two. A fungus provides the structure and anchors itself "
-            "to bare rock; algae living inside it carry out photosynthesis and supply "
-            "sugars to both. Neither partner could survive alone on stone, but together "
-            "they can live where there is no soil at all. Over decades the lichen "
-            "secretes weak acids that etch the rock surface, and its own dead layers mix "
-            "with windblown dust to form the first thin smear of soil. Mosses follow, "
-            "then grasses, then shrubs whose roots pry the rock apart further. The lichen "
-            "is long gone by the time trees arrive, shaded out by the forest it made "
-            "possible. Ecologists call it a pioneer species, and like many pioneers it "
-            "does not get to enjoy what it built."),
+            "On a fresh lava flow or a boulder newly exposed by a retreating glacier, the first living thing "
+            "to arrive is usually something most people would not notice: a gray or orange crust, flat as "
+            "paint, called a lichen. A lichen is not one organism but two. A fungus provides the structure "
+            "and anchors itself to bare rock; algae living inside it carry out photosynthesis and supply "
+            "sugars to both. Neither partner could survive alone on stone, but together they can live where "
+            "there is no soil at all. Over decades the lichen secretes weak acids that etch the rock surface, "
+            "and its own dead layers mix with windblown dust to form the first thin smear of soil. Mosses "
+            "follow, then grasses, then shrubs whose roots pry the rock apart further. The lichen is long "
+            "gone by the time trees arrive, shaded out by the forest it made possible. Ecologists call it a "
+            "pioneer species, and like many pioneers it does not get to enjoy what it built."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
             ["Lichens are the only organisms capable of surviving on bare rock, and they persist there long after forests have grown.",
@@ -2610,20 +2595,17 @@ PASSAGES3 = [
     {
         "id": "hot_streets", "title": "Islands of Heat",
         "text": (
-            "On a summer night, the center of a large city can be as much as seven "
-            "degrees Celsius warmer than the farmland an hour's drive away. "
-            "Meteorologists call the phenomenon an urban heat island, and its causes are "
-            "not mysterious. Asphalt and dark roofing absorb sunlight by day and release "
-            "the heat slowly after dark. Buildings block the wind that would carry warmth "
-            "away. Pavement sheds rain into drains instead of letting it soak into soil, "
-            "so the city loses the cooling that evaporation from damp ground would "
-            "provide. Engines and air conditioners add their own exhaust heat. What is "
-            "less obvious is how unevenly the burden falls. In one city's survey, "
-            "neighborhoods with the fewest trees were on average four degrees warmer "
-            "than those with the most, and those neighborhoods were, almost without "
-            "exception, the poorest. Planting trees is slow, but studies of streets that "
-            "received them suggest that a mature canopy can erase much of the difference, "
-            "and that the shade arrives, for once, exactly where it is needed most."),
+            "On a summer night, the center of a large city can be as much as seven degrees Celsius warmer "
+            "than the farmland an hour's drive away. Meteorologists call the phenomenon an urban heat island, "
+            "and its causes are not mysterious. Asphalt and dark roofing absorb sunlight by day and release "
+            "the heat slowly after dark. Buildings block the wind that would carry warmth away. Pavement "
+            "sheds rain into drains instead of letting it soak into soil, so the city loses the cooling that "
+            "evaporation from damp ground would provide. Engines and air conditioners add their own exhaust "
+            "heat. What is less obvious is how unevenly the burden falls. In one city's survey, neighborhoods "
+            "with the fewest trees were on average four degrees warmer than those with the most, and those "
+            "neighborhoods were, almost without exception, the poorest. Planting trees is slow, but studies "
+            "of streets that received them suggest that a mature canopy can erase much of the difference, and "
+            "the streets with the fewest trees are the ones that stand to gain the most."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
             ["Urban heat islands are caused mainly by the exhaust from engines and air conditioners, which raise temperatures by seven degrees.",

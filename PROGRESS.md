@@ -26,7 +26,44 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.2.0)
+## Latest state (v3.3.0)
+
+- **Reading passages (3.3.0).** Fifteen new passages (`passages_new.py`, 75 questions): reported
+  science and history with real names, dates and figures (Wald, Leavitt, Snow, Maguire's cab
+  drivers, Goldgar on tulips, Anning, Wegener, Betty the crow, Nightingale, Vivian Maier,
+  Tacoma Narrows), one argument with a concession, and four short narratives that stop
+  without a moral. `passages.split_reading` now cuts each skill's passages into three bands by
+  reading difficulty: a lesson takes 14 (ACT: 20) spread across its band and the rest of the
+  band becomes that tier's practice bank. Before this, the densest 27 passages were never used
+  on the SAT. Each SAT/PSAT reading skill goes from 42 to 84 questions.
+- **Read by hand this round:** every dated event in the U.S. and world history tables (305
+  rows) and every U.S. Government definition (123), all of which checked out; a sample of
+  chemistry, physics, calculus and statistics items, which turned up one bad question (the
+  solvent hexane offered as the thing most soluble in hexane; fixed). Seven older passages
+  lost a flourish at the end where no question depended on it; the other 62 older passages
+  keep their original, more polished voice.
+- **Older passages rewritten.** The 32 short passages of the first set were rewritten in the
+  same plainer, reported voice, with checked specifics added (the 1817 draisine, Svalbard and
+  the 2015 Aleppo withdrawal, von Frisch, EPICA's 800,000 years, the Aswan dam and the Nile
+  delta). Every detail a question relies on was kept, and nine options that cited removed
+  sentences were rewritten. The 37 longer passages of sets 2 and 3 were read and left as they
+  are apart from four endings: they are denser, already varied in form, and their evidence
+  questions quote them word for word.
+- **Read by hand, second round:** all Biology (129), Psychology (146) and Human Geography (142)
+  definitions; two were tightened (lipid, secularism). A further sample of 32 numeric items
+  turned up two bad premises (a wheel "spinning at 0 rad/s", a 300 m/s crosswind), both fixed.
+- **More history passages.** AP World History: six new source passages, so every topic has one
+  (15, up from 9). AP U.S. History: four more (20, up from 16), giving periods 1 and 9 a
+  second passage and the Reconstruction and World War II topics a second as well.
+- **Cues.** AP Physics: when every wrong answer would be longer than the round right one, the
+  longest is usually traded for an equally tidy slipped-factor value (two of three flagged
+  topics cleared; Newton's laws is still at 50%). The new passages' right answers are now the
+  longest choice 19% of the time. In rhetorical synthesis one wrong
+  sentence was lengthened in 13 of the 33 items, so the right one is the longest in 8 (was 21).
+- Content versions: SAT/ACT 2.7.0, PSAT 1.1.0, AP Chemistry/Physics 1/U.S. History 1.2.0,
+  AP Biology/World History/Human Geography 1.1.0.
+
+## Earlier: v3.2.0
 
 - **Question review (all 15 exams).** Measured with `tools/audit/quality_report.py`
   (`--detail` per skill, `--tells` for cues) and guarded by `tools/tests/test_quality.py`.
@@ -47,7 +84,7 @@ way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
   - *Defects found in released content and fixed:* "$567/10" dollar amounts and garbled
     ratio wording (`rp_tax_tip`, `rp_ratio`), "a 8%"/"a 8-foot" (`util.a_an`), nonsense
     lead-in sentences on hard transition and modifier items, a percentile that rounded 52.5.
-  - *Still open:* SAT/PSAT reading skills have 42 passages each (14 per tier); AP Physics
+  - *Still open (reading fixed in 3.3.0):* AP Physics
     answers are more often the "round" number in three topics; `mod_opening_phrase` and
     rhetorical synthesis still favor one length. The audit's remaining failures are parser
     false positives on calculus notation (`apcalcab`, `apcalcbc`).
@@ -95,8 +132,8 @@ way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
   `masteryKey`). Nothing in `lib/features/` hard-codes an exam: domains, the timed-test
   layout and the score scale come from the bundle (`Exam.timedTest`, `Exam.scoring`,
   `ExamScoring` — SAT 200–800/1600, ACT 1–36 + composite of English/Math/Reading).
-- **Content (SAT/ACT 2.6.0, released AP courses 1.1.0, new exams 1.0.0):** SAT 126 lessons / 32,355 questions; ACT
-  156 lessons / 23,250 questions (English, Math with 5 choices,
+- **Content (SAT/ACT 2.6.0, released AP courses 1.1.0, new exams 1.0.0):** SAT 126 lessons / 32,565 questions; ACT
+  156 lessons / 23,370 questions (English, Math with 5 choices,
   Reading incl. 15 ACT-length passage sets, Science). Generated by `tools/generate_content.py` walking per-exam plans
   (`tools/content_gen/exam_plans.py`) over **question families** (`registry.py`):
   every skill has several distinct question forms per difficulty, round-robined within
@@ -105,7 +142,7 @@ way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
   bracketed-portion / NO CHANGE format (`exam_plans.act_no_change`).
 - **Generators:** math (`math_gen.py`, `math_extra.py`, ACT-only `math_act.py`),
   writing (`rw_gen.py`, `rw_extra.py`, ACT usage `rw_act.py`), reading passages
-  (`passages*.py`, shared: 69 passages + 29 paired sets), science (`science_gen.py`: 40
+  (`passages*.py`, shared: 84 passages + 29 paired sets), science (`science_gen.py`: 40
   computed experiment scenarios + 21 authored viewpoint sets), teaching cards (`teaching*.py`).
 - **Avatar & pets:** pack `mjcipriano/zany-test-prep-avatars` **v3.2.1** vendored by
   `tools/sync_avatars.py --full` (sprites downscaled to 384 px; `--local <checkout>`

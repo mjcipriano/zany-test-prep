@@ -11,36 +11,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, what is the combined number of centimeters for A and C?",
+    "prompt": "Based on the table, what is the total number of centimeters for all 4 plants combined?",
     "choices": [
       {
         "id": "A",
-        "text": "48",
-        "rationale": "That is one row only."
+        "text": "34",
+        "rationale": "That is the mean, not the total."
       },
       {
         "id": "B",
-        "text": "100",
-        "rationale": "Add only the two requested rows."
+        "text": "120",
+        "rationale": "This omits the smallest value."
       },
       {
         "id": "C",
-        "text": "90",
+        "text": "136",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "Add the two values; don't subtract."
+        "text": "58",
+        "rationale": "This is only the largest single value."
       },
       {
         "id": "E",
-        "text": "136",
-        "rationale": "Only two of the plants are asked about."
+        "text": "72",
+        "rationale": "This is not what the calculation gives; work through each step again."
       }
     ],
     "correct_choice": "C",
-    "explanation": "48 + 42 = 90.",
+    "explanation": "Add the values: 16 + 24 + 58 + 38 = 136.",
     "estimated_time_seconds": 70,
     "tags": [
       "data",
@@ -58,24 +58,24 @@
         "rows": [
           [
             "A",
-            "48"
+            "16"
           ],
           [
             "B",
-            "10"
+            "24"
           ],
           [
             "C",
-            "42"
+            "58"
           ],
           [
             "D",
-            "36"
+            "38"
           ]
         ]
       }
     },
-    "answer_verification": "val=90"
+    "answer_verification": "val=136"
   },
   {
     "question_id": "act-math-data-analysis-easy-q02",
@@ -89,36 +89,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows tickets for 4 days, but the value for Thu is missing. If the total for all 4 is 142, what is the missing value?",
+    "prompt": "The table shows tickets for 4 days, but the value for Tue is missing. If the total for all 4 is 130, what is the missing value?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "30",
+        "rationale": "Subtract every known row from the total."
       },
       {
         "id": "B",
-        "text": "35",
-        "rationale": "That is the mean, not necessarily the missing value."
+        "text": "130",
+        "rationale": "That is the total, not the missing value."
       },
       {
         "id": "C",
-        "text": "53",
-        "rationale": "Correct."
+        "text": "120",
+        "rationale": "That is the sum of the other rows, not the missing one."
       },
       {
         "id": "D",
-        "text": "23",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "32",
+        "rationale": "That is the mean, not necessarily the missing value."
       },
       {
         "id": "E",
-        "text": "13",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "10",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "142 − (39 + 10 + 40) = 53.",
+    "correct_choice": "E",
+    "explanation": "130 − (40 + 20 + 60) = 10.",
     "estimated_time_seconds": 75,
     "tags": [
       "data",
@@ -136,24 +136,24 @@
         "rows": [
           [
             "Mon",
-            "39"
-          ],
-          [
-            "Tue",
-            "10"
-          ],
-          [
-            "Wed",
             "40"
           ],
           [
-            "Thu",
+            "Tue",
             "?"
+          ],
+          [
+            "Wed",
+            "20"
+          ],
+          [
+            "Thu",
+            "60"
           ]
         ]
       }
     },
-    "answer_verification": "missing=53"
+    "answer_verification": "missing=10"
   },
   {
     "question_id": "act-math-data-analysis-easy-q03",
@@ -167,31 +167,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of tickets for 4 days in 2021 and 2022 (a total of 175 in 2021 and 129 in 2022). Which day had the greatest increase in tickets from 2021 to 2022?",
+    "prompt": "The table shows the number of tickets for 4 days in 2021 and 2022 (a total of 235 in 2021 and 289 in 2022). Which day had the greatest increase in tickets from 2021 to 2022?",
     "choices": [
       {
         "id": "A",
-        "text": "Mon",
-        "rationale": "Correct."
+        "text": "Thu",
+        "rationale": "Thu changed by 12, which is not the greatest increase."
       },
       {
         "id": "B",
-        "text": "Wed",
-        "rationale": "Wed changed by −20, which is not the greatest increase."
+        "text": "Mon",
+        "rationale": "Mon changed by 13, which is not the greatest increase."
       },
       {
         "id": "C",
-        "text": "Thu",
-        "rationale": "Thu changed by −19, which is not the greatest increase."
+        "text": "Wed",
+        "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "Tue",
-        "rationale": "Tue changed by −24, which is not the greatest increase."
+        "rationale": "Tue changed by 10, which is not the greatest increase."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Compute 2022 − 2021 for each row; Mon increased by 17, the most.",
+    "correct_choice": "C",
+    "explanation": "Compute 2022 − 2021 for each row; Wed increased by 19, the most.",
     "estimated_time_seconds": 80,
     "tags": [
       "data",
@@ -211,28 +211,28 @@
         "rows": [
           [
             "Mon",
-            "20",
-            "37"
+            "74",
+            "87"
           ],
           [
             "Tue",
-            "69",
-            "45"
+            "41",
+            "51"
           ],
           [
             "Wed",
-            "62",
-            "42"
+            "71",
+            "90"
           ],
           [
             "Thu",
-            "24",
-            "5"
+            "49",
+            "61"
           ]
         ]
       }
     },
-    "answer_verification": "Mon"
+    "answer_verification": "Wed"
   },
   {
     "question_id": "act-math-data-analysis-easy-q04",
@@ -250,32 +250,32 @@
     "choices": [
       {
         "id": "A",
-        "text": "52",
-        "rationale": "Divide by the change in the first column too."
-      },
-      {
-        "id": "B",
-        "text": "26",
-        "rationale": "That is a value from the table, not the rate."
-      },
-      {
-        "id": "C",
-        "text": "1/13",
+        "text": "1/3",
         "rationale": "Divide the second column by the first, not the reverse."
       },
       {
-        "id": "D",
-        "text": "13",
+        "id": "B",
+        "text": "1",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "3",
         "rationale": "Correct."
       },
       {
-        "id": "E",
-        "text": "16",
+        "id": "D",
+        "text": "8",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "E",
+        "text": "6",
+        "rationale": "That is a value from the table, not the rate."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Divide any row: 26 ÷ 2 = 13 gallons per minute.",
+    "correct_choice": "C",
+    "explanation": "Divide any row: 6 ÷ 2 = 3 gallons per minute.",
     "estimated_time_seconds": 75,
     "tags": [
       "data",
@@ -294,24 +294,24 @@
         "rows": [
           [
             "2",
-            "26"
+            "6"
           ],
           [
-            "6",
-            "78"
+            "4",
+            "12"
+          ],
+          [
+            "5",
+            "15"
           ],
           [
             "7",
-            "91"
-          ],
-          [
-            "8",
-            "104"
+            "21"
           ]
         ]
       }
     },
-    "answer_verification": "r=13,val=13"
+    "answer_verification": "r=3,val=3"
   },
   {
     "question_id": "act-math-data-analysis-easy-q05",
@@ -325,36 +325,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of millimeters of rain recorded for 4 months, 209 in all. Which of the following statements is supported by the data?",
+    "prompt": "The table shows the number of bikes recorded for 4 stores, 125 in all. Which of the following statements is supported by the data?",
     "choices": [
       {
         "id": "A",
-        "text": "Feb recorded more millimeters of rain than any other month.",
-        "rationale": "Feb has the least value, 39."
+        "text": "The total number of bikes for all 4 stores is 138.",
+        "rationale": "The values sum to 125."
       },
       {
         "id": "B",
-        "text": "Jan recorded more millimeters of rain than any other month.",
-        "rationale": "Correct."
+        "text": "East recorded more bikes than any other store.",
+        "rationale": "East has the least value, 10."
       },
       {
         "id": "C",
-        "text": "Jan recorded fewer millimeters of rain than Feb recorded.",
-        "rationale": "Jan has 64, far more than Feb's 39."
+        "text": "North recorded the greatest number of bikes of any store.",
+        "rationale": "West has 43, more than North."
       },
       {
         "id": "D",
-        "text": "Mar recorded the greatest number of millimeters of rain of any month.",
-        "rationale": "Jan has 64, more than Mar."
+        "text": "West recorded fewer bikes than East recorded.",
+        "rationale": "West has 43, far more than East's 10."
       },
       {
         "id": "E",
-        "text": "The total number of millimeters of rain for all 4 months is 223.",
-        "rationale": "The values sum to 209."
+        "text": "West recorded more bikes than any other store.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Jan has the largest value in the table (64).",
+    "correct_choice": "E",
+    "explanation": "West has the largest value in the table (43).",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -365,27 +365,27 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Monthly rainfall",
+        "caption": "Bike sales by store",
         "headers": [
-          "Month",
-          "Rainfall (mm)"
+          "Store",
+          "Bikes sold"
         ],
         "rows": [
           [
-            "Jan",
-            "64"
+            "North",
+            "40"
           ],
           [
-            "Feb",
-            "39"
+            "South",
+            "32"
           ],
           [
-            "Mar",
-            "56"
+            "East",
+            "10"
           ],
           [
-            "Apr",
-            "50"
+            "West",
+            "43"
           ]
         ]
       }
@@ -404,36 +404,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table groups 44 members by age. How many members have a age of at least 15?",
+    "prompt": "The table groups 45 items by price (dollars). How many items have a price of at least 70?",
     "choices": [
       {
         "id": "A",
-        "text": "44",
-        "rationale": "The interval 10–14 is below the cutoff."
+        "text": "14",
+        "rationale": "That counts the intervals below the cutoff."
       },
       {
         "id": "B",
-        "text": "40",
-        "rationale": "Correct."
+        "text": "33",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
-        "text": "9",
-        "rationale": "Include all higher intervals too."
+        "text": "43",
+        "rationale": "The interval 60–69 is below the cutoff."
       },
       {
         "id": "D",
-        "text": "35",
-        "rationale": "That excludes only one interval."
+        "text": "31",
+        "rationale": "Correct."
       },
       {
         "id": "E",
-        "text": "4",
-        "rationale": "That counts the intervals below the cutoff."
+        "text": "28",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Add the frequencies of the intervals from 15–19 upward: 9 + 6 + 13 + 12 = 40.",
+    "correct_choice": "D",
+    "explanation": "Add the frequencies of the intervals from 70–79 upward: 14 + 10 + 7 = 31.",
     "estimated_time_seconds": 80,
     "tags": [
       "data",
@@ -446,34 +446,34 @@
       "table": {
         "caption": "Frequency table",
         "headers": [
-          "Age",
-          "Number of members"
+          "Price (dollars)",
+          "Number of items"
         ],
         "rows": [
           [
-            "10–14",
-            "4"
+            "50–59",
+            "2"
           ],
           [
-            "15–19",
-            "9"
-          ],
-          [
-            "20–24",
-            "6"
-          ],
-          [
-            "25–29",
-            "13"
-          ],
-          [
-            "30–34",
+            "60–69",
             "12"
+          ],
+          [
+            "70–79",
+            "14"
+          ],
+          [
+            "80–89",
+            "10"
+          ],
+          [
+            "90–99",
+            "7"
           ]
         ]
       }
     },
-    "answer_verification": "val=40"
+    "answer_verification": "val=31"
   },
   {
     "question_id": "act-math-data-analysis-easy-q07",
@@ -487,36 +487,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows millimeters of rain for 4 months split into girls and boys (410 in all). What is the combined total for Mar?",
+    "prompt": "The table shows tickets for 4 days split into home and away (391 in all). What is the combined total for Tue?",
     "choices": [
       {
         "id": "A",
-        "text": "114",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "48",
-        "rationale": "That is only the girls value."
-      },
-      {
-        "id": "C",
-        "text": "18",
+        "text": "32",
         "rationale": "Add the two columns; don't subtract."
       },
       {
+        "id": "B",
+        "text": "79",
+        "rationale": "That is only the away value."
+      },
+      {
+        "id": "C",
+        "text": "136",
+        "rationale": "Arithmetic slip."
+      },
+      {
         "id": "D",
-        "text": "66",
-        "rationale": "That is only the boys value."
+        "text": "47",
+        "rationale": "That is only the home value."
       },
       {
         "id": "E",
-        "text": "124",
-        "rationale": "Arithmetic slip."
+        "text": "126",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "48 + 66 = 114.",
+    "correct_choice": "E",
+    "explanation": "47 + 79 = 126.",
     "estimated_time_seconds": 70,
     "tags": [
       "data",
@@ -527,37 +527,37 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Monthly rainfall by girls and boys",
+        "caption": "Daily ticket sales by home and away",
         "headers": [
-          "Month",
-          "Girls",
-          "Boys"
+          "Day",
+          "Home",
+          "Away"
         ],
         "rows": [
           [
-            "Jan",
-            "25",
+            "Mon",
+            "71",
             "64"
           ],
           [
-            "Feb",
-            "65",
-            "46"
+            "Tue",
+            "47",
+            "79"
           ],
           [
-            "Mar",
-            "48",
-            "66"
+            "Wed",
+            "20",
+            "21"
           ],
           [
-            "Apr",
-            "77",
-            "19"
+            "Thu",
+            "64",
+            "25"
           ]
         ]
       }
     },
-    "answer_verification": "val=114"
+    "answer_verification": "val=126"
   },
   {
     "question_id": "act-math-data-analysis-easy-q08",
@@ -571,36 +571,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, what is the total number of points for all 4 teams combined?",
+    "prompt": "Based on the table, how many more millimeters of rain does the greatest month have than the least?",
     "choices": [
       {
         "id": "A",
-        "text": "36",
-        "rationale": "That is the mean, not the total."
-      },
-      {
-        "id": "B",
-        "text": "165",
-        "rationale": "This double-counts the smallest value."
-      },
-      {
-        "id": "C",
-        "text": "54",
-        "rationale": "This is only the largest single value."
-      },
-      {
-        "id": "D",
-        "text": "144",
+        "text": "31",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "44",
+        "rationale": "This is only the greatest value."
+      },
+      {
+        "id": "C",
+        "text": "33",
+        "rationale": "Recheck the subtraction."
+      },
+      {
+        "id": "D",
+        "text": "109",
+        "rationale": "This is the total, not the difference."
+      },
+      {
         "id": "E",
-        "text": "123",
-        "rationale": "This omits the smallest value."
+        "text": "57",
+        "rationale": "Subtract; don't add."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Add the values: 46 + 21 + 23 + 54 = 144.",
+    "correct_choice": "A",
+    "explanation": "Greatest 44 − least 13 = 31.",
     "estimated_time_seconds": 70,
     "tags": [
       "data",
@@ -610,32 +610,32 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Points scored",
+        "caption": "Monthly rainfall",
         "headers": [
-          "Team",
-          "Points scored"
+          "Month",
+          "Rainfall (mm)"
         ],
         "rows": [
           [
-            "Hawks",
-            "46"
+            "Jan",
+            "44"
           ],
           [
-            "Bears",
-            "21"
+            "Feb",
+            "13"
           ],
           [
-            "Otters",
-            "23"
+            "Mar",
+            "16"
           ],
           [
-            "Lynx",
-            "54"
+            "Apr",
+            "36"
           ]
         ]
       }
     },
-    "answer_verification": "val=144"
+    "answer_verification": "val=31"
   },
   {
     "question_id": "act-math-data-analysis-easy-q09",
@@ -649,36 +649,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows bikes for 4 stores, but the value for South is missing. If the total for all 4 is 115, what is the missing value?",
+    "prompt": "The table shows millimeters of rain for 4 months, but the value for Mar is missing. If the total for all 4 is 155, what is the missing value?",
     "choices": [
       {
         "id": "A",
-        "text": "103",
-        "rationale": "That is the sum of the other rows, not the missing one."
-      },
-      {
-        "id": "B",
-        "text": "28",
-        "rationale": "That is the mean, not necessarily the missing value."
-      },
-      {
-        "id": "C",
-        "text": "35",
+        "text": "65",
         "rationale": "Subtract every known row from the total."
       },
       {
+        "id": "B",
+        "text": "34",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "121",
+        "rationale": "That is the sum of the other rows, not the missing one."
+      },
+      {
         "id": "D",
-        "text": "115",
+        "text": "155",
         "rationale": "That is the total, not the missing value."
       },
       {
         "id": "E",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "38",
+        "rationale": "That is the mean, not necessarily the missing value."
       }
     ],
-    "correct_choice": "E",
-    "explanation": "115 − (27 + 53 + 23) = 12.",
+    "correct_choice": "B",
+    "explanation": "155 − (31 + 50 + 40) = 34.",
     "estimated_time_seconds": 75,
     "tags": [
       "data",
@@ -688,32 +688,32 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Bike sales by store",
+        "caption": "Monthly rainfall",
         "headers": [
-          "Store",
-          "Bikes sold"
+          "Month",
+          "Rainfall (mm)"
         ],
         "rows": [
           [
-            "North",
-            "27"
+            "Jan",
+            "31"
           ],
           [
-            "South",
+            "Feb",
+            "50"
+          ],
+          [
+            "Mar",
             "?"
           ],
           [
-            "East",
-            "53"
-          ],
-          [
-            "West",
-            "23"
+            "Apr",
+            "40"
           ]
         ]
       }
     },
-    "answer_verification": "missing=12"
+    "answer_verification": "missing=34"
   },
   {
     "question_id": "act-math-data-analysis-easy-q10",
@@ -727,31 +727,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of bikes for 4 stores in 2021 and 2022 (a total of 184 in 2021 and 131 in 2022). Which store had the greatest increase in bikes from 2021 to 2022?",
+    "prompt": "The table shows the number of centimeters for 4 plants in 2022 and 2023 (a total of 191 in 2022 and 183 in 2023). Which plant had the greatest increase in centimeters from 2022 to 2023?",
     "choices": [
       {
         "id": "A",
-        "text": "East",
-        "rationale": "East changed by −10, which is not the greatest increase."
+        "text": "B",
+        "rationale": "B changed by −18, which is not the greatest increase."
       },
       {
         "id": "B",
-        "text": "West",
-        "rationale": "Correct."
+        "text": "C",
+        "rationale": "C changed by −7, which is not the greatest increase."
       },
       {
         "id": "C",
-        "text": "South",
-        "rationale": "South changed by −20, which is not the greatest increase."
+        "text": "A",
+        "rationale": "A changed by −6, which is not the greatest increase."
       },
       {
         "id": "D",
-        "text": "North",
-        "rationale": "North changed by −14, which is not the greatest increase."
+        "text": "D",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Compute 2022 − 2021 for each row; West increased by -9, the most.",
+    "correct_choice": "D",
+    "explanation": "Compute 2023 − 2022 for each row; D increased by 23, the most.",
     "estimated_time_seconds": 80,
     "tags": [
       "data",
@@ -762,37 +762,37 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Bike sales by store, 2021 and 2022",
+        "caption": "Plant heights, 2022 and 2023",
         "headers": [
-          "Store",
-          "2021",
-          "2022"
+          "Plant",
+          "2022",
+          "2023"
         ],
         "rows": [
           [
-            "North",
-            "61",
-            "47"
+            "A",
+            "59",
+            "53"
           ],
           [
-            "South",
-            "45",
-            "25"
+            "B",
+            "28",
+            "10"
           ],
           [
-            "East",
+            "C",
             "31",
-            "21"
+            "24"
           ],
           [
-            "West",
-            "47",
-            "38"
+            "D",
+            "73",
+            "96"
           ]
         ]
       }
     },
-    "answer_verification": "West"
+    "answer_verification": "D"
   },
   {
     "question_id": "act-math-data-analysis-easy-q11",
@@ -810,32 +810,32 @@
     "choices": [
       {
         "id": "A",
-        "text": "30",
-        "rationale": "Recheck the division."
+        "text": "3",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1/15",
-        "rationale": "Divide the second column by the first, not the reverse."
+        "text": "13",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
-        "text": "16",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "45",
+        "text": "6",
         "rationale": "That is a value from the table, not the rate."
       },
       {
+        "id": "D",
+        "text": "1/3",
+        "rationale": "Divide the second column by the first, not the reverse."
+      },
+      {
         "id": "E",
-        "text": "15",
-        "rationale": "Correct."
+        "text": "8",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "E",
-    "explanation": "Divide any row: 45 ÷ 3 = 15 dollars per item.",
+    "correct_choice": "A",
+    "explanation": "Divide any row: 6 ÷ 2 = 3 dollars per item.",
     "estimated_time_seconds": 75,
     "tags": [
       "data",
@@ -853,25 +853,25 @@
         ],
         "rows": [
           [
-            "3",
-            "45"
+            "2",
+            "6"
           ],
           [
             "4",
-            "60"
+            "12"
           ],
           [
             "5",
-            "75"
+            "15"
           ],
           [
-            "9",
-            "135"
+            "8",
+            "24"
           ]
         ]
       }
     },
-    "answer_verification": "r=15,val=15"
+    "answer_verification": "r=3,val=3"
   },
   {
     "question_id": "act-math-data-analysis-easy-q12",
@@ -885,36 +885,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of tickets recorded for 4 days, 208 in all. Which of the following statements is supported by the data?",
+    "prompt": "The table shows the number of millimeters of rain recorded for 4 months, 163 in all. Which of the following statements is supported by the data?",
     "choices": [
       {
         "id": "A",
-        "text": "Mon recorded more tickets than any other day.",
-        "rationale": "Mon has the least value, 15."
+        "text": "The total number of millimeters of rain for all 4 months is 175.",
+        "rationale": "The values sum to 163."
       },
       {
         "id": "B",
-        "text": "Wed recorded more tickets than any other day.",
-        "rationale": "Correct."
+        "text": "Feb recorded fewer millimeters of rain than Mar recorded.",
+        "rationale": "Feb has 68, far more than Mar's 13."
       },
       {
         "id": "C",
-        "text": "The total number of tickets for all 4 days is 213.",
-        "rationale": "The values sum to 208."
+        "text": "Feb recorded more millimeters of rain than any other month.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Wed recorded fewer tickets than Mon recorded.",
-        "rationale": "Wed has 78, far more than Mon's 15."
+        "text": "Apr recorded the greatest number of millimeters of rain of any month.",
+        "rationale": "Feb has 68, more than Apr."
       },
       {
         "id": "E",
-        "text": "Thu recorded the greatest number of tickets of any day.",
-        "rationale": "Wed has 78, more than Thu."
+        "text": "Mar recorded more millimeters of rain than any other month.",
+        "rationale": "Mar has the least value, 13."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Wed has the largest value in the table (78).",
+    "correct_choice": "C",
+    "explanation": "Feb has the largest value in the table (68).",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -925,27 +925,27 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Daily ticket sales",
+        "caption": "Monthly rainfall",
         "headers": [
-          "Day",
-          "Tickets sold"
+          "Month",
+          "Rainfall (mm)"
         ],
         "rows": [
           [
-            "Mon",
-            "15"
+            "Jan",
+            "38"
           ],
           [
-            "Tue",
-            "57"
+            "Feb",
+            "68"
           ],
           [
-            "Wed",
-            "78"
+            "Mar",
+            "13"
           ],
           [
-            "Thu",
-            "58"
+            "Apr",
+            "44"
           ]
         ]
       }
@@ -964,36 +964,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table groups 51 students by score. How many students have a score of at least 90?",
+    "prompt": "The table groups 34 commuters by minutes. How many commuters have a minutes of at least 110?",
     "choices": [
       {
         "id": "A",
-        "text": "20",
+        "text": "10",
         "rationale": "That counts the intervals below the cutoff."
       },
       {
         "id": "B",
-        "text": "31",
-        "rationale": "Correct."
+        "text": "26",
+        "rationale": "The interval 105–109 is below the cutoff."
       },
       {
         "id": "C",
-        "text": "39",
-        "rationale": "The interval 70–89 is below the cutoff."
+        "text": "14",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "46",
-        "rationale": "That excludes only one interval."
+        "text": "25",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "E",
-        "text": "5",
-        "rationale": "Include all higher intervals too."
+        "text": "24",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Add the frequencies of the intervals from 90–109 upward: 5 + 13 + 13 = 31.",
+    "correct_choice": "E",
+    "explanation": "Add the frequencies of the intervals from 110–114 upward: 10 + 7 + 7 = 24.",
     "estimated_time_seconds": 80,
     "tags": [
       "data",
@@ -1006,34 +1006,34 @@
       "table": {
         "caption": "Frequency table",
         "headers": [
-          "Score",
-          "Number of students"
+          "Minutes",
+          "Number of commuters"
         ],
         "rows": [
           [
-            "50–69",
-            "12"
-          ],
-          [
-            "70–89",
+            "100–104",
             "8"
           ],
           [
-            "90–109",
-            "5"
+            "105–109",
+            "2"
           ],
           [
-            "110–129",
-            "13"
+            "110–114",
+            "10"
           ],
           [
-            "130–149",
-            "13"
+            "115–119",
+            "7"
+          ],
+          [
+            "120–124",
+            "7"
           ]
         ]
       }
     },
-    "answer_verification": "val=31"
+    "answer_verification": "val=24"
   },
   {
     "question_id": "act-math-data-analysis-easy-q14",
@@ -1047,36 +1047,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows bikes for 4 stores split into home and away (331 in all). What is the combined total for South?",
+    "prompt": "The table shows millimeters of rain for 4 months split into home and away (367 in all). What is the combined total for Apr?",
     "choices": [
       {
         "id": "A",
-        "text": "33",
-        "rationale": "That is only the home value."
+        "text": "59",
+        "rationale": "That is only the away value."
       },
       {
         "id": "B",
-        "text": "45",
-        "rationale": "Add the two columns; don't subtract."
+        "text": "145",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "C",
-        "text": "111",
+        "text": "135",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "78",
-        "rationale": "That is only the away value."
+        "text": "76",
+        "rationale": "That is only the home value."
       },
       {
         "id": "E",
-        "text": "71",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "17",
+        "rationale": "Add the two columns; don't subtract."
       }
     ],
     "correct_choice": "C",
-    "explanation": "33 + 78 = 111.",
+    "explanation": "76 + 59 = 135.",
     "estimated_time_seconds": 70,
     "tags": [
       "data",
@@ -1087,37 +1087,37 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Bike sales by store by home and away",
+        "caption": "Monthly rainfall by home and away",
         "headers": [
-          "Store",
+          "Month",
           "Home",
           "Away"
         ],
         "rows": [
           [
-            "North",
-            "22",
-            "18"
+            "Jan",
+            "25",
+            "27"
           ],
           [
-            "South",
-            "33",
-            "78"
+            "Feb",
+            "76",
+            "14"
           ],
           [
-            "East",
-            "45",
-            "46"
+            "Mar",
+            "14",
+            "76"
           ],
           [
-            "West",
-            "38",
-            "51"
+            "Apr",
+            "76",
+            "59"
           ]
         ]
       }
     },
-    "answer_verification": "val=111"
+    "answer_verification": "val=135"
   },
   {
     "question_id": "act-math-data-analysis-easy-q15",
@@ -1131,36 +1131,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "According to the table, which is the greatest number of bikes recorded for a single store?",
+    "prompt": "Based on the table, how many more points does the greatest team have than the least?",
     "choices": [
       {
         "id": "A",
-        "text": "58",
+        "text": "45",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "54",
-        "rationale": "This is the second-largest value."
+        "text": "123",
+        "rationale": "This is the total, not the difference."
       },
       {
         "id": "C",
-        "text": "23",
-        "rationale": "This is the least value."
+        "text": "55",
+        "rationale": "This is only the greatest value."
       },
       {
         "id": "D",
-        "text": "41",
-        "rationale": "This is the average, not the maximum."
+        "text": "47",
+        "rationale": "Recheck the subtraction."
       },
       {
         "id": "E",
-        "text": "164",
-        "rationale": "That is the total of all values."
+        "text": "65",
+        "rationale": "Subtract; don't add."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The largest value in the table is 58 (East).",
+    "explanation": "Greatest 55 − least 10 = 45.",
     "estimated_time_seconds": 70,
     "tags": [
       "data",
@@ -1170,32 +1170,32 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Bike sales by store",
+        "caption": "Points scored",
         "headers": [
-          "Store",
-          "Bikes sold"
+          "Team",
+          "Points scored"
         ],
         "rows": [
           [
-            "North",
-            "29"
+            "Hawks",
+            "10"
           ],
           [
-            "South",
-            "54"
+            "Bears",
+            "45"
           ],
           [
-            "East",
-            "58"
+            "Otters",
+            "55"
           ],
           [
-            "West",
-            "23"
+            "Lynx",
+            "13"
           ]
         ]
       }
     },
-    "answer_verification": "val=58"
+    "answer_verification": "val=45"
   },
   {
     "question_id": "act-math-data-analysis-easy-q16",
@@ -1209,36 +1209,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows points for 4 teams, but the value for Lynx is missing. If the total for all 4 is 149, what is the missing value?",
+    "prompt": "The table shows tickets for 4 days, but the value for Mon is missing. If the total for all 4 is 134, what is the missing value?",
     "choices": [
       {
         "id": "A",
-        "text": "149",
-        "rationale": "That is the total, not the missing value."
-      },
-      {
-        "id": "B",
-        "text": "36",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "113",
+        "text": "97",
         "rationale": "That is the sum of the other rows, not the missing one."
       },
       {
+        "id": "B",
+        "text": "134",
+        "rationale": "That is the total, not the missing value."
+      },
+      {
+        "id": "C",
+        "text": "33",
+        "rationale": "That is the mean, not necessarily the missing value."
+      },
+      {
         "id": "D",
-        "text": "58",
-        "rationale": "Subtract every known row from the total."
+        "text": "37",
+        "rationale": "Correct."
       },
       {
         "id": "E",
-        "text": "37",
-        "rationale": "That is the mean, not necessarily the missing value."
+        "text": "62",
+        "rationale": "Subtract every known row from the total."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "149 − (32 + 22 + 59) = 36.",
+    "correct_choice": "D",
+    "explanation": "134 − (36 + 36 + 25) = 37.",
     "estimated_time_seconds": 75,
     "tags": [
       "data",
@@ -1248,32 +1248,32 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Points scored",
+        "caption": "Daily ticket sales",
         "headers": [
-          "Team",
-          "Points scored"
+          "Day",
+          "Tickets sold"
         ],
         "rows": [
           [
-            "Hawks",
-            "32"
-          ],
-          [
-            "Bears",
-            "22"
-          ],
-          [
-            "Otters",
-            "59"
-          ],
-          [
-            "Lynx",
+            "Mon",
             "?"
+          ],
+          [
+            "Tue",
+            "36"
+          ],
+          [
+            "Wed",
+            "36"
+          ],
+          [
+            "Thu",
+            "25"
           ]
         ]
       }
     },
-    "answer_verification": "missing=36"
+    "answer_verification": "missing=37"
   },
   {
     "question_id": "act-math-data-analysis-easy-q17",
@@ -1287,31 +1287,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of points for 4 teams in 2022 and 2023 (a total of 244 in 2022 and 272 in 2023). Which team had the greatest increase in points from 2022 to 2023?",
+    "prompt": "The table shows the number of points for 4 teams in 2021 and 2022 (a total of 130 in 2021 and 111 in 2022). Which team had the greatest increase in points from 2021 to 2022?",
     "choices": [
       {
         "id": "A",
         "text": "Bears",
-        "rationale": "Bears changed by 18, which is not the greatest increase."
-      },
-      {
-        "id": "B",
-        "text": "Otters",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Lynx",
+        "rationale": "Lynx changed by −11, which is not the greatest increase."
+      },
+      {
         "id": "C",
-        "text": "Hawks",
-        "rationale": "Hawks changed by −10, which is not the greatest increase."
+        "text": "Otters",
+        "rationale": "Otters changed by −5, which is not the greatest increase."
       },
       {
         "id": "D",
-        "text": "Lynx",
-        "rationale": "Lynx changed by −5, which is not the greatest increase."
+        "text": "Hawks",
+        "rationale": "Hawks changed by −19, which is not the greatest increase."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Compute 2023 − 2022 for each row; Otters increased by 25, the most.",
+    "correct_choice": "A",
+    "explanation": "Compute 2022 − 2021 for each row; Bears increased by 16, the most.",
     "estimated_time_seconds": 80,
     "tags": [
       "data",
@@ -1322,37 +1322,37 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Points scored, 2022 and 2023",
+        "caption": "Points scored, 2021 and 2022",
         "headers": [
           "Team",
-          "2022",
-          "2023"
+          "2021",
+          "2022"
         ],
         "rows": [
           [
             "Hawks",
-            "75",
-            "65"
+            "53",
+            "34"
           ],
           [
             "Bears",
-            "71",
-            "89"
+            "26",
+            "42"
           ],
           [
             "Otters",
-            "36",
-            "61"
+            "26",
+            "21"
           ],
           [
             "Lynx",
-            "62",
-            "57"
+            "25",
+            "14"
           ]
         ]
       }
     },
-    "answer_verification": "Otters"
+    "answer_verification": "Bears"
   },
   {
     "question_id": "act-math-data-analysis-easy-q18",
@@ -1370,32 +1370,32 @@
     "choices": [
       {
         "id": "A",
-        "text": "12",
+        "text": "10",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "13",
+        "text": "11",
         "rationale": "Arithmetic slip."
       },
       {
         "id": "C",
-        "text": "1/12",
+        "text": "1/10",
         "rationale": "Divide the second column by the first, not the reverse."
       },
       {
         "id": "D",
-        "text": "15",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "20",
+        "rationale": "Recheck the division."
       },
       {
         "id": "E",
-        "text": "24",
-        "rationale": "Recheck the division."
+        "text": "0",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Divide any row: 12 ÷ 1 = 12 gallons per minute.",
+    "explanation": "Divide any row: 10 ÷ 1 = 10 gallons per minute.",
     "estimated_time_seconds": 75,
     "tags": [
       "data",
@@ -1414,24 +1414,24 @@
         "rows": [
           [
             "1",
-            "12"
+            "10"
           ],
           [
             "2",
-            "24"
+            "20"
           ],
           [
-            "5",
+            "6",
             "60"
           ],
           [
-            "8",
-            "96"
+            "7",
+            "70"
           ]
         ]
       }
     },
-    "answer_verification": "r=12,val=12"
+    "answer_verification": "r=10,val=10"
   },
   {
     "question_id": "act-math-data-analysis-easy-q19",
@@ -1445,36 +1445,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of tickets recorded for 4 days, 135 in all. Which of the following statements is supported by the data?",
+    "prompt": "The table shows the number of tickets recorded for 4 days, 209 in all. Which of the following statements is supported by the data?",
     "choices": [
       {
         "id": "A",
-        "text": "The total number of tickets for all 4 days is 140.",
-        "rationale": "The values sum to 135."
+        "text": "Wed recorded the greatest number of tickets of any day.",
+        "rationale": "Mon has 88, more than Wed."
       },
       {
         "id": "B",
         "text": "Tue recorded more tickets than any other day.",
-        "rationale": "Correct."
+        "rationale": "Tue has the least value, 11."
       },
       {
         "id": "C",
-        "text": "Wed recorded more tickets than any other day.",
-        "rationale": "Wed has the least value, 21."
+        "text": "Mon recorded fewer tickets than Tue recorded.",
+        "rationale": "Mon has 88, far more than Tue's 11."
       },
       {
         "id": "D",
-        "text": "Mon recorded the greatest number of tickets of any day.",
-        "rationale": "Tue has 55, more than Mon."
+        "text": "The total number of tickets for all 4 days is 215.",
+        "rationale": "The values sum to 209."
       },
       {
         "id": "E",
-        "text": "Tue recorded fewer tickets than Wed recorded.",
-        "rationale": "Tue has 55, far more than Wed's 21."
+        "text": "Mon recorded more tickets than any other day.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Tue has the largest value in the table (55).",
+    "correct_choice": "E",
+    "explanation": "Mon has the largest value in the table (88).",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -1493,19 +1493,19 @@
         "rows": [
           [
             "Mon",
-            "31"
+            "88"
           ],
           [
             "Tue",
-            "55"
+            "11"
           ],
           [
             "Wed",
-            "21"
+            "71"
           ],
           [
             "Thu",
-            "28"
+            "39"
           ]
         ]
       }
@@ -1524,36 +1524,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table groups 44 members by age. How many members have a age of at least 30?",
+    "prompt": "The table groups 47 members by age. How many members have a age of at least 140?",
     "choices": [
       {
         "id": "A",
-        "text": "36",
-        "rationale": "The interval 20–29 is below the cutoff."
-      },
-      {
-        "id": "B",
-        "text": "35",
-        "rationale": "That excludes only one interval."
-      },
-      {
-        "id": "C",
-        "text": "30",
+        "text": "14",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "33",
+        "rationale": "That counts the intervals below the cutoff."
+      },
+      {
+        "id": "C",
+        "text": "26",
+        "rationale": "The interval 130–139 is below the cutoff."
+      },
+      {
         "id": "D",
-        "text": "9",
-        "rationale": "Include all higher intervals too."
+        "text": "19",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "E",
-        "text": "14",
-        "rationale": "That counts the intervals below the cutoff."
+        "text": "11",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Add the frequencies of the intervals from 30–39 upward: 9 + 13 + 8 = 30.",
+    "correct_choice": "A",
+    "explanation": "Add the frequencies of the intervals from 140–149 upward: 14 = 14.",
     "estimated_time_seconds": 80,
     "tags": [
       "data",
@@ -1571,28 +1571,28 @@
         ],
         "rows": [
           [
-            "10–19",
+            "100–109",
             "8"
           ],
           [
-            "20–29",
-            "6"
-          ],
-          [
-            "30–39",
+            "110–119",
             "9"
           ],
           [
-            "40–49",
-            "13"
+            "120–129",
+            "4"
           ],
           [
-            "50–59",
-            "8"
+            "130–139",
+            "12"
+          ],
+          [
+            "140–149",
+            "14"
           ]
         ]
       }
     },
-    "answer_verification": "val=30"
+    "answer_verification": "val=14"
   }
 ]

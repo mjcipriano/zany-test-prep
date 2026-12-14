@@ -11,39 +11,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "elimination",
-    "prompt": "7x + 4y = 20\n14x + py = 44\nIn the system of equations above, p is a constant. For what value of p does the system have no solution?",
+    "prompt": "4x + 6y = 21\npx + qy = 63\nIn the system of equations above, p and q are constants. If the system has infinitely many solutions, what is the value of p + q?",
     "choices": [
       {
         "id": "A",
-        "text": "14",
-        "rationale": "That is the x-coefficient; find the matching y-coefficient."
+        "text": "30",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "The y-coefficient must scale by the same factor as the x-coefficient."
+        "text": "18",
+        "rationale": "That is q alone."
       },
       {
         "id": "C",
-        "text": "40",
-        "rationale": "That makes the constants proportional, not the y-coefficients."
+        "text": "10",
+        "rationale": "Scale by the factor 3 = 63/21."
       },
       {
         "id": "D",
-        "text": "8",
-        "rationale": "Correct."
+        "text": "12",
+        "rationale": "That is p alone."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "No solution means parallel lines: the coefficients must be proportional with factor 2 (since 14 = 2·7), so p = 2·4 = 8, while 44 ≠ 2·20 keeps the lines distinct.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "The second equation must be 3 times the first (since 63 = 3·21): p = 12, q = 18, so p + q = 30.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "reasoning",
-      "family:sys_solution_count"
+      "dependent",
+      "family:sys_dependent"
     ],
-    "answer_verification": "p=8"
+    "answer_verification": "p+q=30"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0002",
@@ -55,41 +55,41 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "substitution",
-    "prompt": "A cyclist rode for a total of 4 hours. For part of the time she rode on flat ground at 7 miles per hour, and for the rest she climbed at 4 miles per hour, covering 85 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
+    "prompt": "3x + 6y = 45\n7x − 2y = 25\nWhat is the solution (x, y) to the system of equations above?",
     "choices": [
       {
         "id": "A",
-        "text": "f + c = 4; f/7 + c/4 = 85",
-        "rationale": "Distance is rate × time, not time ÷ rate."
+        "text": "(−5, 5)",
+        "rationale": "Sign slip in x."
       },
       {
         "id": "B",
-        "text": "f + c = 4; 4f + 7c = 85",
-        "rationale": "The speeds are matched to the wrong segments."
+        "text": "(5, 5)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "f + c = 85; 7f + 4c = 4",
-        "rationale": "Hours add to 4, miles add to 85."
+        "text": "(6, 5)",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "D",
-        "text": "f + c = 4; 7f + 4c = 85",
-        "rationale": "Correct."
+        "text": "(5, −5)",
+        "rationale": "Sign slip in y."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Times add to 4 hours; distances 7f and 4c add to 85 miles.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "Eliminate one variable (multiply and subtract): x = 5, y = 5.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "model",
-      "family:sys_which_system"
+      "intersection",
+      "family:sys_intersection_point"
     ],
-    "answer_verification": "system f + c = 4; 7f + 4c = 85"
+    "answer_verification": "(5,5)"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0003",
@@ -101,41 +101,26 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "substitution",
-    "prompt": "Liam jogged at 6 miles per hour and then cycled at 18 miles per hour, covering 90 miles in 9 hours. How many miles did Liam cycle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "54",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "108",
-        "rationale": "That uses the jogging time."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "That is the cycling time in hours, not the distance."
-      },
-      {
-        "id": "D",
-        "text": "36",
-        "rationale": "That is the jogging distance."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "j + c = 9 and 6j + 18c = 90 → c = 3 hours; cycling distance = 18·3 = 54 miles.",
-    "estimated_time_seconds": 100,
+    "question_type": "student_produced",
+    "subskill": "elimination",
+    "prompt": "7x + 4y = 61\n9x − 3y = 54\nIf (x, y) satisfies the system of equations above, what is the value of 3x − y?",
+    "answer": {
+      "type": "numeric",
+      "value": 18,
+      "accepted": [
+        "18"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Solving gives x = 7 and y = 3, so 3x − y = 18.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "word-problem",
-      "family:sys_rate_word"
+      "grid-in",
+      "family:sys_gridin"
     ],
-    "answer_verification": "val=54"
+    "answer_verification": "x=7,y=3"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0004",
@@ -147,26 +132,41 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "elimination",
-    "prompt": "8x + 8y = 120\n8x − 5y = 29\nIf (x, y) satisfies the system of equations above, what is the value of 3x − y?",
-    "answer": {
-      "type": "numeric",
-      "value": 17,
-      "accepted": [
-        "17"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Solving gives x = 8 and y = 7, so 3x − y = 17.",
+    "prompt": "9x + 8y = 16\n27x + py = 52\nIn the system of equations above, p is a constant. For what value of p does the system have no solution?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8",
+        "rationale": "The y-coefficient must scale by the same factor as the x-coefficient."
+      },
+      {
+        "id": "B",
+        "text": "48",
+        "rationale": "That makes the constants proportional, not the y-coefficients."
+      },
+      {
+        "id": "C",
+        "text": "24",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "27",
+        "rationale": "That is the x-coefficient; find the matching y-coefficient."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "No solution means parallel lines: the coefficients must be proportional with factor 3 (since 27 = 3·9), so p = 3·8 = 24, while 52 ≠ 3·16 keeps the lines distinct.",
     "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "grid-in",
-      "family:sys_gridin"
+      "reasoning",
+      "family:sys_solution_count"
     ],
-    "answer_verification": "x=8,y=7"
+    "answer_verification": "p=24"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0005",
@@ -178,26 +178,41 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "elimination",
-    "prompt": "9x + 8y = 115\n2x − 7y = 8\nIf (x, y) satisfies the system of equations above, what is the value of x + y?",
-    "answer": {
-      "type": "numeric",
-      "value": 13,
-      "accepted": [
-        "13"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Solving gives x = 11 and y = 2, so x + y = 13.",
-    "estimated_time_seconds": 95,
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "Zoe jogged at 7 miles per hour and then cycled at 13 miles per hour, covering 133 miles in 13 hours. How many miles did Zoe cycle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "42",
+        "rationale": "That is the jogging distance."
+      },
+      {
+        "id": "B",
+        "text": "7",
+        "rationale": "That is the cycling time in hours, not the distance."
+      },
+      {
+        "id": "C",
+        "text": "78",
+        "rationale": "That uses the jogging time."
+      },
+      {
+        "id": "D",
+        "text": "91",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "j + c = 13 and 7j + 13c = 133 → c = 7 hours; cycling distance = 13·7 = 91 miles.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "grid-in",
-      "family:sys_gridin"
+      "word-problem",
+      "family:sys_rate_word"
     ],
-    "answer_verification": "x=11,y=2"
+    "answer_verification": "val=91"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0006",
@@ -211,39 +226,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "substitution",
-    "prompt": "Tariq packs 27 boxes for shipping. Small boxes weigh 4 kg each and large boxes weigh 9 kg each, and the whole shipment weighs 213 kg. How many large boxes are in the shipment?",
+    "prompt": "Ravi jogged at 7 miles per hour and then cycled at 20 miles per hour, covering 115 miles in 9 hours. How many miles did Ravi cycle?",
     "choices": [
       {
         "id": "A",
-        "text": "21",
+        "text": "80",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "23",
-        "rationale": "Not every box is large; use the system."
+        "text": "60",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "This is the number of small boxes."
+        "text": "35",
+        "rationale": "That is the jogging distance."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "Recheck which variable you solved for."
+        "text": "4",
+        "rationale": "That is the cycling time in hours, not the distance."
       }
     ],
     "correct_choice": "A",
-    "explanation": "s + l = 27 and 4s + 9l = 213. Substituting s = 27 − l gives 5l = 105, so l = 21.",
+    "explanation": "j + c = 9 and 7j + 20c = 115 → c = 4 hours; cycling distance = 20·4 = 80 miles.",
     "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
       "word-problem",
-      "family:sys_word"
+      "family:sys_rate_word"
     ],
-    "answer_verification": "val=21"
+    "answer_verification": "val=80"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0007",
@@ -256,40 +271,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "substitution",
-    "prompt": "A cyclist rode for a total of 9 hours. For part of the time she rode on flat ground at 5 miles per hour, and for the rest she climbed at 6 miles per hour, covering 40 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
+    "subskill": "elimination",
+    "prompt": "7x + 4y = 4\npx + qy = 16\nIn the system of equations above, p and q are constants. If the system has infinitely many solutions, what is the value of p + q?",
     "choices": [
       {
         "id": "A",
-        "text": "f + c = 40; 5f + 6c = 9",
-        "rationale": "Hours add to 9, miles add to 40."
+        "text": "11",
+        "rationale": "Scale by the factor 4 = 16/4."
       },
       {
         "id": "B",
-        "text": "f + c = 9; 5f + 6c = 40",
-        "rationale": "Correct."
+        "text": "28",
+        "rationale": "That is p alone."
       },
       {
         "id": "C",
-        "text": "f + c = 9; f/5 + c/6 = 40",
-        "rationale": "Distance is rate × time, not time ÷ rate."
+        "text": "16",
+        "rationale": "That is q alone."
       },
       {
         "id": "D",
-        "text": "f + c = 9; 6f + 5c = 40",
-        "rationale": "The speeds are matched to the wrong segments."
+        "text": "44",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Times add to 9 hours; distances 5f and 6c add to 40 miles.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "The second equation must be 4 times the first (since 16 = 4·4): p = 28, q = 16, so p + q = 44.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "model",
-      "family:sys_which_system"
+      "dependent",
+      "family:sys_dependent"
     ],
-    "answer_verification": "system f + c = 9; 5f + 6c = 40"
+    "answer_verification": "p+q=44"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0008",
@@ -301,41 +316,40 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "substitution",
-    "prompt": "A cyclist rode for a total of 9 hours. For part of the time she rode on flat ground at 2 miles per hour, and for the rest she climbed at 3 miles per hour, covering 84 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
+    "question_type": "multi_step_math",
+    "subskill": "elimination",
+    "prompt": "4x − 2y = −34\n8x + 6y = 42\nWhat is the value of xy for the solution (x, y) of the system above?",
     "choices": [
       {
         "id": "A",
-        "text": "f + c = 9; 2f + 3c = 84",
-        "rationale": "Correct."
+        "text": "-3",
+        "rationale": "This is the other variable's value."
       },
       {
         "id": "B",
-        "text": "f + c = 9; f/2 + c/3 = 84",
-        "rationale": "Distance is rate × time, not time ÷ rate."
+        "text": "33",
+        "rationale": "Sign slip in the elimination step."
       },
       {
         "id": "C",
-        "text": "f + c = 9; 3f + 2c = 84",
-        "rationale": "The speeds are matched to the wrong segments."
+        "text": "8",
+        "rationale": "This combines the variables the wrong way."
       },
       {
         "id": "D",
-        "text": "f + c = 84; 2f + 3c = 9",
-        "rationale": "Hours add to 9, miles add to 84."
+        "text": "-33",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Times add to 9 hours; distances 2f and 3c add to 84 miles.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Solving by elimination gives x = −3 and y = 11, so xy = −33.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "model",
-      "family:sys_which_system"
+      "family:sys_solve"
     ],
-    "answer_verification": "system f + c = 9; 2f + 3c = 84"
+    "answer_verification": "x=-3,y=11"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0009",
@@ -347,26 +361,41 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "elimination",
-    "prompt": "4x + 6y = 76\n9x − 7y = −75\nIf (x, y) satisfies the system of equations above, what is the value of xy?",
-    "answer": {
-      "type": "numeric",
-      "value": 12,
-      "accepted": [
-        "12"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Solving gives x = 1 and y = 12, so xy = 12.",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "2x + 4y = 18\n3x − 3y = 27\nWhat is the solution (x, y) to the system of equations above?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(9, 0)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "(9, 2)",
+        "rationale": "Sign slip in y."
+      },
+      {
+        "id": "C",
+        "text": "(0, 9)",
+        "rationale": "The coordinates are reversed."
+      },
+      {
+        "id": "D",
+        "text": "(−9, 0)",
+        "rationale": "Sign slip in x."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Eliminate one variable (multiply and subtract): x = 9, y = 0.",
     "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "grid-in",
-      "family:sys_gridin"
+      "intersection",
+      "family:sys_intersection_point"
     ],
-    "answer_verification": "x=1,y=12"
+    "answer_verification": "(9,0)"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0010",
@@ -378,40 +407,40 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "elimination",
-    "prompt": "3x − 5y = 39\n2x − 4y = 28\nWhat is the value of x − y for the solution (x, y) of the system above?",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "In the xy-plane, the lines y = −2x − 6 and y = 5x − 27 intersect at a single point. What is the y-coordinate of that point?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "Correct."
+        "text": "12",
+        "rationale": "Sign slip when collecting terms."
       },
       {
         "id": "B",
-        "text": "-11",
-        "rationale": "Sign slip in the elimination step."
+        "text": "-12",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "This is the other variable's value."
+        "text": "-21",
+        "rationale": "Divide by the difference of the slopes."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "This combines the variables the wrong way."
+        "text": "3",
+        "rationale": "That is the other coordinate of the intersection."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Solving by elimination gives x = 8 and y = −3, so x − y = 11.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "Set the right sides equal: −2x − 6 = 5x − 27 → −7x = −21 → x = 3. Then y = −2(3) − 6 = −12.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_solve"
+      "family:sys_substitution"
     ],
-    "answer_verification": "x=8,y=-3"
+    "answer_verification": "intersection (3,-12)"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0011",
@@ -425,31 +454,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "substitution",
-    "prompt": "In the xy-plane, the graphs of 2x + 4y = 20 and 7x − 7y = −77 intersect at which point?",
+    "prompt": "5x − 4y = 12\n3x + 5y = 59\nWhat is the solution (x, y) to the system of equations above?",
     "choices": [
       {
         "id": "A",
-        "text": "(7, −4)",
-        "rationale": "The coordinates are reversed."
-      },
-      {
-        "id": "B",
-        "text": "(−4, −7)",
+        "text": "(8, −7)",
         "rationale": "Sign slip in y."
       },
       {
+        "id": "B",
+        "text": "(−8, 7)",
+        "rationale": "Sign slip in x."
+      },
+      {
         "id": "C",
-        "text": "(−4, 7)",
+        "text": "(8, 7)",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(4, 7)",
-        "rationale": "Sign slip in x."
+        "text": "(7, 8)",
+        "rationale": "The coordinates are reversed."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Eliminate one variable (multiply and subtract): x = −4, y = 7.",
+    "explanation": "Eliminate one variable (multiply and subtract): x = 8, y = 7.",
     "estimated_time_seconds": 95,
     "tags": [
       "algebra",
@@ -457,7 +486,7 @@
       "intersection",
       "family:sys_intersection_point"
     ],
-    "answer_verification": "(-4,7)"
+    "answer_verification": "(8,7)"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0012",
@@ -469,41 +498,41 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "elimination",
-    "prompt": "2x + 7y = 9\n6x + py = 29\nIn the system of equations above, p is a constant. For what value of p does the system have no solution?",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "4x − 3y = −13\n2x + y = 1\nWhat is the solution (x, y) to the system of equations above?",
     "choices": [
       {
         "id": "A",
-        "text": "21",
-        "rationale": "Correct."
+        "text": "(3, −1)",
+        "rationale": "The coordinates are reversed."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "That is the x-coefficient; find the matching y-coefficient."
+        "text": "(1, 3)",
+        "rationale": "Sign slip in x."
       },
       {
         "id": "C",
-        "text": "27",
-        "rationale": "That makes the constants proportional, not the y-coefficients."
+        "text": "(−1, −3)",
+        "rationale": "Sign slip in y."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "The y-coefficient must scale by the same factor as the x-coefficient."
+        "text": "(−1, 3)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "No solution means parallel lines: the coefficients must be proportional with factor 3 (since 6 = 3·2), so p = 3·7 = 21, while 29 ≠ 3·9 keeps the lines distinct.",
+    "correct_choice": "D",
+    "explanation": "Eliminate one variable (multiply and subtract): x = −1, y = 3.",
     "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "reasoning",
-      "family:sys_solution_count"
+      "intersection",
+      "family:sys_intersection_point"
     ],
-    "answer_verification": "p=21"
+    "answer_verification": "(-1,3)"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0013",
@@ -515,41 +544,26 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "elimination",
-    "prompt": "5x + 4y = 26\npx + qy = 52\nIn the system of equations above, p and q are constants. If the system has infinitely many solutions, what is the value of p + q?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10",
-        "rationale": "That is p alone."
-      },
-      {
-        "id": "B",
-        "text": "18",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "Scale by the factor 2 = 52/26."
-      },
-      {
-        "id": "D",
-        "text": "8",
-        "rationale": "That is q alone."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The second equation must be 2 times the first (since 52 = 2·26): p = 10, q = 8, so p + q = 18.",
-    "estimated_time_seconds": 100,
+    "prompt": "3x + 5y = 35\n4x − 9y = 31\nIf (x, y) satisfies the system of equations above, what is the value of x + y?",
+    "answer": {
+      "type": "numeric",
+      "value": 11,
+      "accepted": [
+        "11"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Solving gives x = 10 and y = 1, so x + y = 11.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "dependent",
-      "family:sys_dependent"
+      "grid-in",
+      "family:sys_gridin"
     ],
-    "answer_verification": "p+q=18"
+    "answer_verification": "x=10,y=1"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0014",
@@ -562,40 +576,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "substitution",
-    "prompt": "A cyclist rode for a total of 5 hours. For part of the time she rode on flat ground at 2 miles per hour, and for the rest she climbed at 5 miles per hour, covering 40 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
+    "subskill": "elimination",
+    "prompt": "3x + 3y = 14\n12x + py = 60\nIn the system of equations above, p is a constant. For what value of p does the system have no solution?",
     "choices": [
       {
         "id": "A",
-        "text": "f + c = 5; 5f + 2c = 40",
-        "rationale": "The speeds are matched to the wrong segments."
+        "text": "56",
+        "rationale": "That makes the constants proportional, not the y-coefficients."
       },
       {
         "id": "B",
-        "text": "f + c = 40; 2f + 5c = 5",
-        "rationale": "Hours add to 5, miles add to 40."
+        "text": "3/4",
+        "rationale": "Multiply b by k; don't divide."
       },
       {
         "id": "C",
-        "text": "f + c = 5; 2f + 5c = 40",
+        "text": "12",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "f + c = 5; f/2 + c/5 = 40",
-        "rationale": "Distance is rate × time, not time ÷ rate."
+        "text": "3",
+        "rationale": "The y-coefficient must scale by the same factor as the x-coefficient."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Times add to 5 hours; distances 2f and 5c add to 40 miles.",
-    "estimated_time_seconds": 85,
+    "explanation": "No solution means parallel lines: the coefficients must be proportional with factor 4 (since 12 = 4·3), so p = 4·3 = 12, while 60 ≠ 4·14 keeps the lines distinct.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "model",
-      "family:sys_which_system"
+      "reasoning",
+      "family:sys_solution_count"
     ],
-    "answer_verification": "system f + c = 5; 2f + 5c = 40"
+    "answer_verification": "p=12"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0015",
@@ -607,41 +621,41 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "elimination",
-    "prompt": "6x + 2y = 6\n18x + py = 19\nIn the system of equations above, p is a constant. For what value of p does the system have no solution?",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "In the xy-plane, the graphs of 6x − 5y = 26 and 6x − 7y = 34 intersect at which point?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "The y-coefficient must scale by the same factor as the x-coefficient."
+        "text": "(1, −4)",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "2/3",
-        "rationale": "Multiply b by k; don't divide."
+        "text": "(−1, −4)",
+        "rationale": "Sign slip in x."
       },
       {
         "id": "C",
-        "text": "18",
-        "rationale": "That makes the constants proportional, not the y-coefficients."
+        "text": "(1, 4)",
+        "rationale": "Sign slip in y."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "Correct."
+        "text": "(−4, 1)",
+        "rationale": "The coordinates are reversed."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "No solution means parallel lines: the coefficients must be proportional with factor 3 (since 18 = 3·6), so p = 3·2 = 6, while 19 ≠ 3·6 keeps the lines distinct.",
+    "correct_choice": "A",
+    "explanation": "Eliminate one variable (multiply and subtract): x = 1, y = −4.",
     "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "reasoning",
-      "family:sys_solution_count"
+      "intersection",
+      "family:sys_intersection_point"
     ],
-    "answer_verification": "p=6"
+    "answer_verification": "(1,-4)"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0016",
@@ -655,38 +669,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "substitution",
-    "prompt": "In the xy-plane, the lines y = 3x + 13 and y = −3x − 5 intersect at a single point. What is the y-coordinate of that point?",
+    "prompt": "y = 3x − 11\ny = −x − 35\nThe graphs of the equations above intersect at the point (x, y). What is the value of y?",
     "choices": [
       {
         "id": "A",
-        "text": "-18",
-        "rationale": "Divide by the difference of the slopes."
-      },
-      {
-        "id": "B",
-        "text": "-3",
+        "text": "-6",
         "rationale": "That is the other coordinate of the intersection."
       },
       {
+        "id": "B",
+        "text": "-24",
+        "rationale": "Divide by the difference of the slopes."
+      },
+      {
         "id": "C",
-        "text": "-4",
-        "rationale": "Sign slip when collecting terms."
+        "text": "-29",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "29",
+        "rationale": "Sign slip when collecting terms."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Set the right sides equal: 3x + 13 = −3x − 5 → 6x = −18 → x = −3. Then y = 3(−3) + 13 = 4.",
+    "correct_choice": "C",
+    "explanation": "Set the right sides equal: 3x − 11 = −x − 35 → 4x = −24 → x = −6. Then y = 3(−6) − 11 = −29.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "systems",
       "family:sys_substitution"
     ],
-    "answer_verification": "intersection (-3,4)"
+    "answer_verification": "intersection (-6,-29)"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0017",
@@ -700,39 +714,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "substitution",
-    "prompt": "A cyclist rode for a total of 5 hours. For part of the time she rode on flat ground at 6 miles per hour, and for the rest she climbed at 4 miles per hour, covering 69 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
+    "prompt": "y = −5x + 7\ny = 6x + 7\nThe graphs of the equations above intersect at the point (x, y). What is the value of y?",
     "choices": [
       {
         "id": "A",
-        "text": "f + c = 69; 6f + 4c = 5",
-        "rationale": "Hours add to 5, miles add to 69."
-      },
-      {
-        "id": "B",
-        "text": "f + c = 5; 6f + 4c = 69",
+        "text": "7",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "8",
+        "rationale": "Arithmetic slip; substitute back into both equations."
+      },
+      {
         "id": "C",
-        "text": "f + c = 5; f/6 + c/4 = 69",
-        "rationale": "Distance is rate × time, not time ÷ rate."
+        "text": "-7",
+        "rationale": "Sign slip when collecting terms."
       },
       {
         "id": "D",
-        "text": "f + c = 5; 4f + 6c = 69",
-        "rationale": "The speeds are matched to the wrong segments."
+        "text": "0",
+        "rationale": "That is the other coordinate of the intersection."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Times add to 5 hours; distances 6f and 4c add to 69 miles.",
+    "correct_choice": "A",
+    "explanation": "Set the right sides equal: −5x + 7 = 6x + 7 → −11x = 0 → x = 0. Then y = −5(0) + 7 = 7.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "systems",
-      "model",
-      "family:sys_which_system"
+      "family:sys_substitution"
     ],
-    "answer_verification": "system f + c = 5; 6f + 4c = 69"
+    "answer_verification": "intersection (0,7)"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0018",
@@ -744,41 +757,41 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "substitution",
-    "prompt": "Aria packs 45 boxes for shipping. Small boxes weigh 8 kg each and large boxes weigh 5 kg each, and the whole shipment weighs 279 kg. How many large boxes are in the shipment?",
+    "prompt": "A cyclist rode for a total of 4 hours. For part of the time she rode on flat ground at 4 miles per hour, and for the rest she climbed at 6 miles per hour, covering 33 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
     "choices": [
       {
         "id": "A",
-        "text": "55",
-        "rationale": "Not every box is large; use the system."
-      },
-      {
-        "id": "B",
-        "text": "18",
-        "rationale": "This is the number of small boxes."
-      },
-      {
-        "id": "C",
-        "text": "27",
+        "text": "f + c = 4; 4f + 6c = 33",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "f + c = 4; f/4 + c/6 = 33",
+        "rationale": "Distance is rate × time, not time ÷ rate."
+      },
+      {
+        "id": "C",
+        "text": "f + c = 33; 4f + 6c = 4",
+        "rationale": "Hours add to 4, miles add to 33."
+      },
+      {
         "id": "D",
-        "text": "19",
-        "rationale": "Recheck which variable you solved for."
+        "text": "f + c = 4; 6f + 4c = 33",
+        "rationale": "The speeds are matched to the wrong segments."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "s + l = 45 and 8s + 5l = 279. Substituting s = 45 − l gives -3l = -81, so l = 27.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "Times add to 4 hours; distances 4f and 6c add to 33 miles.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "systems",
-      "word-problem",
-      "family:sys_word"
+      "model",
+      "family:sys_which_system"
     ],
-    "answer_verification": "val=27"
+    "answer_verification": "system f + c = 4; 4f + 6c = 33"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0019",
@@ -791,39 +804,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "substitution",
-    "prompt": "y = −4x − 7\ny = x + 3\nThe graphs of the equations above intersect at the point (x, y). What is the value of y?",
+    "subskill": "elimination",
+    "prompt": "8x + 8y = 15\n16x + py = 33\nIn the system of equations above, p is a constant. For what value of p does the system have no solution?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "Divide by the difference of the slopes."
+        "text": "8",
+        "rationale": "The y-coefficient must scale by the same factor as the x-coefficient."
       },
       {
         "id": "B",
-        "text": "-2",
-        "rationale": "That is the other coordinate of the intersection."
+        "text": "30",
+        "rationale": "That makes the constants proportional, not the y-coefficients."
       },
       {
         "id": "C",
-        "text": "-1",
-        "rationale": "Sign slip when collecting terms."
+        "text": "16",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "Multiply b by k; don't divide."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Set the right sides equal: −4x − 7 = x + 3 → −5x = 10 → x = −2. Then y = −4(−2) − 7 = 1.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "No solution means parallel lines: the coefficients must be proportional with factor 2 (since 16 = 2·8), so p = 2·8 = 16, while 33 ≠ 2·15 keeps the lines distinct.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_substitution"
+      "reasoning",
+      "family:sys_solution_count"
     ],
-    "answer_verification": "intersection (-2,1)"
+    "answer_verification": "p=16"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0020",
@@ -835,41 +849,41 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "substitution",
-    "prompt": "In the xy-plane, the graphs of 2x + 3y = −18 and 3x + 7y = −37 intersect at which point?",
+    "prompt": "A cyclist rode for a total of 4 hours. For part of the time she rode on flat ground at 2 miles per hour, and for the rest she climbed at 3 miles per hour, covering 81 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
     "choices": [
       {
         "id": "A",
-        "text": "(3, −4)",
-        "rationale": "Sign slip in x."
+        "text": "f + c = 81; 2f + 3c = 4",
+        "rationale": "Hours add to 4, miles add to 81."
       },
       {
         "id": "B",
-        "text": "(−3, 4)",
-        "rationale": "Sign slip in y."
-      },
-      {
-        "id": "C",
-        "text": "(−3, −4)",
+        "text": "f + c = 4; 2f + 3c = 81",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "f + c = 4; f/2 + c/3 = 81",
+        "rationale": "Distance is rate × time, not time ÷ rate."
+      },
+      {
         "id": "D",
-        "text": "(−4, −3)",
-        "rationale": "The coordinates are reversed."
+        "text": "f + c = 4; 3f + 2c = 81",
+        "rationale": "The speeds are matched to the wrong segments."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Eliminate one variable (multiply and subtract): x = −3, y = −4.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "Times add to 4 hours; distances 2f and 3c add to 81 miles.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "systems",
-      "intersection",
-      "family:sys_intersection_point"
+      "model",
+      "family:sys_which_system"
     ],
-    "answer_verification": "(-3,-4)"
+    "answer_verification": "system f + c = 4; 2f + 3c = 81"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0021",
@@ -881,41 +895,41 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "substitution",
-    "prompt": "Ivy packs 24 boxes for shipping. Small boxes weigh 7 kg each and large boxes weigh 8 kg each, and the whole shipment weighs 179 kg. How many large boxes are in the shipment?",
+    "question_type": "multiple_choice",
+    "subskill": "elimination",
+    "prompt": "5x + 9y = 1\npx + qy = 3\nIn the system of equations above, p and q are constants. If the system has infinitely many solutions, what is the value of p + q?",
     "choices": [
       {
         "id": "A",
-        "text": "22",
-        "rationale": "Not every box is large; use the system."
+        "text": "14",
+        "rationale": "Scale by the factor 3 = 3/1."
       },
       {
         "id": "B",
-        "text": "13",
-        "rationale": "This is the number of small boxes."
+        "text": "27",
+        "rationale": "That is q alone."
       },
       {
         "id": "C",
-        "text": "11",
+        "text": "42",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "14",
-        "rationale": "Recheck which variable you solved for."
+        "text": "15",
+        "rationale": "That is p alone."
       }
     ],
     "correct_choice": "C",
-    "explanation": "s + l = 24 and 7s + 8l = 179. Substituting s = 24 − l gives 1l = 11, so l = 11.",
+    "explanation": "The second equation must be 3 times the first (since 3 = 3·1): p = 15, q = 27, so p + q = 42.",
     "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "word-problem",
-      "family:sys_word"
+      "dependent",
+      "family:sys_dependent"
     ],
-    "answer_verification": "val=11"
+    "answer_verification": "p+q=42"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0022",
@@ -929,39 +943,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "substitution",
-    "prompt": "Aria packs 27 boxes for shipping. Small boxes weigh 9 kg each and large boxes weigh 4 kg each, and the whole shipment weighs 198 kg. How many large boxes are in the shipment?",
+    "prompt": "6x + 3y = 6\n3x − 4y = 47\nWhat is the solution (x, y) to the system of equations above?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "(5, 8)",
+        "rationale": "Sign slip in y."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "(5, −8)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "Arithmetic slip; check the total weight."
+        "text": "(−8, 5)",
+        "rationale": "The coordinates are reversed."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "Correct."
+        "text": "(−5, −8)",
+        "rationale": "Sign slip in x."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "s + l = 27 and 9s + 4l = 198. Substituting s = 27 − l gives -5l = -45, so l = 9.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "B",
+    "explanation": "Eliminate one variable (multiply and subtract): x = 5, y = −8.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "word-problem",
-      "family:sys_word"
+      "intersection",
+      "family:sys_intersection_point"
     ],
-    "answer_verification": "val=9"
+    "answer_verification": "(5,-8)"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0023",
@@ -975,39 +989,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "substitution",
-    "prompt": "Tariq jogged at 9 miles per hour and then cycled at 13 miles per hour, covering 141 miles in 13 hours. How many miles did Tariq cycle?",
+    "prompt": "Ravi packs 43 boxes for shipping. Small boxes weigh 6 kg each and large boxes weigh 7 kg each, and the whole shipment weighs 275 kg. How many large boxes are in the shipment?",
     "choices": [
       {
         "id": "A",
-        "text": "91",
-        "rationale": "That uses the jogging time."
+        "text": "39",
+        "rationale": "Not every box is large; use the system."
       },
       {
         "id": "B",
-        "text": "63",
-        "rationale": "That is the jogging distance."
+        "text": "27",
+        "rationale": "Recheck which variable you solved for."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "That is the cycling time in hours, not the distance."
+        "text": "26",
+        "rationale": "This is the number of small boxes."
       },
       {
         "id": "D",
-        "text": "78",
+        "text": "17",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "j + c = 13 and 9j + 13c = 141 → c = 6 hours; cycling distance = 13·6 = 78 miles.",
+    "explanation": "s + l = 43 and 6s + 7l = 275. Substituting s = 43 − l gives 1l = 17, so l = 17.",
     "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
       "word-problem",
-      "family:sys_rate_word"
+      "family:sys_word"
     ],
-    "answer_verification": "val=78"
+    "answer_verification": "val=17"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0024",
@@ -1019,40 +1033,41 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "elimination",
-    "prompt": "4x − 2y = 24\n7x + 4y = 117\nIf (x, y) is the solution to the system of equations above, what is the value of x − y?",
+    "prompt": "4x + 8y = 12\n8x + py = 27\nIn the system of equations above, p is a constant. For what value of p does the system have no solution?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "24",
+        "rationale": "That makes the constants proportional, not the y-coefficients."
       },
       {
         "id": "B",
-        "text": "11",
-        "rationale": "This is the other variable's value."
+        "text": "4",
+        "rationale": "Multiply b by k; don't divide."
       },
       {
         "id": "C",
-        "text": "-1",
-        "rationale": "Sign slip in the elimination step."
+        "text": "8",
+        "rationale": "The y-coefficient must scale by the same factor as the x-coefficient."
       },
       {
         "id": "D",
-        "text": "21",
-        "rationale": "This combines the variables the wrong way."
+        "text": "16",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Solving by elimination gives x = 11 and y = 10, so x − y = 1.",
+    "correct_choice": "D",
+    "explanation": "No solution means parallel lines: the coefficients must be proportional with factor 2 (since 8 = 2·4), so p = 2·8 = 16, while 27 ≠ 2·12 keeps the lines distinct.",
     "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_solve"
+      "reasoning",
+      "family:sys_solution_count"
     ],
-    "answer_verification": "x=11,y=10"
+    "answer_verification": "p=16"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0025",
@@ -1066,39 +1081,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "elimination",
-    "prompt": "2x + 9y = 21\n4x + py = 47\nIn the system of equations above, p is a constant. For what value of p does the system have no solution?",
+    "prompt": "3x + 2y = 34\npx + qy = 68\nIn the system of equations above, p and q are constants. If the system has infinitely many solutions, what is the value of p + q?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "The y-coefficient must scale by the same factor as the x-coefficient."
+        "text": "4",
+        "rationale": "That is q alone."
       },
       {
         "id": "B",
-        "text": "42",
-        "rationale": "That makes the constants proportional, not the y-coefficients."
+        "text": "6",
+        "rationale": "That is p alone."
       },
       {
         "id": "C",
-        "text": "18",
-        "rationale": "Correct."
+        "text": "5",
+        "rationale": "Scale by the factor 2 = 68/34."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "That is the x-coefficient; find the matching y-coefficient."
+        "text": "10",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "No solution means parallel lines: the coefficients must be proportional with factor 2 (since 4 = 2·2), so p = 2·9 = 18, while 47 ≠ 2·21 keeps the lines distinct.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "D",
+    "explanation": "The second equation must be 2 times the first (since 68 = 2·34): p = 6, q = 4, so p + q = 10.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "reasoning",
-      "family:sys_solution_count"
+      "dependent",
+      "family:sys_dependent"
     ],
-    "answer_verification": "p=18"
+    "answer_verification": "p+q=10"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0026",
@@ -1110,41 +1125,26 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "substitution",
-    "prompt": "Sora packs 39 boxes for shipping. Small boxes weigh 2 kg each and large boxes weigh 3 kg each, and the whole shipment weighs 100 kg. How many large boxes are in the shipment?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "17",
-        "rationale": "This is the number of small boxes."
-      },
-      {
-        "id": "B",
-        "text": "33",
-        "rationale": "Not every box is large; use the system."
-      },
-      {
-        "id": "C",
-        "text": "18",
-        "rationale": "Recheck which variable you solved for."
-      },
-      {
-        "id": "D",
-        "text": "22",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "s + l = 39 and 2s + 3l = 100. Substituting s = 39 − l gives 1l = 22, so l = 22.",
-    "estimated_time_seconds": 100,
+    "question_type": "student_produced",
+    "subskill": "elimination",
+    "prompt": "2x + 9y = 48\n3x − 2y = 10\nIf (x, y) satisfies the system of equations above, what is the value of xy?",
+    "answer": {
+      "type": "numeric",
+      "value": 24,
+      "accepted": [
+        "24"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Solving gives x = 6 and y = 4, so xy = 24.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "word-problem",
-      "family:sys_word"
+      "grid-in",
+      "family:sys_gridin"
     ],
-    "answer_verification": "val=22"
+    "answer_verification": "x=6,y=4"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0027",
@@ -1156,26 +1156,41 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "elimination",
-    "prompt": "8x + 6y = 76\n7x − 7y = 42\nIf (x, y) satisfies the system of equations above, what is the value of xy?",
-    "answer": {
-      "type": "numeric",
-      "value": 16,
-      "accepted": [
-        "16"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Solving gives x = 8 and y = 2, so xy = 16.",
-    "estimated_time_seconds": 95,
+    "prompt": "5x + 2y = 25\npx + qy = 100\nIn the system of equations above, p and q are constants. If the system has infinitely many solutions, what is the value of p + q?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "Scale by the factor 4 = 100/25."
+      },
+      {
+        "id": "B",
+        "text": "28",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "20",
+        "rationale": "That is p alone."
+      },
+      {
+        "id": "D",
+        "text": "8",
+        "rationale": "That is q alone."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The second equation must be 4 times the first (since 100 = 4·25): p = 20, q = 8, so p + q = 28.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "grid-in",
-      "family:sys_gridin"
+      "dependent",
+      "family:sys_dependent"
     ],
-    "answer_verification": "x=8,y=2"
+    "answer_verification": "p+q=28"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0028",
@@ -1187,40 +1202,26 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "elimination",
-    "prompt": "The system of equations 2x − 9y = 57 and 5x − 8y = 70 has solution (x, y). What is the value of xy?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "This combines the variables the wrong way."
-      },
-      {
-        "id": "B",
-        "text": "-30",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "30",
-        "rationale": "Sign slip in the elimination step."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "This is the other variable's value."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Solving by elimination gives x = 6 and y = −5, so xy = −30.",
+    "prompt": "4x + 7y = 62\n7x − 8y = 68\nIf (x, y) satisfies the system of equations above, what is the value of 3x − y?",
+    "answer": {
+      "type": "numeric",
+      "value": 34,
+      "accepted": [
+        "34"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Solving gives x = 12 and y = 2, so 3x − y = 34.",
     "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_solve"
+      "grid-in",
+      "family:sys_gridin"
     ],
-    "answer_verification": "x=6,y=-5"
+    "answer_verification": "x=12,y=2"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0029",
@@ -1234,31 +1235,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "substitution",
-    "prompt": "Elena packs 34 boxes for shipping. Small boxes weigh 7 kg each and large boxes weigh 8 kg each, and the whole shipment weighs 246 kg. How many large boxes are in the shipment?",
+    "prompt": "Liam packs 32 boxes for shipping. Small boxes weigh 7 kg each and large boxes weigh 8 kg each, and the whole shipment weighs 238 kg. How many large boxes are in the shipment?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
-        "rationale": "Arithmetic slip; check the total weight."
+        "text": "18",
+        "rationale": "This is the number of small boxes."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "29",
+        "rationale": "Not every box is large; use the system."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "14",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "8",
-        "rationale": "Correct."
+        "text": "19",
+        "rationale": "Recheck which variable you solved for."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "s + l = 34 and 7s + 8l = 246. Substituting s = 34 − l gives 1l = 8, so l = 8.",
+    "correct_choice": "C",
+    "explanation": "s + l = 32 and 7s + 8l = 238. Substituting s = 32 − l gives 1l = 14, so l = 14.",
     "estimated_time_seconds": 100,
     "tags": [
       "algebra",
@@ -1266,7 +1267,7 @@
       "word-problem",
       "family:sys_word"
     ],
-    "answer_verification": "val=8"
+    "answer_verification": "val=14"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0030",
@@ -1278,41 +1279,40 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "substitution",
-    "prompt": "Hana packs 26 boxes for shipping. Small boxes weigh 5 kg each and large boxes weigh 9 kg each, and the whole shipment weighs 194 kg. How many large boxes are in the shipment?",
+    "prompt": "In the xy-plane, the lines y = 3x − 6 and y = −6x − 33 intersect at a single point. What is the x-coordinate of that point?",
     "choices": [
       {
         "id": "A",
-        "text": "21",
-        "rationale": "Not every box is large; use the system."
-      },
-      {
-        "id": "B",
-        "text": "16",
+        "text": "-3",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "-15",
+        "rationale": "That is the other coordinate of the intersection."
+      },
+      {
         "id": "C",
-        "text": "10",
-        "rationale": "This is the number of small boxes."
+        "text": "3",
+        "rationale": "Sign slip when collecting terms."
       },
       {
         "id": "D",
-        "text": "11",
-        "rationale": "Recheck which variable you solved for."
+        "text": "-27",
+        "rationale": "Divide by the difference of the slopes."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "s + l = 26 and 5s + 9l = 194. Substituting s = 26 − l gives 4l = 64, so l = 16.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "Set the right sides equal: 3x − 6 = −6x − 33 → 9x = −27 → x = −3. Then y = 3(−3) − 6 = −15.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "systems",
-      "word-problem",
-      "family:sys_word"
+      "family:sys_substitution"
     ],
-    "answer_verification": "val=16"
+    "answer_verification": "intersection (-3,-15)"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0031",
@@ -1324,40 +1324,26 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "elimination",
-    "prompt": "The system of equations 5x + 4y = 39 and 5x − 7y = −27 has solution (x, y). What is the value of x + y?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-3",
-        "rationale": "This combines the variables the wrong way."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "This is the other variable's value."
-      },
-      {
-        "id": "D",
-        "text": "-9",
-        "rationale": "Sign slip in the elimination step."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Solving by elimination gives x = 3 and y = 6, so x + y = 9.",
+    "prompt": "7x + 9y = 37\n5x − 9y = 11\nIf (x, y) satisfies the system of equations above, what is the value of 3x − y?",
+    "answer": {
+      "type": "numeric",
+      "value": 11,
+      "accepted": [
+        "11"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Solving gives x = 4 and y = 1, so 3x − y = 11.",
     "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_solve"
+      "grid-in",
+      "family:sys_gridin"
     ],
-    "answer_verification": "x=3,y=6"
+    "answer_verification": "x=4,y=1"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0032",
@@ -1369,40 +1355,41 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "substitution",
-    "prompt": "y = 3x\ny = −x + 8\nThe graphs of the equations above intersect at the point (x, y). What is the value of y?",
+    "prompt": "Zoe jogged at 9 miles per hour and then cycled at 13 miles per hour, covering 109 miles in 9 hours. How many miles did Zoe cycle?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "Correct."
+        "text": "26",
+        "rationale": "That uses the jogging time."
       },
       {
         "id": "B",
-        "text": "-6",
-        "rationale": "Sign slip when collecting terms."
+        "text": "18",
+        "rationale": "That is the jogging distance."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "Divide by the difference of the slopes."
+        "text": "7",
+        "rationale": "That is the cycling time in hours, not the distance."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "That is the other coordinate of the intersection."
+        "text": "91",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Set the right sides equal: 3x = −x + 8 → 4x = 8 → x = 2. Then y = 3(2) + 0 = 6.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "j + c = 9 and 9j + 13c = 109 → c = 7 hours; cycling distance = 13·7 = 91 miles.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_substitution"
+      "word-problem",
+      "family:sys_rate_word"
     ],
-    "answer_verification": "intersection (2,6)"
+    "answer_verification": "val=91"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0033",
@@ -1414,41 +1401,41 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "elimination",
-    "prompt": "5x + 8y = 18\n20x + py = 77\nIn the system of equations above, p is a constant. For what value of p does the system have no solution?",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "In the xy-plane, the graphs of 7x + 4y = 38 and 2x + 2y = 16 intersect at which point?",
     "choices": [
       {
         "id": "A",
-        "text": "20",
-        "rationale": "That is the x-coefficient; find the matching y-coefficient."
-      },
-      {
-        "id": "B",
-        "text": "32",
+        "text": "(2, 6)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "(2, −6)",
+        "rationale": "Sign slip in y."
+      },
+      {
         "id": "C",
-        "text": "8",
-        "rationale": "The y-coefficient must scale by the same factor as the x-coefficient."
+        "text": "(6, 2)",
+        "rationale": "The coordinates are reversed."
       },
       {
         "id": "D",
-        "text": "72",
-        "rationale": "That makes the constants proportional, not the y-coefficients."
+        "text": "(−2, 6)",
+        "rationale": "Sign slip in x."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "No solution means parallel lines: the coefficients must be proportional with factor 4 (since 20 = 4·5), so p = 4·8 = 32, while 77 ≠ 4·18 keeps the lines distinct.",
+    "correct_choice": "A",
+    "explanation": "Eliminate one variable (multiply and subtract): x = 2, y = 6.",
     "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "reasoning",
-      "family:sys_solution_count"
+      "intersection",
+      "family:sys_intersection_point"
     ],
-    "answer_verification": "p=32"
+    "answer_verification": "(2,6)"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0034",
@@ -1460,40 +1447,40 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "substitution",
-    "prompt": "In the xy-plane, the lines y = −2x and y = −x − 5 intersect at a single point. What is the y-coordinate of that point?",
+    "question_type": "multi_step_math",
+    "subskill": "elimination",
+    "prompt": "9x + 6y = −45\n5x + 6y = −33\nIf (x, y) is the solution to the system of equations above, what is the value of x − y?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "That is the other coordinate of the intersection."
+        "text": "1",
+        "rationale": "Arithmetic slip; substitute back to check."
       },
       {
         "id": "B",
-        "text": "-10",
-        "rationale": "Correct."
+        "text": "-6",
+        "rationale": "This combines the variables the wrong way."
       },
       {
         "id": "C",
-        "text": "-5",
-        "rationale": "Divide by the difference of the slopes."
+        "text": "-3",
+        "rationale": "This is the other variable's value."
       },
       {
         "id": "D",
-        "text": "10",
-        "rationale": "Sign slip when collecting terms."
+        "text": "0",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Set the right sides equal: −2x = −x − 5 → −1x = −5 → x = 5. Then y = −2(5) + 0 = −10.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Solving by elimination gives x = −3 and y = −3, so x − y = 0.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_substitution"
+      "family:sys_solve"
     ],
-    "answer_verification": "intersection (5,-10)"
+    "answer_verification": "x=-3,y=-3"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0035",
@@ -1507,39 +1494,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "substitution",
-    "prompt": "Oscar packs 24 boxes for shipping. Small boxes weigh 4 kg each and large boxes weigh 5 kg each, and the whole shipment weighs 112 kg. How many large boxes are in the shipment?",
+    "prompt": "In the xy-plane, the graphs of 5x + 7y = 84 and 4x + 7y = 77 intersect at which point?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "Recheck which variable you solved for."
+        "text": "(−7, 7)",
+        "rationale": "Sign slip in x."
       },
       {
         "id": "B",
-        "text": "16",
-        "rationale": "Correct."
+        "text": "(8, 7)",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "This is the number of small boxes."
+        "text": "(7, −7)",
+        "rationale": "Sign slip in y."
       },
       {
         "id": "D",
-        "text": "22",
-        "rationale": "Not every box is large; use the system."
+        "text": "(7, 7)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "s + l = 24 and 4s + 5l = 112. Substituting s = 24 − l gives 1l = 16, so l = 16.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "D",
+    "explanation": "Eliminate one variable (multiply and subtract): x = 7, y = 7.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "word-problem",
-      "family:sys_word"
+      "intersection",
+      "family:sys_intersection_point"
     ],
-    "answer_verification": "val=16"
+    "answer_verification": "(7,7)"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0036",
@@ -1551,26 +1538,41 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "elimination",
-    "prompt": "8x + 7y = 166\n2x − 6y = −36\nIf (x, y) satisfies the system of equations above, what is the value of xy?",
-    "answer": {
-      "type": "numeric",
-      "value": 120,
-      "accepted": [
-        "120"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Solving gives x = 12 and y = 10, so xy = 120.",
-    "estimated_time_seconds": 95,
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "Lena packs 24 boxes for shipping. Small boxes weigh 4 kg each and large boxes weigh 8 kg each, and the whole shipment weighs 156 kg. How many large boxes are in the shipment?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "Recheck which variable you solved for."
+      },
+      {
+        "id": "B",
+        "text": "19",
+        "rationale": "Not every box is large; use the system."
+      },
+      {
+        "id": "C",
+        "text": "9",
+        "rationale": "This is the number of small boxes."
+      },
+      {
+        "id": "D",
+        "text": "15",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "s + l = 24 and 4s + 8l = 156. Substituting s = 24 − l gives 4l = 60, so l = 15.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "grid-in",
-      "family:sys_gridin"
+      "word-problem",
+      "family:sys_word"
     ],
-    "answer_verification": "x=12,y=10"
+    "answer_verification": "val=15"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0037",
@@ -1582,41 +1584,26 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "substitution",
-    "prompt": "A cyclist rode for a total of 3 hours. For part of the time she rode on flat ground at 2 miles per hour, and for the rest she climbed at 5 miles per hour, covering 30 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "f + c = 3; f/2 + c/5 = 30",
-        "rationale": "Distance is rate × time, not time ÷ rate."
-      },
-      {
-        "id": "B",
-        "text": "f + c = 30; 2f + 5c = 3",
-        "rationale": "Hours add to 3, miles add to 30."
-      },
-      {
-        "id": "C",
-        "text": "f + c = 3; 2f + 5c = 30",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "f + c = 3; 5f + 2c = 30",
-        "rationale": "The speeds are matched to the wrong segments."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Times add to 3 hours; distances 2f and 5c add to 30 miles.",
-    "estimated_time_seconds": 85,
+    "question_type": "student_produced",
+    "subskill": "elimination",
+    "prompt": "2x + 5y = 27\n2x − 5y = −23\nIf (x, y) satisfies the system of equations above, what is the value of x + y?",
+    "answer": {
+      "type": "numeric",
+      "value": 6,
+      "accepted": [
+        "6"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Solving gives x = 1 and y = 5, so x + y = 6.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "model",
-      "family:sys_which_system"
+      "grid-in",
+      "family:sys_gridin"
     ],
-    "answer_verification": "system f + c = 3; 2f + 5c = 30"
+    "answer_verification": "x=1,y=5"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0038",
@@ -1630,38 +1617,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "substitution",
-    "prompt": "y = −6x − 6\ny = −5x\nThe graphs of the equations above intersect at the point (x, y). What is the value of y?",
+    "prompt": "In the xy-plane, the lines y = 6x + 9 and y = −5x + 31 intersect at a single point. What is the x-coordinate of that point?",
     "choices": [
       {
         "id": "A",
-        "text": "-6",
-        "rationale": "That is the other coordinate of the intersection."
+        "text": "1",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "Divide by the difference of the slopes."
-      },
-      {
-        "id": "C",
-        "text": "-30",
+        "text": "-2",
         "rationale": "Sign slip when collecting terms."
       },
       {
+        "id": "C",
+        "text": "-4",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
         "id": "D",
-        "text": "30",
+        "text": "2",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Set the right sides equal: −6x − 6 = −5x → −1x = 6 → x = −6. Then y = −6(−6) − 6 = 30.",
+    "explanation": "Set the right sides equal: 6x + 9 = −5x + 31 → 11x = 22 → x = 2. Then y = 6(2) + 9 = 21.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "systems",
       "family:sys_substitution"
     ],
-    "answer_verification": "intersection (-6,30)"
+    "answer_verification": "intersection (2,21)"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0039",
@@ -1673,40 +1660,26 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "elimination",
-    "prompt": "8x + 2y = 54\n6x − 2y = 30\nWhat is the value of x − y for the solution (x, y) of the system above?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "This is the other variable's value."
-      },
-      {
-        "id": "B",
-        "text": "-3",
-        "rationale": "Sign slip in the elimination step."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "This combines the variables the wrong way."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Solving by elimination gives x = 6 and y = 3, so x − y = 3.",
+    "prompt": "6x + 2y = 66\n6x − 2y = 18\nIf (x, y) satisfies the system of equations above, what is the value of xy?",
+    "answer": {
+      "type": "numeric",
+      "value": 84,
+      "accepted": [
+        "84"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Solving gives x = 7 and y = 12, so xy = 84.",
     "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_solve"
+      "grid-in",
+      "family:sys_gridin"
     ],
-    "answer_verification": "x=6,y=3"
+    "answer_verification": "x=7,y=12"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0040",
@@ -1719,39 +1692,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multi_step_math",
-    "subskill": "elimination",
-    "prompt": "5x − 4y = 12\n2x − 4y = 24\nWhat is the value of x + y for the solution (x, y) of the system above?",
+    "subskill": "substitution",
+    "prompt": "Tariq packs 41 boxes for shipping. Small boxes weigh 2 kg each and large boxes weigh 3 kg each, and the whole shipment weighs 101 kg. How many large boxes are in the shipment?",
     "choices": [
       {
         "id": "A",
-        "text": "-12",
-        "rationale": "Correct."
+        "text": "23",
+        "rationale": "Recheck which variable you solved for."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "This combines the variables the wrong way."
+        "text": "33",
+        "rationale": "Not every box is large; use the system."
       },
       {
         "id": "C",
-        "text": "-4",
-        "rationale": "This is the other variable's value."
+        "text": "19",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "Sign slip in the elimination step."
+        "text": "22",
+        "rationale": "This is the number of small boxes."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Solving by elimination gives x = −4 and y = −8, so x + y = −12.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "s + l = 41 and 2s + 3l = 101. Substituting s = 41 − l gives 1l = 19, so l = 19.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_solve"
+      "word-problem",
+      "family:sys_word"
     ],
-    "answer_verification": "x=-4,y=-8"
+    "answer_verification": "val=19"
   },
   {
     "question_id": "sat-math-systems-of-equations-hard-b0041",
@@ -1763,44 +1737,89 @@
     "lesson_id": "sat-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "elimination",
-    "prompt": "7x + 4y = 5\n21x + py = 20\nIn the system of equations above, p is a constant. For what value of p does the system have no solution?",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "Liam jogged at 4 miles per hour and then cycled at 10 miles per hour, covering 92 miles in 11 hours. How many miles did Liam cycle?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "The y-coefficient must scale by the same factor as the x-coefficient."
+        "text": "12",
+        "rationale": "That is the jogging distance."
       },
       {
         "id": "B",
-        "text": "12",
+        "text": "30",
+        "rationale": "That uses the jogging time."
+      },
+      {
+        "id": "C",
+        "text": "80",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "8",
+        "rationale": "That is the cycling time in hours, not the distance."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "j + c = 11 and 4j + 10c = 92 → c = 8 hours; cycling distance = 10·8 = 80 miles.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "family:sys_rate_word"
+    ],
+    "answer_verification": "val=80"
+  },
+  {
+    "question_id": "sat-math-systems-of-equations-hard-b0042",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "sat-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "elimination",
+    "prompt": "8x + 7y = 63\n4x + 4y = 32\nIf (x, y) is the solution to the system of equations above, what is the value of xy?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-7",
+        "rationale": "Sign slip in the elimination step."
+      },
+      {
+        "id": "B",
+        "text": "7",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "15",
-        "rationale": "That makes the constants proportional, not the y-coefficients."
+        "text": "8",
+        "rationale": "This combines the variables the wrong way."
       },
       {
         "id": "D",
-        "text": "21",
-        "rationale": "That is the x-coefficient; find the matching y-coefficient."
+        "text": "6",
+        "rationale": "Arithmetic slip; substitute back to check."
       }
     ],
     "correct_choice": "B",
-    "explanation": "No solution means parallel lines: the coefficients must be proportional with factor 3 (since 21 = 3·7), so p = 3·4 = 12, while 20 ≠ 3·5 keeps the lines distinct.",
+    "explanation": "Solving by elimination gives x = 7 and y = 1, so xy = 7.",
     "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "reasoning",
-      "family:sys_solution_count"
+      "family:sys_solve"
     ],
-    "answer_verification": "p=12"
+    "answer_verification": "x=7,y=1"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0042",
+    "question_id": "sat-math-systems-of-equations-hard-b0043",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1846,7 +1865,7 @@
     "answer_verification": "p=24"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0043",
+    "question_id": "sat-math-systems-of-equations-hard-b0044",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1892,7 +1911,7 @@
     "answer_verification": "p+q=20"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0044",
+    "question_id": "sat-math-systems-of-equations-hard-b0045",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1938,7 +1957,7 @@
     "answer_verification": "p+q=27"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0045",
+    "question_id": "sat-math-systems-of-equations-hard-b0046",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1983,7 +2002,7 @@
     "answer_verification": "intersection (8,13)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0046",
+    "question_id": "sat-math-systems-of-equations-hard-b0047",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2029,7 +2048,7 @@
     "answer_verification": "(-1,9)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0047",
+    "question_id": "sat-math-systems-of-equations-hard-b0048",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2075,7 +2094,7 @@
     "answer_verification": "val=18"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0048",
+    "question_id": "sat-math-systems-of-equations-hard-b0049",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2106,7 +2125,7 @@
     "answer_verification": "x=7,y=6"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0049",
+    "question_id": "sat-math-systems-of-equations-hard-b0050",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2152,7 +2171,7 @@
     "answer_verification": "system f + c = 8; 9f + 2c = 46"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0050",
+    "question_id": "sat-math-systems-of-equations-hard-b0051",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2198,7 +2217,7 @@
     "answer_verification": "p=24"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0051",
+    "question_id": "sat-math-systems-of-equations-hard-b0052",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2243,7 +2262,7 @@
     "answer_verification": "x=-8,y=10"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0052",
+    "question_id": "sat-math-systems-of-equations-hard-b0053",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2289,7 +2308,7 @@
     "answer_verification": "p=16"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0053",
+    "question_id": "sat-math-systems-of-equations-hard-b0054",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2335,7 +2354,7 @@
     "answer_verification": "val=96"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0054",
+    "question_id": "sat-math-systems-of-equations-hard-b0055",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2380,7 +2399,7 @@
     "answer_verification": "intersection (6,20)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0055",
+    "question_id": "sat-math-systems-of-equations-hard-b0056",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2425,7 +2444,7 @@
     "answer_verification": "intersection (4,23)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0056",
+    "question_id": "sat-math-systems-of-equations-hard-b0057",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2471,7 +2490,7 @@
     "answer_verification": "system f + c = 8; 3f + 7c = 68"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0057",
+    "question_id": "sat-math-systems-of-equations-hard-b0058",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2516,7 +2535,7 @@
     "answer_verification": "x=-2,y=12"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0058",
+    "question_id": "sat-math-systems-of-equations-hard-b0059",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2561,7 +2580,7 @@
     "answer_verification": "x=1,y=5"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0059",
+    "question_id": "sat-math-systems-of-equations-hard-b0060",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2592,7 +2611,7 @@
     "answer_verification": "x=12,y=9"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0060",
+    "question_id": "sat-math-systems-of-equations-hard-b0061",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2638,7 +2657,7 @@
     "answer_verification": "(-8,2)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0061",
+    "question_id": "sat-math-systems-of-equations-hard-b0062",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2684,7 +2703,7 @@
     "answer_verification": "val=20"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0062",
+    "question_id": "sat-math-systems-of-equations-hard-b0063",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2730,7 +2749,7 @@
     "answer_verification": "p=12"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0063",
+    "question_id": "sat-math-systems-of-equations-hard-b0064",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2776,7 +2795,7 @@
     "answer_verification": "val=66"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0064",
+    "question_id": "sat-math-systems-of-equations-hard-b0065",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2822,7 +2841,7 @@
     "answer_verification": "val=90"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0065",
+    "question_id": "sat-math-systems-of-equations-hard-b0066",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2868,7 +2887,7 @@
     "answer_verification": "system f + c = 6; 8f + 7c = 21"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0066",
+    "question_id": "sat-math-systems-of-equations-hard-b0067",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2913,7 +2932,7 @@
     "answer_verification": "x=-3,y=6"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0067",
+    "question_id": "sat-math-systems-of-equations-hard-b0068",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2944,7 +2963,7 @@
     "answer_verification": "x=7,y=8"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0068",
+    "question_id": "sat-math-systems-of-equations-hard-b0069",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2990,7 +3009,7 @@
     "answer_verification": "system f + c = 5; 6f + 5c = 41"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0069",
+    "question_id": "sat-math-systems-of-equations-hard-b0070",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3036,7 +3055,7 @@
     "answer_verification": "val=60"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0070",
+    "question_id": "sat-math-systems-of-equations-hard-b0071",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3081,7 +3100,7 @@
     "answer_verification": "x=6,y=4"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0071",
+    "question_id": "sat-math-systems-of-equations-hard-b0072",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3127,7 +3146,7 @@
     "answer_verification": "val=128"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0072",
+    "question_id": "sat-math-systems-of-equations-hard-b0073",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3173,7 +3192,7 @@
     "answer_verification": "val=25"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0073",
+    "question_id": "sat-math-systems-of-equations-hard-b0074",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3218,7 +3237,7 @@
     "answer_verification": "intersection (-1,-11)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0074",
+    "question_id": "sat-math-systems-of-equations-hard-b0075",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3264,7 +3283,7 @@
     "answer_verification": "p+q=36"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0075",
+    "question_id": "sat-math-systems-of-equations-hard-b0076",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3295,7 +3314,7 @@
     "answer_verification": "x=11,y=7"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0076",
+    "question_id": "sat-math-systems-of-equations-hard-b0077",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3341,7 +3360,7 @@
     "answer_verification": "(6,-3)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0077",
+    "question_id": "sat-math-systems-of-equations-hard-b0078",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3386,7 +3405,7 @@
     "answer_verification": "intersection (-7,18)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0078",
+    "question_id": "sat-math-systems-of-equations-hard-b0079",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3432,7 +3451,7 @@
     "answer_verification": "p=6"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0079",
+    "question_id": "sat-math-systems-of-equations-hard-b0080",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3478,7 +3497,7 @@
     "answer_verification": "val=133"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0080",
+    "question_id": "sat-math-systems-of-equations-hard-b0081",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3524,7 +3543,7 @@
     "answer_verification": "p+q=60"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0081",
+    "question_id": "sat-math-systems-of-equations-hard-b0082",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3570,7 +3589,7 @@
     "answer_verification": "val=26"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0082",
+    "question_id": "sat-math-systems-of-equations-hard-b0083",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3615,7 +3634,7 @@
     "answer_verification": "intersection (5,-18)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0083",
+    "question_id": "sat-math-systems-of-equations-hard-b0084",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3661,7 +3680,7 @@
     "answer_verification": "p+q=12"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0084",
+    "question_id": "sat-math-systems-of-equations-hard-b0085",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3707,7 +3726,7 @@
     "answer_verification": "val=80"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0085",
+    "question_id": "sat-math-systems-of-equations-hard-b0086",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3753,7 +3772,7 @@
     "answer_verification": "system f + c = 5; 2f + 9c = 61"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0086",
+    "question_id": "sat-math-systems-of-equations-hard-b0087",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3799,7 +3818,7 @@
     "answer_verification": "p=12"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0087",
+    "question_id": "sat-math-systems-of-equations-hard-b0088",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3844,7 +3863,7 @@
     "answer_verification": "intersection (8,43)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0088",
+    "question_id": "sat-math-systems-of-equations-hard-b0089",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3890,7 +3909,7 @@
     "answer_verification": "(-2,-6)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0089",
+    "question_id": "sat-math-systems-of-equations-hard-b0090",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3936,7 +3955,7 @@
     "answer_verification": "val=85"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0090",
+    "question_id": "sat-math-systems-of-equations-hard-b0091",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3982,7 +4001,7 @@
     "answer_verification": "val=27"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0091",
+    "question_id": "sat-math-systems-of-equations-hard-b0092",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4013,7 +4032,7 @@
     "answer_verification": "x=1,y=1"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0092",
+    "question_id": "sat-math-systems-of-equations-hard-b0093",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4059,7 +4078,7 @@
     "answer_verification": "p+q=48"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0093",
+    "question_id": "sat-math-systems-of-equations-hard-b0094",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4105,7 +4124,7 @@
     "answer_verification": "system f + c = 8; 4f + 9c = 59"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0094",
+    "question_id": "sat-math-systems-of-equations-hard-b0095",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4150,7 +4169,7 @@
     "answer_verification": "intersection (-4,3)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0095",
+    "question_id": "sat-math-systems-of-equations-hard-b0096",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4196,7 +4215,7 @@
     "answer_verification": "(-6,2)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0096",
+    "question_id": "sat-math-systems-of-equations-hard-b0097",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4242,7 +4261,7 @@
     "answer_verification": "val=7"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0097",
+    "question_id": "sat-math-systems-of-equations-hard-b0098",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4288,7 +4307,7 @@
     "answer_verification": "val=98"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0098",
+    "question_id": "sat-math-systems-of-equations-hard-b0099",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4334,7 +4353,7 @@
     "answer_verification": "p=14"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0099",
+    "question_id": "sat-math-systems-of-equations-hard-b0100",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4379,7 +4398,7 @@
     "answer_verification": "intersection (-5,0)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0100",
+    "question_id": "sat-math-systems-of-equations-hard-b0101",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4425,7 +4444,7 @@
     "answer_verification": "p+q=44"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0101",
+    "question_id": "sat-math-systems-of-equations-hard-b0102",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4456,7 +4475,7 @@
     "answer_verification": "x=9,y=9"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0102",
+    "question_id": "sat-math-systems-of-equations-hard-b0103",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4502,7 +4521,7 @@
     "answer_verification": "val=25"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0103",
+    "question_id": "sat-math-systems-of-equations-hard-b0104",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4533,7 +4552,7 @@
     "answer_verification": "x=12,y=11"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0104",
+    "question_id": "sat-math-systems-of-equations-hard-b0105",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4579,7 +4598,7 @@
     "answer_verification": "val=84"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0105",
+    "question_id": "sat-math-systems-of-equations-hard-b0106",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4625,7 +4644,7 @@
     "answer_verification": "val=3"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0106",
+    "question_id": "sat-math-systems-of-equations-hard-b0107",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4656,7 +4675,7 @@
     "answer_verification": "x=4,y=9"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0107",
+    "question_id": "sat-math-systems-of-equations-hard-b0108",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4702,7 +4721,7 @@
     "answer_verification": "val=42"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0108",
+    "question_id": "sat-math-systems-of-equations-hard-b0109",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4748,7 +4767,7 @@
     "answer_verification": "val=75"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0109",
+    "question_id": "sat-math-systems-of-equations-hard-b0110",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4794,7 +4813,7 @@
     "answer_verification": "val=38"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0110",
+    "question_id": "sat-math-systems-of-equations-hard-b0111",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4839,7 +4858,7 @@
     "answer_verification": "intersection (7,36)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0111",
+    "question_id": "sat-math-systems-of-equations-hard-b0112",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4884,7 +4903,7 @@
     "answer_verification": "x=10,y=7"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0112",
+    "question_id": "sat-math-systems-of-equations-hard-b0113",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4930,7 +4949,7 @@
     "answer_verification": "p=36"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0113",
+    "question_id": "sat-math-systems-of-equations-hard-b0114",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4976,7 +4995,7 @@
     "answer_verification": "val=25"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0114",
+    "question_id": "sat-math-systems-of-equations-hard-b0115",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5021,7 +5040,7 @@
     "answer_verification": "x=-8,y=6"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0115",
+    "question_id": "sat-math-systems-of-equations-hard-b0116",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5052,7 +5071,7 @@
     "answer_verification": "x=3,y=12"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0116",
+    "question_id": "sat-math-systems-of-equations-hard-b0117",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5098,7 +5117,7 @@
     "answer_verification": "p+q=36"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0117",
+    "question_id": "sat-math-systems-of-equations-hard-b0118",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5129,7 +5148,7 @@
     "answer_verification": "x=4,y=8"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0118",
+    "question_id": "sat-math-systems-of-equations-hard-b0119",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5175,7 +5194,7 @@
     "answer_verification": "val=5"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0119",
+    "question_id": "sat-math-systems-of-equations-hard-b0120",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5221,7 +5240,7 @@
     "answer_verification": "val=70"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0120",
+    "question_id": "sat-math-systems-of-equations-hard-b0121",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5267,7 +5286,7 @@
     "answer_verification": "val=28"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0121",
+    "question_id": "sat-math-systems-of-equations-hard-b0122",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5313,7 +5332,7 @@
     "answer_verification": "val=38"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0122",
+    "question_id": "sat-math-systems-of-equations-hard-b0123",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5344,7 +5363,7 @@
     "answer_verification": "x=4,y=11"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0123",
+    "question_id": "sat-math-systems-of-equations-hard-b0124",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5390,7 +5409,7 @@
     "answer_verification": "val=5"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0124",
+    "question_id": "sat-math-systems-of-equations-hard-b0125",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5436,7 +5455,7 @@
     "answer_verification": "p=4"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0125",
+    "question_id": "sat-math-systems-of-equations-hard-b0126",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5482,7 +5501,7 @@
     "answer_verification": "(0,0)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0126",
+    "question_id": "sat-math-systems-of-equations-hard-b0127",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5528,7 +5547,7 @@
     "answer_verification": "val=7"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0127",
+    "question_id": "sat-math-systems-of-equations-hard-b0128",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5574,7 +5593,7 @@
     "answer_verification": "p=18"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0128",
+    "question_id": "sat-math-systems-of-equations-hard-b0129",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5620,7 +5639,7 @@
     "answer_verification": "p+q=48"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0129",
+    "question_id": "sat-math-systems-of-equations-hard-b0130",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5666,7 +5685,7 @@
     "answer_verification": "val=27"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0130",
+    "question_id": "sat-math-systems-of-equations-hard-b0131",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5712,7 +5731,7 @@
     "answer_verification": "p=16"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0131",
+    "question_id": "sat-math-systems-of-equations-hard-b0132",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5743,7 +5762,7 @@
     "answer_verification": "x=11,y=11"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0132",
+    "question_id": "sat-math-systems-of-equations-hard-b0133",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5789,7 +5808,7 @@
     "answer_verification": "val=10"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0133",
+    "question_id": "sat-math-systems-of-equations-hard-b0134",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5834,7 +5853,7 @@
     "answer_verification": "intersection (-1,16)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0134",
+    "question_id": "sat-math-systems-of-equations-hard-b0135",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5879,7 +5898,7 @@
     "answer_verification": "intersection (4,-5)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0135",
+    "question_id": "sat-math-systems-of-equations-hard-b0136",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5924,7 +5943,7 @@
     "answer_verification": "intersection (1,-6)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0136",
+    "question_id": "sat-math-systems-of-equations-hard-b0137",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5970,7 +5989,7 @@
     "answer_verification": "val=21"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0137",
+    "question_id": "sat-math-systems-of-equations-hard-b0138",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6001,7 +6020,7 @@
     "answer_verification": "x=8,y=10"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0138",
+    "question_id": "sat-math-systems-of-equations-hard-b0139",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6046,7 +6065,7 @@
     "answer_verification": "intersection (-6,29)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0139",
+    "question_id": "sat-math-systems-of-equations-hard-b0140",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6091,7 +6110,7 @@
     "answer_verification": "x=8,y=-8"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0140",
+    "question_id": "sat-math-systems-of-equations-hard-b0141",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6122,7 +6141,7 @@
     "answer_verification": "x=7,y=7"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0141",
+    "question_id": "sat-math-systems-of-equations-hard-b0142",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6153,7 +6172,7 @@
     "answer_verification": "x=4,y=5"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0142",
+    "question_id": "sat-math-systems-of-equations-hard-b0143",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6199,7 +6218,7 @@
     "answer_verification": "val=29"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0143",
+    "question_id": "sat-math-systems-of-equations-hard-b0144",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6245,7 +6264,7 @@
     "answer_verification": "(5,7)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0144",
+    "question_id": "sat-math-systems-of-equations-hard-b0145",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6291,7 +6310,7 @@
     "answer_verification": "(0,3)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0145",
+    "question_id": "sat-math-systems-of-equations-hard-b0146",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6337,7 +6356,7 @@
     "answer_verification": "p=18"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0146",
+    "question_id": "sat-math-systems-of-equations-hard-b0147",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6382,7 +6401,7 @@
     "answer_verification": "intersection (8,-47)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0147",
+    "question_id": "sat-math-systems-of-equations-hard-b0148",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6427,7 +6446,7 @@
     "answer_verification": "intersection (8,4)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0148",
+    "question_id": "sat-math-systems-of-equations-hard-b0149",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6473,7 +6492,7 @@
     "answer_verification": "val=9"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0149",
+    "question_id": "sat-math-systems-of-equations-hard-b0150",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6519,7 +6538,7 @@
     "answer_verification": "val=104"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0150",
+    "question_id": "sat-math-systems-of-equations-hard-b0151",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6565,7 +6584,7 @@
     "answer_verification": "(-6,6)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0151",
+    "question_id": "sat-math-systems-of-equations-hard-b0152",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6611,7 +6630,7 @@
     "answer_verification": "p+q=39"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0152",
+    "question_id": "sat-math-systems-of-equations-hard-b0153",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6642,7 +6661,7 @@
     "answer_verification": "x=6,y=6"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0153",
+    "question_id": "sat-math-systems-of-equations-hard-b0154",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6688,7 +6707,7 @@
     "answer_verification": "p=8"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0154",
+    "question_id": "sat-math-systems-of-equations-hard-b0155",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6734,7 +6753,7 @@
     "answer_verification": "p+q=45"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0155",
+    "question_id": "sat-math-systems-of-equations-hard-b0156",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6765,7 +6784,7 @@
     "answer_verification": "x=4,y=2"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0156",
+    "question_id": "sat-math-systems-of-equations-hard-b0157",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6796,7 +6815,7 @@
     "answer_verification": "x=4,y=7"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0157",
+    "question_id": "sat-math-systems-of-equations-hard-b0158",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6842,7 +6861,7 @@
     "answer_verification": "val=85"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0158",
+    "question_id": "sat-math-systems-of-equations-hard-b0159",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6888,7 +6907,7 @@
     "answer_verification": "val=12"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0159",
+    "question_id": "sat-math-systems-of-equations-hard-b0160",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6919,7 +6938,7 @@
     "answer_verification": "x=6,y=4"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0160",
+    "question_id": "sat-math-systems-of-equations-hard-b0161",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6965,7 +6984,7 @@
     "answer_verification": "p+q=32"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0161",
+    "question_id": "sat-math-systems-of-equations-hard-b0162",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7011,7 +7030,7 @@
     "answer_verification": "val=24"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0162",
+    "question_id": "sat-math-systems-of-equations-hard-b0163",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7057,7 +7076,7 @@
     "answer_verification": "system f + c = 2; 3f + 5c = 60"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0163",
+    "question_id": "sat-math-systems-of-equations-hard-b0164",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7103,7 +7122,7 @@
     "answer_verification": "p=9"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0164",
+    "question_id": "sat-math-systems-of-equations-hard-b0165",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7149,7 +7168,7 @@
     "answer_verification": "system f + c = 4; 9f + 2c = 29"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0165",
+    "question_id": "sat-math-systems-of-equations-hard-b0166",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7195,7 +7214,7 @@
     "answer_verification": "val=14"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0166",
+    "question_id": "sat-math-systems-of-equations-hard-b0167",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7241,7 +7260,7 @@
     "answer_verification": "p+q=30"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0167",
+    "question_id": "sat-math-systems-of-equations-hard-b0168",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7287,7 +7306,7 @@
     "answer_verification": "val=54"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0168",
+    "question_id": "sat-math-systems-of-equations-hard-b0169",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7332,7 +7351,7 @@
     "answer_verification": "intersection (1,3)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0169",
+    "question_id": "sat-math-systems-of-equations-hard-b0170",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7363,7 +7382,7 @@
     "answer_verification": "x=1,y=7"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0170",
+    "question_id": "sat-math-systems-of-equations-hard-b0171",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7408,7 +7427,7 @@
     "answer_verification": "x=8,y=-1"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0171",
+    "question_id": "sat-math-systems-of-equations-hard-b0172",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7453,7 +7472,7 @@
     "answer_verification": "x=5,y=-4"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0172",
+    "question_id": "sat-math-systems-of-equations-hard-b0173",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7498,7 +7517,7 @@
     "answer_verification": "x=5,y=8"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0173",
+    "question_id": "sat-math-systems-of-equations-hard-b0174",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7529,7 +7548,7 @@
     "answer_verification": "x=6,y=5"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0174",
+    "question_id": "sat-math-systems-of-equations-hard-b0175",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7575,7 +7594,7 @@
     "answer_verification": "system f + c = 4; 6f + 9c = 57"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0175",
+    "question_id": "sat-math-systems-of-equations-hard-b0176",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7621,7 +7640,7 @@
     "answer_verification": "system f + c = 5; 7f + 4c = 57"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0176",
+    "question_id": "sat-math-systems-of-equations-hard-b0177",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7666,7 +7685,7 @@
     "answer_verification": "intersection (2,19)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0177",
+    "question_id": "sat-math-systems-of-equations-hard-b0178",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7712,7 +7731,7 @@
     "answer_verification": "p+q=28"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0178",
+    "question_id": "sat-math-systems-of-equations-hard-b0179",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7743,7 +7762,7 @@
     "answer_verification": "x=11,y=9"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0179",
+    "question_id": "sat-math-systems-of-equations-hard-b0180",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7774,7 +7793,7 @@
     "answer_verification": "x=5,y=11"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0180",
+    "question_id": "sat-math-systems-of-equations-hard-b0181",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7819,7 +7838,7 @@
     "answer_verification": "x=6,y=8"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0181",
+    "question_id": "sat-math-systems-of-equations-hard-b0182",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7865,7 +7884,7 @@
     "answer_verification": "p=28"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0182",
+    "question_id": "sat-math-systems-of-equations-hard-b0183",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7911,7 +7930,7 @@
     "answer_verification": "p=27"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0183",
+    "question_id": "sat-math-systems-of-equations-hard-b0184",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7957,7 +7976,7 @@
     "answer_verification": "(-7,-7)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0184",
+    "question_id": "sat-math-systems-of-equations-hard-b0185",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8002,7 +8021,7 @@
     "answer_verification": "intersection (4,23)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0185",
+    "question_id": "sat-math-systems-of-equations-hard-b0186",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8048,7 +8067,7 @@
     "answer_verification": "p+q=40"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0186",
+    "question_id": "sat-math-systems-of-equations-hard-b0187",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8094,7 +8113,7 @@
     "answer_verification": "p+q=20"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0187",
+    "question_id": "sat-math-systems-of-equations-hard-b0188",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8140,7 +8159,7 @@
     "answer_verification": "p+q=28"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0188",
+    "question_id": "sat-math-systems-of-equations-hard-b0189",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8185,7 +8204,7 @@
     "answer_verification": "x=5,y=8"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0189",
+    "question_id": "sat-math-systems-of-equations-hard-b0190",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8230,7 +8249,7 @@
     "answer_verification": "intersection (1,11)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0190",
+    "question_id": "sat-math-systems-of-equations-hard-b0191",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8275,7 +8294,7 @@
     "answer_verification": "x=-6,y=-4"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0191",
+    "question_id": "sat-math-systems-of-equations-hard-b0192",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8321,7 +8340,7 @@
     "answer_verification": "system f + c = 3; 6f + 2c = 22"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0192",
+    "question_id": "sat-math-systems-of-equations-hard-b0193",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8367,7 +8386,7 @@
     "answer_verification": "p+q=39"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0193",
+    "question_id": "sat-math-systems-of-equations-hard-b0194",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8412,7 +8431,7 @@
     "answer_verification": "x=-5,y=-8"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0194",
+    "question_id": "sat-math-systems-of-equations-hard-b0195",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8443,7 +8462,7 @@
     "answer_verification": "x=4,y=10"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0195",
+    "question_id": "sat-math-systems-of-equations-hard-b0196",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8474,7 +8493,7 @@
     "answer_verification": "x=10,y=9"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0196",
+    "question_id": "sat-math-systems-of-equations-hard-b0197",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8519,7 +8538,7 @@
     "answer_verification": "x=-3,y=11"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0197",
+    "question_id": "sat-math-systems-of-equations-hard-b0198",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8565,7 +8584,7 @@
     "answer_verification": "p+q=24"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0198",
+    "question_id": "sat-math-systems-of-equations-hard-b0199",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8611,7 +8630,7 @@
     "answer_verification": "val=36"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0199",
+    "question_id": "sat-math-systems-of-equations-hard-b0200",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8657,7 +8676,7 @@
     "answer_verification": "p+q=64"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0200",
+    "question_id": "sat-math-systems-of-equations-hard-b0201",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8702,7 +8721,7 @@
     "answer_verification": "intersection (-2,16)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0201",
+    "question_id": "sat-math-systems-of-equations-hard-b0202",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8748,7 +8767,7 @@
     "answer_verification": "val=15"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0202",
+    "question_id": "sat-math-systems-of-equations-hard-b0203",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8794,7 +8813,7 @@
     "answer_verification": "p=16"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0203",
+    "question_id": "sat-math-systems-of-equations-hard-b0204",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8840,7 +8859,7 @@
     "answer_verification": "system f + c = 4; 3f + 5c = 49"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0204",
+    "question_id": "sat-math-systems-of-equations-hard-b0205",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8886,7 +8905,7 @@
     "answer_verification": "system f + c = 9; 4f + 3c = 77"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0205",
+    "question_id": "sat-math-systems-of-equations-hard-b0206",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8931,7 +8950,7 @@
     "answer_verification": "x=0,y=9"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0206",
+    "question_id": "sat-math-systems-of-equations-hard-b0207",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8977,7 +8996,7 @@
     "answer_verification": "val=78"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0207",
+    "question_id": "sat-math-systems-of-equations-hard-b0208",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9022,7 +9041,7 @@
     "answer_verification": "x=9,y=2"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0208",
+    "question_id": "sat-math-systems-of-equations-hard-b0209",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9053,7 +9072,7 @@
     "answer_verification": "x=6,y=11"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0209",
+    "question_id": "sat-math-systems-of-equations-hard-b0210",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9099,7 +9118,7 @@
     "answer_verification": "(6,6)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0210",
+    "question_id": "sat-math-systems-of-equations-hard-b0211",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9145,7 +9164,7 @@
     "answer_verification": "p=14"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0211",
+    "question_id": "sat-math-systems-of-equations-hard-b0212",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9191,7 +9210,7 @@
     "answer_verification": "p=18"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0212",
+    "question_id": "sat-math-systems-of-equations-hard-b0213",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9237,7 +9256,7 @@
     "answer_verification": "val=16"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0213",
+    "question_id": "sat-math-systems-of-equations-hard-b0214",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9283,7 +9302,7 @@
     "answer_verification": "(-8,-5)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0214",
+    "question_id": "sat-math-systems-of-equations-hard-b0215",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9328,7 +9347,7 @@
     "answer_verification": "x=12,y=2"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0215",
+    "question_id": "sat-math-systems-of-equations-hard-b0216",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9359,7 +9378,7 @@
     "answer_verification": "x=3,y=7"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0216",
+    "question_id": "sat-math-systems-of-equations-hard-b0217",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9404,7 +9423,7 @@
     "answer_verification": "intersection (-5,-34)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0217",
+    "question_id": "sat-math-systems-of-equations-hard-b0218",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9450,7 +9469,7 @@
     "answer_verification": "p=27"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0218",
+    "question_id": "sat-math-systems-of-equations-hard-b0219",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9495,7 +9514,7 @@
     "answer_verification": "intersection (-8,-57)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0219",
+    "question_id": "sat-math-systems-of-equations-hard-b0220",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9540,7 +9559,7 @@
     "answer_verification": "x=-1,y=8"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0220",
+    "question_id": "sat-math-systems-of-equations-hard-b0221",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9571,7 +9590,7 @@
     "answer_verification": "x=6,y=4"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0221",
+    "question_id": "sat-math-systems-of-equations-hard-b0222",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9617,7 +9636,7 @@
     "answer_verification": "val=9"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0222",
+    "question_id": "sat-math-systems-of-equations-hard-b0223",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9663,7 +9682,7 @@
     "answer_verification": "p=18"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0223",
+    "question_id": "sat-math-systems-of-equations-hard-b0224",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9709,7 +9728,7 @@
     "answer_verification": "val=85"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0224",
+    "question_id": "sat-math-systems-of-equations-hard-b0225",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9755,7 +9774,7 @@
     "answer_verification": "p+q=42"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0225",
+    "question_id": "sat-math-systems-of-equations-hard-b0226",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9801,7 +9820,7 @@
     "answer_verification": "p+q=16"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0226",
+    "question_id": "sat-math-systems-of-equations-hard-b0227",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9847,7 +9866,7 @@
     "answer_verification": "(1,-2)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0227",
+    "question_id": "sat-math-systems-of-equations-hard-b0228",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9878,7 +9897,7 @@
     "answer_verification": "x=3,y=9"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0228",
+    "question_id": "sat-math-systems-of-equations-hard-b0229",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9923,7 +9942,7 @@
     "answer_verification": "x=-4,y=6"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0229",
+    "question_id": "sat-math-systems-of-equations-hard-b0230",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9969,7 +9988,7 @@
     "answer_verification": "(8,3)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0230",
+    "question_id": "sat-math-systems-of-equations-hard-b0231",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10015,7 +10034,7 @@
     "answer_verification": "p+q=44"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0231",
+    "question_id": "sat-math-systems-of-equations-hard-b0232",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10060,7 +10079,7 @@
     "answer_verification": "x=-7,y=-4"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0232",
+    "question_id": "sat-math-systems-of-equations-hard-b0233",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10106,7 +10125,7 @@
     "answer_verification": "(2,-2)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0233",
+    "question_id": "sat-math-systems-of-equations-hard-b0234",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10152,7 +10171,7 @@
     "answer_verification": "val=23"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0234",
+    "question_id": "sat-math-systems-of-equations-hard-b0235",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10198,7 +10217,7 @@
     "answer_verification": "system f + c = 4; 4f + 3c = 49"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0235",
+    "question_id": "sat-math-systems-of-equations-hard-b0236",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10244,7 +10263,7 @@
     "answer_verification": "system f + c = 8; 9f + 6c = 69"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0236",
+    "question_id": "sat-math-systems-of-equations-hard-b0237",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10290,7 +10309,7 @@
     "answer_verification": "p+q=36"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0237",
+    "question_id": "sat-math-systems-of-equations-hard-b0238",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10336,7 +10355,7 @@
     "answer_verification": "val=4"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0238",
+    "question_id": "sat-math-systems-of-equations-hard-b0239",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10382,7 +10401,7 @@
     "answer_verification": "val=100"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0239",
+    "question_id": "sat-math-systems-of-equations-hard-b0240",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10428,7 +10447,7 @@
     "answer_verification": "(-4,-7)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0240",
+    "question_id": "sat-math-systems-of-equations-hard-b0241",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10473,7 +10492,7 @@
     "answer_verification": "intersection (-1,-10)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0241",
+    "question_id": "sat-math-systems-of-equations-hard-b0242",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10504,7 +10523,7 @@
     "answer_verification": "x=3,y=9"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0242",
+    "question_id": "sat-math-systems-of-equations-hard-b0243",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10550,7 +10569,7 @@
     "answer_verification": "system f + c = 5; 2f + 3c = 43"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0243",
+    "question_id": "sat-math-systems-of-equations-hard-b0244",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10595,7 +10614,7 @@
     "answer_verification": "x=-4,y=-8"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0244",
+    "question_id": "sat-math-systems-of-equations-hard-b0245",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10641,7 +10660,7 @@
     "answer_verification": "p+q=21"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0245",
+    "question_id": "sat-math-systems-of-equations-hard-b0246",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10686,7 +10705,7 @@
     "answer_verification": "x=-5,y=0"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0246",
+    "question_id": "sat-math-systems-of-equations-hard-b0247",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10732,7 +10751,7 @@
     "answer_verification": "val=12"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0247",
+    "question_id": "sat-math-systems-of-equations-hard-b0248",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10777,7 +10796,7 @@
     "answer_verification": "x=1,y=4"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0248",
+    "question_id": "sat-math-systems-of-equations-hard-b0249",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10822,7 +10841,7 @@
     "answer_verification": "intersection (-5,-17)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0249",
+    "question_id": "sat-math-systems-of-equations-hard-b0250",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10867,7 +10886,7 @@
     "answer_verification": "intersection (2,6)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0250",
+    "question_id": "sat-math-systems-of-equations-hard-b0251",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10913,7 +10932,7 @@
     "answer_verification": "system f + c = 9; 6f + 7c = 73"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0251",
+    "question_id": "sat-math-systems-of-equations-hard-b0252",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10959,7 +10978,7 @@
     "answer_verification": "p=28"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0252",
+    "question_id": "sat-math-systems-of-equations-hard-b0253",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11005,7 +11024,7 @@
     "answer_verification": "system f + c = 3; 9f + 4c = 52"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0253",
+    "question_id": "sat-math-systems-of-equations-hard-b0254",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11051,7 +11070,7 @@
     "answer_verification": "(-4,-3)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0254",
+    "question_id": "sat-math-systems-of-equations-hard-b0255",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11097,7 +11116,7 @@
     "answer_verification": "p=6"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0255",
+    "question_id": "sat-math-systems-of-equations-hard-b0256",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11142,7 +11161,7 @@
     "answer_verification": "intersection (-8,-20)"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0256",
+    "question_id": "sat-math-systems-of-equations-hard-b0257",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11188,7 +11207,7 @@
     "answer_verification": "p=12"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0257",
+    "question_id": "sat-math-systems-of-equations-hard-b0258",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11234,7 +11253,7 @@
     "answer_verification": "val=3"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0258",
+    "question_id": "sat-math-systems-of-equations-hard-b0259",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11280,7 +11299,7 @@
     "answer_verification": "p+q=27"
   },
   {
-    "question_id": "sat-math-systems-of-equations-hard-b0259",
+    "question_id": "sat-math-systems-of-equations-hard-b0260",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11323,51 +11342,5 @@
       "family:sys_substitution"
     ],
     "answer_verification": "intersection (9,-21)"
-  },
-  {
-    "question_id": "sat-math-systems-of-equations-hard-b0260",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "systems_of_equations",
-    "lesson_id": "sat-math-systems-of-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "elimination",
-    "prompt": "8x + 3y = 22\n24x + py = 68\nIn the system of equations above, p is a constant. For what value of p does the system have no solution?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "66",
-        "rationale": "That makes the constants proportional, not the y-coefficients."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "The y-coefficient must scale by the same factor as the x-coefficient."
-      },
-      {
-        "id": "D",
-        "text": "24",
-        "rationale": "That is the x-coefficient; find the matching y-coefficient."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "No solution means parallel lines: the coefficients must be proportional with factor 3 (since 24 = 3·8), so p = 3·3 = 9, while 68 ≠ 3·22 keeps the lines distinct.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "algebra",
-      "systems",
-      "reasoning",
-      "family:sys_solution_count"
-    ],
-    "answer_verification": "p=9"
   }
 ]

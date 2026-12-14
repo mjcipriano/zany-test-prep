@@ -10,44 +10,44 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "Which of the following recursive definitions produces the sequence -3, -1, 1, 3, …?",
+    "subskill": "geometric",
+    "prompt": "In a geometric sequence with positive ratio, the second term is 12 and the fourth term is 27. What is the sixth term?",
     "choices": [
       {
         "id": "A",
-        "text": "a₁ = −3, a_n = a_(n−1) + n·2",
-        "rationale": "The difference is constant, not growing with n."
-      },
-      {
-        "id": "B",
-        "text": "a₁ = −3, a_n = 2·a_(n−1)",
-        "rationale": "Multiplying by 2 would make the sequence geometric."
-      },
-      {
-        "id": "C",
-        "text": "a₁ = −3, a_n = a_(n−1) + 2",
+        "text": "243/4",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "42",
+        "rationale": "That treats the sequence as arithmetic."
+      },
+      {
+        "id": "C",
+        "text": "239/4",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
         "id": "D",
-        "text": "a₁ = −3, a_n = a_(n−1) − 2",
-        "rationale": "The terms change by 2 each step, so the sign is wrong."
+        "text": "769/12",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "E",
-        "text": "a₁ = −1, a_n = a_(n−1) + 2",
-        "rationale": "The first term is −3, not −1."
+        "text": "729/8",
+        "rationale": "Use the exponent n − 1."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Each term is the previous term plus 2: a₁ = −3, a_n = a_(n−1) + 2.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "r^(4 − 2) = 27/12 = 9/4, so r = 3/2; a₁ = 8; a_6 = 8·(3/2)^5 = 243/4.",
+    "estimated_time_seconds": 100,
     "tags": [
       "sequences",
-      "recursive",
-      "family:sq_recursive"
+      "geometric",
+      "family:sq_geometric_term"
     ],
-    "answer_verification": "a₁ = −3, a_n = a_(n−1) + 2"
+    "answer_verification": "a1=8,r=3/2,val=243/4"
   },
   {
     "question_id": "act-math-sequences-hard-b0002",
@@ -60,44 +60,44 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "In an arithmetic sequence, the 15th term is 162 and the 21th term is 234. What is the 41th term?",
+    "subskill": "series",
+    "prompt": "In a pattern, figure 1 uses 4 dots and each later figure uses 2 more than the previous one. How many dots are needed to build figures 1 through 12 all together?",
     "choices": [
       {
         "id": "A",
-        "text": "486",
-        "rationale": "From the 15th term there are n − 15 = 26 steps."
+        "text": "148",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "B",
-        "text": "474",
+        "text": "180",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "2034",
-        "rationale": "Divide the difference of terms by the number of steps between them to get d."
+        "text": "26",
+        "rationale": "That is figure 12 alone."
       },
       {
         "id": "D",
-        "text": "484",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "160",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "E",
-        "text": "477",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "168",
+        "rationale": "This is not what the calculation gives; work through each step again."
       }
     ],
     "correct_choice": "B",
-    "explanation": "d = (234 − (162))/(21 − 15) = 12; a₁ = 162 − 14·(12) = −6; a_41 = −6 + 40·(12) = 474.",
-    "estimated_time_seconds": 95,
+    "explanation": "Figure 12 uses 26; total = 12(4 + 26)/2 = 180.",
+    "estimated_time_seconds": 100,
     "tags": [
       "sequences",
-      "arithmetic",
-      "family:sq_arithmetic_term"
+      "pattern",
+      "family:sq_pattern"
     ],
-    "answer_verification": "a1=-6,d=12,val=474"
+    "answer_verification": "val=180"
   },
   {
     "question_id": "act-math-sequences-hard-b0003",
@@ -109,46 +109,46 @@
     "lesson_id": "act-math-sequences-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "series",
-    "prompt": "A pendulum's first swing covers 30 centimeters, and each swing covers 4/5 of the distance of the previous swing. What is the total distance, in centimeters, covered by all the swings?",
+    "prompt": "What is the sum of the first 6 terms of the geometric sequence 3, 3/2, 3/4, …?",
     "choices": [
       {
         "id": "A",
-        "text": "180",
-        "rationale": "Arithmetic slip."
+        "text": "3/32",
+        "rationale": "That is the sixth term, not the sum."
       },
       {
         "id": "B",
-        "text": "150",
-        "rationale": "Correct."
+        "text": "9",
+        "rationale": "Geometric terms don't all equal a₁r."
       },
       {
         "id": "C",
-        "text": "54",
-        "rationale": "That is only the first two swings."
+        "text": "93/16",
+        "rationale": "That sums only 5 terms."
       },
       {
         "id": "D",
-        "text": "75/2",
-        "rationale": "The denominator is 1 − r, not r."
+        "text": "381/64",
+        "rationale": "That sums 7 terms."
       },
       {
         "id": "E",
-        "text": "6",
-        "rationale": "Divide by 1 − r; don't multiply."
+        "text": "189/32",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 30/(1 − 4/5) = 150.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "E",
+    "explanation": "S_n = a₁(rⁿ − 1)/(r − 1) with a₁ = 3, r = 1/2, n = 6: 189/32.",
+    "estimated_time_seconds": 105,
     "tags": [
       "sequences",
+      "series",
       "geometric",
-      "word-problem",
-      "family:sq_geometric_word"
+      "family:sq_sum"
     ],
-    "answer_verification": "val=150"
+    "answer_verification": "S=189/32"
   },
   {
     "question_id": "act-math-sequences-hard-b0004",
@@ -160,38 +160,190 @@
     "lesson_id": "act-math-sequences-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "series",
-    "prompt": "A ball is dropped and its first bounce rises 40 centimeters; each later bounce rises 2/3 as high as the previous one. What is the total of all the bounce heights, in centimeters?",
+    "prompt": "What is the sum of the first 3 terms of the geometric sequence 10, 40, 160, …?",
     "choices": [
       {
         "id": "A",
-        "text": "200/3",
-        "rationale": "That is only the first two swings."
+        "text": "120",
+        "rationale": "Geometric terms don't all equal a₁r."
       },
       {
         "id": "B",
-        "text": "60",
-        "rationale": "The denominator is 1 − r, not r."
-      },
-      {
-        "id": "C",
-        "text": "120",
+        "text": "210",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "50",
+        "rationale": "That sums only 2 terms."
+      },
+      {
         "id": "D",
-        "text": "40/3",
-        "rationale": "Divide by 1 − r; don't multiply."
+        "text": "160",
+        "rationale": "That is the third term, not the sum."
       },
       {
         "id": "E",
-        "text": "160",
-        "rationale": "Arithmetic slip."
+        "text": "850",
+        "rationale": "That sums 4 terms."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 40/(1 − 2/3) = 120.",
+    "correct_choice": "B",
+    "explanation": "S_n = a₁(rⁿ − 1)/(r − 1) with a₁ = 10, r = 4, n = 3: 210.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "sequences",
+      "series",
+      "geometric",
+      "family:sq_sum"
+    ],
+    "answer_verification": "S=210"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0005",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arithmetic",
+    "prompt": "A theater has 6 seats in the first row, and each row after the first has 10 more seats than the row before it. How many seats are in the 14th row?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "84",
+        "rationale": "Add 10 repeatedly; don't multiply the first value by n."
+      },
+      {
+        "id": "B",
+        "text": "136",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "146",
+        "rationale": "Use n − 1 = 13 increases."
+      },
+      {
+        "id": "D",
+        "text": "994",
+        "rationale": "That is the total of all 14 rows, not the 14th."
+      },
+      {
+        "id": "E",
+        "text": "126",
+        "rationale": "That is the 13th value."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "This is arithmetic with a₁ = 6, d = 10: a_14 = 6 + (14 − 1)·10 = 136.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "sequences",
+      "arithmetic",
+      "family:sq_which_term"
+    ],
+    "answer_verification": "val=136"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0006",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "series",
+    "prompt": "What is the sum of the first 6 terms of the geometric sequence 4, 4/3, 4/9, …?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4/243",
+        "rationale": "That is the sixth term, not the sum."
+      },
+      {
+        "id": "B",
+        "text": "1456/243",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "484/81",
+        "rationale": "That sums only 5 terms."
+      },
+      {
+        "id": "D",
+        "text": "8",
+        "rationale": "Geometric terms don't all equal a₁r."
+      },
+      {
+        "id": "E",
+        "text": "4372/729",
+        "rationale": "That sums 7 terms."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "S_n = a₁(rⁿ − 1)/(r − 1) with a₁ = 4, r = 1/3, n = 6: 1456/243.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "sequences",
+      "series",
+      "geometric",
+      "family:sq_sum"
+    ],
+    "answer_verification": "S=1456/243"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0007",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "series",
+    "prompt": "A ball is dropped and its first bounce rises 100 centimeters; each later bounce rises 3/4 as high as the previous one. What is the total of all the bounce heights, in centimeters?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "400/3",
+        "rationale": "The denominator is 1 − r, not r."
+      },
+      {
+        "id": "B",
+        "text": "400",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "25",
+        "rationale": "Divide by 1 − r; don't multiply."
+      },
+      {
+        "id": "D",
+        "text": "500",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "E",
+        "text": "175",
+        "rationale": "That is only the first two swings."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 100/(1 − 3/4) = 400.",
     "estimated_time_seconds": 100,
     "tags": [
       "sequences",
@@ -199,10 +351,1064 @@
       "word-problem",
       "family:sq_geometric_word"
     ],
-    "answer_verification": "val=120"
+    "answer_verification": "val=400"
   },
   {
-    "question_id": "act-math-sequences-hard-b0005",
+    "question_id": "act-math-sequences-hard-b0008",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arithmetic",
+    "prompt": "In an arithmetic sequence, the 25th term is 27 and the 28th term is 30. What is the second term?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-42",
+        "rationale": "Divide the difference of terms by the number of steps between them to get d."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "From the 25th term there are n − 25 = -23 steps."
+      },
+      {
+        "id": "E",
+        "text": "7",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "d = (30 − (27))/(28 − 25) = 1; a₁ = 27 − 24·(1) = 3; a_2 = 3 + 1·(1) = 4.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "sequences",
+      "arithmetic",
+      "family:sq_arithmetic_term"
+    ],
+    "answer_verification": "a1=3,d=1,val=4"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0009",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "series",
+    "prompt": "A pendulum's first swing covers 20 centimeters, and each swing covers 1/3 of the distance of the previous swing. What is the total distance, in centimeters, covered by all the swings?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "50",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "B",
+        "text": "80/3",
+        "rationale": "That is only the first two swings."
+      },
+      {
+        "id": "C",
+        "text": "40/3",
+        "rationale": "Divide by 1 − r; don't multiply."
+      },
+      {
+        "id": "D",
+        "text": "30",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "60",
+        "rationale": "The denominator is 1 − r, not r."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 20/(1 − 1/3) = 30.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "sequences",
+      "geometric",
+      "word-problem",
+      "family:sq_geometric_word"
+    ],
+    "answer_verification": "val=30"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0010",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "series",
+    "prompt": "What is the sum of the first 3 terms of the geometric sequence 4, 16, 64, …?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "64",
+        "rationale": "That is the third term, not the sum."
+      },
+      {
+        "id": "B",
+        "text": "48",
+        "rationale": "Geometric terms don't all equal a₁r."
+      },
+      {
+        "id": "C",
+        "text": "340",
+        "rationale": "That sums 4 terms."
+      },
+      {
+        "id": "D",
+        "text": "84",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "20",
+        "rationale": "That sums only 2 terms."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "S_n = a₁(rⁿ − 1)/(r − 1) with a₁ = 4, r = 4, n = 3: 84.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "sequences",
+      "series",
+      "geometric",
+      "family:sq_sum"
+    ],
+    "answer_verification": "S=84"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0011",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "recursive",
+    "prompt": "Which of the following recursive definitions produces the sequence 1, 3, 9, 27, …?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "a₁ = 1, a_n = a_(n−1)^3",
+        "rationale": "Check the rule against the given terms."
+      },
+      {
+        "id": "B",
+        "text": "a₁ = 1, a_n = 0.3333333333333333·a_(n−1)",
+        "rationale": "The ratio is later ÷ earlier = 3."
+      },
+      {
+        "id": "C",
+        "text": "a₁ = 1, a_n = 3·a_(n−1)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "a₁ = 3, a_n = 3·a_(n−1)",
+        "rationale": "The first term is 1."
+      },
+      {
+        "id": "E",
+        "text": "a₁ = 1, a_n = a_(n−1) + 2",
+        "rationale": "The differences are not constant; the ratio is."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Each term is 3 times the previous: a₁ = 1, a_n = 3·a_(n−1).",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "sequences",
+      "recursive",
+      "family:sq_recursive"
+    ],
+    "answer_verification": "a₁ = 1, a_n = 3·a_(n−1)"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0012",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "geometric",
+    "prompt": "In a geometric sequence, the second term is -256 and the fifth term is 2048, and the ratio is negative. What is the fourth term?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2048",
+        "rationale": "Use the exponent n − 1."
+      },
+      {
+        "id": "B",
+        "text": "-1019",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "1280",
+        "rationale": "That treats the sequence as arithmetic."
+      },
+      {
+        "id": "D",
+        "text": "-1025",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "E",
+        "text": "-1024",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "r^(5 − 2) = 2048/-256 = -8, so r = -2; a₁ = 128; a_4 = 128·(-2)^3 = -1024.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "sequences",
+      "geometric",
+      "family:sq_geometric_term"
+    ],
+    "answer_verification": "a1=128,r=-2,val=-1024"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0013",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "recursive",
+    "prompt": "Which of the following recursive definitions produces the sequence 0, -5, -10, -15, …?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "a₁ = 0, a_n = −5·a_(n−1)",
+        "rationale": "Multiplying by −5 would make the sequence geometric."
+      },
+      {
+        "id": "B",
+        "text": "a₁ = 0, a_n = a_(n−1) + 5",
+        "rationale": "The terms change by −5 each step, so the sign is wrong."
+      },
+      {
+        "id": "C",
+        "text": "a₁ = 0, a_n = a_(n−1) + n·(−5)",
+        "rationale": "The difference is constant, not growing with n."
+      },
+      {
+        "id": "D",
+        "text": "a₁ = −5, a_n = a_(n−1) − 5",
+        "rationale": "The first term is 0, not −5."
+      },
+      {
+        "id": "E",
+        "text": "a₁ = 0, a_n = a_(n−1) − 5",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Each term is the previous term plus −5: a₁ = 0, a_n = a_(n−1) − 5.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "sequences",
+      "recursive",
+      "family:sq_recursive"
+    ],
+    "answer_verification": "a₁ = 0, a_n = a_(n−1) − 5"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0014",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arithmetic",
+    "prompt": "In an arithmetic sequence, the seventh term is −36 and the 13th term is −90. What is the third term?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-9",
+        "rationale": "From the seventh term there are n − 7 = -4 steps."
+      },
+      {
+        "id": "B",
+        "text": "-27",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "-18",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "-63",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "d = (−90 − (−36))/(13 − 7) = −9; a₁ = −36 − 6·(−9) = 18; a_3 = 18 + 2·(−9) = 0.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "sequences",
+      "arithmetic",
+      "family:sq_arithmetic_term"
+    ],
+    "answer_verification": "a1=18,d=-9,val=0"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0015",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arithmetic",
+    "prompt": "A theater has 20 seats in the first row, and each row after the first has 11 more seats than the row before it. How many seats are in the 27th row?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "295",
+        "rationale": "That is the 26th value."
+      },
+      {
+        "id": "B",
+        "text": "540",
+        "rationale": "Add 11 repeatedly; don't multiply the first value by n."
+      },
+      {
+        "id": "C",
+        "text": "317",
+        "rationale": "Use n − 1 = 26 increases."
+      },
+      {
+        "id": "D",
+        "text": "4401",
+        "rationale": "That is the total of all 27 rows, not the 27th."
+      },
+      {
+        "id": "E",
+        "text": "306",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "This is arithmetic with a₁ = 20, d = 11: a_27 = 20 + (27 − 1)·11 = 306.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "sequences",
+      "arithmetic",
+      "family:sq_which_term"
+    ],
+    "answer_verification": "val=306"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0016",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "recursive",
+    "prompt": "Which of the following recursive definitions produces the sequence 64, 128, 256, 512, …?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "a₁ = 64, a_n = a_(n−1) + 64",
+        "rationale": "The differences are not constant; the ratio is."
+      },
+      {
+        "id": "B",
+        "text": "a₁ = 64, a_n = a_(n−1)^2",
+        "rationale": "Check the rule against the given terms."
+      },
+      {
+        "id": "C",
+        "text": "a₁ = 64, a_n = 0.5·a_(n−1)",
+        "rationale": "The ratio is later ÷ earlier = 2."
+      },
+      {
+        "id": "D",
+        "text": "a₁ = 128, a_n = 2·a_(n−1)",
+        "rationale": "The first term is 64."
+      },
+      {
+        "id": "E",
+        "text": "a₁ = 64, a_n = 2·a_(n−1)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Each term is 2 times the previous: a₁ = 64, a_n = 2·a_(n−1).",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "sequences",
+      "recursive",
+      "family:sq_recursive"
+    ],
+    "answer_verification": "a₁ = 64, a_n = 2·a_(n−1)"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0017",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arithmetic",
+    "prompt": "In an arithmetic sequence, the third term is −3 and the fifth term is −13. What is the 49th term?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-238",
+        "rationale": "From the third term there are n − 3 = 46 steps."
+      },
+      {
+        "id": "B",
+        "text": "-229",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "-463",
+        "rationale": "Divide the difference of terms by the number of steps between them to get d."
+      },
+      {
+        "id": "D",
+        "text": "-233",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "-235",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "d = (−13 − (−3))/(5 − 3) = −5; a₁ = −3 − 2·(−5) = 7; a_49 = 7 + 48·(−5) = −233.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "sequences",
+      "arithmetic",
+      "family:sq_arithmetic_term"
+    ],
+    "answer_verification": "a1=7,d=-5,val=-233"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0018",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "series",
+    "prompt": "In a pattern, figure 1 uses 4 dots and each later figure uses 5 more than the previous one. How many dots are needed to build figures 1 through 9 all together?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "432",
+        "rationale": "Divide by 2."
+      },
+      {
+        "id": "B",
+        "text": "220",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "C",
+        "text": "44",
+        "rationale": "That is figure 9 alone."
+      },
+      {
+        "id": "D",
+        "text": "396",
+        "rationale": "Average the first and last figures before multiplying."
+      },
+      {
+        "id": "E",
+        "text": "216",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Figure 9 uses 44; total = 9(4 + 44)/2 = 216.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "sequences",
+      "pattern",
+      "family:sq_pattern"
+    ],
+    "answer_verification": "val=216"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0019",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "geometric",
+    "prompt": "In a geometric sequence with positive ratio, the fourth term is 54 and the sixth term is 243/2. What is the second term?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "24",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "36",
+        "rationale": "Use the exponent n − 1."
+      },
+      {
+        "id": "C",
+        "text": "29",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "-27/2",
+        "rationale": "That treats the sequence as arithmetic."
+      },
+      {
+        "id": "E",
+        "text": "82/3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "r^(6 − 4) = (243/2)/54 = 9/4, so r = 3/2; a₁ = 16; a_2 = 16·(3/2)^1 = 24.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "sequences",
+      "geometric",
+      "family:sq_geometric_term"
+    ],
+    "answer_verification": "a1=16,r=3/2,val=24"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0020",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arithmetic",
+    "prompt": "In an arithmetic sequence, the 21th term is −89 and the 26th term is −109. What is the third term?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-18",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "-12",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "271",
+        "rationale": "Divide the difference of terms by the number of steps between them to get d."
+      },
+      {
+        "id": "D",
+        "text": "-21",
+        "rationale": "From the 21th term there are n − 21 = -18 steps."
+      },
+      {
+        "id": "E",
+        "text": "-17",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "d = (−109 − (−89))/(26 − 21) = −4; a₁ = −89 − 20·(−4) = −9; a_3 = −9 + 2·(−4) = −17.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "sequences",
+      "arithmetic",
+      "family:sq_arithmetic_term"
+    ],
+    "answer_verification": "a1=-9,d=-4,val=-17"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0021",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "series",
+    "prompt": "What is the sum of the first 5 terms of the geometric sequence 3, 3/2, 3/4, …?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15/2",
+        "rationale": "Geometric terms don't all equal a₁r."
+      },
+      {
+        "id": "B",
+        "text": "93/16",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "45/8",
+        "rationale": "That sums only 4 terms."
+      },
+      {
+        "id": "D",
+        "text": "189/32",
+        "rationale": "That sums 6 terms."
+      },
+      {
+        "id": "E",
+        "text": "3/16",
+        "rationale": "That is the fifth term, not the sum."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "S_n = a₁(rⁿ − 1)/(r − 1) with a₁ = 3, r = 1/2, n = 5: 93/16.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "sequences",
+      "series",
+      "geometric",
+      "family:sq_sum"
+    ],
+    "answer_verification": "S=93/16"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0022",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "recursive",
+    "prompt": "Which of the following recursive definitions produces the sequence 4, 12, 36, 108, …?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "a₁ = 12, a_n = 3·a_(n−1)",
+        "rationale": "The first term is 4."
+      },
+      {
+        "id": "B",
+        "text": "a₁ = 4, a_n = 0.3333333333333333·a_(n−1)",
+        "rationale": "The ratio is later ÷ earlier = 3."
+      },
+      {
+        "id": "C",
+        "text": "a₁ = 4, a_n = a_(n−1)^3",
+        "rationale": "Check the rule against the given terms."
+      },
+      {
+        "id": "D",
+        "text": "a₁ = 4, a_n = 3·a_(n−1)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "a₁ = 4, a_n = a_(n−1) + 8",
+        "rationale": "The differences are not constant; the ratio is."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Each term is 3 times the previous: a₁ = 4, a_n = 3·a_(n−1).",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "sequences",
+      "recursive",
+      "family:sq_recursive"
+    ],
+    "answer_verification": "a₁ = 4, a_n = 3·a_(n−1)"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0023",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "series",
+    "prompt": "A pendulum's first swing covers 12 centimeters, and each swing covers 1/4 of the distance of the previous swing. What is the total distance, in centimeters, covered by all the swings?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15",
+        "rationale": "That is only the first two swings."
+      },
+      {
+        "id": "B",
+        "text": "16",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "12",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "E",
+        "text": "9",
+        "rationale": "Divide by 1 − r; don't multiply."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 12/(1 − 1/4) = 16.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "sequences",
+      "geometric",
+      "word-problem",
+      "family:sq_geometric_word"
+    ],
+    "answer_verification": "val=16"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0024",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "series",
+    "prompt": "In a pattern, figure 1 uses 8 toothpicks and each later figure uses 4 more than the previous one. How many toothpicks are needed to build figures 1 through 9 all together?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "432",
+        "rationale": "Divide by 2."
+      },
+      {
+        "id": "B",
+        "text": "360",
+        "rationale": "Average the first and last figures before multiplying."
+      },
+      {
+        "id": "C",
+        "text": "224",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "D",
+        "text": "40",
+        "rationale": "That is figure 9 alone."
+      },
+      {
+        "id": "E",
+        "text": "216",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Figure 9 uses 40; total = 9(8 + 40)/2 = 216.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "sequences",
+      "pattern",
+      "family:sq_pattern"
+    ],
+    "answer_verification": "val=216"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0025",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "geometric",
+    "prompt": "In a geometric sequence, the second term is -32 and the sixth term is -512, and the ratio is negative. What is the fifth term?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-392",
+        "rationale": "That treats the sequence as arithmetic."
+      },
+      {
+        "id": "B",
+        "text": "258",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "-512",
+        "rationale": "Use the exponent n − 1."
+      },
+      {
+        "id": "D",
+        "text": "261",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "E",
+        "text": "256",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "r^(6 − 2) = -512/-32 = 16, so r = -2; a₁ = 16; a_5 = 16·(-2)^4 = 256.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "sequences",
+      "geometric",
+      "family:sq_geometric_term"
+    ],
+    "answer_verification": "a1=16,r=-2,val=256"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0026",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "series",
+    "prompt": "In a pattern, figure 1 uses 7 tiles and each later figure uses 2 more than the previous one. How many tiles are needed to build figures 1 through 15 all together?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "315",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "35",
+        "rationale": "That is figure 15 alone."
+      },
+      {
+        "id": "C",
+        "text": "525",
+        "rationale": "Average the first and last figures before multiplying."
+      },
+      {
+        "id": "D",
+        "text": "630",
+        "rationale": "Divide by 2."
+      },
+      {
+        "id": "E",
+        "text": "322",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Figure 15 uses 35; total = 15(7 + 35)/2 = 315.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "sequences",
+      "pattern",
+      "family:sq_pattern"
+    ],
+    "answer_verification": "val=315"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0027",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "recursive",
+    "prompt": "Which of the following recursive definitions produces the sequence 16, 32, 64, 128, …?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "a₁ = 16, a_n = a_(n−1) + 16",
+        "rationale": "The differences are not constant; the ratio is."
+      },
+      {
+        "id": "B",
+        "text": "a₁ = 16, a_n = a_(n−1)^2",
+        "rationale": "Check the rule against the given terms."
+      },
+      {
+        "id": "C",
+        "text": "a₁ = 16, a_n = 0.5·a_(n−1)",
+        "rationale": "The ratio is later ÷ earlier = 2."
+      },
+      {
+        "id": "D",
+        "text": "a₁ = 32, a_n = 2·a_(n−1)",
+        "rationale": "The first term is 16."
+      },
+      {
+        "id": "E",
+        "text": "a₁ = 16, a_n = 2·a_(n−1)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Each term is 2 times the previous: a₁ = 16, a_n = 2·a_(n−1).",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "sequences",
+      "recursive",
+      "family:sq_recursive"
+    ],
+    "answer_verification": "a₁ = 16, a_n = 2·a_(n−1)"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0028",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arithmetic",
+    "prompt": "A theater has 21 seats in the first row, and each row after the first has 3 more seats than the row before it. How many seats are in the 30th row?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "630",
+        "rationale": "Add 3 repeatedly; don't multiply the first value by n."
+      },
+      {
+        "id": "B",
+        "text": "1935",
+        "rationale": "That is the total of all 30 rows, not the 30th."
+      },
+      {
+        "id": "C",
+        "text": "105",
+        "rationale": "That is the 29th value."
+      },
+      {
+        "id": "D",
+        "text": "111",
+        "rationale": "Use n − 1 = 29 increases."
+      },
+      {
+        "id": "E",
+        "text": "108",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "This is arithmetic with a₁ = 21, d = 3: a_30 = 21 + (30 − 1)·3 = 108.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "sequences",
+      "arithmetic",
+      "family:sq_which_term"
+    ],
+    "answer_verification": "val=108"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0029",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -252,7 +1458,7 @@
     "answer_verification": "val=644"
   },
   {
-    "question_id": "act-math-sequences-hard-b0006",
+    "question_id": "act-math-sequences-hard-b0030",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -302,7 +1508,7 @@
     "answer_verification": "val=90"
   },
   {
-    "question_id": "act-math-sequences-hard-b0007",
+    "question_id": "act-math-sequences-hard-b0031",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -353,7 +1559,7 @@
     "answer_verification": "S=200"
   },
   {
-    "question_id": "act-math-sequences-hard-b0008",
+    "question_id": "act-math-sequences-hard-b0032",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -403,7 +1609,7 @@
     "answer_verification": "val=133"
   },
   {
-    "question_id": "act-math-sequences-hard-b0009",
+    "question_id": "act-math-sequences-hard-b0033",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -453,7 +1659,7 @@
     "answer_verification": "a₁ = 10, a_n = 3·a_(n−1)"
   },
   {
-    "question_id": "act-math-sequences-hard-b0010",
+    "question_id": "act-math-sequences-hard-b0034",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -503,7 +1709,7 @@
     "answer_verification": "a1=6,d=9,val=105"
   },
   {
-    "question_id": "act-math-sequences-hard-b0011",
+    "question_id": "act-math-sequences-hard-b0035",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -553,7 +1759,7 @@
     "answer_verification": "a1=32,r=4,val=32768"
   },
   {
-    "question_id": "act-math-sequences-hard-b0012",
+    "question_id": "act-math-sequences-hard-b0036",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -603,7 +1809,7 @@
     "answer_verification": "val=121"
   },
   {
-    "question_id": "act-math-sequences-hard-b0013",
+    "question_id": "act-math-sequences-hard-b0037",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -653,7 +1859,7 @@
     "answer_verification": "a1=-8,d=-5,val=-193"
   },
   {
-    "question_id": "act-math-sequences-hard-b0014",
+    "question_id": "act-math-sequences-hard-b0038",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -704,7 +1910,7 @@
     "answer_verification": "val=120"
   },
   {
-    "question_id": "act-math-sequences-hard-b0015",
+    "question_id": "act-math-sequences-hard-b0039",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -754,7 +1960,7 @@
     "answer_verification": "val=165"
   },
   {
-    "question_id": "act-math-sequences-hard-b0016",
+    "question_id": "act-math-sequences-hard-b0040",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -804,7 +2010,7 @@
     "answer_verification": "a1=4,r=5,val=20"
   },
   {
-    "question_id": "act-math-sequences-hard-b0017",
+    "question_id": "act-math-sequences-hard-b0041",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -854,7 +2060,7 @@
     "answer_verification": "val=157"
   },
   {
-    "question_id": "act-math-sequences-hard-b0018",
+    "question_id": "act-math-sequences-hard-b0042",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -904,7 +2110,7 @@
     "answer_verification": "val=220"
   },
   {
-    "question_id": "act-math-sequences-hard-b0019",
+    "question_id": "act-math-sequences-hard-b0043",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -955,7 +2161,7 @@
     "answer_verification": "val=500"
   },
   {
-    "question_id": "act-math-sequences-hard-b0020",
+    "question_id": "act-math-sequences-hard-b0044",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1006,7 +2212,7 @@
     "answer_verification": "S=120"
   },
   {
-    "question_id": "act-math-sequences-hard-b0021",
+    "question_id": "act-math-sequences-hard-b0045",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1056,7 +2262,7 @@
     "answer_verification": "a₁ = −3, a_n = a_(n−1) − 4"
   },
   {
-    "question_id": "act-math-sequences-hard-b0022",
+    "question_id": "act-math-sequences-hard-b0046",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1106,7 +2312,7 @@
     "answer_verification": "val=204"
   },
   {
-    "question_id": "act-math-sequences-hard-b0023",
+    "question_id": "act-math-sequences-hard-b0047",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1156,7 +2362,7 @@
     "answer_verification": "a1=24,d=6,val=156"
   },
   {
-    "question_id": "act-math-sequences-hard-b0024",
+    "question_id": "act-math-sequences-hard-b0048",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1207,7 +2413,7 @@
     "answer_verification": "val=24"
   },
   {
-    "question_id": "act-math-sequences-hard-b0025",
+    "question_id": "act-math-sequences-hard-b0049",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1258,7 +2464,7 @@
     "answer_verification": "S=40/9"
   },
   {
-    "question_id": "act-math-sequences-hard-b0026",
+    "question_id": "act-math-sequences-hard-b0050",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1308,7 +2514,7 @@
     "answer_verification": "a₁ = 32, a_n = -2·a_(n−1)"
   },
   {
-    "question_id": "act-math-sequences-hard-b0027",
+    "question_id": "act-math-sequences-hard-b0051",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1359,7 +2565,7 @@
     "answer_verification": "val=16"
   },
   {
-    "question_id": "act-math-sequences-hard-b0028",
+    "question_id": "act-math-sequences-hard-b0052",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1410,7 +2616,7 @@
     "answer_verification": "val=64/3"
   },
   {
-    "question_id": "act-math-sequences-hard-b0029",
+    "question_id": "act-math-sequences-hard-b0053",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1460,7 +2666,7 @@
     "answer_verification": "a₁ = 10, a_n = a_(n−1) − 6"
   },
   {
-    "question_id": "act-math-sequences-hard-b0030",
+    "question_id": "act-math-sequences-hard-b0054",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1511,7 +2717,7 @@
     "answer_verification": "S=381"
   },
   {
-    "question_id": "act-math-sequences-hard-b0031",
+    "question_id": "act-math-sequences-hard-b0055",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1561,7 +2767,7 @@
     "answer_verification": "val=54"
   },
   {
-    "question_id": "act-math-sequences-hard-b0032",
+    "question_id": "act-math-sequences-hard-b0056",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1612,7 +2818,7 @@
     "answer_verification": "val=100"
   },
   {
-    "question_id": "act-math-sequences-hard-b0033",
+    "question_id": "act-math-sequences-hard-b0057",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1662,7 +2868,7 @@
     "answer_verification": "val=78"
   },
   {
-    "question_id": "act-math-sequences-hard-b0034",
+    "question_id": "act-math-sequences-hard-b0058",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1713,7 +2919,7 @@
     "answer_verification": "val=48"
   },
   {
-    "question_id": "act-math-sequences-hard-b0035",
+    "question_id": "act-math-sequences-hard-b0059",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1764,7 +2970,7 @@
     "answer_verification": "S=242/27"
   },
   {
-    "question_id": "act-math-sequences-hard-b0036",
+    "question_id": "act-math-sequences-hard-b0060",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1814,7 +3020,7 @@
     "answer_verification": "a₁ = 2, a_n = 2·a_(n−1)"
   },
   {
-    "question_id": "act-math-sequences-hard-b0037",
+    "question_id": "act-math-sequences-hard-b0061",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1864,7 +3070,7 @@
     "answer_verification": "a1=-17,d=10,val=443"
   },
   {
-    "question_id": "act-math-sequences-hard-b0038",
+    "question_id": "act-math-sequences-hard-b0062",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1914,7 +3120,7 @@
     "answer_verification": "a1=-9,d=-3,val=-141"
   },
   {
-    "question_id": "act-math-sequences-hard-b0039",
+    "question_id": "act-math-sequences-hard-b0063",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1964,7 +3170,7 @@
     "answer_verification": "a1=30,d=-9,val=-402"
   },
   {
-    "question_id": "act-math-sequences-hard-b0040",
+    "question_id": "act-math-sequences-hard-b0064",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2015,7 +3221,7 @@
     "answer_verification": "val=64"
   },
   {
-    "question_id": "act-math-sequences-hard-b0041",
+    "question_id": "act-math-sequences-hard-b0065",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2065,7 +3271,7 @@
     "answer_verification": "a₁ = 4, a_n = a_(n−1) + 4"
   },
   {
-    "question_id": "act-math-sequences-hard-b0042",
+    "question_id": "act-math-sequences-hard-b0066",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2116,7 +3322,7 @@
     "answer_verification": "S=3640/243"
   },
   {
-    "question_id": "act-math-sequences-hard-b0043",
+    "question_id": "act-math-sequences-hard-b0067",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2166,7 +3372,7 @@
     "answer_verification": "val=162"
   },
   {
-    "question_id": "act-math-sequences-hard-b0044",
+    "question_id": "act-math-sequences-hard-b0068",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2216,7 +3422,7 @@
     "answer_verification": "a₁ = 8, a_n = a_(n−1) + 1"
   },
   {
-    "question_id": "act-math-sequences-hard-b0045",
+    "question_id": "act-math-sequences-hard-b0069",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2266,7 +3472,7 @@
     "answer_verification": "val=64"
   },
   {
-    "question_id": "act-math-sequences-hard-b0046",
+    "question_id": "act-math-sequences-hard-b0070",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2317,7 +3523,7 @@
     "answer_verification": "val=250"
   },
   {
-    "question_id": "act-math-sequences-hard-b0047",
+    "question_id": "act-math-sequences-hard-b0071",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2368,7 +3574,7 @@
     "answer_verification": "val=144"
   },
   {
-    "question_id": "act-math-sequences-hard-b0048",
+    "question_id": "act-math-sequences-hard-b0072",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2419,7 +3625,7 @@
     "answer_verification": "S=3905"
   },
   {
-    "question_id": "act-math-sequences-hard-b0049",
+    "question_id": "act-math-sequences-hard-b0073",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2469,7 +3675,7 @@
     "answer_verification": "a1=-11,d=12,val=37"
   },
   {
-    "question_id": "act-math-sequences-hard-b0050",
+    "question_id": "act-math-sequences-hard-b0074",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2519,7 +3725,7 @@
     "answer_verification": "a1=81,r=-2,val=-648"
   },
   {
-    "question_id": "act-math-sequences-hard-b0051",
+    "question_id": "act-math-sequences-hard-b0075",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2530,36 +3736,36 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "series",
-    "prompt": "A ball is dropped and its first bounce rises 8 centimeters; each later bounce rises 1/4 as high as the previous one. What is the total of all the bounce heights, in centimeters?",
+    "prompt": "A pendulum's first swing covers 80 centimeters, and each swing covers 4/5 of the distance of the previous swing. What is the total distance, in centimeters, covered by all the swings?",
     "choices": [
       {
         "id": "A",
-        "text": "56/3",
-        "rationale": "Arithmetic slip."
+        "text": "16",
+        "rationale": "Divide by 1 − r; don't multiply."
       },
       {
         "id": "B",
-        "text": "32/3",
+        "text": "400",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "Divide by 1 − r; don't multiply."
+        "text": "100",
+        "rationale": "The denominator is 1 − r, not r."
       },
       {
         "id": "D",
-        "text": "10",
+        "text": "144",
         "rationale": "That is only the first two swings."
       },
       {
         "id": "E",
-        "text": "32",
-        "rationale": "The denominator is 1 − r, not r."
+        "text": "320",
+        "rationale": "This is not what the calculation gives; work through each step again."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 8/(1 − 1/4) = 32/3.",
+    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 80/(1 − 4/5) = 400.",
     "estimated_time_seconds": 100,
     "tags": [
       "sequences",
@@ -2567,10 +3773,162 @@
       "word-problem",
       "family:sq_geometric_word"
     ],
-    "answer_verification": "val=32/3"
+    "answer_verification": "val=400"
   },
   {
-    "question_id": "act-math-sequences-hard-b0052",
+    "question_id": "act-math-sequences-hard-b0076",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "recursive",
+    "prompt": "Which of the following recursive definitions produces the sequence 8, 16, 32, 64, …?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "a₁ = 8, a_n = 0.5·a_(n−1)",
+        "rationale": "The ratio is later ÷ earlier = 2."
+      },
+      {
+        "id": "B",
+        "text": "a₁ = 8, a_n = a_(n−1) + 8",
+        "rationale": "The differences are not constant; the ratio is."
+      },
+      {
+        "id": "C",
+        "text": "a₁ = 8, a_n = a_(n−1)^2",
+        "rationale": "Check the rule against the given terms."
+      },
+      {
+        "id": "D",
+        "text": "a₁ = 8, a_n = 2·a_(n−1)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "a₁ = 16, a_n = 2·a_(n−1)",
+        "rationale": "The first term is 8."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Each term is 2 times the previous: a₁ = 8, a_n = 2·a_(n−1).",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "sequences",
+      "recursive",
+      "family:sq_recursive"
+    ],
+    "answer_verification": "a₁ = 8, a_n = 2·a_(n−1)"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0077",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "series",
+    "prompt": "A ball is dropped and its first bounce rises 8 centimeters; each later bounce rises 3/4 as high as the previous one. What is the total of all the bounce heights, in centimeters?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "40",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "B",
+        "text": "14",
+        "rationale": "That is only the first two swings."
+      },
+      {
+        "id": "C",
+        "text": "32",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "Divide by 1 − r; don't multiply."
+      },
+      {
+        "id": "E",
+        "text": "32/3",
+        "rationale": "The denominator is 1 − r, not r."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 8/(1 − 3/4) = 32.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "sequences",
+      "geometric",
+      "word-problem",
+      "family:sq_geometric_word"
+    ],
+    "answer_verification": "val=32"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0078",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "series",
+    "prompt": "A pendulum's first swing covers 30 centimeters, and each swing covers 2/3 of the distance of the previous swing. What is the total distance, in centimeters, covered by all the swings?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "50",
+        "rationale": "That is only the first two swings."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "Divide by 1 − r; don't multiply."
+      },
+      {
+        "id": "C",
+        "text": "90",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "45",
+        "rationale": "The denominator is 1 − r, not r."
+      },
+      {
+        "id": "E",
+        "text": "120",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 30/(1 − 2/3) = 90.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "sequences",
+      "geometric",
+      "word-problem",
+      "family:sq_geometric_word"
+    ],
+    "answer_verification": "val=90"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0079",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2581,46 +3939,46 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arithmetic",
-    "prompt": "In an arithmetic sequence, the eighth term is 52 and the 13th term is 72. What is the fourth term?",
+    "prompt": "In an arithmetic sequence, the third term is 5 and the 26th term is −110. What is the 16th term?",
     "choices": [
       {
         "id": "A",
-        "text": "64",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "-65",
+        "rationale": "From the third term there are n − 3 = 13 steps."
       },
       {
         "id": "B",
-        "text": "40",
-        "rationale": "From the eighth term there are n − 8 = -4 steps."
-      },
-      {
-        "id": "C",
-        "text": "48",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "36",
+        "text": "-60",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "-1490",
+        "rationale": "Divide the difference of terms by the number of steps between them to get d."
+      },
+      {
+        "id": "D",
+        "text": "-54",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
         "id": "E",
-        "text": "68",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "-57",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "d = (72 − (52))/(13 − 8) = 4; a₁ = 52 − 7·(4) = 24; a_4 = 24 + 3·(4) = 36.",
+    "correct_choice": "B",
+    "explanation": "d = (−110 − (5))/(26 − 3) = −5; a₁ = 5 − 2·(−5) = 15; a_16 = 15 + 15·(−5) = −60.",
     "estimated_time_seconds": 95,
     "tags": [
       "sequences",
       "arithmetic",
       "family:sq_arithmetic_term"
     ],
-    "answer_verification": "a1=24,d=4,val=36"
+    "answer_verification": "a1=15,d=-5,val=-60"
   },
   {
-    "question_id": "act-math-sequences-hard-b0053",
+    "question_id": "act-math-sequences-hard-b0080",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2631,36 +3989,36 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "series",
-    "prompt": "A ball is dropped and its first bounce rises 36 centimeters; each later bounce rises 1/2 as high as the previous one. What is the total of all the bounce heights, in centimeters?",
+    "prompt": "A ball is dropped and its first bounce rises 80 centimeters; each later bounce rises 1/2 as high as the previous one. What is the total of all the bounce heights, in centimeters?",
     "choices": [
       {
         "id": "A",
-        "text": "54",
-        "rationale": "That is only the first two swings."
-      },
-      {
-        "id": "B",
-        "text": "108",
+        "text": "240",
         "rationale": "Arithmetic slip."
       },
       {
-        "id": "C",
-        "text": "18",
-        "rationale": "Divide by 1 − r; don't multiply."
-      },
-      {
-        "id": "D",
-        "text": "226/3",
+        "id": "B",
+        "text": "170",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
+        "id": "C",
+        "text": "120",
+        "rationale": "That is only the first two swings."
+      },
+      {
+        "id": "D",
+        "text": "40",
+        "rationale": "Divide by 1 − r; don't multiply."
+      },
+      {
         "id": "E",
-        "text": "72",
+        "text": "160",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "E",
-    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 36/(1 − 1/2) = 72.",
+    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 80/(1 − 1/2) = 160.",
     "estimated_time_seconds": 100,
     "tags": [
       "sequences",
@@ -2668,10 +4026,10 @@
       "word-problem",
       "family:sq_geometric_word"
     ],
-    "answer_verification": "val=72"
+    "answer_verification": "val=160"
   },
   {
-    "question_id": "act-math-sequences-hard-b0054",
+    "question_id": "act-math-sequences-hard-b0081",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2682,196 +4040,46 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "recursive",
-    "prompt": "Which of the following recursive definitions produces the sequence 9, 8, 7, 6, …?",
+    "prompt": "Which of the following recursive definitions produces the sequence 3, 3/2, 3/4, 3/8, …?",
     "choices": [
       {
         "id": "A",
-        "text": "a₁ = 9, a_n = a_(n−1) − 1",
-        "rationale": "Correct."
+        "text": "a₁ = 3, a_n = 2·a_(n−1)",
+        "rationale": "The ratio is later ÷ earlier = 1/2."
       },
       {
         "id": "B",
-        "text": "a₁ = 9, a_n = a_(n−1) + 1",
-        "rationale": "The terms change by −1 each step, so the sign is wrong."
-      },
-      {
-        "id": "C",
-        "text": "a₁ = 9, a_n = −1·a_(n−1)",
-        "rationale": "Multiplying by −1 would make the sequence geometric."
-      },
-      {
-        "id": "D",
-        "text": "a₁ = 9, a_n = a_(n−1) + n·(−1)",
-        "rationale": "The difference is constant, not growing with n."
-      },
-      {
-        "id": "E",
-        "text": "a₁ = 8, a_n = a_(n−1) − 1",
-        "rationale": "The first term is 9, not 8."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Each term is the previous term plus −1: a₁ = 9, a_n = a_(n−1) − 1.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "sequences",
-      "recursive",
-      "family:sq_recursive"
-    ],
-    "answer_verification": "a₁ = 9, a_n = a_(n−1) − 1"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0055",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "Which of the following recursive definitions produces the sequence 4, 1, -2, -5, …?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "a₁ = 1, a_n = a_(n−1) − 3",
-        "rationale": "The first term is 4, not 1."
-      },
-      {
-        "id": "B",
-        "text": "a₁ = 4, a_n = a_(n−1) + 3",
-        "rationale": "The terms change by −3 each step, so the sign is wrong."
-      },
-      {
-        "id": "C",
-        "text": "a₁ = 4, a_n = a_(n−1) − 3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "a₁ = 4, a_n = −3·a_(n−1)",
-        "rationale": "Multiplying by −3 would make the sequence geometric."
-      },
-      {
-        "id": "E",
-        "text": "a₁ = 4, a_n = a_(n−1) + n·(−3)",
-        "rationale": "The difference is constant, not growing with n."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Each term is the previous term plus −3: a₁ = 4, a_n = a_(n−1) − 3.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "sequences",
-      "recursive",
-      "family:sq_recursive"
-    ],
-    "answer_verification": "a₁ = 4, a_n = a_(n−1) − 3"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0056",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "Which of the following recursive definitions produces the sequence 9, 14, 19, 24, …?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "a₁ = 9, a_n = a_(n−1) + n·5",
-        "rationale": "The difference is constant, not growing with n."
-      },
-      {
-        "id": "B",
-        "text": "a₁ = 9, a_n = a_(n−1) − 5",
-        "rationale": "The terms change by 5 each step, so the sign is wrong."
-      },
-      {
-        "id": "C",
-        "text": "a₁ = 14, a_n = a_(n−1) + 5",
-        "rationale": "The first term is 9, not 14."
-      },
-      {
-        "id": "D",
-        "text": "a₁ = 9, a_n = a_(n−1) + 5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "a₁ = 9, a_n = 5·a_(n−1)",
-        "rationale": "Multiplying by 5 would make the sequence geometric."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Each term is the previous term plus 5: a₁ = 9, a_n = a_(n−1) + 5.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "sequences",
-      "recursive",
-      "family:sq_recursive"
-    ],
-    "answer_verification": "a₁ = 9, a_n = a_(n−1) + 5"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0057",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "Ivy saves $9 in the first week and increases the amount saved by $2 every week. How much does Ivy save in the 26th week?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "234",
-        "rationale": "Add 2 repeatedly; don't multiply the first value by n."
-      },
-      {
-        "id": "B",
-        "text": "59",
+        "text": "a₁ = 3, a_n = 1/2·a_(n−1)",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "61",
-        "rationale": "Use n − 1 = 25 increases."
+        "text": "a₁ = 3/2, a_n = 1/2·a_(n−1)",
+        "rationale": "The first term is 3."
       },
       {
         "id": "D",
-        "text": "57",
-        "rationale": "That is the 25th value."
+        "text": "a₁ = 3, a_n = -1/2·a_(n−1)",
+        "rationale": "Check the rule against the given terms."
       },
       {
         "id": "E",
-        "text": "884",
-        "rationale": "That is the total of all 26 weeks, not the 26th."
+        "text": "a₁ = 3, a_n = a_(n−1) + -3/2",
+        "rationale": "The differences are not constant; the ratio is."
       }
     ],
     "correct_choice": "B",
-    "explanation": "This is arithmetic with a₁ = 9, d = 2: a_26 = 9 + (26 − 1)·2 = 59.",
-    "estimated_time_seconds": 95,
+    "explanation": "Each term is 1/2 times the previous: a₁ = 3, a_n = 1/2·a_(n−1).",
+    "estimated_time_seconds": 90,
     "tags": [
       "sequences",
-      "arithmetic",
-      "family:sq_which_term"
+      "recursive",
+      "family:sq_recursive"
     ],
-    "answer_verification": "val=59"
+    "answer_verification": "a₁ = 3, a_n = 1/2·a_(n−1)"
   },
   {
-    "question_id": "act-math-sequences-hard-b0058",
+    "question_id": "act-math-sequences-hard-b0082",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2882,46 +4090,46 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "geometric",
-    "prompt": "In a geometric sequence with positive ratio, the third term is 1/3 and the fifth term is 1/27. What is the seventh term?",
+    "prompt": "In a geometric sequence with positive ratio, the third term is 1024 and the fifth term is 16384. What is the fourth term?",
     "choices": [
       {
         "id": "A",
-        "text": "731/486",
+        "text": "4094",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
-        "text": "1/243",
-        "rationale": "Correct."
+        "text": "4100",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
-        "text": "-7/27",
+        "text": "8704",
         "rationale": "That treats the sequence as arithmetic."
       },
       {
         "id": "D",
-        "text": "1/729",
-        "rationale": "Use the exponent n − 1."
+        "text": "4096",
+        "rationale": "Correct."
       },
       {
         "id": "E",
-        "text": "-242/243",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "16384",
+        "rationale": "Use the exponent n − 1."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "r^(5 − 3) = (1/27)/(1/3) = 1/9, so r = 1/3; a₁ = 3; a_7 = 3·(1/3)^6 = 1/243.",
+    "correct_choice": "D",
+    "explanation": "r^(5 − 3) = 16384/1024 = 16, so r = 4; a₁ = 64; a_4 = 64·(4)^3 = 4096.",
     "estimated_time_seconds": 100,
     "tags": [
       "sequences",
       "geometric",
       "family:sq_geometric_term"
     ],
-    "answer_verification": "a1=3,r=1/3,val=1/243"
+    "answer_verification": "a1=64,r=4,val=4096"
   },
   {
-    "question_id": "act-math-sequences-hard-b0059",
+    "question_id": "act-math-sequences-hard-b0083",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2932,36 +4140,36 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "series",
-    "prompt": "A pendulum's first swing covers 80 centimeters, and each swing covers 3/5 of the distance of the previous swing. What is the total distance, in centimeters, covered by all the swings?",
+    "prompt": "A ball is dropped and its first bounce rises 40 centimeters; each later bounce rises 3/4 as high as the previous one. What is the total of all the bounce heights, in centimeters?",
     "choices": [
       {
         "id": "A",
-        "text": "280",
-        "rationale": "Arithmetic slip."
+        "text": "160",
+        "rationale": "Correct."
       },
       {
         "id": "B",
         "text": "200",
-        "rationale": "Correct."
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "C",
-        "text": "400/3",
-        "rationale": "The denominator is 1 − r, not r."
+        "text": "70",
+        "rationale": "That is only the first two swings."
       },
       {
         "id": "D",
-        "text": "32",
-        "rationale": "Divide by 1 − r; don't multiply."
+        "text": "160/3",
+        "rationale": "The denominator is 1 − r, not r."
       },
       {
         "id": "E",
-        "text": "128",
-        "rationale": "That is only the first two swings."
+        "text": "10",
+        "rationale": "Divide by 1 − r; don't multiply."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 80/(1 − 3/5) = 200.",
+    "correct_choice": "A",
+    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 40/(1 − 3/4) = 160.",
     "estimated_time_seconds": 100,
     "tags": [
       "sequences",
@@ -2969,10 +4177,110 @@
       "word-problem",
       "family:sq_geometric_word"
     ],
-    "answer_verification": "val=200"
+    "answer_verification": "val=160"
   },
   {
-    "question_id": "act-math-sequences-hard-b0060",
+    "question_id": "act-math-sequences-hard-b0084",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "geometric",
+    "prompt": "In a geometric sequence with positive ratio, the second term is 6 and the fifth term is 162. What is the third term?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "58",
+        "rationale": "That treats the sequence as arithmetic."
+      },
+      {
+        "id": "B",
+        "text": "18",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "23",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "22",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "E",
+        "text": "54",
+        "rationale": "Use the exponent n − 1."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "r^(5 − 2) = 162/6 = 27, so r = 3; a₁ = 2; a_3 = 2·(3)^2 = 18.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "sequences",
+      "geometric",
+      "family:sq_geometric_term"
+    ],
+    "answer_verification": "a1=2,r=3,val=18"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0085",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "geometric",
+    "prompt": "In a geometric sequence with positive ratio, the fourth term is 64 and the fifth term is 256. What is the third term?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "16",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "64",
+        "rationale": "Use the exponent n − 1."
+      },
+      {
+        "id": "C",
+        "text": "22",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "-128",
+        "rationale": "That treats the sequence as arithmetic."
+      },
+      {
+        "id": "E",
+        "text": "26",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "r^(5 − 4) = 256/64 = 4, so r = 4; a₁ = 1; a_3 = 1·(4)^2 = 16.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "sequences",
+      "geometric",
+      "family:sq_geometric_term"
+    ],
+    "answer_verification": "a1=1,r=4,val=16"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0086",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2983,36 +4291,36 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "series",
-    "prompt": "What is the sum of the first 6 terms of the geometric sequence 6, 18, 54, …?",
+    "prompt": "What is the sum of the first 4 terms of the geometric sequence 3, 12, 48, …?",
     "choices": [
       {
         "id": "A",
-        "text": "1458",
-        "rationale": "That is the sixth term, not the sum."
+        "text": "63",
+        "rationale": "That sums only 3 terms."
       },
       {
         "id": "B",
-        "text": "726",
-        "rationale": "That sums only 5 terms."
+        "text": "1023",
+        "rationale": "That sums 5 terms."
       },
       {
         "id": "C",
-        "text": "6558",
-        "rationale": "That sums 7 terms."
+        "text": "192",
+        "rationale": "That is the fourth term, not the sum."
       },
       {
         "id": "D",
-        "text": "2184",
-        "rationale": "Correct."
+        "text": "48",
+        "rationale": "Geometric terms don't all equal a₁r."
       },
       {
         "id": "E",
-        "text": "108",
-        "rationale": "Geometric terms don't all equal a₁r."
+        "text": "255",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "S_n = a₁(rⁿ − 1)/(r − 1) with a₁ = 6, r = 3, n = 6: 2184.",
+    "correct_choice": "E",
+    "explanation": "S_n = a₁(rⁿ − 1)/(r − 1) with a₁ = 3, r = 4, n = 4: 255.",
     "estimated_time_seconds": 105,
     "tags": [
       "sequences",
@@ -3020,60 +4328,10 @@
       "geometric",
       "family:sq_sum"
     ],
-    "answer_verification": "S=2184"
+    "answer_verification": "S=255"
   },
   {
-    "question_id": "act-math-sequences-hard-b0061",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "Which of the following recursive definitions produces the sequence 3, 6, 9, 12, …?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "a₁ = 3, a_n = a_(n−1) + n·3",
-        "rationale": "The difference is constant, not growing with n."
-      },
-      {
-        "id": "B",
-        "text": "a₁ = 3, a_n = a_(n−1) − 3",
-        "rationale": "The terms change by 3 each step, so the sign is wrong."
-      },
-      {
-        "id": "C",
-        "text": "a₁ = 3, a_n = a_(n−1) + 3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "a₁ = 6, a_n = a_(n−1) + 3",
-        "rationale": "The first term is 3, not 6."
-      },
-      {
-        "id": "E",
-        "text": "a₁ = 3, a_n = 3·a_(n−1)",
-        "rationale": "Multiplying by 3 would make the sequence geometric."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Each term is the previous term plus 3: a₁ = 3, a_n = a_(n−1) + 3.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "sequences",
-      "recursive",
-      "family:sq_recursive"
-    ],
-    "answer_verification": "a₁ = 3, a_n = a_(n−1) + 3"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0062",
+    "question_id": "act-math-sequences-hard-b0087",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3084,46 +4342,46 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "series",
-    "prompt": "In a pattern, figure 1 uses 10 blocks and each later figure uses 6 more than the previous one. How many blocks are needed to build figures 1 through 6 all together?",
+    "prompt": "In a pattern, figure 1 uses 8 blocks and each later figure uses 2 more than the previous one. How many blocks are needed to build figures 1 through 13 all together?",
     "choices": [
       {
         "id": "A",
-        "text": "160",
-        "rationale": "Arithmetic slip."
+        "text": "520",
+        "rationale": "Divide by 2."
       },
       {
         "id": "B",
-        "text": "150",
+        "text": "260",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "210",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "32",
+        "rationale": "That is figure 13 alone."
       },
       {
         "id": "D",
-        "text": "300",
-        "rationale": "Divide by 2."
+        "text": "268",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "E",
-        "text": "240",
+        "text": "416",
         "rationale": "Average the first and last figures before multiplying."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Figure 6 uses 40; total = 6(10 + 40)/2 = 150.",
+    "explanation": "Figure 13 uses 32; total = 13(8 + 32)/2 = 260.",
     "estimated_time_seconds": 100,
     "tags": [
       "sequences",
       "pattern",
       "family:sq_pattern"
     ],
-    "answer_verification": "val=150"
+    "answer_verification": "val=260"
   },
   {
-    "question_id": "act-math-sequences-hard-b0063",
+    "question_id": "act-math-sequences-hard-b0088",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3133,147 +4391,98 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "In an arithmetic sequence, the 24th term is 212 and the 27th term is 236. What is the 38th term?",
+    "subskill": "series",
+    "prompt": "A ball is dropped and its first bounce rises 90 centimeters; each later bounce rises 1/2 as high as the previous one. What is the total of all the bounce heights, in centimeters?",
     "choices": [
       {
         "id": "A",
-        "text": "324",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "284",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "292",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "276",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "E",
-        "text": "316",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "d = (236 − (212))/(27 − 24) = 8; a₁ = 212 − 23·(8) = 28; a_38 = 28 + 37·(8) = 324.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "sequences",
-      "arithmetic",
-      "family:sq_arithmetic_term"
-    ],
-    "answer_verification": "a1=28,d=8,val=324"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0064",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "A stack of logs has 9 logs in the top layer, and each layer below has 10 more logs than the layer above. How many logs are in the 25th layer from the top?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "199",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "249",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "239",
-        "rationale": "That is the 24th value."
-      },
-      {
-        "id": "D",
-        "text": "225",
-        "rationale": "Add 10 repeatedly; don't multiply the first value by n."
-      },
-      {
-        "id": "E",
-        "text": "209",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "This is arithmetic with a₁ = 9, d = 10: a_25 = 9 + (25 − 1)·10 = 249.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "sequences",
-      "arithmetic",
-      "family:sq_which_term"
-    ],
-    "answer_verification": "val=249"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0065",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "geometric",
-    "prompt": "In a geometric sequence, the third term is 512 and the fifth term is 2048, and the ratio is negative. What is the seventh term?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8202",
+        "text": "183",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
-        "text": "8192",
-        "rationale": "Correct."
+        "text": "135",
+        "rationale": "That is only the first two swings."
       },
       {
         "id": "C",
-        "text": "3584",
-        "rationale": "That treats the sequence as arithmetic."
+        "text": "270",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "D",
-        "text": "8189",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "180",
+        "rationale": "Correct."
       },
       {
         "id": "E",
-        "text": "-16384",
-        "rationale": "Use the exponent n − 1."
+        "text": "45",
+        "rationale": "Divide by 1 − r; don't multiply."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "r^(5 − 3) = 2048/512 = 4, so r = -2; a₁ = 128; a_7 = 128·(-2)^6 = 8192.",
+    "correct_choice": "D",
+    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 90/(1 − 1/2) = 180.",
     "estimated_time_seconds": 100,
     "tags": [
       "sequences",
       "geometric",
-      "family:sq_geometric_term"
+      "word-problem",
+      "family:sq_geometric_word"
     ],
-    "answer_verification": "a1=128,r=-2,val=8192"
+    "answer_verification": "val=180"
   },
   {
-    "question_id": "act-math-sequences-hard-b0066",
+    "question_id": "act-math-sequences-hard-b0089",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "recursive",
+    "prompt": "Which of the following recursive definitions produces the sequence 5, 15, 45, 135, …?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "a₁ = 5, a_n = 0.3333333333333333·a_(n−1)",
+        "rationale": "The ratio is later ÷ earlier = 3."
+      },
+      {
+        "id": "B",
+        "text": "a₁ = 5, a_n = 3·a_(n−1)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "a₁ = 15, a_n = 3·a_(n−1)",
+        "rationale": "The first term is 5."
+      },
+      {
+        "id": "D",
+        "text": "a₁ = 5, a_n = a_(n−1)^3",
+        "rationale": "Check the rule against the given terms."
+      },
+      {
+        "id": "E",
+        "text": "a₁ = 5, a_n = a_(n−1) + 10",
+        "rationale": "The differences are not constant; the ratio is."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Each term is 3 times the previous: a₁ = 5, a_n = 3·a_(n−1).",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "sequences",
+      "recursive",
+      "family:sq_recursive"
+    ],
+    "answer_verification": "a₁ = 5, a_n = 3·a_(n−1)"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0090",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3323,7 +4532,7 @@
     "answer_verification": "a₁ = 0, a_n = a_(n−1) + 5"
   },
   {
-    "question_id": "act-math-sequences-hard-b0067",
+    "question_id": "act-math-sequences-hard-b0091",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3373,7 +4582,7 @@
     "answer_verification": "val=104"
   },
   {
-    "question_id": "act-math-sequences-hard-b0068",
+    "question_id": "act-math-sequences-hard-b0092",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3384,148 +4593,46 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "recursive",
-    "prompt": "Which of the following recursive definitions produces the sequence 64, 128, 256, 512, …?",
+    "prompt": "Which of the following recursive definitions produces the sequence 16, 8, 4, 2, …?",
     "choices": [
       {
         "id": "A",
-        "text": "a₁ = 128, a_n = 2·a_(n−1)",
-        "rationale": "The first term is 64."
+        "text": "a₁ = 16, a_n = -1/2·a_(n−1)",
+        "rationale": "Check the rule against the given terms."
       },
       {
         "id": "B",
-        "text": "a₁ = 64, a_n = 0.5·a_(n−1)",
-        "rationale": "The ratio is later ÷ earlier = 2."
+        "text": "a₁ = 16, a_n = a_(n−1) + -8",
+        "rationale": "The differences are not constant; the ratio is."
       },
       {
         "id": "C",
-        "text": "a₁ = 64, a_n = 2·a_(n−1)",
+        "text": "a₁ = 16, a_n = 1/2·a_(n−1)",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "a₁ = 64, a_n = a_(n−1)^2",
-        "rationale": "Check the rule against the given terms."
+        "text": "a₁ = 8, a_n = 1/2·a_(n−1)",
+        "rationale": "The first term is 16."
       },
       {
         "id": "E",
-        "text": "a₁ = 64, a_n = a_(n−1) + 64",
-        "rationale": "The differences are not constant; the ratio is."
+        "text": "a₁ = 16, a_n = 2·a_(n−1)",
+        "rationale": "The ratio is later ÷ earlier = 1/2."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Each term is 2 times the previous: a₁ = 64, a_n = 2·a_(n−1).",
+    "explanation": "Each term is 1/2 times the previous: a₁ = 16, a_n = 1/2·a_(n−1).",
     "estimated_time_seconds": 90,
     "tags": [
       "sequences",
       "recursive",
       "family:sq_recursive"
     ],
-    "answer_verification": "a₁ = 64, a_n = 2·a_(n−1)"
+    "answer_verification": "a₁ = 16, a_n = 1/2·a_(n−1)"
   },
   {
-    "question_id": "act-math-sequences-hard-b0069",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "A pendulum's first swing covers 16 centimeters, and each swing covers 1/3 of the distance of the previous swing. What is the total distance, in centimeters, covered by all the swings?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "64/3",
-        "rationale": "That is only the first two swings."
-      },
-      {
-        "id": "B",
-        "text": "24",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "40",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "48",
-        "rationale": "The denominator is 1 − r, not r."
-      },
-      {
-        "id": "E",
-        "text": "32/3",
-        "rationale": "Divide by 1 − r; don't multiply."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 16/(1 − 1/3) = 24.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "sequences",
-      "geometric",
-      "word-problem",
-      "family:sq_geometric_word"
-    ],
-    "answer_verification": "val=24"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0070",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "series",
-    "prompt": "What is the sum of the first 6 terms of the geometric sequence 6, 2, 2/3, …?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "Geometric terms don't all equal a₁r."
-      },
-      {
-        "id": "B",
-        "text": "2/81",
-        "rationale": "That is the sixth term, not the sum."
-      },
-      {
-        "id": "C",
-        "text": "728/81",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "2186/243",
-        "rationale": "That sums 7 terms."
-      },
-      {
-        "id": "E",
-        "text": "242/27",
-        "rationale": "That sums only 5 terms."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "S_n = a₁(rⁿ − 1)/(r − 1) with a₁ = 6, r = 1/3, n = 6: 728/81.",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "sequences",
-      "series",
-      "geometric",
-      "family:sq_sum"
-    ],
-    "answer_verification": "S=728/81"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0071",
+    "question_id": "act-math-sequences-hard-b0093",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3575,7 +4682,7 @@
     "answer_verification": "a₁ = 8, a_n = 1/2·a_(n−1)"
   },
   {
-    "question_id": "act-math-sequences-hard-b0072",
+    "question_id": "act-math-sequences-hard-b0094",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3625,7 +4732,7 @@
     "answer_verification": "val=75"
   },
   {
-    "question_id": "act-math-sequences-hard-b0073",
+    "question_id": "act-math-sequences-hard-b0095",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3675,7 +4782,7 @@
     "answer_verification": "val=329"
   },
   {
-    "question_id": "act-math-sequences-hard-b0074",
+    "question_id": "act-math-sequences-hard-b0096",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3686,96 +4793,96 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "recursive",
-    "prompt": "Which of the following recursive definitions produces the sequence 1, 3, 9, 27, …?",
+    "prompt": "Which of the following recursive definitions produces the sequence 10, 11, 12, 13, …?",
     "choices": [
       {
         "id": "A",
-        "text": "a₁ = 3, a_n = 3·a_(n−1)",
-        "rationale": "The first term is 1."
+        "text": "a₁ = 11, a_n = a_(n−1) + 1",
+        "rationale": "The first term is 10, not 11."
       },
       {
         "id": "B",
-        "text": "a₁ = 1, a_n = 0.3333333333333333·a_(n−1)",
-        "rationale": "The ratio is later ÷ earlier = 3."
+        "text": "a₁ = 10, a_n = a_(n−1) − 1",
+        "rationale": "The terms change by 1 each step, so the sign is wrong."
       },
       {
         "id": "C",
-        "text": "a₁ = 1, a_n = a_(n−1)^3",
-        "rationale": "Check the rule against the given terms."
+        "text": "a₁ = 10, a_n = a_(n−1) + 1",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "a₁ = 1, a_n = a_(n−1) + 2",
-        "rationale": "The differences are not constant; the ratio is."
+        "text": "a₁ = 10, a_n = 1·a_(n−1)",
+        "rationale": "Multiplying by 1 would make the sequence geometric."
       },
       {
         "id": "E",
-        "text": "a₁ = 1, a_n = 3·a_(n−1)",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "Each term is 3 times the previous: a₁ = 1, a_n = 3·a_(n−1).",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "sequences",
-      "recursive",
-      "family:sq_recursive"
-    ],
-    "answer_verification": "a₁ = 1, a_n = 3·a_(n−1)"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0075",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "Which of the following recursive definitions produces the sequence 8, 2, -4, -10, …?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "a₁ = 8, a_n = −6·a_(n−1)",
-        "rationale": "Multiplying by −6 would make the sequence geometric."
-      },
-      {
-        "id": "B",
-        "text": "a₁ = 8, a_n = a_(n−1) + 6",
-        "rationale": "The terms change by −6 each step, so the sign is wrong."
-      },
-      {
-        "id": "C",
-        "text": "a₁ = 2, a_n = a_(n−1) − 6",
-        "rationale": "The first term is 8, not 2."
-      },
-      {
-        "id": "D",
-        "text": "a₁ = 8, a_n = a_(n−1) + n·(−6)",
+        "text": "a₁ = 10, a_n = a_(n−1) + n·1",
         "rationale": "The difference is constant, not growing with n."
-      },
-      {
-        "id": "E",
-        "text": "a₁ = 8, a_n = a_(n−1) − 6",
-        "rationale": "Correct."
       }
     ],
-    "correct_choice": "E",
-    "explanation": "Each term is the previous term plus −6: a₁ = 8, a_n = a_(n−1) − 6.",
+    "correct_choice": "C",
+    "explanation": "Each term is the previous term plus 1: a₁ = 10, a_n = a_(n−1) + 1.",
     "estimated_time_seconds": 90,
     "tags": [
       "sequences",
       "recursive",
       "family:sq_recursive"
     ],
-    "answer_verification": "a₁ = 8, a_n = a_(n−1) − 6"
+    "answer_verification": "a₁ = 10, a_n = a_(n−1) + 1"
   },
   {
-    "question_id": "act-math-sequences-hard-b0076",
+    "question_id": "act-math-sequences-hard-b0097",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "geometric",
+    "prompt": "In a geometric sequence with positive ratio, the fourth term is 8 and the fifth term is 16. What is the second term?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-14",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "-2",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "-8",
+        "rationale": "That treats the sequence as arithmetic."
+      },
+      {
+        "id": "E",
+        "text": "-10",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "r^(5 − 4) = 16/8 = 2, so r = 2; a₁ = 1; a_2 = 1·(2)^1 = 2.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "sequences",
+      "geometric",
+      "family:sq_geometric_term"
+    ],
+    "answer_verification": "a1=1,r=2,val=2"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0098",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3786,46 +4893,196 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arithmetic",
-    "prompt": "Amara saves $29 in the first week and increases the amount saved by $2 every week. How much does Amara save in the 20th week?",
+    "prompt": "A theater has 7 seats in the first row, and each row after the first has 5 more seats than the row before it. How many seats are in the 26th row?",
     "choices": [
       {
         "id": "A",
-        "text": "51",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "137",
+        "rationale": "Use n − 1 = 25 increases."
       },
       {
         "id": "B",
-        "text": "67",
-        "rationale": "Correct."
+        "text": "182",
+        "rationale": "Add 5 repeatedly; don't multiply the first value by n."
       },
       {
         "id": "C",
-        "text": "53",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "1807",
+        "rationale": "That is the total of all 26 rows, not the 26th."
       },
       {
         "id": "D",
-        "text": "65",
-        "rationale": "That is the 19th value."
+        "text": "132",
+        "rationale": "Correct."
       },
       {
         "id": "E",
-        "text": "63",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "127",
+        "rationale": "That is the 25th value."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "This is arithmetic with a₁ = 29, d = 2: a_20 = 29 + (20 − 1)·2 = 67.",
+    "correct_choice": "D",
+    "explanation": "This is arithmetic with a₁ = 7, d = 5: a_26 = 7 + (26 − 1)·5 = 132.",
     "estimated_time_seconds": 95,
     "tags": [
       "sequences",
       "arithmetic",
       "family:sq_which_term"
     ],
-    "answer_verification": "val=67"
+    "answer_verification": "val=132"
   },
   {
-    "question_id": "act-math-sequences-hard-b0077",
+    "question_id": "act-math-sequences-hard-b0099",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "geometric",
+    "prompt": "In a geometric sequence with positive ratio, the second term is 384 and the fifth term is 10368. What is the eighth term?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "20352",
+        "rationale": "That treats the sequence as arithmetic."
+      },
+      {
+        "id": "B",
+        "text": "279941",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "839808",
+        "rationale": "Use the exponent n − 1."
+      },
+      {
+        "id": "D",
+        "text": "279939",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "E",
+        "text": "279936",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "r^(5 − 2) = 10368/384 = 27, so r = 3; a₁ = 128; a_8 = 128·(3)^7 = 279936.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "sequences",
+      "geometric",
+      "family:sq_geometric_term"
+    ],
+    "answer_verification": "a1=128,r=3,val=279936"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0100",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "recursive",
+    "prompt": "Which of the following recursive definitions produces the sequence 5, 5/2, 5/4, 5/8, …?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "a₁ = 5, a_n = -1/2·a_(n−1)",
+        "rationale": "Check the rule against the given terms."
+      },
+      {
+        "id": "B",
+        "text": "a₁ = 5/2, a_n = 1/2·a_(n−1)",
+        "rationale": "The first term is 5."
+      },
+      {
+        "id": "C",
+        "text": "a₁ = 5, a_n = a_(n−1) + -5/2",
+        "rationale": "The differences are not constant; the ratio is."
+      },
+      {
+        "id": "D",
+        "text": "a₁ = 5, a_n = 2·a_(n−1)",
+        "rationale": "The ratio is later ÷ earlier = 1/2."
+      },
+      {
+        "id": "E",
+        "text": "a₁ = 5, a_n = 1/2·a_(n−1)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "Each term is 1/2 times the previous: a₁ = 5, a_n = 1/2·a_(n−1).",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "sequences",
+      "recursive",
+      "family:sq_recursive"
+    ],
+    "answer_verification": "a₁ = 5, a_n = 1/2·a_(n−1)"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0101",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arithmetic",
+    "prompt": "In an arithmetic sequence, the 24th term is 112 and the 27th term is 127. What is the second term?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "-218",
+        "rationale": "Divide the difference of terms by the number of steps between them to get d."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "E",
+        "text": "7",
+        "rationale": "From the 24th term there are n − 24 = -22 steps."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "d = (127 − (112))/(27 − 24) = 5; a₁ = 112 − 23·(5) = −3; a_2 = −3 + 1·(5) = 2.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "sequences",
+      "arithmetic",
+      "family:sq_arithmetic_term"
+    ],
+    "answer_verification": "a1=-3,d=5,val=2"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0102",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3836,36 +5093,136 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "series",
-    "prompt": "A ball is dropped and its first bounce rises 40 centimeters; each later bounce rises 1/3 as high as the previous one. What is the total of all the bounce heights, in centimeters?",
+    "prompt": "In a pattern, figure 1 uses 7 toothpicks and each later figure uses 5 more than the previous one. How many toothpicks are needed to build figures 1 through 10 all together?",
     "choices": [
       {
         "id": "A",
-        "text": "80/3",
+        "text": "590",
+        "rationale": "Divide by 2."
+      },
+      {
+        "id": "B",
+        "text": "295",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "52",
+        "rationale": "That is figure 10 alone."
+      },
+      {
+        "id": "D",
+        "text": "520",
+        "rationale": "Average the first and last figures before multiplying."
+      },
+      {
+        "id": "E",
+        "text": "302",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Figure 10 uses 52; total = 10(7 + 52)/2 = 295.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "sequences",
+      "pattern",
+      "family:sq_pattern"
+    ],
+    "answer_verification": "val=295"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0103",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "recursive",
+    "prompt": "Which of the following recursive definitions produces the sequence 10, 20, 40, 80, …?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "a₁ = 10, a_n = a_(n−1)^2",
+        "rationale": "Check the rule against the given terms."
+      },
+      {
+        "id": "B",
+        "text": "a₁ = 10, a_n = a_(n−1) + 10",
+        "rationale": "The differences are not constant; the ratio is."
+      },
+      {
+        "id": "C",
+        "text": "a₁ = 20, a_n = 2·a_(n−1)",
+        "rationale": "The first term is 10."
+      },
+      {
+        "id": "D",
+        "text": "a₁ = 10, a_n = 2·a_(n−1)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "a₁ = 10, a_n = 0.5·a_(n−1)",
+        "rationale": "The ratio is later ÷ earlier = 2."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Each term is 2 times the previous: a₁ = 10, a_n = 2·a_(n−1).",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "sequences",
+      "recursive",
+      "family:sq_recursive"
+    ],
+    "answer_verification": "a₁ = 10, a_n = 2·a_(n−1)"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0104",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "series",
+    "prompt": "A ball is dropped and its first bounce rises 12 centimeters; each later bounce rises 4/5 as high as the previous one. What is the total of all the bounce heights, in centimeters?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12/5",
         "rationale": "Divide by 1 − r; don't multiply."
       },
       {
         "id": "B",
-        "text": "100",
-        "rationale": "Arithmetic slip."
+        "text": "60",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "160/3",
+        "text": "108/5",
         "rationale": "That is only the first two swings."
       },
       {
         "id": "D",
-        "text": "120",
-        "rationale": "The denominator is 1 − r, not r."
+        "text": "72",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "E",
-        "text": "60",
-        "rationale": "Correct."
+        "text": "15",
+        "rationale": "The denominator is 1 − r, not r."
       }
     ],
-    "correct_choice": "E",
-    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 40/(1 − 1/3) = 60.",
+    "correct_choice": "B",
+    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 12/(1 − 4/5) = 60.",
     "estimated_time_seconds": 100,
     "tags": [
       "sequences",
@@ -3876,7 +5233,7 @@
     "answer_verification": "val=60"
   },
   {
-    "question_id": "act-math-sequences-hard-b0078",
+    "question_id": "act-math-sequences-hard-b0105",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -3887,298 +5244,46 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arithmetic",
-    "prompt": "Diego saves $6 in the first week and increases the amount saved by $2 every week. How much does Diego save in the 12th week?",
+    "prompt": "Arjun saves $13 in the first week and increases the amount saved by $8 every week. How much does Arjun save in the 28th week?",
     "choices": [
       {
         "id": "A",
-        "text": "26",
-        "rationale": "That is the 11th value."
+        "text": "237",
+        "rationale": "Use n − 1 = 27 increases."
       },
       {
         "id": "B",
-        "text": "30",
-        "rationale": "Use n − 1 = 11 increases."
+        "text": "364",
+        "rationale": "Add 8 repeatedly; don't multiply the first value by n."
       },
       {
         "id": "C",
-        "text": "204",
-        "rationale": "That is the total of all 12 weeks, not the 12th."
-      },
-      {
-        "id": "D",
-        "text": "28",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "72",
-        "rationale": "Add 2 repeatedly; don't multiply the first value by n."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "This is arithmetic with a₁ = 6, d = 2: a_12 = 6 + (12 − 1)·2 = 28.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "sequences",
-      "arithmetic",
-      "family:sq_which_term"
-    ],
-    "answer_verification": "val=28"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0079",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "A theater has 10 seats in the first row, and each row after the first has 2 more seats than the row before it. How many seats are in the 15th row?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "36",
-        "rationale": "That is the 14th value."
-      },
-      {
-        "id": "B",
-        "text": "150",
-        "rationale": "Add 2 repeatedly; don't multiply the first value by n."
-      },
-      {
-        "id": "C",
-        "text": "38",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "40",
-        "rationale": "Use n − 1 = 14 increases."
-      },
-      {
-        "id": "E",
-        "text": "360",
-        "rationale": "That is the total of all 15 rows, not the 15th."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "This is arithmetic with a₁ = 10, d = 2: a_15 = 10 + (15 − 1)·2 = 38.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "sequences",
-      "arithmetic",
-      "family:sq_which_term"
-    ],
-    "answer_verification": "val=38"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0080",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "Which of the following recursive definitions produces the sequence 10, -20, 40, -80, …?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "a₁ = 10, a_n = a_(n−1) + -30",
-        "rationale": "The differences are not constant; the ratio is."
-      },
-      {
-        "id": "B",
-        "text": "a₁ = 10, a_n = -2·a_(n−1)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "a₁ = 10, a_n = 2·a_(n−1)",
-        "rationale": "Check the rule against the given terms."
-      },
-      {
-        "id": "D",
-        "text": "a₁ = -20, a_n = -2·a_(n−1)",
-        "rationale": "The first term is 10."
-      },
-      {
-        "id": "E",
-        "text": "a₁ = 10, a_n = -0.5·a_(n−1)",
-        "rationale": "The ratio is later ÷ earlier = -2."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Each term is -2 times the previous: a₁ = 10, a_n = -2·a_(n−1).",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "sequences",
-      "recursive",
-      "family:sq_recursive"
-    ],
-    "answer_verification": "a₁ = 10, a_n = -2·a_(n−1)"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0081",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "A ball is dropped and its first bounce rises 24 centimeters; each later bounce rises 3/4 as high as the previous one. What is the total of all the bounce heights, in centimeters?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "288",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "120",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "144",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "96",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "192",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 24/(1 − 3/4) = 96.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "sequences",
-      "geometric",
-      "word-problem",
-      "family:sq_geometric_word"
-    ],
-    "answer_verification": "val=96"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0082",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "A stack of logs has 11 logs in the top layer, and each layer below has 10 more logs than the layer above. How many logs are in the 19th layer from the top?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "191",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1919",
-        "rationale": "That is the total of all 19 layers, not the 19th."
-      },
-      {
-        "id": "C",
-        "text": "209",
-        "rationale": "Add 10 repeatedly; don't multiply the first value by n."
-      },
-      {
-        "id": "D",
         "text": "221",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "rationale": "That is the 27th value."
+      },
+      {
+        "id": "D",
+        "text": "3388",
+        "rationale": "That is the total of all 28 weeks, not the 28th."
       },
       {
         "id": "E",
-        "text": "201",
-        "rationale": "Use n − 1 = 18 increases."
+        "text": "229",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "This is arithmetic with a₁ = 11, d = 10: a_19 = 11 + (19 − 1)·10 = 191.",
+    "correct_choice": "E",
+    "explanation": "This is arithmetic with a₁ = 13, d = 8: a_28 = 13 + (28 − 1)·8 = 229.",
     "estimated_time_seconds": 95,
     "tags": [
       "sequences",
       "arithmetic",
       "family:sq_which_term"
     ],
-    "answer_verification": "val=191"
+    "answer_verification": "val=229"
   },
   {
-    "question_id": "act-math-sequences-hard-b0083",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "A ball is dropped and its first bounce rises 20 centimeters; each later bounce rises 1/4 as high as the previous one. What is the total of all the bounce heights, in centimeters?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "140/3",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "80/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "Divide by 1 − r; don't multiply."
-      },
-      {
-        "id": "D",
-        "text": "80",
-        "rationale": "The denominator is 1 − r, not r."
-      },
-      {
-        "id": "E",
-        "text": "25",
-        "rationale": "That is only the first two swings."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 20/(1 − 1/4) = 80/3.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "sequences",
-      "geometric",
-      "word-problem",
-      "family:sq_geometric_word"
-    ],
-    "answer_verification": "val=80/3"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0084",
+    "question_id": "act-math-sequences-hard-b0106",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4189,36 +5294,36 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "series",
-    "prompt": "What is the sum of the first 5 terms of the geometric sequence 1, 1/3, 1/9, …?",
+    "prompt": "What is the sum of the first 6 terms of the geometric sequence 8, 16, 32, …?",
     "choices": [
       {
         "id": "A",
-        "text": "40/27",
-        "rationale": "That sums only 4 terms."
-      },
-      {
-        "id": "B",
-        "text": "1/81",
-        "rationale": "That is the fifth term, not the sum."
-      },
-      {
-        "id": "C",
-        "text": "121/81",
+        "text": "504",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "1016",
+        "rationale": "That sums 7 terms."
+      },
+      {
+        "id": "C",
+        "text": "248",
+        "rationale": "That sums only 5 terms."
+      },
+      {
         "id": "D",
-        "text": "364/243",
-        "rationale": "That sums 6 terms."
+        "text": "256",
+        "rationale": "That is the sixth term, not the sum."
       },
       {
         "id": "E",
-        "text": "5/3",
+        "text": "96",
         "rationale": "Geometric terms don't all equal a₁r."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "S_n = a₁(rⁿ − 1)/(r − 1) with a₁ = 1, r = 1/3, n = 5: 121/81.",
+    "correct_choice": "A",
+    "explanation": "S_n = a₁(rⁿ − 1)/(r − 1) with a₁ = 8, r = 2, n = 6: 504.",
     "estimated_time_seconds": 105,
     "tags": [
       "sequences",
@@ -4226,10 +5331,10 @@
       "geometric",
       "family:sq_sum"
     ],
-    "answer_verification": "S=121/81"
+    "answer_verification": "S=504"
   },
   {
-    "question_id": "act-math-sequences-hard-b0085",
+    "question_id": "act-math-sequences-hard-b0107",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4239,97 +5344,97 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "In a pattern, figure 1 uses 7 blocks and each later figure uses 6 more than the previous one. How many blocks are needed to build figures 1 through 13 all together?",
+    "subskill": "recursive",
+    "prompt": "Which of the following recursive definitions produces the sequence 2, 1, 1/2, 1/4, …?",
     "choices": [
       {
         "id": "A",
-        "text": "566",
-        "rationale": "Arithmetic slip."
+        "text": "a₁ = 1, a_n = 1/2·a_(n−1)",
+        "rationale": "The first term is 2."
       },
       {
         "id": "B",
-        "text": "79",
-        "rationale": "That is figure 13 alone."
+        "text": "a₁ = 2, a_n = 1/2·a_(n−1)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "559",
+        "text": "a₁ = 2, a_n = -1/2·a_(n−1)",
+        "rationale": "Check the rule against the given terms."
+      },
+      {
+        "id": "D",
+        "text": "a₁ = 2, a_n = a_(n−1) + -1",
+        "rationale": "The differences are not constant; the ratio is."
+      },
+      {
+        "id": "E",
+        "text": "a₁ = 2, a_n = 2·a_(n−1)",
+        "rationale": "The ratio is later ÷ earlier = 1/2."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Each term is 1/2 times the previous: a₁ = 2, a_n = 1/2·a_(n−1).",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "sequences",
+      "recursive",
+      "family:sq_recursive"
+    ],
+    "answer_verification": "a₁ = 2, a_n = 1/2·a_(n−1)"
+  },
+  {
+    "question_id": "act-math-sequences-hard-b0108",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "functions",
+    "skill": "sequences",
+    "lesson_id": "act-math-sequences-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "recursive",
+    "prompt": "Which of the following recursive definitions produces the sequence -5, -7, -9, -11, …?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "a₁ = −5, a_n = −2·a_(n−1)",
+        "rationale": "Multiplying by −2 would make the sequence geometric."
+      },
+      {
+        "id": "B",
+        "text": "a₁ = −7, a_n = a_(n−1) − 2",
+        "rationale": "The first term is −5, not −7."
+      },
+      {
+        "id": "C",
+        "text": "a₁ = −5, a_n = a_(n−1) − 2",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1118",
-        "rationale": "Divide by 2."
+        "text": "a₁ = −5, a_n = a_(n−1) + 2",
+        "rationale": "The terms change by −2 each step, so the sign is wrong."
       },
       {
         "id": "E",
-        "text": "1027",
-        "rationale": "Average the first and last figures before multiplying."
+        "text": "a₁ = −5, a_n = a_(n−1) + n·(−2)",
+        "rationale": "The difference is constant, not growing with n."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Figure 13 uses 79; total = 13(7 + 79)/2 = 559.",
-    "estimated_time_seconds": 100,
+    "explanation": "Each term is the previous term plus −2: a₁ = −5, a_n = a_(n−1) − 2.",
+    "estimated_time_seconds": 90,
     "tags": [
       "sequences",
-      "pattern",
-      "family:sq_pattern"
+      "recursive",
+      "family:sq_recursive"
     ],
-    "answer_verification": "val=559"
+    "answer_verification": "a₁ = −5, a_n = a_(n−1) − 2"
   },
   {
-    "question_id": "act-math-sequences-hard-b0086",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "A theater has 20 seats in the first row, and each row after the first has 10 more seats than the row before it. How many seats are in the 28th row?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "290",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "280",
-        "rationale": "That is the 27th value."
-      },
-      {
-        "id": "C",
-        "text": "4340",
-        "rationale": "That is the total of all 28 rows, not the 28th."
-      },
-      {
-        "id": "D",
-        "text": "300",
-        "rationale": "Use n − 1 = 27 increases."
-      },
-      {
-        "id": "E",
-        "text": "560",
-        "rationale": "Add 10 repeatedly; don't multiply the first value by n."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "This is arithmetic with a₁ = 20, d = 10: a_28 = 20 + (28 − 1)·10 = 290.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "sequences",
-      "arithmetic",
-      "family:sq_which_term"
-    ],
-    "answer_verification": "val=290"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0087",
+    "question_id": "act-math-sequences-hard-b0109",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4379,7 +5484,7 @@
     "answer_verification": "a1=3,r=3/2,val=2187/64"
   },
   {
-    "question_id": "act-math-sequences-hard-b0088",
+    "question_id": "act-math-sequences-hard-b0110",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4429,7 +5534,7 @@
     "answer_verification": "val=70"
   },
   {
-    "question_id": "act-math-sequences-hard-b0089",
+    "question_id": "act-math-sequences-hard-b0111",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4479,7 +5584,7 @@
     "answer_verification": "a1=14,d=-3,val=-82"
   },
   {
-    "question_id": "act-math-sequences-hard-b0090",
+    "question_id": "act-math-sequences-hard-b0112",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4529,7 +5634,7 @@
     "answer_verification": "a1=22,d=-2,val=-68"
   },
   {
-    "question_id": "act-math-sequences-hard-b0091",
+    "question_id": "act-math-sequences-hard-b0113",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4580,7 +5685,7 @@
     "answer_verification": "val=250"
   },
   {
-    "question_id": "act-math-sequences-hard-b0092",
+    "question_id": "act-math-sequences-hard-b0114",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4630,7 +5735,7 @@
     "answer_verification": "val=360"
   },
   {
-    "question_id": "act-math-sequences-hard-b0093",
+    "question_id": "act-math-sequences-hard-b0115",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4681,7 +5786,7 @@
     "answer_verification": "S=1023"
   },
   {
-    "question_id": "act-math-sequences-hard-b0094",
+    "question_id": "act-math-sequences-hard-b0116",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4731,7 +5836,7 @@
     "answer_verification": "val=122"
   },
   {
-    "question_id": "act-math-sequences-hard-b0095",
+    "question_id": "act-math-sequences-hard-b0117",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4781,7 +5886,7 @@
     "answer_verification": "a1=32,r=3/2,val=729/2"
   },
   {
-    "question_id": "act-math-sequences-hard-b0096",
+    "question_id": "act-math-sequences-hard-b0118",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4832,7 +5937,7 @@
     "answer_verification": "val=120"
   },
   {
-    "question_id": "act-math-sequences-hard-b0097",
+    "question_id": "act-math-sequences-hard-b0119",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4882,7 +5987,7 @@
     "answer_verification": "val=127"
   },
   {
-    "question_id": "act-math-sequences-hard-b0098",
+    "question_id": "act-math-sequences-hard-b0120",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4933,7 +6038,7 @@
     "answer_verification": "S=320"
   },
   {
-    "question_id": "act-math-sequences-hard-b0099",
+    "question_id": "act-math-sequences-hard-b0121",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -4983,7 +6088,7 @@
     "answer_verification": "a1=6,r=-2,val=-12"
   },
   {
-    "question_id": "act-math-sequences-hard-b0100",
+    "question_id": "act-math-sequences-hard-b0122",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5033,7 +6138,7 @@
     "answer_verification": "val=390"
   },
   {
-    "question_id": "act-math-sequences-hard-b0101",
+    "question_id": "act-math-sequences-hard-b0123",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5083,7 +6188,7 @@
     "answer_verification": "val=525"
   },
   {
-    "question_id": "act-math-sequences-hard-b0102",
+    "question_id": "act-math-sequences-hard-b0124",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5133,7 +6238,7 @@
     "answer_verification": "val=63"
   },
   {
-    "question_id": "act-math-sequences-hard-b0103",
+    "question_id": "act-math-sequences-hard-b0125",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5184,7 +6289,7 @@
     "answer_verification": "S=2186"
   },
   {
-    "question_id": "act-math-sequences-hard-b0104",
+    "question_id": "act-math-sequences-hard-b0126",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5235,7 +6340,7 @@
     "answer_verification": "S=124"
   },
   {
-    "question_id": "act-math-sequences-hard-b0105",
+    "question_id": "act-math-sequences-hard-b0127",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5285,7 +6390,7 @@
     "answer_verification": "val=234"
   },
   {
-    "question_id": "act-math-sequences-hard-b0106",
+    "question_id": "act-math-sequences-hard-b0128",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5335,7 +6440,7 @@
     "answer_verification": "a1=9,d=8,val=201"
   },
   {
-    "question_id": "act-math-sequences-hard-b0107",
+    "question_id": "act-math-sequences-hard-b0129",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5386,7 +6491,7 @@
     "answer_verification": "val=180"
   },
   {
-    "question_id": "act-math-sequences-hard-b0108",
+    "question_id": "act-math-sequences-hard-b0130",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5436,7 +6541,7 @@
     "answer_verification": "a1=-2,d=5,val=128"
   },
   {
-    "question_id": "act-math-sequences-hard-b0109",
+    "question_id": "act-math-sequences-hard-b0131",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5486,7 +6591,7 @@
     "answer_verification": "a₁ = −2, a_n = a_(n−1) − 6"
   },
   {
-    "question_id": "act-math-sequences-hard-b0110",
+    "question_id": "act-math-sequences-hard-b0132",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5537,7 +6642,7 @@
     "answer_verification": "val=50"
   },
   {
-    "question_id": "act-math-sequences-hard-b0111",
+    "question_id": "act-math-sequences-hard-b0133",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5588,7 +6693,7 @@
     "answer_verification": "S=3124"
   },
   {
-    "question_id": "act-math-sequences-hard-b0112",
+    "question_id": "act-math-sequences-hard-b0134",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5639,7 +6744,7 @@
     "answer_verification": "val=48"
   },
   {
-    "question_id": "act-math-sequences-hard-b0113",
+    "question_id": "act-math-sequences-hard-b0135",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5690,7 +6795,7 @@
     "answer_verification": "val=60"
   },
   {
-    "question_id": "act-math-sequences-hard-b0114",
+    "question_id": "act-math-sequences-hard-b0136",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5740,7 +6845,7 @@
     "answer_verification": "a1=16,r=4,val=262144"
   },
   {
-    "question_id": "act-math-sequences-hard-b0115",
+    "question_id": "act-math-sequences-hard-b0137",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5790,7 +6895,7 @@
     "answer_verification": "a1=81,r=2,val=10368"
   },
   {
-    "question_id": "act-math-sequences-hard-b0116",
+    "question_id": "act-math-sequences-hard-b0138",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5840,7 +6945,7 @@
     "answer_verification": "val=103"
   },
   {
-    "question_id": "act-math-sequences-hard-b0117",
+    "question_id": "act-math-sequences-hard-b0139",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5890,7 +6995,7 @@
     "answer_verification": "a₁ = 4, a_n = 1/2·a_(n−1)"
   },
   {
-    "question_id": "act-math-sequences-hard-b0118",
+    "question_id": "act-math-sequences-hard-b0140",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5941,7 +7046,7 @@
     "answer_verification": "val=30"
   },
   {
-    "question_id": "act-math-sequences-hard-b0119",
+    "question_id": "act-math-sequences-hard-b0141",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -5992,7 +7097,7 @@
     "answer_verification": "S=1270"
   },
   {
-    "question_id": "act-math-sequences-hard-b0120",
+    "question_id": "act-math-sequences-hard-b0142",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6042,7 +7147,7 @@
     "answer_verification": "val=200"
   },
   {
-    "question_id": "act-math-sequences-hard-b0121",
+    "question_id": "act-math-sequences-hard-b0143",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6092,7 +7197,7 @@
     "answer_verification": "a1=4,r=5,val=12500"
   },
   {
-    "question_id": "act-math-sequences-hard-b0122",
+    "question_id": "act-math-sequences-hard-b0144",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6142,7 +7247,7 @@
     "answer_verification": "val=59"
   },
   {
-    "question_id": "act-math-sequences-hard-b0123",
+    "question_id": "act-math-sequences-hard-b0145",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6192,7 +7297,7 @@
     "answer_verification": "a1=-6,d=9,val=165"
   },
   {
-    "question_id": "act-math-sequences-hard-b0124",
+    "question_id": "act-math-sequences-hard-b0146",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6243,7 +7348,7 @@
     "answer_verification": "val=32"
   },
   {
-    "question_id": "act-math-sequences-hard-b0125",
+    "question_id": "act-math-sequences-hard-b0147",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6294,7 +7399,7 @@
     "answer_verification": "val=25"
   },
   {
-    "question_id": "act-math-sequences-hard-b0126",
+    "question_id": "act-math-sequences-hard-b0148",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6344,7 +7449,7 @@
     "answer_verification": "val=139"
   },
   {
-    "question_id": "act-math-sequences-hard-b0127",
+    "question_id": "act-math-sequences-hard-b0149",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6395,7 +7500,7 @@
     "answer_verification": "S=320/27"
   },
   {
-    "question_id": "act-math-sequences-hard-b0128",
+    "question_id": "act-math-sequences-hard-b0150",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6445,7 +7550,7 @@
     "answer_verification": "val=191"
   },
   {
-    "question_id": "act-math-sequences-hard-b0129",
+    "question_id": "act-math-sequences-hard-b0151",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6495,7 +7600,7 @@
     "answer_verification": "val=150"
   },
   {
-    "question_id": "act-math-sequences-hard-b0130",
+    "question_id": "act-math-sequences-hard-b0152",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6546,7 +7651,7 @@
     "answer_verification": "val=192"
   },
   {
-    "question_id": "act-math-sequences-hard-b0131",
+    "question_id": "act-math-sequences-hard-b0153",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6597,7 +7702,7 @@
     "answer_verification": "S=635/64"
   },
   {
-    "question_id": "act-math-sequences-hard-b0132",
+    "question_id": "act-math-sequences-hard-b0154",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6648,7 +7753,7 @@
     "answer_verification": "S=1562"
   },
   {
-    "question_id": "act-math-sequences-hard-b0133",
+    "question_id": "act-math-sequences-hard-b0155",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6698,7 +7803,7 @@
     "answer_verification": "val=420"
   },
   {
-    "question_id": "act-math-sequences-hard-b0134",
+    "question_id": "act-math-sequences-hard-b0156",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6748,7 +7853,7 @@
     "answer_verification": "val=80"
   },
   {
-    "question_id": "act-math-sequences-hard-b0135",
+    "question_id": "act-math-sequences-hard-b0157",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6799,7 +7904,7 @@
     "answer_verification": "S=312"
   },
   {
-    "question_id": "act-math-sequences-hard-b0136",
+    "question_id": "act-math-sequences-hard-b0158",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6850,7 +7955,7 @@
     "answer_verification": "S=189"
   },
   {
-    "question_id": "act-math-sequences-hard-b0137",
+    "question_id": "act-math-sequences-hard-b0159",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6900,7 +8005,7 @@
     "answer_verification": "a1=16,d=1,val=46"
   },
   {
-    "question_id": "act-math-sequences-hard-b0138",
+    "question_id": "act-math-sequences-hard-b0160",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -6949,1109 +8054,5 @@
       "family:sq_geometric_word"
     ],
     "answer_verification": "val=240"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0139",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "series",
-    "prompt": "What is the sum of the first 5 terms of the geometric sequence 1, 4, 16, …?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "341",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "256",
-        "rationale": "That is the fifth term, not the sum."
-      },
-      {
-        "id": "C",
-        "text": "20",
-        "rationale": "Geometric terms don't all equal a₁r."
-      },
-      {
-        "id": "D",
-        "text": "86",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "E",
-        "text": "85",
-        "rationale": "That sums only 4 terms."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "S_n = a₁(rⁿ − 1)/(r − 1) with a₁ = 1, r = 4, n = 5: 341.",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "sequences",
-      "series",
-      "geometric",
-      "family:sq_sum"
-    ],
-    "answer_verification": "S=341"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0140",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "A stack of logs has 25 logs in the top layer, and each layer below has 6 more logs than the layer above. How many logs are in the 23th layer from the top?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "121",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "157",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "115",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "151",
-        "rationale": "That is the 22th value."
-      },
-      {
-        "id": "E",
-        "text": "109",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "This is arithmetic with a₁ = 25, d = 6: a_23 = 25 + (23 − 1)·6 = 157.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "sequences",
-      "arithmetic",
-      "family:sq_which_term"
-    ],
-    "answer_verification": "val=157"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0141",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "geometric",
-    "prompt": "In a geometric sequence with positive ratio, the second term is 192 and the third term is 288. What is the eighth term?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6561/2",
-        "rationale": "Use the exponent n − 1."
-      },
-      {
-        "id": "B",
-        "text": "768",
-        "rationale": "That treats the sequence as arithmetic."
-      },
-      {
-        "id": "C",
-        "text": "2190",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "2187",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "2188",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "r^(3 − 2) = 288/192 = 3/2, so r = 3/2; a₁ = 128; a_8 = 128·(3/2)^7 = 2187.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "sequences",
-      "geometric",
-      "family:sq_geometric_term"
-    ],
-    "answer_verification": "a1=128,r=3/2,val=2187"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0142",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "series",
-    "prompt": "What is the sum of the first 7 terms of the geometric sequence 1, 1/2, 1/4, …?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7/2",
-        "rationale": "Geometric terms don't all equal a₁r."
-      },
-      {
-        "id": "B",
-        "text": "255/128",
-        "rationale": "That sums 8 terms."
-      },
-      {
-        "id": "C",
-        "text": "127/64",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "63/32",
-        "rationale": "That sums only 6 terms."
-      },
-      {
-        "id": "E",
-        "text": "1/64",
-        "rationale": "That is the seventh term, not the sum."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "S_n = a₁(rⁿ − 1)/(r − 1) with a₁ = 1, r = 1/2, n = 7: 127/64.",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "sequences",
-      "series",
-      "geometric",
-      "family:sq_sum"
-    ],
-    "answer_verification": "S=127/64"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0143",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "A theater has 20 seats in the first row, and each row after the first has 8 more seats than the row before it. How many seats are in the 22th row?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "440",
-        "rationale": "Add 8 repeatedly; don't multiply the first value by n."
-      },
-      {
-        "id": "B",
-        "text": "188",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "180",
-        "rationale": "That is the 21th value."
-      },
-      {
-        "id": "D",
-        "text": "2288",
-        "rationale": "That is the total of all 22 rows, not the 22th."
-      },
-      {
-        "id": "E",
-        "text": "196",
-        "rationale": "Use n − 1 = 21 increases."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "This is arithmetic with a₁ = 20, d = 8: a_22 = 20 + (22 − 1)·8 = 188.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "sequences",
-      "arithmetic",
-      "family:sq_which_term"
-    ],
-    "answer_verification": "val=188"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0144",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "geometric",
-    "prompt": "In a geometric sequence with positive ratio, the fourth term is 32 and the sixth term is 128. What is the second term?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "16",
-        "rationale": "Use the exponent n − 1."
-      },
-      {
-        "id": "C",
-        "text": "13",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "-64",
-        "rationale": "That treats the sequence as arithmetic."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "r^(6 − 4) = 128/32 = 4, so r = 2; a₁ = 4; a_2 = 4·(2)^1 = 8.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "sequences",
-      "geometric",
-      "family:sq_geometric_term"
-    ],
-    "answer_verification": "a1=4,r=2,val=8"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0145",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "In an arithmetic sequence, the fourth term is −36 and the 25th term is −183. What is the 31th term?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-215",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "-4005",
-        "rationale": "Divide the difference of terms by the number of steps between them to get d."
-      },
-      {
-        "id": "C",
-        "text": "-232",
-        "rationale": "From the fourth term there are n − 4 = 27 steps."
-      },
-      {
-        "id": "D",
-        "text": "-235",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "E",
-        "text": "-225",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "d = (−183 − (−36))/(25 − 4) = −7; a₁ = −36 − 3·(−7) = −15; a_31 = −15 + 30·(−7) = −225.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "sequences",
-      "arithmetic",
-      "family:sq_arithmetic_term"
-    ],
-    "answer_verification": "a1=-15,d=-7,val=-225"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0146",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "In an arithmetic sequence, the 21th term is 220 and the 23th term is 240. What is the 15th term?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "150",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "140",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "130",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "100",
-        "rationale": "Divide the difference of terms by the number of steps between them to get d."
-      },
-      {
-        "id": "E",
-        "text": "160",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "d = (240 − (220))/(23 − 21) = 10; a₁ = 220 − 20·(10) = 20; a_15 = 20 + 14·(10) = 160.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "sequences",
-      "arithmetic",
-      "family:sq_arithmetic_term"
-    ],
-    "answer_verification": "a1=20,d=10,val=160"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0147",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "In a pattern, figure 1 uses 3 blocks and each later figure uses 5 more than the previous one. How many blocks are needed to build figures 1 through 8 all together?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "167",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "304",
-        "rationale": "Average the first and last figures before multiplying."
-      },
-      {
-        "id": "C",
-        "text": "38",
-        "rationale": "That is figure 8 alone."
-      },
-      {
-        "id": "D",
-        "text": "164",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "328",
-        "rationale": "Divide by 2."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Figure 8 uses 38; total = 8(3 + 38)/2 = 164.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "sequences",
-      "pattern",
-      "family:sq_pattern"
-    ],
-    "answer_verification": "val=164"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0148",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "Which of the following recursive definitions produces the sequence 32, 16, 8, 4, …?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "a₁ = 32, a_n = 1/2·a_(n−1)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "a₁ = 16, a_n = 1/2·a_(n−1)",
-        "rationale": "The first term is 32."
-      },
-      {
-        "id": "C",
-        "text": "a₁ = 32, a_n = 2·a_(n−1)",
-        "rationale": "The ratio is later ÷ earlier = 1/2."
-      },
-      {
-        "id": "D",
-        "text": "a₁ = 32, a_n = a_(n−1) + -16",
-        "rationale": "The differences are not constant; the ratio is."
-      },
-      {
-        "id": "E",
-        "text": "a₁ = 32, a_n = -1/2·a_(n−1)",
-        "rationale": "Check the rule against the given terms."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Each term is 1/2 times the previous: a₁ = 32, a_n = 1/2·a_(n−1).",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "sequences",
-      "recursive",
-      "family:sq_recursive"
-    ],
-    "answer_verification": "a₁ = 32, a_n = 1/2·a_(n−1)"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0149",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "A pendulum's first swing covers 36 centimeters, and each swing covers 3/4 of the distance of the previous swing. What is the total distance, in centimeters, covered by all the swings?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "180",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "48",
-        "rationale": "The denominator is 1 − r, not r."
-      },
-      {
-        "id": "C",
-        "text": "144",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "9",
-        "rationale": "Divide by 1 − r; don't multiply."
-      },
-      {
-        "id": "E",
-        "text": "63",
-        "rationale": "That is only the first two swings."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 36/(1 − 3/4) = 144.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "sequences",
-      "geometric",
-      "word-problem",
-      "family:sq_geometric_word"
-    ],
-    "answer_verification": "val=144"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0150",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "In an arithmetic sequence, the 20th term is 141 and the 22th term is 155. What is the 24th term?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "176",
-        "rationale": "From the 20th term there are n − 20 = 4 steps."
-      },
-      {
-        "id": "B",
-        "text": "197",
-        "rationale": "Divide the difference of terms by the number of steps between them to get d."
-      },
-      {
-        "id": "C",
-        "text": "169",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "218",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "E",
-        "text": "211",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "d = (155 − (141))/(22 − 20) = 7; a₁ = 141 − 19·(7) = 8; a_24 = 8 + 23·(7) = 169.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "sequences",
-      "arithmetic",
-      "family:sq_arithmetic_term"
-    ],
-    "answer_verification": "a1=8,d=7,val=169"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0151",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "Liam saves $18 in the first week and increases the amount saved by $5 every week. How much does Liam save in the 13th week?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "48",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "73",
-        "rationale": "That is the 12th value."
-      },
-      {
-        "id": "C",
-        "text": "38",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "78",
-        "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "58",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "This is arithmetic with a₁ = 18, d = 5: a_13 = 18 + (13 − 1)·5 = 78.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "sequences",
-      "arithmetic",
-      "family:sq_which_term"
-    ],
-    "answer_verification": "val=78"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0152",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "Which of the following recursive definitions produces the sequence 1, -5, -11, -17, …?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "a₁ = 1, a_n = a_(n−1) + 6",
-        "rationale": "The terms change by −6 each step, so the sign is wrong."
-      },
-      {
-        "id": "B",
-        "text": "a₁ = 1, a_n = −6·a_(n−1)",
-        "rationale": "Multiplying by −6 would make the sequence geometric."
-      },
-      {
-        "id": "C",
-        "text": "a₁ = 1, a_n = a_(n−1) + n·(−6)",
-        "rationale": "The difference is constant, not growing with n."
-      },
-      {
-        "id": "D",
-        "text": "a₁ = −5, a_n = a_(n−1) − 6",
-        "rationale": "The first term is 1, not −5."
-      },
-      {
-        "id": "E",
-        "text": "a₁ = 1, a_n = a_(n−1) − 6",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "Each term is the previous term plus −6: a₁ = 1, a_n = a_(n−1) − 6.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "sequences",
-      "recursive",
-      "family:sq_recursive"
-    ],
-    "answer_verification": "a₁ = 1, a_n = a_(n−1) − 6"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0153",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "geometric",
-    "prompt": "In a geometric sequence with positive ratio, the second term is 12 and the sixth term is 243/4. What is the fourth term?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "81/2",
-        "rationale": "Use the exponent n − 1."
-      },
-      {
-        "id": "B",
-        "text": "27",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "28",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "291/8",
-        "rationale": "That treats the sequence as arithmetic."
-      },
-      {
-        "id": "E",
-        "text": "82/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "r^(6 − 2) = (243/4)/12 = 81/16, so r = 3/2; a₁ = 8; a_4 = 8·(3/2)^3 = 27.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "sequences",
-      "geometric",
-      "family:sq_geometric_term"
-    ],
-    "answer_verification": "a1=8,r=3/2,val=27"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0154",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "A ball is dropped and its first bounce rises 16 centimeters; each later bounce rises 4/5 as high as the previous one. What is the total of all the bounce heights, in centimeters?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "96",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "16/5",
-        "rationale": "Divide by 1 − r; don't multiply."
-      },
-      {
-        "id": "C",
-        "text": "20",
-        "rationale": "The denominator is 1 − r, not r."
-      },
-      {
-        "id": "D",
-        "text": "144/5",
-        "rationale": "That is only the first two swings."
-      },
-      {
-        "id": "E",
-        "text": "80",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 16/(1 − 4/5) = 80.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "sequences",
-      "geometric",
-      "word-problem",
-      "family:sq_geometric_word"
-    ],
-    "answer_verification": "val=80"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0155",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "A theater has 10 seats in the first row, and each row after the first has 8 more seats than the row before it. How many seats are in the 27th row?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "218",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "3078",
-        "rationale": "That is the total of all 27 rows, not the 27th."
-      },
-      {
-        "id": "C",
-        "text": "226",
-        "rationale": "Use n − 1 = 26 increases."
-      },
-      {
-        "id": "D",
-        "text": "210",
-        "rationale": "That is the 26th value."
-      },
-      {
-        "id": "E",
-        "text": "270",
-        "rationale": "Add 8 repeatedly; don't multiply the first value by n."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "This is arithmetic with a₁ = 10, d = 8: a_27 = 10 + (27 − 1)·8 = 218.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "sequences",
-      "arithmetic",
-      "family:sq_which_term"
-    ],
-    "answer_verification": "val=218"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0156",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "In an arithmetic sequence, the 13th term is 152 and the 15th term is 176. What is the 12th term?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "128",
-        "rationale": "Divide the difference of terms by the number of steps between them to get d."
-      },
-      {
-        "id": "B",
-        "text": "142",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "135",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "152",
-        "rationale": "From the 13th term there are n − 13 = -1 steps."
-      },
-      {
-        "id": "E",
-        "text": "140",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "d = (176 − (152))/(15 − 13) = 12; a₁ = 152 − 12·(12) = 8; a_12 = 8 + 11·(12) = 140.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "sequences",
-      "arithmetic",
-      "family:sq_arithmetic_term"
-    ],
-    "answer_verification": "a1=8,d=12,val=140"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0157",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "A theater has 9 seats in the first row, and each row after the first has 4 more seats than the row before it. How many seats are in the 22th row?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "93",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1122",
-        "rationale": "That is the total of all 22 rows, not the 22th."
-      },
-      {
-        "id": "C",
-        "text": "89",
-        "rationale": "That is the 21th value."
-      },
-      {
-        "id": "D",
-        "text": "97",
-        "rationale": "Use n − 1 = 21 increases."
-      },
-      {
-        "id": "E",
-        "text": "198",
-        "rationale": "Add 4 repeatedly; don't multiply the first value by n."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "This is arithmetic with a₁ = 9, d = 4: a_22 = 9 + (22 − 1)·4 = 93.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "sequences",
-      "arithmetic",
-      "family:sq_which_term"
-    ],
-    "answer_verification": "val=93"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0158",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "In an arithmetic sequence, the eighth term is 64 and the 14th term is 118. What is the 20th term?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "118",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "127",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "109",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "154",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "E",
-        "text": "172",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "d = (118 − (64))/(14 − 8) = 9; a₁ = 64 − 7·(9) = 1; a_20 = 1 + 19·(9) = 172.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "sequences",
-      "arithmetic",
-      "family:sq_arithmetic_term"
-    ],
-    "answer_verification": "a1=1,d=9,val=172"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0159",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "A stack of logs has 16 logs in the top layer, and each layer below has 7 more logs than the layer above. How many logs are in the 20th layer from the top?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1650",
-        "rationale": "That is the total of all 20 layers, not the 20th."
-      },
-      {
-        "id": "B",
-        "text": "149",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "156",
-        "rationale": "Use n − 1 = 19 increases."
-      },
-      {
-        "id": "D",
-        "text": "320",
-        "rationale": "Add 7 repeatedly; don't multiply the first value by n."
-      },
-      {
-        "id": "E",
-        "text": "142",
-        "rationale": "That is the 19th value."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "This is arithmetic with a₁ = 16, d = 7: a_20 = 16 + (20 − 1)·7 = 149.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "sequences",
-      "arithmetic",
-      "family:sq_which_term"
-    ],
-    "answer_verification": "val=149"
-  },
-  {
-    "question_id": "act-math-sequences-hard-b0160",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "functions",
-    "skill": "sequences",
-    "lesson_id": "act-math-sequences-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "Which of the following recursive definitions produces the sequence 5, 10, 20, 40, …?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "a₁ = 5, a_n = 0.5·a_(n−1)",
-        "rationale": "The ratio is later ÷ earlier = 2."
-      },
-      {
-        "id": "B",
-        "text": "a₁ = 10, a_n = 2·a_(n−1)",
-        "rationale": "The first term is 5."
-      },
-      {
-        "id": "C",
-        "text": "a₁ = 5, a_n = a_(n−1) + 5",
-        "rationale": "The differences are not constant; the ratio is."
-      },
-      {
-        "id": "D",
-        "text": "a₁ = 5, a_n = a_(n−1)^2",
-        "rationale": "Check the rule against the given terms."
-      },
-      {
-        "id": "E",
-        "text": "a₁ = 5, a_n = 2·a_(n−1)",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "Each term is 2 times the previous: a₁ = 5, a_n = 2·a_(n−1).",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "sequences",
-      "recursive",
-      "family:sq_recursive"
-    ],
-    "answer_verification": "a₁ = 5, a_n = 2·a_(n−1)"
   }
 ]
