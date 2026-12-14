@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "impulse",
-    "prompt": "A 0.1 kg ball hits a wall at 12 m/s and rebounds straight back at 2 m/s. What is the magnitude of the ball's change in momentum?",
+    "prompt": "A 0.2 kg ball hits a wall at 7 m/s and rebounds straight back at 4 m/s. What is the magnitude of the ball's change in momentum?",
     "choices": [
       {
         "id": "A",
-        "text": "0.2 kg·m/s",
-        "rationale": "Include the incoming momentum."
+        "text": "2.2 kg·m/s",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1 kg·m/s",
-        "rationale": "The velocity reverses direction, so the change is the sum of the speeds."
-      },
-      {
-        "id": "C",
-        "text": "1.2 kg·m/s",
+        "text": "1.4 kg·m/s",
         "rationale": "Include the rebound."
       },
       {
+        "id": "C",
+        "text": "0.6 kg·m/s",
+        "rationale": "The velocity reverses direction, so the change is the sum of the speeds."
+      },
+      {
         "id": "D",
-        "text": "1.4 kg·m/s",
-        "rationale": "Correct."
+        "text": "0.8 kg·m/s",
+        "rationale": "Include the incoming momentum."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Taking the rebound direction as positive, Δp = m(v₂ − (−v₁)) = (0.1)(2 + 12) = 1.4 kg·m/s.",
+    "correct_choice": "A",
+    "explanation": "Taking the rebound direction as positive, Δp = m(v₂ − (−v₁)) = (0.2)(4 + 7) = 2.2 kg·m/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "momentum",
       "impulse",
       "family:mo_impulse"
     ],
-    "answer_verification": "val=1.4 kg·m/s"
+    "answer_verification": "val=2.2 kg·m/s"
   },
   {
     "question_id": "apphysics1-phys-impulse-momentum-hard-q02",
@@ -56,31 +56,347 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "impulse",
-    "prompt": "The table shows the constant net force on a 1 kg cart during two consecutive intervals. The cart starts from rest. What is its speed at the end of interval 2?",
+    "prompt": "The table shows the constant net force on a 4 kg cart during two consecutive intervals. The cart starts from rest. What is its speed at the end of interval 2?",
     "choices": [
       {
         "id": "A",
-        "text": "9 m/s",
+        "text": "2 m/s",
         "rationale": "Include the second interval."
       },
       {
         "id": "B",
-        "text": "8.5 m/s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "14 m/s",
+        "rationale": "That is the momentum; divide by the mass."
       },
       {
         "id": "C",
-        "text": "34 m/s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "56 m/s",
+        "rationale": "v = Δp/m."
       },
       {
         "id": "D",
-        "text": "17 m/s",
+        "text": "3.5 m/s",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Δp = (9)(1) + (4)(2) = 17 kg·m/s, so v = 17/1 = 17 m/s.",
+    "explanation": "Δp = (8)(1) + (3)(2) = 14 kg·m/s, so v = 14/4 = 3.5 m/s.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "momentum",
+      "data",
+      "family:mo_force_time"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Net force on a cart during two time intervals",
+        "headers": [
+          "Interval",
+          "Net force (N)",
+          "Duration (s)"
+        ],
+        "rows": [
+          [
+            "1",
+            "8",
+            "1"
+          ],
+          [
+            "2",
+            "3",
+            "2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=3.5 m/s"
+  },
+  {
+    "question_id": "apphysics1-phys-impulse-momentum-hard-q03",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "momentum",
+    "skill": "impulse_momentum",
+    "lesson_id": "apphysics1-phys-impulse-momentum-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "momentum_concepts",
+    "prompt": "A firecracker at rest explodes into three pieces. What is the total momentum of the pieces just after the explosion?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Zero",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "It depends on the number of pieces",
+        "rationale": "The total equals the initial momentum, zero."
+      },
+      {
+        "id": "C",
+        "text": "Equal to the momentum of the largest piece",
+        "rationale": "The pieces' momenta add as vectors to the initial total."
+      },
+      {
+        "id": "D",
+        "text": "Greater than zero, because chemical energy was released",
+        "rationale": "Released energy changes kinetic energy, not total momentum."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The explosion forces are internal, so the total momentum remains what it was: zero.",
+    "estimated_time_seconds": 60,
+    "tags": [
+      "momentum",
+      "concept",
+      "family:mo_concepts"
+    ],
+    "answer_verification": "Zero"
+  },
+  {
+    "question_id": "apphysics1-phys-impulse-momentum-hard-q04",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "momentum",
+    "skill": "impulse_momentum",
+    "lesson_id": "apphysics1-phys-impulse-momentum-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "impulse",
+    "prompt": "A 0.2 kg ball hits a wall at 6 m/s and rebounds straight back at 3 m/s. What is the magnitude of the ball's change in momentum?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1.2 kg·m/s",
+        "rationale": "Include the rebound."
+      },
+      {
+        "id": "B",
+        "text": "1.8 kg·m/s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.6 kg·m/s",
+        "rationale": "The velocity reverses direction, so the change is the sum of the speeds."
+      },
+      {
+        "id": "D",
+        "text": "3.6 kg·m/s",
+        "rationale": "Recheck each factor in the calculation."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Taking the rebound direction as positive, Δp = m(v₂ − (−v₁)) = (0.2)(3 + 6) = 1.8 kg·m/s.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "momentum",
+      "impulse",
+      "family:mo_impulse"
+    ],
+    "answer_verification": "val=1.8 kg·m/s"
+  },
+  {
+    "question_id": "apphysics1-phys-impulse-momentum-hard-q05",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "momentum",
+    "skill": "impulse_momentum",
+    "lesson_id": "apphysics1-phys-impulse-momentum-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "impulse",
+    "prompt": "The table shows the constant net force on a 4 kg cart during two consecutive intervals. The cart starts from rest. What is its speed at the end of interval 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5.25 m/s",
+        "rationale": "Include the second interval."
+      },
+      {
+        "id": "B",
+        "text": "27 m/s",
+        "rationale": "That is the momentum; divide by the mass."
+      },
+      {
+        "id": "C",
+        "text": "108 m/s",
+        "rationale": "v = Δp/m."
+      },
+      {
+        "id": "D",
+        "text": "6.75 m/s",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Δp = (7)(3) + (3)(2) = 27 kg·m/s, so v = 27/4 = 6.75 m/s.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "momentum",
+      "data",
+      "family:mo_force_time"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Net force on a cart during two time intervals",
+        "headers": [
+          "Interval",
+          "Net force (N)",
+          "Duration (s)"
+        ],
+        "rows": [
+          [
+            "1",
+            "7",
+            "3"
+          ],
+          [
+            "2",
+            "3",
+            "2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=6.75 m/s"
+  },
+  {
+    "question_id": "apphysics1-phys-impulse-momentum-hard-q06",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "momentum",
+    "skill": "impulse_momentum",
+    "lesson_id": "apphysics1-phys-impulse-momentum-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "momentum_concepts",
+    "prompt": "Object A, of mass m, moving at speed v hits identical object B at rest in a head-on elastic collision. What are their speeds afterward?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "A moves at v/2 and B moves at v",
+        "rationale": "That would not conserve momentum."
+      },
+      {
+        "id": "B",
+        "text": "A rebounds at v and B stays at rest",
+        "rationale": "That would not conserve momentum."
+      },
+      {
+        "id": "C",
+        "text": "A is at rest and B moves at v",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Both move at v/2",
+        "rationale": "That is the perfectly inelastic result."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "For equal masses in a head-on elastic collision, the objects exchange velocities.",
+    "estimated_time_seconds": 60,
+    "tags": [
+      "momentum",
+      "concept",
+      "family:mo_concepts"
+    ],
+    "answer_verification": "A is at rest and B moves at v"
+  },
+  {
+    "question_id": "apphysics1-phys-impulse-momentum-hard-q07",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "momentum",
+    "skill": "impulse_momentum",
+    "lesson_id": "apphysics1-phys-impulse-momentum-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "impulse",
+    "prompt": "A 0.2 kg ball hits a wall at 8 m/s and rebounds straight back at 5 m/s. What is the magnitude of the ball's change in momentum?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2.6 kg·m/s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "1 kg·m/s",
+        "rationale": "Include the incoming momentum."
+      },
+      {
+        "id": "C",
+        "text": "0.6 kg·m/s",
+        "rationale": "The velocity reverses direction, so the change is the sum of the speeds."
+      },
+      {
+        "id": "D",
+        "text": "1.6 kg·m/s",
+        "rationale": "Include the rebound."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Taking the rebound direction as positive, Δp = m(v₂ − (−v₁)) = (0.2)(5 + 8) = 2.6 kg·m/s.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "momentum",
+      "impulse",
+      "family:mo_impulse"
+    ],
+    "answer_verification": "val=2.6 kg·m/s"
+  },
+  {
+    "question_id": "apphysics1-phys-impulse-momentum-hard-q08",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "momentum",
+    "skill": "impulse_momentum",
+    "lesson_id": "apphysics1-phys-impulse-momentum-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "impulse",
+    "prompt": "The table shows the constant net force on a 4 kg cart during two consecutive intervals. The cart starts from rest. What is its speed at the end of interval 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "84 m/s",
+        "rationale": "v = Δp/m."
+      },
+      {
+        "id": "B",
+        "text": "2.25 m/s",
+        "rationale": "Include the second interval."
+      },
+      {
+        "id": "C",
+        "text": "21 m/s",
+        "rationale": "That is the momentum; divide by the mass."
+      },
+      {
+        "id": "D",
+        "text": "5.25 m/s",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Δp = (9)(1) + (3)(4) = 21 kg·m/s, so v = 21/4 = 5.25 m/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "momentum",
@@ -104,16 +420,16 @@
           ],
           [
             "2",
-            "4",
-            "2"
+            "3",
+            "4"
           ]
         ]
       }
     },
-    "answer_verification": "val=17 m/s"
+    "answer_verification": "val=5.25 m/s"
   },
   {
-    "question_id": "apphysics1-phys-impulse-momentum-hard-q03",
+    "question_id": "apphysics1-phys-impulse-momentum-hard-q09",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -124,41 +440,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "momentum_concepts",
-    "prompt": "A firecracker at rest explodes into three pieces. What is the total momentum of the pieces just after the explosion?",
+    "prompt": "A cart rolls on a frictionless track while rain falls straight down into it. What happens to the cart's speed?",
     "choices": [
       {
         "id": "A",
-        "text": "Equal to the momentum of the largest piece",
-        "rationale": "The pieces' momenta add as vectors to the initial total."
+        "text": "It drops to zero immediately",
+        "rationale": "The speed falls gradually as mass is added."
       },
       {
         "id": "B",
-        "text": "Greater than zero, because chemical energy was released",
-        "rationale": "Released energy changes kinetic energy, not total momentum."
+        "text": "It stays the same",
+        "rationale": "The cart's mass grows while its horizontal momentum is unchanged."
       },
       {
         "id": "C",
-        "text": "It depends on the number of pieces",
-        "rationale": "The total equals the initial momentum, zero."
+        "text": "It increases",
+        "rationale": "The rain carries no horizontal momentum."
       },
       {
         "id": "D",
-        "text": "Zero",
+        "text": "It decreases",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The explosion forces are internal, so the total momentum remains what it was: zero.",
+    "explanation": "Horizontal momentum is conserved while the mass increases, so the speed must fall.",
     "estimated_time_seconds": 60,
     "tags": [
       "momentum",
       "concept",
       "family:mo_concepts"
     ],
-    "answer_verification": "Zero"
+    "answer_verification": "It decreases"
   },
   {
-    "question_id": "apphysics1-phys-impulse-momentum-hard-q04",
+    "question_id": "apphysics1-phys-impulse-momentum-hard-q10",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -169,41 +485,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "impulse",
-    "prompt": "A 0.5 kg ball hits a wall at 8 m/s and rebounds straight back at 2 m/s. What is the magnitude of the ball's change in momentum?",
+    "prompt": "A 0.5 kg ball hits a wall at 9 m/s and rebounds straight back at 2 m/s. What is the magnitude of the ball's change in momentum?",
     "choices": [
       {
         "id": "A",
-        "text": "4 kg·m/s",
+        "text": "4.5 kg·m/s",
         "rationale": "Include the rebound."
       },
       {
         "id": "B",
-        "text": "1 kg·m/s",
-        "rationale": "Include the incoming momentum."
+        "text": "3.5 kg·m/s",
+        "rationale": "The velocity reverses direction, so the change is the sum of the speeds."
       },
       {
         "id": "C",
-        "text": "5 kg·m/s",
+        "text": "5.5 kg·m/s",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "3 kg·m/s",
-        "rationale": "The velocity reverses direction, so the change is the sum of the speeds."
+        "text": "1 kg·m/s",
+        "rationale": "Include the incoming momentum."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Taking the rebound direction as positive, Δp = m(v₂ − (−v₁)) = (0.5)(2 + 8) = 5 kg·m/s.",
+    "explanation": "Taking the rebound direction as positive, Δp = m(v₂ − (−v₁)) = (0.5)(2 + 9) = 5.5 kg·m/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "momentum",
       "impulse",
       "family:mo_impulse"
     ],
-    "answer_verification": "val=5 kg·m/s"
+    "answer_verification": "val=5.5 kg·m/s"
   },
   {
-    "question_id": "apphysics1-phys-impulse-momentum-hard-q05",
+    "question_id": "apphysics1-phys-impulse-momentum-hard-q11",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -214,189 +530,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "impulse",
-    "prompt": "The table shows the constant net force on a 2 kg cart during two consecutive intervals. The cart starts from rest. What is its speed at the end of interval 2?",
+    "prompt": "The table shows the constant net force on a 4 kg cart during two consecutive intervals. The cart starts from rest. What is its speed at the end of interval 2?",
     "choices": [
       {
         "id": "A",
-        "text": "28 m/s",
+        "text": "3 m/s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "48 m/s",
+        "rationale": "v = Δp/m."
+      },
+      {
+        "id": "C",
+        "text": "12 m/s",
         "rationale": "That is the momentum; divide by the mass."
       },
       {
-        "id": "B",
-        "text": "8 m/s",
+        "id": "D",
+        "text": "0.75 m/s",
         "rationale": "Include the second interval."
-      },
-      {
-        "id": "C",
-        "text": "14 m/s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "56 m/s",
-        "rationale": "v = Δp/m."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Δp = (8)(2) + (4)(3) = 28 kg·m/s, so v = 28/2 = 14 m/s.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "momentum",
-      "data",
-      "family:mo_force_time"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Net force on a cart during two time intervals",
-        "headers": [
-          "Interval",
-          "Net force (N)",
-          "Duration (s)"
-        ],
-        "rows": [
-          [
-            "1",
-            "8",
-            "2"
-          ],
-          [
-            "2",
-            "4",
-            "3"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=14 m/s"
-  },
-  {
-    "question_id": "apphysics1-phys-impulse-momentum-hard-q06",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "momentum",
-    "skill": "impulse_momentum",
-    "lesson_id": "apphysics1-phys-impulse-momentum-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "momentum_concepts",
-    "prompt": "Object A, of mass m, moving at speed v hits identical object B at rest in a head-on elastic collision. What are their speeds afterward?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "A rebounds at v and B stays at rest",
-        "rationale": "That would not conserve momentum."
-      },
-      {
-        "id": "B",
-        "text": "Both move at v/2",
-        "rationale": "That is the perfectly inelastic result."
-      },
-      {
-        "id": "C",
-        "text": "A moves at v/2 and B moves at v",
-        "rationale": "That would not conserve momentum."
-      },
-      {
-        "id": "D",
-        "text": "A is at rest and B moves at v",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "For equal masses in a head-on elastic collision, the objects exchange velocities.",
-    "estimated_time_seconds": 60,
-    "tags": [
-      "momentum",
-      "concept",
-      "family:mo_concepts"
-    ],
-    "answer_verification": "A is at rest and B moves at v"
-  },
-  {
-    "question_id": "apphysics1-phys-impulse-momentum-hard-q07",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "momentum",
-    "skill": "impulse_momentum",
-    "lesson_id": "apphysics1-phys-impulse-momentum-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "impulse",
-    "prompt": "A 0.5 kg ball hits a wall at 8 m/s and rebounds straight back at 5 m/s. What is the magnitude of the ball's change in momentum?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6.5 kg·m/s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "4 kg·m/s",
-        "rationale": "Include the rebound."
-      },
-      {
-        "id": "C",
-        "text": "2.5 kg·m/s",
-        "rationale": "Include the incoming momentum."
-      },
-      {
-        "id": "D",
-        "text": "1.5 kg·m/s",
-        "rationale": "The velocity reverses direction, so the change is the sum of the speeds."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Taking the rebound direction as positive, Δp = m(v₂ − (−v₁)) = (0.5)(5 + 8) = 6.5 kg·m/s.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "momentum",
-      "impulse",
-      "family:mo_impulse"
-    ],
-    "answer_verification": "val=6.5 kg·m/s"
-  },
-  {
-    "question_id": "apphysics1-phys-impulse-momentum-hard-q08",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "momentum",
-    "skill": "impulse_momentum",
-    "lesson_id": "apphysics1-phys-impulse-momentum-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "impulse",
-    "prompt": "The table shows the constant net force on a 5 kg cart during two consecutive intervals. The cart starts from rest. What is its speed at the end of interval 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "35 m/s",
-        "rationale": "v = Δp/m."
-      },
-      {
-        "id": "B",
-        "text": "7 m/s",
-        "rationale": "That is the momentum; divide by the mass."
-      },
-      {
-        "id": "C",
-        "text": "0.6 m/s",
-        "rationale": "Include the second interval."
-      },
-      {
-        "id": "D",
-        "text": "1.4 m/s",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Δp = (3)(1) + (1)(4) = 7 kg·m/s, so v = 7/5 = 1.4 m/s.",
+    "explanation": "Δp = (3)(1) + (3)(3) = 12 kg·m/s, so v = 12/4 = 3 m/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "momentum",
@@ -420,171 +578,13 @@
           ],
           [
             "2",
-            "1",
-            "4"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=1.4 m/s"
-  },
-  {
-    "question_id": "apphysics1-phys-impulse-momentum-hard-q09",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "momentum",
-    "skill": "impulse_momentum",
-    "lesson_id": "apphysics1-phys-impulse-momentum-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "momentum_concepts",
-    "prompt": "A cart rolls on a frictionless track while rain falls straight down into it. What happens to the cart's speed?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It decreases",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "It stays the same",
-        "rationale": "The cart's mass grows while its horizontal momentum is unchanged."
-      },
-      {
-        "id": "C",
-        "text": "It increases",
-        "rationale": "The rain carries no horizontal momentum."
-      },
-      {
-        "id": "D",
-        "text": "It drops to zero immediately",
-        "rationale": "The speed falls gradually as mass is added."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Horizontal momentum is conserved while the mass increases, so the speed must fall.",
-    "estimated_time_seconds": 60,
-    "tags": [
-      "momentum",
-      "concept",
-      "family:mo_concepts"
-    ],
-    "answer_verification": "It decreases"
-  },
-  {
-    "question_id": "apphysics1-phys-impulse-momentum-hard-q10",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "momentum",
-    "skill": "impulse_momentum",
-    "lesson_id": "apphysics1-phys-impulse-momentum-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "impulse",
-    "prompt": "A 0.2 kg ball hits a wall at 6 m/s and rebounds straight back at 3 m/s. What is the magnitude of the ball's change in momentum?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1.2 kg·m/s",
-        "rationale": "Include the rebound."
-      },
-      {
-        "id": "B",
-        "text": "0.6 kg·m/s",
-        "rationale": "The velocity reverses direction, so the change is the sum of the speeds."
-      },
-      {
-        "id": "C",
-        "text": "3.6 kg·m/s",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "D",
-        "text": "1.8 kg·m/s",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Taking the rebound direction as positive, Δp = m(v₂ − (−v₁)) = (0.2)(3 + 6) = 1.8 kg·m/s.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "momentum",
-      "impulse",
-      "family:mo_impulse"
-    ],
-    "answer_verification": "val=1.8 kg·m/s"
-  },
-  {
-    "question_id": "apphysics1-phys-impulse-momentum-hard-q11",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "momentum",
-    "skill": "impulse_momentum",
-    "lesson_id": "apphysics1-phys-impulse-momentum-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "impulse",
-    "prompt": "The table shows the constant net force on a 4 kg cart during two consecutive intervals. The cart starts from rest. What is its speed at the end of interval 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6.5 m/s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "26 m/s",
-        "rationale": "That is the momentum; divide by the mass."
-      },
-      {
-        "id": "C",
-        "text": "104 m/s",
-        "rationale": "v = Δp/m."
-      },
-      {
-        "id": "D",
-        "text": "1.5 m/s",
-        "rationale": "Include the second interval."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Δp = (3)(2) + (5)(4) = 26 kg·m/s, so v = 26/4 = 6.5 m/s.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "momentum",
-      "data",
-      "family:mo_force_time"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Net force on a cart during two time intervals",
-        "headers": [
-          "Interval",
-          "Net force (N)",
-          "Duration (s)"
-        ],
-        "rows": [
-          [
-            "1",
             "3",
-            "2"
-          ],
-          [
-            "2",
-            "5",
-            "4"
+            "3"
           ]
         ]
       }
     },
-    "answer_verification": "val=6.5 m/s"
+    "answer_verification": "val=3 m/s"
   },
   {
     "question_id": "apphysics1-phys-impulse-momentum-hard-q12",
@@ -598,37 +598,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "impulse",
-    "prompt": "A 0.1 kg ball hits a wall at 11 m/s and rebounds straight back at 3 m/s. What is the magnitude of the ball's change in momentum?",
+    "prompt": "A 0.1 kg ball hits a wall at 6 m/s and rebounds straight back at 5 m/s. What is the magnitude of the ball's change in momentum?",
     "choices": [
       {
         "id": "A",
-        "text": "1.4 kg·m/s",
-        "rationale": "Correct."
+        "text": "0.5 kg·m/s",
+        "rationale": "Include the incoming momentum."
       },
       {
         "id": "B",
         "text": "1.1 kg·m/s",
-        "rationale": "Include the rebound."
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.8 kg·m/s",
+        "text": "0.1 kg·m/s",
         "rationale": "The velocity reverses direction, so the change is the sum of the speeds."
       },
       {
         "id": "D",
-        "text": "0.3 kg·m/s",
-        "rationale": "Include the incoming momentum."
+        "text": "0.6 kg·m/s",
+        "rationale": "Include the rebound."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Taking the rebound direction as positive, Δp = m(v₂ − (−v₁)) = (0.1)(3 + 11) = 1.4 kg·m/s.",
+    "correct_choice": "B",
+    "explanation": "Taking the rebound direction as positive, Δp = m(v₂ − (−v₁)) = (0.1)(5 + 6) = 1.1 kg·m/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "momentum",
       "impulse",
       "family:mo_impulse"
     ],
-    "answer_verification": "val=1.4 kg·m/s"
+    "answer_verification": "val=1.1 kg·m/s"
   }
 ]

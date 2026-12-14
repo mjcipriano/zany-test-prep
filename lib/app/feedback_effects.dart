@@ -23,6 +23,13 @@ class FeedbackEffects {
     if (_soundOn) _ref.read(soundServiceProvider).play(sfx);
   }
 
+  /// Choosing one of several options (an answer, an exam, a goal): the
+  /// lightest tick and a soft click.
+  void select() {
+    if (_hapticsOn) HapticFeedback.selectionClick();
+    play(Sfx.select);
+  }
+
   /// The verdict on an answer: a light tap and chime when [correct], a heavy
   /// tap and buzz when not.
   void answer({required bool correct}) {

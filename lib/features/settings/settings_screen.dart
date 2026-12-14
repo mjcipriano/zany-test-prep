@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/app_controller.dart';
 import '../../design/theme.dart';
 import '../../design/widgets.dart';
+import '../../domain/models/exam.dart';
 import 'cheat_tap.dart';
 import 'reminders_section.dart';
 
@@ -235,37 +236,52 @@ class SettingsScreen extends ConsumerWidget {
       builder: (ctx) => SimpleDialog(
         title: const Text('Switch exam'),
         children: [
-          for (final exam in data.exams)
-            SimpleDialogOption(
-              onPressed: () => Navigator.pop(ctx, exam.id),
-              child: Row(
-                children: [
-                  Icon(
-                    exam.id == data.bundle.exam.id
-                        ? Icons.radio_button_checked_rounded
-                        : Icons.radio_button_unchecked_rounded,
-                    color: Theme.of(ctx).colorScheme.primary,
-                  ),
-                  Gap.s,
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          exam.name,
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                        if (exam.tagline.isNotEmpty)
-                          Text(
-                            exam.tagline,
-                            style: Theme.of(ctx).textTheme.bodySmall,
-                          ),
-                      ],
+          for (final (group, members) in ExamInfo.grouped(data.exams)) ...[
+            if (group.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 12, 24, 4),
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    group,
+                    style: Theme.of(ctx).textTheme.labelLarge?.copyWith(
+                      color: Theme.of(ctx).colorScheme.onSurfaceVariant,
                     ),
                   ),
-                ],
+                ),
               ),
-            ),
+            for (final exam in members)
+              SimpleDialogOption(
+                onPressed: () => Navigator.pop(ctx, exam.id),
+                child: Row(
+                  children: [
+                    Icon(
+                      exam.id == data.bundle.exam.id
+                          ? Icons.radio_button_checked_rounded
+                          : Icons.radio_button_unchecked_rounded,
+                      color: Theme.of(ctx).colorScheme.primary,
+                    ),
+                    Gap.s,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            exam.name,
+                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          if (exam.tagline.isNotEmpty)
+                            Text(
+                              exam.tagline,
+                              style: Theme.of(ctx).textTheme.bodySmall,
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
         ],
       ),
     );

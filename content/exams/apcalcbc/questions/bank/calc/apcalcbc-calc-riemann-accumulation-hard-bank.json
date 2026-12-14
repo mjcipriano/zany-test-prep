@@ -10,38 +10,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "integral_properties",
-    "prompt": "The integral of f from −3 to −2 is 7, and the integral of f from −2 to 3 is 7. What is the integral of f from 3 to −3?",
+    "subskill": "accumulation_functions",
+    "prompt": "Let g(x) be the integral from 2 to 2x of (−t − 3) dt. What is g′(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "Add the two pieces, then reverse the sign."
+        "text": "-9",
+        "rationale": "Multiply by the derivative of the upper limit, 2."
       },
       {
         "id": "B",
-        "text": "-14",
-        "rationale": "Correct."
+        "text": "-6",
+        "rationale": "Use the chain rule: g′(x) = f(2x)·2."
       },
       {
         "id": "C",
-        "text": "-16",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "-12",
+        "rationale": "Evaluate the integrand at 2x."
       },
       {
         "id": "D",
-        "text": "14",
-        "rationale": "Reversing the limits changes the sign."
+        "text": "-18",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "From −3 to 3 the integral is 14; reversing the limits gives −14.",
+    "correct_choice": "D",
+    "explanation": "g′(x) = 2·f(2x). At x = 3: 2·f(6) = 2(−9) = −18.",
     "estimated_time_seconds": 80,
     "tags": [
-      "properties",
-      "family:in_properties"
+      "integration",
+      "ftc",
+      "chain-rule",
+      "family:in_accumulation"
     ],
-    "answer_verification": "val=-14"
+    "answer_verification": "val=-18"
   },
   {
     "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0002",
@@ -55,37 +57,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integral_properties",
-    "prompt": "The integral of f from 4 to 7 is 3, and the integral of f from 7 to 8 is 5. What is the integral of f from 8 to 4?",
+    "prompt": "The integral of f from 1 to 2 is −6, and the integral of f from 2 to 6 is −6. What is the integral of f from 6 to 1?",
     "choices": [
       {
         "id": "A",
-        "text": "-8",
-        "rationale": "Correct."
+        "text": "17",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "Add the two pieces, then reverse the sign."
+        "text": "12",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "8",
+        "text": "-12",
         "rationale": "Reversing the limits changes the sign."
       },
       {
         "id": "D",
-        "text": "-2",
+        "text": "0",
         "rationale": "Add the two pieces, then reverse the sign."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "From 4 to 8 the integral is 8; reversing the limits gives −8.",
+    "correct_choice": "B",
+    "explanation": "From 1 to 6 the integral is −12; reversing the limits gives 12.",
     "estimated_time_seconds": 80,
     "tags": [
       "properties",
       "family:in_properties"
     ],
-    "answer_verification": "val=-8"
+    "answer_verification": "val=12"
   },
   {
     "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0003",
@@ -99,22 +101,22 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "accumulation_functions",
-    "prompt": "Let g(x) be the integral from x to 5 of (−3t − 3) dt. What is g′(2)?",
+    "prompt": "Let g(x) be the integral from x to 8 of (−3t − 5) dt. What is g′(1)?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "Correct."
+        "text": "-21",
+        "rationale": "g′(x) involves only the integrand at x."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "-8",
+        "rationale": "x is the lower limit, which reverses the sign."
       },
       {
         "id": "C",
-        "text": "-9",
-        "rationale": "x is the lower limit, which reverses the sign."
+        "text": "8",
+        "rationale": "Correct."
       },
       {
         "id": "D",
@@ -122,15 +124,15 @@
         "rationale": "g′(x) = −f(x), not f′(x)."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Swapping the limits changes the sign, so g′(x) = −(−3x − 3), and g′(2) = 9.",
+    "correct_choice": "C",
+    "explanation": "Swapping the limits changes the sign, so g′(x) = −(−3x − 5), and g′(1) = 8.",
     "estimated_time_seconds": 80,
     "tags": [
       "integration",
       "ftc",
       "family:in_accumulation"
     ],
-    "answer_verification": "val=9"
+    "answer_verification": "val=8"
   },
   {
     "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0004",
@@ -143,40 +145,62 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "accumulation_functions",
-    "prompt": "Let g(x) be the integral from 3 to 4x of (−2t + 5) dt. What is g′(1)?",
+    "subskill": "riemann_sums",
+    "prompt": "Using a left Riemann sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 9?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Evaluate the integrand at 4x."
+        "text": "35",
+        "rationale": "That is the trapezoidal sum."
       },
       {
         "id": "B",
-        "text": "-3",
-        "rationale": "Multiply by the derivative of the upper limit, 4."
-      },
-      {
-        "id": "C",
-        "text": "-12",
+        "text": "28",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "42",
+        "rationale": "That is the right sum."
+      },
+      {
         "id": "D",
-        "text": "3",
-        "rationale": "Use the chain rule: g′(x) = f(4x)·4."
+        "text": "19",
+        "rationale": "Multiply each height by the width of its subinterval."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "g′(x) = 4·f(4x). At x = 1: 4·f(4) = 4(−3) = −12.",
+    "correct_choice": "B",
+    "explanation": "Widths [3, 2, 3, 1]; a left Riemann sum gives 28.",
     "estimated_time_seconds": 80,
     "tags": [
-      "integration",
-      "ftc",
-      "chain-rule",
-      "family:in_accumulation"
+      "riemann",
+      "family:in_riemann"
     ],
-    "answer_verification": "val=-12"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "3",
+          "5",
+          "8",
+          "9"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "1",
+            "3",
+            "4",
+            "7",
+            "4"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=28"
   },
   {
     "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0005",
@@ -189,39 +213,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "accumulation_functions",
-    "prompt": "Let g(x) be the integral from x to 7 of (4t − 3) dt. What is g′(2)?",
+    "subskill": "integral_properties",
+    "prompt": "The integral of f from 1 to 2 is −3, and the integral of f from 2 to 8 is −4. What is the integral of f from 8 to 1?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "g′(x) = −f(x), not f′(x)."
+        "text": "-1",
+        "rationale": "Add the two pieces, then reverse the sign."
       },
       {
         "id": "B",
-        "text": "20",
-        "rationale": "g′(x) involves only the integrand at x."
+        "text": "1",
+        "rationale": "Add the two pieces, then reverse the sign."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "x is the lower limit, which reverses the sign."
+        "text": "7",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-5",
-        "rationale": "Correct."
+        "text": "-7",
+        "rationale": "Reversing the limits changes the sign."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Swapping the limits changes the sign, so g′(x) = −(4x − 3), and g′(2) = −5.",
+    "correct_choice": "C",
+    "explanation": "From 1 to 8 the integral is −7; reversing the limits gives 7.",
     "estimated_time_seconds": 80,
     "tags": [
-      "integration",
-      "ftc",
-      "family:in_accumulation"
+      "properties",
+      "family:in_properties"
     ],
-    "answer_verification": "val=-5"
+    "answer_verification": "val=7"
   },
   {
     "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0006",
@@ -234,38 +257,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "integral_properties",
-    "prompt": "The integral of f from 0 to 2 is 5, and the integral of f from 2 to 6 is 6. What is the integral of f from 6 to 0?",
+    "subskill": "accumulation_functions",
+    "prompt": "Let g(x) be the integral from x to 8 of (3t − 3) dt. What is g′(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "-1",
-        "rationale": "Add the two pieces, then reverse the sign."
+        "text": "6",
+        "rationale": "x is the lower limit, which reverses the sign."
       },
       {
         "id": "B",
-        "text": "-11",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "g′(x) = −f(x), not f′(x)."
       },
       {
         "id": "C",
-        "text": "1",
-        "rationale": "Add the two pieces, then reverse the sign."
+        "text": "15",
+        "rationale": "g′(x) involves only the integrand at x."
       },
       {
         "id": "D",
-        "text": "11",
-        "rationale": "Reversing the limits changes the sign."
+        "text": "-6",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "From 0 to 6 the integral is 11; reversing the limits gives −11.",
+    "correct_choice": "D",
+    "explanation": "Swapping the limits changes the sign, so g′(x) = −(3x − 3), and g′(3) = −6.",
     "estimated_time_seconds": 80,
     "tags": [
-      "properties",
-      "family:in_properties"
+      "integration",
+      "ftc",
+      "family:in_accumulation"
     ],
-    "answer_verification": "val=-11"
+    "answer_verification": "val=-6"
   },
   {
     "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0007",
@@ -278,39 +302,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "accumulation_functions",
-    "prompt": "Let g(x) be the integral from x to 6 of (2t + 4) dt. What is g′(1)?",
+    "subskill": "integral_properties",
+    "prompt": "The integral of f from −1 to 4 is 5, and the integral of f from 4 to 7 is 6. What is the integral of f from 7 to −1?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "g′(x) involves only the integrand at x."
+        "text": "1",
+        "rationale": "Add the two pieces, then reverse the sign."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "g′(x) = −f(x), not f′(x)."
+        "text": "-11",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "x is the lower limit, which reverses the sign."
+        "text": "-1",
+        "rationale": "Add the two pieces, then reverse the sign."
       },
       {
         "id": "D",
-        "text": "-6",
-        "rationale": "Correct."
+        "text": "11",
+        "rationale": "Reversing the limits changes the sign."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Swapping the limits changes the sign, so g′(x) = −(2x + 4), and g′(1) = −6.",
+    "correct_choice": "B",
+    "explanation": "From −1 to 7 the integral is 11; reversing the limits gives −11.",
     "estimated_time_seconds": 80,
     "tags": [
-      "integration",
-      "ftc",
-      "family:in_accumulation"
+      "properties",
+      "family:in_properties"
     ],
-    "answer_verification": "val=-6"
+    "answer_verification": "val=-11"
   },
   {
     "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0008",
@@ -323,38 +346,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "integral_properties",
-    "prompt": "The integral of f from 1 to 2 is 4, and the integral of f from 2 to 7 is 8. What is the integral of f from 7 to 1?",
+    "subskill": "accumulation_functions",
+    "prompt": "Let g(x) be the integral from x to 8 of (−3t + 1) dt. What is g′(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "-4",
-        "rationale": "Add the two pieces, then reverse the sign."
+        "text": "8",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "Add the two pieces, then reverse the sign."
+        "text": "-8",
+        "rationale": "x is the lower limit, which reverses the sign."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "Reversing the limits changes the sign."
+        "text": "-3",
+        "rationale": "g′(x) = −f(x), not f′(x)."
       },
       {
         "id": "D",
-        "text": "-12",
-        "rationale": "Correct."
+        "text": "-15",
+        "rationale": "g′(x) involves only the integrand at x."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "From 1 to 7 the integral is 12; reversing the limits gives −12.",
+    "correct_choice": "A",
+    "explanation": "Swapping the limits changes the sign, so g′(x) = −(−3x + 1), and g′(3) = 8.",
     "estimated_time_seconds": 80,
     "tags": [
-      "properties",
-      "family:in_properties"
+      "integration",
+      "ftc",
+      "family:in_accumulation"
     ],
-    "answer_verification": "val=-12"
+    "answer_verification": "val=8"
   },
   {
     "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0009",
@@ -367,38 +391,62 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "integral_properties",
-    "prompt": "The integral of f from 0 to 3 is −2, and the integral of f from 3 to 6 is 4. What is the integral of f from 6 to 0?",
+    "subskill": "riemann_sums",
+    "prompt": "Using a left Riemann sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 8?",
     "choices": [
       {
         "id": "A",
-        "text": "-2",
-        "rationale": "Correct."
+        "text": "24",
+        "rationale": "Multiply each height by the width of its subinterval."
       },
       {
         "id": "B",
-        "text": "-6",
-        "rationale": "Add the two pieces, then reverse the sign."
+        "text": "40",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "Add the two pieces, then reverse the sign."
+        "text": "48",
+        "rationale": "That is the right sum."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "Reversing the limits changes the sign."
+        "text": "44",
+        "rationale": "That is the trapezoidal sum."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "From 0 to 6 the integral is 2; reversing the limits gives −2.",
+    "correct_choice": "B",
+    "explanation": "Widths [2, 3, 1, 2]; a left Riemann sum gives 40.",
     "estimated_time_seconds": 80,
     "tags": [
-      "properties",
-      "family:in_properties"
+      "riemann",
+      "family:in_riemann"
     ],
-    "answer_verification": "val=-2"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "2",
+          "5",
+          "6",
+          "8"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "4",
+            "7",
+            "9",
+            "1",
+            "3"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=40"
   },
   {
     "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0010",
@@ -412,31 +460,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "accumulation_functions",
-    "prompt": "Let g(x) be the integral from 3 to 3x of (−2t − 5) dt. What is g′(1)?",
+    "prompt": "Let g(x) be the integral from 2 to 3x of (t + 1) dt. What is g′(1)?",
     "choices": [
       {
         "id": "A",
-        "text": "-33",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-7",
+        "text": "2",
         "rationale": "Use the chain rule: g′(x) = f(3x)·3."
       },
       {
+        "id": "B",
+        "text": "12",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "-21",
+        "text": "6",
         "rationale": "Evaluate the integrand at 3x."
       },
       {
         "id": "D",
-        "text": "-11",
+        "text": "4",
         "rationale": "Multiply by the derivative of the upper limit, 3."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "g′(x) = 3·f(3x). At x = 1: 3·f(3) = 3(−11) = −33.",
+    "correct_choice": "B",
+    "explanation": "g′(x) = 3·f(3x). At x = 1: 3·f(3) = 3(4) = 12.",
     "estimated_time_seconds": 80,
     "tags": [
       "integration",
@@ -444,7 +492,7 @@
       "chain-rule",
       "family:in_accumulation"
     ],
-    "answer_verification": "val=-33"
+    "answer_verification": "val=12"
   },
   {
     "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0011",
@@ -457,62 +505,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "riemann_sums",
-    "prompt": "Using a trapezoidal sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 8?",
+    "subskill": "accumulation_functions",
+    "prompt": "Let g(x) be the integral from 1 to 4x of (−3t − 1) dt. What is g′(1)?",
     "choices": [
       {
         "id": "A",
-        "text": "16",
-        "rationale": "Multiply each height by the width of its subinterval."
+        "text": "-16",
+        "rationale": "Evaluate the integrand at 4x."
       },
       {
         "id": "B",
-        "text": "25",
+        "text": "-52",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "22",
-        "rationale": "That is the left sum."
+        "text": "-4",
+        "rationale": "Use the chain rule: g′(x) = f(4x)·4."
       },
       {
         "id": "D",
-        "text": "28",
-        "rationale": "That is the right sum."
+        "text": "-13",
+        "rationale": "Multiply by the derivative of the upper limit, 4."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Widths [1, 2, 3, 2]; a trapezoidal sum gives 25.",
+    "explanation": "g′(x) = 4·f(4x). At x = 1: 4·f(4) = 4(−13) = −52.",
     "estimated_time_seconds": 80,
     "tags": [
-      "riemann",
-      "family:in_riemann"
+      "integration",
+      "ftc",
+      "chain-rule",
+      "family:in_accumulation"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "3",
-          "6",
-          "8"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "1",
-            "4",
-            "3",
-            "2",
-            "6"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=25"
+    "answer_verification": "val=-52"
   },
   {
     "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0012",
@@ -525,76 +551,32 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "integral_properties",
-    "prompt": "The integral of f from −1 to 5 is 2, and the integral of f from 5 to 8 is −4. What is the integral of f from 8 to −1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-6",
-        "rationale": "Add the two pieces, then reverse the sign."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "Add the two pieces, then reverse the sign."
-      },
-      {
-        "id": "D",
-        "text": "-2",
-        "rationale": "Reversing the limits changes the sign."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "From −1 to 8 the integral is −2; reversing the limits gives 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "properties",
-      "family:in_properties"
-    ],
-    "answer_verification": "val=2"
-  },
-  {
-    "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0013",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcbc-calc-riemann-accumulation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
     "subskill": "riemann_sums",
-    "prompt": "Using a left Riemann sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 11?",
+    "prompt": "Using a left Riemann sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 7?",
     "choices": [
       {
         "id": "A",
-        "text": "123",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "219/2",
-        "rationale": "That is the trapezoidal sum."
-      },
-      {
-        "id": "C",
-        "text": "96",
+        "text": "57",
         "rationale": "That is the right sum."
       },
       {
-        "id": "D",
-        "text": "47",
+        "id": "B",
+        "text": "51",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "38",
         "rationale": "Multiply each height by the width of its subinterval."
+      },
+      {
+        "id": "D",
+        "text": "54",
+        "rationale": "That is the trapezoidal sum."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Widths [4, 3, 1, 3]; a left Riemann sum gives 123.",
+    "correct_choice": "B",
+    "explanation": "Widths [2, 2, 2, 1]; a left Riemann sum gives 51.",
     "estimated_time_seconds": 80,
     "tags": [
       "riemann",
@@ -607,24 +589,69 @@
         "headers": [
           "x",
           "0",
+          "2",
           "4",
-          "7",
-          "8",
-          "11"
+          "6",
+          "7"
         ],
         "rows": [
           [
             "f(x)",
+            "6",
+            "12",
+            "2",
             "11",
-            "12",
-            "7",
-            "12",
-            "5"
+            "7"
           ]
         ]
       }
     },
-    "answer_verification": "val=123"
+    "answer_verification": "val=51"
+  },
+  {
+    "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0013",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcbc-calc-riemann-accumulation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "accumulation_functions",
+    "prompt": "Let g(x) be the integral from x to 5 of (2t − 5) dt. What is g′(2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6",
+        "rationale": "g′(x) involves only the integrand at x."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "-1",
+        "rationale": "x is the lower limit, which reverses the sign."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "g′(x) = −f(x), not f′(x)."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Swapping the limits changes the sign, so g′(x) = −(2x − 5), and g′(2) = 1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "ftc",
+      "family:in_accumulation"
+    ],
+    "answer_verification": "val=1"
   },
   {
     "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0014",
@@ -638,99 +665,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "riemann_sums",
-    "prompt": "Using a right Riemann sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 10?",
+    "prompt": "Using a left Riemann sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 14?",
     "choices": [
       {
         "id": "A",
-        "text": "66",
-        "rationale": "Correct."
+        "text": "90",
+        "rationale": "That is the right sum."
       },
       {
         "id": "B",
-        "text": "25",
+        "text": "35",
         "rationale": "Multiply each height by the width of its subinterval."
       },
       {
         "id": "C",
-        "text": "37",
-        "rationale": "That is the left sum."
-      },
-      {
-        "id": "D",
-        "text": "103/2",
-        "rationale": "That is the trapezoidal sum."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Widths [2, 3, 1, 4]; a right Riemann sum gives 66.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "riemann",
-      "family:in_riemann"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "2",
-          "5",
-          "6",
-          "10"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "2",
-            "5",
-            "10",
-            "2",
-            "6"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=66"
-  },
-  {
-    "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0015",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcbc-calc-riemann-accumulation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "riemann_sums",
-    "prompt": "Using a right Riemann sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 10?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "60",
-        "rationale": "That is the left sum."
-      },
-      {
-        "id": "B",
-        "text": "151/2",
-        "rationale": "That is the trapezoidal sum."
-      },
-      {
-        "id": "C",
-        "text": "91",
+        "text": "119",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "38",
-        "rationale": "Multiply each height by the width of its subinterval."
+        "text": "209/2",
+        "rationale": "That is the trapezoidal sum."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Widths [3, 1, 4, 2]; a right Riemann sum gives 91.",
+    "explanation": "Widths [3, 4, 4, 3]; a left Riemann sum gives 119.",
     "estimated_time_seconds": 80,
     "tags": [
       "riemann",
@@ -744,23 +703,69 @@
           "x",
           "0",
           "3",
-          "4",
-          "8",
-          "10"
+          "7",
+          "11",
+          "14"
         ],
         "rows": [
           [
             "f(x)",
-            "2",
+            "10",
             "8",
-            "7",
-            "9",
-            "12"
+            "12",
+            "3",
+            "2"
           ]
         ]
       }
     },
-    "answer_verification": "val=91"
+    "answer_verification": "val=119"
+  },
+  {
+    "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0015",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcbc-calc-riemann-accumulation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "accumulation_functions",
+    "prompt": "Let g(x) be the integral from 1 to 4x of (t − 6) dt. What is g′(3)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-3",
+        "rationale": "Use the chain rule: g′(x) = f(4x)·4."
+      },
+      {
+        "id": "B",
+        "text": "24",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "Multiply by the derivative of the upper limit, 4."
+      },
+      {
+        "id": "D",
+        "text": "-12",
+        "rationale": "Evaluate the integrand at 4x."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "g′(x) = 4·f(4x). At x = 3: 4·f(12) = 4(6) = 24.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "ftc",
+      "chain-rule",
+      "family:in_accumulation"
+    ],
+    "answer_verification": "val=24"
   },
   {
     "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0016",
@@ -774,37 +779,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integral_properties",
-    "prompt": "The integral of f from −2 to 5 is 7, and the integral of f from 5 to 8 is −1. What is the integral of f from 8 to −2?",
+    "prompt": "The integral of f from 2 to 3 is 5, and the integral of f from 3 to 8 is 7. What is the integral of f from 8 to 2?",
     "choices": [
       {
         "id": "A",
-        "text": "-6",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "Add the two pieces, then reverse the sign."
       },
       {
         "id": "B",
-        "text": "-8",
-        "rationale": "Add the two pieces, then reverse the sign."
+        "text": "12",
+        "rationale": "Reversing the limits changes the sign."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "Add the two pieces, then reverse the sign."
+        "text": "-12",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "Reversing the limits changes the sign."
+        "text": "-2",
+        "rationale": "Add the two pieces, then reverse the sign."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "From −2 to 8 the integral is 6; reversing the limits gives −6.",
+    "correct_choice": "C",
+    "explanation": "From 2 to 8 the integral is 12; reversing the limits gives −12.",
     "estimated_time_seconds": 80,
     "tags": [
       "properties",
       "family:in_properties"
     ],
-    "answer_verification": "val=-6"
+    "answer_verification": "val=-12"
   },
   {
     "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0017",
@@ -818,31 +823,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "riemann_sums",
-    "prompt": "Using a right Riemann sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 8?",
+    "prompt": "Using a right Riemann sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 11?",
     "choices": [
       {
         "id": "A",
-        "text": "48",
-        "rationale": "That is the trapezoidal sum."
+        "text": "46",
+        "rationale": "Multiply each height by the width of its subinterval."
       },
       {
         "id": "B",
-        "text": "36",
+        "text": "106",
         "rationale": "That is the left sum."
       },
       {
         "id": "C",
-        "text": "31",
-        "rationale": "Multiply each height by the width of its subinterval."
+        "text": "97",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "60",
-        "rationale": "Correct."
+        "text": "203/2",
+        "rationale": "That is the trapezoidal sum."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Widths [2, 1, 1, 4]; a right Riemann sum gives 60.",
+    "correct_choice": "C",
+    "explanation": "Widths [1, 3, 4, 3]; a right Riemann sum gives 97.",
     "estimated_time_seconds": 80,
     "tags": [
       "riemann",
@@ -855,24 +860,24 @@
         "headers": [
           "x",
           "0",
-          "2",
-          "3",
+          "1",
           "4",
-          "8"
+          "8",
+          "11"
         ],
         "rows": [
           [
             "f(x)",
-            "5",
+            "10",
+            "9",
+            "12",
             "7",
-            "7",
-            "3",
-            "9"
+            "8"
           ]
         ]
       }
     },
-    "answer_verification": "val=60"
+    "answer_verification": "val=97"
   },
   {
     "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0018",
@@ -885,62 +890,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "riemann_sums",
-    "prompt": "Using a trapezoidal sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 7?",
+    "subskill": "accumulation_functions",
+    "prompt": "Let g(x) be the integral from 2 to 3x of (4t − 1) dt. What is g′(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "35",
-        "rationale": "Multiply each height by the width of its subinterval."
+        "text": "11",
+        "rationale": "Use the chain rule: g′(x) = f(3x)·3."
       },
       {
         "id": "B",
-        "text": "40",
-        "rationale": "That is the right sum."
-      },
-      {
-        "id": "C",
-        "text": "91/2",
+        "text": "105",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "35",
+        "rationale": "Multiply by the derivative of the upper limit, 3."
+      },
+      {
         "id": "D",
-        "text": "51",
-        "rationale": "That is the left sum."
+        "text": "33",
+        "rationale": "Evaluate the integrand at 3x."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Widths [2, 1, 2, 2]; a trapezoidal sum gives 91/2.",
+    "correct_choice": "B",
+    "explanation": "g′(x) = 3·f(3x). At x = 3: 3·f(9) = 3(35) = 105.",
     "estimated_time_seconds": 80,
     "tags": [
-      "riemann",
-      "family:in_riemann"
+      "integration",
+      "ftc",
+      "chain-rule",
+      "family:in_accumulation"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "2",
-          "3",
-          "5",
-          "7"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "12",
-            "7",
-            "6",
-            "4",
-            "6"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=91/2"
+    "answer_verification": "val=105"
   },
   {
     "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0019",
@@ -953,62 +936,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "riemann_sums",
-    "prompt": "Using a trapezoidal sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 8?",
+    "subskill": "accumulation_functions",
+    "prompt": "Let g(x) be the integral from 0 to 3x of (−3t + 2) dt. What is g′(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "28",
-        "rationale": "Multiply each height by the width of its subinterval."
-      },
-      {
-        "id": "B",
-        "text": "31",
-        "rationale": "That is the left sum."
-      },
-      {
-        "id": "C",
-        "text": "44",
+        "text": "-75",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "-21",
+        "rationale": "Evaluate the integrand at 3x."
+      },
+      {
+        "id": "C",
+        "text": "-25",
+        "rationale": "Multiply by the derivative of the upper limit, 3."
+      },
+      {
         "id": "D",
-        "text": "57",
-        "rationale": "That is the right sum."
+        "text": "-7",
+        "rationale": "Use the chain rule: g′(x) = f(3x)·3."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Widths [1, 4, 1, 2]; a trapezoidal sum gives 44.",
+    "correct_choice": "A",
+    "explanation": "g′(x) = 3·f(3x). At x = 3: 3·f(9) = 3(−25) = −75.",
     "estimated_time_seconds": 80,
     "tags": [
-      "riemann",
-      "family:in_riemann"
+      "integration",
+      "ftc",
+      "chain-rule",
+      "family:in_accumulation"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "5",
-          "6",
-          "8"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "8",
-            "1",
-            "11",
-            "4",
-            "4"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=44"
+    "answer_verification": "val=-75"
   },
   {
     "question_id": "apcalcbc-calc-riemann-accumulation-hard-b0020",
@@ -1021,61 +982,37 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "riemann_sums",
-    "prompt": "Using a right Riemann sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 9?",
+    "subskill": "integral_properties",
+    "prompt": "The integral of f from 1 to 2 is −7, and the integral of f from 2 to 3 is −4. What is the integral of f from 3 to 1?",
     "choices": [
       {
         "id": "A",
-        "text": "41",
-        "rationale": "Multiply each height by the width of its subinterval."
+        "text": "11",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "141/2",
-        "rationale": "That is the trapezoidal sum."
+        "text": "3",
+        "rationale": "Add the two pieces, then reverse the sign."
       },
       {
         "id": "C",
-        "text": "82",
-        "rationale": "That is the left sum."
+        "text": "-3",
+        "rationale": "Add the two pieces, then reverse the sign."
       },
       {
         "id": "D",
-        "text": "59",
-        "rationale": "Correct."
+        "text": "-11",
+        "rationale": "Reversing the limits changes the sign."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Widths [1, 2, 3, 3]; a right Riemann sum gives 59.",
+    "correct_choice": "A",
+    "explanation": "From 1 to 3 the integral is −11; reversing the limits gives 11.",
     "estimated_time_seconds": 80,
     "tags": [
-      "riemann",
-      "family:in_riemann"
+      "properties",
+      "family:in_properties"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "3",
-          "6",
-          "9"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "10",
-            "12",
-            "10",
-            "6",
-            "3"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=59"
+    "answer_verification": "val=11"
   }
 ]

@@ -342,7 +342,7 @@ class _LessonPlayerState extends ConsumerState<LessonPlayer> {
             selectedChoiceId: _selectedChoiceId,
             textController: _textController,
             onSelectChoice: (id) {
-              ref.read(feedbackProvider).play(Sfx.select);
+              if (id != _selectedChoiceId) ref.read(feedbackProvider).select();
               setState(() => _selectedChoiceId = id);
             },
           ),

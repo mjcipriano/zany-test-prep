@@ -42,7 +42,17 @@ ASSETS = ROOT / "assets" / "content"
 
 # Order exams are listed in (the picker shows them in this order); any exam
 # not named here follows alphabetically.
-EXAM_ORDER = ["sat", "act", "apprecalc", "apcalcab", "apcalcbc", "apphysics1", "apchem", "apush"]
+EXAM_ORDER = ["sat", "psat", "act",
+              "apprecalc", "apcalcab", "apcalcbc", "apstats", "apphysics1", "apchem", "apbio",
+              "apush", "apworld", "apgov", "appsych", "aphug"]
+
+# Headings for the app's exam picker; exams are listed group by group.
+EXAM_GROUPS = {
+    "College admission": ["sat", "psat", "act"],
+    "AP Math & Science": ["apprecalc", "apcalcab", "apcalcbc", "apstats", "apphysics1", "apchem", "apbio"],
+    "AP History & Social Science": ["apush", "apworld", "apgov", "appsych", "aphug"],
+}
+GROUP_OF = {exam: group for group, exams in EXAM_GROUPS.items() for exam in exams}
 
 
 def exam_dirs() -> list[Path]:
@@ -170,6 +180,7 @@ def exams_index() -> dict:
             "name": exam.get("exam_name", exam["exam_id"].upper()),
             "display_name": exam.get("display_name", exam.get("exam_name")),
             "tagline": exam.get("tagline", ""),
+            "group": GROUP_OF.get(exam["exam_id"], ""),
         })
     return {"enabled": enabled, "exams": infos}
 

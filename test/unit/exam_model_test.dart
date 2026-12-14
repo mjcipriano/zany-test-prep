@@ -72,6 +72,7 @@ void main() {
       expect(ScoreScale.parse('bogus'), ScoreScale.percent);
       expect(ScoreScale.parse(null), ScoreScale.percent);
       expect(ScoreScale.parse('sat_1600'), ScoreScale.sat1600);
+      expect(ScoreScale.parse('psat_1520'), ScoreScale.psat1520);
     });
   });
 

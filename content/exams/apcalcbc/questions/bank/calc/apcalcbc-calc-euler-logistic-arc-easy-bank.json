@@ -10,38 +10,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = x + y with f(2) = 1. What is the approximation for f(3) from Euler's method with 1 step of size 1?",
+    "subskill": "logistic",
+    "prompt": "A population P satisfies dP/dt = 2P(1 − P/200) with 0 < P(0) < 200. What is the limit of P(t) as t approaches ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
-        "rationale": "Use the stated number of steps."
-      },
-      {
-        "id": "B",
-        "text": "7/2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "4",
+        "text": "200",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "400",
+        "rationale": "The population cannot pass the value that makes dP/dt = 0."
+      },
+      {
+        "id": "C",
+        "text": "100",
+        "rationale": "That is where the population grows fastest."
+      },
+      {
         "id": "D",
-        "text": "6",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "0",
+        "rationale": "The population grows toward the carrying capacity."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Step by step: slope 3 gives y ≈ 4 at x = 3.",
+    "correct_choice": "A",
+    "explanation": "dP/dt = 0 at P = 200, the carrying capacity; solutions starting below it rise toward 200.",
     "estimated_time_seconds": 80,
     "tags": [
-      "euler",
-      "family:bi_euler"
+      "logistic",
+      "family:bi_logistic"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "val=200"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0002",
@@ -54,38 +54,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(1) = 2. What is the approximation for f(2) from Euler's method with 1 step of size 1?",
+    "subskill": "arc_length",
+    "prompt": "Which integral gives the length of the curve y = ln x from x = 1 to x = 5?",
     "choices": [
       {
         "id": "A",
-        "text": "7/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "The integral from 1 to 5 of (1 + 1/x²) dx",
+        "rationale": "Take the square root of 1 + (y′)²."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "The integral from 1 to 5 of √(1 + (ln x)²) dx",
+        "rationale": "Use the derivative of y, not y itself."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "Correct."
+        "text": "The integral from 1 to 5 of √(1 + 1/x) dx",
+        "rationale": "Square the derivative inside the root."
       },
       {
         "id": "D",
-        "text": "-3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "The integral from 1 to 5 of √(1 + 1/x²) dx",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Step by step: slope 0 gives y ≈ 2 at x = 2.",
+    "correct_choice": "D",
+    "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = 1/x, so (y′)² = 1/x².",
     "estimated_time_seconds": 80,
     "tags": [
-      "euler",
-      "family:bi_euler"
+      "integration",
+      "arc-length",
+      "family:bi_arc_length"
     ],
-    "answer_verification": "val=2"
+    "answer_verification": "The integral from 1 to 5 of √(1 + 1/x²) dx"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0003",
@@ -98,174 +99,41 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = x + y with f(0) = −2. What is the approximation for f(1) from Euler's method with 1 step of size 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "-14/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "-6",
-        "rationale": "Use the stated number of steps."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Step by step: slope −2 gives y ≈ −4 at x = 1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "euler",
-      "family:bi_euler"
-    ],
-    "answer_verification": "val=-4"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0004",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(2) = −2. What is the approximation for f(3) from Euler's method with 1 step of size 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10",
-        "rationale": "Use the stated number of steps."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "17/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Step by step: slope 6 gives y ≈ 4 at x = 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "euler",
-      "family:bi_euler"
-    ],
-    "answer_verification": "val=4"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0005",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
     "subskill": "logistic",
-    "prompt": "A population P satisfies dP/dt = 2P(1 − P/500) with 0 < P(0) < 500. What is the limit of P(t) as t approaches ∞?",
+    "prompt": "A population P satisfies dP/dt = 0.2P(1 − P/400) with 0 < P(0) < 400. What is the limit of P(t) as t approaches ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "500",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1000",
+        "text": "800",
         "rationale": "The population cannot pass the value that makes dP/dt = 0."
       },
       {
-        "id": "C",
-        "text": "250",
+        "id": "B",
+        "text": "200",
         "rationale": "That is where the population grows fastest."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "0",
         "rationale": "The population grows toward the carrying capacity."
+      },
+      {
+        "id": "D",
+        "text": "400",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "dP/dt = 0 at P = 500, the carrying capacity; solutions starting below it rise toward 500.",
+    "correct_choice": "D",
+    "explanation": "dP/dt = 0 at P = 400, the carrying capacity; solutions starting below it rise toward 400.",
     "estimated_time_seconds": 80,
     "tags": [
       "logistic",
       "family:bi_logistic"
     ],
-    "answer_verification": "val=500"
+    "answer_verification": "val=400"
   },
   {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0006",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "Which integral gives the length of the curve y = ln x from x = 3 to x = 7?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The integral from 3 to 7 of √(1 + (ln x)²) dx",
-        "rationale": "Use the derivative of y, not y itself."
-      },
-      {
-        "id": "B",
-        "text": "The integral from 3 to 7 of (1 + 1/x²) dx",
-        "rationale": "Take the square root of 1 + (y′)²."
-      },
-      {
-        "id": "C",
-        "text": "The integral from 3 to 7 of √(1 + 1/x) dx",
-        "rationale": "Square the derivative inside the root."
-      },
-      {
-        "id": "D",
-        "text": "The integral from 3 to 7 of √(1 + 1/x²) dx",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = 1/x, so (y′)² = 1/x².",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "integration",
-      "arc-length",
-      "family:bi_arc_length"
-    ],
-    "answer_verification": "The integral from 3 to 7 of √(1 + 1/x²) dx"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0007",
+    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0004",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -280,7 +148,541 @@
     "choices": [
       {
         "id": "A",
+        "text": "2",
+        "rationale": "Use the stated number of steps."
+      },
+      {
+        "id": "B",
+        "text": "8/3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "7/3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Step by step: slope 1 gives y ≈ 1 at x = 2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "euler",
+      "family:bi_euler"
+    ],
+    "answer_verification": "val=1"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0005",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = x + y with f(1) = 0. What is the approximation for f(2) from Euler's method with 1 step of size 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Use the stated number of steps."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-2",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Step by step: slope 1 gives y ≈ 1 at x = 2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "euler",
+      "family:bi_euler"
+    ],
+    "answer_verification": "val=1"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0006",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_length",
+    "prompt": "Which integral gives the length of the curve y = ln x from x = 2 to x = 5?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The integral from 2 to 5 of √(1 + 1/x) dx",
+        "rationale": "Square the derivative inside the root."
+      },
+      {
+        "id": "B",
+        "text": "The integral from 2 to 5 of (1 + 1/x²) dx",
+        "rationale": "Take the square root of 1 + (y′)²."
+      },
+      {
+        "id": "C",
+        "text": "The integral from 2 to 5 of √(1 + (ln x)²) dx",
+        "rationale": "Use the derivative of y, not y itself."
+      },
+      {
+        "id": "D",
+        "text": "The integral from 2 to 5 of √(1 + 1/x²) dx",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = 1/x, so (y′)² = 1/x².",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "arc-length",
+      "family:bi_arc_length"
+    ],
+    "answer_verification": "The integral from 2 to 5 of √(1 + 1/x²) dx"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0007",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "logistic",
+    "prompt": "A population P satisfies dP/dt = 0.2P(1 − P/200) with 0 < P(0) < 200. What is the limit of P(t) as t approaches ∞?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "100",
+        "rationale": "That is where the population grows fastest."
+      },
+      {
+        "id": "B",
         "text": "0",
+        "rationale": "The population grows toward the carrying capacity."
+      },
+      {
+        "id": "C",
+        "text": "200",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "400",
+        "rationale": "The population cannot pass the value that makes dP/dt = 0."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "dP/dt = 0 at P = 200, the carrying capacity; solutions starting below it rise toward 200.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "logistic",
+      "family:bi_logistic"
+    ],
+    "answer_verification": "val=200"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0008",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_length",
+    "prompt": "Which integral gives the length of the curve y = cos x from x = 3 to x = 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The integral from 3 to 4 of √(1 + (cos x)²) dx",
+        "rationale": "Use the derivative of y, not y itself."
+      },
+      {
+        "id": "B",
+        "text": "The integral from 3 to 4 of (1 + sin²x) dx",
+        "rationale": "Take the square root of 1 + (y′)²."
+      },
+      {
+        "id": "C",
+        "text": "The integral from 3 to 4 of √(1 + sin²x) dx",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The integral from 3 to 4 of √(1 + sin x) dx",
+        "rationale": "Square the derivative inside the root."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = −sin x, so (y′)² = sin²x.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "arc-length",
+      "family:bi_arc_length"
+    ],
+    "answer_verification": "The integral from 3 to 4 of √(1 + sin²x) dx"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0009",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_length",
+    "prompt": "Which integral gives the length of the curve y = ln x from x = 3 to x = 5?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The integral from 3 to 5 of (1 + 1/x²) dx",
+        "rationale": "Take the square root of 1 + (y′)²."
+      },
+      {
+        "id": "B",
+        "text": "The integral from 3 to 5 of √(1 + (ln x)²) dx",
+        "rationale": "Use the derivative of y, not y itself."
+      },
+      {
+        "id": "C",
+        "text": "The integral from 3 to 5 of √(1 + 1/x) dx",
+        "rationale": "Square the derivative inside the root."
+      },
+      {
+        "id": "D",
+        "text": "The integral from 3 to 5 of √(1 + 1/x²) dx",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = 1/x, so (y′)² = 1/x².",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "arc-length",
+      "family:bi_arc_length"
+    ],
+    "answer_verification": "The integral from 3 to 5 of √(1 + 1/x²) dx"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0010",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(0) = 3. What is the approximation for f(1) from Euler's method with 1 step of size 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-10/3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "-3",
+        "rationale": "Use the stated number of steps."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "5/2",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Step by step: slope −3 gives y ≈ 0 at x = 1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "euler",
+      "family:bi_euler"
+    ],
+    "answer_verification": "val=0"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0011",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_length",
+    "prompt": "Which integral gives the length of the curve y = 2x³ from x = 1 to x = 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The integral from 1 to 4 of √(1 + (2x³)²) dx",
+        "rationale": "Use the derivative of y, not y itself."
+      },
+      {
+        "id": "B",
+        "text": "The integral from 1 to 4 of √(1 + 36x⁴) dx",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "The integral from 1 to 4 of (1 + 36x⁴) dx",
+        "rationale": "Take the square root of 1 + (y′)²."
+      },
+      {
+        "id": "D",
+        "text": "The integral from 1 to 4 of √(1 + 6x²) dx",
+        "rationale": "Square the derivative inside the root."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = 6x², so (y′)² = 36x⁴.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "arc-length",
+      "family:bi_arc_length"
+    ],
+    "answer_verification": "The integral from 1 to 4 of √(1 + 36x⁴) dx"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0012",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_length",
+    "prompt": "Which integral gives the length of the curve y = eˣ from x = 2 to x = 5?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The integral from 2 to 5 of (1 + e²ˣ) dx",
+        "rationale": "Take the square root of 1 + (y′)²."
+      },
+      {
+        "id": "B",
+        "text": "The integral from 2 to 5 of √(1 + eˣ) dx",
+        "rationale": "Square the derivative inside the root."
+      },
+      {
+        "id": "C",
+        "text": "The integral from 2 to 5 of √(1 + (eˣ)²) dx",
+        "rationale": "Use the derivative of y, not y itself."
+      },
+      {
+        "id": "D",
+        "text": "The integral from 2 to 5 of √(1 + e²ˣ) dx",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = eˣ, so (y′)² = e²ˣ.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "arc-length",
+      "family:bi_arc_length"
+    ],
+    "answer_verification": "The integral from 2 to 5 of √(1 + e²ˣ) dx"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0013",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "logistic",
+    "prompt": "A population P satisfies dP/dt = 2P(1 − P/1000) with 0 < P(0) < 1000. What is the limit of P(t) as t approaches ∞?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "500",
+        "rationale": "That is where the population grows fastest."
+      },
+      {
+        "id": "B",
+        "text": "2000",
+        "rationale": "The population cannot pass the value that makes dP/dt = 0."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "The population grows toward the carrying capacity."
+      },
+      {
+        "id": "D",
+        "text": "1000",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "dP/dt = 0 at P = 1000, the carrying capacity; solutions starting below it rise toward 1000.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "logistic",
+      "family:bi_logistic"
+    ],
+    "answer_verification": "val=1000"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0014",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_length",
+    "prompt": "Which integral gives the length of the curve y = 2x³ from x = 1 to x = 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The integral from 1 to 3 of √(1 + 6x²) dx",
+        "rationale": "Square the derivative inside the root."
+      },
+      {
+        "id": "B",
+        "text": "The integral from 1 to 3 of √(1 + 36x⁴) dx",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "The integral from 1 to 3 of (1 + 36x⁴) dx",
+        "rationale": "Take the square root of 1 + (y′)²."
+      },
+      {
+        "id": "D",
+        "text": "The integral from 1 to 3 of √(1 + (2x³)²) dx",
+        "rationale": "Use the derivative of y, not y itself."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = 6x², so (y′)² = 36x⁴.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "arc-length",
+      "family:bi_arc_length"
+    ],
+    "answer_verification": "The integral from 1 to 3 of √(1 + 36x⁴) dx"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0015",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = x + y with f(2) = 1. What is the approximation for f(5/2) from Euler's method with 1 step of size 1/2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-5/2",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "Multiply each slope by the step size."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "5/2",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Step by step: slope 3 gives y ≈ 5/2 at x = 5/2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "euler",
+      "family:bi_euler"
+    ],
+    "answer_verification": "val=5/2"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0016",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(2) = −2. What is the approximation for f(5/2) from Euler's method with 1 step of size 1/2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4/3",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
@@ -295,416 +697,18 @@
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "Use the stated number of steps."
+        "text": "4",
+        "rationale": "Multiply each slope by the step size."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Step by step: slope 1 gives y ≈ 1 at x = 2.",
+    "explanation": "Step by step: slope 6 gives y ≈ 1 at x = 5/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "euler",
       "family:bi_euler"
     ],
     "answer_verification": "val=1"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0008",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "logistic",
-    "prompt": "A population P satisfies dP/dt = 3P(1 − P/200) with 0 < P(0) < 200. What is the limit of P(t) as t approaches ∞?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "400",
-        "rationale": "The population cannot pass the value that makes dP/dt = 0."
-      },
-      {
-        "id": "B",
-        "text": "100",
-        "rationale": "That is where the population grows fastest."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "The population grows toward the carrying capacity."
-      },
-      {
-        "id": "D",
-        "text": "200",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "dP/dt = 0 at P = 200, the carrying capacity; solutions starting below it rise toward 200.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "logistic",
-      "family:bi_logistic"
-    ],
-    "answer_verification": "val=200"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0009",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "logistic",
-    "prompt": "A population P satisfies dP/dt = 0.4P(1 − P/1200) with 0 < P(0) < 1200. What is the limit of P(t) as t approaches ∞?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1200",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2400",
-        "rationale": "The population cannot pass the value that makes dP/dt = 0."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "The population grows toward the carrying capacity."
-      },
-      {
-        "id": "D",
-        "text": "600",
-        "rationale": "That is where the population grows fastest."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "dP/dt = 0 at P = 1200, the carrying capacity; solutions starting below it rise toward 1200.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "logistic",
-      "family:bi_logistic"
-    ],
-    "answer_verification": "val=1200"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0010",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(1) = 2. What is the approximation for f(3/2) from Euler's method with 1 step of size 1/2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Step by step: slope 0 gives y ≈ 2 at x = 3/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "euler",
-      "family:bi_euler"
-    ],
-    "answer_verification": "val=2"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0011",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(1) = −1. What is the approximation for f(3/2) from Euler's method with 1 step of size 1/2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "Multiply each slope by the step size."
-      },
-      {
-        "id": "B",
-        "text": "-2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "1/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "3/2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Step by step: slope 3 gives y ≈ 1/2 at x = 3/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "euler",
-      "family:bi_euler"
-    ],
-    "answer_verification": "val=1/2"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0012",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "Which integral gives the length of the curve y = x² from x = 1 to x = 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The integral from 1 to 4 of √(1 + (x²)²) dx",
-        "rationale": "Use the derivative of y, not y itself."
-      },
-      {
-        "id": "B",
-        "text": "The integral from 1 to 4 of √(1 + 2x) dx",
-        "rationale": "Square the derivative inside the root."
-      },
-      {
-        "id": "C",
-        "text": "The integral from 1 to 4 of (1 + 4x²) dx",
-        "rationale": "Take the square root of 1 + (y′)²."
-      },
-      {
-        "id": "D",
-        "text": "The integral from 1 to 4 of √(1 + 4x²) dx",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = 2x, so (y′)² = 4x².",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "integration",
-      "arc-length",
-      "family:bi_arc_length"
-    ],
-    "answer_verification": "The integral from 1 to 4 of √(1 + 4x²) dx"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0013",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(1) = 0. What is the approximation for f(2) from Euler's method with 1 step of size 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Use the stated number of steps."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Step by step: slope 2 gives y ≈ 2 at x = 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "euler",
-      "family:bi_euler"
-    ],
-    "answer_verification": "val=2"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0014",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "Which integral gives the length of the curve y = 3x² from x = 3 to x = 7?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The integral from 3 to 7 of √(1 + 6x) dx",
-        "rationale": "Square the derivative inside the root."
-      },
-      {
-        "id": "B",
-        "text": "The integral from 3 to 7 of √(1 + 36x²) dx",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "The integral from 3 to 7 of √(1 + (3x²)²) dx",
-        "rationale": "Use the derivative of y, not y itself."
-      },
-      {
-        "id": "D",
-        "text": "The integral from 3 to 7 of (1 + 36x²) dx",
-        "rationale": "Take the square root of 1 + (y′)²."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = 6x, so (y′)² = 36x².",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "integration",
-      "arc-length",
-      "family:bi_arc_length"
-    ],
-    "answer_verification": "The integral from 3 to 7 of √(1 + 36x²) dx"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0015",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "logistic",
-    "prompt": "A population P satisfies dP/dt = 0.5P(1 − P/800) with 0 < P(0) < 800. What is the limit of P(t) as t approaches ∞?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1600",
-        "rationale": "The population cannot pass the value that makes dP/dt = 0."
-      },
-      {
-        "id": "B",
-        "text": "800",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "The population grows toward the carrying capacity."
-      },
-      {
-        "id": "D",
-        "text": "400",
-        "rationale": "That is where the population grows fastest."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "dP/dt = 0 at P = 800, the carrying capacity; solutions starting below it rise toward 800.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "logistic",
-      "family:bi_logistic"
-    ],
-    "answer_verification": "val=800"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0016",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "logistic",
-    "prompt": "A population P satisfies dP/dt = 0.2P(1 − P/500) with 0 < P(0) < 500. What is the limit of P(t) as t approaches ∞?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "500",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "250",
-        "rationale": "That is where the population grows fastest."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "The population grows toward the carrying capacity."
-      },
-      {
-        "id": "D",
-        "text": "1000",
-        "rationale": "The population cannot pass the value that makes dP/dt = 0."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "dP/dt = 0 at P = 500, the carrying capacity; solutions starting below it rise toward 500.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "logistic",
-      "family:bi_logistic"
-    ],
-    "answer_verification": "val=500"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0017",
@@ -718,30 +722,30 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arc_length",
-    "prompt": "Which integral gives the length of the curve y = e²ˣ from x = 3 to x = 4?",
+    "prompt": "Which integral gives the length of the curve y = e²ˣ from x = 2 to x = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "The integral from 3 to 4 of √(1 + 4e⁴ˣ) dx",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "The integral from 3 to 4 of √(1 + (e²ˣ)²) dx",
+        "text": "The integral from 2 to 3 of √(1 + (e²ˣ)²) dx",
         "rationale": "Use the derivative of y, not y itself."
       },
       {
-        "id": "C",
-        "text": "The integral from 3 to 4 of (1 + 4e⁴ˣ) dx",
+        "id": "B",
+        "text": "The integral from 2 to 3 of (1 + 4e⁴ˣ) dx",
         "rationale": "Take the square root of 1 + (y′)²."
       },
       {
+        "id": "C",
+        "text": "The integral from 2 to 3 of √(1 + 4e⁴ˣ) dx",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "The integral from 3 to 4 of √(1 + 2e²ˣ) dx",
+        "text": "The integral from 2 to 3 of √(1 + 2e²ˣ) dx",
         "rationale": "Square the derivative inside the root."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "C",
     "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = 2e²ˣ, so (y′)² = 4e⁴ˣ.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -749,7 +753,7 @@
       "arc-length",
       "family:bi_arc_length"
     ],
-    "answer_verification": "The integral from 3 to 4 of √(1 + 4e⁴ˣ) dx"
+    "answer_verification": "The integral from 2 to 3 of √(1 + 4e⁴ˣ) dx"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0018",
@@ -763,37 +767,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = x + y with f(1) = 2. What is the approximation for f(3/2) from Euler's method with 1 step of size 1/2?",
+    "prompt": "Let y = f(x) be the solution of dy/dx = x + y with f(1) = 1. What is the approximation for f(2) from Euler's method with 1 step of size 1?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
+        "text": "2",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
-        "text": "7/2",
+        "text": "3",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "31/6",
+        "text": "-7",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
         "text": "5",
-        "rationale": "Multiply each slope by the step size."
+        "rationale": "Use the stated number of steps."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Step by step: slope 3 gives y ≈ 7/2 at x = 3/2.",
+    "explanation": "Step by step: slope 2 gives y ≈ 3 at x = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "euler",
       "family:bi_euler"
     ],
-    "answer_verification": "val=7/2"
+    "answer_verification": "val=3"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0019",
@@ -807,37 +811,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "logistic",
-    "prompt": "A population P satisfies dP/dt = 0.2P(1 − P/800) with 0 < P(0) < 800. What is the limit of P(t) as t approaches ∞?",
+    "prompt": "A population P satisfies dP/dt = 0.2P(1 − P/2000) with 0 < P(0) < 2000. What is the limit of P(t) as t approaches ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "800",
+        "text": "2000",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "The population grows toward the carrying capacity."
+        "text": "1000",
+        "rationale": "That is where the population grows fastest."
       },
       {
         "id": "C",
-        "text": "1600",
+        "text": "4000",
         "rationale": "The population cannot pass the value that makes dP/dt = 0."
       },
       {
         "id": "D",
-        "text": "400",
-        "rationale": "That is where the population grows fastest."
+        "text": "0",
+        "rationale": "The population grows toward the carrying capacity."
       }
     ],
     "correct_choice": "A",
-    "explanation": "dP/dt = 0 at P = 800, the carrying capacity; solutions starting below it rise toward 800.",
+    "explanation": "dP/dt = 0 at P = 2000, the carrying capacity; solutions starting below it rise toward 2000.",
     "estimated_time_seconds": 80,
     "tags": [
       "logistic",
       "family:bi_logistic"
     ],
-    "answer_verification": "val=800"
+    "answer_verification": "val=2000"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-easy-b0020",
@@ -850,38 +854,37 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "Which integral gives the length of the curve y = 3x² from x = 1 to x = 2?",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = x + y with f(1) = 3. What is the approximation for f(2) from Euler's method with 1 step of size 1?",
     "choices": [
       {
         "id": "A",
-        "text": "The integral from 1 to 2 of √(1 + 6x) dx",
-        "rationale": "Square the derivative inside the root."
-      },
-      {
-        "id": "B",
-        "text": "The integral from 1 to 2 of √(1 + 36x²) dx",
+        "text": "7",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "9",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
         "id": "C",
-        "text": "The integral from 1 to 2 of (1 + 36x²) dx",
-        "rationale": "Take the square root of 1 + (y′)²."
+        "text": "11",
+        "rationale": "Use the stated number of steps."
       },
       {
         "id": "D",
-        "text": "The integral from 1 to 2 of √(1 + (3x²)²) dx",
-        "rationale": "Use the derivative of y, not y itself."
+        "text": "25/3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = 6x, so (y′)² = 36x².",
+    "correct_choice": "A",
+    "explanation": "Step by step: slope 4 gives y ≈ 7 at x = 2.",
     "estimated_time_seconds": 80,
     "tags": [
-      "integration",
-      "arc-length",
-      "family:bi_arc_length"
+      "euler",
+      "family:bi_euler"
     ],
-    "answer_verification": "The integral from 1 to 2 of √(1 + 36x²) dx"
+    "answer_verification": "val=7"
   }
 ]

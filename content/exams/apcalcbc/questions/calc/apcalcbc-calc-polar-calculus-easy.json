@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "polar_area",
-    "prompt": "What is the area of the region bounded by the polar curve r = 3 between θ = 0 and θ = 2π/3?",
+    "prompt": "What is the area of the region bounded by the polar curve r = 6 between θ = 0 and θ = π/6?",
     "choices": [
       {
         "id": "A",
         "text": "π",
-        "rationale": "Square the radius."
+        "rationale": "That is the arc length; area uses r²."
       },
       {
         "id": "B",
-        "text": "6π",
-        "rationale": "The polar area formula has a factor of 1/2."
-      },
-      {
-        "id": "C",
         "text": "3π",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "π/2",
+        "rationale": "Square the radius."
+      },
+      {
         "id": "D",
-        "text": "2π",
-        "rationale": "That is the arc length; area uses r²."
+        "text": "6π",
+        "rationale": "The polar area formula has a factor of 1/2."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Area = (1/2)∫r² dθ = (1/2)(9)(2π/3) = 3π.",
+    "correct_choice": "B",
+    "explanation": "Area = (1/2)∫r² dθ = (1/2)(36)(π/6) = 3π.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
@@ -55,16 +55,149 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "polar_coordinates",
-    "prompt": "What are the rectangular coordinates of the point with polar coordinates (r, θ) = (10, 3π/2)?",
+    "prompt": "What are the rectangular coordinates of the point with polar coordinates (r, θ) = (4, 0)?",
     "choices": [
       {
         "id": "A",
-        "text": "(−10, 0)",
+        "text": "(0, −4)",
         "rationale": "Use x = r cos θ and y = r sin θ."
       },
       {
         "id": "B",
+        "text": "(4, 0)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(0, 4)",
+        "rationale": "Use x = r cos θ and y = r sin θ."
+      },
+      {
+        "id": "D",
+        "text": "(−4, 0)",
+        "rationale": "Use x = r cos θ and y = r sin θ."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "x = 4cos(0) = 4 and y = 4sin(0) = 0.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "family:pp_convert"
+    ],
+    "answer_verification": "(4, 0)"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-easy-q03",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_length",
+    "prompt": "Which integral gives the length of the curve x(t) = t⁵, y(t) = 3t for 0 ≤ t ≤ 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "∫ √(1 + (5t⁴)²) dt from 0 to 3",
+        "rationale": "Include (dy/dt)², which is not 1 here."
+      },
+      {
+        "id": "B",
+        "text": "∫ (5t⁴ + 3) dt from 0 to 3",
+        "rationale": "Arc length uses √(x′² + y′²)."
+      },
+      {
+        "id": "C",
+        "text": "∫ √((5t⁴)² + 9) dt from 0 to 3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "∫ √(t¹⁰ + 9t²) dt from 0 to 3",
+        "rationale": "Use the derivatives of x and y, not x and y themselves."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Length = ∫√((dx/dt)² + (dy/dt)²) dt with dx/dt = 5t⁴ and dy/dt = 3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "arc-length",
+      "parametric",
+      "family:pp_setup"
+    ],
+    "answer_verification": "∫ √((5t⁴)² + 9) dt from 0 to 3"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-easy-q04",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_area",
+    "prompt": "What is the area of the region bounded by the polar curve r = 4 between θ = 0 and θ = π?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8π",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "2π",
+        "rationale": "Square the radius."
+      },
+      {
+        "id": "C",
+        "text": "16π",
+        "rationale": "The polar area formula has a factor of 1/2."
+      },
+      {
+        "id": "D",
+        "text": "4π",
+        "rationale": "That is the arc length; area uses r²."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Area = (1/2)∫r² dθ = (1/2)(16)(π) = 8π.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "family:pp_polar_area"
+    ],
+    "answer_verification": "8π"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-easy-q05",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_coordinates",
+    "prompt": "What are the rectangular coordinates of the point with polar coordinates (r, θ) = (10, π)?",
+    "choices": [
+      {
+        "id": "A",
         "text": "(0, −10)",
+        "rationale": "Use x = r cos θ and y = r sin θ."
+      },
+      {
+        "id": "B",
+        "text": "(−10, 0)",
         "rationale": "Correct."
       },
       {
@@ -79,146 +212,13 @@
       }
     ],
     "correct_choice": "B",
-    "explanation": "x = 10cos(3π/2) = 0 and y = 10sin(3π/2) = −10.",
+    "explanation": "x = 10cos(π) = −10 and y = 10sin(π) = 0.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
       "family:pp_convert"
     ],
-    "answer_verification": "(0, −10)"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-easy-q03",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "Which integral gives the length of the curve x(t) = t³, y(t) = 5t for 0 ≤ t ≤ 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "∫ √(t⁶ + 25t²) dt from 0 to 1",
-        "rationale": "Use the derivatives of x and y, not x and y themselves."
-      },
-      {
-        "id": "B",
-        "text": "∫ (3t² + 5) dt from 0 to 1",
-        "rationale": "Arc length uses √(x′² + y′²)."
-      },
-      {
-        "id": "C",
-        "text": "∫ √((3t²)² + 25) dt from 0 to 1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "∫ √(1 + (3t²)²) dt from 0 to 1",
-        "rationale": "Include (dy/dt)², which is not 1 here."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Length = ∫√((dx/dt)² + (dy/dt)²) dt with dx/dt = 3t² and dy/dt = 5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "arc-length",
-      "parametric",
-      "family:pp_setup"
-    ],
-    "answer_verification": "∫ √((3t²)² + 25) dt from 0 to 1"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-easy-q04",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_area",
-    "prompt": "What is the area of the region bounded by the polar curve r = 6 between θ = 0 and θ = π/4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3π/2",
-        "rationale": "That is the arc length; area uses r²."
-      },
-      {
-        "id": "B",
-        "text": "9π",
-        "rationale": "The polar area formula has a factor of 1/2."
-      },
-      {
-        "id": "C",
-        "text": "9π/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "3π/4",
-        "rationale": "Square the radius."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Area = (1/2)∫r² dθ = (1/2)(36)(π/4) = 9π/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pp_polar_area"
-    ],
-    "answer_verification": "9π/2"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-easy-q05",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_coordinates",
-    "prompt": "What are the rectangular coordinates of the point with polar coordinates (r, θ) = (2, π/2)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(0, −2)",
-        "rationale": "Use x = r cos θ and y = r sin θ."
-      },
-      {
-        "id": "B",
-        "text": "(2, 0)",
-        "rationale": "Use x = r cos θ and y = r sin θ."
-      },
-      {
-        "id": "C",
-        "text": "(−2, 0)",
-        "rationale": "Use x = r cos θ and y = r sin θ."
-      },
-      {
-        "id": "D",
-        "text": "(0, 2)",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "x = 2cos(π/2) = 0 and y = 2sin(π/2) = 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pp_convert"
-    ],
-    "answer_verification": "(0, 2)"
+    "answer_verification": "(−10, 0)"
   },
   {
     "question_id": "apcalcbc-calc-polar-calculus-easy-q06",
@@ -232,38 +232,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arc_length",
-    "prompt": "Which integral gives the length of the curve x(t) = t², y(t) = 5t for 0 ≤ t ≤ 4?",
+    "prompt": "Which integral gives the length of the curve x(t) = t⁵, y(t) = 2t for 0 ≤ t ≤ 4?",
     "choices": [
       {
         "id": "A",
-        "text": "∫ √(t⁴ + 25t²) dt from 0 to 4",
-        "rationale": "Use the derivatives of x and y, not x and y themselves."
-      },
-      {
-        "id": "B",
-        "text": "∫ √((2t)² + 25) dt from 0 to 4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "∫ √(1 + (2t)²) dt from 0 to 4",
+        "text": "∫ √(1 + (5t⁴)²) dt from 0 to 4",
         "rationale": "Include (dy/dt)², which is not 1 here."
       },
       {
+        "id": "B",
+        "text": "∫ √(t¹⁰ + 4t²) dt from 0 to 4",
+        "rationale": "Use the derivatives of x and y, not x and y themselves."
+      },
+      {
+        "id": "C",
+        "text": "∫ √((5t⁴)² + 4) dt from 0 to 4",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "∫ (2t + 5) dt from 0 to 4",
+        "text": "∫ (5t⁴ + 2) dt from 0 to 4",
         "rationale": "Arc length uses √(x′² + y′²)."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Length = ∫√((dx/dt)² + (dy/dt)²) dt with dx/dt = 2t and dy/dt = 5.",
+    "correct_choice": "C",
+    "explanation": "Length = ∫√((dx/dt)² + (dy/dt)²) dt with dx/dt = 5t⁴ and dy/dt = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "arc-length",
       "parametric",
       "family:pp_setup"
     ],
-    "answer_verification": "∫ √((2t)² + 25) dt from 0 to 4"
+    "answer_verification": "∫ √((5t⁴)² + 4) dt from 0 to 4"
   },
   {
     "question_id": "apcalcbc-calc-polar-calculus-easy-q07",
@@ -277,37 +277,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "polar_area",
-    "prompt": "What is the area of the region bounded by the polar curve r = 5 between θ = 0 and θ = π/6?",
+    "prompt": "What is the area of the region bounded by the polar curve r = 6 between θ = 0 and θ = π/2?",
     "choices": [
       {
         "id": "A",
-        "text": "5π/6",
-        "rationale": "That is the arc length; area uses r²."
-      },
-      {
-        "id": "B",
-        "text": "25π/6",
+        "text": "18π",
         "rationale": "The polar area formula has a factor of 1/2."
       },
       {
+        "id": "B",
+        "text": "3π/2",
+        "rationale": "Square the radius."
+      },
+      {
         "id": "C",
-        "text": "25π/12",
-        "rationale": "Correct."
+        "text": "3π",
+        "rationale": "That is the arc length; area uses r²."
       },
       {
         "id": "D",
-        "text": "5π/12",
-        "rationale": "Square the radius."
+        "text": "9π",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Area = (1/2)∫r² dθ = (1/2)(25)(π/6) = 25π/12.",
+    "correct_choice": "D",
+    "explanation": "Area = (1/2)∫r² dθ = (1/2)(36)(π/2) = 9π.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
       "family:pp_polar_area"
     ],
-    "answer_verification": "25π/12"
+    "answer_verification": "9π"
   },
   {
     "question_id": "apcalcbc-calc-polar-calculus-easy-q08",
@@ -325,8 +325,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "(0, 10)",
-        "rationale": "Correct."
+        "text": "(0, −10)",
+        "rationale": "Use x = r cos θ and y = r sin θ."
       },
       {
         "id": "B",
@@ -340,11 +340,11 @@
       },
       {
         "id": "D",
-        "text": "(0, −10)",
-        "rationale": "Use x = r cos θ and y = r sin θ."
+        "text": "(0, 10)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "D",
     "explanation": "x = 10cos(π/2) = 0 and y = 10sin(π/2) = 10.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -365,38 +365,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arc_length",
-    "prompt": "Which integral gives the length of the curve x(t) = t⁵, y(t) = 5t for 0 ≤ t ≤ 4?",
+    "prompt": "Which integral gives the length of the curve x(t) = t⁴, y(t) = 4t for 0 ≤ t ≤ 1?",
     "choices": [
       {
         "id": "A",
-        "text": "∫ √(1 + (5t⁴)²) dt from 0 to 4",
+        "text": "∫ √(1 + (4t³)²) dt from 0 to 1",
         "rationale": "Include (dy/dt)², which is not 1 here."
       },
       {
         "id": "B",
-        "text": "∫ (5t⁴ + 5) dt from 0 to 4",
-        "rationale": "Arc length uses √(x′² + y′²)."
-      },
-      {
-        "id": "C",
-        "text": "∫ √((5t⁴)² + 25) dt from 0 to 4",
+        "text": "∫ √((4t³)² + 16) dt from 0 to 1",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "∫ (4t³ + 4) dt from 0 to 1",
+        "rationale": "Arc length uses √(x′² + y′²)."
+      },
+      {
         "id": "D",
-        "text": "∫ √(t¹⁰ + 25t²) dt from 0 to 4",
+        "text": "∫ √(t⁸ + 16t²) dt from 0 to 1",
         "rationale": "Use the derivatives of x and y, not x and y themselves."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Length = ∫√((dx/dt)² + (dy/dt)²) dt with dx/dt = 5t⁴ and dy/dt = 5.",
+    "correct_choice": "B",
+    "explanation": "Length = ∫√((dx/dt)² + (dy/dt)²) dt with dx/dt = 4t³ and dy/dt = 4.",
     "estimated_time_seconds": 80,
     "tags": [
       "arc-length",
       "parametric",
       "family:pp_setup"
     ],
-    "answer_verification": "∫ √((5t⁴)² + 25) dt from 0 to 4"
+    "answer_verification": "∫ √((4t³)² + 16) dt from 0 to 1"
   },
   {
     "question_id": "apcalcbc-calc-polar-calculus-easy-q10",
@@ -410,37 +410,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "polar_area",
-    "prompt": "What is the area of the region bounded by the polar curve r = 5 between θ = 0 and θ = π?",
+    "prompt": "What is the area of the region bounded by the polar curve r = 4 between θ = 0 and θ = π/6?",
     "choices": [
       {
         "id": "A",
-        "text": "25π",
-        "rationale": "The polar area formula has a factor of 1/2."
-      },
-      {
-        "id": "B",
-        "text": "25π/2",
+        "text": "4π/3",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "5π/2",
+        "id": "B",
+        "text": "π/3",
         "rationale": "Square the radius."
       },
       {
-        "id": "D",
-        "text": "5π",
+        "id": "C",
+        "text": "2π/3",
         "rationale": "That is the arc length; area uses r²."
+      },
+      {
+        "id": "D",
+        "text": "8π/3",
+        "rationale": "The polar area formula has a factor of 1/2."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Area = (1/2)∫r² dθ = (1/2)(25)(π) = 25π/2.",
+    "correct_choice": "A",
+    "explanation": "Area = (1/2)∫r² dθ = (1/2)(16)(π/6) = 4π/3.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
       "family:pp_polar_area"
     ],
-    "answer_verification": "25π/2"
+    "answer_verification": "4π/3"
   },
   {
     "question_id": "apcalcbc-calc-polar-calculus-easy-q11",
@@ -454,37 +454,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "polar_coordinates",
-    "prompt": "What are the rectangular coordinates of the point with polar coordinates (r, θ) = (4, 0)?",
+    "prompt": "What are the rectangular coordinates of the point with polar coordinates (r, θ) = (2, π/2)?",
     "choices": [
       {
         "id": "A",
-        "text": "(−4, 0)",
+        "text": "(2, 0)",
         "rationale": "Use x = r cos θ and y = r sin θ."
       },
       {
         "id": "B",
-        "text": "(4, 0)",
-        "rationale": "Correct."
+        "text": "(−2, 0)",
+        "rationale": "Use x = r cos θ and y = r sin θ."
       },
       {
         "id": "C",
-        "text": "(0, 4)",
+        "text": "(0, −2)",
         "rationale": "Use x = r cos θ and y = r sin θ."
       },
       {
         "id": "D",
-        "text": "(0, −4)",
-        "rationale": "Use x = r cos θ and y = r sin θ."
+        "text": "(0, 2)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x = 4cos(0) = 4 and y = 4sin(0) = 0.",
+    "correct_choice": "D",
+    "explanation": "x = 2cos(π/2) = 0 and y = 2sin(π/2) = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
       "family:pp_convert"
     ],
-    "answer_verification": "(4, 0)"
+    "answer_verification": "(0, 2)"
   },
   {
     "question_id": "apcalcbc-calc-polar-calculus-easy-q12",
@@ -507,13 +507,13 @@
       },
       {
         "id": "B",
-        "text": "∫ √(t⁸ + 16t²) dt from 0 to 3",
-        "rationale": "Use the derivatives of x and y, not x and y themselves."
+        "text": "∫ √(1 + (4t³)²) dt from 0 to 3",
+        "rationale": "Include (dy/dt)², which is not 1 here."
       },
       {
         "id": "C",
-        "text": "∫ √(1 + (4t³)²) dt from 0 to 3",
-        "rationale": "Include (dy/dt)², which is not 1 here."
+        "text": "∫ √(t⁸ + 16t²) dt from 0 to 3",
+        "rationale": "Use the derivatives of x and y, not x and y themselves."
       },
       {
         "id": "D",

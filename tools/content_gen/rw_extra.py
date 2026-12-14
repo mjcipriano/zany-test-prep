@@ -1473,9 +1473,35 @@ _PA_COLL = [("The jury", "verdict"), ("The committee", "recommendation"), ("The 
             ("The choir", "repertoire")]
 
 
+_PA_PLURAL = [("The jurors", "verdict"), ("The trustees", "decision"), ("The players", "lineup"),
+              ("The musicians", "program"), ("The editors", "policy"), ("The judges", "ruling"),
+              ("The directors", "budget"), ("The senators", "proposal")]
+
+
+def _pa_plural_group(rng, difficulty):
+    """The contrast case: a plural subject takes 'their', so the answer to a
+    question about a group is not always the singular pronoun."""
+    ante, thing = rng.choice(_PA_PLURAL)
+    pred = rng.choice([f"announced ___ {thing} at noon", f"revised ___ {thing} twice", f"defended ___ {thing}"])
+    text = f"{ante} {pred}." if difficulty == "easy" else \
+        f"{ante}, {rng.choice(['after a long debate', 'meeting for the third time', 'to no one\'s surprise'])}, {pred}."
+    noun = ante.split()[1]
+    return build(rng, fill(text, conv_stem(rng)),
+                 ("their", f"Correct. '{noun}' is plural, so the possessive pronoun is 'their'."),
+                 [("its", f"'its' is singular, but '{noun}' names several people."),
+                  ("they're", "'they're' means 'they are' and is not possessive."),
+                  ("there", "'there' is not a possessive pronoun.")],
+                 subskill="pronoun_antecedent",
+                 explanation=(f"A plural noun such as '{noun}' takes a plural pronoun; a collective noun such as "
+                              "'jury' or 'board', acting as one body, takes a singular one."),
+                 tags=["conventions", "pronoun-antecedent", "collective"])
+
+
 @family(fill_in=True)
 def pa_collective(rng, difficulty):
     """A collective noun acting as a unit takes 'it'/'its', even with 'members' nearby."""
+    if rng.random() < 0.35:
+        return _pa_plural_group(rng, difficulty)
     ante, thing = rng.choice(_PA_COLL)
     noun = ante.split()[1]
     kind = rng.choice(["poss", "subj"])
@@ -1522,9 +1548,33 @@ _PA_INDEF = [("Neither of the companies", "released ___ annual report"), ("Each 
              ("One of the bakeries", "doubled ___ staff"), ("Every one of the lighthouses", "still has ___ original lens")]
 
 
+_PA_INDEF_PLURAL = [("Both of the companies", "released ___ annual reports"),
+                    ("Several of the branches", "updated ___ hours"), ("Many of the ferries", "changed ___ schedules"),
+                    ("A few of the clinics", "posted ___ addresses at the gate"),
+                    ("Both of the bridges", "have had ___ decks replaced"),
+                    ("Several of the orchards", "sell ___ harvests at the market"),
+                    ("Many of the museums", "reopened ___ east wings"), ("Both of the choirs", "have chosen ___ programs")]
+
+
 @family(fill_in=True)
 def pa_indefinite(rng, difficulty):
     """Indefinite pronouns (each, neither, one of) are singular antecedents."""
+    if rng.random() < 0.35:
+        # the contrast case, so that "its" is not right every time: both, several, many, a few are plural
+        ante, pred = rng.choice(_PA_INDEF_PLURAL)
+        head = "A few" if ante.startswith("A few") else ante.split()[0]
+        text = f"{ante} {pred}."
+        if difficulty != "easy":
+            text = rng.choice(["According to the newsletter, ", "As of this month, ", "To the surprise of many, "]) + low(text)
+        return build(rng, fill(text, conv_stem(rng)),
+                     ("their", f"Correct. '{head}' is plural, so the pronoun is 'their'."),
+                     [("its", f"'its' is singular, but '{head.lower()}' refers to more than one."),
+                      ("they're", "'they're' means 'they are' and cannot show possession."),
+                      ("it's", "'it's' means 'it is' and cannot show possession.")],
+                     subskill="pronoun_antecedent",
+                     explanation=("'Each', 'neither' and 'one' are singular; 'both', 'several', 'many' and 'a few' "
+                                  "are plural, whatever noun follows 'of'."),
+                     tags=["conventions", "pronoun-antecedent", "indefinite"])
     ante, pred = rng.choice(_PA_INDEF)
     head = ante.split()[0]
     plural_noun = ante.split()[-1]

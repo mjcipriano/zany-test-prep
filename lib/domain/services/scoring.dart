@@ -89,6 +89,10 @@ class ExamScoring {
   /// Highest section score reachable on the easier route.
   static const satEasierCap = 640;
 
+  /// The PSAT/NMSQT reports on the SAT's scale shifted down by this much
+  /// (160–760 per section instead of 200–800).
+  static const psatOffset = 40;
+
   /// ACT section, 1–36: about half right ≈ 18, 80% ≈ 26.
   static const actCurve = <(double, int)>[
     (0.00, 1),
@@ -138,13 +142,18 @@ class ExamScoring {
     final acc = total <= 0 ? 0.0 : (correct / total).clamp(0.0, 1.0);
     switch (spec.scale) {
       case ScoreScale.sat1600:
+      case ScoreScale.psat1520:
         final curve = switch (route) {
           SectionRoute.linear => satLinearCurve,
           SectionRoute.easier => satEasierCurve,
           SectionRoute.harder => satHarderCurve,
         };
         // Reported to the nearest 10, like the real scale.
-        return (interpolate(curve, acc) / 10).round() * 10;
+        final sat = (interpolate(curve, acc) / 10).round() * 10;
+        // The PSAT shares the SAT's scale, 40 points lower at both ends.
+        return spec.scale == ScoreScale.psat1520
+            ? (sat - psatOffset).clamp(sectionMin, sectionMax)
+            : sat;
       case ScoreScale.act36:
         return interpolate(actCurve, acc).round().clamp(1, 36);
       case ScoreScale.ap5:
@@ -166,14 +175,19 @@ class ExamScoring {
 
   /// The best section score reachable on [route] (the easier SAT route is
   /// capped; everything else can reach [sectionMax]).
-  int sectionCeiling(SectionRoute route) =>
-      spec.scale == ScoreScale.sat1600 && route == SectionRoute.easier
-      ? satEasierCap
-      : sectionMax;
+  int sectionCeiling(SectionRoute route) {
+    if (route != SectionRoute.easier) return sectionMax;
+    return switch (spec.scale) {
+      ScoreScale.sat1600 => satEasierCap,
+      ScoreScale.psat1520 => satEasierCap - psatOffset,
+      _ => sectionMax,
+    };
+  }
 
   /// The lowest/highest possible section score on this scale.
   int get sectionMin => switch (spec.scale) {
     ScoreScale.sat1600 => 200,
+    ScoreScale.psat1520 => 200 - psatOffset,
     ScoreScale.act36 => 1,
     ScoreScale.ap5 => 1,
     ScoreScale.percent => 0,
@@ -181,6 +195,7 @@ class ExamScoring {
 
   int get sectionMax => switch (spec.scale) {
     ScoreScale.sat1600 => 800,
+    ScoreScale.psat1520 => 800 - psatOffset,
     ScoreScale.act36 => 36,
     ScoreScale.ap5 => 5,
     ScoreScale.percent => 100,
@@ -200,6 +215,7 @@ class ExamScoring {
     final values = [for (final d in use) sectionScores[d] ?? sectionMin];
     switch (spec.scale) {
       case ScoreScale.sat1600:
+      case ScoreScale.psat1520:
         return values.fold(0, (s, v) => s + v);
       case ScoreScale.act36:
       case ScoreScale.ap5:
@@ -213,6 +229,7 @@ class ExamScoring {
     final n = compositeDomains(domains).length;
     switch (spec.scale) {
       case ScoreScale.sat1600:
+      case ScoreScale.psat1520:
         return sectionMax * (n == 0 ? 1 : n);
       case ScoreScale.act36:
       case ScoreScale.ap5:
@@ -223,7 +240,8 @@ class ExamScoring {
 
   /// Short caption under the headline number ("Out of 1600", "1–36 composite").
   String compositeCaption(List<String> domains) => switch (spec.scale) {
-    ScoreScale.sat1600 => 'Out of ${compositeMax(domains)}',
+    ScoreScale.sat1600 ||
+    ScoreScale.psat1520 => 'Out of ${compositeMax(domains)}',
     ScoreScale.act36 => 'On the 1–36 composite scale',
     ScoreScale.ap5 => 'On the AP 1–5 scale, from multiple choice only',
     ScoreScale.percent => 'Average accuracy across sections',

@@ -10,39 +10,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "If f(x) = (5x + 6) / (x − 2), which is f⁻¹(x)?",
+    "subskill": "composition",
+    "prompt": "If f(x) = x² + 2 and g(x) = 4x − 1, which expression is f(g(x))?",
     "choices": [
       {
         "id": "A",
-        "text": "(2x + 6) / (x + 5)",
-        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
+        "text": "4x² + 7",
+        "rationale": "That is g(f(x))."
       },
       {
         "id": "B",
-        "text": "(−2x + 6) / (x − 5)",
-        "rationale": "Check the sign when collecting the x terms."
+        "text": "4x² − x + 2",
+        "rationale": "Square the whole expression for g."
       },
       {
         "id": "C",
-        "text": "(x − 2) / (5x + 6)",
-        "rationale": "That is the reciprocal, not the inverse."
+        "text": "16x² − 8x + 3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(2x + 6) / (x − 5)",
-        "rationale": "Correct."
+        "text": "16x² + 3",
+        "rationale": "Squaring a binomial produces a middle term."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "From y(x − 2) = 5x + 6: x(y − 5) = 6 − (−2)y, so x = (2y + 6)/(y − 5).",
+    "correct_choice": "C",
+    "explanation": "f(g(x)) = (4x − 1)² + 2 = 16x² − 8x + 3.",
     "estimated_time_seconds": 80,
     "tags": [
-      "inverse",
-      "rational",
-      "family:fc_inverse"
+      "composition",
+      "family:fc_compose"
     ],
-    "answer_verification": "(2x + 6) / (x − 5)"
+    "answer_verification": "16x² − 8x + 3"
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0002",
@@ -55,39 +54,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "If f(x) = (2x + 4) / (x + 1), which is f⁻¹(x)?",
+    "subskill": "composition",
+    "prompt": "If f(x) = x² + 4 and g(x) = 2x + 4, which expression is f(g(x))?",
     "choices": [
       {
         "id": "A",
-        "text": "(−x + 4) / (x − 2)",
-        "rationale": "Correct."
+        "text": "4x² + 20",
+        "rationale": "Squaring a binomial produces a middle term."
       },
       {
         "id": "B",
-        "text": "(x + 1) / (2x + 4)",
-        "rationale": "That is the reciprocal, not the inverse."
+        "text": "2x² + 12",
+        "rationale": "That is g(f(x))."
       },
       {
         "id": "C",
-        "text": "(−x + 4) / (x + 2)",
-        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
+        "text": "4x² + 16x + 20",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(x + 4) / (x − 2)",
-        "rationale": "Check the sign when collecting the x terms."
+        "text": "2x² + 4x + 4",
+        "rationale": "Square the whole expression for g."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "From y(x + 1) = 2x + 4: x(y − 2) = 4 − (1)y, so x = (−y + 4)/(y − 2).",
+    "correct_choice": "C",
+    "explanation": "f(g(x)) = (2x + 4)² + 4 = 4x² + 16x + 20.",
     "estimated_time_seconds": 80,
     "tags": [
-      "inverse",
-      "rational",
-      "family:fc_inverse"
+      "composition",
+      "family:fc_compose"
     ],
-    "answer_verification": "(−x + 4) / (x − 2)"
+    "answer_verification": "4x² + 16x + 20"
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0003",
@@ -100,38 +98,63 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "composition",
-    "prompt": "If f(x) = x² + 3 and g(x) = 4x − 2, which expression is f(g(x))?",
+    "subskill": "inverses",
+    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
     "choices": [
       {
         "id": "A",
-        "text": "16x² + 7",
-        "rationale": "Squaring a binomial produces a middle term."
+        "text": "Yes, because each input has exactly one output.",
+        "rationale": "That makes f a function; invertibility needs distinct outputs."
       },
       {
         "id": "B",
-        "text": "16x² − 16x + 7",
-        "rationale": "Correct."
+        "text": "No, because two different inputs have the same output.",
+        "rationale": "Check whether any output repeats."
       },
       {
         "id": "C",
-        "text": "4x² − 2x + 3",
-        "rationale": "Square the whole expression for g."
+        "text": "Yes, because each output comes from exactly one input.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4x² + 10",
-        "rationale": "That is g(f(x))."
+        "text": "No, because the outputs are not in increasing order.",
+        "rationale": "A function need not be increasing to be invertible."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f(g(x)) = (4x − 2)² + 3 = 16x² − 16x + 7.",
+    "correct_choice": "C",
+    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
     "estimated_time_seconds": 80,
     "tags": [
-      "composition",
-      "family:fc_compose"
+      "inverse",
+      "one-to-one",
+      "family:fc_inverse_table"
     ],
-    "answer_verification": "16x² − 16x + 7"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "−4",
+          "−3",
+          "1",
+          "2",
+          "7"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "−1",
+            "1",
+            "5",
+            "11",
+            "10"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Yes, because each output comes from exactly one input."
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0004",
@@ -145,37 +168,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "composition",
-    "prompt": "If f(x) = x² − 3 and g(x) = 2x + 1, which expression is f(g(x))?",
+    "prompt": "If f(x) = x² − 3 and g(x) = 4x + 1, which expression is f(g(x))?",
     "choices": [
       {
         "id": "A",
-        "text": "2x² − 5",
-        "rationale": "That is g(f(x))."
-      },
-      {
-        "id": "B",
-        "text": "4x² + 4x − 2",
+        "text": "16x² + 8x − 2",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "16x² − 2",
+        "rationale": "Squaring a binomial produces a middle term."
+      },
+      {
         "id": "C",
-        "text": "2x² + x − 3",
-        "rationale": "Square the whole expression for g."
+        "text": "4x² − 11",
+        "rationale": "That is g(f(x))."
       },
       {
         "id": "D",
-        "text": "4x² − 2",
-        "rationale": "Squaring a binomial produces a middle term."
+        "text": "4x² + x − 3",
+        "rationale": "Square the whole expression for g."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f(g(x)) = (2x + 1)² − 3 = 4x² + 4x − 2.",
+    "correct_choice": "A",
+    "explanation": "f(g(x)) = (4x + 1)² − 3 = 16x² + 8x − 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "composition",
       "family:fc_compose"
     ],
-    "answer_verification": "4x² + 4x − 2"
+    "answer_verification": "16x² + 8x − 2"
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0005",
@@ -188,38 +211,63 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "composition",
-    "prompt": "If f(x) = x² + 1 and g(x) = 4x − 3, which expression is f(g(x))?",
+    "subskill": "inverses",
+    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
     "choices": [
       {
         "id": "A",
-        "text": "4x² − 3x + 1",
-        "rationale": "Square the whole expression for g."
-      },
-      {
-        "id": "B",
-        "text": "16x² − 24x + 10",
+        "text": "Yes, because each output comes from exactly one input.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "No, because two different inputs have the same output.",
+        "rationale": "Check whether any output repeats."
+      },
+      {
         "id": "C",
-        "text": "4x² + 1",
-        "rationale": "That is g(f(x))."
+        "text": "Yes, because each input has exactly one output.",
+        "rationale": "That makes f a function; invertibility needs distinct outputs."
       },
       {
         "id": "D",
-        "text": "16x² + 10",
-        "rationale": "Squaring a binomial produces a middle term."
+        "text": "No, because the outputs are not in increasing order.",
+        "rationale": "A function need not be increasing to be invertible."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f(g(x)) = (4x − 3)² + 1 = 16x² − 24x + 10.",
+    "correct_choice": "A",
+    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
     "estimated_time_seconds": 80,
     "tags": [
-      "composition",
-      "family:fc_compose"
+      "inverse",
+      "one-to-one",
+      "family:fc_inverse_table"
     ],
-    "answer_verification": "16x² − 24x + 10"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "2",
+          "3",
+          "7",
+          "8"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "−4",
+            "8",
+            "6",
+            "11",
+            "1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Yes, because each output comes from exactly one input."
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0006",
@@ -232,39 +280,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "If f(x) = (5x + 3) / (x + 2), which is f⁻¹(x)?",
+    "subskill": "composition",
+    "prompt": "If f(x) = x² − 2 and g(x) = 2x − 3, which expression is f(g(x))?",
     "choices": [
       {
         "id": "A",
-        "text": "(−2x + 3) / (x − 5)",
+        "text": "4x² − 12x + 7",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "(x + 2) / (5x + 3)",
-        "rationale": "That is the reciprocal, not the inverse."
+        "text": "4x² + 7",
+        "rationale": "Squaring a binomial produces a middle term."
       },
       {
         "id": "C",
-        "text": "(−2x + 3) / (x + 5)",
-        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
+        "text": "2x² − 7",
+        "rationale": "That is g(f(x))."
       },
       {
         "id": "D",
-        "text": "(2x + 3) / (x − 5)",
-        "rationale": "Check the sign when collecting the x terms."
+        "text": "2x² − 3x − 2",
+        "rationale": "Square the whole expression for g."
       }
     ],
     "correct_choice": "A",
-    "explanation": "From y(x + 2) = 5x + 3: x(y − 5) = 3 − (2)y, so x = (−2y + 3)/(y − 5).",
+    "explanation": "f(g(x)) = (2x − 3)² − 2 = 4x² − 12x + 7.",
     "estimated_time_seconds": 80,
     "tags": [
-      "inverse",
-      "rational",
-      "family:fc_inverse"
+      "composition",
+      "family:fc_compose"
     ],
-    "answer_verification": "(−2x + 3) / (x − 5)"
+    "answer_verification": "4x² − 12x + 7"
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0007",
@@ -278,12 +325,57 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "inverses",
+    "prompt": "If f(x) = (4x + 4) / (x − 3), which is f⁻¹(x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(3x + 4) / (x + 4)",
+        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
+      },
+      {
+        "id": "B",
+        "text": "(x − 3) / (4x + 4)",
+        "rationale": "That is the reciprocal, not the inverse."
+      },
+      {
+        "id": "C",
+        "text": "(3x + 4) / (x − 4)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "(−3x + 4) / (x − 4)",
+        "rationale": "Check the sign when collecting the x terms."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "From y(x − 3) = 4x + 4: x(y − 4) = 4 − (−3)y, so x = (3y + 4)/(y − 4).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inverse",
+      "rational",
+      "family:fc_inverse"
+    ],
+    "answer_verification": "(3x + 4) / (x − 4)"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0008",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverses",
     "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
     "choices": [
       {
         "id": "A",
         "text": "No, because two different inputs have the same output.",
-        "rationale": "Correct."
+        "rationale": "Check whether any output repeats."
       },
       {
         "id": "B",
@@ -292,16 +384,16 @@
       },
       {
         "id": "C",
-        "text": "Yes, because each input has exactly one output.",
-        "rationale": "That makes f a function; invertibility needs distinct outputs."
+        "text": "Yes, because each output comes from exactly one input.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Yes, because each output comes from exactly one input.",
-        "rationale": "Check whether any output repeats."
+        "text": "Yes, because each input has exactly one output.",
+        "rationale": "That makes f a function; invertibility needs distinct outputs."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "C",
     "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
     "estimated_time_seconds": 80,
     "tags": [
@@ -317,67 +409,23 @@
           "x",
           "−4",
           "−3",
-          "−1",
-          "3",
-          "8"
+          "0",
+          "4",
+          "6"
         ],
         "rows": [
           [
             "f(x)",
-            "1",
-            "10",
-            "8",
-            "1",
-            "−4"
+            "−4",
+            "2",
+            "−5",
+            "9",
+            "−3"
           ]
         ]
       }
     },
-    "answer_verification": "No, because two different inputs have the same output."
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0008",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "composition",
-    "prompt": "If f(x) = x² + 1 and g(x) = 2x − 3, which expression is f(g(x))?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2x² − 3x + 1",
-        "rationale": "Square the whole expression for g."
-      },
-      {
-        "id": "B",
-        "text": "2x² − 1",
-        "rationale": "That is g(f(x))."
-      },
-      {
-        "id": "C",
-        "text": "4x² − 12x + 10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "4x² + 10",
-        "rationale": "Squaring a binomial produces a middle term."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "f(g(x)) = (2x − 3)² + 1 = 4x² − 12x + 10.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "composition",
-      "family:fc_compose"
-    ],
-    "answer_verification": "4x² − 12x + 10"
+    "answer_verification": "Yes, because each output comes from exactly one input."
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0009",
@@ -390,39 +438,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "If f(x) = (5x + 3) / (x + 5), which is f⁻¹(x)?",
+    "subskill": "composition",
+    "prompt": "If f(x) = x² + 3 and g(x) = 3x + 1, which expression is f(g(x))?",
     "choices": [
       {
         "id": "A",
-        "text": "(5x + 3) / (x − 5)",
-        "rationale": "Check the sign when collecting the x terms."
+        "text": "9x² + 4",
+        "rationale": "Squaring a binomial produces a middle term."
       },
       {
         "id": "B",
-        "text": "(−5x + 3) / (x − 5)",
-        "rationale": "Correct."
+        "text": "3x² + x + 3",
+        "rationale": "Square the whole expression for g."
       },
       {
         "id": "C",
-        "text": "(−5x + 3) / (x + 5)",
-        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
+        "text": "3x² + 10",
+        "rationale": "That is g(f(x))."
       },
       {
         "id": "D",
-        "text": "(x + 5) / (5x + 3)",
-        "rationale": "That is the reciprocal, not the inverse."
+        "text": "9x² + 6x + 4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "From y(x + 5) = 5x + 3: x(y − 5) = 3 − (5)y, so x = (−5y + 3)/(y − 5).",
+    "correct_choice": "D",
+    "explanation": "f(g(x)) = (3x + 1)² + 3 = 9x² + 6x + 4.",
     "estimated_time_seconds": 80,
     "tags": [
-      "inverse",
-      "rational",
-      "family:fc_inverse"
+      "composition",
+      "family:fc_compose"
     ],
-    "answer_verification": "(−5x + 3) / (x − 5)"
+    "answer_verification": "9x² + 6x + 4"
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0010",
@@ -436,62 +483,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "inverses",
-    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
+    "prompt": "If f(x) = (6x − 7) / (x + 2), which is f⁻¹(x)?",
     "choices": [
       {
         "id": "A",
-        "text": "Yes, because each input has exactly one output.",
-        "rationale": "That makes f a function; invertibility needs distinct outputs."
+        "text": "(x + 2) / (6x − 7)",
+        "rationale": "That is the reciprocal, not the inverse."
       },
       {
         "id": "B",
-        "text": "No, because the outputs are not in increasing order.",
-        "rationale": "A function need not be increasing to be invertible."
+        "text": "(−2x − 7) / (x + 6)",
+        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
       },
       {
         "id": "C",
-        "text": "No, because two different inputs have the same output.",
+        "text": "(−2x − 7) / (x − 6)",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Yes, because each output comes from exactly one input.",
-        "rationale": "Check whether any output repeats."
+        "text": "(2x − 7) / (x − 6)",
+        "rationale": "Check the sign when collecting the x terms."
       }
     ],
     "correct_choice": "C",
-    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
+    "explanation": "From y(x + 2) = 6x − 7: x(y − 6) = −7 − (2)y, so x = (−2y − 7)/(y − 6).",
     "estimated_time_seconds": 80,
     "tags": [
       "inverse",
-      "one-to-one",
-      "family:fc_inverse_table"
+      "rational",
+      "family:fc_inverse"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "−3",
-          "5",
-          "6",
-          "7",
-          "8"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "−3",
-            "4",
-            "−3",
-            "−1",
-            "6"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "No, because two different inputs have the same output."
+    "answer_verification": "(−2x − 7) / (x − 6)"
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0011",
@@ -505,37 +528,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "composition",
-    "prompt": "If f(x) = x² − 1 and g(x) = 2x − 4, which expression is f(g(x))?",
+    "prompt": "If f(x) = x² + 4 and g(x) = 3x + 2, which expression is f(g(x))?",
     "choices": [
       {
         "id": "A",
-        "text": "4x² + 15",
-        "rationale": "Squaring a binomial produces a middle term."
+        "text": "3x² + 2x + 4",
+        "rationale": "Square the whole expression for g."
       },
       {
         "id": "B",
-        "text": "2x² − 6",
-        "rationale": "That is g(f(x))."
+        "text": "9x² + 8",
+        "rationale": "Squaring a binomial produces a middle term."
       },
       {
         "id": "C",
-        "text": "4x² − 16x + 15",
-        "rationale": "Correct."
+        "text": "3x² + 14",
+        "rationale": "That is g(f(x))."
       },
       {
         "id": "D",
-        "text": "2x² − 4x − 1",
-        "rationale": "Square the whole expression for g."
+        "text": "9x² + 12x + 8",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "f(g(x)) = (2x − 4)² − 1 = 4x² − 16x + 15.",
+    "correct_choice": "D",
+    "explanation": "f(g(x)) = (3x + 2)² + 4 = 9x² + 12x + 8.",
     "estimated_time_seconds": 80,
     "tags": [
       "composition",
       "family:fc_compose"
     ],
-    "answer_verification": "4x² − 16x + 15"
+    "answer_verification": "9x² + 12x + 8"
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0012",
@@ -548,63 +571,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
+    "subskill": "composition",
+    "prompt": "If f(x) = x² − 3 and g(x) = 4x + 3, which expression is f(g(x))?",
     "choices": [
       {
         "id": "A",
-        "text": "Yes, because each input has exactly one output.",
-        "rationale": "That makes f a function; invertibility needs distinct outputs."
+        "text": "16x² + 6",
+        "rationale": "Squaring a binomial produces a middle term."
       },
       {
         "id": "B",
-        "text": "No, because two different inputs have the same output.",
-        "rationale": "Check whether any output repeats."
+        "text": "4x² − 9",
+        "rationale": "That is g(f(x))."
       },
       {
         "id": "C",
-        "text": "Yes, because each output comes from exactly one input.",
-        "rationale": "Correct."
+        "text": "4x² + 3x − 3",
+        "rationale": "Square the whole expression for g."
       },
       {
         "id": "D",
-        "text": "No, because the outputs are not in increasing order.",
-        "rationale": "A function need not be increasing to be invertible."
+        "text": "16x² + 24x + 6",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
+    "correct_choice": "D",
+    "explanation": "f(g(x)) = (4x + 3)² − 3 = 16x² + 24x + 6.",
     "estimated_time_seconds": 80,
     "tags": [
-      "inverse",
-      "one-to-one",
-      "family:fc_inverse_table"
+      "composition",
+      "family:fc_compose"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "−4",
-          "−2",
-          "−1",
-          "2",
-          "3"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "6",
-            "−3",
-            "8",
-            "0",
-            "11"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Yes, because each output comes from exactly one input."
+    "answer_verification": "16x² + 24x + 6"
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0013",
@@ -622,521 +620,22 @@
     "choices": [
       {
         "id": "A",
-        "text": "Yes, because each output comes from exactly one input.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "No, because two different inputs have the same output.",
-        "rationale": "Check whether any output repeats."
-      },
-      {
-        "id": "C",
-        "text": "No, because the outputs are not in increasing order.",
-        "rationale": "A function need not be increasing to be invertible."
-      },
-      {
-        "id": "D",
-        "text": "Yes, because each input has exactly one output.",
-        "rationale": "That makes f a function; invertibility needs distinct outputs."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "one-to-one",
-      "family:fc_inverse_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "2",
-          "3",
-          "5",
-          "7",
-          "8"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "3",
-            "7",
-            "10",
-            "2",
-            "−3"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Yes, because each output comes from exactly one input."
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0014",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
-    "choices": [
-      {
-        "id": "A",
         "text": "Yes, because each input has exactly one output.",
         "rationale": "That makes f a function; invertibility needs distinct outputs."
       },
       {
         "id": "B",
-        "text": "No, because two different inputs have the same output.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Yes, because each output comes from exactly one input.",
-        "rationale": "Check whether any output repeats."
-      },
-      {
-        "id": "D",
-        "text": "No, because the outputs are not in increasing order.",
-        "rationale": "A function need not be increasing to be invertible."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "one-to-one",
-      "family:fc_inverse_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "−1",
-          "1",
-          "2",
-          "5",
-          "6"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "3",
-            "−3",
-            "6",
-            "0",
-            "6"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "No, because two different inputs have the same output."
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0015",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "composition",
-    "prompt": "If f(x) = x² + 3 and g(x) = 2x + 2, which expression is f(g(x))?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2x² + 2x + 3",
-        "rationale": "Square the whole expression for g."
-      },
-      {
-        "id": "B",
-        "text": "4x² + 7",
-        "rationale": "Squaring a binomial produces a middle term."
-      },
-      {
-        "id": "C",
-        "text": "4x² + 8x + 7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "2x² + 8",
-        "rationale": "That is g(f(x))."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "f(g(x)) = (2x + 2)² + 3 = 4x² + 8x + 7.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "composition",
-      "family:fc_compose"
-    ],
-    "answer_verification": "4x² + 8x + 7"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0016",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "If f(x) = (2x + 2) / (x + 1), which is f⁻¹(x)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(x + 1) / (2x + 2)",
-        "rationale": "That is the reciprocal, not the inverse."
-      },
-      {
-        "id": "B",
-        "text": "(−x + 2) / (x − 2)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "(x + 2) / (x − 2)",
-        "rationale": "Check the sign when collecting the x terms."
-      },
-      {
-        "id": "D",
-        "text": "(−x + 2) / (x + 2)",
-        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "From y(x + 1) = 2x + 2: x(y − 2) = 2 − (1)y, so x = (−y + 2)/(y − 2).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "rational",
-      "family:fc_inverse"
-    ],
-    "answer_verification": "(−x + 2) / (x − 2)"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0017",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "If f(x) = (4x − 1) / (x − 5), which is f⁻¹(x)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−5x − 1) / (x − 4)",
-        "rationale": "Check the sign when collecting the x terms."
-      },
-      {
-        "id": "B",
-        "text": "(x − 5) / (4x − 1)",
-        "rationale": "That is the reciprocal, not the inverse."
-      },
-      {
-        "id": "C",
-        "text": "(5x − 1) / (x + 4)",
-        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
-      },
-      {
-        "id": "D",
-        "text": "(5x − 1) / (x − 4)",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "From y(x − 5) = 4x − 1: x(y − 4) = −1 − (−5)y, so x = (5y − 1)/(y − 4).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "rational",
-      "family:fc_inverse"
-    ],
-    "answer_verification": "(5x − 1) / (x − 4)"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0018",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "No, because two different inputs have the same output.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Yes, because each output comes from exactly one input.",
-        "rationale": "Check whether any output repeats."
-      },
-      {
-        "id": "C",
         "text": "No, because the outputs are not in increasing order.",
         "rationale": "A function need not be increasing to be invertible."
       },
       {
-        "id": "D",
-        "text": "Yes, because each input has exactly one output.",
-        "rationale": "That makes f a function; invertibility needs distinct outputs."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "one-to-one",
-      "family:fc_inverse_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "−2",
-          "−1",
-          "0",
-          "1",
-          "6"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "0",
-            "8",
-            "3",
-            "0",
-            "4"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "No, because two different inputs have the same output."
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0019",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "If f(x) = (4x + 1) / (x − 1), which is f⁻¹(x)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−x + 1) / (x − 4)",
-        "rationale": "Check the sign when collecting the x terms."
-      },
-      {
-        "id": "B",
-        "text": "(x + 1) / (x + 4)",
-        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
-      },
-      {
         "id": "C",
-        "text": "(x + 1) / (x − 4)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "(x − 1) / (4x + 1)",
-        "rationale": "That is the reciprocal, not the inverse."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "From y(x − 1) = 4x + 1: x(y − 4) = 1 − (−1)y, so x = (y + 1)/(y − 4).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "rational",
-      "family:fc_inverse"
-    ],
-    "answer_verification": "(x + 1) / (x − 4)"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0020",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "composition",
-    "prompt": "If f(x) = x² − 2 and g(x) = 3x + 1, which expression is f(g(x))?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9x² + 6x − 1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "3x² + x − 2",
-        "rationale": "Square the whole expression for g."
-      },
-      {
-        "id": "C",
-        "text": "9x² − 1",
-        "rationale": "Squaring a binomial produces a middle term."
-      },
-      {
-        "id": "D",
-        "text": "3x² − 5",
-        "rationale": "That is g(f(x))."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f(g(x)) = (3x + 1)² − 2 = 9x² + 6x − 1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "composition",
-      "family:fc_compose"
-    ],
-    "answer_verification": "9x² + 6x − 1"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0021",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Yes, because each output comes from exactly one input.",
-        "rationale": "Check whether any output repeats."
-      },
-      {
-        "id": "B",
         "text": "No, because two different inputs have the same output.",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "Yes, because each input has exactly one output.",
-        "rationale": "That makes f a function; invertibility needs distinct outputs."
-      },
-      {
         "id": "D",
-        "text": "No, because the outputs are not in increasing order.",
-        "rationale": "A function need not be increasing to be invertible."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "one-to-one",
-      "family:fc_inverse_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "−2",
-          "−1",
-          "2",
-          "3",
-          "8"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "−1",
-            "2",
-            "−1",
-            "8",
-            "11"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "No, because two different inputs have the same output."
-  },
-  {
-    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0022",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "function_composition_inverses",
-    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "No, because the outputs are not in increasing order.",
-        "rationale": "A function need not be increasing to be invertible."
-      },
-      {
-        "id": "B",
-        "text": "Yes, because each input has exactly one output.",
-        "rationale": "That makes f a function; invertibility needs distinct outputs."
-      },
-      {
-        "id": "C",
         "text": "Yes, because each output comes from exactly one input.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "No, because two different inputs have the same output.",
         "rationale": "Check whether any output repeats."
       }
     ],
@@ -1155,24 +654,448 @@
         "headers": [
           "x",
           "−4",
-          "−2",
-          "1",
-          "5",
-          "8"
+          "−3",
+          "3",
+          "4",
+          "6"
         ],
         "rows": [
           [
             "f(x)",
-            "8",
-            "10",
-            "−4",
-            "1",
-            "11"
+            "−5",
+            "2",
+            "0",
+            "−2",
+            "2"
           ]
         ]
       }
     },
-    "answer_verification": "Yes, because each output comes from exactly one input."
+    "answer_verification": "No, because two different inputs have the same output."
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0014",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverses",
+    "prompt": "The table gives all the values of a function f on its domain. Is f invertible?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "No, because the outputs are not in increasing order.",
+        "rationale": "A function need not be increasing to be invertible."
+      },
+      {
+        "id": "B",
+        "text": "No, because two different inputs have the same output.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Yes, because each input has exactly one output.",
+        "rationale": "That makes f a function; invertibility needs distinct outputs."
+      },
+      {
+        "id": "D",
+        "text": "Yes, because each output comes from exactly one input.",
+        "rationale": "Check whether any output repeats."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "A function is invertible exactly when no output is repeated (it is one-to-one).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inverse",
+      "one-to-one",
+      "family:fc_inverse_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "−2",
+          "−1",
+          "2",
+          "3",
+          "5"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "7",
+            "−3",
+            "−1",
+            "7",
+            "1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "No, because two different inputs have the same output."
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0015",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverses",
+    "prompt": "If f(x) = (5x − 1) / (x − 2), which is f⁻¹(x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−2x − 1) / (x − 5)",
+        "rationale": "Check the sign when collecting the x terms."
+      },
+      {
+        "id": "B",
+        "text": "(2x − 1) / (x − 5)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(x − 2) / (5x − 1)",
+        "rationale": "That is the reciprocal, not the inverse."
+      },
+      {
+        "id": "D",
+        "text": "(2x − 1) / (x + 5)",
+        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "From y(x − 2) = 5x − 1: x(y − 5) = −1 − (−2)y, so x = (2y − 1)/(y − 5).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inverse",
+      "rational",
+      "family:fc_inverse"
+    ],
+    "answer_verification": "(2x − 1) / (x − 5)"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0016",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverses",
+    "prompt": "If f(x) = (4x − 2) / (x + 5), which is f⁻¹(x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−5x − 2) / (x + 4)",
+        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
+      },
+      {
+        "id": "B",
+        "text": "(−5x − 2) / (x − 4)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(5x − 2) / (x − 4)",
+        "rationale": "Check the sign when collecting the x terms."
+      },
+      {
+        "id": "D",
+        "text": "(x + 5) / (4x − 2)",
+        "rationale": "That is the reciprocal, not the inverse."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "From y(x + 5) = 4x − 2: x(y − 4) = −2 − (5)y, so x = (−5y − 2)/(y − 4).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inverse",
+      "rational",
+      "family:fc_inverse"
+    ],
+    "answer_verification": "(−5x − 2) / (x − 4)"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0017",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "composition",
+    "prompt": "If f(x) = x² − 1 and g(x) = 4x + 3, which expression is f(g(x))?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "16x² + 24x + 8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "4x² − 1",
+        "rationale": "That is g(f(x))."
+      },
+      {
+        "id": "C",
+        "text": "16x² + 8",
+        "rationale": "Squaring a binomial produces a middle term."
+      },
+      {
+        "id": "D",
+        "text": "4x² + 3x − 1",
+        "rationale": "Square the whole expression for g."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "f(g(x)) = (4x + 3)² − 1 = 16x² + 24x + 8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "composition",
+      "family:fc_compose"
+    ],
+    "answer_verification": "16x² + 24x + 8"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0018",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "composition",
+    "prompt": "If f(x) = x² + 1 and g(x) = 3x + 4, which expression is f(g(x))?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3x² + 7",
+        "rationale": "That is g(f(x))."
+      },
+      {
+        "id": "B",
+        "text": "9x² + 24x + 17",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "9x² + 17",
+        "rationale": "Squaring a binomial produces a middle term."
+      },
+      {
+        "id": "D",
+        "text": "3x² + 4x + 1",
+        "rationale": "Square the whole expression for g."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "f(g(x)) = (3x + 4)² + 1 = 9x² + 24x + 17.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "composition",
+      "family:fc_compose"
+    ],
+    "answer_verification": "9x² + 24x + 17"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0019",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "composition",
+    "prompt": "If f(x) = x² − 1 and g(x) = 2x − 1, which expression is f(g(x))?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4x² − 4x",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "2x² − 3",
+        "rationale": "That is g(f(x))."
+      },
+      {
+        "id": "C",
+        "text": "2x² − x − 1",
+        "rationale": "Square the whole expression for g."
+      },
+      {
+        "id": "D",
+        "text": "4x²",
+        "rationale": "Squaring a binomial produces a middle term."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "f(g(x)) = (2x − 1)² − 1 = 4x² − 4x.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "composition",
+      "family:fc_compose"
+    ],
+    "answer_verification": "4x² − 4x"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0020",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "composition",
+    "prompt": "If f(x) = x² + 4 and g(x) = 4x − 2, which expression is f(g(x))?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "16x² − 16x + 8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "4x² + 14",
+        "rationale": "That is g(f(x))."
+      },
+      {
+        "id": "C",
+        "text": "4x² − 2x + 4",
+        "rationale": "Square the whole expression for g."
+      },
+      {
+        "id": "D",
+        "text": "16x² + 8",
+        "rationale": "Squaring a binomial produces a middle term."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "f(g(x)) = (4x − 2)² + 4 = 16x² − 16x + 8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "composition",
+      "family:fc_compose"
+    ],
+    "answer_verification": "16x² − 16x + 8"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0021",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "composition",
+    "prompt": "If f(x) = x² + 2 and g(x) = 3x − 5, which expression is f(g(x))?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9x² + 27",
+        "rationale": "Squaring a binomial produces a middle term."
+      },
+      {
+        "id": "B",
+        "text": "3x² − 5x + 2",
+        "rationale": "Square the whole expression for g."
+      },
+      {
+        "id": "C",
+        "text": "9x² − 30x + 27",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "3x² + 1",
+        "rationale": "That is g(f(x))."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "f(g(x)) = (3x − 5)² + 2 = 9x² − 30x + 27.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "composition",
+      "family:fc_compose"
+    ],
+    "answer_verification": "9x² − 30x + 27"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0022",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "function_composition_inverses",
+    "lesson_id": "apprecalc-precalc-function-composition-inverses-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverses",
+    "prompt": "If f(x) = (2x + 4) / (x − 1), which is f⁻¹(x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(x − 1) / (2x + 4)",
+        "rationale": "That is the reciprocal, not the inverse."
+      },
+      {
+        "id": "B",
+        "text": "(−x + 4) / (x − 2)",
+        "rationale": "Check the sign when collecting the x terms."
+      },
+      {
+        "id": "C",
+        "text": "(x + 4) / (x − 2)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "(x + 4) / (x + 2)",
+        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "From y(x − 1) = 2x + 4: x(y − 2) = 4 − (−1)y, so x = (y + 4)/(y − 2).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inverse",
+      "rational",
+      "family:fc_inverse"
+    ],
+    "answer_verification": "(x + 4) / (x − 2)"
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0023",
@@ -1185,39 +1108,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverses",
-    "prompt": "If f(x) = (6x + 1) / (x − 2), which is f⁻¹(x)?",
+    "subskill": "composition",
+    "prompt": "If f(x) = x² + 1 and g(x) = 2x + 1, which expression is f(g(x))?",
     "choices": [
       {
         "id": "A",
-        "text": "(2x + 1) / (x − 6)",
-        "rationale": "Correct."
+        "text": "2x² + 3",
+        "rationale": "That is g(f(x))."
       },
       {
         "id": "B",
-        "text": "(2x + 1) / (x + 6)",
-        "rationale": "Solving y(x + c) = ax + b gives x(y − a) on one side."
+        "text": "4x² + 4x + 2",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "(x − 2) / (6x + 1)",
-        "rationale": "That is the reciprocal, not the inverse."
+        "text": "4x² + 2",
+        "rationale": "Squaring a binomial produces a middle term."
       },
       {
         "id": "D",
-        "text": "(−2x + 1) / (x − 6)",
-        "rationale": "Check the sign when collecting the x terms."
+        "text": "2x² + x + 1",
+        "rationale": "Square the whole expression for g."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "From y(x − 2) = 6x + 1: x(y − 6) = 1 − (−2)y, so x = (2y + 1)/(y − 6).",
+    "correct_choice": "B",
+    "explanation": "f(g(x)) = (2x + 1)² + 1 = 4x² + 4x + 2.",
     "estimated_time_seconds": 80,
     "tags": [
-      "inverse",
-      "rational",
-      "family:fc_inverse"
+      "composition",
+      "family:fc_compose"
     ],
-    "answer_verification": "(2x + 1) / (x − 6)"
+    "answer_verification": "4x² + 4x + 2"
   },
   {
     "question_id": "apprecalc-precalc-function-composition-inverses-hard-b0024",
@@ -1231,36 +1153,36 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "composition",
-    "prompt": "If f(x) = x² − 2 and g(x) = 4x − 2, which expression is f(g(x))?",
+    "prompt": "If f(x) = x² + 4 and g(x) = 2x − 5, which expression is f(g(x))?",
     "choices": [
       {
         "id": "A",
-        "text": "4x² − 2x − 2",
+        "text": "2x² − 5x + 4",
         "rationale": "Square the whole expression for g."
       },
       {
         "id": "B",
-        "text": "4x² − 10",
-        "rationale": "That is g(f(x))."
+        "text": "4x² − 20x + 29",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "16x² + 2",
+        "text": "4x² + 29",
         "rationale": "Squaring a binomial produces a middle term."
       },
       {
         "id": "D",
-        "text": "16x² − 16x + 2",
-        "rationale": "Correct."
+        "text": "2x² + 3",
+        "rationale": "That is g(f(x))."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "f(g(x)) = (4x − 2)² − 2 = 16x² − 16x + 2.",
+    "correct_choice": "B",
+    "explanation": "f(g(x)) = (2x − 5)² + 4 = 4x² − 20x + 29.",
     "estimated_time_seconds": 80,
     "tags": [
       "composition",
       "family:fc_compose"
     ],
-    "answer_verification": "16x² − 16x + 2"
+    "answer_verification": "4x² − 20x + 29"
   }
 ]

@@ -88,6 +88,21 @@ or add a `SkillSpec` to the exam's plan (each skill is an independent easy→med
 track), then regenerate. New families need a unit test in `tools/tests/` — the harness
 (`tools/tests/helpers.py`) validates every family against the schema on every tier.
 
+### Checking quality
+
+`python tools/audit/quality_report.py` reads the built bundles and prints, per exam, the
+share of right answers in each position, how often the right answer is the longest or
+shortest choice, and how much of each tier uses question forms the other tiers do not.
+`--detail` breaks this down by skill; `--tells` lists skills where length, numeric rank
+(right answer smallest/largest) or a catch-all choice would help a guesser.
+`tools/tests/test_quality.py` holds the thresholds. Rules that follow from it:
+
+- A family listed at more than one tier must change with `difficulty`, or be listed once.
+- In a concept table, list every pair of concepts that one situation could illustrate in
+  the module's `OVERLAPS`; they will never be offered against each other.
+- Do not add an always-wrong catch-all choice ("Cannot be determined"), and do not let
+  the right answer be the one tidy, short choice among long ones.
+
 ### Practice bank
 
 Beyond the curated lessons, the generator also emits a large **practice bank**
@@ -111,7 +126,7 @@ schema conformance). See `content/validators/README.md`.
 ## Adding a new exam (AP, PSAT, …)
 
 The model is exam-agnostic and the app already switches between the SAT, the ACT and
-six AP courses. **AP courses** are declared in `tools/content_gen/ap_exams.py`: add a
+twelve AP courses. **AP courses** are declared in `tools/content_gen/ap_exams.py`: add a
 `Course` (units → topic-level skills in teaching order, the multiple-choice section's
 layout, seed; give every skill at least three families and an id no other exam uses), write its
 question families (`fn(rng, difficulty) -> body`; `ap_core.py` has helpers for numeric
@@ -119,7 +134,14 @@ and text choices, tables, passages and hand-written `Item` pools) in a module th
 `generate_content.load_families` lists, add a teaching card per skill to
 `teaching_ap.py`, then run `python tools/scaffold_exams.py` (writes `exam.yaml` and
 `skills.yaml`), generate, validate and bundle. Set `stems=True` when families draw from
-data tables, so the same question cannot return with different wrong options. To add
+data tables, so the same question cannot return with different wrong options. A
+course that is mostly vocabulary and applications can be written as **concept tables**
+instead: one `concept_gen.topic(skill, title, intro, block, ...)` per topic, where each
+line of `block` is `term | definition | situation | second situation | group` (at
+least ten lines; no clue may contain its own term). The topic's four question families
+and its teaching card are built from the table; list the module in
+`ap_exams2.CONCEPT_COURSES`, `generate_content.load_families` and the import at the top
+of `teaching_ap2.py`. To add
 any other exam by hand:
 
 1. Create `content/exams/<id>/` with `exam.yaml` (id, names, `tagline`, `domains`,

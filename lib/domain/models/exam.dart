@@ -98,12 +98,31 @@ class ExamInfo {
     required this.name,
     required this.displayName,
     this.tagline = '',
+    this.group = '',
   });
 
   final String id;
   final String name;
   final String displayName;
   final String tagline;
+
+  /// The picker heading this exam is listed under ("AP Math & Science");
+  /// empty when the exam list has no groups.
+  final String group;
+
+  /// [exams] split into runs that share a [group], in list order, for a
+  /// picker that prints a heading above each run.
+  static List<(String, List<ExamInfo>)> grouped(List<ExamInfo> exams) {
+    final out = <(String, List<ExamInfo>)>[];
+    for (final exam in exams) {
+      if (out.isNotEmpty && out.last.$1 == exam.group) {
+        out.last.$2.add(exam);
+      } else {
+        out.add((exam.group, [exam]));
+      }
+    }
+    return out;
+  }
 
   /// Accepts either the legacy bare id ("sat") or a descriptor object.
   factory ExamInfo.fromJson(Object? json) {
@@ -116,6 +135,7 @@ class ExamInfo {
         name: name,
         displayName: (m['display_name'] ?? name).toString(),
         tagline: (m['tagline'] ?? '').toString(),
+        group: (m['group'] ?? '').toString(),
       );
     }
     final id = json.toString();
@@ -282,6 +302,10 @@ enum ScoreScale {
   /// SAT: each section 200–800, total 400–1600 (sum of sections).
   sat1600,
 
+  /// PSAT/NMSQT and PSAT 10: the SAT's scale shifted down 40 points, each
+  /// section 160–760, total = sum of the sections (320–1520).
+  psat1520,
+
   /// ACT: each section 1–36, composite = rounded mean of the composite domains.
   act36,
 
@@ -295,6 +319,8 @@ enum ScoreScale {
     switch (value) {
       case 'sat_1600':
         return ScoreScale.sat1600;
+      case 'psat_1520':
+        return ScoreScale.psat1520;
       case 'act_36':
         return ScoreScale.act36;
       case 'ap_5':
@@ -331,7 +357,7 @@ class ScoringSpec {
     compositeLabel:
         json['composite_label'] as String? ??
         switch (ScoreScale.parse(json['type']?.toString())) {
-          ScoreScale.sat1600 => 'Estimated total score',
+          ScoreScale.sat1600 || ScoreScale.psat1520 => 'Estimated total score',
           ScoreScale.act36 => 'Estimated composite score',
           ScoreScale.ap5 => 'Estimated AP score',
           ScoreScale.percent => 'Overall accuracy',

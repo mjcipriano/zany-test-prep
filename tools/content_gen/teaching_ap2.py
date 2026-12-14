@@ -1,0 +1,148 @@
+"""Teaching cards for the second group of AP courses (Statistics, World History,
+U.S. Government, Psychology, Human Geography, Biology).
+
+Concept-table topics build their own cards (see concept_gen.topic); the cards
+written out here are for the topics whose questions are generated.
+"""
+from __future__ import annotations
+
+from . import concept_gen
+from . import bio_gen, gov_gen, hug_gen, psych_gen, stats_gen, world_gen  # noqa: F401  (importing a generator registers its concept-table cards)
+from .teaching_ap import card
+
+TEACHING_AP2 = {
+    # ---- Statistics ---------------------------------------------------------------------
+    "stat_describing": card(
+        "Describing Distributions",
+        "Describe a distribution of quantitative data by its shape, center and variability, and note anything unusual. "
+        "Which summary numbers to use depends on the shape.",
+        ["Shape: symmetric, skewed right (long tail to the right), skewed left, uniform, bimodal.",
+         "Skew pulls the mean toward the tail; the median resists it.",
+         "IQR = Q3 − Q1. A value is an outlier if it is more than 1.5 × IQR beyond a quartile.",
+         "Skewed data or outliers: use the median and IQR. Symmetric data: the mean and standard deviation."],
+        "Five-number summary 12, 20, 26, 32, 50: IQR = 12, so the upper fence is 32 + 18 = 50 and the lower fence is 20 − 18 = 2. "
+        "No value is an outlier."),
+    "stat_standardizing": card(
+        "z-Scores, Percentiles & Transformations",
+        "A z-score says how many standard deviations a value lies from the mean, which lets you compare values from "
+        "different distributions.",
+        ["z = (value − mean) ÷ standard deviation.",
+         "A percentile is the percent of the distribution at or below a value.",
+         "Adding a constant shifts the mean but leaves the standard deviation alone.",
+         "Multiplying by a constant multiplies both the mean and the standard deviation."],
+        "A score of 82 on a test with mean 70 and SD 8 has z = 1.5. A score of 30 on a test with mean 24 and SD 3 has z = 2, "
+        "so the second is the better result."),
+    "stat_normal": card(
+        "The Normal Distribution",
+        "A normal distribution is symmetric and bell-shaped, fixed by its mean and standard deviation. Standardize a value "
+        "to find the proportion of the distribution below it.",
+        ["68–95–99.7 rule: about 68% of values lie within 1 SD of the mean, 95% within 2, 99.7% within 3.",
+         "Area to the right = 1 − area to the left; the curve is symmetric about the mean.",
+         "Area between two values = the larger left-area minus the smaller.",
+         "Working backward: value = mean + z × SD."],
+        "Heights are normal with mean 170 cm and SD 10 cm. About 95% lie between 150 and 190, so about 2.5% are taller "
+        "than 190 cm."),
+    "stat_probability": card(
+        "Probability Rules",
+        "Probability measures how often an outcome occurs in the long run. A few rules combine the probabilities of events.",
+        ["Complement: P(not A) = 1 − P(A).",
+         "Addition: P(A or B) = P(A) + P(B) − P(A and B).",
+         "Conditional: P(A | B) = P(A and B) ÷ P(B); in a table, divide by the row or column total.",
+         "Independent events: P(A | B) = P(A), and then P(A and B) = P(A) × P(B)."],
+        "Of 200 students, 80 are seniors and 50 of those drive. P(drives | senior) = 50/80 = 0.625. If 100 of the 200 "
+        "students drive, P(drives) = 0.5, so driving and being a senior are not independent."),
+    "stat_random_variables": card(
+        "Random Variables",
+        "A random variable takes numerical values by chance. Its mean is the long-run average, and its standard deviation "
+        "measures how much it varies.",
+        ["Mean (expected value): multiply each value by its probability and add.",
+         "Y = aX + b has mean a·(mean of X) + b and standard deviation |a|·(SD of X).",
+         "Means of sums and differences add and subtract.",
+         "For independent variables, variances add, for sums and for differences."],
+        "X is 0, 10 or 50 dollars with probabilities 0.7, 0.2, 0.1: E(X) = 0 + 2 + 5 = 7 dollars. If the game costs 5 dollars, "
+        "the expected net gain is 2 dollars."),
+    "stat_binomial": card(
+        "The Binomial Distribution",
+        "A binomial random variable counts the successes in a fixed number of independent trials that each succeed with "
+        "the same probability.",
+        ["Check: two outcomes, independent trials, fixed number n, same probability p.",
+         "P(X = k) = C(n, k)·pᵏ·(1 − p)ⁿ⁻ᵏ.",
+         "Mean = np; standard deviation = √(np(1 − p)).",
+         "The shape is close to normal when np and n(1 − p) are both at least 10."],
+        "Four free throws at p = 0.5: P(exactly 2) = C(4, 2)(0.5)²(0.5)² = 6 × 0.0625 = 0.375."),
+    "stat_sampling_dist": card(
+        "Sampling Distributions",
+        "A statistic varies from sample to sample. Its sampling distribution describes that variation, and it is what "
+        "makes inference possible.",
+        ["A parameter describes a population; a statistic describes a sample.",
+         "Sample proportion: mean p, standard deviation √(p(1 − p)/n).",
+         "Sample mean: mean μ, standard deviation σ/√n.",
+         "Central limit theorem: for large n, the sample mean is approximately normal whatever the population's shape."],
+        "Population SD 12, samples of 36: the sample mean has SD 12/√36 = 2. To halve it to 1, take samples of 144."),
+    "stat_ci_proportion": card(
+        "Confidence Intervals for a Proportion",
+        "A confidence interval gives a range of plausible values for a population proportion: estimate ± margin of error.",
+        ["p̂ ± z*·√(p̂(1 − p̂)/n).",
+         "Conditions: random sample; at least 10 successes and 10 failures.",
+         "Interpret: 'We are 95% confident that the true proportion is between … and …'.",
+         "More confidence widens the interval; a larger sample narrows it."],
+        "240 of 400 say yes: p̂ = 0.60, SE = √(0.6 × 0.4/400) = 0.0245. 95% interval: 0.60 ± 1.96(0.0245) = 0.552 to 0.648."),
+    "stat_test_proportion": card(
+        "Significance Tests for a Proportion",
+        "A significance test asks whether sample data give convincing evidence against a claim about a population.",
+        ["H₀ states a value for p; Hₐ states what you suspect (<, > or ≠).",
+         "z = (p̂ − p₀) ÷ √(p₀(1 − p₀)/n).",
+         "P-value: the probability of a result at least this extreme if H₀ is true. Reject H₀ when P < α.",
+         "Type I error: rejecting a true H₀ (probability α). Type II: failing to reject a false H₀."],
+        "H₀: p = 0.5, Hₐ: p > 0.5. In 100 trials p̂ = 0.60: z = 0.10/0.05 = 2.0, P ≈ 0.023 < 0.05, so there is convincing "
+        "evidence that p is greater than 0.5."),
+    "stat_two_proportions": card(
+        "Comparing Two Proportions",
+        "To compare two groups, work with the difference between their sample proportions.",
+        ["Interval: (p̂₁ − p̂₂) ± z*·√(p̂₁(1 − p̂₁)/n₁ + p̂₂(1 − p̂₂)/n₂).",
+         "Test of H₀: p₁ = p₂: use the pooled proportion (all successes ÷ all trials) in the standard error.",
+         "If an interval for the difference contains 0, a difference is not clearly shown.",
+         "First decide the structure: one sample, two independent samples, or paired data."],
+        "60 of 100 improve with a treatment and 40 of 100 with a placebo. Pooled p̂ = 100/200 = 0.5; "
+        "SE = √(0.5 × 0.5 × (1/100 + 1/100)) = 0.0707; z = 0.20/0.0707 = 2.83."),
+    "stat_t_intervals": card(
+        "Confidence Intervals for a Mean",
+        "When the population standard deviation is unknown, estimate a mean with a t interval.",
+        ["x̄ ± t*·s/√n, with n − 1 degrees of freedom.",
+         "Conditions: random sample; a large sample (about 30 or more) or data with no strong skew or outliers.",
+         "t distributions have heavier tails than the normal and approach it as df grows.",
+         "A 95% interval holds exactly the values a two-sided test at α = 0.05 would not reject."],
+        "n = 25, x̄ = 50, s = 6: SE = 6/5 = 1.2. With t* = 2.064 (24 df), the 95% interval is 50 ± 2.48, or 47.52 to 52.48."),
+    "stat_t_tests": card(
+        "Significance Tests for Means",
+        "Tests about means use the t statistic: how many standard errors the sample result lies from the hypothesized value.",
+        ["One sample: t = (x̄ − μ₀) ÷ (s/√n).",
+         "Paired data: take the differences and run a one-sample test on them.",
+         "Two independent samples: t = (x̄₁ − x̄₂) ÷ √(s₁²/n₁ + s₂²/n₂).",
+         "Random assignment supports cause and effect; random sampling supports generalizing."],
+        "H₀: μ = 100. A sample of 36 has x̄ = 103 and s = 9: t = 3/(9/6) = 2.0 with 35 degrees of freedom."),
+    "stat_correlation": card(
+        "Scatterplots & Correlation",
+        "A scatterplot shows how two quantitative variables are related. Describe direction, form and strength, and look "
+        "for unusual points.",
+        ["The correlation r is between −1 and 1; its sign gives the direction and its size the strength of a linear pattern.",
+         "r has no units and does not change when units change or when the variables are swapped.",
+         "r measures only linear association, and correlation is not causation.",
+         "r² is the share of the variation in the response that the line accounts for."],
+        "r = −0.8 between a car's age and its price: a strong, negative linear relationship; r² = 0.64, so about 64% of the "
+        "variation in price is accounted for by age."),
+    "stat_regression": card(
+        "Least-Squares Regression",
+        "The least-squares line, ŷ = a + bx, predicts the response from the explanatory variable by making the sum of "
+        "squared residuals as small as possible.",
+        ["Slope b: the predicted change in y for each one-unit increase in x. b = r·(s_y/s_x).",
+         "The line passes through (x̄, ȳ), so a = ȳ − b·x̄.",
+         "Residual = actual − predicted. A residual plot with no pattern supports a linear model.",
+         "Do not extrapolate far beyond the data."],
+        "ŷ = 40 + 5x for score against hours studied. For 6 hours, ŷ = 70; a student who scored 76 has a residual of +6."),
+}
+
+# every concept-table topic brings its own card, and so does each World History topic
+for _skill, _card in list(concept_gen.CARDS.items()) + list(world_gen.CARDS.items()):
+    assert _skill not in TEACHING_AP2, _skill
+    TEACHING_AP2[_skill] = _card

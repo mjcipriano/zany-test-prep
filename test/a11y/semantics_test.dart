@@ -77,13 +77,24 @@ void main() {
 
       // Choice A (the pick) carries "your answer"; scrolling through the
       // question, exactly one choice is marked as the correct answer.
-      final picked = _node(tester, RegExp(r'^Choice A: [\s\S]+, your answer'));
-      final pickedRight = picked.label.endsWith('your answer, correct');
+      // The feedback panel can push the choices out of view, so look for
+      // them while scrolling instead of assuming Choice A is still on screen.
+      String? pickedLabel;
+      var sawCheckIcon = false;
       final marked = <String>{};
       final list = tester.state<ScrollableState>(find.byType(Scrollable).first);
       for (var y = 0.0; ; y += 100) {
         list.position.jumpTo(y.clamp(0, list.position.maxScrollExtent));
         await tester.pump();
+        final a = find.bySemanticsLabel(
+          RegExp(r'^Choice A: [\s\S]+, your answer'),
+        );
+        if (pickedLabel == null && a.evaluate().isNotEmpty) {
+          pickedLabel = tester.getSemantics(a.first).label;
+        }
+        sawCheckIcon =
+            sawCheckIcon ||
+            find.byIcon(Icons.check_circle_rounded).evaluate().isNotEmpty;
         for (final e
             in find
                 .bySemanticsLabel(
@@ -97,6 +108,8 @@ void main() {
         if (y >= list.position.maxScrollExtent) break;
       }
       expect(marked, hasLength(1));
+      expect(pickedLabel, isNotNull);
+      final pickedRight = pickedLabel!.endsWith('your answer, correct');
 
       final said = tester.takeAnnouncements().map((a) => a.message).toList();
       expect(said, hasLength(1));
@@ -105,11 +118,11 @@ void main() {
         expect(find.text('Correct!'), findsOneWidget);
       } else {
         expect(said.single, startsWith('Not quite. The answer is '));
-        expect(picked.label, endsWith('your answer, incorrect'));
+        expect(pickedLabel, endsWith('your answer, incorrect'));
         expect(find.text('Not quite'), findsOneWidget);
       }
       // Never colour alone: the result also shows as a check / cross icon.
-      expect(find.byIcon(Icons.check_circle_rounded), findsWidgets);
+      expect(sawCheckIcon, isTrue);
       handle.dispose();
     });
 

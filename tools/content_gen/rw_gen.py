@@ -1892,12 +1892,7 @@ def mod_opening_phrase(rng, difficulty):
     ds = [(d1, f"This phrase does not describe '{subj}'; it dangles."),
           (d2, "This version is wordy and still fails to modify the subject that follows."),
           (splice, "This is an independent clause, so a comma alone creates a comma splice.")]
-    if difficulty == "easy":
-        ds = ds[:2] + [(splice, ds[2][1])]
     text = f"___, {rest}."
-    if difficulty == "hard":
-        text = rng.choice(["Few visitors know the story. ", "The guidebook tells the story briefly. ",
-                           "The details are worth knowing. "]) + text
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="modifiers",
                  explanation=(f"The phrase before the comma must describe the subject that follows "
                               f"it ('{subj}'), and it must be a phrase, not a complete clause."),
@@ -2132,7 +2127,7 @@ def trans_opener(rng, difficulty):
     ds = _trans_distractors(rng, rel, difficulty, used, fmt=lambda w: f"{w},")
     correct = (f"{word},", f"Correct. '{word}' signals {_TRANS_REL_NAMES[rel]}, which is how the "
                            "second sentence relates to the first.")
-    if difficulty == "hard":
+    if difficulty != "easy":
         # semicolon version: options are lowercase
         ds = [(low(t), r) for t, r in ds]
         correct = (low(correct[0]), correct[1])
@@ -2200,6 +2195,43 @@ _TRANS_PASS = [
     ("Vanilla comes from the pod of an orchid.", "Outside its native range, the orchid has no natural pollinator.",
      "farmers must pollinate each flower by hand.", "cause",
      "This is one reason real vanilla is so expensive."),
+    ("Sourdough bread needs no packaged yeast.", "Wild yeast and bacteria live in the baker's starter.",
+     "the dough rises slowly and takes on a tangy flavor.", "cause",
+     "Some bakeries have kept the same starter alive for decades."),
+    ("Venice was built on wooden posts driven into mud.", "Wood usually rots within a few years in wet ground.",
+     "the posts have held for centuries because the mud keeps oxygen away from them.", "contrast",
+     "Many are now as hard as stone."),
+    ("The first bicycles had no pedals.", "Riders pushed themselves along with their feet.",
+     "inventors attached cranks to the front wheel so that riders could keep their feet off the ground.", "sequence",
+     "The chain drive arrived a few decades after that."),
+    ("Octopuses have no bones.", "Their bodies can squeeze through any gap wider than their beaks.",
+     "aquarium keepers must seal even the smallest openings in a tank.", "cause",
+     "Escapes still happen from time to time."),
+    ("The town's weekly newspaper lost half its advertisers in two years.", "The owner expected to close it by spring.",
+     "a group of readers bought the paper and now runs it as a nonprofit.", "contrast",
+     "It has since hired two reporters."),
+    ("Bamboo is technically a grass.", "It can grow nearly a meter in a single day.",
+     "its stalks are strong enough to be used as scaffolding on tall buildings.", "addition",
+     "Builders in several countries still rely on it."),
+    ("Sea turtle hatchlings find the ocean by heading toward the brightest horizon.",
+     "Streetlights near a beach can outshine the moonlit water.",
+     "hatchlings on lit beaches often crawl inland instead of toward the waves.", "cause",
+     "Some coastal towns now switch to dim red bulbs in nesting season."),
+    ("Honey found in ancient tombs is still safe to eat.", "Honey contains very little water and is slightly acidic.",
+     "bacteria that would spoil other foods cannot grow in it.", "cause",
+     "A sealed jar can last for thousands of years."),
+    ("The old mill stopped grinding grain in 1950.", "For years its owners planned to tear it down.",
+     "the building now houses a library and a small theater.", "contrast",
+     "Its water wheel still turns on festival days."),
+    ("Rosa wanted to learn woodworking.", "She spent a winter building a simple bench from scrap pine.",
+     "she moved on to a rocking chair that took her most of a year.", "sequence",
+     "Both pieces now sit on her porch."),
+    ("The desert looks empty at noon.", "Most of its animals wait out the heat in burrows.",
+     "the same ground is busy with foxes, owls, and mice after dark.", "contrast",
+     "Researchers do much of their fieldwork at night."),
+    ("The orchestra's summer series is free.", "Concerts are held outdoors in the city park.",
+     "audiences are welcome to bring picnics and blankets.", "addition",
+     "The series draws thousands each July."),
 ]
 
 
@@ -3224,6 +3256,37 @@ _TRANS_PARA = [
     ("The city's oldest bridge was built for horse carts. Engineers reinforced it twice last century, "
      "adding steel beneath the original stone.",
      "heavy trucks are banned from crossing it. A second bridge now carries most freight.", "contrast"),
+    ("Coral reefs cover less than one percent of the ocean floor. They are built slowly, over centuries, by "
+     "animals smaller than a fingernail.",
+     "reefs shelter roughly a quarter of all marine species. Fish, crabs, and sea turtles all depend on them "
+     "for food or cover.", "contrast"),
+    ("The village well ran dry for the first time in living memory. Two summers of poor rain had lowered the "
+     "water table by several meters.",
+     "the council voted to pipe water from a reservoir twenty kilometers away. Work on the line began the "
+     "following spring.", "cause"),
+    ("When the printing press reached the town in 1610, only the church and the court could afford its books. "
+     "A single volume cost a craftsman a month's wages.",
+     "paper mills multiplied and prices fell. By the end of the century, almanacs and song sheets were sold "
+     "at every market.", "sequence"),
+    ("The marsh at the edge of town was long seen as wasted land. Developers proposed draining it for a "
+     "shopping center.",
+     "a study showed that the marsh absorbs floodwater that would otherwise reach hundreds of homes. The "
+     "council now protects it as a park.", "contrast"),
+    ("The cafeteria began composting its food scraps in September. Students sort their trays into three "
+     "labeled bins.",
+     "the school sends about half as much trash to the landfill as it did last year. The compost goes to the "
+     "garden behind the gym.", "cause"),
+    ("The observatory's main telescope gathers light with a mirror eight meters wide. It can detect galaxies "
+     "billions of light-years away.",
+     "its instruments can measure the chemical makeup of the atmospheres of planets orbiting other stars. "
+     "Few telescopes on the ground can do both.", "addition"),
+    ("For years the bus line ended at the river. Riders bound for the hospital on the far bank had to walk "
+     "across the bridge.",
+     "the city extended the route to the hospital's front door. Ridership on the line rose by a third within "
+     "months.", "sequence"),
+    ("Glassblowers in the old quarter still shape each piece by hand. A single vase can take an afternoon.",
+     "the workshop's prices are several times those of factory glass. Customers who visit rarely seem to "
+     "mind.", "cause"),
 ]
 
 
@@ -3266,7 +3329,7 @@ _DELETE_TEXT = "DELETE it"
 @family(fill_in=False, small_space=True)
 def trans_delete(rng, difficulty):
     """Decide whether a bracketed transition should be kept, replaced, or deleted."""
-    delete_case = rng.random() < 0.5
+    delete_case = rng.random() < 0.35      # "DELETE it" is offered every time; it should not be right half the time
     if delete_case:
         s1, s2 = rng.choice(_TRANS_DELETE)
         shown = rng.choice(["Therefore", "However", "Consequently"] if difficulty == "easy"
@@ -3321,6 +3384,7 @@ _CONCESSION = [
 def trans_concession(rng, difficulty):
     """Concession (although/even though) vs. contrast adverbs (however) and wrong logic."""
     a, b = rng.choice(_CONCESSION)
+    hard = difficulty == "hard"
     if difficulty == "easy" or rng.random() < 0.5:
         word = rng.choice(["Although", "Even though", "Though", "While"])
         correct = (word, f"Correct. '{word}' concedes the first point and lets the main clause contrast with it.")
@@ -3328,6 +3392,11 @@ def trans_concession(rng, difficulty):
                           "joined with a comma."),
               ("Because", "'Because' claims a cause-and-effect link that the ideas do not have."),
               ("In spite of", "'In spite of' must be followed by a noun phrase, not a full clause.")]
+        if hard:
+            # every choice signals contrast; only the grammar separates them
+            ds = [ds[0], ("Despite", "'Despite' must be followed by a noun phrase, not a full clause."),
+                  ("Nevertheless", "'Nevertheless' is an adverb; it cannot introduce a dependent clause "
+                                   "joined with a comma.")]
         text = f"___ {a}, {b}."
         expl = "A concession clause begins with a subordinator such as 'although'; 'however' cannot do that job."
     else:
@@ -3337,14 +3406,105 @@ def trans_concession(rng, difficulty):
         ds = [("although", "'although' makes the second clause dependent, which cannot follow a semicolon."),
               ("therefore", "'therefore' signals a result, but the second idea contrasts with the first."),
               ("for example", "'for example' signals an illustration, not a contrast.")]
+        if hard:
+            ds = [ds[0], ("despite", "'despite' needs a noun phrase after it; it cannot join two clauses."),
+                  ("whereas", "'whereas' makes the second clause dependent, which cannot follow a semicolon.")]
         text = f"{cap(a)}; ___, {b}."
         expl = ("Two independent clauses joined by a semicolon take a contrast adverb; a subordinator like "
                 "'although' cannot follow a semicolon.")
-    if difficulty == "hard":
-        text = rng.choice(["Few visitors expect it. ", "The numbers tell the story. ", "The paradox is real. "]) + text
     return build(rng, fill(text, rng.choice(_TRANS_STEMS)), correct, ds, subskill="logical_transitions",
                  qtype="multiple_choice", explanation=expl,
                  tags=["expression", "transitions", "concession"], est=50)
+
+
+# (text before the blank, text after it, best transition, three that cannot fit, what the link is)
+_TRANS_SIGNALS = {
+    "Instead": "a replacement for the first idea", "Rather": "a replacement for the first idea",
+    "Similarly": "a similar case", "Likewise": "a similar case",
+    "In other words": "a restatement", "That is": "a restatement", "Put differently": "a restatement",
+    "Meanwhile": "something happening at the same time",
+    "Otherwise": "what happens if the first idea is not carried out",
+    "To that end": "a step taken toward the goal just named",
+    "Indeed": "a confirmation of the point just made", "In fact": "a correction of what was just said",
+    "Alternatively": "a second option", "Granted": "a point conceded to the other side",
+    "In short": "a summary", "Accordingly": "a result", "As a result": "a result",
+    "Consequently": "a result", "Therefore": "a result",
+    "For example": "an example", "For instance": "an example", "Specifically": "a specific case",
+    "However": "a contrast", "Nevertheless": "a contrast",
+}
+_TRANS_NUANCED = [
+    ("The café stopped printing paper menus.", "customers scan a code at the table to see the day's dishes.",
+     "Instead", ["Similarly", "For example", "Nevertheless"]),
+    ("Honeybees dance to tell hive mates where flowers are.",
+     "some ants lay scent trails that lead nest mates to food.",
+     "Similarly", ["Instead", "As a result", "In other words"]),
+    ("The drug lowered blood pressure in only 3 of the 200 patients.", "it had almost no effect.",
+     "In other words", ["However", "Similarly", "Instead"]),
+    ("The orchestra tuned on stage.", "ushers led the last few guests to their seats.",
+     "Meanwhile", ["Therefore", "In other words", "For instance"]),
+    ("Seal the jar tightly before storing the sauce.", "air will reach the sauce and it will spoil within days.",
+     "Otherwise", ["Likewise", "For example", "Meanwhile"]),
+    ("The council wants fewer cars downtown.", "it has cut bus fares in half and added forty bike racks.",
+     "To that end", ["Nevertheless", "Similarly", "In other words"]),
+    ("The first reviewers found the novel slow.", "its opening chapter spends forty pages on a single dinner.",
+     "Indeed", ["However", "Instead", "Otherwise"]),
+    ("The team could ship the bridge sections by rail.", "it could float them down the river on barges.",
+     "Alternatively", ["Consequently", "In other words", "Indeed"]),
+    ("The study's critics have a point.", "the experiment used only twelve volunteers. Even so, its results "
+     "were striking enough to justify a larger trial.", "Granted", ["Therefore", "Instead", "Similarly"]),
+    ("The museum's attendance fell for five straight years, its roof leaked, and two curators resigned.",
+     "the institution was in trouble.", "In short", ["Instead", "Meanwhile", "For example"]),
+    ("A hummingbird's heart can beat more than a thousand times a minute.",
+     "the bird must eat about every fifteen minutes to fuel its body.",
+     "Accordingly", ["Likewise", "Instead", "In other words"]),
+    ("The trail guide lists several hazards.",
+     "it warns that the river crossing at mile four is impassable after heavy rain.",
+     "Specifically", ["Instead", "Similarly", "Otherwise"]),
+    ("The author never visited the islands she describes.",
+     "she relied on sailors' letters and a single borrowed map.",
+     "Instead", ["Likewise", "For example", "Meanwhile"]),
+    ("Octopuses can open jars and solve simple mazes.",
+     "crows have been seen bending wire into hooks to reach food.",
+     "Likewise", ["Instead", "As a result", "In other words"]),
+    ("The city's old water pipes lose a fifth of what they carry.",
+     "one of every five gallons never reaches a faucet.", "That is", ["However", "Likewise", "Instead"]),
+    ("Tickets must be claimed before noon on Friday.", "the seats will be released to the public.",
+     "Otherwise", ["Similarly", "In other words", "For instance"]),
+    ("The crew spent the morning repairing the mast.",
+     "the cook was below deck salting the last of the fish.",
+     "Meanwhile", ["As a result", "In other words", "For example"]),
+    ("The committee did not reject the proposal.", "it asked the authors to return with a clearer budget.",
+     "Rather", ["Likewise", "For example", "Meanwhile"]),
+    ("The startup hopes to double its sales next year.",
+     "it has hired six new sales representatives and opened an office in Denver.",
+     "To that end", ["However", "Likewise", "In other words"]),
+    ("The bridge is narrow, its surface is cracked, and it floods every spring.", "it needs to be replaced.",
+     "In short", ["Meanwhile", "For instance", "Instead"]),
+    ("Critics say the tax would burden small shops.",
+     "shops with fewer than ten employees would pay nothing under the bill's current wording.",
+     "In fact", ["Similarly", "Therefore", "For example"]),
+    ("The garden's tomatoes ripened three weeks early this year.",
+     "its peppers were ready for picking by mid-July rather than August.",
+     "Likewise", ["Instead", "In other words", "Otherwise"]),
+    ("The hikers could wait at the hut for the storm to pass.", "they could turn back and try again tomorrow.",
+     "Alternatively", ["Consequently", "In other words", "For example"]),
+    ("Only one seed in a thousand grows into a mature tree.", "almost every seed the tree drops is lost.",
+     "Put differently", ["However", "Instead", "Likewise"]),
+]
+
+
+@family(fill_in=True)
+def trans_nuanced(rng, difficulty):
+    """Less common links (replacement, restatement, similarity, purpose, condition...)."""
+    before, after, word, wrong = rng.choice(_TRANS_NUANCED)
+    link = _TRANS_SIGNALS[word]
+    correct = (word, f"Correct. The second idea is {link}, which '{word}' signals.")
+    ds = [(w, f"'{w}' signals {_TRANS_SIGNALS[w]}, but the second idea is {link}.") for w in wrong]
+    return build(rng, fill(f"{before} ___, {after}", rng.choice(_TRANS_STEMS[1:])), correct, ds,
+                 subskill="logical_transitions", qtype="multiple_choice",
+                 explanation=(f"Ask what the second idea does to the first. Here it is {link}, so only "
+                              f"'{word}' fits."),
+                 tags=["expression", "transitions", "nuanced"], est=60)
 
 
 # =========================================================================== #
@@ -3386,18 +3546,22 @@ FAMILIES = {
     "modifiers": {
         "easy": [mod_whole_sentence, mod_blank_subject, mod_opening_phrase, mod_passage,
                  mod_only, mod_passive_dangle],
-        "medium": [mod_whole_sentence, mod_blank_subject, mod_opening_phrase, mod_misplaced, mod_passage,
+        # mod_opening_phrase is an easy-tier form: its right answer is the one tidy phrase
+        "medium": [mod_whole_sentence, mod_blank_subject, mod_misplaced, mod_passage,
                    mod_only, mod_passive_dangle, mod_squinting],
-        "hard": [mod_whole_sentence, mod_blank_subject, mod_opening_phrase, mod_misplaced, mod_passage,
+        "hard": [mod_whole_sentence, mod_blank_subject, mod_misplaced, mod_passage,
                  mod_only, mod_passive_dangle, mod_squinting],
     },
+    # Easy: two or three sentences and a plain link. Medium: a longer passage, a semicolon
+    # join, or a transition that should be cut. Hard: less common links and
+    # choices that differ only in grammar.
     "transitions": {
-        "easy": [trans_blank, trans_opener, trans_sentence_options, trans_sequence, trans_passage,
-                 trans_paragraph, trans_concession],
-        "medium": [trans_blank, trans_opener, trans_sentence_options, trans_passage, trans_sequence,
-                   trans_paragraph, trans_delete, trans_concession],
-        "hard": [trans_blank, trans_opener, trans_sentence_options, trans_passage, trans_sequence,
-                 trans_paragraph, trans_delete, trans_concession],
+        "easy": [trans_blank, trans_opener, trans_sentence_options, trans_sequence, trans_concession,
+                 trans_passage],
+        "medium": [trans_passage, trans_opener, trans_paragraph, trans_sequence, trans_delete,
+                   trans_concession],
+        "hard": [trans_nuanced, trans_paragraph, trans_concession, trans_delete, trans_sequence,
+                 trans_nuanced],
     },
 }
 
@@ -3573,13 +3737,18 @@ _CONCISION = [
 
 
 def pool_concision(rng: random.Random):
+    """48 items in tier order (the plan draws 16 per tier).
+
+    Easy: one tight sentence against three padded ones. Medium and hard show a
+    wordy original and ask for the revision that is concise and still complete
+    (``rw_concision``): the shortest choice may drop a fact, and on hard items
+    the padding is a subtle repeated idea ("collaborate together")."""
+    from . import rw_concision
     items = []
-    # Order easy -> hard: longer ideas with longer (subtler) wordy options read
-    # harder, so the in-order tier draw ramps in difficulty.
     ordered = sorted(
         _CONCISION,
         key=lambda it: len(it[0]) + max(len(w) for w in it[1:]),
-    )
+    )[:16]
     for concise, *wordy in ordered:
         correct = (concise[0].upper() + concise[1:] + ".",
                    "Correct. This version states the idea without redundancy or padding.")
@@ -3594,6 +3763,17 @@ def pool_concision(rng: random.Random):
                         explanation=("The concise choice keeps the meaning while "
                                      "removing repeated ideas and filler phrases."),
                         tags=["expression", "concision"], est=45))
+    for tier in (rw_concision.MEDIUM, rw_concision.HARD):
+        for item in tier:
+            best, wrong = rw_concision.choices(item)
+            options, ci, rats = shuffle_with_correct(
+                rng, (best, "Correct. Every repeated idea is gone and every fact is still there."), wrong)
+            items.append(mc(rw_concision.PROMPT.format(original=item[0]), options, ci, rats,
+                            subskill="eliminate_redundancy", qtype="multiple_choice",
+                            explanation=("Cut words that repeat an idea already stated, but keep every fact "
+                                         "the original gives: the best revision is the shortest one that "
+                                         "is still complete."),
+                            tags=["expression", "concision", "revision"], est=60))
     return items
 
 

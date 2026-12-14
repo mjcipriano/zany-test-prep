@@ -71,7 +71,7 @@ void main() {
     await _shoot(tester, 'ap_exam_picker_scrolled');
   });
 
-  for (final exam in ['apcalcab', 'apchem', 'apush']) {
+  for (final exam in ['apcalcab', 'apchem', 'apush', 'appsych', 'apworld']) {
     testWidgets('$exam home and lesson', skip: !kRealFontsAvailable, (
       tester,
     ) async {

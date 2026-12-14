@@ -1300,8 +1300,7 @@ def dr_inverse_lookup(rng, difficulty):
     correct = (_vu(ds["xstrs"][i], xu),
                f"Correct. Find {v} in the {col['header']} column and read the "
                f"{scen['x_short']} in the same row.")
-    distractors = [("Cannot be determined from Table 1",
-                    f"The table does list {v}; read the {scen['x_short']} in that row.")]
+    distractors = []
     for j in sorted(range(len(ds["xs"])), key=lambda j: abs(j - i)):
         if j != i and len(distractors) < 3:
             distractors.append((_vu(ds["xstrs"][j], xu),
@@ -1635,7 +1634,7 @@ def dr_count_above(rng, difficulty):
         return None
     correct = (str(count), f"Correct. Exactly {count} entries in the {col['header']} column are "
                            f"{word} than {thr_s}.")
-    distractors = [("None of the rows", f"At least one entry is {word} than {thr_s}; count them.")]
+    distractors = []
     for c in (count + 1, count - 1, n - count, count + 2, n):
         if 1 <= c <= n and c != count and str(c) not in [d[0] for d in distractors]:
             why = (f"This counts the entries {'less' if above else 'greater'} than {thr_s} instead."
@@ -2187,8 +2186,6 @@ def tr_interpolate_value(rng, difficulty):
                f"{_vu(ds['xstrs'][i + 1], xu)}, so the value should be about that far from "
                f"{col['strs'][i]} toward {col['strs'][i + 1]}.")
     distractors = [
-        (f"Cannot be determined without a trial at exactly {_vu(xm_s, xu)}",
-         "The steady trend between the two bracketing rows allows a close estimate."),
         (_vu(col["strs"][i], yu), f"This is the value for {_vu(ds['xstrs'][i], xu)}; the question asks "
                                   f"about a {scen['x_short']} beyond that row."),
         (_vu(col["strs"][i + 1], yu), f"This is the value for {_vu(ds['xstrs'][i + 1], xu)}, not the "
@@ -2202,6 +2199,22 @@ def tr_interpolate_value(rng, difficulty):
     if wrong_frac is not None:
         distractors.append((_vu(_fmt(wrong_frac, dec), yu),
                             "This measures the fraction from the wrong end of the interval."))
+    # An estimate between two table values offered beside both of them is always
+    # a middle choice. Sometimes leave one bracketing value out and offer values
+    # beyond the other, so the estimate can be the largest or smallest choice.
+    step = vb - va
+    shape = rng.random()
+    if shape < 0.25:
+        far = round(vb + step, dec)
+        distractors = [d for d in distractors[1:]] + [
+            (_vu(_fmt(far, dec), yu), f"This continues a full step past {_vu(ds['xstrs'][i + 1], xu)}.")]
+    elif shape < 0.5:
+        back, far_back = round(va - step * frac, dec), round(va - step, dec)
+        if min(back, far_back) > 0 or min(va, vb) <= 0:
+            distractors = [distractors[0],
+                           (_vu(_fmt(back, dec), yu), f"This steps back past {_vu(ds['xstrs'][i], xu)} instead of "
+                                                      "staying between the two bracketing rows."),
+                           (_vu(_fmt(far_back, dec), yu), f"This is a full step before {_vu(ds['xstrs'][i], xu)}.")]
     expl = (f"{_vu(xm_s, xu)} lies between {_vu(ds['xstrs'][i], xu)} ({col['strs'][i]}) and "
             f"{_vu(ds['xstrs'][i + 1], xu)} ({col['strs'][i + 1]}). Assuming a steady change, "
             f"{col['strs'][i]} + {frac:g} × ({col['strs'][i + 1]} − {col['strs'][i]}) ≈ "
@@ -2443,8 +2456,7 @@ def tr_crossing(rng, difficulty):
                    f"Correct. In {ds['xstrs'][k]}, {b['name']} ({b['strs'][k]}) exceeds {a['name']} "
                    f"({a['strs'][k]}) for the first time; the row before has {b['strs'][k - 1]} versus "
                    f"{a['strs'][k - 1]}.")
-        distractors = [(f"In none of the {scen['x_short']}s shown in Table 1",
-                        f"{b['name']} does exceed {a['name']} within the table, starting in {ds['xstrs'][k]}.")]
+        distractors = []
         for j in sorted(range(n), key=lambda j: abs(j - k)):
             if j != k and len(distractors) < 3:
                 if j < k:
@@ -2471,8 +2483,7 @@ def tr_crossing(rng, difficulty):
         correct = (_vu(ds["xstrs"][c], xu),
                    f"Correct. In {ds['xstrs'][c]} the values are {a['strs'][c]} and {b['strs'][c]}, "
                    f"a gap of only {_fmt(m, ds['dec'])}.")
-        distractors = [("Cannot be determined from Table 1",
-                        "Subtracting the two columns in each row shows exactly where the gap is smallest.")]
+        distractors = []
         for j in sorted(range(n), key=lambda j: gaps[j]):
             if j != c and len(distractors) < 3:
                 distractors.append((_vu(ds["xstrs"][j], xu),
@@ -3228,8 +3239,7 @@ def dr_two_condition_count(rng, difficulty):
     ])
     correct = (str(count), f"Correct. Exactly {count} rows satisfy both conditions at once.")
     distractors = [(str(only_a), f"This counts rows meeting only the {a['label']} condition "
-                                 f"({w[op_a]} {ta_s}), ignoring the second condition."),
-                   ("None of the rows", "At least one row meets both conditions; check each row.")]
+                                 f"({w[op_a]} {ta_s}), ignoring the second condition.")]
     for c in (count + 1, count - 1, n - count, n):
         if 1 <= c <= n and str(c) not in [d[0] for d in distractors] + [str(count)]:
             distractors.append((str(c), "Check each row against both conditions; this count is wrong."))

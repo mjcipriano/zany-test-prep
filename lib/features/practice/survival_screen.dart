@@ -173,7 +173,10 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
             answered: _answered,
             selectedChoiceId: _selected,
             textController: _text,
-            onSelectChoice: (id) => setState(() => _selected = id),
+            onSelectChoice: (id) {
+              if (id != _selected) ref.read(feedbackProvider).select();
+              setState(() => _selected = id);
+            },
           ),
         ),
         _bottomBar(),

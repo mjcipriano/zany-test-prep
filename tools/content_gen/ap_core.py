@@ -185,5 +185,7 @@ def authored(name, sub, pools, *, est=60, tags=(), qtype="multiple_choice"):
 
 def table_of(*groups):
     """Build a FAMILIES table: ``table_of(("skill", [fn, ...]), ...)`` registers
-    every family on all three difficulties."""
-    return {skill: {d: list(fns) for d in ("easy", "medium", "hard")} for skill, fns in groups}
+    every family on all three difficulties. A skill may instead give a dict of
+    lists, one per difficulty."""
+    return {skill: {d: list(fns[d] if isinstance(fns, dict) else fns) for d in ("easy", "medium", "hard")}
+            for skill, fns in groups}

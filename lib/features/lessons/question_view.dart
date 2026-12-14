@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../design/ledge_border.dart';
@@ -51,16 +53,66 @@ class QuestionView extends StatelessWidget {
           ...question.choices.map(
             (c) => Padding(
               padding: const EdgeInsets.only(bottom: 10),
-              child: _ChoiceButton(
-                choice: c,
-                selected: selectedChoiceId == c.id,
-                answered: answered,
-                isCorrect: c.id == question.correctChoice,
-                onTap: answered ? null : () => onSelectChoice(c.id),
+              child: _VerdictMotion(
+                // The right answer pops; a wrong pick shakes; the rest stay put.
+                verdict: !answered
+                    ? null
+                    : c.id == question.correctChoice
+                    ? true
+                    : (selectedChoiceId == c.id ? false : null),
+                child: PressScale(
+                  enabled: !answered,
+                  child: _ChoiceButton(
+                    choice: c,
+                    selected: selectedChoiceId == c.id,
+                    answered: answered,
+                    isCorrect: c.id == question.correctChoice,
+                    onTap: answered ? null : () => onSelectChoice(c.id),
+                  ),
+                ),
               ),
             ),
           ),
       ],
+    );
+  }
+}
+
+/// A short motion when an answer is checked: the correct choice swells
+/// slightly and settles, a wrong pick shakes from side to side. Nothing moves
+/// when the system asks for no animation.
+class _VerdictMotion extends StatelessWidget {
+  const _VerdictMotion({required this.verdict, required this.child});
+
+  /// true for the correct choice, false for a wrong pick, null for no motion.
+  final bool? verdict;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final verdict = this.verdict;
+    // The builder is always present so the choice keeps its place in the tree
+    // (and its colour transition) when the verdict arrives.
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0, end: verdict == null ? 0 : 1),
+      duration: context.reduceMotion || verdict == null
+          ? Duration.zero
+          : Duration(milliseconds: verdict ? 320 : 380),
+      curve: Curves.easeOut,
+      child: child,
+      builder: (context, t, child) {
+        var dx = 0.0;
+        var scale = 1.0;
+        if (verdict == true) {
+          scale = 1 + 0.03 * math.sin(math.pi * t);
+        } else if (verdict == false) {
+          dx = 7 * math.sin(3 * math.pi * t) * (1 - t);
+        }
+        return Transform.translate(
+          offset: Offset(dx, 0),
+          child: Transform.scale(scale: scale, child: child),
+        );
+      },
     );
   }
 }
