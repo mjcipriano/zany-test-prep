@@ -104,6 +104,7 @@ void main() {
         store: a11yStore(examId: 'apcalcab', themeMode: ThemeMode.dark),
         boundaryKey: _boundaryKey,
       );
+      await _shoot(tester, 'a11y_home_exam_title_ap_dark');
       await tester.tap(find.byTooltip('Switch exam'));
       await _shoot(tester, 'a11y_home_exam_switcher_ap_dark');
     },
