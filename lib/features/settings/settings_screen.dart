@@ -54,7 +54,7 @@ class SettingsScreen extends ConsumerWidget {
                   title: const Text('Exam'),
                   subtitle: Text(
                     data.exams.length > 1
-                        ? 'Tap to switch — XP and streaks carry across'
+                        ? 'Tap to switch, here or from the Home title'
                         : data.bundle.exam.displayName,
                   ),
                   trailing: Text(
@@ -290,18 +290,14 @@ class SettingsScreen extends ConsumerWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Switched to the ${_examPhrase(data, picked)}.'),
+            content: Text(
+              'Switched to the '
+              '${data.exams.firstWhere((e) => e.id == picked).phrase}.',
+            ),
           ),
         );
       }
     }
-  }
-
-  /// "SAT" for one-word names, "AP Calc AB exam" for the rest, so the
-  /// confirmation reads naturally after "the".
-  static String _examPhrase(AppData data, String examId) {
-    final name = data.exams.firstWhere((e) => e.id == examId).name;
-    return name.contains(' ') ? '$name exam' : name;
   }
 
   static String _fmt(DateTime d) =>

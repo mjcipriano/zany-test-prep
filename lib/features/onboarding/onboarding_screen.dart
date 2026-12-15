@@ -267,7 +267,8 @@ class _ExamStep extends StatelessWidget {
       title: 'Choose your exam',
       body:
           'Pick the test you are preparing for. You can switch exams any time '
-          'in Settings, and your XP and streak carry across.',
+          'by tapping the exam name on Home, and your XP and streak carry '
+          'across.',
       accent: Theme.of(context).colorScheme.primary,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

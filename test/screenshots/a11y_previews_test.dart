@@ -88,6 +88,28 @@ void main() {
     await _shoot(tester, 'a11y_home_more_menu');
   });
 
+  testWidgets('home exam switcher', skip: !kRealFontsAvailable, (tester) async {
+    await pumpPhone(tester, boundaryKey: _boundaryKey);
+    await _shoot(tester, 'a11y_home_exam_title');
+    await tester.tap(find.byTooltip('Switch exam'));
+    await _shoot(tester, 'a11y_home_exam_switcher');
+  });
+
+  testWidgets(
+    'home exam switcher, long exam name, dark',
+    skip: !kRealFontsAvailable,
+    (tester) async {
+      await pumpPhone(
+        tester,
+        store: a11yStore(examId: 'apcalcab', themeMode: ThemeMode.dark),
+        boundaryKey: _boundaryKey,
+      );
+      await _shoot(tester, 'a11y_home_exam_title_ap_dark');
+      await tester.tap(find.byTooltip('Switch exam'));
+      await _shoot(tester, 'a11y_home_exam_switcher_ap_dark');
+    },
+  );
+
   testWidgets('store items @2.0', skip: !kRealFontsAvailable, (tester) async {
     await pumpPhone(tester, textScale: 2.0, boundaryKey: _boundaryKey);
     await openRoute(tester, '/store');

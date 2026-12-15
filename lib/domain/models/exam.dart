@@ -110,6 +110,10 @@ class ExamInfo {
   /// empty when the exam list has no groups.
   final String group;
 
+  /// The name as it reads after "the": "SAT" for one-word names, "AP Calc AB
+  /// exam" for the rest.
+  String get phrase => name.contains(' ') ? '$name exam' : name;
+
   /// [exams] split into runs that share a [group], in list order, for a
   /// picker that prints a heading above each run.
   static List<(String, List<ExamInfo>)> grouped(List<ExamInfo> exams) {

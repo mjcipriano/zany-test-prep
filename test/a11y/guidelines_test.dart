@@ -45,6 +45,15 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('home exam switcher', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpPhone(tester);
+    await tester.tap(find.byTooltip('Switch exam'));
+    await tester.pumpAndSettle();
+    await _expectGuidelines(tester);
+    handle.dispose();
+  });
+
   testWidgets('home, dark theme', (tester) async {
     final handle = tester.ensureSemantics();
     await pumpPhone(tester, store: a11yStore(themeMode: ThemeMode.dark));
