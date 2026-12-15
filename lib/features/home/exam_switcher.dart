@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../design/theme.dart';
@@ -24,14 +26,22 @@ class ExamSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The list hangs below the title and scrolls inside the space under it,
+    // so the title it came from stays in view.
+    final media = MediaQuery.of(context);
+    final room =
+        media.size.height - media.padding.vertical - kToolbarHeight - 24;
     return Semantics(
       button: true,
       child: PopupMenuButton<String>(
         key: const Key('home-exam-switcher'),
         tooltip: 'Switch exam',
         position: PopupMenuPosition.under,
-        initialValue: currentId,
-        constraints: const BoxConstraints(minWidth: 264, maxWidth: 320),
+        constraints: BoxConstraints(
+          minWidth: 264,
+          maxWidth: 320,
+          maxHeight: math.max(240, room),
+        ),
         onSelected: (id) {
           if (id != currentId) onPicked(id);
         },
