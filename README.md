@@ -11,7 +11,8 @@ no network.
   **AP courses** (Precalculus, Calculus AB, Calculus BC, Statistics, Physics 1,
   Chemistry, Biology, U.S. History, World History, U.S. Government, Psychology,
   Human Geography) at onboarding and
-  switch any time in Settings (XP, streaks and rewards carry across; each exam
+  switch any time by tapping the exam name in the Home title, or in Settings
+  (XP, streaks and rewards carry across; each exam
   keeps its own path). AP practice is multiple choice only, laid out by course
   unit and, within each unit, by the topics a class works through in order (Calculus
   AB Unit 1 is estimating limits, limit algebra, continuity, then limits at

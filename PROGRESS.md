@@ -26,7 +26,14 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.3.0)
+## Latest state (v3.3.1)
+
+- **Exam switcher in the Home title (3.3.1).** With more than one exam shipped, the Home title is
+  a button (`home/exam_switcher.dart`): tapping it drops down the grouped exam list with the
+  current exam ticked, and picking one switches at once and returns the path to the top. The
+  exam name carries a caret to show it. Settings keeps its Exam row. Content is unchanged.
+
+## Earlier: v3.3.0
 
 - **Reading passages (3.3.0).** Fifteen new passages (`passages_new.py`, 75 questions): reported
   science and history with real names, dates and figures (Wald, Leavitt, Snow, Maguire's cab

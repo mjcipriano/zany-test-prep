@@ -18,6 +18,10 @@ final Map<String, _Visit> _screens = {
     await t.tap(find.byTooltip('More'));
     await t.pumpAndSettle();
   },
+  'home exam switcher': (t) async {
+    await t.tap(find.byTooltip('Switch exam'));
+    await t.pumpAndSettle();
+  },
   'lesson teaching card': (t) => openRoute(t, '/lesson/${firstLessonId(t)}'),
   'lesson question + feedback': (t) async {
     await openRoute(t, '/lesson/${firstLessonId(t)}');

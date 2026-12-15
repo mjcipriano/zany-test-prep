@@ -4,12 +4,14 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/app_controller.dart';
 import '../../design/theme.dart';
+import '../../domain/models/exam.dart';
 import '../../domain/models/progress.dart';
 import '../../domain/services/leveling.dart';
 import '../../domain/services/recommendation_engine.dart';
 import '../../domain/services/review_engine.dart';
 import '../../domain/services/streak_engine.dart';
 import '../../domain/services/unlock_engine.dart';
+import 'exam_switcher.dart';
 import 'home_cards.dart';
 import 'home_hero.dart';
 import 'quick_actions.dart';
@@ -51,10 +53,24 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       appBar: _HomeAppBar(
         examName: bundle.exam.name,
+        examId: bundle.exam.id,
+        exams: data.exams,
         unopenedChests: game.unopenedChests,
+        onSwitchExam: (id) async {
+          final messenger = ScaffoldMessenger.of(context);
+          final exam = data.exams.firstWhere((e) => e.id == id);
+          await ref.read(appControllerProvider.notifier).switchExam(id);
+          messenger
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(content: Text('Switched to the ${exam.phrase}.')),
+            );
+        },
       ),
-      // A lazy list: only the cards near the viewport are built.
+      // A lazy list: only the cards near the viewport are built. Keyed by
+      // exam so a switch starts the new exam's path from the top.
       body: ListView(
+        key: ValueKey('home-list-${bundle.exam.id}'),
         padding: kPagePadding,
         children: [
           HomeHero(
@@ -201,10 +217,19 @@ class HomeScreen extends ConsumerWidget {
 }
 
 class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const _HomeAppBar({required this.examName, required this.unopenedChests});
+  const _HomeAppBar({
+    required this.examName,
+    required this.examId,
+    required this.exams,
+    required this.unopenedChests,
+    required this.onSwitchExam,
+  });
 
   final String examName;
+  final String examId;
+  final List<ExamInfo> exams;
   final int unopenedChests;
+  final ValueChanged<String> onSwitchExam;
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
@@ -213,11 +238,18 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final chests = unopenedChests;
-    const name = Text(
+    // With more than one exam shipped, the title is the exam switcher and
+    // the exam name carries a caret to say so.
+    final canSwitch = exams.length > 1;
+    final name = Text(
       'Zany Test Prep',
       overflow: TextOverflow.ellipsis,
       maxLines: 1,
-      style: TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
+      // One step smaller when the chip also has to hold the caret.
+      style: TextStyle(
+        fontWeight: FontWeight.w700,
+        fontSize: canSwitch ? 18 : 20,
+      ),
     );
     final exam = Text(
       examName,
@@ -235,48 +267,76 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
     // title ellipsizes rather than overflowing. A longer one ("AP Calc AB")
     // goes on a second line, shrinking to fit the bar if the text is large.
     final inline = examName.length <= 4;
-    return AppBar(
-      title: inline
-          ? Row(
+    final Widget title = inline
+        ? Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(child: name),
+              SizedBox(width: canSwitch ? 6 : 8),
+              Container(
+                padding: EdgeInsets.fromLTRB(8, 2, canSwitch ? 2 : 8, 2),
+                decoration: BoxDecoration(
+                  color: scheme.primaryContainer,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    exam,
+                    if (canSwitch)
+                      Icon(
+                        Icons.arrow_drop_down_rounded,
+                        size: 16,
+                        color: scheme.onPrimaryContainer,
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          )
+        : FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                const Flexible(child: name),
-                Gap.s,
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: scheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: exam,
+                const Text(
+                  'Zany Test Prep',
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
+                ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      examName,
+                      style: TextStyle(
+                        fontFamily: AppTheme.displayFont,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: scheme.primary,
+                      ),
+                    ),
+                    if (canSwitch)
+                      Icon(
+                        Icons.arrow_drop_down_rounded,
+                        size: 16,
+                        color: scheme.primary,
+                      ),
+                  ],
                 ),
               ],
-            )
-          : FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text(
-                    'Zany Test Prep',
-                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
-                  ),
-                  Text(
-                    examName,
-                    style: TextStyle(
-                      fontFamily: AppTheme.displayFont,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: scheme.primary,
-                    ),
-                  ),
-                ],
-              ),
             ),
+          );
+    return AppBar(
+      title: canSwitch
+          ? ExamSwitcher(
+              exams: exams,
+              currentId: examId,
+              onPicked: onSwitchExam,
+              child: title,
+            )
+          : title,
       // Rewards and Settings stay one tap away; Progress and Achievements
       // live in the overflow menu so the title fits on 360dp phones.
       actions: [
