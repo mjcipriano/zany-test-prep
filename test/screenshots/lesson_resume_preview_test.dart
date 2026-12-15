@@ -63,13 +63,21 @@ Future<void> _answerAndContinue(WidgetTester tester) async {
   if (field.evaluate().isNotEmpty) {
     await tester.enterText(field.first, '1');
   } else {
-    final choice = find.text('A').first;
-    await tester.scrollUntilVisible(
-      choice,
-      250,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.tap(choice);
+    // The question is a lazy list: under a long passage the choices are not
+    // built until they scroll near the viewport, so scroll until A exists.
+    final choice = find.text('A');
+    final list = tester.state<ScrollableState>(find.byType(Scrollable).first);
+    for (var i = 0; i < 40 && choice.evaluate().isEmpty; i++) {
+      final position = list.position;
+      if (position.pixels >= position.maxScrollExtent) break;
+      position.jumpTo(
+        (position.pixels + 250).clamp(0, position.maxScrollExtent).toDouble(),
+      );
+      await tester.pump();
+    }
+    await tester.ensureVisible(choice.first);
+    await tester.pumpAndSettle();
+    await tester.tap(choice.first);
   }
   await tester.pumpAndSettle();
   await tester.tap(find.text('Check'));
