@@ -144,6 +144,11 @@ def passage(body, title=None):
     return stim
 
 
+def code(body, title="Program"):
+    """A program listing, shown in a fixed-width font with its indentation kept."""
+    return {"type": "code", "title": title, "text": body}
+
+
 def pick(rng, d, easy, medium, hard):
     """The value for this difficulty; a list/tuple/range is sampled from."""
     v = {"easy": easy, "medium": medium, "hard": hard}[d]

@@ -297,6 +297,12 @@ class _StimulusView extends StatelessWidget {
     if (stimulus.isFigure && stimulus.figure != null) {
       return FigureView(figure: stimulus.figure!);
     }
+    if (stimulus.isCode) {
+      return CodeCard(
+        title: stimulus.title ?? 'Program',
+        code: stimulus.text ?? '',
+      );
+    }
     if (stimulus.isLongPassage) {
       return LongPassagePanel(stimulus: stimulus);
     }
@@ -348,6 +354,49 @@ class _StimulusView extends StatelessWidget {
     return _PassageCard(
       title: stimulus.title ?? 'Passage',
       text: stimulus.text ?? '',
+    );
+  }
+}
+
+/// A program listing in a fixed-width font. Lines never wrap, so indentation
+/// keeps its meaning; a long line scrolls sideways.
+class CodeCard extends StatelessWidget {
+  const CodeCard({super.key, required this.title, required this.code});
+  final String title;
+  final String code;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return AppCard(
+      color: scheme.surfaceContainer,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: scheme.primary,
+              fontFamily: AppTheme.displayFont,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          Gap.s,
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Text(
+              code,
+              softWrap: false,
+              style: const TextStyle(
+                fontFamily: 'monospace',
+                fontFamilyFallback: ['Courier New', 'Courier'],
+                fontSize: 14.5,
+                height: 1.45,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
