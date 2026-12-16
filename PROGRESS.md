@@ -37,8 +37,8 @@ way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
   History pattern, 90 developments, each with three wrong descriptions, causes and effects in
   `wrong_euro.py`, and ten source passages) and AP English Literature (`aplit`; `lit_gen.py`,
   `lit_reading.py`, and `lit_texts.py`, eighteen public-domain texts extracted by script from
-  Project Gutenberg editions, 216 hand-written questions, four term tables). 11,653 new
-  questions; 90,727 in all. Practice sections follow the College Board pages read in December
+  Project Gutenberg editions, 216 hand-written questions, four term tables). 11,941 new
+  questions; 91,015 in all. Practice sections follow the College Board pages read in December
   2026: APES 80 in 90 minutes, Macro and Micro 60 in 70, CSP 70 in 120, Euro 55 in 55,
   Lit 55 in 60.
 - **The rules are written down (3.5.0).** `docs/question-rules.md` lists every rule from the
@@ -71,6 +71,30 @@ way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
     the chiefs of staff and the dominions said in 1938). 72 of the 216 Lit keys and 36
     regenerated Precalculus, Calculus and Chemistry questions worked again by hand, all
     correct. New screens looked at as screenshots and run on an Android emulator.
+- **Checked against sources, and a figure system (3.5.0).** The owner asked for real graphs
+  and diagrams, more literature, and facts checked against sources, not from memory.
+  - *Figures.* `figures.py` and the app's `graph` and new `diagram` kinds: smooth curves,
+    shaded regions, open and closed points, negative axes, bars, histograms, dot and box
+    plots; circuits, free-body diagrams, food webs, cycles, layers, trees, pedigrees, Venn
+    diagrams, networks, flowcharts, particle boxes. `validate_content.py` rejects a
+    malformed figure. Reference: `docs/content.md` "Figures". No course question uses the
+    new kinds yet; that is the next piece of work.
+  - *AP Lit.* 24 more texts (42 in all, 504 reading questions), from Herbert to Faulkner.
+    The public-domain line in the United States is now first publication in 1930 or
+    earlier; each text's year and the page it was read on are in
+    `tools/audit/extract_lit_texts.py`. The new sets are the practice bank; lessons keep
+    the first 18 texts.
+  - *AP CSP.* Every term, wrong answer and near miss read against the course description;
+    10,800 generated programs run through a separate interpreter and 868 traced by hand,
+    all agreeing with the keys; binary-search questions with a second defensible answer
+    reworked; 16 terms added (136).
+  - *AP Environmental Science.* Every definition, situation, wrong answer and number read
+    against the course description and agency sources; ten answers a student could defend
+    replaced; 58 third wrong definitions that repeated an earlier one rewritten; numbers
+    corrected; two data families whose right answer sat at one end of the range spread
+    out; 9,900 calculation questions recomputed from their own text; 24 terms added (156).
+  - *Not yet checked against sources:* European History (beyond six passage claims),
+    Macroeconomics and Microeconomics, and 144 of the first 216 AP Lit answer keys.
 - **Measured on the new exams.** Right answer longest / shortest (chance 0.25): APES 0.23 /
   0.18, Macro 0.23 / 0.18, Micro 0.23 / 0.17, CSP 0.25 / 0.16, Euro 0.26 / 0.20, Lit 0.24 /
   0.14, Lang 0.23 / 0.15. `automated_checks.py`: 0 families with failures of 658. The PSAT

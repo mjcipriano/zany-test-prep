@@ -4,8 +4,9 @@ Two kinds of topic:
 
 * concept tables (poetic form and sound, figurative language, narration and
   structure, drama), built by concept_gen like the other concept courses;
-* reading questions on nine poems and nine passages of prose fiction or drama,
-  all in the public domain (lit_texts, lit_reading).
+* reading questions on poems and passages of prose fiction or drama, all in the
+  public domain: the first eighteen texts (lit_texts, lit_reading) and a second
+  list appended after them (lit_texts2, lit_reading2).
 
 Reading questions are written by hand, one function per question, so a lesson
 serves them in order, grouped by text, and never repeats one.
@@ -14,8 +15,12 @@ from __future__ import annotations
 
 from .ap_core import table_of, text
 from .concept_gen import topic
-from .lit_reading import SETS
+from .lit_reading import SETS as _FIRST
+from .lit_reading2 import SETS as _SECOND
 from .teaching_ap import card
+
+# The first list keeps its place, so its sets stay lit-1 to lit-18 and its questions keep their ids.
+SETS = list(_FIRST) + list(_SECOND)
 
 OVERLAPS = {
     "lit_poetics": ("blank verse ~ free verse, iambic pentameter; sonnet ~ volta, quatrain, couplet; "
@@ -146,10 +151,24 @@ _READ = _authored()
 
 FAMILIES = {**table_of(*TOPICS), **_READ}
 
-# questions in each lesson, by tier (the concept topics use the usual 12)
-TIERS = {skill: tuple((t, len(fns[t])) for t in ("easy", "medium", "hard")) for skill, fns in _READ.items()}
-# practice-bank size per tier; authored topics have no bank beyond their lessons
+
+
+def _per_tier(sets):
+    """{skill: {tier: number of questions}} in a list of sets"""
+    out = {skill: {"easy": 0, "medium": 0, "hard": 0} for skill in READING.values()}
+    for tier, _kind, _stim, questions in sets:
+        for q in questions:
+            out[READING[q[0]]][tier] += 1
+    return out
+
+
+# questions in each lesson, by tier (the concept topics use the usual 12): a lesson holds the first
+# list's questions, which come first in each tier, so released lessons keep their questions and ids
+TIERS = {skill: tuple((t, n[t]) for t in ("easy", "medium", "hard")) for skill, n in _per_tier(_FIRST).items()}
+# practice-bank size per tier: 12 drawn for a concept topic; for a reading topic the second list's
+# questions (a lesson may hold 25 at most, and the bank never repeats a lesson's question)
 BANK = {skill: 12 for skill, _ in TOPICS}
+BANK.update({skill: max(n.values()) for skill, n in _per_tier(_SECOND).items() if max(n.values())})
 
 UNITS = [
     ("lit_u1", "Unit 1 · Reading Fiction", ["lit_narrative", "lit_prose_character", "lit_prose_narration"]),

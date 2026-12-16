@@ -13,7 +13,10 @@ TAGS = ["computer_science"]
 OVERLAPS = {
     "csp_development": ("iterative development ~ incremental development; program documentation ~ comment; "
                         "run-time error ~ overflow error, logic error; program input ~ event, user interface; "
-                        "pair programming ~ iterative development"),
+                        "pair programming ~ iterative development; program output ~ user interface; "
+                        "testing ~ iterative development, incremental development; "
+                        "program specification ~ program documentation; "
+                        "debugging ~ testing, logic error, run-time error, syntax error, iterative development"),
     "csp_binary": ("bit ~ byte, binary number; analog data ~ sampling; digital data ~ sampling, pixel, character encoding; "
                    "abstraction ~ character encoding; lossy compression ~ pixel; byte ~ character encoding"),
     "csp_data": ("citizen science ~ crowdsourcing; data cleaning ~ data transformation, filtering; "
@@ -25,22 +28,29 @@ OVERLAPS = {
     "csp_control": ("selection ~ conditional statement, nested conditional; conditional statement ~ nested conditional; "
                     "iteration ~ counted loop, condition-controlled loop, infinite loop; "
                     "condition-controlled loop ~ infinite loop; Boolean expression ~ relational operator, logical operator; "
-                    "sequencing ~ trace"),
+                    "sequencing ~ hand tracing"),
     "csp_lists": ("list ~ element, index, traversal; element ~ index; append ~ insert; "
                   "procedure ~ procedural abstraction, library, return value; parameter ~ argument; "
-                  "procedural abstraction ~ library"),
+                  "procedural abstraction ~ library; modularity ~ procedure, procedural abstraction; "
+                  "application program interface (API) ~ library, procedural abstraction"),
     "csp_algorithms": ("efficiency ~ reasonable time, unreasonable time; heuristic ~ optimization problem; "
                        "decision problem ~ undecidable problem; algorithm ~ linear search, binary search; "
-                       "simulation ~ random number generator; unreasonable time ~ optimization problem"),
+                       "simulation ~ random number generator; unreasonable time ~ optimization problem; "
+                       "decidable problem ~ decision problem, algorithm"),
     "csp_internet": ("fault tolerance ~ redundancy, routing; protocol ~ TCP, IP address; packet ~ TCP, routing; "
-                     "parallel computing ~ distributed computing; computer network ~ protocol, distributed computing"),
+                     "parallel computing ~ distributed computing; computer network ~ protocol, distributed computing; "
+                     "Internet ~ computer network, routing, protocol; speedup ~ parallel computing; "
+                     "computing system ~ computing device, computer network, Internet, distributed computing, parallel computing; "
+                     "computing device ~ routing; path ~ routing, packet, computer network; "
+                     "HTTP ~ protocol, World Wide Web"),
     "csp_impact": ("intellectual property ~ copyright, plagiarism; copyright ~ Creative Commons, plagiarism; "
                    "open source ~ open access, Creative Commons; digital footprint ~ targeted advertising; "
                    "computing bias ~ unintended consequence; computing innovation ~ unintended consequence"),
     "csp_safety": ("encryption ~ symmetric key encryption, public key encryption; "
                    "symmetric key encryption ~ public key encryption; public key encryption ~ certificate authority; "
                    "multifactor authentication ~ strong password; keylogging ~ malware; "
-                   "personally identifiable information ~ cookie, phishing; phishing ~ rogue access point"),
+                   "personally identifiable information ~ cookie, phishing; phishing ~ rogue access point; "
+                   "computer virus ~ malware; decryption ~ encryption, symmetric key encryption, public key encryption"),
 }
 
 
@@ -67,6 +77,10 @@ syntax error | a mistake in which the rules of the programming language are brok
 logic error | a mistake that lets a program run but makes it behave incorrectly | A program averages three scores but divides by two, and prints the wrong result. | A game runs without complaint but awards points to the wrong player. | errors
 run-time error | a mistake that occurs while a program is running and makes it stop unexpectedly | A program crashes when it tries to divide by zero. | An app halts when it asks for the tenth item of a list that has only five. | errors
 overflow error | an error that occurs when a number is too large for the bits set aside to store it | A counter stored in 8 bits passes 255 and wraps around to 0. | Adding two large integers gives a negative result because the answer needs more bits than are available. | errors
+program output | data that a program sends to a device, such as a screen or a speaker | A weather app shows tomorrow's forecast on a phone's screen. | A game plays a chime through the speaker when a level is finished. | design
+program specification | a statement of the requirements that a program must meet | Before any code is written, a document lists what an attendance app must do: record each absence and email a weekly total. | A client and a programmer agree in writing on the inputs a tool will accept and the results it must give. | design
+testing | the running of a program with chosen inputs to check that it gives the expected results | A programmer enters scores of 0, 100 and 101 to confirm that each one is handled as planned. | Before release, a team feeds an app the largest and smallest values it should accept and compares what it does with what it should do. | process
+debugging | the finding and correcting of errors in a program | A programmer adds extra DISPLAY lines to see where a total first goes wrong, then repairs the faulty line. | After a crash is reported, a developer reproduces it, tracks it to one statement and corrects that statement. | process
 """),
     _t("csp_binary", "Binary & Data Representation",
        "Everything a computer stores, from numbers to songs, is a pattern of bits. The patterns mean something only "
@@ -96,7 +110,7 @@ data transformation | the changing of every item of data in the same way to prod
 visualization | the presentation of data in a chart, graph or map so that patterns are easier to see | A line graph shows that a city's bike rentals climb every summer. | A map shades each county by its vaccination rate. | process
 correlation | a relationship in which two variables tend to change together | Towns with more libraries also tend to have higher test scores. | Ice cream sales and sunburns rise and fall together. | pitfalls
 data bias | a systematic distortion in data caused by how it was collected or by whom it represents | A voice assistant trained mostly on men's voices understands women less well. | A survey taken only by phone leaves out people who have no phone. | pitfalls
-scalability | the ability of a system to keep working well as the amount of data or the number of users grows | A site built for a hundred visitors still responds quickly with a million. | A method that handles a thousand records fails to finish on a billion. | pitfalls
+scalability | the ability of a system to keep working well as the amount of data or the number of users grows | A site built for a hundred visitors still responds quickly with a million. | A company adds servers as its records grow from a thousand to a billion, and searches stay fast. | pitfalls
 citizen science | research in which members of the public help collect or analyze data | Thousands of volunteers count birds in their backyards and submit the totals. | Home computer users classify photos of galaxies for astronomers. | sources
 crowdsourcing | the practice of obtaining input, ideas or funding from a large number of people, usually online | A mapping app improves its traffic reports using updates sent by drivers. | An inventor raises money for a product from thousands of small online contributions. | sources
 """),
@@ -122,14 +136,14 @@ substring | a part of a longer sequence of characters | The first three letters 
 sequencing | the execution of statements one after another in the order they are written | A program asks for a name, then stores it, then displays a greeting, in that order. | Swapping two lines of a program changes its result. | structures
 selection | the use of a condition to decide which part of a program runs | A program displays "pass" if a score is at least 60 and "retry" otherwise. | Code checks whether a password matches before opening an account. | structures
 iteration | the repetition of part of a program | A block of code runs once for each of 30 students. | A program keeps asking for a password until the right one is entered. | structures
-trace | the following of a program by hand, one step at a time, to record how its values change | A student writes the value of each variable beside every line of a short program. | To find a bug, a programmer steps through the code on paper with sample input. | structures
+hand tracing | the following of a program on paper, one step at a time, to record how its values change | A student writes the value of each variable beside every line of a short program. | To find a bug, a programmer steps through the code on paper with sample input. | structures
 conditional statement | a statement that runs a block of code only when a test is true | An IF block gives a discount when the total is over $50. | An IF with an ELSE prints one of two messages. | structures
 nested conditional | an IF statement placed inside another IF statement | A program first checks whether a user is logged in and, only if so, checks whether the user is an administrator. | Inside the ELSE part of one IF, a second IF tests a further condition. | structures
 Boolean expression | a piece of code that evaluates to true or false | The text (age ≥ 18) AND (hasTicket) works out to false. | A loop continues until x > 100 becomes true. | conditions
 relational operator | a symbol that compares two values and gives true or false | The symbols =, ≠, <, >, ≤ and ≥ appear in conditions. | A program uses ≥ to test whether a score reaches the passing mark. | conditions
 logical operator | a word, such as AND, OR or NOT, that combines or reverses true-or-false values | Two conditions are joined so that both must hold. | A condition is reversed by placing NOT in front of it. | conditions
 counted loop | a block that repeats a fixed number of times | REPEAT 5 TIMES draws five squares. | A block runs exactly once for each of the 12 months. | loops
-condition-controlled loop | a block that repeats until a test becomes true | REPEAT UNTIL (lives = 0) keeps a game running. | A program keeps halving a number until it is less than 1. | loops
+condition-controlled loop | a block that repeats until a test becomes true | REPEAT UNTIL(lives = 0) keeps a game running. | A program keeps halving a number until it is less than 1. | loops
 infinite loop | a block whose ending condition is never met, so that it repeats forever | A program repeats until x = 0, but x only ever grows. | An app freezes because a condition that should end its repetition can never become true. | loops
 """, extra=[cp_cond, cp_loop]),
     _t("csp_lists", "Lists & Procedures",
@@ -147,10 +161,12 @@ argument | a value supplied to a procedure when it is called | In the call area(
 return value | the result a procedure sends back to the code that called it | The call max(3, 9) gives back 9, which is then displayed. | A procedure computes a total and hands it to the statement that asked for it. | procedures
 procedural abstraction | the use of a procedure by its name and purpose, without needing to know how it works inside | A programmer calls sort(names) without ever reading the sorting code. | A procedure's body is rewritten to run faster, and the programs that call it need no changes. | procedures
 library | a collection of procedures written by others that can be used in new programs | A programmer imports ready-made math functions instead of writing them. | An app uses an existing package to draw charts. | procedures
+modularity | the division of a program into separate subprograms | A game's code is split into one procedure for drawing, one for scoring and one for reading input. | A team divides a large program into parts that can each be written and tested alone. | procedures
+application program interface (API) | a specification of how the procedures in a library behave and how they are to be used | The published reference for a mapping package lists each procedure, the arguments it expects and what it gives back. | A programmer reads that getWeather(city) needs a city's name and returns a temperature, without ever seeing its code. | procedures
 """, extra=[cp_list, cp_proc]),
     _t("csp_algorithms", "Algorithms & Efficiency",
-       "An algorithm is a precise method for solving a problem. Some problems have fast algorithms, some have only "
-       "slow ones, and a few have none at all.", """
+       "An algorithm is a precise method for solving a problem. Some problems have fast algorithms, others have only "
+       "slow ones, and for some no algorithm exists at all.", """
 algorithm | a finite set of instructions that accomplishes a specific task | A numbered set of steps finds the largest of a group of numbers. | Step-by-step directions sort a deck of cards. | basics
 simulation | a program that models a real-world process in order to study it | A model of traffic tests a new signal pattern without closing any streets. | A program imitates the spread of a disease under different vaccination rates. | basics
 random number generator | a procedure that produces unpredictable values within a range | RANDOM(1, 6) is used to act as a die. | A game places each monster at an unpredictable spot on the map. | basics
@@ -163,6 +179,7 @@ heuristic | an approach that finds a good-enough solution when finding the best 
 optimization problem | a problem of finding the best solution among many possible ones | A planner looks for the shortest route that visits twenty cities. | A program searches for the cheapest way to pack orders into boxes. | problems
 decision problem | a problem with a yes-or-no answer | Is 7,919 a prime number? | Does a path exist between two points in a maze? | problems
 undecidable problem | a problem for which no single method can give a correct yes-or-no answer in every case | No program can tell, for every possible program and input, whether that program will eventually stop. | Computer scientists proved that a certain question can never be settled by one general procedure. | problems
+decidable problem | a yes-or-no problem for which one method can be written that gives a correct answer for every input | "Is this whole number even?" can be answered correctly for every number by one short method. | For any word whatever, one procedure reports correctly whether or not it reads the same backward as forward. | problems
 """, extra=[cp_search]),
     _t("csp_internet", "Networks & the Internet",
        "The Internet is a network of networks. It works because every device follows the same rules, and it keeps "
@@ -171,7 +188,7 @@ computer network | a group of connected computing devices that can send and rece
 packet | a small chunk of data, with addressing information, sent from one device to another | A photo is broken into many numbered pieces that travel separately and are reassembled. | Each piece of a message carries the address of its destination. | structure
 routing | the process of finding a path for data from sender to receiver | Devices along the way pass a message from one to the next toward its destination. | Data crossing a continent passes through a dozen machines, each choosing the next hop. | structure
 protocol | an agreed set of rules for how devices communicate | Every device on the Internet formats and addresses data in the same agreed way. | Two machines made by different companies exchange data because they follow a shared standard. | rules
-IP address | a unique number assigned to a device on the Internet | A laptop is identified online as 172.16.254.1. | Data reaches the right machine because each one has its own numeric label. | rules
+IP address | a unique number assigned to a device on the Internet | A laptop is identified on the Internet as 203.0.113.25. | Data reaches the right machine because each one has its own numeric label. | rules
 TCP | a set of rules that makes sure pieces of data arrive complete and in order, resending any that are lost | A file transfer waits for a missing piece to be sent again before finishing. | Pieces of a web page that arrive out of order are put back in sequence. | rules
 World Wide Web | a system of linked pages and files that is reached over the Internet | A student clicks a link and moves from one page to another on a different server. | Browsers request documents from servers using HTTP. | rules
 bandwidth | the maximum amount of data that can be sent over a connection in a given time | A home connection is rated at 300 megabits per second. | A video stutters because the link cannot carry enough data each second. | performance
@@ -179,6 +196,13 @@ fault tolerance | the ability of a system to keep working when some of its parts
 redundancy | the inclusion of extra components or paths that can take over if others fail | Two cities are joined by several separate cables instead of one. | A data center keeps duplicate servers ready. | performance
 parallel computing | the splitting of a task into parts that run at the same time on several processors | A four-core chip renders four sections of an image at once. | A program finishes sooner because separate processors handle separate pieces simultaneously. | computing
 distributed computing | the use of many separate computers, connected to one another, to work on one problem | Thousands of home computers each analyze a slice of telescope data. | A search company spreads a query across machines in several data centers. | computing
+Internet | a worldwide network of interconnected networks that all use the same open protocols | A home network, a university network and a phone company's network are joined, so a device on any one can reach a device on the others. | A message leaves a school's network, crosses several networks owned by different companies and arrives on another continent. | structure
+sequential computing | a model in which operations are carried out in order, one at a time | A single processor adds up a million numbers, taking them strictly one after another. | A program's three steps take 4, 6 and 5 seconds, and the whole run takes 15 seconds because no two steps overlap. | computing
+speedup | the time a task takes when run sequentially divided by the time it takes when run in parallel | A job that needs 60 seconds on one processor needs 20 seconds on four, a ratio of 3. | A team divides a calculation's old running time of 50 seconds by its new time across eight cores, 20 seconds, and reports 2.5. | performance
+computing device | a physical object that can run a program | A router in a hall closet runs the software that forwards a household's data. | A sensor strapped to a water pipe runs a small program that reports each leak it detects. | structure
+computing system | a group of computing devices and programs that work together for a common purpose | A doorbell camera, a phone and the app that links them work together to show a visitor's face. | A store's tills, its stock server and their software act as one to keep the inventory current. | structure
+path | a sequence of directly connected devices that begins at the sender and ends at the receiver | A message goes from a laptop to a router, to a second router and then to a server, each joined to the next. | A diagram traces the five linked machines that a request crosses between a phone and a website. | structure
+HTTP | the protocol that browsers and servers use to request and deliver the pages of the World Wide Web | A browser asks a server for a page, and the server sends it back, both following the Web's own agreed rules. | The first letters of a page's address name the set of rules by which the page will be fetched. | rules
 """),
     _t("csp_impact", "Impact of Computing",
        "A computing innovation changes how people live, and not always as its makers intended. This topic covers who "
@@ -193,7 +217,7 @@ intellectual property | creations of the mind, such as writing, music and softwa
 copyright | the legal right of a creator to control the copying and use of an original work | A photographer can stop a website from using her picture without permission. | A novel may not be reprinted without its author's consent. | ownership
 Creative Commons | a set of public licenses that let creators state in advance how others may use their work | A musician marks a song as free to share as long as she is credited. | A photographer chooses a license that allows reuse but not commercial sale. | ownership
 open source | software whose code is made freely available for anyone to use, study and change | Volunteers around the world improve a web browser whose code is published online. | A company builds a product on a free operating system and adapts its code. | ownership
-open access | research and data made freely available online without cost or most restrictions | A journal lets anyone read its articles without a subscription. | A government posts its weather records for public download at no charge. | ownership
+open access | research made freely available online, with no cost to read it and few limits on its use | A journal lets anyone read its articles without a subscription. | A university posts its researchers' published studies online for anyone to download at no charge. | ownership
 plagiarism | the presentation of someone else's work as one's own | A student submits code copied from a website without credit. | An essay reuses a classmate's paragraphs with no acknowledgment. | ownership
 """),
     _t("csp_safety", "Safe Computing",
@@ -206,11 +230,13 @@ symmetric key encryption | a method in which the same secret key is used both to
 public key encryption | a method in which a message is scrambled with a key anyone may know and unscrambled with a private key only the receiver holds | A browser locks a credit card number with a store's published key, and only the store can unlock it. | Anyone can send Ana a secret message, but only Ana's private key can open it. | protection
 certificate authority | an organization that issues digital certificates confirming who owns an encryption key | Before showing a padlock icon, a browser checks that a trusted third party vouches for a site's identity. | A company applies to a recognized issuer for proof that its website is genuine. | protection
 multifactor authentication | the requirement of two or more kinds of proof of identity to gain access | A bank asks for a password and then a code sent to the user's phone. | An office door needs both a badge and a fingerprint. | protection
-strong password | a login secret that is long and hard to guess, mixing different kinds of characters | A user replaces "soccer" with a 16-character phrase of words, digits and symbols. | A site rejects any login secret that is short or found in a dictionary. | protection
+strong password | a login secret that is easy for its owner to remember but hard for anyone else to guess | A user replaces "soccer" with a long phrase of unrelated words that she can recall and no one who knows her could guess. | A site rejects any login secret that is short or found in a dictionary. | protection
 phishing | an attempt to trick someone into revealing private information by posing as a trusted source | An email that appears to come from a bank asks the reader to "confirm" a password on a fake site. | A text message claiming to be from a delivery service links to a counterfeit login page. | attacks
 keylogging | the recording of every key a person presses in order to steal passwords and other information | Hidden software on a library computer captures everything typed, including logins. | A small device plugged in behind a keyboard stores each keystroke. | attacks
 malware | software designed to damage a system or take control of part of it | A downloaded "free game" secretly locks the owner's files and demands payment. | A program installed without consent uses a computer to send spam. | attacks
 rogue access point | a wireless connection point that gives unauthorized access to a secure network or intercepts its traffic | An attacker sets up Wi-Fi named "Airport Free" and reads what travelers send through it. | An employee plugs an unapproved wireless router into the office network, opening it to outsiders. | attacks
+computer virus | a malicious program that can copy itself and get into a computer without permission | An infected email attachment, once opened, attaches copies of itself to other files on the computer. | A harmful program hides inside a legitimate one and spreads to each new machine that runs it. | attacks
+decryption | the turning of scrambled data back into readable form | A bank's server uses its private key to recover the card number that a browser sent in scrambled form. | A friend types the shared secret, and a jumbled note becomes readable again. | protection
 """),
 ]
 

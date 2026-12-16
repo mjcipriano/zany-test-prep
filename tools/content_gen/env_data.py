@@ -64,7 +64,9 @@ def ed_water(rng, d):
                     [(f"{col[j]:g} mg/L", f"That is the reading at site {j + 1}; subtract the reading at site {i + 1}."),
                      (f"{col[i]:g} mg/L", f"That is the reading at site {i + 1}."),
                      (f"{round(abs(other[j] - other[i]), 1):g} mg/L", "That is the change in the other measurement."),
-                     (f"{round(col[i] + col[j], 1):g} mg/L", "Subtract the two readings; do not add them.")],
+                     (f"{round(col[i] + col[j], 1):g} mg/L", "Subtract the two readings; do not add them."),
+                     (f"{round(abs(col[i + 1] - col[i]), 1):g} mg/L", f"That is the change from site {i + 1} to site {i + 2} only."),
+                     (f"{round(abs(col[j] - col[j - 1]), 1):g} mg/L", f"That is the change from site {j} to site {j + 1} only.")],
                     sub="water_quality",
                     why=f"{name.capitalize()} is {col[i]:g} mg/L at site {i + 1} and {col[j]:g} mg/L at site {j + 1}: a {word} of {diff:g} mg/L.")
     if d == "medium":
@@ -77,11 +79,13 @@ def ed_water(rng, d):
                         f"dissolved oxygen falls from {do[gap]} to {do[gap + 1]} mg/L, as it does when nutrients feed algae whose "
                         "decay uses up oxygen.")
     drop = (do[0] - do[4]) / do[0] * 100
+    slips = [((do[0] - do[4]) / do[4] * 100, "Divide the change by the starting value, at site 1."),
+             (do[4] / do[0] * 100, "That is site 5 as a percent of site 1, not the fall."),
+             ((do[0] - do[4]) * 10, "A percent change is the change divided by the starting value."),
+             ((do[gap] - do[gap + 1]) / do[gap] * 100, "That is the fall across one stretch only.")]
+    # "about what percent": no wrong choice may sit within a few points of the right one
     return _ask(rng, stim, "By about what percent does dissolved oxygen fall between site 1 and site 5?", f"{_g(drop, 0)}%",
-                [(f"{_g((do[0] - do[4]) / do[4] * 100, 0)}%", "Divide the change by the starting value, at site 1."),
-                 (f"{_g(do[4] / do[0] * 100, 0)}%", "That is site 5 as a percent of site 1, not the fall."),
-                 (f"{_g((do[0] - do[4]) * 10, 0)}%", "A percent change is the change divided by the starting value."),
-                 (f"{_g((do[gap] - do[gap + 1]) / do[gap] * 100, 0)}%", "That is the fall across one stretch only.")],
+                [(f"{_g(v, 0)}%", note) for v, note in slips if abs(v - drop) >= 4],
                 sub="water_quality",
                 why=f"({do[0]} − {do[4]}) ÷ {do[0]} = {_g(drop / 100, 2)}, a fall of about {_g(drop, 0)}%.")
 
@@ -99,12 +103,13 @@ def ed_energy(rng, d):
     solar = rest - hydro - wind
     if min(hydro, wind, solar) <= 0:
         raise Degenerate("mix does not add up")
-    rows = [("Coal", coal, 1000), ("Natural gas", gas, 500), ("Nuclear", nuclear, 0), ("Hydroelectric", hydro, 0),
+    # U.S. plants in 2023 released about 1,050 g of CO2 per kWh from coal and 435 g from natural gas (EIA).
+    rows = [("Coal", coal, "1,000"), ("Natural gas", gas, 450), ("Nuclear", nuclear, 0), ("Hydroelectric", hydro, 0),
             ("Wind", wind, 0), ("Solar", solar, 0)]
     stim = table("Electricity generated in one country in a year, and the carbon dioxide each source releases at the plant",
                  ["Source", "Share (%)", "CO2 (g per kWh)"], rows)
     renewable, fossil = hydro + wind + solar, coal + gas
-    average = coal * 10 + gas * 5
+    average = coal * 10 + gas * 9 // 2
     if d == "easy":
         return _ask(rng, stim, "What share of the country's electricity comes from renewable sources?", f"{renewable}%",
                     [(f"{renewable + nuclear}%", "Nuclear power releases little carbon, but uranium is not a renewable resource."),
@@ -115,42 +120,48 @@ def ed_energy(rng, d):
     if d == "medium":
         return _ask(rng, stim, "On average, how much carbon dioxide is released for each kilowatt-hour generated?",
                     f"{average} g",
-                    [(f"{fossil * 5} g", "Coal releases 1,000 g per kWh, not 500."),
+                    [(f"{fossil * 9 // 2} g", "Coal releases 1,000 g per kWh, not 450."),
                      (f"{coal * 10} g", "Natural gas adds to the total as well."),
-                     (f"{coal * 5 + gas * 10} g", "Match each rate to its own source: coal 1,000 and natural gas 500."),
-                     (f"{fossil * 10} g", "Natural gas releases 500 g per kWh, not 1,000.")],
+                     (f"{coal * 9 // 2 + gas * 10} g", "Match each rate to its own source: coal 1,000 and natural gas 450."),
+                     (f"{fossil * 10} g", "Natural gas releases 450 g per kWh, not 1,000."),
+                     ("725 g", "That is the plain average of the two rates; weight each rate by its share of generation.")],
                     sub="energy_data",
-                    why=f"Weight each rate by its share: {coal / 100:g} × 1,000 + {gas / 100:g} × 500 = {average} g per kWh. The "
+                    why=f"Weight each rate by its share: {coal / 100:g} × 1,000 + {gas / 100:g} × 450 = {average} g per kWh. The "
                         "other sources add nothing at the plant.")
-    cut = coal * 10 / average * 100
-    return _ask(rng, stim, "The country replaces all of its coal generation with wind power. By about what percent do its "
+    name, share, part, other = rng.choice([("coal", coal, coal * 10, "Natural gas"), ("natural gas", gas, gas * 9 // 2, "Coal")])
+    cut = part / average * 100
+    slips = [(share, f"That is the share of generation from {name}; its share of emissions is different."),
+             (100 - cut, "That is the share of emissions that remains."),
+             (share / fossil * 100, "Weight each fuel by what it releases per kilowatt-hour, not only by how much it generates."),
+             (100, f"{other} still releases carbon dioxide.")]
+    return _ask(rng, stim, f"The country replaces all of its {name} generation with wind power. By about what percent do its "
                            "carbon dioxide emissions from electricity fall?", f"{_g(cut, 0)}%",
-                [(f"{coal}%", "That is coal's share of generation; coal's share of emissions is larger."),
-                 (f"{_g(100 - cut, 0)}%", "That is the share of emissions that remains."),
-                 (f"{_g(coal / fossil * 100, 0)}%", "Coal releases twice as much per kilowatt-hour as natural gas."),
-                 ("100%", "Natural gas still releases carbon dioxide.")],
+                [(f"{_g(v, 0)}%", note) for v, note in slips if abs(v - cut) >= 4],
                 sub="energy_data",
-                why=f"Coal accounts for {coal * 10} of the {average} g released per average kWh: {coal * 10} ÷ {average} = about {_g(cut, 0)}%.")
+                why=f"{name.capitalize()} accounts for {part} of the {average} g released per average kWh: {part} ÷ {average} = "
+                    f"about {_g(cut, 0)}%.")
 
 
 # --------------------------------------------------------------------------- a population curve
 
-_SPECIES = ["deer on an island", "trout in a stocked lake", "rabbits in a fenced reserve", "wolves in a national park",
+_SPECIES = ["deer on an island", "trout in a stocked lake", "rabbits in a fenced reserve", "geese on a river marsh",
             "finches on an island", "elk in a mountain valley"]
 
 
 @retrying
 def ed_population(rng, d):
     """Logistic growth: a population levels off at its carrying capacity."""
-    k = rng.choice([400, 600, 800, 1000])
-    shape = rng.choice([(0.05, 0.12, 0.3, 0.65, 0.88, 0.97, 1.0), (0.05, 0.1, 0.25, 0.5, 0.8, 0.95, 1.0),
-                        (0.1, 0.2, 0.45, 0.75, 0.9, 1.0, 1.0)])
-    years = [0, 2, 4, 6, 8, 10, 12]
+    k = rng.choice([400, 500, 600, 800, 1000, 1200])
+    # Three S-shaped curves whose steepest stretch falls in a different two-year period, each
+    # clearly steeper than the next steepest, and each flat at the end.
+    shape = rng.choice([(0.05, 0.15, 0.5, 0.75, 0.9, 0.97, 1.0, 1.0), (0.05, 0.12, 0.3, 0.65, 0.88, 0.97, 1.0, 1.0),
+                        (0.04, 0.08, 0.18, 0.4, 0.78, 0.95, 1.0, 1.0)])
+    years = [0, 2, 4, 6, 8, 10, 12, 14]
     pop = [round(k * f / 10) * 10 for f in shape]
     who = rng.choice(_SPECIES)
-    stim = graph(f"Number of {who}", "Years since the first count", "Population", 12, int(k * 1.25) // 100 * 100,
+    stim = graph(f"Number of {who}", "Years since the first count", "Population", 14, int(k * 1.25) // 100 * 100,
                  [("", list(zip(years, pop)))], x_step=2, y_step=k // 4 if k % 400 == 0 else 200)
-    gains = [pop[i + 1] - pop[i] for i in range(6)]
+    gains = [pop[i + 1] - pop[i] for i in range(7)]
     if d == "easy":
         return _ask(rng, stim, "According to the graph, what is the carrying capacity of this environment for the population?",
                     f"{k:,}",
@@ -160,11 +171,11 @@ def ed_population(rng, d):
                      (f"{pop[2]:,}", "The population is still growing at that point.")],
                     sub="population_data", why=f"The curve levels off at about {k:,}: the number the environment can support.")
     if d == "medium":
-        best = max(range(6), key=lambda i: gains[i])
+        best = max(range(7), key=lambda i: gains[i])
         if sorted(gains)[-1] == sorted(gains)[-2]:
             raise Degenerate("two intervals tie")
         span = lambda i: f"Between years {years[i]} and {years[i + 1]}"
-        others = [i for i in range(6) if i != best]
+        others = [i for i in range(7) if i != best]
         rng.shuffle(others)
         return _ask(rng, stim, "During which period did the population grow fastest?", span(best),
                     [(span(i), "Growth is fastest where the curve is steepest.") for i in others[:3]],
@@ -186,10 +197,12 @@ def ed_population(rng, d):
 # --------------------------------------------------------------------------- a trend over decades
 
 _TRENDS = [
-    ("Carbon dioxide at a monitoring station", "CO2 (parts per million)", 320, (12, 16, 20), 440, 20, "ppm", 300),
-    ("Summer sea ice in a polar sea", "Ice area (thousand km²)", 800, (-40, -60, -80), 1000, 200, "thousand km²", 0),
-    ("Glacier length in a mountain valley", "Length (km)", 20, (-1, -2), 24, 4, "km", 0),
-    ("Protected land in one country", "Protected area (thousand km²)", 40, (10, 20), 200, 40, "thousand km²", 0),
+    # CO2 follows the Mauna Loa record, which rose from 326 ppm in 1970 to 414 ppm in 2020 (NOAA): about
+    # 18 ppm a decade. Each axis is scaled so that one decade's change is a visible step.
+    ("Carbon dioxide at a monitoring station", "CO2 (parts per million)", 325, (16, 18, 20), 440, 20, "ppm", 300),
+    ("Summer sea ice in a polar sea", "Ice area (thousand km²)", 800, (-40, -60, -80), 900, 100, "thousand km²", 300),
+    ("Glacier length in a mountain valley", "Length (km)", 20, (-1, -2), 22, 2, "km", 8),
+    ("Protected land in one country", "Protected area (thousand km²)", 40, (10, 20), 160, 20, "thousand km²", 0),
 ]
 
 
@@ -200,19 +213,20 @@ def ed_trend(rng, d):
     per = rng.choice(slopes)                                # change per decade
     years = [1970, 1980, 1990, 2000, 2010, 2020]
     vals = [start + per * i for i in range(6)]
-    if min(vals) <= 0 or max(vals) > y_max:
+    if min(vals) <= y_min or max(vals) > y_max:
         raise Degenerate("trend leaves the axis")
     stim = graph(caption, "Decades since 1970", y_label, 5, y_max, [("", list(zip(range(6), vals)))], x_step=1, y_step=y_step,
                  y_min=y_min)
     what = caption.split(" in ")[0].split(" at ")[0].lower()
     if d == "easy":
         i = rng.choice([2, 3, 4])
-        return _ask(rng, stim, f"The horizontal axis counts decades from 1970, so 1 is 1980 and 2 is 1990. What was the value "
-                               f"in {years[i]}?", f"{vals[i]:g} {unit}",
-                    [(f"{vals[i - 1]:g} {unit}", f"{years[i]} is {i} decades after 1970."),
-                     (f"{vals[i + 1]:g} {unit}", f"{years[i]} is {i} decades after 1970."),
+        return _ask(rng, stim, f"The horizontal axis counts decades from 1970, so 1 is 1980 and 2 is 1990. About what was the "
+                               f"value in {years[i]}?", f"{vals[i]:g} {unit}",
+                    [(f"{vals[i - 1]:g} {unit}", f"That is the value in {years[i - 1]}; {years[i]} is {i} decades after 1970."),
+                     (f"{vals[i + 1]:g} {unit}", f"That is the value in {years[i + 1]}; {years[i]} is {i} decades after 1970."),
                      (f"{vals[0]:g} {unit}", "That is the value in 1970."),
-                     (f"{vals[i] + per / 2:g} {unit}", f"Read the value above {i} on the horizontal axis.")],
+                     (f"{vals[5]:g} {unit}", "That is the value in 2020."),
+                     (f"{vals[i - 2]:g} {unit}", f"That is the value in {years[i - 2]}; {years[i]} is {i} decades after 1970.")],
                     sub="trend_data", why=f"{years[i]} is {i} decades after 1970, where the line stands at {vals[i]:g} {unit}.")
     if d == "medium":
         return _ask(rng, stim, f"The horizontal axis counts decades from 1970. At what average rate did the value change "
@@ -249,7 +263,8 @@ def ed_dose(rng, d):
     """A toxicity test: the share of test animals killed at each dose."""
     doses = rng.choice([[0, 5, 10, 20, 40, 80], [0, 10, 20, 40, 80, 160], [0, 25, 50, 100, 200, 400]])
     i50 = rng.choice([2, 3, 4])                              # the row at which half die
-    curve = {2: [0, 20, 50, 80, 95, 100], 3: [0, 0, 15, 50, 85, 100], 4: [0, 0, 5, 20, 50, 90]}[i50]
+    curve = rng.choice({2: [[0, 20, 50, 80, 95, 100]], 3: [[0, 0, 15, 50, 85, 100], [0, 5, 20, 50, 85, 100]],
+                        4: [[0, 0, 5, 20, 50, 90], [0, 0, 0, 20, 50, 90], [0, 0, 0, 10, 50, 85]]}[i50])
     j50 = rng.choice([x for x in (2, 3, 4) if x != i50])
     other = {2: [0, 25, 50, 75, 90, 100], 3: [0, 5, 20, 50, 80, 95], 4: [0, 0, 10, 25, 50, 85]}[j50]
     stim = table("Percent of rats that died within two weeks of a single dose (dose in mg per kg of body mass)",
@@ -278,14 +293,17 @@ def ed_dose(rng, d):
     if threshold == 0:
         raise Degenerate("no dose without effect")
     safe = threshold / 100
-    return _ask(rng, stim, f"A regulator sets the limit for people at one hundredth of the highest dose of {_CHEMICALS[0]} at "
-                           "which no rats died. What is that limit?", mg(safe),
+    return _ask(rng, stim, f"Suppose a safety rule sets the limit for people at one hundredth of the highest dose of "
+                           f"{_CHEMICALS[0]} at which no rats died. What is that limit?", mg(safe),
                 [(mg(doses[i50] / 100), "Start from the highest dose with no deaths, not from the LD50."),
                  (mg(threshold), "Divide the no-effect dose by 100."),
                  (mg(threshold / 10), "The safety factor is 100, not 10."),
+                 (mg(threshold / 1000), "The safety factor is 100, not 1,000."),
+                 (mg(doses[1] / 100), "Use the highest dose at which no rats died, not the lowest dose tested."),
                  (mg(doses[[k for k in range(6) if curve[k] > 0][0]] / 100), "Use the highest dose at which none died, not the lowest at which some did.")],
                 sub="toxicity_data",
-                why=f"No rats died at {mg(threshold)} or below. {threshold:g} ÷ 100 = {mg(safe)}.")
+                why=f"No rats died at {mg(threshold)} or below. {threshold:g} ÷ 100 = {mg(safe)}. (Real limits are stricter "
+                    "still: they start from the highest dose with no harmful effect of any kind, then divide by safety factors.)")
 
 
 # --------------------------------------------------------------------------- age structure

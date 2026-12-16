@@ -96,7 +96,7 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 
 ## 6. Passages
 
-- Written for the app, or public domain (first published before 1929) and credited by
+- Written for the app, or public domain in the United States (in 2026: first published in 1930 or earlier; the line moves a year every January, so check it, and record each text's first publication year and where you read it) and credited by
   author and title. Never text from a real exam or a copyrighted book, article or poem.
 - A passage written in an older style says so in its source line.
 - Passages should not read as machine-written: a particular person in a particular

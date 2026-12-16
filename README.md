@@ -45,9 +45,9 @@ no network.
     AD–AS, the money market, loanable funds, foreign exchange); Computer Science
     Principles 14 / 42 / 966 (programs in the exam's pseudocode, robot-grid
     programs, reading sets and two-answer questions); European History
-    10 / 30 / 720; English Literature 10 / 30 / 504 (nine poems and nine passages
-    of fiction and drama, all in the public domain, every question written by
-    hand).
+    10 / 30 / 720; English Literature 10 / 30 / 792 (21 poems and 21 passages
+    of fiction and drama, from Shakespeare to Faulkner, all in the public domain,
+    every question written by hand).
     Free-response questions are not covered.
   - No copyrighted College Board or ACT, Inc. material.
 - **Learning:** an optional placement check at onboarding, "Recommended for you"

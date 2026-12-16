@@ -16,6 +16,7 @@ from content_gen import (concept_gen, csp_code, csp_extra, csp_gen, econ_graphs,
                          micro_gen, wrong_concepts, wrong_euro, wrong_more)
 from content_gen.ap_exams import COURSES  # noqa: E402
 from content_gen.lit_reading import KEYS, SETS  # noqa: E402
+from content_gen.lit_reading2 import SETS as MORE_SETS  # noqa: E402
 from content_gen.lit_texts import TEXTS  # noqa: E402
 from content_gen.teaching_ap2 import TEACHING_AP2  # noqa: E402
 from tests import helpers  # noqa: E402
@@ -384,12 +385,14 @@ class LiteratureTests(unittest.TestCase):
         self.assertEqual(len(count), 6)
 
     def test_every_text_is_old_enough_to_be_in_the_public_domain(self):
-        # United States: published before 1929. The titles carry the year.
+        # United States, in 2026: first published in 1930 or earlier (checked against Duke's
+        # and Cornell's pages; see tools/audit/extract_lit_texts.py). The titles carry the year.
         self.assertEqual(len(TEXTS), 18)
         for _, _, stim, _ in SETS:
-            year = int(re.search(r"(\d{4})$", stim["title"]).group(1))
-            self.assertLess(year, 1929, stim["title"])
             self.assertIn(stim["text"], TEXTS.values(), stim["title"])
+        for _, _, stim, _ in list(SETS) + list(MORE_SETS):
+            year = int(re.search(r"(\d{4})$", stim["title"]).group(1))
+            self.assertLess(year, 1931, stim["title"])
 
     def test_sets_are_complete(self):
         for tier, kind, stim, questions in SETS:
@@ -423,15 +426,16 @@ class LiteratureTests(unittest.TestCase):
             tags = [t for t in q["tags"] if t.startswith(lit_gen.SET_TAG)]
             self.assertEqual(len(tags), 1, q["question_id"])
             sets.update(tags)
-        self.assertEqual(len(sets), 18)
+        self.assertEqual(len(sets), 42)             # 18 texts in the lessons, 24 more in the bank
         self.assertEqual(set(sets.values()), {12})
         prompts = collections.Counter((q["stimulus"]["title"], q["prompt"]) for q in reading)
-        written = [(stim["title"], q[1]) for _, _, stim, qs in SETS for q in qs]
+        written = [(stim["title"], q[1]) for _, _, stim, qs in list(SETS) + list(MORE_SETS) for q in qs]
         self.assertEqual(sorted(prompts), sorted(written))
         self.assertEqual(set(prompts.values()), {1})
         by_lesson = collections.defaultdict(list)
         for q in reading:
-            by_lesson[q["lesson_id"]].append(q)
+            if re.search(r"-q\d+$", q["question_id"]):      # a lesson's own questions, not the bank's
+                by_lesson[q["lesson_id"]].append(q)
         self.assertEqual(len(by_lesson), 18)        # six reading topics, three tiers each
         for lesson, questions in by_lesson.items():
             questions.sort(key=lambda q: q["question_id"])

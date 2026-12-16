@@ -22,14 +22,16 @@
   so a practice test repeats material after a few sittings. A practice test deals two
   reading passages and three drafts, 45 questions, as the real section does. The three
   essays are not offered.
-- **AP English Literature uses older texts only.** Nine poems and nine prose passages
-  (Wordsworth, Shelley, Hardy, Keats, Shakespeare, Donne, Whitman, Dunbar, Yeats; Dickens,
-  Chopin, Austen, Wilde, Eliot, Conrad, Mansfield, Glaspell, Joyce), all published before
-  1929, give 216 reading questions and 288 on terms. A practice test deals five texts of
-  eleven questions, at least two poems and two prose passages, as the real section does.
-  The real exam also sets twentieth-century and contemporary writing, which is in
-  copyright and cannot be reprinted here; that part of the exam is not represented.
-  With eighteen texts, a text comes round again after three or four practice tests.
+- **AP English Literature stops at 1930.** Forty-two texts, 21 poems and 21 passages of
+  fiction or drama, from Shakespeare, Herbert and Donne to Hughes, McKay, Cullen, Eliot,
+  Woolf, Hemingway, Fitzgerald, Larsen and Faulkner, give 504 reading questions; another
+  288 are on terms. Every text was first published in 1930 or earlier, the present limit
+  of the public domain in the United States (the limit moves a year each January). The
+  real exam also sets later and contemporary writing, which is in copyright and is not
+  reprinted here. A practice test deals five texts of eleven questions, at least two
+  poems and two prose passages. The lessons use the first eighteen texts; the other
+  twenty-four appear in practice tests and the practice bank, because a lesson holds at
+  most 25 questions.
 - **What the newer AP courses draw, and what they do not.** Macroeconomics and
   Microeconomics include graphs to read (supply and demand with shifts and price
   controls, a monopolist's demand, marginal revenue and marginal cost, production

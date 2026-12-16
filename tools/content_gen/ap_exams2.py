@@ -122,9 +122,11 @@ def _lit(Course):
             {"count": 1, "size": 11}]})],
         "This mirrors the multiple-choice section: 55 questions in 60 minutes, in five sets of eleven, each on one "
         "poem or one passage of fiction or drama. At least two sets are poetry and two are prose, as on the exam, "
-        "whose sets run from 8 to 13 questions. Every text was published before 1929, because later writing is "
-        "still in copyright; the exam also draws on recent work. The three essays of the free-response section "
-        "are not included.\n",
+        "whose sets run from 8 to 13 questions. The reading questions cover 42 public-domain texts, 21 poems and "
+        "21 passages of fiction or drama, from Shakespeare and Herbert to Hughes, Woolf, Hemingway and Faulkner. "
+        "Every one was first published in 1930 or earlier, because later writing is still in copyright in the "
+        "United States; the exam also draws on recent work. The three essays of the free-response section are "
+        "not included.\n",
         bank_per_tier=0, stems=True, numeric=False,
         titles={**concept_gen.TITLES, **lit_gen.TITLES}, tiers=dict(lit_gen.TIERS), bank=dict(lit_gen.BANK))
 

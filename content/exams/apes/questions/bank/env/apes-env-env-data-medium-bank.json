@@ -10,173 +10,104 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "toxicity_data",
-    "prompt": "Which compound is more toxic to rats, and how does the table show it?",
+    "subskill": "trend_data",
+    "prompt": "The horizontal axis counts decades from 1970. At what average rate did the value change between 1970 and 2020?",
     "choices": [
       {
         "id": "A",
-        "text": "Compound B, because its LD50 is higher",
-        "rationale": "A higher LD50 means that more of the substance is needed to kill: it is less toxic."
+        "text": "40 ppm per decade",
+        "rationale": "Divide the total change by five decades."
       },
       {
         "id": "B",
-        "text": "Compound A, because its LD50 is higher",
-        "rationale": "The more toxic compound kills half the animals at a smaller dose."
+        "text": "85 ppm per decade",
+        "rationale": "Use the change in the value, not the value in 2020."
       },
       {
         "id": "C",
-        "text": "Compound A, because its LD50 is lower",
+        "text": "20 ppm per decade",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Compound B, because its LD50 is lower",
-        "rationale": "Find the dose at which 50% died for each compound."
+        "text": "100 ppm per decade",
+        "rationale": "That is the whole change over five decades."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The LD50 of Compound A is 20 mg/kg and that of Compound B is 80 mg/kg. The smaller LD50 belongs to the more toxic compound.",
+    "explanation": "The value went from 325 to 425 ppm in five decades: 100 ÷ 5 = 20 ppm per decade.",
     "estimated_time_seconds": 95,
     "tags": [
       "environmental_science",
       "data",
-      "family:ed_dose"
+      "family:ed_trend"
     ],
     "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Percent of rats that died within two weeks of a single dose (dose in mg per kg of body mass)",
-        "headers": [
-          "Dose (mg/kg)",
-          "Compound A",
-          "Compound B"
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Carbon dioxide at a monitoring station",
+        "x_label": "Decades since 1970",
+        "y_label": "CO2 (parts per million)",
+        "x_max": 5,
+        "y_max": 440,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
         ],
-        "rows": [
-          [
-            "0",
-            "0",
-            "0"
-          ],
-          [
-            "10",
-            "20",
-            "0"
-          ],
-          [
-            "20",
-            "50",
-            "10"
-          ],
-          [
-            "40",
-            "80",
-            "25"
-          ],
-          [
-            "80",
-            "95",
-            "50"
-          ],
-          [
-            "160",
-            "100",
-            "85"
-          ]
-        ]
+        "y_ticks": [
+          300,
+          320,
+          340,
+          360,
+          380,
+          400,
+          420,
+          440
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                325
+              ],
+              [
+                1,
+                345
+              ],
+              [
+                2,
+                365
+              ],
+              [
+                3,
+                385
+              ],
+              [
+                4,
+                405
+              ],
+              [
+                5,
+                425
+              ]
+            ]
+          }
+        ],
+        "alt": " runs from (0, 325) to (5, 425). Horizontal axis: Decades since 1970, 0 to 5. Vertical axis: CO2 (parts per million), 300 to 440.",
+        "y_min": 300
       }
     },
-    "answer_verification": "Compound A, because its LD50 is lower"
+    "answer_verification": "20 ppm per decade"
   },
   {
     "question_id": "apes-env-env-data-medium-b0002",
-    "exam_id": "apes",
-    "exam_name": "AP Enviro",
-    "domain": "environmental_science",
-    "section": "env_u9",
-    "skill": "env_data",
-    "lesson_id": "apes-env-env-data-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "toxicity_data",
-    "prompt": "Which compound is more toxic to rats, and how does the table show it?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Compound A, because its LD50 is lower",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Compound B, because its LD50 is lower",
-        "rationale": "Find the dose at which 50% died for each compound."
-      },
-      {
-        "id": "C",
-        "text": "Compound B, because its LD50 is higher",
-        "rationale": "A higher LD50 means that more of the substance is needed to kill: it is less toxic."
-      },
-      {
-        "id": "D",
-        "text": "Compound A, because its LD50 is higher",
-        "rationale": "The more toxic compound kills half the animals at a smaller dose."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The LD50 of Compound A is 10 mg/kg and that of Compound B is 40 mg/kg. The smaller LD50 belongs to the more toxic compound.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "environmental_science",
-      "data",
-      "family:ed_dose"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Percent of rats that died within two weeks of a single dose (dose in mg per kg of body mass)",
-        "headers": [
-          "Dose (mg/kg)",
-          "Compound A",
-          "Compound B"
-        ],
-        "rows": [
-          [
-            "0",
-            "0",
-            "0"
-          ],
-          [
-            "5",
-            "20",
-            "0"
-          ],
-          [
-            "10",
-            "50",
-            "10"
-          ],
-          [
-            "20",
-            "80",
-            "25"
-          ],
-          [
-            "40",
-            "95",
-            "50"
-          ],
-          [
-            "80",
-            "100",
-            "85"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Compound A, because its LD50 is lower"
-  },
-  {
-    "question_id": "apes-env-env-data-medium-b0003",
     "exam_id": "apes",
     "exam_name": "AP Enviro",
     "domain": "environmental_science",
@@ -191,8 +122,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "Between sites 3 and 4",
-        "rationale": "Look for the stretch where nitrate rises sharply and dissolved oxygen drops."
+        "text": "Between sites 2 and 3",
+        "rationale": "Correct."
       },
       {
         "id": "B",
@@ -201,8 +132,8 @@
       },
       {
         "id": "C",
-        "text": "Between sites 2 and 3",
-        "rationale": "Correct."
+        "text": "Between sites 3 and 4",
+        "rationale": "Look for the stretch where nitrate rises sharply and dissolved oxygen drops."
       },
       {
         "id": "D",
@@ -210,8 +141,8 @@
         "rationale": "Look for the stretch where nitrate rises sharply and dissolved oxygen drops."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Nitrate jumps from 0.9 to 9.3 mg/L between sites 2 and 3, and dissolved oxygen falls from 8.6 to 5.7 mg/L, as it does when nutrients feed algae whose decay uses up oxygen.",
+    "correct_choice": "A",
+    "explanation": "Nitrate jumps from 0.7 to 6.7 mg/L between sites 2 and 3, and dissolved oxygen falls from 8.5 to 5.7 mg/L, as it does when nutrients feed algae whose decay uses up oxygen.",
     "estimated_time_seconds": 95,
     "tags": [
       "environmental_science",
@@ -233,36 +164,124 @@
             "1",
             "9.0",
             "0.6",
-            "12.2"
+            "12.7"
           ],
           [
             "2",
-            "8.6",
-            "0.9",
-            "12.8"
+            "8.5",
+            "0.7",
+            "13.5"
           ],
           [
             "3",
             "5.7",
-            "9.3",
-            "13.6"
+            "6.7",
+            "14.2"
           ],
           [
             "4",
-            "5.5",
-            "9.7",
-            "14.3"
+            "5.3",
+            "6.9",
+            "14.7"
           ],
           [
             "5",
-            "5.1",
-            "10.0",
-            "15.1"
+            "4.9",
+            "7.1",
+            "15.5"
           ]
         ]
       }
     },
     "answer_verification": "Between sites 2 and 3"
+  },
+  {
+    "question_id": "apes-env-env-data-medium-b0003",
+    "exam_id": "apes",
+    "exam_name": "AP Enviro",
+    "domain": "environmental_science",
+    "section": "env_u9",
+    "skill": "env_data",
+    "lesson_id": "apes-env-env-data-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "energy_data",
+    "prompt": "On average, how much carbon dioxide is released for each kilowatt-hour generated?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "245 g",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "725 g",
+        "rationale": "That is the plain average of the two rates; weight each rate by its share of generation."
+      },
+      {
+        "id": "C",
+        "text": "490 g",
+        "rationale": "That is double the answer: check each step of the calculation."
+      },
+      {
+        "id": "D",
+        "text": "300 g",
+        "rationale": "Natural gas releases 450 g per kWh, not 1,000."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Weight each rate by its share: 0.2 × 1,000 + 0.1 × 450 = 245 g per kWh. The other sources add nothing at the plant.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "environmental_science",
+      "data",
+      "family:ed_energy"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Electricity generated in one country in a year, and the carbon dioxide each source releases at the plant",
+        "headers": [
+          "Source",
+          "Share (%)",
+          "CO2 (g per kWh)"
+        ],
+        "rows": [
+          [
+            "Coal",
+            "20",
+            "1,000"
+          ],
+          [
+            "Natural gas",
+            "10",
+            "450"
+          ],
+          [
+            "Nuclear",
+            "10",
+            "0"
+          ],
+          [
+            "Hydroelectric",
+            "10",
+            "0"
+          ],
+          [
+            "Wind",
+            "25",
+            "0"
+          ],
+          [
+            "Solar",
+            "25",
+            "0"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "245 g"
   },
   {
     "question_id": "apes-env-env-data-medium-b0004",
@@ -275,101 +294,82 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "trend_data",
-    "prompt": "The horizontal axis counts decades from 1970. At what average rate did the value change between 1970 and 2020?",
+    "subskill": "toxicity_data",
+    "prompt": "Which compound is more toxic to rats, and how does the table show it?",
     "choices": [
       {
         "id": "A",
-        "text": "8 ppm per decade",
-        "rationale": "That is half the answer: check each step of the calculation."
+        "text": "Compound A, because its LD50 is higher",
+        "rationale": "A higher LD50 means that more of the substance is needed to kill: it is less toxic."
       },
       {
         "id": "B",
-        "text": "80 ppm per decade",
-        "rationale": "That is the whole change over five decades."
+        "text": "Compound B, because its LD50 is higher",
+        "rationale": "The more toxic compound kills half the animals at a smaller dose."
       },
       {
         "id": "C",
-        "text": "1.6 ppm per decade",
-        "rationale": "That is the change per year."
+        "text": "Compound B, because its LD50 is lower",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "16 ppm per decade",
-        "rationale": "Correct."
+        "text": "Compound A, because its LD50 is lower",
+        "rationale": "Find the dose at which 50% died for each compound."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The value went from 320 to 400 ppm in five decades: 80 ÷ 5 = 16 ppm per decade.",
+    "correct_choice": "C",
+    "explanation": "The LD50 of Compound A is 40 mg/kg and that of Compound B is 20 mg/kg. The smaller LD50 belongs to the more toxic compound.",
     "estimated_time_seconds": 95,
     "tags": [
       "environmental_science",
       "data",
-      "family:ed_trend"
+      "family:ed_dose"
     ],
     "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Carbon dioxide at a monitoring station",
-        "x_label": "Decades since 1970",
-        "y_label": "CO2 (parts per million)",
-        "x_max": 5,
-        "y_max": 440,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
+      "type": "table",
+      "table": {
+        "caption": "Percent of rats that died within two weeks of a single dose (dose in mg per kg of body mass)",
+        "headers": [
+          "Dose (mg/kg)",
+          "Compound A",
+          "Compound B"
         ],
-        "y_ticks": [
-          300,
-          320,
-          340,
-          360,
-          380,
-          400,
-          420,
-          440
-        ],
-        "lines": [
-          {
-            "label": "",
-            "points": [
-              [
-                0,
-                320
-              ],
-              [
-                1,
-                336
-              ],
-              [
-                2,
-                352
-              ],
-              [
-                3,
-                368
-              ],
-              [
-                4,
-                384
-              ],
-              [
-                5,
-                400
-              ]
-            ]
-          }
-        ],
-        "alt": " runs from (0, 320) to (5, 400). Horizontal axis: Decades since 1970, 0 to 5. Vertical axis: CO2 (parts per million), 300 to 440.",
-        "y_min": 300
+        "rows": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "5",
+            "0",
+            "5"
+          ],
+          [
+            "10",
+            "5",
+            "20"
+          ],
+          [
+            "20",
+            "20",
+            "50"
+          ],
+          [
+            "40",
+            "50",
+            "80"
+          ],
+          [
+            "80",
+            "90",
+            "95"
+          ]
+        ]
       }
     },
-    "answer_verification": "16 ppm per decade"
+    "answer_verification": "Compound B, because its LD50 is lower"
   },
   {
     "question_id": "apes-env-env-data-medium-b0005",
@@ -382,598 +382,32 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "toxicity_data",
-    "prompt": "Which compound is more toxic to rats, and how does the table show it?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Compound A, because its LD50 is higher",
-        "rationale": "A higher LD50 means that more of the substance is needed to kill: it is less toxic."
-      },
-      {
-        "id": "B",
-        "text": "Compound B, because its LD50 is lower",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Compound A, because its LD50 is lower",
-        "rationale": "Find the dose at which 50% died for each compound."
-      },
-      {
-        "id": "D",
-        "text": "Compound B, because its LD50 is higher",
-        "rationale": "The more toxic compound kills half the animals at a smaller dose."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The LD50 of Compound A is 200 mg/kg and that of Compound B is 50 mg/kg. The smaller LD50 belongs to the more toxic compound.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "environmental_science",
-      "data",
-      "family:ed_dose"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Percent of rats that died within two weeks of a single dose (dose in mg per kg of body mass)",
-        "headers": [
-          "Dose (mg/kg)",
-          "Compound A",
-          "Compound B"
-        ],
-        "rows": [
-          [
-            "0",
-            "0",
-            "0"
-          ],
-          [
-            "25",
-            "0",
-            "25"
-          ],
-          [
-            "50",
-            "5",
-            "50"
-          ],
-          [
-            "100",
-            "20",
-            "75"
-          ],
-          [
-            "200",
-            "50",
-            "90"
-          ],
-          [
-            "400",
-            "90",
-            "100"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Compound B, because its LD50 is lower"
-  },
-  {
-    "question_id": "apes-env-env-data-medium-b0006",
-    "exam_id": "apes",
-    "exam_name": "AP Enviro",
-    "domain": "environmental_science",
-    "section": "env_u9",
-    "skill": "env_data",
-    "lesson_id": "apes-env-env-data-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "toxicity_data",
-    "prompt": "Which compound is more toxic to rats, and how does the table show it?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Compound B, because its LD50 is higher",
-        "rationale": "The more toxic compound kills half the animals at a smaller dose."
-      },
-      {
-        "id": "B",
-        "text": "Compound A, because its LD50 is lower",
-        "rationale": "Find the dose at which 50% died for each compound."
-      },
-      {
-        "id": "C",
-        "text": "Compound A, because its LD50 is higher",
-        "rationale": "A higher LD50 means that more of the substance is needed to kill: it is less toxic."
-      },
-      {
-        "id": "D",
-        "text": "Compound B, because its LD50 is lower",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The LD50 of Compound A is 80 mg/kg and that of Compound B is 20 mg/kg. The smaller LD50 belongs to the more toxic compound.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "environmental_science",
-      "data",
-      "family:ed_dose"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Percent of rats that died within two weeks of a single dose (dose in mg per kg of body mass)",
-        "headers": [
-          "Dose (mg/kg)",
-          "Compound A",
-          "Compound B"
-        ],
-        "rows": [
-          [
-            "0",
-            "0",
-            "0"
-          ],
-          [
-            "10",
-            "0",
-            "25"
-          ],
-          [
-            "20",
-            "5",
-            "50"
-          ],
-          [
-            "40",
-            "20",
-            "75"
-          ],
-          [
-            "80",
-            "50",
-            "90"
-          ],
-          [
-            "160",
-            "90",
-            "100"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Compound B, because its LD50 is lower"
-  },
-  {
-    "question_id": "apes-env-env-data-medium-b0007",
-    "exam_id": "apes",
-    "exam_name": "AP Enviro",
-    "domain": "environmental_science",
-    "section": "env_u9",
-    "skill": "env_data",
-    "lesson_id": "apes-env-env-data-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "population_data",
-    "prompt": "During which period did the population grow fastest?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Between years 6 and 8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Between years 0 and 2",
-        "rationale": "Growth is fastest where the curve is steepest."
-      },
-      {
-        "id": "C",
-        "text": "Between years 8 and 10",
-        "rationale": "Growth is fastest where the curve is steepest."
-      },
-      {
-        "id": "D",
-        "text": "Between years 10 and 12",
-        "rationale": "Growth is fastest where the curve is steepest."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The population rose by 240 between years 6 and 8, more than in any other two-year period. Growth then slows as the population nears its carrying capacity.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "environmental_science",
-      "data",
-      "family:ed_population"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Number of rabbits in a fenced reserve",
-        "x_label": "Years since the first count",
-        "y_label": "Population",
-        "x_max": 12,
-        "y_max": 1000,
-        "x_ticks": [
-          0,
-          2,
-          4,
-          6,
-          8,
-          10,
-          12
-        ],
-        "y_ticks": [
-          0,
-          200,
-          400,
-          600,
-          800,
-          1000
-        ],
-        "lines": [
-          {
-            "label": "",
-            "points": [
-              [
-                0,
-                40
-              ],
-              [
-                2,
-                80
-              ],
-              [
-                4,
-                200
-              ],
-              [
-                6,
-                400
-              ],
-              [
-                8,
-                640
-              ],
-              [
-                10,
-                760
-              ],
-              [
-                12,
-                800
-              ]
-            ]
-          }
-        ],
-        "alt": " runs from (0, 40) to (12, 800). Horizontal axis: Years since the first count, 0 to 12. Vertical axis: Population, 0 to 1000."
-      }
-    },
-    "answer_verification": "Between years 6 and 8"
-  },
-  {
-    "question_id": "apes-env-env-data-medium-b0008",
-    "exam_id": "apes",
-    "exam_name": "AP Enviro",
-    "domain": "environmental_science",
-    "section": "env_u9",
-    "skill": "env_data",
-    "lesson_id": "apes-env-env-data-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "toxicity_data",
-    "prompt": "Which compound is more toxic to rats, and how does the table show it?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Compound A, because its LD50 is lower",
-        "rationale": "Find the dose at which 50% died for each compound."
-      },
-      {
-        "id": "B",
-        "text": "Compound B, because its LD50 is lower",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Compound A, because its LD50 is higher",
-        "rationale": "A higher LD50 means that more of the substance is needed to kill: it is less toxic."
-      },
-      {
-        "id": "D",
-        "text": "Compound B, because its LD50 is higher",
-        "rationale": "The more toxic compound kills half the animals at a smaller dose."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The LD50 of Compound A is 20 mg/kg and that of Compound B is 10 mg/kg. The smaller LD50 belongs to the more toxic compound.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "environmental_science",
-      "data",
-      "family:ed_dose"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Percent of rats that died within two weeks of a single dose (dose in mg per kg of body mass)",
-        "headers": [
-          "Dose (mg/kg)",
-          "Compound A",
-          "Compound B"
-        ],
-        "rows": [
-          [
-            "0",
-            "0",
-            "0"
-          ],
-          [
-            "5",
-            "0",
-            "25"
-          ],
-          [
-            "10",
-            "15",
-            "50"
-          ],
-          [
-            "20",
-            "50",
-            "75"
-          ],
-          [
-            "40",
-            "85",
-            "90"
-          ],
-          [
-            "80",
-            "100",
-            "100"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Compound B, because its LD50 is lower"
-  },
-  {
-    "question_id": "apes-env-env-data-medium-b0009",
-    "exam_id": "apes",
-    "exam_name": "AP Enviro",
-    "domain": "environmental_science",
-    "section": "env_u9",
-    "skill": "env_data",
-    "lesson_id": "apes-env-env-data-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
     "subskill": "trend_data",
     "prompt": "The horizontal axis counts decades from 1970. At what average rate did the value change between 1970 and 2020?",
     "choices": [
       {
         "id": "A",
-        "text": "2 km per decade",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "10 km per decade",
-        "rationale": "That is the whole change over five decades."
-      },
-      {
-        "id": "C",
-        "text": "0.2 km per decade",
-        "rationale": "That is the change per year."
-      },
-      {
-        "id": "D",
-        "text": "4 km per decade",
+        "text": "120 thousand km² per decade",
         "rationale": "Divide the total change by five decades."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The value went from 20 to 10 km in five decades: 10 ÷ 5 = 2 km per decade.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "environmental_science",
-      "data",
-      "family:ed_trend"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Glacier length in a mountain valley",
-        "x_label": "Decades since 1970",
-        "y_label": "Length (km)",
-        "x_max": 5,
-        "y_max": 24,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "y_ticks": [
-          0,
-          4,
-          8,
-          12,
-          16,
-          20,
-          24
-        ],
-        "lines": [
-          {
-            "label": "",
-            "points": [
-              [
-                0,
-                20
-              ],
-              [
-                1,
-                18
-              ],
-              [
-                2,
-                16
-              ],
-              [
-                3,
-                14
-              ],
-              [
-                4,
-                12
-              ],
-              [
-                5,
-                10
-              ]
-            ]
-          }
-        ],
-        "alt": " runs from (0, 20) to (5, 10). Horizontal axis: Decades since 1970, 0 to 5. Vertical axis: Length (km), 0 to 24."
-      }
-    },
-    "answer_verification": "2 km per decade"
-  },
-  {
-    "question_id": "apes-env-env-data-medium-b0010",
-    "exam_id": "apes",
-    "exam_name": "AP Enviro",
-    "domain": "environmental_science",
-    "section": "env_u9",
-    "skill": "env_data",
-    "lesson_id": "apes-env-env-data-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "toxicity_data",
-    "prompt": "Which compound is more toxic to rats, and how does the table show it?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Compound B, because its LD50 is lower",
-        "rationale": "Find the dose at which 50% died for each compound."
       },
       {
         "id": "B",
-        "text": "Compound B, because its LD50 is higher",
-        "rationale": "A higher LD50 means that more of the substance is needed to kill: it is less toxic."
+        "text": "300 thousand km² per decade",
+        "rationale": "That is the whole change over five decades."
       },
       {
         "id": "C",
-        "text": "Compound A, because its LD50 is higher",
-        "rationale": "The more toxic compound kills half the animals at a smaller dose."
+        "text": "6 thousand km² per decade",
+        "rationale": "That is the change per year."
       },
       {
         "id": "D",
-        "text": "Compound A, because its LD50 is lower",
+        "text": "60 thousand km² per decade",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The LD50 of Compound A is 100 mg/kg and that of Compound B is 200 mg/kg. The smaller LD50 belongs to the more toxic compound.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "environmental_science",
-      "data",
-      "family:ed_dose"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Percent of rats that died within two weeks of a single dose (dose in mg per kg of body mass)",
-        "headers": [
-          "Dose (mg/kg)",
-          "Compound A",
-          "Compound B"
-        ],
-        "rows": [
-          [
-            "0",
-            "0",
-            "0"
-          ],
-          [
-            "25",
-            "0",
-            "0"
-          ],
-          [
-            "50",
-            "15",
-            "10"
-          ],
-          [
-            "100",
-            "50",
-            "25"
-          ],
-          [
-            "200",
-            "85",
-            "50"
-          ],
-          [
-            "400",
-            "100",
-            "85"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Compound A, because its LD50 is lower"
-  },
-  {
-    "question_id": "apes-env-env-data-medium-b0011",
-    "exam_id": "apes",
-    "exam_name": "AP Enviro",
-    "domain": "environmental_science",
-    "section": "env_u9",
-    "skill": "env_data",
-    "lesson_id": "apes-env-env-data-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "trend_data",
-    "prompt": "The horizontal axis counts decades from 1970. At what average rate did the value change between 1970 and 2020?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "20 ppm per decade",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "10 ppm per decade",
-        "rationale": "That is half the answer: check each step of the calculation."
-      },
-      {
-        "id": "C",
-        "text": "100 ppm per decade",
-        "rationale": "That is the whole change over five decades."
-      },
-      {
-        "id": "D",
-        "text": "2 ppm per decade",
-        "rationale": "That is the change per year."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The value went from 320 to 420 ppm in five decades: 100 ÷ 5 = 20 ppm per decade.",
+    "explanation": "The value went from 800 to 500 thousand km² in five decades: 300 ÷ 5 = 60 thousand km² per decade.",
     "estimated_time_seconds": 95,
     "tags": [
       "environmental_science",
@@ -984,11 +418,11 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Carbon dioxide at a monitoring station",
+        "caption": "Summer sea ice in a polar sea",
         "x_label": "Decades since 1970",
-        "y_label": "CO2 (parts per million)",
+        "y_label": "Ice area (thousand km²)",
         "x_max": 5,
-        "y_max": 440,
+        "y_max": 900,
         "x_ticks": [
           0,
           1,
@@ -999,13 +433,12 @@
         ],
         "y_ticks": [
           300,
-          320,
-          340,
-          360,
-          380,
           400,
-          420,
-          440
+          500,
+          600,
+          700,
+          800,
+          900
         ],
         "lines": [
           {
@@ -1013,39 +446,39 @@
             "points": [
               [
                 0,
-                320
+                800
               ],
               [
                 1,
-                340
+                740
               ],
               [
                 2,
-                360
+                680
               ],
               [
                 3,
-                380
+                620
               ],
               [
                 4,
-                400
+                560
               ],
               [
                 5,
-                420
+                500
               ]
             ]
           }
         ],
-        "alt": " runs from (0, 320) to (5, 420). Horizontal axis: Decades since 1970, 0 to 5. Vertical axis: CO2 (parts per million), 300 to 440.",
+        "alt": " runs from (0, 800) to (5, 500). Horizontal axis: Decades since 1970, 0 to 5. Vertical axis: Ice area (thousand km²), 300 to 900.",
         "y_min": 300
       }
     },
-    "answer_verification": "20 ppm per decade"
+    "answer_verification": "60 thousand km² per decade"
   },
   {
-    "question_id": "apes-env-env-data-medium-b0012",
+    "question_id": "apes-env-env-data-medium-b0006",
     "exam_id": "apes",
     "exam_name": "AP Enviro",
     "domain": "environmental_science",
@@ -1060,13 +493,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "Between sites 4 and 5",
+        "text": "Between sites 2 and 3",
         "rationale": "Look for the stretch where nitrate rises sharply and dissolved oxygen drops."
       },
       {
         "id": "B",
-        "text": "Between sites 2 and 3",
-        "rationale": "Look for the stretch where nitrate rises sharply and dissolved oxygen drops."
+        "text": "Between sites 3 and 4",
+        "rationale": "Correct."
       },
       {
         "id": "C",
@@ -1075,12 +508,12 @@
       },
       {
         "id": "D",
-        "text": "Between sites 3 and 4",
-        "rationale": "Correct."
+        "text": "Between sites 4 and 5",
+        "rationale": "Look for the stretch where nitrate rises sharply and dissolved oxygen drops."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Nitrate jumps from 1.1 to 6.8 mg/L between sites 3 and 4, and dissolved oxygen falls from 8.0 to 5.1 mg/L, as it does when nutrients feed algae whose decay uses up oxygen.",
+    "correct_choice": "B",
+    "explanation": "Nitrate jumps from 1.1 to 6.9 mg/L between sites 3 and 4, and dissolved oxygen falls from 8.7 to 5.5 mg/L, as it does when nutrients feed algae whose decay uses up oxygen.",
     "estimated_time_seconds": 95,
     "tags": [
       "environmental_science",
@@ -1100,37 +533,588 @@
         "rows": [
           [
             "1",
-            "8.6",
-            "0.5",
-            "12.4"
+            "9.3",
+            "0.6",
+            "11.3"
           ],
           [
             "2",
-            "8.4",
+            "8.9",
             "0.8",
-            "13.1"
+            "12.0"
           ],
           [
             "3",
-            "8.0",
+            "8.7",
             "1.1",
-            "13.8"
+            "12.5"
           ],
           [
             "4",
-            "5.1",
-            "6.8",
-            "14.1"
+            "5.5",
+            "6.9",
+            "13.2"
           ],
           [
             "5",
-            "4.6",
+            "5.2",
             "7.1",
-            "14.7"
+            "13.7"
           ]
         ]
       }
     },
     "answer_verification": "Between sites 3 and 4"
+  },
+  {
+    "question_id": "apes-env-env-data-medium-b0007",
+    "exam_id": "apes",
+    "exam_name": "AP Enviro",
+    "domain": "environmental_science",
+    "section": "env_u9",
+    "skill": "env_data",
+    "lesson_id": "apes-env-env-data-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "population_data",
+    "prompt": "During which period did the population grow fastest?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Between years 2 and 4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Between years 4 and 6",
+        "rationale": "Growth is fastest where the curve is steepest."
+      },
+      {
+        "id": "C",
+        "text": "Between years 6 and 8",
+        "rationale": "Growth is fastest where the curve is steepest."
+      },
+      {
+        "id": "D",
+        "text": "Between years 12 and 14",
+        "rationale": "Growth is fastest where the curve is steepest."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The population rose by 140 between years 2 and 4, more than in any other two-year period. Growth then slows as the population nears its carrying capacity.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "environmental_science",
+      "data",
+      "family:ed_population"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Number of trout in a stocked lake",
+        "x_label": "Years since the first count",
+        "y_label": "Population",
+        "x_max": 14,
+        "y_max": 500,
+        "x_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14
+        ],
+        "y_ticks": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                20
+              ],
+              [
+                2,
+                60
+              ],
+              [
+                4,
+                200
+              ],
+              [
+                6,
+                300
+              ],
+              [
+                8,
+                360
+              ],
+              [
+                10,
+                390
+              ],
+              [
+                12,
+                400
+              ],
+              [
+                14,
+                400
+              ]
+            ]
+          }
+        ],
+        "alt": " runs from (0, 20) to (14, 400). Horizontal axis: Years since the first count, 0 to 14. Vertical axis: Population, 0 to 500."
+      }
+    },
+    "answer_verification": "Between years 2 and 4"
+  },
+  {
+    "question_id": "apes-env-env-data-medium-b0008",
+    "exam_id": "apes",
+    "exam_name": "AP Enviro",
+    "domain": "environmental_science",
+    "section": "env_u9",
+    "skill": "env_data",
+    "lesson_id": "apes-env-env-data-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "energy_data",
+    "prompt": "On average, how much carbon dioxide is released for each kilowatt-hour generated?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "580 g",
+        "rationale": "That is double the answer: check each step of the calculation."
+      },
+      {
+        "id": "B",
+        "text": "725 g",
+        "rationale": "That is the plain average of the two rates; weight each rate by its share of generation."
+      },
+      {
+        "id": "C",
+        "text": "400 g",
+        "rationale": "Natural gas releases 450 g per kWh, not 1,000."
+      },
+      {
+        "id": "D",
+        "text": "290 g",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Weight each rate by its share: 0.2 × 1,000 + 0.2 × 450 = 290 g per kWh. The other sources add nothing at the plant.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "environmental_science",
+      "data",
+      "family:ed_energy"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Electricity generated in one country in a year, and the carbon dioxide each source releases at the plant",
+        "headers": [
+          "Source",
+          "Share (%)",
+          "CO2 (g per kWh)"
+        ],
+        "rows": [
+          [
+            "Coal",
+            "20",
+            "1,000"
+          ],
+          [
+            "Natural gas",
+            "20",
+            "450"
+          ],
+          [
+            "Nuclear",
+            "10",
+            "0"
+          ],
+          [
+            "Hydroelectric",
+            "20",
+            "0"
+          ],
+          [
+            "Wind",
+            "15",
+            "0"
+          ],
+          [
+            "Solar",
+            "15",
+            "0"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "290 g"
+  },
+  {
+    "question_id": "apes-env-env-data-medium-b0009",
+    "exam_id": "apes",
+    "exam_name": "AP Enviro",
+    "domain": "environmental_science",
+    "section": "env_u9",
+    "skill": "env_data",
+    "lesson_id": "apes-env-env-data-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "energy_data",
+    "prompt": "On average, how much carbon dioxide is released for each kilowatt-hour generated?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "300 g",
+        "rationale": "Natural gas adds to the total as well."
+      },
+      {
+        "id": "B",
+        "text": "270 g",
+        "rationale": "Coal releases 1,000 g per kWh, not 450."
+      },
+      {
+        "id": "C",
+        "text": "600 g",
+        "rationale": "Natural gas releases 450 g per kWh, not 1,000."
+      },
+      {
+        "id": "D",
+        "text": "435 g",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Weight each rate by its share: 0.3 × 1,000 + 0.3 × 450 = 435 g per kWh. The other sources add nothing at the plant.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "environmental_science",
+      "data",
+      "family:ed_energy"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Electricity generated in one country in a year, and the carbon dioxide each source releases at the plant",
+        "headers": [
+          "Source",
+          "Share (%)",
+          "CO2 (g per kWh)"
+        ],
+        "rows": [
+          [
+            "Coal",
+            "30",
+            "1,000"
+          ],
+          [
+            "Natural gas",
+            "30",
+            "450"
+          ],
+          [
+            "Nuclear",
+            "10",
+            "0"
+          ],
+          [
+            "Hydroelectric",
+            "10",
+            "0"
+          ],
+          [
+            "Wind",
+            "10",
+            "0"
+          ],
+          [
+            "Solar",
+            "10",
+            "0"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "435 g"
+  },
+  {
+    "question_id": "apes-env-env-data-medium-b0010",
+    "exam_id": "apes",
+    "exam_name": "AP Enviro",
+    "domain": "environmental_science",
+    "section": "env_u9",
+    "skill": "env_data",
+    "lesson_id": "apes-env-env-data-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "water_quality",
+    "prompt": "Fertilizer from farmland washes into the river along one stretch. Which stretch is it most likely to be?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Between sites 3 and 4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Between sites 1 and 2",
+        "rationale": "Look for the stretch where nitrate rises sharply and dissolved oxygen drops."
+      },
+      {
+        "id": "C",
+        "text": "Between sites 2 and 3",
+        "rationale": "Look for the stretch where nitrate rises sharply and dissolved oxygen drops."
+      },
+      {
+        "id": "D",
+        "text": "Between sites 4 and 5",
+        "rationale": "Look for the stretch where nitrate rises sharply and dissolved oxygen drops."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Nitrate jumps from 1.2 to 9.5 mg/L between sites 3 and 4, and dissolved oxygen falls from 8.4 to 5.1 mg/L, as it does when nutrients feed algae whose decay uses up oxygen.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "environmental_science",
+      "data",
+      "family:ed_water"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Dissolved oxygen, nitrate and temperature at five sites on one river, numbered from upstream to downstream",
+        "headers": [
+          "Site",
+          "Oxygen (mg/L)",
+          "Nitrate (mg/L)",
+          "Temp. (°C)"
+        ],
+        "rows": [
+          [
+            "1",
+            "9.3",
+            "0.7",
+            "11.4"
+          ],
+          [
+            "2",
+            "8.8",
+            "1.1",
+            "12.1"
+          ],
+          [
+            "3",
+            "8.4",
+            "1.2",
+            "12.7"
+          ],
+          [
+            "4",
+            "5.1",
+            "9.5",
+            "13.4"
+          ],
+          [
+            "5",
+            "4.8",
+            "9.9",
+            "14.0"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Between sites 3 and 4"
+  },
+  {
+    "question_id": "apes-env-env-data-medium-b0011",
+    "exam_id": "apes",
+    "exam_name": "AP Enviro",
+    "domain": "environmental_science",
+    "section": "env_u9",
+    "skill": "env_data",
+    "lesson_id": "apes-env-env-data-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "water_quality",
+    "prompt": "Fertilizer from farmland washes into the river along one stretch. Which stretch is it most likely to be?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Between sites 2 and 3",
+        "rationale": "Look for the stretch where nitrate rises sharply and dissolved oxygen drops."
+      },
+      {
+        "id": "B",
+        "text": "Between sites 3 and 4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Between sites 4 and 5",
+        "rationale": "Look for the stretch where nitrate rises sharply and dissolved oxygen drops."
+      },
+      {
+        "id": "D",
+        "text": "Between sites 1 and 2",
+        "rationale": "Look for the stretch where nitrate rises sharply and dissolved oxygen drops."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Nitrate jumps from 1.3 to 7.8 mg/L between sites 3 and 4, and dissolved oxygen falls from 8.0 to 4.4 mg/L, as it does when nutrients feed algae whose decay uses up oxygen.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "environmental_science",
+      "data",
+      "family:ed_water"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Dissolved oxygen, nitrate and temperature at five sites on one river, numbered from upstream to downstream",
+        "headers": [
+          "Site",
+          "Oxygen (mg/L)",
+          "Nitrate (mg/L)",
+          "Temp. (°C)"
+        ],
+        "rows": [
+          [
+            "1",
+            "8.8",
+            "0.9",
+            "13.0"
+          ],
+          [
+            "2",
+            "8.4",
+            "1.0",
+            "13.5"
+          ],
+          [
+            "3",
+            "8.0",
+            "1.3",
+            "14.2"
+          ],
+          [
+            "4",
+            "4.4",
+            "7.8",
+            "15.1"
+          ],
+          [
+            "5",
+            "4.2",
+            "8.1",
+            "15.8"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Between sites 3 and 4"
+  },
+  {
+    "question_id": "apes-env-env-data-medium-b0012",
+    "exam_id": "apes",
+    "exam_name": "AP Enviro",
+    "domain": "environmental_science",
+    "section": "env_u9",
+    "skill": "env_data",
+    "lesson_id": "apes-env-env-data-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "age_structure",
+    "prompt": "Which country has most likely reached the last stage of the demographic transition, with low birth rates and low death rates?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Country Z",
+        "rationale": "A late-stage population has few children and many older people."
+      },
+      {
+        "id": "B",
+        "text": "Country Y",
+        "rationale": "A late-stage population has few children and many older people."
+      },
+      {
+        "id": "C",
+        "text": "Country X",
+        "rationale": "A late-stage population has few children and many older people."
+      },
+      {
+        "id": "D",
+        "text": "Country W",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Country W has the smallest share under 15 (14%) and the largest aged 65 and over (20%).",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "environmental_science",
+      "data",
+      "family:ed_age"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Percent of each country's population in each age group",
+        "headers": [
+          "Country",
+          "Under 15",
+          "15 to 64",
+          "65+"
+        ],
+        "rows": [
+          [
+            "Country W",
+            "14",
+            "66",
+            "20"
+          ],
+          [
+            "Country X",
+            "18",
+            "65",
+            "17"
+          ],
+          [
+            "Country Y",
+            "22",
+            "63",
+            "15"
+          ],
+          [
+            "Country Z",
+            "44",
+            "50",
+            "6"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Country W"
   }
 ]

@@ -12,35 +12,48 @@ TAGS = ["environmental_science"]
 # Pairs of concepts too close to be offered against each other (one is a kind
 # of the other, or a situation showing one fairly shows both).
 OVERLAPS = {
-    "env_ecosystems": "competition ~ resource partitioning; predation ~ parasitism",
+    "env_ecosystems": "competition ~ resource partitioning; predation ~ parasitism; estuary ~ wetland",
     "env_cycles": ("gross primary productivity ~ net primary productivity; trophic level ~ ten percent rule, food web; "
                    "nitrogen fixation ~ denitrification; carbon cycle ~ decomposer; transpiration ~ infiltration"),
     "env_biodiversity": ("ecosystem services ~ provisioning service, regulating service; "
                          "pioneer species ~ primary succession, secondary succession; "
-                         "island biogeography ~ species richness, habitat fragmentation"),
+                         "island biogeography ~ species richness, habitat fragmentation; "
+                         "ecosystem services ~ cultural service, supporting service; "
+                         "ecological tolerance ~ indicator species"),
     "env_populations": ("carrying capacity ~ overshoot; total fertility rate ~ replacement-level fertility, demographic transition; "
                         "survivorship curve ~ r-selected species, K-selected species; "
                         "demographic transition ~ age structure diagram; generalist species ~ r-selected species; "
-                        "specialist species ~ K-selected species"),
-    "env_earth": "porosity ~ permeability, soil texture; soil horizon ~ soil texture; Coriolis effect ~ El Niño",
+                        "specialist species ~ K-selected species; "
+                        "density-dependent factor ~ carrying capacity, overshoot; biotic potential ~ r-selected species; "
+                        "demographic transition ~ infant mortality rate"),
+    "env_earth": ("porosity ~ permeability, soil texture; soil horizon ~ soil texture; permeability ~ soil texture; "
+                  "Coriolis effect ~ El Niño, La Niña"),
     "env_agriculture": ("salinization ~ waterlogging; Green Revolution ~ monoculture; "
                         "integrated pest management ~ pesticide resistance; drip irrigation ~ salinization; "
-                        "tilling ~ slash-and-burn agriculture; overgrazing ~ concentrated animal feeding operation"),
+                        "tilling ~ slash-and-burn agriculture; overgrazing ~ concentrated animal feeding operation; "
+                        "desertification ~ overgrazing, salinization, tilling; "
+                        "integrated pest management ~ crop rotation, genetically engineered crop; "
+                        "Green Revolution ~ genetically engineered crop"),
     "env_land": ("surface mining ~ overburden, tailings; tailings ~ overburden; clearcutting ~ selective cutting; "
                  "urban sprawl ~ impervious surface; tragedy of the commons ~ maximum sustainable yield, bycatch; "
                  "maximum sustainable yield ~ selective cutting"),
     "env_energy": ("nonrenewable resource ~ coal, natural gas; natural gas ~ hydraulic fracturing; "
-                   "nuclear fission ~ radioactive half-life; photovoltaic cell ~ passive solar design; coal ~ natural gas"),
+                   "nuclear fission ~ radioactive half-life; photovoltaic cell ~ passive solar design; coal ~ natural gas; "
+                   "crude oil ~ nonrenewable resource, coal, natural gas, hydraulic fracturing"),
     "env_air": ("primary pollutant ~ particulate matter, volatile organic compound, radon; "
                 "secondary pollutant ~ photochemical smog, acid deposition; photochemical smog ~ thermal inversion, "
                 "volatile organic compound; scrubber ~ electrostatic precipitator; "
-                "particulate matter ~ electrostatic precipitator"),
+                "particulate matter ~ electrostatic precipitator, asbestos; "
+                "carbon monoxide ~ primary pollutant, catalytic converter; asbestos ~ primary pollutant"),
     "env_pollution": ("eutrophication ~ hypoxia, nonpoint source, biochemical oxygen demand; "
                       "hypoxia ~ biochemical oxygen demand; bioaccumulation ~ biomagnification; "
-                      "sanitary landfill ~ leachate; point source ~ leachate"),
+                      "sanitary landfill ~ leachate; point source ~ leachate; "
+                      "thermal pollution ~ hypoxia, point source; "
+                      "persistent organic pollutant ~ bioaccumulation, biomagnification"),
     "env_global": ("stratospheric ozone depletion ~ chlorofluorocarbons; greenhouse effect ~ global warming potential; "
                    "albedo ~ positive feedback loop; ocean acidification ~ coral bleaching; "
-                   "greenhouse effect ~ positive feedback loop"),
+                   "greenhouse effect ~ positive feedback loop; "
+                   "hydrofluorocarbons ~ global warming potential, greenhouse effect"),
 }
 
 
@@ -104,9 +117,14 @@ def ev_trophic(rng, d):
                     (f"{got // 10:,} kJ", "Energy is larger, not smaller, lower in the chain.")],
                    sub="energy_flow", tags=["trophic"],
                    why=f"Going down the chain, multiply by 10 at each of {up} steps: {got:,} × {10 ** up:,} = {e:,} kJ.")
-    gpp = rng.choice([12000, 15000, 18000, 20000, 24000, 30000])
-    resp = rng.choice([x for x in (4000, 5000, 6000, 8000, 9000, 10000) if x < gpp - 3000])
-    npp = gpp - resp
+    # Net productivity typical of the place (kcal/m² per year), and respiration at 44% to 67% of
+    # gross productivity: at Silver Springs, Florida, plants respired about 63% of what they fixed.
+    place, typical = rng.choice([("grassland", (2000, 2400, 2500)), ("prairie", (2000, 2400, 2500)),
+                                 ("lake", (2000, 2400, 2500)), ("forest", (5000, 6000, 7000)),
+                                 ("salt marsh", (7000, 8000, 9000)), ("kelp bed", (7000, 8000, 9000))])
+    npp = rng.choice(typical)
+    resp = npp * rng.choice([4, 5, 6, 8, 10]) // 5
+    gpp = npp + resp
     if rng.random() < 0.5:
         return _nq(rng, f"The producers in a {place} have a gross primary productivity of {gpp:,} kcal/m² per year and use "
                         f"{resp:,} kcal/m² per year in respiration. Using the 10% rule, about how much energy is available "
@@ -169,9 +187,11 @@ def ev_growth(rng, d):
 def ev_energy_calc(rng, d):
     """Kilowatt-hours, cost and efficiency."""
     if d == "easy":
-        name, watts = rng.choice([("space heater", 1500), ("television", 200), ("light bulb", 100), ("computer", 250),
-                                  ("air conditioner", 2000), ("refrigerator", 150), ("hair dryer", 1200)])
-        hours = rng.choice([2, 4, 5, 8, 10])
+        name, watts, daily = rng.choice([("space heater", 1500, (4, 5, 8, 10)), ("television", 200, (2, 4, 5)),
+                                         ("light bulb", 100, (4, 5, 8, 10)), ("computer", 250, (4, 5, 8, 10)),
+                                         ("air conditioner", 2000, (4, 5, 8, 10)), ("ceiling fan", 60, (5, 8, 10)),
+                                         ("dishwasher", 1200, (2,))])
+        hours = rng.choice(daily)
         days = rng.choice([15, 20, 30])
         kwh = watts * hours * days / 1000
         return _nq(rng, f"A {watts:,}-watt {name} runs {hours} hours a day for {days} days. How much electrical energy does "
@@ -198,8 +218,8 @@ def ev_energy_calc(rng, d):
                    sub="energy_math", tags=["kwh", "cost"],
                    why=f"Power saved = {old - new} W = {_n((old - new) / 1000, 3)} kW. Energy saved = {_n(saved)} kWh. "
                        f"At ${cents / 100:.2f} per kWh that is ${cost:,.2f}.")
-    plant, line, device, what = rng.choice([(40, 90, 10, "an incandescent bulb"), (35, 90, 20, "a fluorescent lamp"),
-                                            (50, 90, 80, "an electric motor"), (30, 95, 60, "an electric stove"),
+    plant, line, device, what = rng.choice([(40, 90, 10, "an incandescent bulb"), (35, 90, 40, "a fluorescent lamp"),
+                                            (50, 90, 80, "an electric motor"), (32, 95, 75, "an electric stove"),
                                             (40, 95, 50, "an LED lamp"), (33, 90, 90, "an electric car's motor")])
     overall = plant * line * device / 10000
     if rng.random() < 0.5:
@@ -209,7 +229,9 @@ def ev_energy_calc(rng, d):
                    [(f"{dec(plant * device / 100, 1)}%", "Include the transmission step as well."),
                     (f"{min(plant, line, device)}%", "Multiply the efficiencies; the lowest one alone is not the answer."),
                     (f"{dec((plant + line + device) / 3, 1)}%", "Efficiencies in a chain multiply; they are not averaged."),
-                    (f"{dec(plant * line / 100, 1)}%", "Include the last conversion as well.")],
+                    (f"{dec(plant * line / 100, 1)}%", "Include the last conversion as well."),
+                    (f"{dec(plant * (100 - line) * device / 10000, 1)}%", f"{line}% of the electricity survives transmission; "
+                                                                           f"{100 - line}% is what is lost.")],
                    sub="energy_math", tags=["efficiency"],
                    why=f"{plant / 100:.2f} × {line / 100:.2f} × {device / 100:.2f} = {overall / 100:.3f}, or {dec(overall, 1)}%.")
     out = rng.choice([200, 300, 400, 500, 600, 800])
@@ -239,7 +261,8 @@ def ev_halflife(rng, d):
                         f"{iso} remains after {hl * n:,} {unit}?", f"{dec(left, 1)} g",
                    [(f"{dec(start / (n + 1), 1)} g" if n > 1 else f"{dec(start / 4, 1)} g", "Halve the amount once for each half-life."),
                     (f"{dec(start / (2 * n), 1)} g" if n > 2 else f"{dec(start / 8, 1)} g", "Halve the amount once for each half-life."),
-                    (f"{dec(start - left, 1)} g" if start - left != left else f"{dec(start * 0.75, 1)} g", "That is the amount that has decayed, not the amount left."),
+                    (f"{dec(start - left, 1)} g", "That is the amount that has decayed, not the amount left.") if start - left != left
+                    else (f"{dec(start * 0.75, 1)} g", "One half-life leaves half of the sample, not three quarters."),
                     ("0 g", "Half of what is left decays in each half-life, so some always remains.")],
                    sub="half_life", tags=["half_life"],
                    why=f"{hl * n:,} {unit} is {n} half-li{'fe' if n == 1 else 'ves'}: {start} g ÷ {2 ** n} = {dec(left, 1)} g.")
@@ -251,12 +274,13 @@ def ev_halflife(rng, d):
                    [(f"{hl * 2 ** n:,} {unit}", "Count the halvings; do not multiply the half-life by the denominator."),
                     (f"{hl * (n - 1):,} {unit}", "That is one half-life too few."),
                     (f"{hl * (n + 1):,} {unit}", "That is one half-life too many."),
-                    (f"{dec(hl / 2 ** n, 2)} {unit}", "Multiply the half-life by the number of halvings.")],
+                    (f"{_n(hl / 2 ** n, 2)} {unit}", "Multiply the half-life by the number of halvings.")],
                    sub="half_life", tags=["half_life"],
                    why=f"{frac.capitalize()} is (1/2)^{n}, so {n} half-lives: {n} × {hl:,} = {hl * n:,} {unit}.")
     n = rng.choice([3, 4, 5])
     pct = 100 / 2 ** n
-    if rng.random() < 0.5:
+    form = rng.randrange(3)
+    if form == 0:
         return _nq(rng, f"{iso.capitalize()} has a half-life of about {hl:,} {unit}. What percent of a sample has decayed "
                         f"after {hl * n:,} {unit}?", f"{dec(100 - pct, 3)}%",
                    [(f"{dec(pct, 3)}%", "That is the percent remaining, not the percent decayed."),
@@ -265,9 +289,18 @@ def ev_halflife(rng, d):
                     ("100%", "Half of what is left decays each time, so some always remains.")],
                    sub="half_life", tags=["half_life"],
                    why=f"{n} half-lives leave (1/2)^{n} = {dec(pct, 3)}%, so {dec(100 - pct, 3)}% has decayed.")
+    if form == 1:
+        return _nq(rng, f"{iso.capitalize()} has a half-life of about {hl:,} {unit}. What percent of a sample remains "
+                        f"after {hl * n:,} {unit}?", f"{dec(pct, 3)}%",
+                   [(f"{dec(100 - pct, 3)}%", "That is the percent that has decayed, not the percent remaining."),
+                    (f"{dec(100 / 2 ** (n - 1), 3)}%", "That is one half-life too few."),
+                    (f"{dec(100 / (2 * n), 3)}%", "Halve the remainder each time; do not divide by twice the count."),
+                    (f"{dec(100 / 2 ** (n + 1), 3)}%", "That is one half-life too many.")],
+                   sub="half_life", tags=["half_life"],
+                   why=f"{n} half-lives leave (1/2)^{n} of the sample: 100% ÷ {2 ** n} = {dec(pct, 3)}%.")
     left = start / 2 ** n
-    return _nq(rng, f"A waste drum now holds {dec(left, 2)} g of {iso}, whose half-life is about {hl:,} {unit}. The drum was "
-                    f"sealed {hl * n:,} {unit} ago. About how much {iso} did it hold when it was sealed?", f"{start} g",
+    return _nq(rng, f"After {hl * n:,} {unit} in storage, a sealed drum of waste will still hold {dec(left, 2)} g of {iso}, whose "
+                    f"half-life is about {hl:,} {unit}. About how much {iso} is in the drum when it is sealed?", f"{start} g",
                [(f"{dec(left * n * 2, 2)} g", "Double the amount once for each half-life."),
                 (f"{dec(start / 2, 1)} g", "That is one half-life short."),
                 (f"{start * 2} g", "That is one half-life too many."),
@@ -279,12 +312,14 @@ def ev_halflife(rng, d):
 @retrying
 def ev_percent(rng, d):
     """Percent change in a measured quantity."""
+    # The two gases follow the measured record: CO2 at Mauna Loa averaged 320 ppm in 1965 and 401 ppm
+    # in 2015 (NOAA). Methane worldwide stood near 1,650 ppb in the mid-1980s and passed 1,920 ppb in the 2020s.
     what, a, b, unit = rng.choice([
-        ("atmospheric CO2 at a monitoring station", 280, 420, "ppm"), ("a lake's dissolved oxygen", 8, 6, "mg/L"),
+        ("atmospheric CO2 at a monitoring station", 320, 400, "ppm"), ("a lake's dissolved oxygen", 8, 6, "mg/L"),
         ("the area of a glacier", 50, 35, "km²"), ("a city's annual PM2.5 average", 40, 28, "µg/m³"),
         ("a region's forest cover", 2000, 1500, "km²"), ("a fishery's annual catch", 80, 20, "thousand tonnes"),
-        ("methane at a monitoring station", 700, 1900, "ppb"), ("a river's nitrate level", 2, 5, "mg/L"),
-        ("a town's solar capacity", 40, 100, "MW"), ("an island's nesting pairs of terns", 250, 400, "pairs"),
+        ("methane at a monitoring station", 1650, 1920, "ppb"), ("a river's nitrate level", 2, 5, "mg/L"),
+        ("a town's solar capacity", 40, 100, "MW"), ("the number of tern pairs nesting on an island", 250, 400, "pairs"),
         ("a wetland's area", 1200, 900, "hectares"), ("a country's coal use", 500, 350, "million tonnes")])
     change = (b - a) / a * 100
     word = "increase" if b > a else "decrease"
@@ -299,7 +334,7 @@ def ev_percent(rng, d):
                    sub="percent_change", tags=["percent_change"],
                    why=f"Change ÷ original = {_n(abs(b - a))} ÷ {a:,} = {dec(abs(change) / 100, 3)}, a {dec(abs(change), 1)}% {word}.")
     pct = rng.choice([10, 20, 25, 40, 50, 60, 75])
-    up = rng.random() < 0.5
+    up = b > a                  # each quantity moves the way it does in the easy tier: CO2 rises, a glacier shrinks
     factor = (100 + pct) / 100 if up else (100 - pct) / 100
     other = (100 - pct) / 100 if up else (100 + pct) / 100
     end = a * factor
@@ -334,13 +369,16 @@ mutualism | an interaction between two species in which both benefit | Bees feed
 commensalism | an interaction in which one species benefits and the other is neither helped nor harmed | Barnacles ride on a whale's skin and reach new feeding grounds, while the whale is unaffected. | A bird nests in a tree without helping or hurting the tree. | interactions
 parasitism | an interaction in which one organism lives on or in a host and benefits at the host's expense | A tapeworm absorbs nutrients inside a dog's intestine. | Ticks feed on the blood of a deer. | interactions
 competition | an interaction in which organisms seek the same limited resource | Two songbird species in one forest both depend on the same scarce nesting holes. | Grasses and tree seedlings in a meadow draw on the same limited soil water. | interactions
-resource partitioning | the division of a resource among species that use it in different ways, places or times | Five warbler species feed in different parts of the same spruce tree. | A hawk species hunts a field by day and an owl species hunts it by night. | interactions
+resource partitioning | the division of a resource among species that use it in different ways, places or times | Five warbler species feed in different parts of the same spruce tree. | Two species of mice gather seeds on the same dunes, one at dusk and the other before dawn. | interactions
 tundra | a cold, treeless biome with permafrost and a very short growing season | Low mosses and lichens grow over permanently frozen subsoil in northern Alaska. | A landscape has no trees, and only the top few inches of ground thaw each summer. | biomes
 taiga | a cold biome of coniferous forest with long winters, also called boreal forest | Spruce and fir forests stretch across central Canada, where winter lasts most of the year. | Needle-leaved evergreens grow in acidic soil just south of the treeless Arctic. | biomes
 tropical rainforest | a warm, wet biome near the equator with very high biodiversity and nutrient-poor soil | A forest in the Amazon basin receives over 200 cm of rain a year and is warm in every month. | Most nutrients in an equatorial forest are held in living plants, not in the thin soil. | biomes
 savanna | a warm grassland biome with scattered trees and distinct wet and dry seasons | Grasses and scattered acacia trees cover an East African plain that has a long dry season. | Zebras graze a tropical grassland where rain falls in only half the year. | biomes
 desert | a biome that receives less than about 25 cm of precipitation a year | Cacti and waxy-leaved shrubs grow far apart in a region that gets 10 cm of rain a year. | Most animals in a very dry region are active only at night, which saves water. | biomes
 estuary | a partly enclosed body of water where a river's fresh water mixes with salt water from the sea | Brackish water at the mouth of a river serves as a nursery for young fish and crabs. | Salinity in a coastal bay changes with the tides and with the river's flow. | aquatic
+temperate grassland | a biome of grasses with hot summers, cold winters and too little rain to support forest | Grasses root deep in the black soil of the Ukrainian steppe, where summers are hot and winters freeze. | Bison once grazed a nearly treeless plain in the middle of North America that is now mostly wheat fields. | biomes
+temperate seasonal forest | a biome of broadleaf trees that drop their leaves in autumn, with warm summers, cold winters and rain all year | Beech and hickory woods in Ohio turn red and gold in October and stand bare through a snowy winter. | A forest in Germany is leafless for five months and green again each spring. | biomes
+wetland | an area where water covers the soil or keeps it saturated for all or part of the year | A marsh of cattails stands in shallow water each spring and soaks up a river's floodwater. | Soil in a low-lying swamp stays soaked for most of the year, and only water-tolerant trees grow there. | aquatic
 """),
     _t("env_cycles", "Energy Flow & Matter Cycles",
        "Energy passes through an ecosystem once, losing most of its usable form at each step. Matter such as carbon, "
@@ -369,10 +407,13 @@ ecosystem services | the benefits that people obtain from natural systems | Rese
 provisioning service | a benefit from nature in the form of a product such as food, timber or fresh water | A village harvests fish and firewood from a mangrove forest. | A forest supplies lumber and wild mushrooms. | services
 regulating service | a benefit from nature's control of conditions such as climate, floods or disease | A coastal marsh blunts storm surges before they reach a town. | Forests take up CO2 and moderate the local climate. | services
 habitat fragmentation | the breaking of a large habitat into smaller, isolated patches | A highway and housing tracts cut one forest into several small woodlots. | Animals that need large territories disappear after logging roads divide a forest into pieces. | change
-ecological tolerance | the range of conditions, such as temperature or salinity, within which an organism can survive | Trout die when stream water warms above about 24°C. | A coral species lives only within a narrow band of water temperature and salinity. | change
+ecological tolerance | the range of conditions, such as temperature or salinity, within which an organism can survive | Brook trout vanish from a stream once its water warms above about 23°C. | A coral species lives only within a narrow band of water temperature and salinity. | change
 primary succession | the development of a community on bare ground that has no soil | Lichens and mosses colonize bare rock left by a retreating glacier. | Plants gradually establish themselves on a new volcanic island. | change
 secondary succession | the regrowth of a community after a disturbance that leaves the soil in place | Grasses, then shrubs, then trees return to a field after a farmer abandons it. | A forest regrows in the years after a fire. | change
 pioneer species | the first organisms to colonize a newly available or disturbed area | Lichens are the first living things to grow on a fresh lava flow. | Fast-growing weeds appear within weeks on a bare, bulldozed lot. | change
+indicator species | a species whose presence, absence or health shows the condition of its ecosystem | Biologists judge a stream's health by counting its mayfly larvae, the first animals lost when it is polluted. | Lichens vanish from a city's trees as its air grows dirtier and return when the air is cleaned up. | diversity
+cultural service | a benefit from nature that is not material, such as recreation, beauty or spiritual meaning | Families camp, swim and photograph wildlife at a lake in a national forest. | A grove of old trees is protected because a community holds it sacred. | services
+supporting service | a basic natural process, such as soil formation or nutrient cycling, on which nature's other benefits depend | Bacteria and fungi recycle the nutrients in fallen leaves, which keeps a forest's soil fertile. | Weathering rock and decaying plants slowly build the soil that every plant in a valley depends on. | services
 """),
     _t("env_populations", "Populations",
        "Populations grow when births outnumber deaths and level off when resources run short. The same ideas, with "
@@ -389,6 +430,9 @@ total fertility rate | the average number of children a woman has in her lifetim
 replacement-level fertility | the number of children per couple needed to keep a population the same size, about 2.1 | A country where each pair of parents is followed by just two surviving children neither grows nor shrinks, apart from migration. | Planners say a nation needs slightly more than two births per woman to hold steady, since some children die young. | human
 demographic transition | the shift of a country from high birth and death rates to low ones as it develops | Death rates fall first as sanitation improves, and birth rates fall a generation later. | A nation passes from rapid growth to a stable population as it industrializes. | human
 age structure diagram | a graph showing the share of a population in each age group, by sex | A wide-based pyramid shows that a country has many children and will keep growing. | A chart with a narrow base shows that a country's population is aging. | human
+density-dependent factor | a limit on population whose effect grows stronger as the population becomes more crowded | A virus spreads fastest through a seal colony in years when the animals are packed most tightly. | As a deer herd grows, each animal gets less food, and fewer fawns survive the winter. | growth
+biotic potential | the highest rate at which a population could grow if nothing limited it | With unlimited food and no predators, a pair of houseflies could have millions of descendants in one summer. | Biologists calculate how fast a bacterial colony would multiply if it never ran short of food or space. | growth
+infant mortality rate | the number of babies out of every 1,000 born alive who die before their first birthday | Of every 1,000 babies born alive in one country, 52 die within twelve months. | A health ministry reports that deaths in the first year of life fell from 90 to 25 per 1,000 births. | human
 """, extra=[ev_growth, ed_population, ed_age]),
     _t("env_earth", "Earth Systems & Resources",
        "Plate movements build the land, weathering turns rock into soil, and the sun's uneven heating drives wind and "
@@ -405,11 +449,13 @@ troposphere | the lowest layer of the atmosphere, where weather occurs | Clouds,
 stratosphere | the layer of the atmosphere above the weather, containing the ozone layer | Ozone 20 to 30 km up absorbs most ultraviolet radiation. | Temperature rises with height in a layer where UV light is absorbed. | atmosphere
 Coriolis effect | the deflection of moving air and water caused by Earth's rotation | Winds moving toward the equator are turned to the west, forming the trade winds. | Hurricanes spin counterclockwise in the Northern Hemisphere. | atmosphere
 El Niño | a periodic warming of the eastern tropical Pacific that shifts weather around the world | Warm water off Peru suppresses upwelling, and the anchovy catch collapses. | In some years the Pacific's usual pattern reverses, bringing floods to Peru and drought to Australia. | atmosphere
+rain shadow | a dry region on the downwind side of a mountain range, which has taken the moisture out of the air | Forest covers the seaward slopes of the Cascade Range, and dry sagebrush plains lie just east of it. | Air sinks and warms after crossing the Sierra Nevada, leaving the land beyond with little rain. | atmosphere
+La Niña | a periodic cooling of the eastern tropical Pacific, with stronger trade winds, that shifts weather worldwide | Trade winds blow harder than usual, and extra cold, nutrient-rich water wells up off South America. | In some winters the eastern Pacific runs colder than normal, and the southern United States turns dry. | atmosphere
 """),
     _t("env_agriculture", "Agriculture & Food",
        "Modern farming feeds billions of people at a cost in soil, water and fossil fuel. Learn each practice with the "
        "problem it causes and the method that reduces the harm.", """
-Green Revolution | the mid-twentieth-century spread of high-yield crop varieties, synthetic fertilizers, pesticides and irrigation | Wheat harvests in India tripled after farmers adopted new seed varieties and synthetic fertilizer in the 1960s. | New rice strains and heavy irrigation raised harvests across Asia while increasing fossil fuel use. | farming
+Green Revolution | the mid-twentieth-century spread of high-yield crop varieties, synthetic fertilizers, pesticides and irrigation | Wheat harvests in India rose year after year once farmers adopted dwarf seed varieties and synthetic fertilizer in the late 1960s. | New rice strains and heavy irrigation raised harvests across Asia while increasing fossil fuel use. | farming
 monoculture | the planting of a single crop over a large area | A farm grows only corn on 2,000 acres, year after year. | One fungus spreads quickly through a region planted entirely in one banana variety. | farming
 tilling | the turning of soil before planting, which loosens it but exposes it to erosion | A farmer plows a field each spring, and wind carries off loose topsoil. | Breaking up the ground before planting releases stored carbon and leaves the surface bare. | farming
 slash-and-burn agriculture | the clearing of land by cutting and burning vegetation, with crops grown until the soil is exhausted | A family cuts and burns a patch of rainforest, farms it for three years, then moves on. | Ash from burned trees fertilizes crops briefly before the nutrients wash away. | farming
@@ -421,6 +467,9 @@ pesticide resistance | the evolution of pest populations that are no longer kill
 concentrated animal feeding operation | a facility that raises large numbers of livestock in a small space on delivered feed | Ten thousand cattle are fattened on grain in crowded pens, producing lagoons of manure. | Thousands of hogs are raised indoors, and their waste threatens nearby streams. | animals
 overgrazing | the feeding of too many animals on rangeland for too long, so that plants cannot recover | Cattle strip a pasture bare, and the exposed soil erodes. | Too many goats on dry grassland leave it compacted and turning to desert. | animals
 aquaculture | the farming of fish, shellfish or seaweed | Salmon are raised in net pens in a coastal bay. | A company grows shrimp in ponds built where mangroves once stood. | animals
+desertification | the degrading of dry land until it can no longer support its plants, often after overgrazing | Grassland at the edge of the Sahara turns to bare, blowing sand after years of heavy grazing and drought. | Satellite images show a desert's edge advancing into rangeland stripped of its plant cover. | animals
+crop rotation | the planting of different crops on the same field from one season or year to the next | A farmer follows corn with soybeans, which restore nitrogen to the soil, and then with wheat. | Pests of one crop die out when a field is switched to another crop the next year. | farming
+genetically engineered crop | a crop whose DNA has been altered in a laboratory to give it a trait such as pest resistance | Cotton carrying a gene from a bacterium makes its own insecticide, so farmers spray less. | Scientists insert a gene into soybeans so that the plants survive a weed killer. | pests
 """),
     _t("env_land", "Land & Water Use",
        "Forests, fisheries, minerals and open land are used faster than they recover when no one bears the full cost. "
@@ -437,6 +486,7 @@ overburden | the soil and rock that lies above a mineral deposit | Bulldozers pu
 tailings | the waste rock and other material left after ore is processed | Crushed rock left over from a gold mill leaches arsenic into a river. | A dam holding back a mine's processing waste fails and buries a valley in sludge. | mining
 urban sprawl | the spread of low-density development outward from a city | Farmland around a city gives way to housing tracts reachable only by car. | Commutes lengthen as a metropolitan area spreads into the countryside. | cities
 impervious surface | a covering such as pavement or roofing that water cannot soak through | Parking lots send rain straight into storm drains, and streams flood more often. | Rooftops and roads keep rain from recharging groundwater in a suburb. | cities
+saltwater intrusion | the movement of seawater into a freshwater aquifer when too much groundwater is pumped near a coast | Wells in a coastal city turn salty after decades of heavy pumping. | Farmers near the sea abandon their wells as ocean water seeps into the aquifer beneath them. | cities
 """),
     _t("env_energy", "Energy Resources",
        "Every energy source has costs. Compare them by whether they renew, how much carbon dioxide they release, and "
@@ -444,15 +494,18 @@ impervious surface | a covering such as pavement or roofing that water cannot so
 nonrenewable resource | a resource that exists in a fixed amount or forms far more slowly than it is used | Oil that took millions of years to form is burned in a century. | A mine's ore will be gone in forty years at the current rate of extraction. | use
 cogeneration | the use of one fuel to produce both electricity and useful heat | A factory's power plant sends its waste steam to heat nearby buildings. | A hospital generates its own electricity and uses the leftover heat for hot water. | use
 coal | a solid fossil fuel formed from ancient plant matter, which releases the most carbon dioxide per unit of energy | A power plant burns a black rock mined in Wyoming and must scrub sulfur from its exhaust. | The fuel that yields the most mercury, ash and CO2 per kilowatt-hour is burned for electricity. | fossil
-natural gas | a fossil fuel made mostly of methane, which burns more cleanly than other fossil fuels | A utility replaces an old plant with turbines that burn methane, halving its CO2 per kilowatt-hour. | A home furnace burns a fuel that arrives by pipeline and leaves no ash. | fossil
+natural gas | a fossil fuel made mostly of methane, which burns more cleanly than other fossil fuels | A utility replaces a coal plant with turbines that burn methane, cutting its CO2 per kilowatt-hour by more than half. | A home furnace burns a fuel that arrives by pipeline and leaves no ash. | fossil
 hydraulic fracturing | the injection of water, sand and chemicals at high pressure to crack rock and release oil or gas | Drillers pump fluid into shale to free methane, and nearby wells show contamination. | A company cracks deep rock with pressurized fluid and must dispose of the wastewater. | fossil
 nuclear fission | the splitting of heavy atomic nuclei to release energy | Uranium-235 nuclei are split in a reactor, heating water to drive a turbine. | A power plant emits no CO2 while running but leaves spent fuel rods that stay dangerous for millennia. | nuclear
 radioactive half-life | the time needed for half of the unstable atoms in a sample to decay | After 30 years, half of a sample of cesium-137 remains. | Of 80 g of an isotope, 40 g is left after 8 days and 20 g after 16 days. | nuclear
 photovoltaic cell | a device that converts sunlight directly into electricity | Panels on a roof generate current whenever the sun shines on them. | A calculator runs on a small strip that turns light into electric current. | renewable
-passive solar design | the use of a building's orientation and materials to collect the sun's heat without mechanical devices | A house has large south-facing windows and a stone floor that stores heat. | An architect uses roof overhangs and thick walls to warm a building in winter with no pumps or panels. | renewable
+passive solar design | the use of a building's orientation and materials to collect the sun's heat without mechanical devices | A house has large south-facing windows and a stone floor that stores heat. | An architect sizes roof overhangs to admit the low winter sun and uses thick walls to hold its heat, with no pumps. | renewable
 hydroelectric power | electricity generated by water flowing through turbines, usually at a dam | A dam on the Columbia River supplies a city's electricity but blocks migrating salmon. | Water released from a reservoir spins turbines. | renewable
 geothermal energy | energy drawn from heat within the Earth | Iceland heats homes with hot water piped from underground. | A plant taps steam from hot rock beneath a volcanic region to make electricity. | renewable
 biomass | plant material or animal waste used as fuel | A village cooks over wood and dried dung. | A power plant burns wood chips and crop residue. | renewable
+wind energy | electricity generated when moving air turns the blades of a turbine | Rows of tall turbines on a ridge feed the grid when the breeze is strong and stand idle when it drops. | Three-bladed machines offshore generate power but can kill birds and bats. | renewable
+hydrogen fuel cell | a device that combines hydrogen and oxygen to produce electricity, giving off only water | A bus runs on electricity made on board from tanks of hydrogen, and only water leaves its tailpipe. | A unit aboard a spacecraft joins two gases to make both electric power and drinking water. | renewable
+crude oil | a liquid fossil fuel pumped from underground and refined into gasoline, diesel and other products | Pumps on a desert field lift a dark liquid that will be distilled into gasoline, jet fuel and asphalt. | A tanker runs aground, and the fuel it carried from offshore wells coats seabirds and beaches. | fossil
 """, extra=[ev_energy_calc, ev_halflife, ed_energy]),
     _t("env_air", "Atmospheric Pollution",
        "Air pollutants are either released directly or formed in the air from other pollutants. Know the main ones, "
@@ -469,6 +522,8 @@ electrostatic precipitator | a device that uses an electric charge to pull parti
 radon | a radioactive gas that seeps into buildings from rock and soil and can cause lung cancer | A test kit finds a colorless, odorless gas building up in a basement built over granite. | A homeowner seals foundation cracks and adds a vent pipe to lower the cancer risk from a gas rising out of the ground. | indoor
 volatile organic compound | a carbon-based chemical that evaporates easily at room temperature | Fumes from fresh paint and new carpet give office workers headaches. | Gasoline vapors escape at a filling station. | indoor
 noise pollution | sound at levels that harm human health or disrupt wildlife | Ship engines interfere with the calls whales use to find one another. | People living beside an airport show raised stress and hearing loss. | indoor
+carbon monoxide | a colorless, odorless gas from incomplete burning that keeps blood from carrying oxygen | A blocked chimney sends an invisible gas from a wood stove into a cabin, and the sleepers wake with headaches. | A detector near the bedrooms sounds when a generator is run inside a closed garage. | indoor
+asbestos | a mineral fiber once used for insulation and fireproofing, which can cause lung disease if inhaled | Workers in sealed suits strip old pipe insulation from a school so that no fibers reach the air. | Shipyard workers who sprayed fireproofing decades ago develop mesothelioma. | indoor
 """),
     _t("env_pollution", "Water, Waste & Toxic Substances",
        "Pollutants reach water from pipes and from the whole landscape, and some grow more concentrated as they move up "
@@ -476,7 +531,7 @@ noise pollution | sound at levels that harm human health or disrupt wildlife | S
 point source | a single, identifiable place from which pollution is discharged | A pipe from a factory releases wastewater into a river. | Inspectors trace an oil sheen to one leaking storage tank. | water
 nonpoint source | pollution that comes from many scattered places and cannot be traced to one outlet | Rain washes fertilizer from thousands of lawns and farms into a bay. | Oil and salt from roads across a whole city run into a lake. | water
 eutrophication | the enrichment of water with nutrients, leading to heavy growth of algae | A pond below a dairy farm turns bright green each summer. | Phosphate from detergents feeds mats of algae that cover a lake. | water
-hypoxia | a condition of very low dissolved oxygen in water | Each summer a "dead zone" forms in the Gulf of Mexico where few animals can survive. | Fish gasp at the surface of a lake on a warm, still night. | water
+hypoxia | a condition of very low dissolved oxygen in water | Each summer a "dead zone" where few animals can survive forms off the mouth of the Mississippi River. | Fish gasp at the surface of a lake on a warm, still night. | water
 biochemical oxygen demand | the amount of oxygen that microbes need to break down the organic matter in a sample of water | A lab test shows that sewage entering a stream will consume most of the stream's dissolved oxygen. | Water below a paper mill is rated by how much oxygen its organic waste will use as it decays. | water
 bioaccumulation | the buildup of a substance in the tissues of a single organism over its lifetime | An old lake trout carries far more mercury than a young one from the same lake. | A clam filtering polluted water stores more and more lead in its body each year. | toxics
 biomagnification | the increase in the concentration of a substance at each higher level of a food chain | DDT is at 0.04 ppm in plankton, 2 ppm in fish and 25 ppm in the ospreys that eat them. | Tuna and swordfish contain more mercury than the small fish they feed on. | toxics
@@ -485,12 +540,15 @@ endocrine disruptor | a chemical that interferes with an animal's hormone system
 sanitary landfill | a site where solid waste is buried in lined cells, compacted and covered with soil | Trash is spread in a clay-lined pit and covered with earth at the end of each day. | Methane is captured from pipes sunk into a covered mound of buried garbage. | waste
 leachate | the contaminated liquid that forms when water passes through buried waste | Liquid seeping from the bottom of an old dump carries metals toward a well. | Pipes under a lined waste cell collect polluted water for treatment. | waste
 composting | the controlled breakdown of organic waste into a soil-like material | A city collects food scraps and yard trimmings and turns them into a soil amendment. | A gardener piles leaves and vegetable peelings and lets microbes break them down. | waste
+thermal pollution | the release of heated water into a river or lake, which harms the organisms living there | A power plant returns its cooling water to a river ten degrees warmer, and trout leave that stretch. | Warm discharge from a factory lowers the oxygen that a lake's water can hold, and fish die. | water
+persistent organic pollutant | a synthetic carbon-based chemical that resists breakdown, builds up in fat and travels far from its source | PCBs banned decades ago are still found in the fat of Arctic wildlife, far from any factory. | DDT sprayed in the 1960s remains in lake sediments and in the tissues of fish. | toxics
+secondary treatment | the stage of sewage treatment in which bacteria break down organic matter in aerated tanks | Air is bubbled through tanks at a wastewater plant so that microbes can digest dissolved waste. | After its solids settle out, a city's sewage sits in tanks where bacteria consume its organic matter. | waste
 """, extra=[ed_water, ed_dose]),
     _t("env_global", "Global Change",
        "Some environmental problems are worldwide: a thinner ozone layer, a warming climate, a more acidic ocean and a "
        "faster rate of extinction. Keep ozone loss and climate change apart; they have different causes.", """
-stratospheric ozone depletion | the thinning of the layer of gas that shields Earth from ultraviolet radiation | Each spring a "hole" opens over Antarctica, and more UV reaches the ground. | Skin cancer rates rise in southern Chile as the high-altitude UV shield thins. | ozone
-chlorofluorocarbons | synthetic compounds once used in refrigerants and aerosols that destroy ozone in the upper atmosphere | Chlorine atoms released from old refrigerants each break apart thousands of ozone molecules. | The 1987 Montreal Protocol phased out a family of chemicals used in spray cans and air conditioners. | ozone
+stratospheric ozone depletion | the thinning of the layer of gas that shields Earth from ultraviolet radiation | Each spring a "hole" opens over Antarctica, and more UV reaches the ground. | Doctors expect more skin cancer and cataracts where the high-altitude shield against UV has thinned. | ozone
+chlorofluorocarbons | synthetic compounds once used in refrigerants and aerosols that destroy ozone in the upper atmosphere | A single chlorine atom freed from an old refrigerant can destroy as many as 100,000 ozone molecules. | The 1987 Montreal Protocol phased out a family of chemicals used in spray cans and air conditioners. | ozone
 greenhouse effect | the warming of Earth's surface as gases in the atmosphere absorb and re-emit infrared radiation | CO2 and water vapor trap heat that would otherwise escape to space. | Without certain gases in its air, Earth's average temperature would be about −18°C. | climate
 global warming potential | a measure of how much heat a gas traps over a set period compared with the same mass of carbon dioxide | Methane is rated at roughly 28 times CO2 over a century. | A table ranks gases by their heat-trapping effect relative to CO2, which is assigned a value of 1. | climate
 carbon sequestration | the capture and long-term storage of carbon dioxide | A power plant pumps its CO2 into deep rock formations. | A program pays landowners to plant forests that take up CO2 and hold it. | climate
@@ -501,6 +559,7 @@ ocean acidification | the fall in the pH of seawater as it absorbs carbon dioxid
 coral bleaching | the loss of the symbiotic algae that live in reef-building animals, usually caused by heat stress | A reef turns white after weeks of unusually warm water. | Reef animals expel the algae that feed them and may starve. | oceans
 invasive species | a non-native species that spreads and harms its new ecosystem | Zebra mussels carried in ballast water clog pipes and crowd out native mussels in the Great Lakes. | Kudzu vines introduced from Asia smother forests in the American South. | biodiversity
 endangered species | a species at serious risk of extinction | Fewer than 400 North Atlantic right whales remain. | A law bars trade in the horn of a rhinoceros whose numbers have fallen below 100. | biodiversity
+hydrofluorocarbons | synthetic refrigerants that replaced ozone-destroying ones: they spare the ozone layer but trap heat strongly | New air conditioners use a coolant with no chlorine, which spares ozone but traps far more heat than CO2. | An amendment to the Montreal Protocol phases down the substitutes for the first ozone-destroying gases. | ozone
 """, extra=[ev_percent, ed_trend]),
 ]
 

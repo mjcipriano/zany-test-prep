@@ -10,45 +10,45 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "conditionals",
+    "subskill": "loops",
     "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "An OR condition is true when either part is true."
+        "text": "1",
+        "rationale": "That is the final value of n, not of count."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "Count every pass, including the last."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "The second IF always changes x, in one branch or the other."
+        "text": "5",
+        "rationale": "The loop does not run again once the condition is true."
       },
       {
         "id": "D",
-        "text": "11",
-        "rationale": "Follow the program one line at a time: this is off by one."
+        "text": "4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "First, 12 MOD 3 = 0, so x becomes 4; then the OR condition is false, so x becomes 12.",
+    "correct_choice": "D",
+    "explanation": "n takes the values 16, 8, 4, 2, 1. That is 4 halvings, so count is 4.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "logic",
-      "family:cp_cond"
+      "repeat_until",
+      "family:cp_loop"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "x ← 12\nIF (x MOD 3 = 0)\n{\n   x ← x / 3\n}\nIF ((x > 8) OR (x MOD 2 = 1))\n{\n   x ← x + 6\n}\nELSE\n{\n   x ← x * 3\n}\nDISPLAY(x)"
+      "text": "n ← 16\ncount ← 0\nREPEAT UNTIL(n ≤ 1)\n{\n   n ← n / 2\n   count ← count + 1\n}\nDISPLAY(count)"
     },
-    "answer_verification": "12"
+    "answer_verification": "4"
   },
   {
     "question_id": "apcsp-csp-csp-control-hard-b0002",
@@ -62,39 +62,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "Inside the ELSE part of one IF, a second IF tests a further condition. Which statement describes the idea this situation illustrates?",
+    "prompt": "Which of the following best illustrates “relational operator”?",
     "choices": [
       {
         "id": "A",
-        "text": "Two IF statements written one after the other at the same level",
-        "rationale": "That changes a key part of the definition."
+        "text": "The arrow ← stores a value.",
+        "rationale": "That situation is close, but it lacks what defines relational operator."
       },
       {
         "id": "B",
-        "text": "An IF statement placed inside another IF statement",
-        "rationale": "Correct."
+        "text": "The symbols + and * appear in a formula.",
+        "rationale": "That situation is close, but it lacks what defines relational operator."
       },
       {
         "id": "C",
-        "text": "An IF statement inside a loop",
-        "rationale": "That changes a key part of the definition."
+        "text": "The words AND, OR and NOT appear in a test.",
+        "rationale": "That situation is close, but it lacks what defines relational operator."
       },
       {
         "id": "D",
-        "text": "An IF statement that tests two conditions joined by AND",
-        "rationale": "That changes a key part of the definition."
+        "text": "A program uses ≥ to test whether a score reaches the passing mark.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The situation shows nested conditional: an IF statement placed inside another IF statement.",
+    "correct_choice": "D",
+    "explanation": "Relational operator: a symbol that compares two values and gives true or false.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_contro",
       "computer_science",
-      "principle",
-      "family:cs_contro_principle"
+      "example",
+      "family:cs_contro_example"
     ],
-    "answer_verification": "An IF statement placed inside another IF statement"
+    "answer_verification": "A program uses ≥ to test whether a score reaches the passing mark."
   },
   {
     "question_id": "apcsp-csp-csp-control-hard-b0003",
@@ -107,40 +107,45 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "An app freezes because a condition that should end its repetition can never become true. Which statement describes the idea this situation illustrates?",
+    "subskill": "conditionals",
+    "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "A block that never runs at all",
-        "rationale": "That changes a key part of the definition."
+        "text": "21",
+        "rationale": "The second IF always changes x, in one branch or the other."
       },
       {
         "id": "B",
-        "text": "A block whose ending condition is never met, so that it repeats forever",
+        "text": "24",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "A block that repeats once for each item of a list",
-        "rationale": "That changes a key part of the definition."
+        "text": "18",
+        "rationale": "That block adds 3 to x; it does not subtract it."
       },
       {
         "id": "D",
-        "text": "A block that repeats a very large but fixed number of times and then stops",
-        "rationale": "That changes a key part of the definition."
+        "text": "42",
+        "rationale": "An OR condition is true when either part is true."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The situation shows infinite loop: a block whose ending condition is never met, so that it repeats forever.",
-    "estimated_time_seconds": 80,
+    "explanation": "First, 21 MOD 2 is not 0, so x stays 21; then the OR condition is true, so x becomes 24.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "cs_contro",
       "computer_science",
-      "principle",
-      "family:cs_contro_principle"
+      "code",
+      "logic",
+      "family:cp_cond"
     ],
-    "answer_verification": "A block whose ending condition is never met, so that it repeats forever"
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "x ← 21\nIF(x MOD 2 = 0)\n{\n   x ← x / 2\n}\nIF((x > 5) OR (x MOD 2 = 1))\n{\n   x ← x + 3\n}\nELSE\n{\n   x ← x * 2\n}\nDISPLAY(x)"
+    },
+    "answer_verification": "24"
   },
   {
     "question_id": "apcsp-csp-csp-control-hard-b0004",
@@ -153,40 +158,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "Which of the following best illustrates “logical operator”?",
+    "subskill": "comparisons",
+    "prompt": "Situation 1: REPEAT 5 TIMES draws five squares. Situation 2: A program repeats until x = 0, but x only ever grows. Which choice correctly names what each situation illustrates?",
     "choices": [
       {
         "id": "A",
-        "text": "A condition is reversed by placing NOT in front of it.",
-        "rationale": "Correct."
+        "text": "Situation 1: sequencing; Situation 2: infinite loop",
+        "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
       },
       {
         "id": "B",
-        "text": "The word MOD gives a remainder.",
-        "rationale": "That situation is close, but it lacks what defines logical operator."
+        "text": "Situation 1: counted loop; Situation 2: infinite loop",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "The arrow ← stores a result.",
-        "rationale": "That situation is close, but it lacks what defines logical operator."
+        "text": "Situation 1: infinite loop; Situation 2: counted loop",
+        "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
       },
       {
         "id": "D",
-        "text": "The symbols < and ≥ compare two scores.",
-        "rationale": "That situation is close, but it lacks what defines logical operator."
+        "text": "Situation 1: counted loop; Situation 2: sequencing",
+        "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Logical operator: a word, such as AND, OR or NOT, that combines or reverses true-or-false values.",
+    "correct_choice": "B",
+    "explanation": "Situation 1 shows counted loop: a block that repeats a fixed number of times. Situation 2 shows infinite loop: a block whose ending condition is never met, so that it repeats forever.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_contro",
       "computer_science",
-      "example",
-      "family:cs_contro_example"
+      "comparison",
+      "family:cs_contro_pair"
     ],
-    "answer_verification": "A condition is reversed by placing NOT in front of it."
+    "answer_verification": "Situation 1: counted loop; Situation 2: infinite loop"
   },
   {
     "question_id": "apcsp-csp-csp-control-hard-b0005",
@@ -199,45 +204,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "loops",
-    "prompt": "What is displayed when the program runs?",
+    "subskill": "applications",
+    "prompt": "Which of the following best illustrates “condition-controlled loop”?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "The line after the inner loop is also inside the outer loop."
+        "text": "An IF block shows a warning when a battery is low.",
+        "rationale": "That situation is close, but it lacks what defines condition-controlled loop."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "FOR EACH item IN list visits every item once.",
+        "rationale": "That situation is close, but it lacks what defines condition-controlled loop."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "Add the extra line's effect once per outer pass."
+        "text": "A program keeps halving a number until it is less than 1.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "The outer loop repeats the whole inner loop."
+        "text": "REPEAT 10 TIMES prints ten stars.",
+        "rationale": "That situation is close, but it lacks what defines condition-controlled loop."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Each outer pass adds 2 to count, and there are 2 passes: 4.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "Condition-controlled loop: a block that repeats until a test becomes true.",
+    "estimated_time_seconds": 80,
     "tags": [
+      "cs_contro",
       "computer_science",
-      "code",
-      "nested_loops",
-      "family:cp_loop"
+      "example",
+      "family:cs_contro_example"
     ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "count ← 0\nREPEAT 2 TIMES\n{\n   REPEAT 2 TIMES\n   {\n      count ← count + 1\n   }\n}\nDISPLAY(count)"
-    },
-    "answer_verification": "4"
+    "answer_verification": "A program keeps halving a number until it is less than 1."
   },
   {
     "question_id": "apcsp-csp-csp-control-hard-b0006",
@@ -251,200 +251,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "comparisons",
-    "prompt": "Situation 1: Swapping two lines of a program changes its result. Situation 2: An IF block gives a discount when the total is over $50. Which choice correctly names what each situation illustrates?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Situation 1: sequencing; Situation 2: conditional statement",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Situation 1: iteration; Situation 2: conditional statement",
-        "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
-      },
-      {
-        "id": "C",
-        "text": "Situation 1: sequencing; Situation 2: iteration",
-        "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
-      },
-      {
-        "id": "D",
-        "text": "Situation 1: conditional statement; Situation 2: sequencing",
-        "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Situation 1 shows sequencing: the execution of statements one after another in the order they are written. Situation 2 shows conditional statement: a statement that runs a block of code only when a test is true.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_contro",
-      "computer_science",
-      "comparison",
-      "family:cs_contro_pair"
-    ],
-    "answer_verification": "Situation 1: sequencing; Situation 2: conditional statement"
-  },
-  {
-    "question_id": "apcsp-csp-csp-control-hard-b0007",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_control",
-    "lesson_id": "apcsp-csp-csp-control-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_answers",
-    "prompt": "Each line pairs a term with a definition or a situation. Which two pairings are correct?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "II and IV",
-        "rationale": "At least one of those two pairings is wrong."
-      },
-      {
-        "id": "B",
-        "text": "III and IV",
-        "rationale": "At least one of those two pairings is wrong."
-      },
-      {
-        "id": "C",
-        "text": "I and III",
-        "rationale": "At least one of those two pairings is wrong."
-      },
-      {
-        "id": "D",
-        "text": "II and III",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "II and III are correct. I: that situation is close, but selection means the use of a condition to decide which part of a program runs. IV: iteration means the repetition of part of a program.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "computer_science",
-      "select-two",
-      "family:cs_contro_two"
-    ],
-    "stimulus": {
-      "type": "passage",
-      "text": "I. Selection: Three statements run one after another.\nII. Nested conditional: an IF statement placed inside another IF statement.\nIII. Trace: A student writes the value of each variable beside every line of a short program.\nIV. Iteration: the improvement of a program through new versions.",
-      "title": "Pairings"
-    },
-    "answer_verification": "II and III"
-  },
-  {
-    "question_id": "apcsp-csp-csp-control-hard-b0008",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_control",
-    "lesson_id": "apcsp-csp-csp-control-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "loops",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "Follow the program one line at a time: this is off by two."
-      },
-      {
-        "id": "B",
-        "text": "5",
-        "rationale": "Count every pass, including the last."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "That is the final value of n, not of count."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "n takes the values 64, 32, 16, 8, 4, 2, 1. That is 6 halvings, so count is 6.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "repeat_until",
-      "family:cp_loop"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "n ← 64\ncount ← 0\nREPEAT UNTIL (n ≤ 1)\n{\n   n ← n / 2\n   count ← count + 1\n}\nDISPLAY(count)"
-    },
-    "answer_verification": "6"
-  },
-  {
-    "question_id": "apcsp-csp-csp-control-hard-b0009",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_control",
-    "lesson_id": "apcsp-csp-csp-control-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "Swapping two lines of a program changes its result. Which statement describes the idea this situation illustrates?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The repetition of a block of code a fixed number of times, one pass after another",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "B",
-        "text": "The execution of statements one after another in the order they are written",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "The arrangement of data from smallest to largest",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "D",
-        "text": "The choice of one block of code or another by a test",
-        "rationale": "That changes a key part of the definition."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The situation shows sequencing: the execution of statements one after another in the order they are written.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_contro",
-      "computer_science",
-      "principle",
-      "family:cs_contro_principle"
-    ],
-    "answer_verification": "The execution of statements one after another in the order they are written"
-  },
-  {
-    "question_id": "apcsp-csp-csp-control-hard-b0010",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_control",
-    "lesson_id": "apcsp-csp-csp-control-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "comparisons",
-    "prompt": "Situation 1: Inside the ELSE part of one IF, a second IF tests a further condition. Situation 2: A program keeps asking for a password until the right one is entered. Which choice correctly names what each situation illustrates?",
+    "prompt": "Situation 1: A program first checks whether a user is logged in and, only if so, checks whether the user is an administrator. Situation 2: A block of code runs once for each of 30 students. Which choice correctly names what each situation illustrates?",
     "choices": [
       {
         "id": "A",
@@ -458,16 +265,16 @@
       },
       {
         "id": "C",
-        "text": "Situation 1: nested conditional; Situation 2: iteration",
-        "rationale": "Correct."
+        "text": "Situation 1: nested conditional; Situation 2: sequencing",
+        "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
       },
       {
         "id": "D",
-        "text": "Situation 1: nested conditional; Situation 2: sequencing",
-        "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
+        "text": "Situation 1: nested conditional; Situation 2: iteration",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "D",
     "explanation": "Situation 1 shows nested conditional: an IF statement placed inside another IF statement. Situation 2 shows iteration: the repetition of part of a program.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -477,6 +284,190 @@
       "family:cs_contro_pair"
     ],
     "answer_verification": "Situation 1: nested conditional; Situation 2: iteration"
+  },
+  {
+    "question_id": "apcsp-csp-csp-control-hard-b0007",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_control",
+    "lesson_id": "apcsp-csp-csp-control-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "applications",
+    "prompt": "Code checks whether a password matches before opening an account. Which statement describes the idea this situation illustrates?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The use of a condition to decide which part of a program runs",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "The choosing of one item at random from a list",
+        "rationale": "That changes a key part of the definition."
+      },
+      {
+        "id": "C",
+        "text": "The execution of statements in the order in which they are written",
+        "rationale": "That changes a key part of the definition."
+      },
+      {
+        "id": "D",
+        "text": "The picking of the first item from a collection of values",
+        "rationale": "That changes a key part of the definition."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The situation shows selection: the use of a condition to decide which part of a program runs.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_contro",
+      "computer_science",
+      "principle",
+      "family:cs_contro_principle"
+    ],
+    "answer_verification": "The use of a condition to decide which part of a program runs"
+  },
+  {
+    "question_id": "apcsp-csp-csp-control-hard-b0008",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_control",
+    "lesson_id": "apcsp-csp-csp-control-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "comparisons",
+    "prompt": "Situation 1: A block runs exactly once for each of the 12 months. Situation 2: An app freezes because a condition that should end its repetition can never become true. Which choice correctly names what each situation illustrates?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Situation 1: counted loop; Situation 2: nested conditional",
+        "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
+      },
+      {
+        "id": "B",
+        "text": "Situation 1: infinite loop; Situation 2: counted loop",
+        "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
+      },
+      {
+        "id": "C",
+        "text": "Situation 1: nested conditional; Situation 2: infinite loop",
+        "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
+      },
+      {
+        "id": "D",
+        "text": "Situation 1: counted loop; Situation 2: infinite loop",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Situation 1 shows counted loop: a block that repeats a fixed number of times. Situation 2 shows infinite loop: a block whose ending condition is never met, so that it repeats forever.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_contro",
+      "computer_science",
+      "comparison",
+      "family:cs_contro_pair"
+    ],
+    "answer_verification": "Situation 1: counted loop; Situation 2: infinite loop"
+  },
+  {
+    "question_id": "apcsp-csp-csp-control-hard-b0009",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_control",
+    "lesson_id": "apcsp-csp-csp-control-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "applications",
+    "prompt": "Which of the following best illustrates “infinite loop”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "A loop ends early when the target is found.",
+        "rationale": "That situation is close, but it lacks what defines infinite loop."
+      },
+      {
+        "id": "B",
+        "text": "REPEAT 1000000 TIMES makes a block run for a very long while, but the block does end at last.",
+        "rationale": "That situation is close, but it lacks what defines infinite loop."
+      },
+      {
+        "id": "C",
+        "text": "A program stops with an error on its first line.",
+        "rationale": "That situation is close, but it lacks what defines infinite loop."
+      },
+      {
+        "id": "D",
+        "text": "An app freezes because a condition that should end its repetition can never become true.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Infinite loop: a block whose ending condition is never met, so that it repeats forever.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_contro",
+      "computer_science",
+      "example",
+      "family:cs_contro_example"
+    ],
+    "answer_verification": "An app freezes because a condition that should end its repetition can never become true."
+  },
+  {
+    "question_id": "apcsp-csp-csp-control-hard-b0010",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_control",
+    "lesson_id": "apcsp-csp-csp-control-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "applications",
+    "prompt": "Which of the following best illustrates “hand tracing”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "A program writes each error it meets into a log file.",
+        "rationale": "That situation is close, but it lacks what defines hand tracing."
+      },
+      {
+        "id": "B",
+        "text": "To find a bug, a programmer steps through the code on paper with sample input.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "A programmer adds comments to every line.",
+        "rationale": "That situation is close, but it lacks what defines hand tracing."
+      },
+      {
+        "id": "D",
+        "text": "A student runs a program on a computer and looks only at the final output it displays.",
+        "rationale": "That situation is close, but it lacks what defines hand tracing."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Hand tracing: the following of a program on paper, one step at a time, to record how its values change.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_contro",
+      "computer_science",
+      "example",
+      "family:cs_contro_example"
+    ],
+    "answer_verification": "To find a bug, a programmer steps through the code on paper with sample input."
   },
   {
     "question_id": "apcsp-csp-csp-control-hard-b0011",
@@ -490,39 +481,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "Which of the following best illustrates “iteration”?",
+    "prompt": "A program keeps asking for a password until the right one is entered. Which statement describes the idea this situation illustrates?",
     "choices": [
       {
         "id": "A",
-        "text": "Four statements run once each, top to bottom.",
-        "rationale": "That situation is close, but it lacks what defines iteration."
+        "text": "The running of statements one after another",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "B",
-        "text": "A team releases version 2 of an app after feedback.",
-        "rationale": "That situation is close, but it lacks what defines iteration."
+        "text": "The use of a test to decide which part of a program runs",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "C",
-        "text": "A program keeps asking for a password until the right one is entered.",
-        "rationale": "Correct."
+        "text": "The choosing of one of two blocks of code at random",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "D",
-        "text": "A program checks a score once and displays one of two messages.",
-        "rationale": "That situation is close, but it lacks what defines iteration."
+        "text": "The repetition of part of a program",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Iteration: the repetition of part of a program.",
+    "correct_choice": "D",
+    "explanation": "The situation shows iteration: the repetition of part of a program.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_contro",
       "computer_science",
-      "example",
-      "family:cs_contro_example"
+      "principle",
+      "family:cs_contro_principle"
     ],
-    "answer_verification": "A program keeps asking for a password until the right one is entered."
+    "answer_verification": "The repetition of part of a program"
   },
   {
     "question_id": "apcsp-csp-csp-control-hard-b0012",
@@ -536,38 +527,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "Which of the following best illustrates “conditional statement”?",
+    "prompt": "To find a bug, a programmer steps through the code on paper with sample input. Which statement describes the idea this situation illustrates?",
     "choices": [
       {
         "id": "A",
-        "text": "A program always adds tax, whatever the total.",
-        "rationale": "That situation is close, but it lacks what defines conditional statement."
+        "text": "A message a program prints when it fails",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "B",
-        "text": "A line stores 0 under the name count.",
-        "rationale": "That situation is close, but it lacks what defines conditional statement."
+        "text": "The automatic recording of errors by a program as it runs",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "C",
-        "text": "A REPEAT UNTIL block keeps asking until the input is valid.",
-        "rationale": "That situation is close, but it lacks what defines conditional statement."
+        "text": "The following of a program on paper, one step at a time, to record how its values change",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "An IF with an ELSE prints one of two messages.",
-        "rationale": "Correct."
+        "text": "The automatic running of a program many times with random input to see whether it ever fails",
+        "rationale": "That changes a key part of the definition."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Conditional statement: a statement that runs a block of code only when a test is true.",
+    "correct_choice": "C",
+    "explanation": "The situation shows hand tracing: the following of a program on paper, one step at a time, to record how its values change.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_contro",
       "computer_science",
-      "example",
-      "family:cs_contro_example"
+      "principle",
+      "family:cs_contro_principle"
     ],
-    "answer_verification": "An IF with an ELSE prints one of two messages."
+    "answer_verification": "The following of a program on paper, one step at a time, to record how its values change"
   }
 ]

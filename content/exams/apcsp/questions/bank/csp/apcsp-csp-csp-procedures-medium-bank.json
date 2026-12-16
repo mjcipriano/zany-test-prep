@@ -15,27 +15,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "30",
-        "rationale": "16 is greater than 10, so that call returns inside the IF block."
+        "text": "16",
+        "rationale": "7 is not greater than 12, so that call skips the IF block."
       },
       {
         "id": "B",
-        "text": "26",
+        "text": "31",
         "rationale": "A procedure stops at the first RETURN it reaches."
       },
       {
         "id": "C",
-        "text": "22",
+        "text": "26",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "23",
-        "rationale": "Follow the program one line at a time: this is off by one."
+        "text": "36",
+        "rationale": "19 is greater than 12, so that call returns inside the IF block."
       }
     ],
     "correct_choice": "C",
-    "explanation": "settle(16) returns 16 − 4 = 12. settle(6) skips the IF and returns 6 + 4 = 10. Sum: 22.",
+    "explanation": "settle(19) returns 19 − 5 = 14. settle(7) skips the IF and returns 7 + 5 = 12. Sum: 26.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -46,9 +46,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE settle(n)\n{\n   IF (n > 10)\n   {\n      RETURN(n − 4)\n   }\n   RETURN(n + 4)\n}\nDISPLAY(settle(16) + settle(6))"
+      "text": "PROCEDURE settle(n)\n{\n   IF(n > 12)\n   {\n      RETURN(n − 5)\n   }\n   RETURN(n + 5)\n}\nDISPLAY(settle(19) + settle(7))"
     },
-    "answer_verification": "22"
+    "answer_verification": "26"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-medium-b0002",
@@ -61,45 +61,45 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "lists",
+    "subskill": "procedures",
     "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Correct."
+        "text": "23",
+        "rationale": "9 is not greater than 12, so that call skips the IF block."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "INSERT adds an element; it does not replace one."
+        "text": "32",
+        "rationale": "A procedure stops at the first RETURN it reaches."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "REMOVE takes one element out."
+        "text": "35",
+        "rationale": "20 is greater than 12, so that call returns inside the IF block."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "Follow the program one line at a time."
+        "text": "29",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "APPEND gives [19, 10, 18, 38, 55]. INSERT at index 3 shifts later elements right. REMOVE deletes the element at index 5, leaving [19, 10, 52, 18, 55]. That list has 5 elements.",
+    "correct_choice": "D",
+    "explanation": "settle(20) returns 20 − 3 = 17. settle(9) skips the IF and returns 9 + 3 = 12. Sum: 29.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "list_operations",
-      "family:cp_list"
+      "return",
+      "family:cp_proc"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "items ← [19, 10, 18, 38]\nAPPEND(items, 55)\nINSERT(items, 3, 52)\nREMOVE(items, 5)\nDISPLAY(LENGTH(items))"
+      "text": "PROCEDURE settle(n)\n{\n   IF(n > 12)\n   {\n      RETURN(n − 3)\n   }\n   RETURN(n + 3)\n}\nDISPLAY(settle(20) + settle(9))"
     },
-    "answer_verification": "5"
+    "answer_verification": "29"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-medium-b0003",
@@ -117,41 +117,40 @@
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "Only elements that pass the test are counted."
-      },
-      {
-        "id": "B",
-        "text": "2",
+        "text": "33",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "40",
+        "rationale": "20 is greater than 15, so that call returns inside the IF block."
+      },
+      {
         "id": "C",
-        "text": "3",
-        "rationale": "24 itself is not greater than 24."
+        "text": "26",
+        "rationale": "10 is not greater than 15, so that call skips the IF block."
       },
       {
         "id": "D",
-        "text": "51",
-        "rationale": "The procedure counts the elements; it does not add them."
+        "text": "38",
+        "rationale": "A procedure stops at the first RETURN it reaches."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The elements greater than 24 are 25, 26: 2 of them.",
+    "correct_choice": "A",
+    "explanation": "settle(20) returns 20 − 2 = 18. settle(10) skips the IF and returns 10 + 5 = 15. Sum: 33.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "procedures",
-      "lists",
-      "family:cp_each"
+      "return",
+      "family:cp_proc"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE above(list, limit)\n{\n   count ← 0\n   FOR EACH n IN list\n   {\n      IF (n > limit)\n      {\n         count ← count + 1\n      }\n   }\n   RETURN(count)\n}\nDISPLAY(above([25, 24, 14, 26, 20, 15], 24))"
+      "text": "PROCEDURE settle(n)\n{\n   IF(n > 15)\n   {\n      RETURN(n − 2)\n   }\n   RETURN(n + 5)\n}\nDISPLAY(settle(20) + settle(10))"
     },
-    "answer_verification": "2"
+    "answer_verification": "33"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-medium-b0004",
@@ -169,43 +168,95 @@
     "choices": [
       {
         "id": "A",
-        "text": "39",
-        "rationale": "Each call changes its argument before returning."
-      },
-      {
-        "id": "B",
-        "text": "38",
+        "text": "1",
         "rationale": "Follow the program one line at a time: this is off by two."
       },
       {
+        "id": "B",
+        "text": "2",
+        "rationale": "The test is n > limit, not n < limit."
+      },
+      {
         "id": "C",
-        "text": "40",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "17 itself is not greater than 17."
       },
       {
         "id": "D",
-        "text": "31",
-        "rationale": "16 is not greater than 20, so that call skips the IF block."
+        "text": "3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "settle(23) returns 23 − 4 = 19. settle(16) skips the IF and returns 16 + 5 = 21. Sum: 40.",
+    "correct_choice": "D",
+    "explanation": "The elements greater than 17 are 23, 21, 27: 3 of them.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "return",
-      "family:cp_proc"
+      "procedures",
+      "lists",
+      "family:cp_each"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE settle(n)\n{\n   IF (n > 20)\n   {\n      RETURN(n − 4)\n   }\n   RETURN(n + 5)\n}\nDISPLAY(settle(23) + settle(16))"
+      "text": "PROCEDURE above(list, limit)\n{\n   count ← 0\n   FOR EACH n IN list\n   {\n      IF(n > limit)\n      {\n         count ← count + 1\n      }\n   }\n   RETURN(count)\n}\nDISPLAY(above([17, 23, 7, 6, 21, 27], 17))"
     },
-    "answer_verification": "40"
+    "answer_verification": "3"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-medium-b0005",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_procedures",
+    "lesson_id": "apcsp-csp-csp-procedures-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lists",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[27, 55, 16, 10, 11, 43]",
+        "rationale": "REMOVE deletes the element at the given index."
+      },
+      {
+        "id": "B",
+        "text": "[43, 27, 16, 10, 11]",
+        "rationale": "APPEND adds at the end of the list."
+      },
+      {
+        "id": "C",
+        "text": "[27, 10, 11, 43]",
+        "rationale": "INSERT shifts the later elements; it does not replace one."
+      },
+      {
+        "id": "D",
+        "text": "[27, 16, 10, 11, 43]",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "APPEND gives [27, 16, 10, 11, 43]. INSERT at index 2 shifts later elements right. REMOVE deletes the element at index 2, leaving [27, 16, 10, 11, 43].",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "list_operations",
+      "family:cp_list"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "items ← [27, 16, 10, 11]\nAPPEND(items, 43)\nINSERT(items, 2, 55)\nREMOVE(items, 2)\nDISPLAY(items)"
+    },
+    "answer_verification": "[27, 16, 10, 11, 43]"
+  },
+  {
+    "question_id": "apcsp-csp-csp-procedures-medium-b0006",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
     "domain": "computer_science",
@@ -220,92 +271,40 @@
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Correct."
+        "text": "47",
+        "rationale": "27 is greater than 20, so that call returns inside the IF block."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "4 itself is not greater than 4."
+        "text": "44",
+        "rationale": "A procedure stops at the first RETURN it reaches."
       },
       {
         "id": "C",
-        "text": "94",
-        "rationale": "The procedure counts the elements; it does not add them."
+        "text": "43",
+        "rationale": "Each call changes its argument before returning."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "The test is n > limit, not n < limit."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The elements greater than 4 are 17, 27, 14, 23, 13: 5 of them.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "procedures",
-      "lists",
-      "family:cp_each"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "PROCEDURE above(list, limit)\n{\n   count ← 0\n   FOR EACH n IN list\n   {\n      IF (n > limit)\n      {\n         count ← count + 1\n      }\n   }\n   RETURN(count)\n}\nDISPLAY(above([4, 17, 27, 14, 23, 13], 4))"
-    },
-    "answer_verification": "5"
-  },
-  {
-    "question_id": "apcsp-csp-csp-procedures-medium-b0006",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_procedures",
-    "lesson_id": "apcsp-csp-csp-procedures-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lists",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "REMOVE takes one element out."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "INSERT adds an element; it does not replace one."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "Follow the program one line at a time: this is off by two."
-      },
-      {
-        "id": "D",
-        "text": "5",
+        "text": "42",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "APPEND gives [8, 2, 20, 11, 54]. INSERT at index 2 shifts later elements right. REMOVE deletes the element at index 2, leaving [8, 2, 20, 11, 54]. That list has 5 elements.",
+    "explanation": "settle(27) returns 27 − 3 = 24. settle(16) skips the IF and returns 16 + 2 = 18. Sum: 42.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "list_operations",
-      "family:cp_list"
+      "return",
+      "family:cp_proc"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "items ← [8, 2, 20, 11]\nAPPEND(items, 54)\nINSERT(items, 2, 56)\nREMOVE(items, 2)\nDISPLAY(LENGTH(items))"
+      "text": "PROCEDURE settle(n)\n{\n   IF(n > 20)\n   {\n      RETURN(n − 3)\n   }\n   RETURN(n + 2)\n}\nDISPLAY(settle(27) + settle(16))"
     },
-    "answer_verification": "5"
+    "answer_verification": "42"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-medium-b0007",
@@ -318,45 +317,45 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "lists",
+    "subskill": "procedures",
     "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "[16, 48, 11, 37, 54]",
+        "text": "43",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "[54, 48, 4, 11, 37]",
-        "rationale": "APPEND adds at the end of the list."
+        "text": "40",
+        "rationale": "Each call changes its argument before returning."
       },
       {
         "id": "C",
-        "text": "[16, 4, 48, 37, 54]",
-        "rationale": "Indexes start at 1, not 0."
+        "text": "34",
+        "rationale": "16 is not greater than 20, so that call skips the IF block."
       },
       {
         "id": "D",
-        "text": "[16, 48, 37, 54]",
-        "rationale": "INSERT shifts the later elements; it does not replace one."
+        "text": "52",
+        "rationale": "24 is greater than 20, so that call returns inside the IF block."
       }
     ],
     "correct_choice": "A",
-    "explanation": "APPEND gives [16, 4, 11, 37, 54]. INSERT at index 2 shifts later elements right. REMOVE deletes the element at index 3, leaving [16, 48, 11, 37, 54].",
+    "explanation": "settle(24) returns 24 − 3 = 21. settle(16) skips the IF and returns 16 + 6 = 22. Sum: 43.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "list_operations",
-      "family:cp_list"
+      "return",
+      "family:cp_proc"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "items ← [16, 4, 11, 37]\nAPPEND(items, 54)\nINSERT(items, 2, 48)\nREMOVE(items, 3)\nDISPLAY(items)"
+      "text": "PROCEDURE settle(n)\n{\n   IF(n > 20)\n   {\n      RETURN(n − 3)\n   }\n   RETURN(n + 6)\n}\nDISPLAY(settle(24) + settle(16))"
     },
-    "answer_verification": "[16, 48, 11, 37, 54]"
+    "answer_verification": "43"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-medium-b0008",
@@ -369,150 +368,49 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "lists",
+    "subskill": "procedures",
     "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "[10, 57, 31, 2, 50]",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "27 itself is not greater than 27."
       },
       {
         "id": "B",
-        "text": "[50, 57, 37, 31, 2]",
-        "rationale": "APPEND adds at the end of the list."
+        "text": "1",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "[10, 37, 57, 2, 50]",
-        "rationale": "Indexes start at 1, not 0."
+        "text": "5",
+        "rationale": "Only elements that pass the test are counted."
       },
       {
         "id": "D",
-        "text": "[10, 57, 2, 50]",
-        "rationale": "INSERT shifts the later elements; it does not replace one."
+        "text": "3",
+        "rationale": "The test is n > limit, not n < limit."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "APPEND gives [10, 37, 31, 2, 50]. INSERT at index 3 shifts later elements right. REMOVE deletes the element at index 2, leaving [10, 57, 31, 2, 50].",
+    "correct_choice": "B",
+    "explanation": "The elements greater than 27 are 29: 1 of them.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "list_operations",
-      "family:cp_list"
+      "procedures",
+      "lists",
+      "family:cp_each"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "items ← [10, 37, 31, 2]\nAPPEND(items, 50)\nINSERT(items, 3, 57)\nREMOVE(items, 2)\nDISPLAY(items)"
+      "text": "PROCEDURE above(list, limit)\n{\n   count ← 0\n   FOR EACH n IN list\n   {\n      IF(n > limit)\n      {\n         count ← count + 1\n      }\n   }\n   RETURN(count)\n}\nDISPLAY(above([11, 3, 29, 14, 27], 27))"
     },
-    "answer_verification": "[10, 57, 31, 2, 50]"
+    "answer_verification": "1"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-medium-b0009",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_procedures",
-    "lesson_id": "apcsp-csp-csp-procedures-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lists",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "[13, 58, 33, 2, 8, 53]",
-        "rationale": "REMOVE deletes the element at the given index."
-      },
-      {
-        "id": "B",
-        "text": "[53, 13, 33, 2, 8]",
-        "rationale": "APPEND adds at the end of the list."
-      },
-      {
-        "id": "C",
-        "text": "[13, 33, 2, 8, 53]",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "[13, 2, 8, 53]",
-        "rationale": "INSERT shifts the later elements; it does not replace one."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "APPEND gives [13, 33, 2, 8, 53]. INSERT at index 2 shifts later elements right. REMOVE deletes the element at index 2, leaving [13, 33, 2, 8, 53].",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "list_operations",
-      "family:cp_list"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "items ← [13, 33, 2, 8]\nAPPEND(items, 53)\nINSERT(items, 2, 58)\nREMOVE(items, 2)\nDISPLAY(items)"
-    },
-    "answer_verification": "[13, 33, 2, 8, 53]"
-  },
-  {
-    "question_id": "apcsp-csp-csp-procedures-medium-b0010",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_procedures",
-    "lesson_id": "apcsp-csp-csp-procedures-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lists",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "[10, 22, 4, 23, 44]",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "[10, 41, 22, 4, 23, 44]",
-        "rationale": "REMOVE deletes the element at the given index."
-      },
-      {
-        "id": "C",
-        "text": "[10, 4, 23, 44]",
-        "rationale": "INSERT shifts the later elements; it does not replace one."
-      },
-      {
-        "id": "D",
-        "text": "[44, 10, 22, 4, 23]",
-        "rationale": "APPEND adds at the end of the list."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "APPEND gives [10, 22, 4, 23, 44]. INSERT at index 2 shifts later elements right. REMOVE deletes the element at index 2, leaving [10, 22, 4, 23, 44].",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "list_operations",
-      "family:cp_list"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "items ← [10, 22, 4, 23]\nAPPEND(items, 44)\nINSERT(items, 2, 41)\nREMOVE(items, 2)\nDISPLAY(items)"
-    },
-    "answer_verification": "[10, 22, 4, 23, 44]"
-  },
-  {
-    "question_id": "apcsp-csp-csp-procedures-medium-b0011",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
     "domain": "computer_science",
@@ -532,22 +430,22 @@
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "6",
         "rationale": "REMOVE takes one element out."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "4",
         "rationale": "INSERT adds an element; it does not replace one."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "APPEND gives [28, 30, 14, 27, 56]. INSERT at index 3 shifts later elements right. REMOVE deletes the element at index 3, leaving [28, 30, 14, 27, 56]. That list has 5 elements.",
+    "correct_choice": "D",
+    "explanation": "APPEND gives [5, 16, 10, 28, 42]. INSERT at index 1 shifts later elements right. REMOVE deletes the element at index 5, leaving [58, 5, 16, 10, 42]. That list has 5 elements.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -558,12 +456,12 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "items ← [28, 30, 14, 27]\nAPPEND(items, 56)\nINSERT(items, 3, 53)\nREMOVE(items, 3)\nDISPLAY(LENGTH(items))"
+      "text": "items ← [5, 16, 10, 28]\nAPPEND(items, 42)\nINSERT(items, 1, 58)\nREMOVE(items, 5)\nDISPLAY(LENGTH(items))"
     },
     "answer_verification": "5"
   },
   {
-    "question_id": "apcsp-csp-csp-procedures-medium-b0012",
+    "question_id": "apcsp-csp-csp-procedures-medium-b0010",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
     "domain": "computer_science",
@@ -578,27 +476,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "[59, 13, 45, 9, 3]",
-        "rationale": "APPEND adds at the end of the list."
+        "text": "4",
+        "rationale": "INSERT adds an element; it does not replace one."
       },
       {
         "id": "B",
-        "text": "[13, 9, 45, 3]",
-        "rationale": "INSERT shifts the later elements; it does not replace one."
+        "text": "6",
+        "rationale": "REMOVE takes one element out."
       },
       {
         "id": "C",
-        "text": "[13, 9, 21, 45, 3]",
-        "rationale": "Indexes start at 1, not 0."
+        "text": "5",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "[13, 9, 45, 21, 59]",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "Follow the program one line at a time: this is off by two."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "APPEND gives [13, 9, 21, 3, 59]. INSERT at index 3 shifts later elements right. REMOVE deletes the element at index 5, leaving [13, 9, 45, 21, 59].",
+    "correct_choice": "C",
+    "explanation": "APPEND gives [27, 11, 7, 14, 59]. INSERT at index 3 shifts later elements right. REMOVE deletes the element at index 4, leaving [27, 11, 47, 14, 59]. That list has 5 elements.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -609,8 +507,110 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "items ← [13, 9, 21, 3]\nAPPEND(items, 59)\nINSERT(items, 3, 45)\nREMOVE(items, 5)\nDISPLAY(items)"
+      "text": "items ← [27, 11, 7, 14]\nAPPEND(items, 59)\nINSERT(items, 3, 47)\nREMOVE(items, 4)\nDISPLAY(LENGTH(items))"
     },
-    "answer_verification": "[13, 9, 45, 21, 59]"
+    "answer_verification": "5"
+  },
+  {
+    "question_id": "apcsp-csp-csp-procedures-medium-b0011",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_procedures",
+    "lesson_id": "apcsp-csp-csp-procedures-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lists",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "INSERT adds an element; it does not replace one."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "REMOVE takes one element out."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Follow the program one line at a time: this is off by two."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "APPEND gives [38, 26, 3, 33, 43]. INSERT at index 3 shifts later elements right. REMOVE deletes the element at index 3, leaving [38, 26, 3, 33, 43]. That list has 5 elements.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "list_operations",
+      "family:cp_list"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "items ← [38, 26, 3, 33]\nAPPEND(items, 43)\nINSERT(items, 3, 58)\nREMOVE(items, 3)\nDISPLAY(LENGTH(items))"
+    },
+    "answer_verification": "5"
+  },
+  {
+    "question_id": "apcsp-csp-csp-procedures-medium-b0012",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_procedures",
+    "lesson_id": "apcsp-csp-csp-procedures-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "procedures",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "35",
+        "rationale": "18 is greater than 12, so that call returns inside the IF block."
+      },
+      {
+        "id": "B",
+        "text": "30",
+        "rationale": "A procedure stops at the first RETURN it reaches."
+      },
+      {
+        "id": "C",
+        "text": "27",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "29",
+        "rationale": "Each call changes its argument before returning."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "settle(18) returns 18 − 5 = 13. settle(11) skips the IF and returns 11 + 3 = 14. Sum: 27.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "return",
+      "family:cp_proc"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "PROCEDURE settle(n)\n{\n   IF(n > 12)\n   {\n      RETURN(n − 5)\n   }\n   RETURN(n + 3)\n}\nDISPLAY(settle(18) + settle(11))"
+    },
+    "answer_verification": "27"
   }
 ]

@@ -10,40 +10,44 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "An attacker sets up Wi-Fi named \"Airport Free\" and reads what travelers send through it. Which statement describes the idea this situation illustrates?",
+    "subskill": "two_answers",
+    "prompt": "Each line pairs a term with a situation. In which two does the situation illustrate the term?",
     "choices": [
       {
         "id": "A",
-        "text": "A website that imitates a real one",
-        "rationale": "That changes a key part of the definition."
+        "text": "II and IV",
+        "rationale": "At least one of those two pairings is wrong."
       },
       {
         "id": "B",
-        "text": "A website built to look exactly like a real one so that visitors will type their passwords into it by mistake",
-        "rationale": "That changes a key part of the definition."
+        "text": "I and II",
+        "rationale": "At least one of those two pairings is wrong."
       },
       {
         "id": "C",
-        "text": "A computer that has been infected with a virus",
-        "rationale": "That changes a key part of the definition."
+        "text": "III and IV",
+        "rationale": "At least one of those two pairings is wrong."
       },
       {
         "id": "D",
-        "text": "A wireless connection point that gives unauthorized access to a secure network or intercepts its traffic",
+        "text": "II and III",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The situation shows rogue access point: a wireless connection point that gives unauthorized access to a secure network or intercepts its traffic.",
-    "estimated_time_seconds": 80,
+    "explanation": "II and III are correct. I: that situation is close, but public key encryption means a method in which a message is scrambled with a key anyone may know and unscrambled with a private key only the receiver holds. IV: that situation is close, but multifactor authentication means the requirement of two or more kinds of proof of identity to gain access.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "cs_safety",
       "computer_science",
-      "principle",
-      "family:cs_safety_principle"
+      "select-two",
+      "family:cs_safety_two"
     ],
-    "answer_verification": "A wireless connection point that gives unauthorized access to a secure network or intercepts its traffic"
+    "stimulus": {
+      "type": "passage",
+      "text": "I. Public key encryption: A file is zipped before sending.\nII. Cookie: A shopping site keeps items in a cart between visits.\nIII. Personally identifiable information: A form asks for a full name, home address and Social Security number.\nIV. Multifactor authentication: A site asks for a password and then for a second password.",
+      "title": "Pairings"
+    },
+    "answer_verification": "II and III"
   },
   {
     "question_id": "apcsp-csp-csp-safety-medium-b0002",
@@ -57,39 +61,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "Two friends agree on one password and use it both to lock and to unlock their notes. Which statement describes the idea this situation illustrates?",
+    "prompt": "Which of the following best illustrates “multifactor authentication”?",
     "choices": [
       {
         "id": "A",
-        "text": "A method in which a message is scrambled twice",
-        "rationale": "That changes a key part of the definition."
+        "text": "A phone unlocks with a fingerprint alone.",
+        "rationale": "That situation is close, but it lacks what defines multifactor authentication."
       },
       {
         "id": "B",
-        "text": "A method with no key",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "C",
-        "text": "A method in which the same secret key is used both to scramble and to unscramble a message",
+        "text": "A bank asks for a password and then a code sent to the user's phone.",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "A site asks for a password and then for a second password.",
+        "rationale": "That situation is close, but it lacks what defines multifactor authentication."
+      },
+      {
         "id": "D",
-        "text": "A method in which one key scrambles a message and a second, private key is needed to unscramble it",
-        "rationale": "That changes a key part of the definition."
+        "text": "A site locks an account after five wrong guesses.",
+        "rationale": "That situation is close, but it lacks what defines multifactor authentication."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The situation shows symmetric key encryption: a method in which the same secret key is used both to scramble and to unscramble a message.",
+    "correct_choice": "B",
+    "explanation": "Multifactor authentication: the requirement of two or more kinds of proof of identity to gain access.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_safety",
       "computer_science",
-      "principle",
-      "family:cs_safety_principle"
+      "example",
+      "family:cs_safety_example"
     ],
-    "answer_verification": "A method in which the same secret key is used both to scramble and to unscramble a message"
+    "answer_verification": "A bank asks for a password and then a code sent to the user's phone."
   },
   {
     "question_id": "apcsp-csp-csp-safety-medium-b0003",
@@ -102,44 +106,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "two_answers",
-    "prompt": "Each line pairs a term with a situation. In which two does the situation illustrate the term?",
+    "subskill": "applications",
+    "prompt": "Anyone can send Ana a secret message, but only Ana's private key can open it. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "I and IV",
-        "rationale": "At least one of those two pairings is wrong."
+        "text": "Public key encryption",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "III and IV",
-        "rationale": "At least one of those two pairings is wrong."
+        "text": "Malware",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "C",
-        "text": "II and IV",
-        "rationale": "At least one of those two pairings is wrong."
+        "text": "Cookie",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "D",
-        "text": "I and II",
-        "rationale": "Correct."
+        "text": "Phishing",
+        "rationale": "The situation does not show that."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "I and II are correct. III: that situation is close, but public key encryption means a method in which a message is scrambled with a key anyone may know and unscrambled with a private key only the receiver holds. IV: that situation is close, but symmetric key encryption means a method in which the same secret key is used both to scramble and to unscramble a message.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "The situation shows public key encryption: a method in which a message is scrambled with a key anyone may know and unscrambled with a private key only the receiver holds.",
+    "estimated_time_seconds": 80,
     "tags": [
+      "cs_safety",
       "computer_science",
-      "select-two",
-      "family:cs_safety_two"
+      "application",
+      "family:cs_safety_apply"
     ],
-    "stimulus": {
-      "type": "passage",
-      "text": "I. Cookie: A shopping site keeps items in a cart between visits.\nII. Phishing: A text message claiming to be from a delivery service links to a counterfeit login page.\nIII. Public key encryption: Two friends meet in person and agree on a single secret code, which both of them will use to lock and unlock messages.\nIV. Symmetric key encryption: A message is locked with a key anyone may know and unlocked with a private one.",
-      "title": "Pairings"
-    },
-    "answer_verification": "I and II"
+    "answer_verification": "Public key encryption"
   },
   {
     "question_id": "apcsp-csp-csp-safety-medium-b0004",
@@ -153,39 +153,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "A shopping site keeps items in a cart between visits. Which statement describes the idea this situation illustrates?",
+    "prompt": "Sender and receiver must find a safe way to share a single secret beforehand. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "A small file that a website stores in a browser to remember information about the user",
-        "rationale": "Correct."
+        "text": "Malware",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "B",
-        "text": "A program that hides on a computer in order to damage its files or steal information from them",
-        "rationale": "That changes a key part of the definition."
+        "text": "Symmetric key encryption",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "A message that asks a user to confirm a password",
-        "rationale": "That changes a key part of the definition."
+        "text": "Certificate authority",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "D",
-        "text": "A message asking a user to reveal a password",
-        "rationale": "That changes a key part of the definition."
+        "text": "Cookie",
+        "rationale": "The situation does not show that."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The situation shows cookie: a small file that a website stores in a browser to remember information about the user.",
+    "correct_choice": "B",
+    "explanation": "The situation shows symmetric key encryption: a method in which the same secret key is used both to scramble and to unscramble a message.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_safety",
       "computer_science",
-      "principle",
-      "family:cs_safety_principle"
+      "application",
+      "family:cs_safety_apply"
     ],
-    "answer_verification": "A small file that a website stores in a browser to remember information about the user"
+    "answer_verification": "Symmetric key encryption"
   },
   {
     "question_id": "apcsp-csp-csp-safety-medium-b0005",
@@ -199,39 +199,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "A downloaded \"free game\" secretly locks the owner's files and demands payment. Which statement describes the idea this situation illustrates?",
+    "prompt": "A program installed without consent uses a computer to send spam. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "Software designed to damage a system or take control of part of it",
-        "rationale": "Correct."
+        "text": "Strong password",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "B",
-        "text": "Software that protects a computer by blocking harmful programs",
-        "rationale": "That changes a key part of the definition."
+        "text": "Symmetric key encryption",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "C",
-        "text": "Software that has a harmless bug",
-        "rationale": "That changes a key part of the definition."
+        "text": "Malware",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Hardware that has stopped working properly",
-        "rationale": "That changes a key part of the definition."
+        "text": "Decryption",
+        "rationale": "The situation does not show that."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "C",
     "explanation": "The situation shows malware: software designed to damage a system or take control of part of it.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_safety",
       "computer_science",
-      "principle",
-      "family:cs_safety_principle"
+      "application",
+      "family:cs_safety_apply"
     ],
-    "answer_verification": "Software designed to damage a system or take control of part of it"
+    "answer_verification": "Malware"
   },
   {
     "question_id": "apcsp-csp-csp-safety-medium-b0006",
@@ -245,39 +245,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "Which of the following best illustrates “public key encryption”?",
+    "prompt": "An office door needs both a badge and a fingerprint. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "Two friends meet in person and agree on a single secret code, which both of them will use to lock and unlock messages.",
-        "rationale": "That situation is close, but it lacks what defines public key encryption."
-      },
-      {
-        "id": "B",
-        "text": "A browser locks a credit card number with a store's published key, and only the store can unlock it.",
+        "text": "Multifactor authentication",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Certificate authority",
+        "rationale": "The situation does not show that."
+      },
+      {
         "id": "C",
-        "text": "A file is zipped before sending.",
-        "rationale": "That situation is close, but it lacks what defines public key encryption."
+        "text": "Symmetric key encryption",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "D",
-        "text": "A password is written on a public noticeboard.",
-        "rationale": "That situation is close, but it lacks what defines public key encryption."
+        "text": "Personally identifiable information",
+        "rationale": "The situation does not show that."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Public key encryption: a method in which a message is scrambled with a key anyone may know and unscrambled with a private key only the receiver holds.",
+    "correct_choice": "A",
+    "explanation": "The situation shows multifactor authentication: the requirement of two or more kinds of proof of identity to gain access.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_safety",
       "computer_science",
-      "example",
-      "family:cs_safety_example"
+      "application",
+      "family:cs_safety_apply"
     ],
-    "answer_verification": "A browser locks a credit card number with a store's published key, and only the store can unlock it."
+    "answer_verification": "Multifactor authentication"
   },
   {
     "question_id": "apcsp-csp-csp-safety-medium-b0007",
@@ -291,31 +291,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "Hidden software on a library computer captures everything typed, including logins. Which statement describes the idea this situation illustrates?",
+    "prompt": "A message is turned into unreadable text before being sent. Which statement describes the idea this situation illustrates?",
     "choices": [
       {
         "id": "A",
-        "text": "The recording of every key a person presses in order to steal passwords and other information",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "An attempt to trick someone into giving up private information by sending a convincing fake message",
+        "text": "The checking of a user's identity with a password before any access is granted",
         "rationale": "That changes a key part of the definition."
       },
       {
+        "id": "B",
+        "text": "The scrambling of data so that only someone with the right key can read it",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "The locking of a user's files for ransom",
+        "text": "The hiding of a file in a folder that few people know about",
         "rationale": "That changes a key part of the definition."
       },
       {
         "id": "D",
-        "text": "The keeping of a record of logins",
+        "text": "The shrinking of a file so that it takes less space",
         "rationale": "That changes a key part of the definition."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The situation shows keylogging: the recording of every key a person presses in order to steal passwords and other information.",
+    "correct_choice": "B",
+    "explanation": "The situation shows encryption: the scrambling of data so that only someone with the right key can read it.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_safety",
@@ -323,10 +323,102 @@
       "principle",
       "family:cs_safety_principle"
     ],
-    "answer_verification": "The recording of every key a person presses in order to steal passwords and other information"
+    "answer_verification": "The scrambling of data so that only someone with the right key can read it"
   },
   {
     "question_id": "apcsp-csp-csp-safety-medium-b0008",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u5",
+    "skill": "csp_safety",
+    "lesson_id": "apcsp-csp-csp-safety-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "applications",
+    "prompt": "A stolen laptop's files cannot be opened without the owner's key. Which of the following does this best illustrate?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Encryption",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Cookie",
+        "rationale": "The situation does not show that."
+      },
+      {
+        "id": "C",
+        "text": "Malware",
+        "rationale": "The situation does not show that."
+      },
+      {
+        "id": "D",
+        "text": "Computer virus",
+        "rationale": "The situation does not show that."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The situation shows encryption: the scrambling of data so that only someone with the right key can read it.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_safety",
+      "computer_science",
+      "application",
+      "family:cs_safety_apply"
+    ],
+    "answer_verification": "Encryption"
+  },
+  {
+    "question_id": "apcsp-csp-csp-safety-medium-b0009",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u5",
+    "skill": "csp_safety",
+    "lesson_id": "apcsp-csp-csp-safety-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "applications",
+    "prompt": "A friend types the shared secret, and a jumbled note becomes readable again. Which of the following does this best illustrate?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Cookie",
+        "rationale": "The situation does not show that."
+      },
+      {
+        "id": "B",
+        "text": "Keylogging",
+        "rationale": "The situation does not show that."
+      },
+      {
+        "id": "C",
+        "text": "Decryption",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Malware",
+        "rationale": "The situation does not show that."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The situation shows decryption: the turning of scrambled data back into readable form.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_safety",
+      "computer_science",
+      "application",
+      "family:cs_safety_apply"
+    ],
+    "answer_verification": "Decryption"
+  },
+  {
+    "question_id": "apcsp-csp-csp-safety-medium-b0010",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
     "domain": "computer_science",
@@ -341,27 +433,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "III and IV",
-        "rationale": "At least one of those two pairings is wrong."
-      },
-      {
-        "id": "B",
         "text": "I and II",
         "rationale": "At least one of those two pairings is wrong."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "I and IV",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "III and IV",
         "rationale": "At least one of those two pairings is wrong."
       },
       {
         "id": "D",
         "text": "II and IV",
-        "rationale": "Correct."
+        "rationale": "At least one of those two pairings is wrong."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "II and IV are correct. I: that situation is close, but symmetric key encryption means a method in which the same secret key is used both to scramble and to unscramble a message. III: that situation is close, but malware means software designed to damage a system or take control of part of it.",
+    "correct_choice": "B",
+    "explanation": "I and IV are correct. II: that situation is close, but multifactor authentication means the requirement of two or more kinds of proof of identity to gain access. III: that situation is close, but strong password means a login secret that is easy for its owner to remember but hard for anyone else to guess.",
     "estimated_time_seconds": 100,
     "tags": [
       "computer_science",
@@ -370,102 +462,10 @@
     ],
     "stimulus": {
       "type": "passage",
-      "text": "I. Symmetric key encryption: A message is locked with a key anyone may know and unlocked with a private one.\nII. Cookie: A site recognizes a returning visitor without asking for a login again.\nIII. Malware: A legitimate update makes a phone run slower.\nIV. Personally identifiable information: A form asks for a full name, home address and Social Security number.",
+      "text": "I. Keylogging: A small device plugged in behind a keyboard stores each keystroke.\nII. Multifactor authentication: A site locks an account after five wrong guesses.\nIII. Strong password: A user reuses one short word on every site.\nIV. Symmetric key encryption: Two friends agree on one password and use it both to lock and to unlock their notes.",
       "title": "Pairings"
     },
-    "answer_verification": "II and IV"
-  },
-  {
-    "question_id": "apcsp-csp-csp-safety-medium-b0009",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u5",
-    "skill": "csp_safety",
-    "lesson_id": "apcsp-csp-csp-safety-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "A small device plugged in behind a keyboard stores each keystroke. Which of the following does this best illustrate?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Phishing",
-        "rationale": "The situation does not show that."
-      },
-      {
-        "id": "B",
-        "text": "Encryption",
-        "rationale": "The situation does not show that."
-      },
-      {
-        "id": "C",
-        "text": "Keylogging",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Cookie",
-        "rationale": "The situation does not show that."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The situation shows keylogging: the recording of every key a person presses in order to steal passwords and other information.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_safety",
-      "computer_science",
-      "application",
-      "family:cs_safety_apply"
-    ],
-    "answer_verification": "Keylogging"
-  },
-  {
-    "question_id": "apcsp-csp-csp-safety-medium-b0010",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u5",
-    "skill": "csp_safety",
-    "lesson_id": "apcsp-csp-csp-safety-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "Which of the following best illustrates “symmetric key encryption”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "A site asks for a password and a texted code.",
-        "rationale": "That situation is close, but it lacks what defines symmetric key encryption."
-      },
-      {
-        "id": "B",
-        "text": "Two friends agree on one password and use it both to lock and to unlock their notes.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "A message is sent with no scrambling at all.",
-        "rationale": "That situation is close, but it lacks what defines symmetric key encryption."
-      },
-      {
-        "id": "D",
-        "text": "A message is locked with a key anyone may know and unlocked with a private one.",
-        "rationale": "That situation is close, but it lacks what defines symmetric key encryption."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Symmetric key encryption: a method in which the same secret key is used both to scramble and to unscramble a message.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_safety",
-      "computer_science",
-      "example",
-      "family:cs_safety_example"
-    ],
-    "answer_verification": "Two friends agree on one password and use it both to lock and to unlock their notes."
+    "answer_verification": "I and IV"
   },
   {
     "question_id": "apcsp-csp-csp-safety-medium-b0011",
@@ -478,40 +478,44 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "A bank asks for a password and then a code sent to the user's phone. Which statement describes the idea this situation illustrates?",
+    "subskill": "two_answers",
+    "prompt": "Each line pairs a term with a situation. In which two does the situation illustrate the term?",
     "choices": [
       {
         "id": "A",
-        "text": "The requirement of two or more kinds of proof of identity to gain access",
+        "text": "I and IV",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "The requirement of two passwords",
-        "rationale": "That changes a key part of the definition."
+        "text": "I and III",
+        "rationale": "At least one of those two pairings is wrong."
       },
       {
         "id": "C",
-        "text": "The use of one password for many accounts",
-        "rationale": "That changes a key part of the definition."
+        "text": "III and IV",
+        "rationale": "At least one of those two pairings is wrong."
       },
       {
         "id": "D",
-        "text": "The requirement of a long password that must be changed at least once a month",
-        "rationale": "That changes a key part of the definition."
+        "text": "II and III",
+        "rationale": "At least one of those two pairings is wrong."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The situation shows multifactor authentication: the requirement of two or more kinds of proof of identity to gain access.",
-    "estimated_time_seconds": 80,
+    "explanation": "I and IV are correct. II: that situation is close, but malware means software designed to damage a system or take control of part of it. III: that situation is close, but certificate authority means an organization that issues digital certificates confirming who owns an encryption key.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "cs_safety",
       "computer_science",
-      "principle",
-      "family:cs_safety_principle"
+      "select-two",
+      "family:cs_safety_two"
     ],
-    "answer_verification": "The requirement of two or more kinds of proof of identity to gain access"
+    "stimulus": {
+      "type": "passage",
+      "text": "I. Personally identifiable information: A form asks for a full name, home address and Social Security number.\nII. Malware: A legitimate update makes a phone run slower.\nIII. Certificate authority: A company's help desk checks an employee's identity over the phone and then resets the password she has forgotten.\nIV. Decryption: A bank's server uses its private key to recover the card number that a browser sent in scrambled form.",
+      "title": "Pairings"
+    },
+    "answer_verification": "I and IV"
   },
   {
     "question_id": "apcsp-csp-csp-safety-medium-b0012",
@@ -525,38 +529,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "Which of the following best illustrates “strong password”?",
+    "prompt": "An employee plugs an unapproved wireless router into the office network, opening it to outsiders. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "A user writes \"123456\" on a note.",
-        "rationale": "That situation is close, but it lacks what defines strong password."
+        "text": "Strong password",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "B",
-        "text": "A user reuses one short word on every site.",
-        "rationale": "That situation is close, but it lacks what defines strong password."
+        "text": "Symmetric key encryption",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "C",
-        "text": "A user replaces \"soccer\" with a 16-character phrase of words, digits and symbols.",
+        "text": "Rogue access point",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "A user chooses the name of her pet as a login secret so that she will never forget it.",
-        "rationale": "That situation is close, but it lacks what defines strong password."
+        "text": "Certificate authority",
+        "rationale": "The situation does not show that."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Strong password: a login secret that is long and hard to guess, mixing different kinds of characters.",
+    "explanation": "The situation shows rogue access point: a wireless connection point that gives unauthorized access to a secure network or intercepts its traffic.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_safety",
       "computer_science",
-      "example",
-      "family:cs_safety_example"
+      "application",
+      "family:cs_safety_apply"
     ],
-    "answer_verification": "A user replaces \"soccer\" with a 16-character phrase of words, digits and symbols."
+    "answer_verification": "Rogue access point"
   }
 ]

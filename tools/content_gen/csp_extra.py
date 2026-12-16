@@ -49,17 +49,37 @@ def cp_bool(rng, d):
         why = f"{t1} is {_b(v1)}, so p is {_b(p)}. {t2} is {_b(v2)}, and NOT reverses it, so q is {_b(q)}."
     elif d == "medium":
         (t1, v1), (t2, v2), (t3, v3) = _compare(rng, env), _compare(rng, env), _compare(rng, env, ("=", "≠", "≥", "≤"))
-        p, q = v1 and v2, v2 or v3
-        lines = [f"p ← ({t1}) AND ({t2})", f"q ← ({t2}) OR ({t3})"]
-        why = (f"{t1} is {_b(v1)}, {t2} is {_b(v2)} and {t3} is {_b(v3)}. AND needs both sides true, so p is {_b(p)}; "
-               f"OR needs at least one, so q is {_b(q)}.")
+        if t1 == t2 or t2 == t3:
+            raise Degenerate("the same comparison twice in one line")
+        # AND first or OR first, so that no one pair of values is the usual answer
+        if rng.random() < 0.5:
+            p, q = v1 and v2, v2 or v3
+            lines = [f"p ← ({t1}) AND ({t2})", f"q ← ({t2}) OR ({t3})"]
+            why = (f"{t1} is {_b(v1)}, {t2} is {_b(v2)} and {t3} is {_b(v3)}. AND needs both sides true, so p is {_b(p)}; "
+                   f"OR needs at least one, so q is {_b(q)}.")
+        else:
+            p, q = v1 or v2, v2 and v3
+            lines = [f"p ← ({t1}) OR ({t2})", f"q ← ({t2}) AND ({t3})"]
+            why = (f"{t1} is {_b(v1)}, {t2} is {_b(v2)} and {t3} is {_b(v3)}. OR needs at least one side true, so p is {_b(p)}; "
+                   f"AND needs both, so q is {_b(q)}.")
     else:
         (t1, v1), (t2, v2), (t3, v3) = _compare(rng, env), _compare(rng, env, ("=", "≠")), _compare(rng, env)
         even = env["x"] % 2 == 0
-        p, q = not (v1 or v2), (not v3) and (even or v1)
-        lines = [f"p ← NOT (({t1}) OR ({t2}))", f"q ← (NOT ({t3})) AND ((x MOD 2 = 0) OR ({t1}))"]
-        why = (f"{t1} is {_b(v1)} and {t2} is {_b(v2)}, so the OR is {_b(v1 or v2)} and p is {_b(p)}. {t3} is {_b(v3)}; "
-               f"x MOD 2 = 0 is {_b(even)}; so q is {_b(not v3)} AND {_b(even or v1)}, which is {_b(q)}.")
+        if rng.random() < 0.5:
+            inner, p, word = v1 or v2, not (v1 or v2), "OR"
+        else:
+            inner, p, word = v1 and v2, not (v1 and v2), "AND"
+        if rng.random() < 0.5:
+            q = (not v3) and (even or v1)
+            second = f"q ← (NOT ({t3})) AND ((x MOD 2 = 0) OR ({t1}))"
+            tail = f"so q is {_b(not v3)} AND {_b(even or v1)}, which is {_b(q)}"
+        else:
+            q = (not v3) or (even and v1)
+            second = f"q ← (NOT ({t3})) OR ((x MOD 2 = 0) AND ({t1}))"
+            tail = f"so q is {_b(not v3)} OR {_b(even and v1)}, which is {_b(q)}"
+        lines = [f"p ← NOT (({t1}) {word} ({t2}))", second]
+        why = (f"{t1} is {_b(v1)} and {t2} is {_b(v2)}, so the {word} is {_b(inner)} and p is {_b(p)}. {t3} is {_b(v3)}; "
+               f"x MOD 2 = 0 is {_b(even)}; {tail}.")
     stim = listing(*setup, *lines, "DISPLAY(p)", "DISPLAY(q)")
     right = f"{_b(p)} {_b(q)}"
     note = "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
@@ -85,14 +105,16 @@ def cp_each(rng, d):
                    [(xs[-1], "RETURN comes after the loop, when every value has been added."),
                     (len(xs), "That is how many values the list holds, not their total."),
                     (s - xs[0], "FOR EACH starts with the first element."),
-                    (s - xs[-1], "FOR EACH goes on to the last element.")],
+                    (s - xs[-1], "FOR EACH goes on to the last element."),
+                    (s + xs[0], "sum starts at 0, so the first element is added once."),
+                    (s + len(xs), "Each pass adds the element n and nothing else.")],
                    sub="procedures", tags=["procedures", "lists"],
                    why=f"The loop adds every element: {' + '.join(map(str, xs))} = {s}.")
     if d == "medium":
         xs = rng.sample(range(3, 30), rng.choice([5, 6]))
         limit = rng.choice(xs)
         proc = block("PROCEDURE above(list, limit)", "count ← 0",
-                     *block("FOR EACH n IN list", *block("IF (n > limit)", "count ← count + 1")), "RETURN(count)")
+                     *block("FOR EACH n IN list", *block("IF(n > limit)", "count ← count + 1")), "RETURN(count)")
         stim = listing(*proc, f"DISPLAY(above({_show(xs)}, {limit}))")
         c = sum(x > limit for x in xs)
         return ask(rng, stim, RUN, c,
@@ -111,7 +133,7 @@ def cp_each(rng, d):
                 best = n
         return best
     proc = block("PROCEDURE pick(list)", "best ← list[1]",
-                 *block("FOR EACH n IN list", *block("IF ((n MOD 2 = 0) AND (n > best))", "best ← n")), "RETURN(best)")
+                 *block("FOR EACH n IN list", *block("IF((n MOD 2 = 0) AND (n > best))", "best ← n")), "RETURN(best)")
     stim = listing(*proc, f"DISPLAY(pick({_show(a)}) + pick({_show(b)}))")
     right = pick(a) + pick(b)
     return ask(rng, stim, RUN, right,
@@ -119,7 +141,10 @@ def cp_each(rng, d):
                 (a[0] + b[0], "best starts as the first element, but a larger even value replaces it."),
                 (max([x for x in a if x % 2 == 0] or [a[0]]) + max([x for x in b if x % 2 == 0] or [b[0]]),
                  "An even value replaces best only if it is also greater than best."),
-                (pick(a), "The two calls are added together.")],
+                (pick(a), "The two calls are added together."),
+                (pick(b), "The two calls are added together."),
+                (max(a) + pick(b), "An odd value never replaces best, however large it is."),
+                (pick(a) + max(b), "An odd value never replaces best, however large it is.")],
                sub="procedures", tags=["procedures", "lists"],
                why=f"pick returns the first element unless a larger even value follows it: {pick(a)} for the first list and "
                    f"{pick(b)} for the second. {pick(a)} + {pick(b)} = {right}.")
@@ -182,7 +207,7 @@ def _run(prog, rows, cols, blocked, pos, facing, turn_moves=False):
             elif op[0] == "REP":
                 for _ in range(op[1]):
                     run(op[2])
-            elif op[0] == "UNTIL":                  # REPEAT UNTIL (NOT CAN_MOVE(forward))
+            elif op[0] == "UNTIL":                  # REPEAT UNTIL(NOT CAN_MOVE(forward))
                 while _open(rows, cols, blocked, ahead()) and not state["crashed"]:
                     run(op[1])
             elif op[0] == "IFCAN":
@@ -202,9 +227,9 @@ def _program(prog):
         elif op[0] == "REP":
             out += block(f"REPEAT {op[1]} TIMES", *_program(op[2]))
         elif op[0] == "UNTIL":
-            out += block("REPEAT UNTIL (NOT CAN_MOVE(forward))", *_program(op[1]))
+            out += block("REPEAT UNTIL(NOT CAN_MOVE(forward))", *_program(op[1]))
         else:
-            out += block(f"IF (CAN_MOVE({op[1]}))", *_program(op[2])) + block("ELSE", *_program(op[3]))
+            out += block(f"IF(CAN_MOVE({op[1]}))", *_program(op[2])) + block("ELSE", *_program(op[3]))
     return out
 
 
@@ -254,11 +279,11 @@ def _random_program(rng, d):
     ])
 
 
-def _legal(rng, d, moved=2):
+def _legal(rng, d, moved=2, make=None):
     """A scene and a program that runs to its end without hitting anything."""
     for _ in range(400):
         rows, cols, blocked, pos, facing = _scene(rng, d)
-        prog = _random_program(rng, d)
+        prog = (make or _random_program)(rng, d)
         end, face, moves, crashed = _run(prog, rows, cols, blocked, pos, facing)
         if not crashed and moves >= moved and end != pos:
             return rows, cols, blocked, pos, facing, prog, end, face, moves
@@ -298,18 +323,35 @@ def _moves(prog, scene):
     return f"{n} forward move{'s' if n != 1 else ''}"
 
 
+def _count_program(rng, d):
+    """No loops: two to five forward moves and one or two turns in any order, then a last move."""
+    prog = ["F"] * rng.choice([2, 3, 4, 5]) + [rng.choice("LR") for _ in range(rng.choice([1, 2]))]
+    rng.shuffle(prog)
+    return prog + ["F"]
+
+
 @retrying
 def cp_robot_count(rng, d):
-    """How many squares a robot program moves the robot."""
-    rows, cols, blocked, pos, facing, prog, end, face, moves = _legal(rng, "medium" if d == "easy" else d, moved=3)
+    """How many squares a robot program moves the robot. Easy: a program with
+    no loops, where the turns must not be counted. Medium and hard: loops."""
+    rows, cols, blocked, pos, facing, prog, end, face, moves = _legal(rng, d, moved=3, make=_count_program if d == "easy" else None)
     scene = (rows, cols, blocked, pos, facing)
     listed = "\n".join(_program(prog)).count("MOVE_FORWARD()")
     turns = _run(prog, *scene, turn_moves=True)[2]
+    apart = abs(end[0] - pos[0]) + abs(end[1] - pos[1])
     wrong = [(listed, "A MOVE_FORWARD inside a loop runs once for each pass of the loop."),
              (turns, "A ROTATE turns the robot in place; it does not move it forward."),
-             (abs(end[0] - pos[0]) + abs(end[1] - pos[1]) if abs(end[0] - pos[0]) + abs(end[1] - pos[1]) != moves else moves + 2,
-              "Count every forward move, not the distance between the first and last squares."),
              (moves + 1, "Count the moves, not the squares the robot stands on.")]
+    if apart != moves:
+        wrong.insert(2, (apart, "Count every forward move, not the distance between the first and last squares."))
+    if d == "easy":
+        lines = len(prog)
+        first = next(i for i, op in enumerate(prog) if op != "F")
+        wrong += [(lines, "Count only the MOVE_FORWARD lines; a ROTATE line does not move the robot."),
+                  (first or moves - first, "The robot goes on moving after it turns."),
+                  (lines - listed, "That is the number of turns, not the number of forward moves.")]
+    else:
+        wrong.append((moves + 2, "Count each pass of each loop once."))
     return ask(rng, _robot_stim(*scene, prog),
                _LEGEND + "How many times does the robot move forward one square while the program runs?", moves, wrong,
                sub="robot", tags=["robot"],
@@ -368,8 +410,10 @@ def cp_robot_fix(rng, d):
                     out.append((f"Change the {_ORD[i]} loop to REPEAT {m} TIMES", l[:i] + [m] + l[i + 1:], t))
         for i, turn in enumerate(t):
             other = "R" if turn == "L" else "L"
-            which = "" if len(t) == 1 else f"{_ORD[i]} "
-            out.append((f"Replace the {which}{_OPS[turn]} with {_OPS[other]}", l, t[:i] + [other] + t[i + 1:]))
+            # with two turns, name the turn by its place: "the second ROTATE_LEFT()" misleads when only one is a left turn
+            desc = (f"Replace the {_OPS[turn]} with {_OPS[other]}" if len(t) == 1
+                    else f"Replace the {_ORD[i]} turn, {_OPS[turn]}, with {_OPS[other]}")
+            out.append((desc, l, t[:i] + [other] + t[i + 1:]))
         return out
 
     kind = {"easy": "loop", "medium": "turn"}.get(d) or rng.choice(["loop", "turn"])
@@ -601,12 +645,12 @@ because no one marked it clear. The site asks for no account, so anyone can post
 ])
 
 _r("hard", "Ward Signal", """
-A hospital gives patients on its general wards a wrist sensor that records pulse, skin temperature and movement every
+A hospital gives patients on its general wards a wrist sensor that records pulse, blood oxygen and movement every
 minute. A program scores each patient's readings every quarter hour and alerts a nurse when the score suggests that the
 patient may be getting worse. The program was built from the records of forty thousand earlier patients whose outcomes
 were known. In a trial, serious declines were noticed about two hours sooner on average. Two problems appeared. Nurses
 received so many alerts that turned out to be nothing that some began to silence them. And the sensor, which shines
-light through the skin, gave less reliable pulse readings on darker skin, so the program missed more declines among
+light through the skin, gave less reliable oxygen readings on darker skin, so the program missed more declines among
 those patients. The sensor's maker stores every reading on its own servers.
 """, [
     ("Which of the following best states the purpose of the innovation?",
@@ -628,7 +672,7 @@ those patients. The sensor's maker stores every reading on its own servers.
      "less reliable input data from the sensor for those patients",
      ["a rule in the program that treats those patients differently", "too few nurses on the wards where those patients stayed",
       "the decision to score each patient's readings every quarter hour"],
-     "The sensor's light gave poorer pulse readings on darker skin; a program can be no better than its inputs."),
+     "The sensor's light gave poorer oxygen readings on darker skin; a program can be no better than its inputs."),
     ("Which concern is raised by the fact that the sensor's maker stores every reading on its own servers?",
      "Sensitive health data is held by a third party that patients did not choose",
      ["The readings may be too numerous for a nurse to look through in a single shift", "The hospital can no longer see its own patients' scores",

@@ -635,10 +635,10 @@ parasitism :: an interaction in which one organism kills another outright and th
 competition :: an interaction in which two species divide a resource so that neither is limited by it | an interaction in which one organism feeds on another
 resource partitioning :: the exclusion of one species by another that uses a resource more efficiently | the sharing of one food supply among the members of a single species, which lowers the survival of each
 tundra :: a cold biome of coniferous forest with long, snowy winters and short, mild summers | a dry, treeless biome with hot days and very little rainfall
-taiga :: a cold, treeless biome with permafrost and a short growing season | a biome of broadleaf trees that drop their leaves each autumn and regrow them in the spring
+taiga :: a cold, treeless biome with permafrost and a short growing season | a biome of coniferous forest on high tropical mountains, where it is cool but never freezes
 tropical rainforest :: a warm, wet biome near the equator with deep, nutrient-rich soil and few species | a warm biome of grasses and scattered trees with a long dry season
-savanna :: a cool grassland biome with fertile soil, cold winters and almost no trees | a warm, wet forest biome with rain in every month of the year
-desert :: a biome that is hot in every month of the year, whatever its rainfall | a biome that receives less than about 100 cm of precipitation a year
+savanna :: a warm grassland biome with no trees at all and no dry season in any year | a warm, wet forest biome with rain in every month of the year
+desert :: a biome that is hot in every month of the year, whatever its rainfall | a biome that receives 50 to 75 cm of precipitation a year, most of it as winter snow
 estuary :: a body of fresh water that collects behind a dam on a river and floods the valley upstream of it | a shallow part of the ocean above the continental shelf
 gross primary productivity :: the energy that producers have left for growth and reproduction after their own respiration | the total energy stored in the bodies of all the consumers in an ecosystem
 net primary productivity :: the total energy that producers capture through photosynthesis | the energy that consumers lose as heat each time one organism feeds on another
@@ -654,10 +654,10 @@ transpiration :: the uptake of water from the soil by the roots of plants | the 
 infiltration :: the flow of water over the land surface into streams | the rise of groundwater toward the surface through plant roots
 species richness :: the number of individuals of each species in an area | the variety of genes within one population
 genetic diversity :: the number of different species living in an area | the variety of habitats found within a region
-keystone species :: the species with the largest population in its community, which therefore uses most of its resources | a species whose presence shows that an ecosystem has been polluted
+keystone species :: the species with the largest population in its community, which therefore uses most of its resources | a species whose members are the largest animals in their community
 island biogeography :: the theory that species on islands evolve faster than species on continents | the theory that the number of species in an isolated habitat depends only on its climate and on the length of time it has existed
 ecosystem services :: the work that people do to restore damaged natural systems | the products that people manufacture from natural resources
-provisioning service :: a benefit from nature's control of floods, climate or disease | a benefit from nature in the form of recreation, beauty or spiritual meaning, not goods
+provisioning service :: a benefit from nature's control of floods, climate or disease | a benefit from nature that people can enjoy only by leaving it completely untouched
 regulating service :: a benefit from nature in the form of a product such as food, fiber, fuel or fresh water | a benefit from the laws that protect natural areas
 habitat fragmentation :: the complete conversion of a habitat to farmland or housing | the gradual replacement of one community by another over time
 ecological tolerance :: the largest population of a species that an area's food, water and shelter can support over time | the ability of a community to return to its original state after a disturbance
@@ -669,9 +669,9 @@ specialist species :: a species that can use many kinds of food and habitat | a 
 K-selected species :: a species with many small offspring that receive no parental care and a population that rises and crashes with conditions | a species that can live in many habitats and eat many foods
 r-selected species :: a species with few offspring, each given long care, and a population that changes little from year to year | a species that needs one narrow kind of habitat
 survivorship curve :: a graph of the size of a population over time | a graph of the average number of offspring that females of a population have at each age
-carrying capacity :: the fastest rate at which a population can grow | the number of individuals of a species living in a given area at one moment
+carrying capacity :: the size at which a population is growing at its fastest rate | the number of individuals of a species living in a given area at one moment
 overshoot :: the leveling off of a population's growth as it approaches the largest size its environment can support | the rapid growth of a small population with plentiful resources
-density-independent factor :: a limit on population that grows stronger as the population becomes more crowded | a resource whose shortage limits the growth of a population
+density-independent factor :: a limit on population that acts only when the population is at its most crowded |a resource whose shortage limits the growth of a population
 total fertility rate :: the number of births per 1,000 people in a year | the number of children needed to keep a population the same size
 replacement-level fertility :: the average number of children that a woman in a given country actually has in her lifetime | the birth rate at which a population doubles in one generation
 demographic transition :: the movement of people from rural areas to cities as a country industrializes and develops | the shift of a country from low birth and death rates to high ones
@@ -687,9 +687,9 @@ permeability :: the fraction of a soil or rock that is made up of empty pores | 
 troposphere :: the layer of the atmosphere that holds the ozone layer | the outermost layer of the atmosphere, which fades into space
 stratosphere :: the layer of the atmosphere nearest the ground, where clouds and storms form | the layer of the atmosphere where most water vapor is found
 Coriolis effect :: the rising of warm air at the equator and its sinking at about 30° latitude | the pull of the moon and sun on the oceans
-El Niño :: a periodic cooling of the eastern tropical Pacific that strengthens the trade winds | a seasonal reversal of winds that brings heavy rain to South Asia
+El Niño :: a periodic warming of the western tropical Pacific that brings drought to Peru | a seasonal reversal of winds that brings heavy rain to South Asia
 Green Revolution :: the late-twentieth-century shift away from synthetic chemicals toward organic farming, crop rotation and local markets | the first domestication of plants and animals about ten thousand years ago
-monoculture :: the planting of several crops together in one field | the planting of a different crop in a field each year
+monoculture :: the planting of several crops together in one field | the planting of one small plot with many varieties of the same crop
 tilling :: the planting of seeds in undisturbed soil through the last crop's residue | the planting of a cover crop to protect soil between harvests
 slash-and-burn agriculture :: the planting of crops in level strips along the contours of a slope so that rain soaks in and soil stays in place | the growing of crops among trees that are left standing
 drip irrigation :: the flooding of a whole field with water from a canal | the spraying of water over a whole field from a long rotating arm
@@ -705,7 +705,7 @@ maximum sustainable yield :: the largest harvest that can be taken from a popula
 bycatch :: the catching of more fish than a population can replace | the fish that a boat is licensed to catch
 ecological footprint :: the total mass of carbon dioxide and other greenhouse gases that a person's activities release in a year | the area of land that a person owns or occupies
 clearcutting :: the removal of only the oldest trees from a forest | the planting of trees on land that has been logged
-selective cutting :: the harvest of every tree on a tract in a single operation | the cutting of trees in narrow strips along the contour of a slope over several years
+selective cutting :: the harvest of every tree on a tract in a single operation | the replanting of a logged area with seedlings of a single fast-growing species of tree
 prescribed burn :: a wildfire that is allowed to burn without any control | a strip of cleared land made to stop a fire from spreading
 surface mining :: the extraction of minerals through shafts and tunnels | the dissolving of minerals underground with chemicals and the pumping of the solution to the surface
 overburden :: the waste left after ore has been crushed and processed | the rock that contains enough of a mineral to be worth mining
@@ -714,31 +714,31 @@ urban sprawl :: the movement of people from the countryside into dense city cent
 impervious surface :: a layer of rock or clay that holds groundwater | a surface of gravel or porous pavers that lets rain soak into the ground
 nonrenewable resource :: a resource that is replaced as fast as it is used | a resource that cannot be used up however fast it is consumed, such as sunlight or wind
 cogeneration :: the burning of two fuels together in one power plant | the storage of electricity for use at times of peak demand
-coal :: a liquid fossil fuel formed from ancient marine organisms, which is refined into gasoline, diesel and other products | a solid fuel that releases the least carbon dioxide per unit of energy
+coal :: a solid fossil fuel formed from ancient plant matter, which burns with almost no ash, soot or sulfur dioxide |a solid fuel that releases the least carbon dioxide per unit of energy
 natural gas :: a fossil fuel made mostly of carbon that is mined as a solid and burned mainly for electricity | a fuel made by fermenting crops such as corn
 hydraulic fracturing :: the removal of the rock and soil above a deposit in order to reach coal or oil sands that lie near the surface | the pumping of steam into old wells to thin heavy oil
 nuclear fission :: the joining of light atomic nuclei to release energy | the natural decay of an unstable nucleus over time
 radioactive half-life :: the time needed for all of a radioactive sample to decay | half the time needed for a radioactive sample to become safe
 photovoltaic cell :: a device that uses sunlight to heat water for a building | a device that stores electricity made by wind turbines
 passive solar design :: the use of pumps, fans and rooftop collectors to gather the sun's heat and move it through a building's rooms | the use of panels to convert sunlight into electricity
-hydroelectric power :: electricity generated by turbines that are turned by the rise and fall of the tides | electricity generated from steam heated by burning fuel
+hydroelectric power :: electricity generated by passing a current through water to split it into two gases | electricity generated from steam heated by burning fuel
 geothermal energy :: energy from the sun stored in the upper layer of the ocean | energy released by burning gases from landfills
 biomass :: the total energy stored in fossil fuels | fuel made from the remains of ancient plants
 primary pollutant :: a harmful substance that forms in the air from other emissions | the most abundant harmful substance in a sample of air
 secondary pollutant :: a harmful substance released directly into the air from a tailpipe or smokestack | a harmful substance present in the air in small amounts
-particulate matter :: gases that react in sunlight to form ozone | water droplets that have become acidic
+particulate matter :: gases that react in sunlight to form ozone | gases too heavy to rise, which collect near the ground
 acid deposition :: rain made acidic by the carbon monoxide that vehicles and furnaces release | the settling of soot and dust on buildings
 photochemical smog :: a gray haze of smoke and sulfur dioxide that forms over cities burning large amounts of coal in cold weather | a haze of water droplets that forms on cold mornings
 thermal inversion :: a layer of cold air above warmer air near the ground, which disperses pollutants | the warming of a city compared with the countryside around it
 catalytic converter :: a device that removes soot particles from a smokestack's exhaust by giving them an electric charge | a device that recovers gasoline vapor at a filling station
 scrubber :: a device that uses charged plates to remove ash from exhaust | a device in a car's exhaust system that converts carbon monoxide and nitrogen oxides to less harmful gases
 electrostatic precipitator :: a device that sprays exhaust gases with a limestone slurry to remove sulfur dioxide | a device that filters exhaust through fabric bags
-radon :: a gas released by unvented stoves that blocks the blood's ability to carry oxygen | a mineral fiber once used in insulation that can scar the lungs
+radon :: a gas given off by new carpet, paint and furniture that irritates the eyes and throat | a radioactive metal that is mined as fuel for nuclear reactors
 volatile organic compound :: a metal that is released as a vapor when coal is burned | a carbon-based chemical that does not evaporate or break down
-noise pollution :: excess artificial light that disrupts wildlife at night | the release of heated water into a river or lake
+noise pollution :: excess artificial light that disrupts wildlife at night | the crowding of radio channels by too many transmitters
 point source :: pollution that comes from many scattered places | the place where a river begins
 nonpoint source :: a single pipe, ditch or smokestack from which pollution is discharged into the environment | a source of pollution that lies outside a watershed
-eutrophication :: the loss of dissolved oxygen from water as it is warmed by a power plant's discharge | the buildup of a toxin in the tissues of fish
+eutrophication :: the clouding of water by soil washed from farms and building sites | the buildup of a toxin in the tissues of fish
 hypoxia :: a condition of very high nutrient levels in water | a condition of low pH in water
 biochemical oxygen demand :: the amount of oxygen dissolved in a sample of water | the least amount of dissolved oxygen that fish and other animals need in order to survive in water
 bioaccumulation :: the rise in a substance's concentration from each feeding level to the next one up | the breakdown of a substance by living things
@@ -760,6 +760,30 @@ ocean acidification :: the rise in the pH of seawater as it warms | the pollutio
 coral bleaching :: the breaking of reefs by storms and boat anchors | the dissolving of the limestone skeletons of reef-building animals as seawater becomes more acidic
 invasive species :: a native species whose numbers have grown quickly after a predator was removed | a species that people have moved to a new area where it causes no harm
 endangered species :: a species that no longer exists anywhere | a species found in only one place on Earth
+temperate grassland :: a biome of grasses that is warm in every month and has two rainy seasons a year | a biome of grasses and reeds that grow in standing water for most of the year
+temperate seasonal forest :: a biome of broadleaf trees that keep their leaves all year, with warm, wet weather in every month | a biome of low, tough-leaved shrubs with mild, wet winters and hot, dry summers
+wetland :: a deep lake whose cold bottom water never mixes with the water at its surface | a stretch of fast, shallow water where a stream runs over rocks
+indicator species :: a species that is the most abundant in its ecosystem and so is the easiest to count | a species that people have chosen as the symbol of a conservation campaign
+cultural service :: a benefit from nature in the form of a crop or animal that people have domesticated | a benefit that people create by building parks, gardens and zoos in cities
+supporting service :: a subsidy that a government pays to farmers who protect wildlife on their land | a benefit that people receive from nature only through recreation and tourism
+density-dependent factor :: a limit on population that weakens as the population becomes more crowded | a change in the weather that kills a fixed share of a population, whatever its size
+biotic potential :: the number of offspring that an average female actually raises to adulthood | the total mass of living tissue that a population adds in one year
+infant mortality rate :: the number of deaths in a year for every 1,000 people in a population | the share of women who die of causes related to pregnancy or childbirth
+rain shadow :: a wet region on the side of a mountain range that faces the wind | a dry belt near 30° latitude where air that rose at the equator sinks
+La Niña :: a cold current that flows north along the coast of South America in every year | a yearly shift of the winds that brings a dry season to South Asia
+desertification :: the natural shift of a desert's sand dunes with the prevailing wind | the planting of drought-resistant crops on land too dry for ordinary ones
+crop rotation :: the growing of two crops in alternating strips across the same field in one season | the plowing of a harvested crop's stalks back into the soil
+genetically engineered crop :: a crop bred over many generations by saving seed from the best plants | a crop grown without synthetic fertilizers or pesticides
+saltwater intrusion :: the flooding of coastal streets by seawater during the highest tides | the washing of road salt into streams and lakes with melting snow
+wind energy :: the use of moving air to cool a building without fans or air conditioners | electricity generated by burning gas in a turbine like a jet engine
+hydrogen fuel cell :: a device that burns hydrogen in an engine to turn a generator | a device that stores electricity in chemicals and must be recharged from the grid
+crude oil :: a liquid fuel pressed from the seeds of crops such as soybeans and canola | a liquid fossil fuel that is burned just as it comes from the ground, with no refining
+carbon monoxide :: a colorless, odorless gas that animals breathe out and plants take in | a brown gas from engines that reacts in sunlight to form smog
+asbestos :: a metal once added to paint and gasoline, which can damage a child's developing brain | a gas given off by the glues in pressed-wood furniture and paneling
+thermal pollution :: the warming of the whole atmosphere by gases that trap heat | the smoke and heat given off by wildfires and burning fields
+persistent organic pollutant :: a natural carbon-based chemical that bacteria break down within a few days | a metal, such as lead or mercury, that stays toxic however long it lies in soil
+secondary treatment :: the stage of sewage treatment in which screens and settling tanks remove large objects and solids | the stage of sewage treatment in which chlorine, ozone or ultraviolet light kills the remaining microbes
+hydrofluorocarbons :: synthetic compounds that destroy ozone faster than the refrigerants they replaced | natural gases released by the oceans that help to rebuild the ozone layer
 """)
 
 WRONG["mac"] = concepts("""
@@ -1017,7 +1041,7 @@ byte :: a single binary digit, the unit in which all data is finally stored | a 
 binary number :: a number written in base 10, using the digits 0 through 9 | a number that has exactly two digits
 analog data :: data represented by separate values, such as the numbers in a list | data that has been compressed to save space
 digital data :: data whose values change smoothly, with no steps between them | data that can be read only by a computer connected to the Internet
-sampling :: the removal of detail from a file in order to make it smaller | the selection of a few records from a large table so that they can be checked by hand for errors
+sampling :: the removal of detail from a file in order to make it smaller | the turning of stored numbers back into a smooth, continuous signal that a speaker or a screen can play
 abstraction :: the addition of detail to a model so that it matches the real world as closely as possible | the conversion of a number from base 10 to base 2
 roundoff error :: an error that occurs when a whole number is too large for the number of bits set aside to store it | a mistake made by a person typing in data
 character encoding :: a scheme that scrambles text so that only the intended reader can understand it | a way of shrinking a text file by removing repeated letters
@@ -1043,7 +1067,7 @@ data abstraction :: the practice of storing every value in a program under its o
 expression :: an instruction that displays a value on the screen for the user to read | a group of statements that run only when a condition is true
 arithmetic operator :: a symbol that tests whether one value is larger than, smaller than or equal to another | a word that joins two conditions, such as AND or OR
 modulus operator :: an operation that gives the whole-number result of a division and drops the remainder | an operation that rounds a number
-order of operations :: the sequence in which the statements of a program are run | the rule that a program's statements run one at a time from the top line to the bottom
+order of operations :: the sequence in which the statements of a program are run | the rules that decide which of a program's procedures is called before the others
 Boolean value :: a value that is either 0 or any positive whole number | a piece of text enclosed in quotation marks
 string :: a single letter, digit or symbol | an ordered collection of numbers stored under one name
 concatenation :: the removal of part of a piece of text | the comparison of two pieces of text to see whether they match
@@ -1051,21 +1075,21 @@ substring :: two pieces of text joined end to end | a piece of text written belo
 sequencing :: the repetition of a block of code a fixed number of times, one pass after another | the choice of one block of code or another by a test
 selection :: the execution of statements in the order in which they are written | the picking of the first item from a collection of values
 iteration :: the use of a test to decide which part of a program runs | the running of statements one after another
-trace :: the automatic running of a program many times with random input to see whether it ever fails | a message a program prints when it fails
+hand tracing :: the automatic running of a program many times with random input to see whether it ever fails | a message a program prints when it fails
 conditional statement :: a statement that runs a block of code a fixed number of times | a statement that stores a value under a name
 nested conditional :: two IF statements written one after the other at the same level | an IF statement inside a loop
 Boolean expression :: a piece of code that evaluates to a number | a piece of code that joins two pieces of text
 relational operator :: a symbol that adds, subtracts, multiplies or divides two numbers | a word that reverses a condition
 logical operator :: a symbol, such as < or ≥, that compares two numbers and reports whether the comparison holds | a symbol that gives the remainder of a division
 counted loop :: a block that repeats until a test becomes true, however long that takes | a block that runs only once
-condition-controlled loop :: a block that repeats a number of times fixed in advance, whatever happens | a block that runs when a test is false
+condition-controlled loop :: a block that repeats a number of times fixed in advance, whatever happens | a block that repeats once for each value held in a list
 infinite loop :: a block that repeats a very large but fixed number of times and then stops | a block that never runs at all
 list :: a single value stored under a name | a named group of instructions that can be run when it is called
 element :: the number that gives a value's position in an ordered collection | the name under which a collection is stored
 index :: an individual value that is stored at some position in an ordered collection | the number of values that a collection holds
 traversal :: the process of removing every value from an ordered collection | the sorting of a collection into order
 append :: the adding of a value at the beginning of an ordered collection | the joining of two collections into one
-insert :: the replacing of the value at a chosen position in an ordered collection with a new one, leaving the length unchanged | the adding of a value at the end
+insert :: the replacing of the value at a chosen position in an ordered collection with a new one, leaving the length unchanged | the swapping of two values in an ordered collection
 procedure :: a single instruction that stores a value under a name | a value that a block of code hands back to the line that asked for it
 parameter :: a value that the calling code supplies to a procedure at the moment the procedure is called | the result that a procedure sends back
 argument :: a name in a procedure's definition that stands for a value to be supplied later | a disagreement between two parts of a program
@@ -1075,7 +1099,7 @@ library :: a collection of data files, such as images and sounds, that a program
 algorithm :: a programming language used to write instructions for a computer | a problem that no method can solve
 simulation :: a program that controls a real machine directly | a test of a program with every input that a user could possibly give it
 random number generator :: a procedure that returns the same value each time it is called | a procedure that sorts numbers into order
-linear search :: a method that sorts a collection by repeatedly swapping neighboring items that are out of order | a method that sorts data
+linear search :: a method that sorts a collection by repeatedly swapping neighboring items that are out of order | a method that looks only at the first and the last item of a collection
 binary search :: a method that checks each item of a collection in order from the first to the last until the target turns up | a search of base-2 numbers
 efficiency :: a measure of how often a method gives the correct answer when it is tested | a measure of how many lines of code a program has
 reasonable time :: a running time that doubles, or worse, each time one more item is added to the input | a running time of less than one second
@@ -1120,6 +1144,22 @@ phishing :: the secret recording of the keys a person presses in order to captur
 keylogging :: an attempt to trick someone into giving up private information by sending a convincing fake message | the keeping of a record of logins
 malware :: software that protects a computer by blocking harmful programs | hardware that has stopped working properly
 rogue access point :: a website built to look exactly like a real one so that visitors will type their passwords into it by mistake | a computer that has been infected with a virus
+program output :: data that a user or a sensor supplies to a program for it to work on | the instructions that a programmer types in order to create a program
+program specification :: a description, written after a program is finished, of how its code works | the set of rules of the language in which a program is written
+testing :: the writing of notes that explain to other people how a program works | the correcting of every error before a program has been run even once
+modularity :: the joining of every part of a program into one long block of code | the ability of a program to run on many different kinds of computer
+application program interface (API) :: a collection of ready-made procedures that can be imported into a new program | the screen through which a person gives a program its input and reads its output
+decidable problem :: a problem for which no method can give a correct yes-or-no answer for every input | a problem that can be answered correctly only when its input is small
+Internet :: a system of linked pages and files that browsers request from servers | a single network owned and run by one company, which decides who may join it
+sequential computing :: a model in which a task is split into parts that run at the same time on several processors | a model in which a computer chooses at random which operation to carry out next
+speedup :: the time a task takes when run in parallel divided by the time it takes when run sequentially | the number of processors that a computer uses to carry out a task
+computer virus :: a mistake in a program's code that makes it give wrong answers | a program that scans a computer for harmful software and removes it
+decryption :: the scrambling of data so that only someone who holds the key can read it | the guessing of a password by trying every possible one in turn
+debugging :: the removal of comments and blank lines from a program to make it shorter | the writing of a program's code for the first time
+computing device :: a program that controls the hardware of a computer | a set of instructions stored in a file, ready to be run
+computing system :: a single machine that works entirely alone, with no connection to any other machine or network | the main program that manages a computer's memory and files
+path :: the address that tells a network where a message is to be delivered | the single cable or wireless link that joins two devices that sit next to each other in a network
+HTTP :: the language of angle-bracket tags in which the headings, text and layout of a web page are written | the numeric address that identifies a web server on the Internet
 """)
 
 WRONG["lit"] = concepts("""

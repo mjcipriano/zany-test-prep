@@ -216,6 +216,40 @@ def _slips(right, r, taken, slips):
     return out
 
 
+_NEAR_NOTE = "Close, but not what the numbers give: work the last step again."
+
+
+def _near(right, r, taken, sign, want):
+    """Up to ``want`` values one, two or three steps of the answer's leading place
+    below (``sign`` -1) or above it, in the answer's own format. They fill a side
+    only when doubling, halving and the decimal point could not: an odd whole
+    number has no half and no tenth, and without these the right answer would
+    almost never be the largest choice."""
+    m = _NUMBER.fullmatch(right.replace("\u2212", "-"))
+    digits = m.group(1)
+    places = len(digits.split(".")[1]) if "." in digits else 0
+    prefix, suffix = right[:right.index(digits[0])], right[m.end(1):]
+    commas = "," in digits or not any(v >= 1000 for v in taken)
+    unit = 10.0 ** math.floor(math.log10(r))
+    if sign < 0 and r - unit <= 0:
+        unit /= 10                                  # 100 has no "one hundred less"
+    unit = max(unit, 10.0 ** -places)
+    out = []
+    for k in (1, 2, 3):
+        v = round(r + sign * k * unit, places)
+        if v <= 0 or (suffix.strip().startswith("%") and r <= 100 < v):
+            continue
+        if v == 1 and any(ch.isalpha() for ch in suffix):
+            continue
+        if any(abs(v - t) < 1e-9 for t in taken):
+            continue
+        out.append((f"{prefix}{v:,.{places}f}{suffix}" if commas else f"{prefix}{v:.{places}f}{suffix}", _NEAR_NOTE))
+        taken = [*taken, v]
+        if len(out) == want:
+            break
+    return out
+
+
 def by_rank(rng, right, wrong, slips="scale"):
     """Three wrong answers, chosen so that a numeric right answer is as likely
     to be the smallest option as the largest or one in between.
@@ -235,8 +269,14 @@ def by_rank(rng, right, wrong, slips="scale"):
     below = [pair for pair, v in zip(wrong, values) if v < r]
     above = [pair for pair, v in zip(wrong, values) if v > r]
     if r > 0:
-        for v, option, note in _slips(right, r, [r, *values], slips):
+        taken = [r, *values]
+        for v, option, note in _slips(right, r, taken, slips):
             (below if v < r else above).append((option, note))
+            taken.append(v)
+        if slips == "scale":
+            for side, sign in ((below, -1), (above, 1)):
+                if len(side) < 3:
+                    side.extend(_near(right, r, taken, sign, 3 - len(side)))
     target = rng.randrange(4)               # how many wrong answers sit below the right one
     feasible = [k for k in range(4) if k <= len(below) and 3 - k <= len(above)]
     if not feasible:
