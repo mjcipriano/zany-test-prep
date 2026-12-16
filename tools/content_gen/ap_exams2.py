@@ -25,22 +25,27 @@ CONCEPT_COURSES = [
      ("human_geography", "Human Geography"), "hug", [("Section I · Multiple choice", 60, 60)],
      "This mirrors the multiple-choice section of the exam: 60 questions in 60 minutes. Questions ask you to define "
      "concepts and apply them to places and situations; the real exam also uses maps, graphs and images. The "
-     "free-response section is not included.\\n", {}),
+     "free-response section is not included.\n", {}),
     ("gov_gen", "apgov", "AP Gov", "AP U.S. Government & Politics", "Constitution, institutions & participation", 20261217,
      ("us_government", "U.S. Government"), "gov", [("Section I · Multiple choice", 55, 80)],
      "This mirrors the multiple-choice section of the exam: 55 questions in 80 minutes. Questions ask you to define "
      "concepts, recognize them in situations and recall landmark cases and documents; the real exam also uses "
-     "charts, maps and text excerpts. The free-response section is not included.\\n", {}),
+     "charts, maps and text excerpts. The free-response section is not included.\n", {}),
     ("world_gen", "apworld", "AP World", "AP World History: Modern", "1200 to the present", 20261218,
      ("world_history", "World History"), "wh", [("Section I, Part A · Multiple choice", 55, 55)],
      "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Questions test "
      "causes, effects, chronology and short source passages; the real exam ties every question to a source. The "
-     "short-answer and essay parts are not included.\\n", {}),
+     "short-answer and essay parts are not included.\n", {}),
     ("bio_gen", "apbio", "AP Bio", "AP Biology", "Cells, genes, evolution & ecology", 20261219,
      ("biology", "Biology"), "bio", [("Section I · Multiple choice", 60, 90)],
      "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes. Questions ask you to define "
      "concepts, apply them to situations and do the course's standard calculations; the real exam leans more on "
-     "data and experiments. The free-response section is not included.\\n", {}),
+     "data and experiments. The free-response section is not included.\n", {}),
+    ("env_gen", "apes", "AP Enviro", "AP Environmental Science", "Ecosystems, resources & pollution", 20261221,
+     ("environmental_science", "Environmental Science"), "env", [("Section I · Multiple choice", 80, 90)],
+     "This mirrors the multiple-choice section of the exam: 80 questions in 90 minutes. Questions ask you to define "
+     "concepts, recognize them in situations and do the course's standard calculations; the real exam also uses "
+     "graphs, maps, data tables and short readings. The free-response section is not included.\n", {}),
 ]
 
 

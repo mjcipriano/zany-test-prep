@@ -626,3 +626,138 @@ allusion :: a direct quotation with its source named | a comparison that speaks 
 periodic sentence :: a sentence that states its main clause first | a sentence that repeats its opening phrase at the start of each clause
 imagery :: abstract and general language | language that compares two things without using "like" or "as"
 """)
+
+WRONG["env"] = concepts("""
+predation :: an interaction in which one organism lives inside another and slowly weakens it | an interaction in which two species hunt the same prey
+mutualism :: an interaction in which one species benefits and the other is harmed | an interaction between members of one species that share food
+commensalism :: an interaction in which both species benefit about equally and neither can survive without the other | an interaction in which one species benefits and the other is slowly harmed
+parasitism :: an interaction in which one organism kills another outright and then feeds on its body over several days | an interaction in which an organism lives on a host and both benefit
+competition :: an interaction in which two species divide a resource so that neither is limited by it | an interaction in which one organism feeds on another
+resource partitioning :: the exclusion of one species by another that uses a resource more efficiently | the sharing of one food supply among the members of a single species, which lowers the survival of each
+tundra :: a cold biome of coniferous forest with long, snowy winters and short, mild summers | a dry, treeless biome with hot days and very little rainfall
+taiga :: a cold, treeless biome with permafrost and a short growing season | a biome of broadleaf trees that drop their leaves each autumn and regrow them in the spring
+tropical rainforest :: a warm, wet biome near the equator with deep, nutrient-rich soil and few species | a warm biome of grasses and scattered trees with a long dry season
+savanna :: a cool grassland biome with fertile soil, cold winters and almost no trees | a warm, wet forest biome with rain in every month of the year
+desert :: a biome that is hot in every month of the year, whatever its rainfall | a biome that receives less than about 100 cm of precipitation a year
+estuary :: a body of fresh water that collects behind a dam on a river and floods the valley upstream of it | a shallow part of the ocean above the continental shelf
+gross primary productivity :: the energy that producers have left for growth and reproduction after their own respiration | the total energy stored in the bodies of all the consumers in an ecosystem
+net primary productivity :: the total energy that producers capture through photosynthesis | the energy that consumers lose as heat each time one organism feeds on another
+trophic level :: the number of species that feed on a given organism | the amount of energy that is lost as heat each time one organism eats another
+ten percent rule :: the approximate share of energy that is lost as heat at each feeding step | the share of the sunlight striking an ecosystem that its producers convert to chemical energy
+food web :: a single line of feeding relationships from one producer to one top predator | a diagram of the energy stored at each feeding step
+decomposer :: an organism, such as a plant or alga, that makes its own food from sunlight or chemicals and supports the consumers above it | an organism that hunts and feeds on living animals
+carbon cycle :: the movement of an element from weathered rock through soil, water and living things and back to sediment, with no important gas phase | the passage of energy from the sun through producers to consumers
+nitrogen fixation :: the conversion of nitrates in the soil back into nitrogen gas by bacteria that live without oxygen | the uptake of nitrates from the soil by plant roots
+denitrification :: the conversion of nitrogen gas into forms that plants can use | the conversion of ammonia into nitrates by soil bacteria
+phosphorus cycle :: the movement of an element between the atmosphere and living things, mainly as a gas | the movement of water among the oceans, the air and the land through evaporation, precipitation and runoff
+transpiration :: the uptake of water from the soil by the roots of plants | the change of liquid water on the ground into vapor without passing through a plant
+infiltration :: the flow of water over the land surface into streams | the rise of groundwater toward the surface through plant roots
+species richness :: the number of individuals of each species in an area | the variety of genes within one population
+genetic diversity :: the number of different species living in an area | the variety of habitats found within a region
+keystone species :: the species with the largest population in its community, which therefore uses most of its resources | a species whose presence shows that an ecosystem has been polluted
+island biogeography :: the theory that species on islands evolve faster than species on continents | the theory that the number of species in an isolated habitat depends only on its climate and on the length of time it has existed
+ecosystem services :: the work that people do to restore damaged natural systems | the products that people manufacture from natural resources
+provisioning service :: a benefit from nature's control of floods, climate or disease | a benefit from nature in the form of recreation, beauty or spiritual meaning, not goods
+regulating service :: a benefit from nature in the form of a product such as food, fiber, fuel or fresh water | a benefit from the laws that protect natural areas
+habitat fragmentation :: the complete conversion of a habitat to farmland or housing | the gradual replacement of one community by another over time
+ecological tolerance :: the largest population of a species that an area's food, water and shelter can support over time | the ability of a community to return to its original state after a disturbance
+primary succession :: the regrowth of a community after a fire or storm that leaves the soil | the final, stable community that develops in an area
+secondary succession :: the development of a community on bare rock or sand that has never had any soil | the loss of species from a community after a disturbance
+pioneer species :: the organisms that dominate a mature, stable community at the end of succession | the last organisms to arrive as a community develops
+generalist species :: a species that needs a narrow range of food and habitat | a species that produces many offspring and gives each of them very little care
+specialist species :: a species that can use many kinds of food and habitat | a species whose population stays near what its habitat can support
+K-selected species :: a species with many small offspring that receive no parental care and a population that rises and crashes with conditions | a species that can live in many habitats and eat many foods
+r-selected species :: a species with few offspring, each given long care, and a population that changes little from year to year | a species that needs one narrow kind of habitat
+survivorship curve :: a graph of the size of a population over time | a graph of the average number of offspring that females of a population have at each age
+carrying capacity :: the fastest rate at which a population can grow | the number of individuals of a species living in a given area at one moment
+overshoot :: the leveling off of a population's growth as it approaches the largest size its environment can support | the rapid growth of a small population with plentiful resources
+density-independent factor :: a limit on population that grows stronger as the population becomes more crowded | a resource whose shortage limits the growth of a population
+total fertility rate :: the number of births per 1,000 people in a year | the number of children needed to keep a population the same size
+replacement-level fertility :: the average number of children that a woman in a given country actually has in her lifetime | the birth rate at which a population doubles in one generation
+demographic transition :: the movement of people from rural areas to cities as a country industrializes and develops | the shift of a country from low birth and death rates to high ones
+age structure diagram :: a graph of a country's birth rate and death rate over the course of its development | a map showing where a country's people live
+convergent boundary :: a place where two plates pull away from each other and new crust forms | a place where a plate moves over a stationary hot spot
+divergent boundary :: a place where two tectonic plates collide | a place where one plate slides sideways past another
+transform boundary :: a place where one plate sinks beneath another | a place where new crust forms as plates separate
+watershed :: an underground layer of rock that holds water | the level below which the ground is completely saturated with water
+soil horizon :: the share of sand, silt and clay particles in a sample of soil | the depth to which plant roots reach
+soil texture :: the amount of organic matter in a soil | the arrangement of a soil into distinct layers
+porosity :: the ease with which water moves through soil or rock | the share of a soil's weight that is clay
+permeability :: the fraction of a soil or rock that is made up of empty pores | the ability of a soil to hold nutrients on its particles
+troposphere :: the layer of the atmosphere that holds the ozone layer | the outermost layer of the atmosphere, which fades into space
+stratosphere :: the layer of the atmosphere nearest the ground, where clouds and storms form | the layer of the atmosphere where most water vapor is found
+Coriolis effect :: the rising of warm air at the equator and its sinking at about 30° latitude | the pull of the moon and sun on the oceans
+El Niño :: a periodic cooling of the eastern tropical Pacific that strengthens the trade winds | a seasonal reversal of winds that brings heavy rain to South Asia
+Green Revolution :: the late-twentieth-century shift away from synthetic chemicals toward organic farming, crop rotation and local markets | the first domestication of plants and animals about ten thousand years ago
+monoculture :: the planting of several crops together in one field | the planting of a different crop in a field each year
+tilling :: the planting of seeds in undisturbed soil through the last crop's residue | the planting of a cover crop to protect soil between harvests
+slash-and-burn agriculture :: the planting of crops in level strips along the contours of a slope so that rain soaks in and soil stays in place | the growing of crops among trees that are left standing
+drip irrigation :: the flooding of a whole field with water from a canal | the spraying of water over a whole field from a long rotating arm
+salinization :: the loss of topsoil to wind and water | the saturation of soil with water as the water table rises
+waterlogging :: the crusting of soil with salt left behind when irrigation water evaporates | the lowering of the water table by heavy pumping
+integrated pest management :: the control of pests by spraying one broad-spectrum chemical on a fixed schedule, whether or not pests are present | the control of pests without any use of chemicals
+pesticide resistance :: the buildup of a pesticide in the tissues of animals that feed on sprayed crops | the killing of helpful insects along with the pests
+concentrated animal feeding operation :: a ranch on which livestock graze freely over open land and are moved from pasture to pasture | a fenced pond in which fish are raised
+overgrazing :: the raising of large numbers of animals in crowded pens | the moving of livestock from pasture to pasture often enough that the plants in each can recover
+aquaculture :: the catching of wild fish with large nets | the growing of crops in water without soil
+tragedy of the commons :: the overuse of privately owned land by its owner for short-term profit | the passing of a cost, such as pollution, to people who took no part in the sale or purchase that produced it
+maximum sustainable yield :: the largest harvest that can be taken from a population in a single year before it is wiped out | the largest population that an environment can support
+bycatch :: the catching of more fish than a population can replace | the fish that a boat is licensed to catch
+ecological footprint :: the total mass of carbon dioxide and other greenhouse gases that a person's activities release in a year | the area of land that a person owns or occupies
+clearcutting :: the removal of only the oldest trees from a forest | the planting of trees on land that has been logged
+selective cutting :: the harvest of every tree on a tract in a single operation | the cutting of trees in narrow strips along the contour of a slope over several years
+prescribed burn :: a wildfire that is allowed to burn without any control | a strip of cleared land made to stop a fire from spreading
+surface mining :: the extraction of minerals through shafts and tunnels | the dissolving of minerals underground with chemicals and the pumping of the solution to the surface
+overburden :: the waste left after ore has been crushed and processed | the rock that contains enough of a mineral to be worth mining
+tailings :: the soil and rock that must be removed to reach an ore deposit | the metal that remains after ore is smelted
+urban sprawl :: the movement of people from the countryside into dense city centers | the building of dense housing close to public transit
+impervious surface :: a layer of rock or clay that holds groundwater | a surface of gravel or porous pavers that lets rain soak into the ground
+nonrenewable resource :: a resource that is replaced as fast as it is used | a resource that cannot be used up however fast it is consumed, such as sunlight or wind
+cogeneration :: the burning of two fuels together in one power plant | the storage of electricity for use at times of peak demand
+coal :: a liquid fossil fuel formed from ancient marine organisms, which is refined into gasoline, diesel and other products | a solid fuel that releases the least carbon dioxide per unit of energy
+natural gas :: a fossil fuel made mostly of carbon that is mined as a solid and burned mainly for electricity | a fuel made by fermenting crops such as corn
+hydraulic fracturing :: the removal of the rock and soil above a deposit in order to reach coal or oil sands that lie near the surface | the pumping of steam into old wells to thin heavy oil
+nuclear fission :: the joining of light atomic nuclei to release energy | the natural decay of an unstable nucleus over time
+radioactive half-life :: the time needed for all of a radioactive sample to decay | half the time needed for a radioactive sample to become safe
+photovoltaic cell :: a device that uses sunlight to heat water for a building | a device that stores electricity made by wind turbines
+passive solar design :: the use of pumps, fans and rooftop collectors to gather the sun's heat and move it through a building's rooms | the use of panels to convert sunlight into electricity
+hydroelectric power :: electricity generated by turbines that are turned by the rise and fall of the tides | electricity generated from steam heated by burning fuel
+geothermal energy :: energy from the sun stored in the upper layer of the ocean | energy released by burning gases from landfills
+biomass :: the total energy stored in fossil fuels | fuel made from the remains of ancient plants
+primary pollutant :: a harmful substance that forms in the air from other emissions | the most abundant harmful substance in a sample of air
+secondary pollutant :: a harmful substance released directly into the air from a tailpipe or smokestack | a harmful substance present in the air in small amounts
+particulate matter :: gases that react in sunlight to form ozone | water droplets that have become acidic
+acid deposition :: rain made acidic by the carbon monoxide that vehicles and furnaces release | the settling of soot and dust on buildings
+photochemical smog :: a gray haze of smoke and sulfur dioxide that forms over cities burning large amounts of coal in cold weather | a haze of water droplets that forms on cold mornings
+thermal inversion :: a layer of cold air above warmer air near the ground, which disperses pollutants | the warming of a city compared with the countryside around it
+catalytic converter :: a device that removes soot particles from a smokestack's exhaust by giving them an electric charge | a device that recovers gasoline vapor at a filling station
+scrubber :: a device that uses charged plates to remove ash from exhaust | a device in a car's exhaust system that converts carbon monoxide and nitrogen oxides to less harmful gases
+electrostatic precipitator :: a device that sprays exhaust gases with a limestone slurry to remove sulfur dioxide | a device that filters exhaust through fabric bags
+radon :: a gas released by unvented stoves that blocks the blood's ability to carry oxygen | a mineral fiber once used in insulation that can scar the lungs
+volatile organic compound :: a metal that is released as a vapor when coal is burned | a carbon-based chemical that does not evaporate or break down
+noise pollution :: excess artificial light that disrupts wildlife at night | the release of heated water into a river or lake
+point source :: pollution that comes from many scattered places | the place where a river begins
+nonpoint source :: a single pipe, ditch or smokestack from which pollution is discharged into the environment | a source of pollution that lies outside a watershed
+eutrophication :: the loss of dissolved oxygen from water as it is warmed by a power plant's discharge | the buildup of a toxin in the tissues of fish
+hypoxia :: a condition of very high nutrient levels in water | a condition of low pH in water
+biochemical oxygen demand :: the amount of oxygen dissolved in a sample of water | the least amount of dissolved oxygen that fish and other animals need in order to survive in water
+bioaccumulation :: the rise in a substance's concentration from each feeding level to the next one up | the breakdown of a substance by living things
+biomagnification :: the buildup of a substance in the body of one organism over the course of its lifetime | the dilution of a substance as it moves up a food chain
+LD50 :: the dose of a substance that kills all of a test population | the largest dose of a substance that has no effect on test animals
+endocrine disruptor :: a chemical that damages the nervous system | a chemical that causes cancer
+sanitary landfill :: an open pit where solid waste is dumped and left without any liner, compaction or cover | a plant where waste is burned to make electricity
+leachate :: the methane and other gases given off by buried waste as it decays without oxygen | the soil used to cover buried waste each day
+composting :: the burning of organic waste at high temperature to reduce its volume | the burial of organic waste in lined cells
+stratospheric ozone depletion :: the buildup of a harmful gas near the ground on sunny days | the warming of the lower atmosphere by gases that trap heat leaving Earth's surface
+chlorofluorocarbons :: gases from burning fossil fuels that react to form acid rain | natural gases, such as water vapor and carbon dioxide, that trap most of the heat leaving Earth's surface
+greenhouse effect :: the warming of Earth's surface as the ozone layer thins and admits more ultraviolet light | the warming of cities by pavement and buildings
+global warming potential :: a measure of how much of a gas a country releases each year | a measure of how long a gas remains in the atmosphere before it is broken down or absorbed by the ocean
+carbon sequestration :: the release of stored carbon when forests are cleared | the trading of permits to emit carbon dioxide
+albedo :: the share of incoming sunlight that a surface absorbs | the heat that a surface gives off at night
+positive feedback loop :: a process in which a change causes effects that reduce the original change | a process that benefits an ecosystem
+thermal expansion :: the rise in sea level caused by the melting of glaciers and ice sheets | the spread of warm surface water toward the poles
+ocean acidification :: the rise in the pH of seawater as it warms | the pollution of seawater by acid rain
+coral bleaching :: the breaking of reefs by storms and boat anchors | the dissolving of the limestone skeletons of reef-building animals as seawater becomes more acidic
+invasive species :: a native species whose numbers have grown quickly after a predator was removed | a species that people have moved to a new area where it causes no harm
+endangered species :: a species that no longer exists anywhere | a species found in only one place on Earth
+""")
