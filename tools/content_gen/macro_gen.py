@@ -23,6 +23,12 @@ OVERLAPS = {
                        "GDP deflator; consumer price index ~ inflation, GDP deflator; inflation ~ GDP deflator; "
                        "labor force ~ unemployment rate; cyclical unemployment ~ business cycle; "
                        "frictional unemployment ~ structural unemployment"),
+    "mac_gdp": ("value added ~ intermediate good; expenditure approach ~ consumption, investment spending, "
+                "government purchases; income approach ~ circular flow; transfer payment ~ government purchases; "
+                "consumption ~ final good; final good ~ intermediate good"),
+    "mac_assets": ("bank assets ~ bank liabilities; national saving ~ private saving, public saving; "
+                   "monetary base ~ M2; rate of return ~ present value; liquidity ~ M2; "
+                   "financial intermediary ~ bank assets, bank liabilities"),
     "mac_adas": ("cost-push inflation ~ stagflation, short-run aggregate supply; "
                  "demand-pull inflation ~ inflationary gap, aggregate demand; "
                  "recessionary gap ~ long-run self-adjustment, full-employment output; "
@@ -535,6 +541,22 @@ def ma_advantage(rng, d):
 
 TOPICS = [
     _t("mac_basics", "Basic Economic Concepts", BASICS_INTRO, BASICS, extra=[ma_advantage]),
+    _t("mac_gdp", "Counting Output",
+       "Gross domestic product counts what a country produces in a year, once and only once. Learn what is counted, "
+       "what is left out, and the two ways of adding it up.", """
+final good | a good or service sold to its end user | A family buys a loaf of bread to eat. | A new car is sold to a household. | goods
+intermediate good | a good used up in producing another good | A bakery buys flour to make bread. | A carmaker buys tires to put on new cars. | goods
+value added | the value of a firm's output minus the value of the inputs it bought from other firms | A miller buys wheat for $2 and sells flour for $5, contributing $3. | Summing each stage's contribution avoids counting the wheat twice. | goods
+underground economy | market activity that goes unreported and is left out of official statistics | A handyman is paid in cash and reports none of it. | Official figures understate output in a country where many sales are made off the books. | goods
+expenditure approach | the calculation of GDP by adding consumption, investment, government purchases and net exports | Statisticians total what households, firms, government and foreigners spent on final output. | An analyst computes C + I + G + (X − M). | methods
+income approach | the calculation of GDP by adding wages, rent, interest and profit | Statisticians total what workers, landlords, lenders and owners earned in production. | An analyst sums the payments to all the factors of production. | methods
+circular flow | a model of the movement of money, goods and resources between households and firms | A diagram shows households selling labor to firms and using their wages to buy the firms' products. | Spending by one sector becomes income for another, which spends it in turn. | methods
+GDP per capita | a country's total output divided by its population | A nation producing $2 trillion with 40 million people averages $50,000 a person. | Economists compare living standards across countries using output per person. | methods
+consumption | household spending on goods and services | A family pays for groceries, a haircut and a new phone. | The largest component of GDP is what households buy. | components
+investment spending | spending by firms on capital goods and inventories, plus spending on new housing | A firm buys a delivery truck and builds a warehouse. | A newly built house is counted in this component of GDP, but shares of stock are not. | components
+government purchases | spending by government on goods and services | A city pays a contractor to repave its streets. | The salaries of public school teachers are counted in this component of GDP. | components
+transfer payment | a payment by government for which no good or service is received in return | A retiree receives a Social Security check. | Unemployment benefits are left out of GDP because nothing is produced in exchange. | components
+"""),
     _t("mac_indicators", "Measuring the Economy",
        "Three numbers summarize an economy's health: how much it produces, how fast prices are rising, and how many "
        "people who want work cannot find it. Know what each measure counts and what it leaves out.", """
@@ -599,6 +621,22 @@ bond | a certificate of debt that pays its holder interest and returns the princ
 nominal interest rate | the stated rate of interest on a loan, not adjusted for inflation | A savings account advertises 5% a year. | A loan contract specifies that the borrower will pay 7% a year. | assets
 real interest rate | the rate of interest adjusted for inflation | A saver earning 5% finds her purchasing power grew only 2% because prices rose 3%. | Borrowers gain when prices rise faster than expected, since they repay less purchasing power than they borrowed. | assets
 """, extra=[ma_banking, ma_fisher]),
+    _t("mac_assets", "Financial Assets & Saving",
+       "Savers choose among assets by how safe, how liquid and how rewarding they are, and banks stand between savers "
+       "and borrowers. A country's saving is what it has available to invest.", """
+liquidity | the ease with which an asset can be converted into cash without loss of value | Money in a checking account can be spent today; a house may take months to sell. | An investor prefers assets she can sell quickly at their full price. | assets
+stock | a share of ownership in a corporation | An investor buys 100 shares and becomes a part owner of a company. | A holder of equity receives dividends when the firm earns profits. | assets
+rate of return | the gain from an asset as a percentage of what was paid for it | A $1,000 investment that pays $60 in a year earns 6%. | Savers compare what different assets pay per dollar invested. | assets
+present value | the amount that a future sum of money is worth today | With interest at 5%, $105 to be received in a year is worth $100 now. | A firm discounts a project's future earnings to decide whether it is worth its cost today. | assets
+financial intermediary | an institution that channels funds from savers to borrowers | A credit union accepts deposits and lends them to home buyers. | A pension fund collects workers' savings and buys corporate bonds. | banks
+bank assets | the things a bank owns or is owed, such as reserves, loans and securities | On one side of a balance sheet appear a lender's reserves and the loans it has made. | A lender lists the mortgages owed to it and its holdings of Treasury bonds. | banks
+bank liabilities | the things a bank owes, chiefly its customers' deposits | On one side of a balance sheet appear the checking balances of a lender's customers. | A lender records what it must pay out to depositors on demand. | banks
+monetary base | the sum of currency in circulation and bank reserves | Economists add the cash held by the public to the reserves banks hold. | The central bank directly controls a total made up of currency and reserves. | banks
+M2 | a measure of the money supply that adds savings deposits, small time deposits and money market funds to currency and checkable deposits | Economists add savings accounts and small certificates of deposit to cash and checking balances. | A broad measure of money includes near-moneys that can be turned into cash with little trouble. | banks
+private saving | the income households have left after paying taxes and consuming | A family earns $60,000, pays $10,000 in taxes, spends $45,000 and keeps $5,000. | Households together set aside part of their after-tax income. | saving
+public saving | the amount by which government tax revenue exceeds government spending | A government collects $3 trillion and spends $2.8 trillion, leaving $200 billion. | A budget surplus adds to the funds available for lending. | saving
+national saving | the total saving of households and government in an economy | Economists add what families set aside to the government's budget balance. | Economists subtract a country's consumption and government purchases from its income. | saving
+"""),
     _t("mac_monetary", "Monetary Policy",
        "The central bank influences spending by changing the supply of money and the level of interest rates. Trace each "
        "action through bank reserves to interest rates, then to investment and total spending.", """
@@ -653,9 +691,9 @@ FAMILIES = table_of(*TOPICS)
 
 UNITS = [
     ("mac_u1", "Unit 1 · Basic Economic Concepts", ["mac_basics"]),
-    ("mac_u2", "Unit 2 · Economic Indicators & the Business Cycle", ["mac_indicators"]),
+    ("mac_u2", "Unit 2 · Economic Indicators & the Business Cycle", ["mac_gdp", "mac_indicators"]),
     ("mac_u3", "Unit 3 · National Income & Price Determination", ["mac_adas", "mac_fiscal"]),
-    ("mac_u4", "Unit 4 · Financial Sector", ["mac_money", "mac_monetary"]),
+    ("mac_u4", "Unit 4 · Financial Sector", ["mac_money", "mac_assets", "mac_monetary"]),
     ("mac_u5", "Unit 5 · Long-Run Consequences of Stabilization Policies", ["mac_longrun"]),
     ("mac_u6", "Unit 6 · Open Economy: Trade & Finance", ["mac_trade"]),
 ]

@@ -859,6 +859,30 @@ appreciation :: a rise in the prices of goods and services within a country over
 depreciation :: a fall in the prices of goods and services within a country over a year | a decrease in the quantity of a currency that a central bank issues
 tariff :: a payment from the government to domestic producers for each unit they sell abroad | a rule that imported goods must meet the same safety standards as domestic ones
 quota :: a tax that is collected on each unit of a good that is imported | a complete ban on trade with another country
+final good :: a good that has been fully paid for by the buyer | a good used up by a firm in producing something else
+intermediate good :: a good of medium quality and price | a good that is bought by a household for its own use
+value added :: the total amount for which a firm sells its output | the tax collected on a good at each stage of production
+underground economy :: the extraction of minerals, oil and gas from below the surface of the land | goods made in a country by foreign firms
+expenditure approach :: the calculation of GDP by adding the incomes that households earn from wages, rent, interest and profit | the totaling of government spending
+income approach :: the calculation of GDP by adding what households, firms, government and foreigners spend on final output | the totaling of tax revenue
+circular flow :: the regular rise and fall of output over the course of the business cycle | the movement of goods between countries that trade with each other
+GDP per capita :: a country's total output divided by the number of people who hold jobs | a country's total output in its capital city
+consumption :: spending by firms on machinery, buildings and additions to their inventories | the using up of capital goods over time
+investment spending :: the purchase of stocks and bonds by households that are saving for the future | household spending on durable goods such as cars
+government purchases :: all payments by government, including benefits for which nothing is received in return | spending by government on imports only
+transfer payment :: a payment from a household to a firm in exchange for a good or service | a payment that moves money between two banks
+liquidity :: the rate of return that an asset pays its holder each year | the total value of the assets that a person or firm owns
+stock :: a certificate of debt that pays its holder a fixed rate of interest | the goods that a firm holds in its warehouse
+rate of return :: the price at which an asset can be sold today | the interest rate that the central bank charges
+present value :: the amount that a sum of money held today will grow to at a future date | the current market price of a share
+financial intermediary :: a government agency that insures deposits against the failure of a bank | a firm that sells goods on credit
+bank assets :: the things a bank owes to others, chiefly the deposits of its customers | the profits a bank pays to its owners
+bank liabilities :: the things a bank owns or is owed, such as reserves and loans | the fines a bank pays to regulators
+monetary base :: the total of checkable deposits and savings deposits held at commercial banks | the lowest interest rate that banks charge
+M2 :: a measure of the money supply that counts only the currency held by the public and the reserves that banks keep on deposit at the central bank | total bank lending
+private saving :: the amount by which a government's tax revenue exceeds its spending | the profits that firms pay out to their owners
+public saving :: the income that households have left after paying taxes and buying goods | the money that citizens deposit in government-owned banks
+national saving :: the total amount that a country's residents have deposited in its banks | the gold and foreign currency held by a central bank
 """)
 
 WRONG["mic"] = concepts("""
@@ -891,7 +915,7 @@ law of diminishing marginal returns :: the principle that, with other inputs fix
 fixed cost :: a cost that rises in step with the quantity of output produced | the total cost of production divided by the number of units made
 variable cost :: a cost that stays the same whatever quantity of output is produced | a cost that the firm has already paid and cannot get back
 marginal cost :: the total cost of production divided by the quantity of output | the cost of the inputs that do not change with output
-average total cost :: the cost of the most expensive unit that the firm produces | variable cost divided by the quantity of output
+average total cost :: the cost of the most expensive unit that the firm produces | the cost of labor and materials for a typical unit of output
 explicit cost :: the value of the owner's own time and resources, for which no payment is made | a cost that cannot be recovered once it is paid
 implicit cost :: a cost for which the firm writes a check to someone outside it, such as wages, rent or interest | a cost that is hidden from the firm's customers
 accounting profit :: total revenue minus all opportunity costs, including those for which no money is paid | total revenue divided by total cost
@@ -946,6 +970,30 @@ nonrival :: describing a good for which there is only one producer | describing 
 nonexcludable :: describing a good that one person can use without leaving less for others | describing a good that everyone is required by law to buy
 Lorenz curve :: a graph showing the trade-off between the rate of inflation and the rate of unemployment in an economy | a graph showing the tax revenue collected at each tax rate
 Gini coefficient :: the share of a country's income received by the richest tenth of households | a number that measures the average income of a country
+short run :: a period of less than one year | a period too brief for a firm to change the amount of labor or materials that it uses
+long run :: a period of more than one year | a period in which the size of a firm's plant is fixed but its workforce can change
+total product :: the additional output produced when one more worker is hired | the revenue a firm earns from all the goods it sells
+average product :: the additional output from one more unit of an input | total output multiplied by the price
+total revenue :: the amount that remains after a firm's costs are subtracted from its sales | the price of a good multiplied by the cost of making it
+total cost :: the cost of the inputs whose quantity changes with output | the cost of producing one more unit
+average fixed cost :: variable cost divided by the quantity of output | the fixed cost of producing one more unit of output
+average variable cost :: the change in a firm's spending on inputs when output doubles | the change in variable cost from one more unit
+break-even price :: the price equal to the minimum of average variable cost, below which a firm shuts down in the short run | the price at which revenue is greatest
+returns to scale :: the change in output that results when one input is increased and the others are held fixed | the profit a firm earns as it grows larger
+constant returns to scale :: the condition in which marginal cost stays the same as a firm hires more workers | the condition in which output does not change when inputs increase
+minimum efficient scale :: the smallest output at which a firm can cover its variable cost | the lowest price at which a firm will produce
+excise tax :: a tax on a person's total income from all sources | a tax on the value of land and buildings
+progressive tax :: a tax that takes the same share of income at every level of income | a tax that rises each year with inflation
+regressive tax :: a tax whose rate is cut each time the economy slows down | a tax that falls only on businesses, not on households
+proportional tax :: a tax of the same dollar amount for every person, whatever his or her income | a tax in proportion to a household's size
+marginal tax rate :: the share of a person's total income that is paid in taxes | the highest rate in the tax schedule
+income redistribution :: the change in the prices of goods that follows a change in the incomes of the people who buy them | the taxing of all incomes at one rate
+tariff :: a limit on the number of units of a good that may be imported | a payment to domestic firms for each unit they export
+import quota :: a tax collected on each unit of a foreign good that enters a country | a ban on selling a good abroad
+world price :: the price of a good inside a country that does not trade | the average of the prices charged in every country
+antitrust law :: legislation that protects inventors from having their ideas copied | legislation that sets the lowest wage an employer may pay
+socially optimal price :: a regulated price set at the level that gives the firm the largest profit | the price that an unregulated monopoly would choose
+fair-return price :: a regulated price set equal to what the firm paid for its plant and equipment | the price at which a monopoly's profit is greatest
 """)
 WRONG["mic"].update({term: WRONG["mac"][term] for term in (
     "scarcity", "opportunity cost", "marginal analysis", "production possibilities curve", "absolute advantage",

@@ -26,6 +26,12 @@ OVERLAPS = {
                   "accounting profit; implicit cost ~ economic profit; accounting profit ~ economic profit; "
                   "average total cost ~ economies of scale, diseconomies of scale, marginal cost; "
                   "variable cost ~ marginal cost"),
+    "mic_production": ("total product ~ average product; constant returns to scale ~ returns to scale, minimum efficient scale; "
+                       "returns to scale ~ minimum efficient scale; average variable cost ~ break-even price; "
+                       "total cost ~ average fixed cost, average variable cost"),
+    "mic_policy": ("progressive tax ~ marginal tax rate, income redistribution; tariff ~ import quota, excise tax, world price; "
+                   "socially optimal price ~ fair-return price; regressive tax ~ excise tax; world price ~ import quota; "
+                   "proportional tax ~ marginal tax rate"),
     "mic_competition": ("perfect competition ~ price taker, free entry and exit; price taker ~ marginal revenue; "
                         "profit-maximizing rule ~ marginal revenue, allocative efficiency, short-run supply curve; "
                         "shutdown rule ~ short-run supply curve, sunk cost; normal profit ~ long-run equilibrium; "
@@ -412,6 +418,22 @@ marginal utility | the additional satisfaction from consuming one more unit of a
 law of diminishing marginal utility | the principle that each additional unit of a good consumed adds less satisfaction than the one before | The first glass of water on a hot day is wonderful, and the fourth is barely wanted. | A buffet customer enjoys each successive plate less. | choice
 utility-maximizing rule | the principle that a consumer does best when the last dollar spent on each good yields the same additional satisfaction | A shopper shifts spending from apples to oranges until the extra enjoyment per dollar is equal for both. | A consumer buys first the good with the highest ratio of added satisfaction to price. | choice
 """, extra=[mi_elasticity, mi_utility]),
+    _t("mic_production", "Output & Cost Curves",
+       "In the short run a firm is stuck with its plant and can change only inputs such as labor. In the long run "
+       "everything can change, including the size of the firm itself.", """
+short run | a period in which at least one input, such as plant size, cannot be changed | A restaurant can hire more servers this month but cannot enlarge its dining room. | A factory facing a surge of orders can add shifts but not machines. | time
+long run | a period in which a firm can change all of its inputs | Over several years a retailer can build new stores or close old ones. | A firm planning five years ahead treats even its factory size as a choice. | time
+total product | the entire quantity of output a firm produces with a given set of inputs | Five workers in a shop turn out 200 shirts a day. | A table lists the output of a farm for each number of workers employed. | product
+average product | output per unit of an input | Five workers make 200 shirts, or 40 shirts each. | A farm divides its harvest by the number of workers to see what each produced. | product
+total revenue | the price of a good multiplied by the quantity sold | A stand sells 300 cups of lemonade at $2 each and takes in $600. | An accountant adds up a firm's receipts from all its sales in a month. | cost
+total cost | the sum of a firm's fixed and variable costs | A firm pays $4,000 in rent and $6,000 in wages and materials, or $10,000 in all. | A table adds the overhead to the spending on labor at each level of output. | cost
+average fixed cost | fixed cost divided by the quantity of output | A $1,000 lease spread over 100 units comes to $10 a unit, and over 200 units to $5. | A curve falls continuously as output rises, because overhead is spread over more units. | cost
+average variable cost | variable cost divided by the quantity of output | A firm spends $3,000 on labor and materials to make 600 units, or $5 each. | A competitive firm shuts down if the price falls below the lowest point of this curve. | cost
+break-even price | the price equal to the minimum of average total cost, at which a firm earns zero economic profit | At $12 a unit a firm's revenue exactly covers all its costs, including opportunity costs. | A firm earns a profit at any price above the lowest point of its cost-per-unit curve and a loss below it. | cost
+returns to scale | the change in output that results when all inputs are increased in the same proportion | A firm doubles its workers, machines and floor space and measures what happens to output. | Analysts ask whether tripling every input more than triples production. | scale
+constant returns to scale | the condition in which long-run average cost stays the same as a firm grows | A firm doubles all its inputs, its output doubles, and its cost per unit does not change. | Over a wide range of sizes, large and small firms in an industry have the same cost per unit. | scale
+minimum efficient scale | the smallest output at which a firm reaches its lowest long-run average cost | A steel mill must produce two million tons a year before its cost per ton stops falling. | Small firms cannot survive in an industry where costs keep falling until output is very large. | scale
+"""),
     _t("mic_costs", "Production & Costs",
        "A firm's costs come from how its output responds to added inputs. Sort every cost three ways: fixed or variable, "
        "total or average or marginal, paid in money or given up.", """
@@ -492,6 +514,22 @@ nonexcludable | describing a good that people cannot be prevented from using, ev
 Lorenz curve | a graph showing the cumulative share of income received by each cumulative share of households | A diagram shows that the poorest 40% of households receive 12% of all income. | The farther a line on a graph bows away from the diagonal, the more unequal incomes are. | inequality
 Gini coefficient | a number from 0 to 1 that measures the inequality of an income distribution | One country scores 0.25 and another 0.60, showing that incomes are far less equal in the second. | A statistic equals 0 when every household has the same income. | inequality
 """),
+    _t("mic_policy", "Taxes, Trade & Regulation",
+       "Governments tax, limit trade and regulate prices. Each policy changes who pays and who gains, and most reduce "
+       "the quantity traded.", """
+excise tax | a tax on each unit of a particular good sold | A state collects $2 on every pack of cigarettes. | A federal charge of 18 cents is added to each gallon of gasoline. | tax
+progressive tax | a tax that takes a larger share of income as income rises | A person earning $200,000 pays 30% of it, and one earning $40,000 pays 10%. | Brackets apply higher rates to higher earnings. | tax
+regressive tax | a tax that takes a smaller share of income as income rises | A sales tax on groceries takes 4% of a poor family's income and 1% of a rich family's. | A flat $500 fee is a heavier burden for a low earner than for a high earner. | tax
+proportional tax | a tax that takes the same share of income at every income level | Every resident pays 10% of income, whether rich or poor. | A flat-rate levy with no deductions applies one percentage to everyone. | tax
+marginal tax rate | the rate paid on an additional dollar of income | A worker in the 22% bracket keeps 78 cents of the next dollar earned. | A raise pushes part of a person's income into a bracket taxed at 32%. | tax
+income redistribution | government action that shifts income from some households to others through taxes and benefits | Taxes on high earners fund food assistance for poor families. | After taxes and benefits are counted, incomes are more equal than before. | tax
+tariff | a tax on imported goods | A government adds 25% to the price of foreign steel at the border. | Domestic producers gain and consumers pay more after a duty is placed on imported cars. | trade
+import quota | a limit on the quantity of a good that may be brought into a country | No more than one million tons of foreign sugar may enter each year. | Once a set number of foreign cars has entered, no more are allowed in that year. | trade
+world price | the price of a good in the international market | Domestic wheat sells for $7 a bushel while the same wheat trades globally at $5. | A small country can buy all the oil it wants abroad at $80 a barrel. | trade
+antitrust law | legislation that prohibits monopolization and agreements to restrain competition | Regulators block a merger that would leave one firm with 90% of a market. | Executives are fined for secretly agreeing with rivals on prices. | regulation
+socially optimal price | a regulated price set equal to marginal cost | A regulator orders a water monopoly to charge exactly what the last gallon costs to supply. | A price rule gives the efficient quantity but may leave a utility with losses. | regulation
+fair-return price | a regulated price set equal to average total cost | A regulator lets an electric utility charge just enough to cover all its costs, including a normal profit. | A price rule lets a monopoly break even but yields less than the efficient quantity. | regulation
+"""),
 ]
 
 FAMILIES = table_of(*TOPICS)
@@ -499,8 +537,8 @@ FAMILIES = table_of(*TOPICS)
 UNITS = [
     ("mic_u1", "Unit 1 · Basic Economic Concepts", ["mic_basics"]),
     ("mic_u2", "Unit 2 · Supply & Demand", ["mic_markets", "mic_elasticity"]),
-    ("mic_u3", "Unit 3 · Production, Cost & Perfect Competition", ["mic_costs", "mic_competition"]),
+    ("mic_u3", "Unit 3 · Production, Cost & Perfect Competition", ["mic_production", "mic_costs", "mic_competition"]),
     ("mic_u4", "Unit 4 · Imperfect Competition", ["mic_imperfect"]),
     ("mic_u5", "Unit 5 · Factor Markets", ["mic_factors"]),
-    ("mic_u6", "Unit 6 · Market Failure & the Role of Government", ["mic_failure"]),
+    ("mic_u6", "Unit 6 · Market Failure & the Role of Government", ["mic_failure", "mic_policy"]),
 ]
