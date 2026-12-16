@@ -3,14 +3,24 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../design/widgets.dart';
+import 'figures/diagram_painter.dart';
+import 'figures/figure_ink.dart';
+import 'figures/graph_painter.dart';
 
-/// Renders a declarative figure spec (a `figure` stimulus) as a diagram, the
-/// way the SAT shows one for geometry, scatterplots, etc. The spec is
-/// `{ "kind": ..., ...params }`; supported kinds: right_triangle, rect, circle,
-/// box, cylinder, scatter, graph. Unknown kinds render nothing (the prompt text
-/// still fully describes the problem). A `graph` is a set of labelled lines
-/// on numbered axes (supply and demand, a trend over time); its `alt` text
-/// says where each line runs, for screen readers.
+/// Renders a declarative figure spec (a `figure` stimulus), the way an exam
+/// shows a figure beside a question. The spec is `{ "kind": ..., ...params }`.
+///
+/// Kinds: `right_triangle`, `rect`, `circle`, `box`, `cylinder` and `scatter`
+/// (the geometry figures, drawn here); `graph` (numbered axes with lines,
+/// curves, points, shaded regions, bars, a histogram, a dot plot or box
+/// plots, drawn by [GraphPainter]); and `diagram` (shapes, arrows, labels
+/// and the symbols of circuits, free-body diagrams and pedigrees on a
+/// logical canvas, drawn by [DiagramPainter]). `docs/content.md` has the
+/// schema. An unknown kind draws nothing: the prompt and the `alt` text
+/// still describe the problem.
+///
+/// The figure's `alt` text is its semantics label, so a screen-reader user
+/// hears what a sighted user sees.
 class FigureView extends StatelessWidget {
   const FigureView({super.key, required this.figure});
   final Map<String, dynamic> figure;
@@ -19,7 +29,7 @@ class FigureView extends StatelessWidget {
   Widget build(BuildContext context) {
     final caption = figure['caption'] as String?;
     final scheme = Theme.of(context).colorScheme;
-    final isGraph = figure['kind'] == 'graph';
+    final kind = figure['kind'];
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,17 +45,36 @@ class FigureView extends StatelessWidget {
           Center(
             child: Semantics(
               label: figure['alt'] as String?,
-              child: SizedBox(
-                width: isGraph ? 300 : 248,
-                height: isGraph ? 236 : 196,
-                child: CustomPaint(
-                  painter: _FigurePainter(
-                    figure,
-                    scheme.onSurface,
-                    scheme.primary,
-                    DefaultTextStyle.of(context).style.fontFamily,
-                  ),
-                ),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final room = constraints.maxWidth.isFinite
+                      ? constraints.maxWidth
+                      : 300.0;
+                  final ink = FigureInk.of(context);
+                  final Size size;
+                  final CustomPainter painter;
+                  if (kind == 'graph') {
+                    size = GraphPainter.sizeFor(figure, room, ink);
+                    painter = GraphPainter(figure, ink);
+                  } else if (kind == 'diagram') {
+                    size = DiagramPainter.sizeFor(figure, room);
+                    painter = DiagramPainter(figure, ink);
+                  } else {
+                    size = const Size(248, 196);
+                    painter = _FigurePainter(
+                      figure,
+                      scheme.onSurface,
+                      scheme.primary,
+                      DefaultTextStyle.of(context).style.fontFamily,
+                    );
+                  }
+                  return SizedBox(
+                    key: const ValueKey('figure-canvas'),
+                    width: size.width,
+                    height: size.height,
+                    child: CustomPaint(painter: painter),
+                  );
+                },
               ),
             ),
           ),
@@ -99,8 +128,6 @@ class _FigurePainter extends CustomPainter {
         _cylinder(canvas, size);
       case 'scatter':
         _scatter(canvas, size);
-      case 'graph':
-        _graph(canvas, size);
     }
   }
 
@@ -316,170 +343,6 @@ class _FigurePainter extends CustomPainter {
       );
     }
     _label(c, _s(f['xlabel']), Offset(plot.center.dx, s.height - 8));
-  }
-
-  /// Small text for tick numbers and line names. [anchor] says which point of
-  /// the text sits at [at]: -1 its left edge, 0 its centre, 1 its right edge.
-  void _small(
-    Canvas c,
-    String text,
-    Offset at, {
-    int anchor = 0,
-    Color? color,
-    bool bold = false,
-  }) {
-    final tp = TextPainter(
-      text: TextSpan(
-        text: text,
-        style: TextStyle(
-          color: color ?? ink,
-          fontFamily: font,
-          fontSize: bold ? 12.5 : 10.5,
-          fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    final dx = anchor < 0 ? 0.0 : (anchor > 0 ? tp.width : tp.width / 2);
-    tp.paint(c, at - Offset(dx, tp.height / 2));
-  }
-
-  void _dashed(Canvas c, Offset a, Offset b, Paint paint) {
-    final length = (b - a).distance;
-    if (length == 0) return;
-    final step = (b - a) / length;
-    for (var d = 0.0; d < length; d += 9) {
-      c.drawLine(a + step * d, a + step * math.min(d + 5, length), paint);
-    }
-  }
-
-  static String _tick(Object? v) {
-    if (v is num) {
-      return v == v.roundToDouble() ? v.round().toString() : v.toString();
-    }
-    return v?.toString() ?? '';
-  }
-
-  /// Labelled lines on numbered axes: `lines` (each `label`, `points`,
-  /// optional `dashed`), `points` (`x`, `y`, `label`), `guides` (dashed drops
-  /// from a point to both axes), `hlines`/`vlines` (dashed reference lines),
-  /// `x_ticks`/`y_ticks`, `x_label`/`y_label`, `x_max`/`y_max`.
-  void _graph(Canvas c, Size s) {
-    final xMin = _d(f['x_min']), yMin = _d(f['y_min']);
-    final xMax = _d(f['x_max'], 10), yMax = _d(f['y_max'], 10);
-    const padL = 44.0, padB = 40.0, padT = 14.0, padR = 36.0;
-    final plot = Rect.fromLTRB(padL, padT, s.width - padR, s.height - padB);
-    Offset toPx(double x, double y) => Offset(
-      plot.left + (x - xMin) / (xMax - xMin) * plot.width,
-      plot.bottom - (y - yMin) / (yMax - yMin) * plot.height,
-    );
-    final faint = Paint()
-      ..color = ink.withValues(alpha: 0.13)
-      ..strokeWidth = 1;
-    final dash = Paint()
-      ..color = ink.withValues(alpha: 0.7)
-      ..strokeWidth = 1.2;
-    for (final t in (f['x_ticks'] as List?) ?? const []) {
-      final p = toPx(_d(t), yMin);
-      c.drawLine(Offset(p.dx, plot.top), p, faint);
-      _small(c, _tick(t), Offset(p.dx, plot.bottom + 10));
-    }
-    for (final t in (f['y_ticks'] as List?) ?? const []) {
-      final p = toPx(xMin, _d(t));
-      c.drawLine(p, Offset(plot.right, p.dy), faint);
-      _small(c, _tick(t), Offset(plot.left - 6, p.dy), anchor: 1);
-    }
-    c.drawLine(plot.bottomLeft, plot.bottomRight, _stroke);
-    c.drawLine(plot.topLeft, plot.bottomLeft, _stroke);
-    for (final h in (f['hlines'] as List?) ?? const []) {
-      final m = h as Map;
-      final a = toPx(xMin, _d(m['y']));
-      _dashed(c, a, Offset(plot.right, a.dy), dash);
-      _small(
-        c,
-        _s(m['label']) ?? '',
-        Offset(plot.right + 4, a.dy),
-        anchor: -1,
-        bold: true,
-      );
-    }
-    for (final v in (f['vlines'] as List?) ?? const []) {
-      final m = v as Map;
-      final a = toPx(_d(m['x']), yMin);
-      _dashed(c, a, Offset(a.dx, plot.top), dash);
-      _small(c, _s(m['label']) ?? '', Offset(a.dx, plot.top - 7), bold: true);
-    }
-    for (final g in (f['guides'] as List?) ?? const []) {
-      final m = g as Map;
-      final p = toPx(_d(m['x']), _d(m['y']));
-      _dashed(c, Offset(plot.left, p.dy), p, dash);
-      _dashed(c, Offset(p.dx, plot.bottom), p, dash);
-    }
-    // Each line has its own colour and its name at its end, so colour is
-    // never the only way to tell two lines apart.
-    final colors = [
-      accent,
-      ink,
-      const Color(0xFFB45309),
-      const Color(0xFF0F766E),
-    ];
-    var i = 0;
-    for (final l in (f['lines'] as List?) ?? const []) {
-      final m = l as Map;
-      final pts = [
-        for (final p in (m['points'] as List?) ?? const [])
-          if (p is List && p.length >= 2) toPx(_d(p[0]), _d(p[1])),
-      ];
-      if (pts.length < 2) continue;
-      final paint = Paint()
-        ..color = colors[i % colors.length]
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.6
-        ..strokeCap = StrokeCap.round;
-      for (var k = 1; k < pts.length; k++) {
-        if (m['dashed'] == true) {
-          _dashed(c, pts[k - 1], pts[k], paint);
-        } else {
-          c.drawLine(pts[k - 1], pts[k], paint);
-        }
-      }
-      final atStart = m['label_at'] == 'start';
-      final end = atStart ? pts.first : pts.last;
-      // a line that ends on the bottom axis, short of the right edge, has
-      // its name lifted clear of the tick numbers
-      final onFloor = end.dy >= plot.bottom - 1 && end.dx < plot.right - 1;
-      _small(
-        c,
-        _s(m['label']) ?? '',
-        end + Offset(atStart ? -5 : (onFloor ? 7 : 5), onFloor ? -10 : 0),
-        anchor: atStart ? 1 : -1,
-        color: paint.color,
-        bold: true,
-      );
-      i++;
-    }
-    final dot = Paint()..color = ink;
-    for (final p in (f['points'] as List?) ?? const []) {
-      final m = p as Map;
-      final at = toPx(_d(m['x']), _d(m['y']));
-      c.drawCircle(at, 4, dot);
-      _small(
-        c,
-        _s(m['label']) ?? '',
-        at + const Offset(7, -9),
-        anchor: -1,
-        bold: true,
-      );
-    }
-    _label(c, _s(f['x_label']), Offset(plot.center.dx, s.height - 9));
-    final yLabel = _s(f['y_label']);
-    if (yLabel != null) {
-      c.save();
-      c.translate(10, plot.center.dy);
-      c.rotate(-math.pi / 2);
-      _label(c, yLabel, Offset.zero);
-      c.restore();
-    }
   }
 
   @override

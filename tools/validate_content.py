@@ -19,6 +19,7 @@ import yaml
 from jsonschema import Draft7Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from content_gen import figures  # noqa: E402
 from content_gen.registry import family_of  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -185,8 +186,21 @@ def validate_exam(exam_id, rep: Report):
     # Per-(skill, difficulty) first-word tracking, to catch "all correct answers
     # start with the same word, distractors with another" tells.
     group_words = {}  # (skill, diff) -> {"correct": [w...], "distractor": [w...]}
+    figure_kinds = {}  # kind -> n
+    figures_without_alt = 0
     for qid, q in questions.items():
         where = f"question {qid}"
+        # A figure must be one the app can draw: a known kind, well-formed
+        # parts, points inside the axes or the canvas, and (for graphs and
+        # diagrams) a description for screen readers.
+        fig = (q.get("stimulus") or {}).get("figure")
+        if fig is not None:
+            kind = fig.get("kind") if isinstance(fig, dict) else None
+            figure_kinds[kind] = figure_kinds.get(kind, 0) + 1
+            if isinstance(fig, dict) and not fig.get("alt"):
+                figures_without_alt += 1
+            for problem in figures.validate(fig):
+                rep.err(f"{where}: figure: {problem}")
         if not ID_RE.match(qid):
             rep.err(f"{where}: id not a valid slug")
         if q["skill"] not in skill_ids:
@@ -284,6 +298,11 @@ def validate_exam(exam_id, rep: Report):
 
     for skill, sub in sorted(unknown_subskills):
         rep.warn(f"{skill}: subskill {sub!r} is not listed in skills.yaml")
+
+    if figure_kinds:
+        rep.stats["figures"] = dict(sorted(figure_kinds.items(), key=lambda kv: str(kv[0])))
+        # the geometry figures of the first exams have no description yet
+        rep.stats["figures_without_alt"] = figures_without_alt
 
     # --- per-lesson checks ---
     variety_flags = 0
