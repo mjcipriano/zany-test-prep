@@ -11,39 +11,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "A block of code runs once for each of 30 students. Which statement describes the idea this situation illustrates?",
+    "prompt": "Which of the following best illustrates “condition-controlled loop”?",
     "choices": [
       {
         "id": "A",
-        "text": "The running of statements one after another",
-        "rationale": "That changes a key part of the definition."
+        "text": "An IF block shows a warning when a battery is low.",
+        "rationale": "That situation is close, but it lacks what defines condition-controlled loop."
       },
       {
         "id": "B",
-        "text": "The use of a test to decide which part of a program runs",
-        "rationale": "That changes a key part of the definition."
+        "text": "FOR EACH item IN list visits every item once.",
+        "rationale": "That situation is close, but it lacks what defines condition-controlled loop."
       },
       {
         "id": "C",
-        "text": "A statement that runs a block of code only when a test is true",
-        "rationale": "That defines a different concept."
+        "text": "REPEAT UNTIL (lives = 0) keeps a game running.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The repetition of part of a program",
-        "rationale": "Correct."
+        "text": "REPEAT 10 TIMES prints ten stars.",
+        "rationale": "That situation is close, but it lacks what defines condition-controlled loop."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The situation shows iteration: the repetition of part of a program.",
+    "correct_choice": "C",
+    "explanation": "Condition-controlled loop: a block that repeats until a test becomes true.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_contro",
       "computer_science",
-      "principle",
-      "family:cs_contro_principle"
+      "example",
+      "family:cs_contro_example"
     ],
-    "answer_verification": "The repetition of part of a program"
+    "answer_verification": "REPEAT UNTIL (lives = 0) keeps a game running."
   },
   {
     "question_id": "apcsp-csp-csp-control-medium-b0002",
@@ -61,13 +61,411 @@
     "choices": [
       {
         "id": "A",
-        "text": "adult",
-        "rationale": "Test each condition with age = 13; note whether the comparison includes equality."
+        "text": "gold silver",
+        "rationale": "The second IF is inside the ELSE, so at most one word is displayed."
       },
       {
         "id": "B",
+        "text": "gold",
+        "rationale": "Test each condition with score = 80; note whether the comparison includes equality."
+      },
+      {
+        "id": "C",
+        "text": "silver",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "bronze",
+        "rationale": "Test each condition with score = 80; note whether the comparison includes equality."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "80 > 90 is false; 80 > 70 is true. The program displays silver.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "nested_if",
+      "family:cp_cond"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "score ← 80\nIF (score > 90)\n{\n   DISPLAY(\"gold\")\n}\nELSE\n{\n   IF (score > 70)\n   {\n      DISPLAY(\"silver\")\n   }\n   ELSE\n   {\n      DISPLAY(\"bronze\")\n   }\n}"
+    },
+    "answer_verification": "silver"
+  },
+  {
+    "question_id": "apcsp-csp-csp-control-medium-b0003",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_control",
+    "lesson_id": "apcsp-csp-csp-control-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conditionals",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
         "text": "adult teen",
         "rationale": "The second IF is inside the ELSE, so at most one word is displayed."
+      },
+      {
+        "id": "B",
+        "text": "child",
+        "rationale": "Test each condition with age = 14; note whether the comparison includes equality."
+      },
+      {
+        "id": "C",
+        "text": "adult",
+        "rationale": "Test each condition with age = 14; note whether the comparison includes equality."
+      },
+      {
+        "id": "D",
+        "text": "teen",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "14 ≥ 20 is false; 14 ≥ 13 is true. The program displays teen.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "nested_if",
+      "family:cp_cond"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "age ← 14\nIF (age ≥ 20)\n{\n   DISPLAY(\"adult\")\n}\nELSE\n{\n   IF (age ≥ 13)\n   {\n      DISPLAY(\"teen\")\n   }\n   ELSE\n   {\n      DISPLAY(\"child\")\n   }\n}"
+    },
+    "answer_verification": "teen"
+  },
+  {
+    "question_id": "apcsp-csp-csp-control-medium-b0004",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_control",
+    "lesson_id": "apcsp-csp-csp-control-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "applications",
+    "prompt": "REPEAT UNTIL (lives = 0) keeps a game running. Which statement describes the idea this situation illustrates?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "A block that runs once if a test is true",
+        "rationale": "That changes a key part of the definition."
+      },
+      {
+        "id": "B",
+        "text": "A block that runs when a test is false",
+        "rationale": "That changes a key part of the definition."
+      },
+      {
+        "id": "C",
+        "text": "A block that repeats a number of times fixed in advance, whatever happens",
+        "rationale": "That changes a key part of the definition."
+      },
+      {
+        "id": "D",
+        "text": "A block that repeats until a test becomes true",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The situation shows condition-controlled loop: a block that repeats until a test becomes true.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_contro",
+      "computer_science",
+      "principle",
+      "family:cs_contro_principle"
+    ],
+    "answer_verification": "A block that repeats until a test becomes true"
+  },
+  {
+    "question_id": "apcsp-csp-csp-control-medium-b0005",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_control",
+    "lesson_id": "apcsp-csp-csp-control-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "loops",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "22",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "20",
+        "rationale": "x moves in steps and may pass the limit before the loop stops."
+      },
+      {
+        "id": "C",
+        "text": "25",
+        "rationale": "The loop stops as soon as the condition is true."
+      },
+      {
+        "id": "D",
+        "text": "23",
+        "rationale": "Follow the program one line at a time: this is off by one."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "x takes the values 1, 4, 7, 10, 13, 16, 19, 22. 22 is the first that is at least 20, so the loop stops.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "repeat_until",
+      "family:cp_loop"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "x ← 1\nREPEAT UNTIL (x ≥ 20)\n{\n   x ← x + 3\n}\nDISPLAY(x)"
+    },
+    "answer_verification": "22"
+  },
+  {
+    "question_id": "apcsp-csp-csp-control-medium-b0006",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_control",
+    "lesson_id": "apcsp-csp-csp-control-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "applications",
+    "prompt": "A program repeats until x = 0, but x only ever grows. Which statement describes the idea this situation illustrates?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "A block whose ending condition is never met, so that it repeats forever",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "A block that repeats once for each item of a list",
+        "rationale": "That changes a key part of the definition."
+      },
+      {
+        "id": "C",
+        "text": "A block that never runs at all",
+        "rationale": "That changes a key part of the definition."
+      },
+      {
+        "id": "D",
+        "text": "A block that repeats a very large but fixed number of times and then stops",
+        "rationale": "That changes a key part of the definition."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The situation shows infinite loop: a block whose ending condition is never met, so that it repeats forever.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_contro",
+      "computer_science",
+      "principle",
+      "family:cs_contro_principle"
+    ],
+    "answer_verification": "A block whose ending condition is never met, so that it repeats forever"
+  },
+  {
+    "question_id": "apcsp-csp-csp-control-medium-b0007",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_control",
+    "lesson_id": "apcsp-csp-csp-control-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conditionals",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "bronze",
+        "rationale": "Test each condition with score = 71; note whether the comparison includes equality."
+      },
+      {
+        "id": "B",
+        "text": "gold",
+        "rationale": "Test each condition with score = 71; note whether the comparison includes equality."
+      },
+      {
+        "id": "C",
+        "text": "gold silver",
+        "rationale": "The second IF is inside the ELSE, so at most one word is displayed."
+      },
+      {
+        "id": "D",
+        "text": "silver",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "71 ≥ 90 is false; 71 ≥ 70 is true. The program displays silver.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "nested_if",
+      "family:cp_cond"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "score ← 71\nIF (score ≥ 90)\n{\n   DISPLAY(\"gold\")\n}\nELSE\n{\n   IF (score ≥ 70)\n   {\n      DISPLAY(\"silver\")\n   }\n   ELSE\n   {\n      DISPLAY(\"bronze\")\n   }\n}"
+    },
+    "answer_verification": "silver"
+  },
+  {
+    "question_id": "apcsp-csp-csp-control-medium-b0008",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_control",
+    "lesson_id": "apcsp-csp-csp-control-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conditionals",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "hot",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "cool",
+        "rationale": "Test each condition with temp = 86; note whether the comparison includes equality."
+      },
+      {
+        "id": "C",
+        "text": "warm",
+        "rationale": "Test each condition with temp = 86; note whether the comparison includes equality."
+      },
+      {
+        "id": "D",
+        "text": "hot warm",
+        "rationale": "The second IF is inside the ELSE, so at most one word is displayed."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "86 > 85 is true. The program displays hot.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "nested_if",
+      "family:cp_cond"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "temp ← 86\nIF (temp > 85)\n{\n   DISPLAY(\"hot\")\n}\nELSE\n{\n   IF (temp > 60)\n   {\n      DISPLAY(\"warm\")\n   }\n   ELSE\n   {\n      DISPLAY(\"cool\")\n   }\n}"
+    },
+    "answer_verification": "hot"
+  },
+  {
+    "question_id": "apcsp-csp-csp-control-medium-b0009",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_control",
+    "lesson_id": "apcsp-csp-csp-control-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conditionals",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "adult teen",
+        "rationale": "The second IF is inside the ELSE, so at most one word is displayed."
+      },
+      {
+        "id": "B",
+        "text": "teen",
+        "rationale": "Test each condition with age = 12; note whether the comparison includes equality."
+      },
+      {
+        "id": "C",
+        "text": "child",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "adult",
+        "rationale": "Test each condition with age = 12; note whether the comparison includes equality."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "12 ≥ 20 is false; 12 ≥ 13 is false. The program displays child.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "nested_if",
+      "family:cp_cond"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "age ← 12\nIF (age ≥ 20)\n{\n   DISPLAY(\"adult\")\n}\nELSE\n{\n   IF (age ≥ 13)\n   {\n      DISPLAY(\"teen\")\n   }\n   ELSE\n   {\n      DISPLAY(\"child\")\n   }\n}"
+    },
+    "answer_verification": "child"
+  },
+  {
+    "question_id": "apcsp-csp-csp-control-medium-b0010",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_control",
+    "lesson_id": "apcsp-csp-csp-control-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conditionals",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "adult teen",
+        "rationale": "The second IF is inside the ELSE, so at most one word is displayed."
+      },
+      {
+        "id": "B",
+        "text": "adult",
+        "rationale": "Test each condition with age = 13; note whether the comparison includes equality."
       },
       {
         "id": "C",
@@ -97,383 +495,6 @@
     "answer_verification": "teen"
   },
   {
-    "question_id": "apcsp-csp-csp-control-medium-b0003",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_control",
-    "lesson_id": "apcsp-csp-csp-control-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "Which of the following best illustrates “nested conditional”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "A program asks for a name, then stores it, then displays a greeting, in that order.",
-        "rationale": "That situation shows a different concept."
-      },
-      {
-        "id": "B",
-        "text": "A program first checks whether a user is logged in and, only if so, checks whether the user is an administrator.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "A condition is reversed by placing NOT in front of it.",
-        "rationale": "That situation shows a different concept."
-      },
-      {
-        "id": "D",
-        "text": "A program keeps asking for a password until the right one is entered.",
-        "rationale": "That situation shows a different concept."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Nested conditional: an IF statement placed inside another IF statement.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_contro",
-      "computer_science",
-      "example",
-      "family:cs_contro_example"
-    ],
-    "answer_verification": "A program first checks whether a user is logged in and, only if so, checks whether the user is an administrator."
-  },
-  {
-    "question_id": "apcsp-csp-csp-control-medium-b0004",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_control",
-    "lesson_id": "apcsp-csp-csp-control-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "Code checks whether a password matches before opening an account. Which of the following does this best illustrate?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Logical operator",
-        "rationale": "The situation does not show that."
-      },
-      {
-        "id": "B",
-        "text": "Iteration",
-        "rationale": "The situation does not show that."
-      },
-      {
-        "id": "C",
-        "text": "Selection",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Trace",
-        "rationale": "The situation does not show that."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The situation shows selection: the use of a condition to decide which part of a program runs.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_contro",
-      "computer_science",
-      "application",
-      "family:cs_contro_apply"
-    ],
-    "answer_verification": "Selection"
-  },
-  {
-    "question_id": "apcsp-csp-csp-control-medium-b0005",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_control",
-    "lesson_id": "apcsp-csp-csp-control-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "Which of the following best illustrates “infinite loop”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "To find a bug, a programmer steps through the code on paper with sample input.",
-        "rationale": "That situation shows a different concept."
-      },
-      {
-        "id": "B",
-        "text": "A program repeats until x = 0, but x only ever grows.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "An IF with an ELSE prints one of two messages.",
-        "rationale": "That situation shows a different concept."
-      },
-      {
-        "id": "D",
-        "text": "A program asks for a name, then stores it, then displays a greeting, in that order.",
-        "rationale": "That situation shows a different concept."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Infinite loop: a block whose ending condition is never met, so that it repeats forever.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_contro",
-      "computer_science",
-      "example",
-      "family:cs_contro_example"
-    ],
-    "answer_verification": "A program repeats until x = 0, but x only ever grows."
-  },
-  {
-    "question_id": "apcsp-csp-csp-control-medium-b0006",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_control",
-    "lesson_id": "apcsp-csp-csp-control-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "conditionals",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "slow",
-        "rationale": "Test each condition with speed = 31; note whether the comparison includes equality."
-      },
-      {
-        "id": "B",
-        "text": "fast steady",
-        "rationale": "The second IF is inside the ELSE, so at most one word is displayed."
-      },
-      {
-        "id": "C",
-        "text": "steady",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "fast",
-        "rationale": "Test each condition with speed = 31; note whether the comparison includes equality."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "31 > 55 is false; 31 > 30 is true. The program displays steady.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "nested_if",
-      "family:cp_cond"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "speed ← 31\nIF (speed > 55)\n{\n   DISPLAY(\"fast\")\n}\nELSE\n{\n   IF (speed > 30)\n   {\n      DISPLAY(\"steady\")\n   }\n   ELSE\n   {\n      DISPLAY(\"slow\")\n   }\n}"
-    },
-    "answer_verification": "steady"
-  },
-  {
-    "question_id": "apcsp-csp-csp-control-medium-b0007",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_control",
-    "lesson_id": "apcsp-csp-csp-control-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_answers",
-    "prompt": "Each line pairs a term with a situation. In which two does the situation illustrate the term?\nI. Iteration: A block of code runs once for each of 30 students.\nII. Boolean expression: A program first checks whether a user is logged in and, only if so, checks whether the user is an administrator.\nIII. Logical operator: A block runs exactly once for each of the 12 months.\nIV. Conditional statement: An IF with an ELSE prints one of two messages.",
-    "choices": [
-      {
-        "id": "A",
-        "text": "I and IV",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "II and IV",
-        "rationale": "At least one of those two pairings is wrong."
-      },
-      {
-        "id": "C",
-        "text": "I and II",
-        "rationale": "At least one of those two pairings is wrong."
-      },
-      {
-        "id": "D",
-        "text": "III and IV",
-        "rationale": "At least one of those two pairings is wrong."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "I and IV are correct. II: that situation shows nested conditional. III: that situation shows counted loop.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "computer_science",
-      "select-two",
-      "family:cs_contro_two"
-    ],
-    "answer_verification": "I and IV"
-  },
-  {
-    "question_id": "apcsp-csp-csp-control-medium-b0008",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_control",
-    "lesson_id": "apcsp-csp-csp-control-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "Two conditions are joined so that both must hold. Which statement describes the idea this situation illustrates?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "A word, such as AND, OR or NOT, that combines or reverses true-or-false values",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "A symbol that gives the remainder of a division",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "C",
-        "text": "A symbol, such as < or ≥, that compares two numbers and reports whether the comparison holds",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "D",
-        "text": "A symbol that compares two values and gives true or false",
-        "rationale": "That defines a different concept."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The situation shows logical operator: a word, such as AND, OR or NOT, that combines or reverses true-or-false values.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_contro",
-      "computer_science",
-      "principle",
-      "family:cs_contro_principle"
-    ],
-    "answer_verification": "A word, such as AND, OR or NOT, that combines or reverses true-or-false values"
-  },
-  {
-    "question_id": "apcsp-csp-csp-control-medium-b0009",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_control",
-    "lesson_id": "apcsp-csp-csp-control-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "conditionals",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "hot warm",
-        "rationale": "The second IF is inside the ELSE, so at most one word is displayed."
-      },
-      {
-        "id": "B",
-        "text": "cool",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "hot",
-        "rationale": "Test each condition with temp = 59; note whether the comparison includes equality."
-      },
-      {
-        "id": "D",
-        "text": "warm",
-        "rationale": "Test each condition with temp = 59; note whether the comparison includes equality."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "59 ≥ 85 is false; 59 ≥ 60 is false. The program displays cool.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "nested_if",
-      "family:cp_cond"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "temp ← 59\nIF (temp ≥ 85)\n{\n   DISPLAY(\"hot\")\n}\nELSE\n{\n   IF (temp ≥ 60)\n   {\n      DISPLAY(\"warm\")\n   }\n   ELSE\n   {\n      DISPLAY(\"cool\")\n   }\n}"
-    },
-    "answer_verification": "cool"
-  },
-  {
-    "question_id": "apcsp-csp-csp-control-medium-b0010",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_control",
-    "lesson_id": "apcsp-csp-csp-control-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "Which of the following best illustrates “condition-controlled loop”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Two conditions are joined so that both must hold.",
-        "rationale": "That situation shows a different concept."
-      },
-      {
-        "id": "B",
-        "text": "To find a bug, a programmer steps through the code on paper with sample input.",
-        "rationale": "That situation shows a different concept."
-      },
-      {
-        "id": "C",
-        "text": "An IF with an ELSE prints one of two messages.",
-        "rationale": "That situation shows a different concept."
-      },
-      {
-        "id": "D",
-        "text": "REPEAT UNTIL (lives = 0) keeps a game running.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Condition-controlled loop: a block that repeats until a test becomes true.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_contro",
-      "computer_science",
-      "example",
-      "family:cs_contro_example"
-    ],
-    "answer_verification": "REPEAT UNTIL (lives = 0) keeps a game running."
-  },
-  {
     "question_id": "apcsp-csp-csp-control-medium-b0011",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
@@ -485,39 +506,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "The text (age ≥ 18) AND (hasTicket) works out to false. Which statement describes the idea this situation illustrates?",
+    "prompt": "Which of the following best illustrates “sequencing”?",
     "choices": [
       {
         "id": "A",
-        "text": "A piece of code that evaluates to a number",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "B",
-        "text": "A piece of code that joins two pieces of text",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "C",
-        "text": "A piece of code that evaluates to true or false",
+        "text": "A program asks for a name, then stores it, then displays a greeting, in that order.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "A block of code runs ten times.",
+        "rationale": "That situation is close, but it lacks what defines sequencing."
+      },
+      {
+        "id": "C",
+        "text": "A program sorts a list of scores from lowest to highest.",
+        "rationale": "That situation is close, but it lacks what defines sequencing."
+      },
+      {
         "id": "D",
-        "text": "A statement that runs a block of code only when a test is true",
-        "rationale": "That defines a different concept."
+        "text": "A program runs one block if a test is true and another if it is false.",
+        "rationale": "That situation is close, but it lacks what defines sequencing."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The situation shows Boolean expression: a piece of code that evaluates to true or false.",
+    "correct_choice": "A",
+    "explanation": "Sequencing: the execution of statements one after another in the order they are written.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_contro",
       "computer_science",
-      "principle",
-      "family:cs_contro_principle"
+      "example",
+      "family:cs_contro_example"
     ],
-    "answer_verification": "A piece of code that evaluates to true or false"
+    "answer_verification": "A program asks for a name, then stores it, then displays a greeting, in that order."
   },
   {
     "question_id": "apcsp-csp-csp-control-medium-b0012",
@@ -531,38 +552,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "Which of the following best illustrates “conditional statement”?",
+    "prompt": "An IF with an ELSE prints one of two messages. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "A block runs exactly once for each of the 12 months.",
-        "rationale": "That situation shows a different concept."
+        "text": "Iteration",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "B",
-        "text": "An IF block gives a discount when the total is over $50.",
+        "text": "Conditional statement",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Swapping two lines of a program changes its result.",
-        "rationale": "That situation shows a different concept."
+        "text": "Boolean expression",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "D",
-        "text": "A program asks for a name, then stores it, then displays a greeting, in that order.",
-        "rationale": "That situation shows a different concept."
+        "text": "Counted loop",
+        "rationale": "The situation does not show that."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Conditional statement: a statement that runs a block of code only when a test is true.",
+    "explanation": "The situation shows conditional statement: a statement that runs a block of code only when a test is true.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_contro",
       "computer_science",
-      "example",
-      "family:cs_contro_example"
+      "application",
+      "family:cs_contro_apply"
     ],
-    "answer_verification": "An IF block gives a discount when the total is over $50."
+    "answer_verification": "Conditional statement"
   }
 ]

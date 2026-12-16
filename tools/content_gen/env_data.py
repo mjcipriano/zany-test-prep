@@ -51,8 +51,8 @@ def ed_water(rng, d):
             do.append(round(do[-1] - rng.uniform(0.2, 0.5), 1))
             nitrate.append(round(nitrate[-1] + rng.uniform(0.1, 0.4), 1))
         temp.append(round(temp[-1] + rng.uniform(0.3, 0.9), 1))
-    stim = table("Water samples from five sites on one river, numbered from upstream to downstream",
-                 ["Site", "Dissolved oxygen (mg/L)", "Nitrate (mg/L)", "Temperature (°C)"],
+    stim = table("Dissolved oxygen, nitrate and temperature at five sites on one river, numbered from upstream to downstream",
+                 ["Site", "Oxygen (mg/L)", "Nitrate (mg/L)", "Temp. (°C)"],
                  [[i + 1, do[i], nitrate[i], temp[i]] for i in range(5)])
     between = lambda i: f"Between sites {i + 1} and {i + 2}"
     if d == "easy":
@@ -101,8 +101,8 @@ def ed_energy(rng, d):
         raise Degenerate("mix does not add up")
     rows = [("Coal", coal, 1000), ("Natural gas", gas, 500), ("Nuclear", nuclear, 0), ("Hydroelectric", hydro, 0),
             ("Wind", wind, 0), ("Solar", solar, 0)]
-    stim = table("Electricity generated in one country in a year",
-                 ["Source", "Share of generation (%)", "Carbon dioxide released at the plant (g per kWh)"], rows)
+    stim = table("Electricity generated in one country in a year, and the carbon dioxide each source releases at the plant",
+                 ["Source", "Share (%)", "CO2 (g per kWh)"], rows)
     renewable, fossil = hydro + wind + solar, coal + gas
     average = coal * 10 + gas * 5
     if d == "easy":
@@ -252,8 +252,8 @@ def ed_dose(rng, d):
     curve = {2: [0, 20, 50, 80, 95, 100], 3: [0, 0, 15, 50, 85, 100], 4: [0, 0, 5, 20, 50, 90]}[i50]
     j50 = rng.choice([x for x in (2, 3, 4) if x != i50])
     other = {2: [0, 25, 50, 75, 90, 100], 3: [0, 5, 20, 50, 80, 95], 4: [0, 0, 10, 25, 50, 85]}[j50]
-    stim = table("Rats that died within two weeks of a single dose",
-                 ["Dose (mg per kg of body mass)", f"{_CHEMICALS[0]} (% that died)", f"{_CHEMICALS[1]} (% that died)"],
+    stim = table("Percent of rats that died within two weeks of a single dose (dose in mg per kg of body mass)",
+                 ["Dose (mg/kg)", _CHEMICALS[0], _CHEMICALS[1]],
                  [[doses[k], curve[k], other[k]] for k in range(6)])
     mg = lambda v: f"{v:g} mg/kg"
     if d == "easy":
@@ -299,8 +299,8 @@ def ed_age(rng, d):
     young = rng.sample([14, 18, 22, 27, 33, 38, 44], 4)
     old = [max(3, round(30 - y * 0.6 + rng.choice([-2, 0, 2]))) for y in young]
     work = [100 - y - o for y, o in zip(young, old)]
-    stim = table("Share of each country's population by age group",
-                 ["Country", "Under 15 (%)", "15 to 64 (%)", "65 and over (%)"],
+    stim = table("Percent of each country's population in each age group",
+                 ["Country", "Under 15", "15 to 64", "65 and over"],
                  [[c, y, w, o] for c, y, w, o in zip(_COUNTRIES, young, work, old)])
     if d == "easy":
         best = max(range(4), key=lambda i: young[i])

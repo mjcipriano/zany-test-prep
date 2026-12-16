@@ -95,7 +95,7 @@ class ConceptTableTests(unittest.TestCase):
             self.assertEqual(set(table), set(covered[prefix]), prefix)
             real = set(covered[prefix].values())
             for term, options in table.items():
-                self.assertEqual(len(set(options)), 2, term)
+                self.assertIn(len(set(options)), (2, 3), term)   # a third where wrong_more supplies one
                 for option in options:
                     self.assertNotIn(option, real, f"{prefix}: {term}")
 

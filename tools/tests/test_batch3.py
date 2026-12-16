@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from content_gen import (concept_gen, csp_code, csp_extra, csp_gen, econ_graphs, env_data, env_gen, euro_gen,  # noqa: E402
                          exam_plans, lit_gen, macro_gen,
-                         micro_gen, wrong_concepts, wrong_euro)
+                         micro_gen, wrong_concepts, wrong_euro, wrong_more)
 from content_gen.ap_exams import COURSES  # noqa: E402
 from content_gen.lit_reading import KEYS, SETS  # noqa: E402
 from content_gen.lit_texts import TEXTS  # noqa: E402
@@ -109,7 +109,7 @@ class ConceptWrongAnswerTests(unittest.TestCase):
             self.assertEqual(set(table), set(covered[prefix]), prefix)
             real = {d.lower().rstrip(".") for d in covered[prefix].values()}
             for term, options in table.items():
-                self.assertEqual(len(set(options)), 2, term)
+                self.assertEqual(len(set(options)), 3, term)   # two, and a third from wrong_more
                 for option in options:
                     self.assertNotIn(option.lower().rstrip("."), real, f"{prefix}: {term} copies a real definition")
 
@@ -123,6 +123,57 @@ class ConceptWrongAnswerTests(unittest.TestCase):
             shortest = sum(len(covered[prefix][t]) < min(map(len, w)) for t, w in table.items()) / len(table)
             self.assertLess(longest, 0.33, prefix)
             self.assertLess(shortest, 0.33, prefix)
+
+
+class NearMissTests(unittest.TestCase):
+    """Questions answered by a situation show three situations written for
+    that term, so nothing is borrowed from another question."""
+
+    def rows(self, prefix):
+        return [r for skill, rows in concept_gen.ROWS.items() if skill.split("_")[0] == prefix for r in rows]
+
+    def test_every_term_has_three_near_misses_of_its_own(self):
+        for prefix in NEW_PREFIXES:
+            rows, near = self.rows(prefix), wrong_more.NEAR[prefix]
+            self.assertEqual(set(near), {r[0] for r in rows}, prefix)
+            real = {s for r in rows for s in r[2:4]}
+            used = collections.Counter(s for scenes in near.values() for s in scenes)
+            for r in rows:
+                scenes = near[r[0]]
+                self.assertEqual(len(set(scenes)), 3, r[0])
+                for s in scenes:
+                    self.assertNotIn(s, real, f"{prefix}: a near miss for {r[0]} is another term's example")
+                    self.assertEqual(used[s], 1, f"{prefix}: near miss used for two terms: {s}")
+                    self.assertIsNone(re.search(rf"\b{re.escape(r[0].lower())}\b", s.lower()),
+                                      f"{prefix}: {r[0]} is named in its own near miss")
+
+    def test_the_right_situation_is_not_usually_the_longest_or_shortest(self):
+        for prefix in NEW_PREFIXES:
+            near, pairs = wrong_more.NEAR[prefix], [(r[0], s) for r in self.rows(prefix) for s in r[2:4]]
+            longest = sum(len(s) > max(map(len, near[t])) for t, s in pairs) / len(pairs)
+            shortest = sum(len(s) < min(map(len, near[t])) for t, s in pairs) / len(pairs)
+            self.assertLess(longest, 0.33, prefix)
+            self.assertLess(shortest, 0.33, prefix)
+
+    def test_no_wrong_statement_is_the_right_answer_to_another_question(self):
+        """In the generated courses: for questions answered by a definition or
+        a situation, no wrong option is the right answer anywhere else."""
+        for exam in ("apes", "apmacro", "apmicro", "apcsp", "aplit"):
+            bundle = [q for q in _bundle(exam) if q.get("question_type") == "multiple_choice"]
+            right = collections.defaultdict(set)
+            for q in bundle:
+                right[next(c["text"] for c in q["choices"] if c["id"] == q["correct_choice"])].add(q["prompt"])
+            checked = 0
+            for q in bundle:
+                family = next((t[7:] for t in q["tags"] if t.startswith("family:")), "")
+                if not family.endswith(("_meaning", "_principle", "_example")):
+                    continue
+                for c in q["choices"]:
+                    if c["id"] != q["correct_choice"]:
+                        checked += 1
+                        self.assertFalse(right.get(c["text"], set()) - {q["prompt"]},
+                                         f"{exam} {q['question_id']}: “{c['text'][:60]}” is another question's answer")
+            self.assertGreater(checked, 300, exam)
 
 
 class CodeQuestionTests(unittest.TestCase):
@@ -237,13 +288,15 @@ class TwoAnswerAndReadingTests(unittest.TestCase):
                 for _ in range(40):
                     body = fn(rng, d)
                     self.assertIn(csp_extra.SELECT_TWO, body["tags"])
-                    lines = body["prompt"].split("\n")[1:]
+                    self.assertNotIn("\n", body["prompt"])
+                    lines = body["stimulus"]["text"].split("\n")
                     self.assertEqual(len(lines), 4)
                     true = []
                     for line in lines:
                         numeral, rest = line.split(". ", 1)
                         term, shown = rest.split(": ", 1)
                         row = rows[term]
+                        self.assertNotIn("?.", shown)
                         if shown.rstrip(".") in {row[1].rstrip("."), row[2].rstrip("."), row[3].rstrip(".")}:
                             true.append(numeral)
                     right = next(c["text"] for c in body["choices"] if c["id"] == body["correct_choice"])

@@ -10,39 +10,40 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "two_answers",
-    "prompt": "Each line pairs a term with a definition. Which two definitions are correct?\nI. Linear search: a method that checks each item of a collection in order until the target is found.\nII. Heuristic: an approach that is guaranteed to find the best possible solution, however long the search takes.\nIII. Undecidable problem: a problem for which no single method can give a correct yes-or-no answer in every case.\nIV. Binary search: a search of base-2 numbers.",
+    "subskill": "search",
+    "prompt": "A linear search looks through the list [84, 81, 15, 85, 36, 71, 74] from left to right for the value 81. How many elements does it examine before it stops?",
     "choices": [
       {
         "id": "A",
-        "text": "I and II",
-        "rationale": "At least one of those two pairings is wrong."
+        "text": "3",
+        "rationale": "The search stops at the match."
       },
       {
         "id": "B",
-        "text": "II and IV",
-        "rationale": "At least one of those two pairings is wrong."
+        "text": "7",
+        "rationale": "The search stops when it finds the value."
       },
       {
         "id": "C",
-        "text": "I and III",
+        "text": "2",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "I and IV",
-        "rationale": "At least one of those two pairings is wrong."
+        "text": "6",
+        "rationale": "The search starts from the left end."
       }
     ],
     "correct_choice": "C",
-    "explanation": "I and III are correct. II: heuristic means an approach that finds a good-enough solution when finding the best one would take too long. IV: binary search means a method that finds a target in sorted data by repeatedly halving the part still to be searched.",
-    "estimated_time_seconds": 100,
+    "explanation": "81 is element number 2 from the left, so 2 elements are examined.",
+    "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
-      "select-two",
-      "family:cs_algori_two"
+      "code",
+      "linear_search",
+      "family:cp_search"
     ],
-    "answer_verification": "I and III"
+    "answer_verification": "2"
   },
   {
     "question_id": "apcsp-csp-csp-algorithms-easy-b0002",
@@ -56,11 +57,11 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "two_answers",
-    "prompt": "Each line pairs a term with a definition. Which two definitions are correct?\nI. Random number generator: a procedure that returns the same value each time it is called.\nII. Linear search: a method that checks each item of a collection in order until the target is found.\nIII. Binary search: a method that finds a target in sorted data by repeatedly halving the part still to be searched.\nIV. Algorithm: a problem that no method can solve.",
+    "prompt": "Each line pairs a term with a definition. Which two definitions are correct?",
     "choices": [
       {
         "id": "A",
-        "text": "II and IV",
+        "text": "I and II",
         "rationale": "At least one of those two pairings is wrong."
       },
       {
@@ -70,7 +71,7 @@
       },
       {
         "id": "C",
-        "text": "I and IV",
+        "text": "II and IV",
         "rationale": "At least one of those two pairings is wrong."
       },
       {
@@ -80,13 +81,18 @@
       }
     ],
     "correct_choice": "B",
-    "explanation": "II and III are correct. I: random number generator means a procedure that produces unpredictable values within a range. IV: algorithm means a finite set of instructions that accomplishes a specific task.",
+    "explanation": "II and III are correct. I: optimization problem means a problem of finding the best solution among many possible ones. IV: undecidable problem means a problem for which no single method can give a correct yes-or-no answer in every case.",
     "estimated_time_seconds": 100,
     "tags": [
       "computer_science",
       "select-two",
       "family:cs_algori_two"
     ],
+    "stimulus": {
+      "type": "passage",
+      "text": "I. Optimization problem: a problem that no method can solve for every input.\nII. Heuristic: an approach that finds a good-enough solution when finding the best one would take too long.\nIII. Algorithm: a finite set of instructions that accomplishes a specific task.\nIV. Undecidable problem: a problem with two answers.",
+      "title": "Pairings"
+    },
     "answer_verification": "II and III"
   },
   {
@@ -100,40 +106,44 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "Which statement best defines “reasonable time”?",
+    "subskill": "two_answers",
+    "prompt": "Each line pairs a term with a definition. Which two definitions are correct?",
     "choices": [
       {
         "id": "A",
-        "text": "A running time that grows exponentially or faster with the input size",
-        "rationale": "That defines a different concept."
-      },
-      {
-        "id": "B",
-        "text": "A running time that doubles, or worse, each time one more item is added to the input",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "C",
-        "text": "A running time that grows as a polynomial of the input size, such as n or n squared",
+        "text": "I and IV",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "II and IV",
+        "rationale": "At least one of those two pairings is wrong."
+      },
+      {
+        "id": "C",
+        "text": "II and III",
+        "rationale": "At least one of those two pairings is wrong."
+      },
+      {
         "id": "D",
-        "text": "A running time of less than one second",
-        "rationale": "That changes a key part of the definition."
+        "text": "III and IV",
+        "rationale": "At least one of those two pairings is wrong."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Reasonable time: a running time that grows as a polynomial of the input size, such as n or n squared.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "I and IV are correct. II: random number generator means a procedure that produces unpredictable values within a range. III: decision problem means a problem with a yes-or-no answer.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "cs_algori",
       "computer_science",
-      "meaning",
-      "family:cs_algori_meaning"
+      "select-two",
+      "family:cs_algori_two"
     ],
-    "answer_verification": "A running time that grows as a polynomial of the input size, such as n or n squared"
+    "stimulus": {
+      "type": "passage",
+      "text": "I. Optimization problem: a problem of finding the best solution among many possible ones.\nII. Random number generator: a procedure that returns the same value each time it is called.\nIII. Decision problem: a problem for which every method runs too slowly.\nIV. Efficiency: a measure of how much time or memory a method needs as its input grows.",
+      "title": "Pairings"
+    },
+    "answer_verification": "I and IV"
   },
   {
     "question_id": "apcsp-csp-csp-algorithms-easy-b0004",
@@ -146,40 +156,40 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "Which statement best defines “binary search”?",
+    "subskill": "applications",
+    "prompt": "Doubling the input makes a program take four times as long, which is still practical for large inputs. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "A method that checks each item of a collection in order from the first to the last until the target turns up",
-        "rationale": "That changes a key part of the definition."
+        "text": "Decision problem",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "B",
-        "text": "A search of base-2 numbers",
-        "rationale": "That changes a key part of the definition."
+        "text": "Algorithm",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "C",
-        "text": "A method that checks each item of a collection in order until the target is found",
-        "rationale": "That defines a different concept."
+        "text": "Reasonable time",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "A method that finds a target in sorted data by repeatedly halving the part still to be searched",
-        "rationale": "Correct."
+        "text": "Undecidable problem",
+        "rationale": "The situation does not show that."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Binary search: a method that finds a target in sorted data by repeatedly halving the part still to be searched.",
+    "correct_choice": "C",
+    "explanation": "The situation shows reasonable time: a running time that grows as a polynomial of the input size, such as n or n squared.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_algori",
       "computer_science",
-      "meaning",
-      "family:cs_algori_meaning"
+      "application",
+      "family:cs_algori_apply"
     ],
-    "answer_verification": "A method that finds a target in sorted data by repeatedly halving the part still to be searched"
+    "answer_verification": "Reasonable time"
   },
   {
     "question_id": "apcsp-csp-csp-algorithms-easy-b0005",
@@ -192,32 +202,216 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "search",
-    "prompt": "A linear search looks through the list [66, 26, 74, 10, 48, 20] from left to right for the value 26. How many elements does it examine before it stops?",
+    "subskill": "applications",
+    "prompt": "A numbered set of steps finds the largest of a group of numbers. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "The search stops at the match."
+        "text": "Undecidable problem",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "The search stops when it finds the value."
+        "text": "Algorithm",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "2",
+        "text": "Unreasonable time",
+        "rationale": "The situation does not show that."
+      },
+      {
+        "id": "D",
+        "text": "Heuristic",
+        "rationale": "The situation does not show that."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The situation shows algorithm: a finite set of instructions that accomplishes a specific task.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_algori",
+      "computer_science",
+      "application",
+      "family:cs_algori_apply"
+    ],
+    "answer_verification": "Algorithm"
+  },
+  {
+    "question_id": "apcsp-csp-csp-algorithms-easy-b0006",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_algorithms",
+    "lesson_id": "apcsp-csp-csp-algorithms-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "definitions",
+    "prompt": "Which statement best defines “heuristic”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "An approach that finds a good-enough solution when finding the best one would take too long",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "A proof that a problem cannot be solved",
+        "rationale": "That changes a key part of the definition."
+      },
+      {
+        "id": "C",
+        "text": "An approach that tries every possibility",
+        "rationale": "That changes a key part of the definition."
+      },
+      {
+        "id": "D",
+        "text": "An approach that is guaranteed to find the best possible solution, however long the search takes",
+        "rationale": "That changes a key part of the definition."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Heuristic: an approach that finds a good-enough solution when finding the best one would take too long.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_algori",
+      "computer_science",
+      "meaning",
+      "family:cs_algori_meaning"
+    ],
+    "answer_verification": "An approach that finds a good-enough solution when finding the best one would take too long"
+  },
+  {
+    "question_id": "apcsp-csp-csp-algorithms-easy-b0007",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_algorithms",
+    "lesson_id": "apcsp-csp-csp-algorithms-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "applications",
+    "prompt": "No program can tell, for every possible program and input, whether that program will eventually stop. Which of the following does this best illustrate?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Undecidable problem",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Random number generator",
+        "rationale": "The situation does not show that."
+      },
+      {
+        "id": "C",
+        "text": "Simulation",
+        "rationale": "The situation does not show that."
+      },
+      {
+        "id": "D",
+        "text": "Binary search",
+        "rationale": "The situation does not show that."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The situation shows undecidable problem: a problem for which no single method can give a correct yes-or-no answer in every case.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_algori",
+      "computer_science",
+      "application",
+      "family:cs_algori_apply"
+    ],
+    "answer_verification": "Undecidable problem"
+  },
+  {
+    "question_id": "apcsp-csp-csp-algorithms-easy-b0008",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_algorithms",
+    "lesson_id": "apcsp-csp-csp-algorithms-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "applications",
+    "prompt": "Adding one more city doubles the time a route planner needs. Which of the following does this best illustrate?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Simulation",
+        "rationale": "The situation does not show that."
+      },
+      {
+        "id": "B",
+        "text": "Binary search",
+        "rationale": "The situation does not show that."
+      },
+      {
+        "id": "C",
+        "text": "Unreasonable time",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "The element that matches is also examined."
+        "text": "Heuristic",
+        "rationale": "The situation does not show that."
       }
     ],
     "correct_choice": "C",
-    "explanation": "26 is element number 2 from the left, so 2 elements are examined.",
+    "explanation": "The situation shows unreasonable time: a running time that grows exponentially or faster with the input size.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_algori",
+      "computer_science",
+      "application",
+      "family:cs_algori_apply"
+    ],
+    "answer_verification": "Unreasonable time"
+  },
+  {
+    "question_id": "apcsp-csp-csp-algorithms-easy-b0009",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_algorithms",
+    "lesson_id": "apcsp-csp-csp-algorithms-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "search",
+    "prompt": "A linear search looks through the list [40, 88, 45, 68, 47, 58, 41] from left to right for the value 68. How many elements does it examine before it stops?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "The element that matches is also examined."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "Follow the program one line at a time: this is off by two."
+      },
+      {
+        "id": "D",
+        "text": "7",
+        "rationale": "The search stops when it finds the value."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "68 is element number 4 from the left, so 4 elements are examined.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -225,10 +419,10 @@
       "linear_search",
       "family:cp_search"
     ],
-    "answer_verification": "2"
+    "answer_verification": "4"
   },
   {
-    "question_id": "apcsp-csp-csp-algorithms-easy-b0006",
+    "question_id": "apcsp-csp-csp-algorithms-easy-b0010",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
     "domain": "computer_science",
@@ -243,13 +437,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "Random number generator",
+        "text": "Decision problem",
         "rationale": "The situation does not show that."
       },
       {
         "id": "B",
-        "text": "Efficiency",
-        "rationale": "Correct."
+        "text": "Algorithm",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "C",
@@ -258,11 +452,11 @@
       },
       {
         "id": "D",
-        "text": "Simulation",
-        "rationale": "The situation does not show that."
+        "text": "Efficiency",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "D",
     "explanation": "The situation shows efficiency: a measure of how much time or memory a method needs as its input grows.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -272,190 +466,6 @@
       "family:cs_algori_apply"
     ],
     "answer_verification": "Efficiency"
-  },
-  {
-    "question_id": "apcsp-csp-csp-algorithms-easy-b0007",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_algorithms",
-    "lesson_id": "apcsp-csp-csp-algorithms-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "To find a name, a program looks at the first entry, then the second, and so on. Which of the following does this best illustrate?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Linear search",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Simulation",
-        "rationale": "The situation does not show that."
-      },
-      {
-        "id": "C",
-        "text": "Optimization problem",
-        "rationale": "The situation does not show that."
-      },
-      {
-        "id": "D",
-        "text": "Unreasonable time",
-        "rationale": "The situation does not show that."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The situation shows linear search: a method that checks each item of a collection in order until the target is found.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_algori",
-      "computer_science",
-      "application",
-      "family:cs_algori_apply"
-    ],
-    "answer_verification": "Linear search"
-  },
-  {
-    "question_id": "apcsp-csp-csp-algorithms-easy-b0008",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_algorithms",
-    "lesson_id": "apcsp-csp-csp-algorithms-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "search",
-    "prompt": "A linear search looks through the list [76, 12, 27, 53, 32, 66] from left to right for the value 32. How many elements does it examine before it stops?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "The element that matches is also examined."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "The search stops when it finds the value."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "Follow the program one line at a time: this is off by two."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "32 is element number 5 from the left, so 5 elements are examined.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "linear_search",
-      "family:cp_search"
-    ],
-    "answer_verification": "5"
-  },
-  {
-    "question_id": "apcsp-csp-csp-algorithms-easy-b0009",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_algorithms",
-    "lesson_id": "apcsp-csp-csp-algorithms-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "Which statement best defines “linear search”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "A method that finds a target in sorted data by repeatedly halving the part still to be searched",
-        "rationale": "That defines a different concept."
-      },
-      {
-        "id": "B",
-        "text": "A method that checks each item of a collection in order until the target is found",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "A method that sorts a collection by repeatedly swapping neighboring items that are out of order",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "D",
-        "text": "A method that sorts data",
-        "rationale": "That changes a key part of the definition."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Linear search: a method that checks each item of a collection in order until the target is found.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_algori",
-      "computer_science",
-      "meaning",
-      "family:cs_algori_meaning"
-    ],
-    "answer_verification": "A method that checks each item of a collection in order until the target is found"
-  },
-  {
-    "question_id": "apcsp-csp-csp-algorithms-easy-b0010",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_algorithms",
-    "lesson_id": "apcsp-csp-csp-algorithms-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "search",
-    "prompt": "A linear search looks through the list [98, 78, 83, 43, 47, 89, 64, 42] from left to right for the value 83. How many elements does it examine before it stops?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8",
-        "rationale": "The search stops when it finds the value."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "The search stops at the match."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "The element that matches is also examined."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "83 is element number 3 from the left, so 3 elements are examined.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "linear_search",
-      "family:cp_search"
-    ],
-    "answer_verification": "3"
   },
   {
     "question_id": "apcsp-csp-csp-algorithms-easy-b0011",
@@ -469,31 +479,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "A planner looks for the shortest route that visits twenty cities. Which of the following does this best illustrate?",
+    "prompt": "RANDOM(1, 6) is used to act as a die. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "Reasonable time",
+        "text": "Unreasonable time",
         "rationale": "The situation does not show that."
       },
       {
         "id": "B",
         "text": "Optimization problem",
-        "rationale": "Correct."
+        "rationale": "The situation does not show that."
       },
       {
         "id": "C",
-        "text": "Efficiency",
-        "rationale": "The situation does not show that."
+        "text": "Random number generator",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Linear search",
+        "text": "Decision problem",
         "rationale": "The situation does not show that."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The situation shows optimization problem: a problem of finding the best solution among many possible ones.",
+    "correct_choice": "C",
+    "explanation": "The situation shows random number generator: a procedure that produces unpredictable values within a range.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_algori",
@@ -501,7 +511,7 @@
       "application",
       "family:cs_algori_apply"
     ],
-    "answer_verification": "Optimization problem"
+    "answer_verification": "Random number generator"
   },
   {
     "question_id": "apcsp-csp-csp-algorithms-easy-b0012",
@@ -514,39 +524,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "Which statement best defines “optimization problem”?",
+    "subskill": "search",
+    "prompt": "A linear search looks through the list [25, 76, 44, 92, 83, 37, 68] from left to right for the value 44. How many elements does it examine before it stops?",
     "choices": [
       {
         "id": "A",
-        "text": "A problem that no method can solve for every input",
-        "rationale": "That changes a key part of the definition."
+        "text": "3",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "A problem for which no single method can give a correct yes-or-no answer in every case",
-        "rationale": "That defines a different concept."
+        "text": "1",
+        "rationale": "Follow the program one line at a time: this is off by two."
       },
       {
         "id": "C",
-        "text": "A problem of rewriting a working program so that it uses less memory and time",
-        "rationale": "That changes a key part of the definition."
+        "text": "2",
+        "rationale": "The element that matches is also examined."
       },
       {
         "id": "D",
-        "text": "A problem of finding the best solution among many possible ones",
-        "rationale": "Correct."
+        "text": "7",
+        "rationale": "The search stops when it finds the value."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Optimization problem: a problem of finding the best solution among many possible ones.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "44 is element number 3 from the left, so 3 elements are examined.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "cs_algori",
       "computer_science",
-      "meaning",
-      "family:cs_algori_meaning"
+      "code",
+      "linear_search",
+      "family:cp_search"
     ],
-    "answer_verification": "A problem of finding the best solution among many possible ones"
+    "answer_verification": "3"
   }
 ]

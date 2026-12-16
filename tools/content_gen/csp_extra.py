@@ -15,6 +15,7 @@ from .ap_core import Degenerate, by_rank, code, passage, retrying, text
 from .csp_code import RUN, TAGS, ask, block, listing
 from .teaching_ap import card
 from .wrong_concepts import WRONG
+from .wrong_more import NEAR
 
 # --------------------------------------------------------------------------- Boolean expressions
 
@@ -130,7 +131,7 @@ _DIRS = [(-1, 0), (0, 1), (1, 0), (0, -1)]          # up, right, down, left
 _ARROW = "▲▶▼◀"
 _FACING = ["up", "right", "down", "left"]
 _REL = {"forward": 0, "right": 1, "backward": 2, "left": 3}
-_LEGEND = ("The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from "
+_LEGEND = ("The triangle is the robot and points the way it faces. Filled squares are blocked. Rows are numbered from "
            "the top and columns from the left. ")
 
 
@@ -379,15 +380,15 @@ def cp_robot_fix(rng, d):
     _, blegs, bturns = rng.choice(broken)
     fixes = changes(blegs, bturns)
     right = [desc for desc, l, t in fixes if l == legs and t == turns]
-    wrong = [(desc, "Trace the program with that change: the robot does not end on the gray square.")
+    wrong = [(desc, "Trace the program with that change: the robot does not end on the shaded square.")
              for desc, l, t in fixes if not reaches(l, t)]
     if len(right) != 1 or sum(reaches(l, t) for _, l, t in fixes) != 1 or len(wrong) < 3:
         raise Degenerate("fix is not unique")
     rng.shuffle(wrong)
-    return text(rng, _LEGEND + "The gray square is marked ░. The program is meant to leave the robot on the gray square, but "
+    return text(rng, _LEGEND + "The shaded square is the goal. The program is meant to leave the robot on the shaded square, but "
                      "it does not. Which single change makes it work?", right[0], wrong[:3], sub="robot", est=100,
                 tags=TAGS + ["robot", "debugging"], stim=_robot_stim(*scene, _path_prog(blegs, bturns), goal),
-                why=f"The gray square is in row {goal[0] + 1}, column {goal[1] + 1}. To reach it the robot must go "
+                why=f"The shaded square is in row {goal[0] + 1}, column {goal[1] + 1}. To reach it the robot must go "
                     f"{_describe(legs, turns)}.")
 
 
@@ -407,6 +408,7 @@ def two_of(skill, prefix, overlap=""):
         rows = concept_gen.ROWS[skill]
         apart = concept_gen.parse_overlap(overlap, rows)
         table = WRONG[skill.split("_")[0]]
+        near = NEAR.get(skill.split("_")[0], {})
         four = rng.sample(rows, 4)
         truth = [True, True, False, False]
         rng.shuffle(truth)
@@ -420,12 +422,16 @@ def two_of(skill, prefix, overlap=""):
                     notes.append(f"{_ROMAN[i]}: {term} means {row[1]}.")
             elif true:
                 shown = rng.choice(row[2:4])
+            elif term in near:
+                shown = rng.choice(near[term])
+                notes.append(f"{_ROMAN[i]}: that situation is close, but {term} means {row[1]}.")
             else:
                 others = [r for r in rows if r[0] != term and frozenset((r[0], term)) not in apart and r[4] != row[4]]
                 other = rng.choice(others or [r for r in rows if r[0] != term and frozenset((r[0], term)) not in apart])
                 shown = rng.choice(other[2:4])
                 notes.append(f"{_ROMAN[i]}: that situation shows {other[0]}.")
-            lines.append(f"{_ROMAN[i]}. {concept_gen.cap(term)}: {shown.rstrip('.')}.")
+            shown = shown if shown[-1] in "?!" else shown.rstrip(".") + "."   # a question keeps its own mark
+            lines.append(f"{_ROMAN[i]}. {concept_gen.cap(term)}: {shown}")
         ask_for = {"easy": "Each line pairs a term with a definition. Which two definitions are correct?",
                    "medium": "Each line pairs a term with a situation. In which two does the situation illustrate the term?",
                    "hard": "Each line pairs a term with a definition or a situation. Which two pairings are correct?"}[d]
@@ -433,9 +439,10 @@ def two_of(skill, prefix, overlap=""):
         right = tuple(i for i, t in enumerate(truth) if t)
         wrong = [p for p in _PAIRS if p != right]
         rng.shuffle(wrong)
-        return text(rng, ask_for + "\n" + "\n".join(lines), name(right),
+        return text(rng, ask_for, name(right),
                     [(name(p), "At least one of those two pairings is wrong.") for p in wrong[:3]],
                     sub="two_answers", est=100, tags=["computer_science", SELECT_TWO],
+                    stim=passage("\n".join(lines), "Pairings"),
                     why=f"{name(right)} are correct. " + " ".join(notes))
     cs_two.__name__ = f"{prefix}_two"
     cs_two.__doc__ = f"Two correct pairings out of four ({skill})"

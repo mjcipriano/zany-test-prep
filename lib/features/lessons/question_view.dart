@@ -320,9 +320,10 @@ class _StimulusView extends StatelessWidget {
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
+            SideScroll(
               child: DataTable(
+                columnSpacing: 22,
+                horizontalMargin: 8,
                 columns: [
                   for (final h in t.headers)
                     DataColumn(
@@ -358,6 +359,41 @@ class _StimulusView extends StatelessWidget {
   }
 }
 
+/// Content that may be wider than the screen (a table, a program). It scrolls
+/// sideways, and a bar under it shows when there is more to see: without the
+/// bar a cut-off line looks complete.
+class SideScroll extends StatefulWidget {
+  const SideScroll({super.key, required this.child});
+  final Widget child;
+
+  @override
+  State<SideScroll> createState() => _SideScrollState();
+}
+
+class _SideScrollState extends State<SideScroll> {
+  final _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scrollbar(
+      controller: _controller,
+      thumbVisibility: true,
+      child: SingleChildScrollView(
+        controller: _controller,
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.only(bottom: 10),
+        child: widget.child,
+      ),
+    );
+  }
+}
+
 /// A program listing in a fixed-width font. Lines never wrap, so indentation
 /// keeps its meaning; a long line scrolls sideways.
 class CodeCard extends StatelessWidget {
@@ -382,8 +418,7 @@ class CodeCard extends StatelessWidget {
             ),
           ),
           Gap.s,
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
+          SideScroll(
             child: Text(
               code,
               softWrap: false,

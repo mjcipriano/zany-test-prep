@@ -1,0 +1,50 @@
+"""A third wrong definition and three near-miss situations for each concept.
+
+With these, a question answered by a definition shows three wrong definitions
+written for that term, and a question answered by a situation shows three
+situations written to look like the term and miss it. No wrong option is then
+the right answer to another question.
+
+One line per term:  term :: third wrong definition :: near miss | near miss | near miss
+
+A near miss is a short scene that a student who half-knows the term would
+pick: it shares the setting or the surface of the idea and lacks the feature
+that defines it. It must not be a fair example of the term.
+
+The text lives in wrong_more_<course>.py; importing this module adds the third
+definitions to ``wrong_concepts.WRONG`` and fills ``NEAR``.
+"""
+from __future__ import annotations
+
+import importlib
+
+from .wrong_concepts import WRONG
+
+NEAR: dict[str, dict[str, tuple[str, ...]]] = {}
+COURSES = ("env", "mac", "mic", "csp", "lit")
+
+
+def read(key: str, block: str) -> None:
+    table, near = WRONG[key], NEAR.setdefault(key, {})
+    for raw in block.strip().splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [p.strip() for p in line.split("::")]
+        assert len(parts) == 3, line
+        term, third, scenes = parts
+        scenes = tuple(s.strip() for s in scenes.split("|"))
+        assert term in table and term not in near, f"{key}: unknown or repeated term: {term}"
+        assert len(table[term]) == 2, f"{key}: {term} already has a third wrong definition"
+        assert third and len(scenes) == 3 and all(scenes) and len(set(scenes)) == 3, line
+        assert all(s[-1] in ".?!”" for s in scenes), f"{key}: a scene needs its full stop: {line}"
+        table[term] = list(table[term]) + [third.rstrip(".")]
+        near[term] = scenes
+
+
+for _key in COURSES:
+    try:
+        _mod = importlib.import_module(f"{__package__}.wrong_more_{_key}")
+    except ModuleNotFoundError:
+        continue
+    read(_key, _mod.TEXT)

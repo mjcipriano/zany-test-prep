@@ -15,6 +15,7 @@ from __future__ import annotations
 from .ap_core import text
 from .teaching_ap import card
 from .wrong_concepts import WRONG
+from .wrong_more import NEAR
 
 CARDS = {}      # skill id -> teaching card, filled by topic()
 ROWS = {}       # skill id -> parsed concept rows
@@ -49,9 +50,10 @@ def parse_overlap(text, rows):
     return pairs
 
 
-def families(rows, prefix, tags, overlap=frozenset(), wrong=None):
+def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
     """Per-difficulty families for one concept table. ``wrong`` maps a term
-    to the wrong definitions written for it (see wrong_concepts).
+    to the wrong definitions written for it (see wrong_concepts) and ``near``
+    to the near-miss situations written for it (see wrong_more).
 
     * easy    recall: name the term, choose its meaning, and recognise it in a
               situation when the other options are unrelated concepts
@@ -89,6 +91,11 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None):
         authored = list((wrong or {}).get(row[0], ()))
         if not authored:
             return [(cap(w), "That describes a different concept.") for w in borrowed]
+        if len(authored) >= 3:
+            # three written for this term: nothing is taken from another term
+            out = [(cap(a), "That changes a key part of the definition.") for a in authored[:3]]
+            rng.shuffle(out)
+            return out
         close = others(rng, row, 1, "close")
         fit = []
         if len(row[1]) > max(len(a) for a in authored) and rng.random() < 0.25:
@@ -121,6 +128,12 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None):
     def example(rng, d):
         r = rng.choice(rows)
         f, mode = (2, "mixed") if d == "medium" else (3, "close")
+        written = (near or {}).get(r[0])
+        if written:
+            # three situations written to resemble this term and miss it
+            return text(rng, f"Which of the following best illustrates “{r[0]}”?", r[f],
+                        [(w, f"That situation is close, but it lacks what defines {r[0]}.") for w in written],
+                        sub="applications", tags=tags + ["example"], why=f"{cap(r[0])}: {r[1]}.")
         wrong = others(rng, r, 5 - f, mode)[:2] + others(rng, r, f, mode)
         seen, picks = {r[f]}, []
         for w in wrong:
@@ -182,5 +195,5 @@ def topic(skill, title, intro, block, *, prefix, tags, extra=(), overlap=""):
     TITLES[skill] = title
     ROWS[skill] = rows
     by_tier = families(rows, prefix, [prefix] + list(tags), parse_overlap(overlap, rows),
-                       wrong=WRONG.get(skill.split("_")[0], {}))
+                       wrong=WRONG.get(skill.split("_")[0], {}), near=NEAR.get(skill.split("_")[0], {}))
     return skill, {d: fns + list(extra) for d, fns in by_tier.items()}

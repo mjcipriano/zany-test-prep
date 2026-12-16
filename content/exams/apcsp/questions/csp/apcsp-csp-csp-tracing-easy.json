@@ -15,27 +15,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "54",
-        "rationale": "Correct."
+        "text": "7",
+        "rationale": "That is the first value of b; the third line replaces it."
       },
       {
         "id": "B",
-        "text": "9",
-        "rationale": "That is the first value of a; the third line replaces it."
+        "text": "24",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "That is the other variable."
+        "text": "26",
+        "rationale": "Follow the program one line at a time: this is off by two."
       },
       {
         "id": "D",
-        "text": "15",
-        "rationale": "Check the operator in the third line."
+        "text": "25",
+        "rationale": "Follow the program one line at a time: this is off by one."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "After the first two lines a is 9 and b is 6. Then a becomes 9 × 6 = 54.",
+    "correct_choice": "B",
+    "explanation": "After the first two lines a is 10 and b is 7. Then b becomes 7 × 2 + 10 = 24.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -46,9 +46,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "a ← 9\nb ← 6\na ← a * b\nDISPLAY(a)"
+      "text": "a ← 10\nb ← 7\nb ← b * 2 + a\nDISPLAY(b)"
     },
-    "answer_verification": "54"
+    "answer_verification": "24"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-easy-q02",
@@ -66,27 +66,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "51",
+        "text": "11",
         "rationale": "Follow the program one line at a time: this is off by one."
       },
       {
         "id": "B",
-        "text": "42",
-        "rationale": "Check the condition: 45 > 50 is false."
+        "text": "20",
+        "rationale": "Check the condition: 15 > 10 is true."
       },
       {
         "id": "C",
-        "text": "45",
-        "rationale": "One of the two branches changes x."
+        "text": "10",
+        "rationale": "Follow the program one line at a time: this is off by two."
       },
       {
         "id": "D",
-        "text": "50",
+        "text": "12",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "45 > 50 is false, so the ELSE block runs and x becomes 50.",
+    "explanation": "15 > 10 is true, so the IF block runs and x becomes 12.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -97,9 +97,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "x ← 45\nIF (x > 50)\n{\n   x ← x − 3\n}\nELSE\n{\n   x ← x + 5\n}\nDISPLAY(x)"
+      "text": "x ← 15\nIF (x > 10)\n{\n   x ← x − 3\n}\nELSE\n{\n   x ← x + 5\n}\nDISPLAY(x)"
     },
-    "answer_verification": "50"
+    "answer_verification": "12"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-easy-q03",
@@ -117,27 +117,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "The block runs 3 times, not 2."
-      },
-      {
-        "id": "B",
-        "text": "6",
+        "text": "5",
         "rationale": "The addition happens once for each repetition."
       },
       {
-        "id": "C",
-        "text": "12",
+        "id": "B",
+        "text": "18",
         "rationale": "Start from the first value of total and add once per repetition."
       },
       {
+        "id": "C",
+        "text": "17",
+        "rationale": "The block runs 6 times, not 5."
+      },
+      {
         "id": "D",
-        "text": "14",
+        "text": "20",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "total starts at 2 and gains 4 on each of 3 repetitions: 2 + 3 × 4 = 14.",
+    "explanation": "total starts at 2 and gains 3 on each of 6 repetitions: 2 + 6 × 3 = 20.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -148,9 +148,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "total ← 2\nREPEAT 3 TIMES\n{\n   total ← total + 4\n}\nDISPLAY(total)"
+      "text": "total ← 2\nREPEAT 6 TIMES\n{\n   total ← total + 3\n}\nDISPLAY(total)"
     },
-    "answer_verification": "14"
+    "answer_verification": "20"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-easy-q04",
@@ -168,12 +168,12 @@
     "choices": [
       {
         "id": "A",
-        "text": "false true",
+        "text": "true false",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "true false",
+        "text": "false true",
         "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
       },
       {
@@ -188,7 +188,7 @@
       }
     ],
     "correct_choice": "A",
-    "explanation": "z < y is false, so p is false. z < x is false, and NOT reverses it, so q is true.",
+    "explanation": "y < z is true, so p is true. z < x is true, and NOT reverses it, so q is false.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -199,9 +199,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "x ← 2\ny ← 11\nz ← 11\np ← (z < y)\nq ← NOT (z < x)\nDISPLAY(p)\nDISPLAY(q)"
+      "text": "x ← 12\ny ← 5\nz ← 7\np ← (y < z)\nq ← NOT (z < x)\nDISPLAY(p)\nDISPLAY(q)"
     },
-    "answer_verification": "false true"
+    "answer_verification": "true false"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-easy-q05",
@@ -219,27 +219,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "58",
-        "rationale": "Follow the program one line at a time: this is off by two."
+        "text": "10",
+        "rationale": "That is the other variable."
       },
       {
         "id": "B",
-        "text": "57",
-        "rationale": "Follow the program one line at a time: this is off by one."
+        "text": "7",
+        "rationale": "That is the first value of b; the third line replaces it."
       },
       {
         "id": "C",
-        "text": "56",
+        "text": "3",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "8",
-        "rationale": "That is the first value of a; the third line replaces it."
+        "text": "17",
+        "rationale": "Check the operator in the third line."
       }
     ],
     "correct_choice": "C",
-    "explanation": "After the first two lines a is 8 and b is 7. Then a becomes 8 × 7 = 56.",
+    "explanation": "After the first two lines a is 10 and b is 7. Then b becomes 10 − 7 = 3.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -250,9 +250,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "a ← 8\nb ← 7\na ← a * b\nDISPLAY(a)"
+      "text": "a ← 10\nb ← 7\nb ← a − b\nDISPLAY(b)"
     },
-    "answer_verification": "56"
+    "answer_verification": "3"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-easy-q06",
@@ -270,27 +270,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "17",
+        "text": "64",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "23",
-        "rationale": "Check the condition: 20 ≥ 20 is true."
+        "text": "65",
+        "rationale": "Follow the program one line at a time: this is off by one."
       },
       {
         "id": "C",
-        "text": "15",
-        "rationale": "Follow the program one line at a time: this is off by two."
+        "text": "54",
+        "rationale": "Check the condition: 58 < 50 is false."
       },
       {
         "id": "D",
-        "text": "16",
-        "rationale": "Follow the program one line at a time: this is off by one."
+        "text": "58",
+        "rationale": "One of the two branches changes x."
       }
     ],
     "correct_choice": "A",
-    "explanation": "20 ≥ 20 is true, so the IF block runs and x becomes 17.",
+    "explanation": "58 < 50 is false, so the ELSE block runs and x becomes 64.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -301,9 +301,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "x ← 20\nIF (x ≥ 20)\n{\n   x ← x − 3\n}\nELSE\n{\n   x ← x + 3\n}\nDISPLAY(x)"
+      "text": "x ← 58\nIF (x < 50)\n{\n   x ← x − 4\n}\nELSE\n{\n   x ← x + 6\n}\nDISPLAY(x)"
     },
-    "answer_verification": "17"
+    "answer_verification": "64"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-easy-q07",
@@ -321,27 +321,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "20",
-        "rationale": "The block runs 4 times, not 5."
+        "text": "15",
+        "rationale": "The block runs 4 times, not 3."
       },
       {
         "id": "B",
-        "text": "16",
+        "text": "20",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "17",
-        "rationale": "Follow the program one line at a time: this is off by one."
+        "text": "25",
+        "rationale": "The block runs 4 times, not 5."
       },
       {
         "id": "D",
-        "text": "18",
-        "rationale": "Follow the program one line at a time: this is off by two."
+        "text": "5",
+        "rationale": "The addition happens once for each repetition."
       }
     ],
     "correct_choice": "B",
-    "explanation": "total starts at 0 and gains 4 on each of 4 repetitions: 0 + 4 × 4 = 16.",
+    "explanation": "total starts at 0 and gains 5 on each of 4 repetitions: 0 + 4 × 5 = 20.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -352,9 +352,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "total ← 0\nREPEAT 4 TIMES\n{\n   total ← total + 4\n}\nDISPLAY(total)"
+      "text": "total ← 0\nREPEAT 4 TIMES\n{\n   total ← total + 5\n}\nDISPLAY(total)"
     },
-    "answer_verification": "16"
+    "answer_verification": "20"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-easy-q08",
@@ -372,8 +372,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "false false",
-        "rationale": "Correct."
+        "text": "true false",
+        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
       },
       {
         "id": "B",
@@ -382,17 +382,17 @@
       },
       {
         "id": "C",
-        "text": "true false",
+        "text": "false false",
         "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
       },
       {
         "id": "D",
         "text": "false true",
-        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "y < z is false, so p is false. z ≤ y is true, and NOT reverses it, so q is false.",
+    "correct_choice": "D",
+    "explanation": "x ≥ y is false, so p is false. z > y is false, and NOT reverses it, so q is true.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -403,9 +403,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "x ← 5\ny ← 8\nz ← 8\np ← (y < z)\nq ← NOT (z ≤ y)\nDISPLAY(p)\nDISPLAY(q)"
+      "text": "x ← 3\ny ← 19\nz ← 9\np ← (x ≥ y)\nq ← NOT (z > y)\nDISPLAY(p)\nDISPLAY(q)"
     },
-    "answer_verification": "false false"
+    "answer_verification": "false true"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-easy-q09",
@@ -423,27 +423,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "17",
-        "rationale": "Correct."
+        "text": "7",
+        "rationale": "That is the other variable."
       },
       {
         "id": "B",
-        "text": "18",
-        "rationale": "Follow the program one line at a time: this is off by one."
+        "text": "17",
+        "rationale": "Check the operator in the third line."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "That is the first value of b; the third line replaces it."
+        "text": "10",
+        "rationale": "That is the first value of a; the third line replaces it."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "That is the other variable."
+        "text": "70",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "After the first two lines a is 9 and b is 4. Then b becomes 4 × 2 + 9 = 17.",
+    "correct_choice": "D",
+    "explanation": "After the first two lines a is 10 and b is 7. Then a becomes 10 × 7 = 70.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -454,9 +454,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "a ← 9\nb ← 4\nb ← b * 2 + a\nDISPLAY(b)"
+      "text": "a ← 10\nb ← 7\na ← a * b\nDISPLAY(a)"
     },
-    "answer_verification": "17"
+    "answer_verification": "70"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-easy-q10",
@@ -474,27 +474,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "22",
-        "rationale": "Follow the program one line at a time: this is off by two."
+        "text": "60",
+        "rationale": "Check the condition: 58 > 50 is true."
       },
       {
         "id": "B",
-        "text": "30",
-        "rationale": "Check the condition: 28 ≥ 20 is true."
+        "text": "53",
+        "rationale": "Follow the program one line at a time: this is off by one."
       },
       {
         "id": "C",
-        "text": "24",
+        "text": "54",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "23",
-        "rationale": "Follow the program one line at a time: this is off by one."
+        "text": "58",
+        "rationale": "One of the two branches changes x."
       }
     ],
     "correct_choice": "C",
-    "explanation": "28 ≥ 20 is true, so the IF block runs and x becomes 24.",
+    "explanation": "58 > 50 is true, so the IF block runs and x becomes 54.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -505,9 +505,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "x ← 28\nIF (x ≥ 20)\n{\n   x ← x − 4\n}\nELSE\n{\n   x ← x + 2\n}\nDISPLAY(x)"
+      "text": "x ← 58\nIF (x > 50)\n{\n   x ← x − 4\n}\nELSE\n{\n   x ← x + 2\n}\nDISPLAY(x)"
     },
-    "answer_verification": "24"
+    "answer_verification": "54"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-easy-q11",
@@ -525,27 +525,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "The block runs 3 times, not 2."
-      },
-      {
-        "id": "B",
-        "text": "15",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "5",
+        "text": "16",
         "rationale": "The addition happens once for each repetition."
       },
       {
+        "id": "B",
+        "text": "46",
+        "rationale": "The block runs 5 times, not 6."
+      },
+      {
+        "id": "C",
+        "text": "40",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "20",
-        "rationale": "The block runs 3 times, not 4."
+        "text": "34",
+        "rationale": "The block runs 5 times, not 4."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "total starts at 0 and gains 5 on each of 3 repetitions: 0 + 3 × 5 = 15.",
+    "correct_choice": "C",
+    "explanation": "total starts at 10 and gains 6 on each of 5 repetitions: 10 + 5 × 6 = 40.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -556,9 +556,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "total ← 0\nREPEAT 3 TIMES\n{\n   total ← total + 5\n}\nDISPLAY(total)"
+      "text": "total ← 10\nREPEAT 5 TIMES\n{\n   total ← total + 6\n}\nDISPLAY(total)"
     },
-    "answer_verification": "15"
+    "answer_verification": "40"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-easy-q12",
@@ -576,27 +576,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "false true",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "false false",
+        "text": "true false",
         "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "true true",
         "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
       },
       {
-        "id": "D",
-        "text": "true false",
+        "id": "C",
+        "text": "false false",
         "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+      },
+      {
+        "id": "D",
+        "text": "false true",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "z ≤ x is false, so p is false. y ≥ z is false, and NOT reverses it, so q is true.",
+    "correct_choice": "D",
+    "explanation": "x ≥ y is false, so p is false. y ≥ z is false, and NOT reverses it, so q is true.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -607,7 +607,7 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "x ← 10\ny ← 9\nz ← 11\np ← (z ≤ x)\nq ← NOT (y ≥ z)\nDISPLAY(p)\nDISPLAY(q)"
+      "text": "x ← 4\ny ← 10\nz ← 11\np ← (x ≥ y)\nq ← NOT (y ≥ z)\nDISPLAY(p)\nDISPLAY(q)"
     },
     "answer_verification": "false true"
   }

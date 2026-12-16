@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "robot",
-    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. Where is the robot, and which way does it face, after the program runs?",
+    "prompt": "The triangle is the robot and points the way it faces. Filled squares are blocked. Rows are numbered from the top and columns from the left. Where is the robot, and which way does it face, after the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "Row 4, column 5, facing right",
+        "text": "Row 4, column 4, facing down",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "Row 2, column 4, facing right",
-        "rationale": "MOVE_FORWARD takes the robot one square in the direction it faces."
+        "text": "Row 1, column 4, facing up",
+        "rationale": "ROTATE_LEFT turns the robot counterclockwise and ROTATE_RIGHT clockwise."
       },
       {
         "id": "C",
-        "text": "Row 4, column 5, facing down",
-        "rationale": "Each ROTATE changes the way the robot faces."
+        "text": "Row 2, column 4, facing down",
+        "rationale": "Run every line, including the last."
       },
       {
         "id": "D",
-        "text": "Row 4, column 4, facing down",
-        "rationale": "Run every line, including the last."
+        "text": "Row 4, column 4, facing right",
+        "rationale": "Each ROTATE changes the way the robot faces."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Starting in row 2, column 4, facing down, the robot makes 3 forward moves and ends in row 4, column 5, facing right.",
+    "explanation": "Starting in row 2, column 3, facing right, the robot makes 3 forward moves and ends in row 4, column 4, facing down.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -46,9 +46,9 @@
     "stimulus": {
       "type": "code",
       "title": "Grid and program",
-      "text": "· · · · ·\n■ · · ▼ ·\n· · · · ■\n· · ■ · ·\n\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}\nIF (CAN_MOVE(left))\n{\n   ROTATE_LEFT()\n   MOVE_FORWARD()\n}\nELSE\n{\n   ROTATE_RIGHT()\n   MOVE_FORWARD()\n}"
+      "text": "· · · · ·\n· · ▶ · ■\n· · · · ·\n· ■ · · ■\n\nREPEAT 2 TIMES\n{\n   IF (CAN_MOVE(forward))\n   {\n      MOVE_FORWARD()\n   }\n   ELSE\n   {\n      ROTATE_RIGHT()\n   }\n}\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}"
     },
-    "answer_verification": "Row 4, column 5, facing right"
+    "answer_verification": "Row 4, column 4, facing down"
   },
   {
     "question_id": "apcsp-csp-csp-robot-hard-q02",
@@ -62,12 +62,12 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "robot",
-    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. How many times does the robot move forward one square while the program runs?",
+    "prompt": "The triangle is the robot and points the way it faces. Filled squares are blocked. Rows are numbered from the top and columns from the left. How many times does the robot move forward one square while the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "6",
+        "rationale": "Count every forward move, not the distance between the first and last squares."
       },
       {
         "id": "B",
@@ -77,16 +77,16 @@
       {
         "id": "C",
         "text": "5",
-        "rationale": "Count every forward move, not the distance between the first and last squares."
+        "rationale": "Count the moves, not the squares the robot stands on."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Follow the program one line at a time: this is off by two."
+        "text": "4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Following the program from row 4, column 4, the robot makes 3 forward moves and stops in row 4, column 1.",
+    "correct_choice": "D",
+    "explanation": "Following the program from row 1, column 4, the robot makes 4 forward moves and stops in row 4, column 5.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -97,9 +97,9 @@
     "stimulus": {
       "type": "code",
       "title": "Grid and program",
-      "text": "· · · · ■\n· ■ ■ · ·\n· · · · ·\n· · · ◀ ·\n\nREPEAT 2 TIMES\n{\n   IF (CAN_MOVE(forward))\n   {\n      MOVE_FORWARD()\n   }\n   ELSE\n   {\n      ROTATE_RIGHT()\n   }\n}\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}"
+      "text": "· · · ◀ ■\n■ · · · ·\n· · · · ·\n■ · · · ·\n\nIF (CAN_MOVE(right))\n{\n   ROTATE_RIGHT()\n}\nELSE\n{\n   ROTATE_LEFT()\n}\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}\nROTATE_LEFT()\nMOVE_FORWARD()"
     },
-    "answer_verification": "3"
+    "answer_verification": "4"
   },
   {
     "question_id": "apcsp-csp-csp-robot-hard-q03",
@@ -113,31 +113,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "robot",
-    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. The gray square is marked ░. The program is meant to leave the robot on the gray square, but it does not. Which single change makes it work?",
+    "prompt": "The triangle is the robot and points the way it faces. Filled squares are blocked. Rows are numbered from the top and columns from the left. The shaded square is the goal. The program is meant to leave the robot on the shaded square, but it does not. Which single change makes it work?",
     "choices": [
       {
         "id": "A",
-        "text": "Replace the second ROTATE_RIGHT() with ROTATE_LEFT()",
-        "rationale": "Trace the program with that change: the robot does not end on the gray square."
-      },
-      {
-        "id": "B",
-        "text": "Change the second loop to REPEAT 2 TIMES",
+        "text": "Replace the first ROTATE_LEFT() with ROTATE_RIGHT()",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Change the first loop to REPEAT 3 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the shaded square."
+      },
+      {
         "id": "C",
-        "text": "Replace the first ROTATE_RIGHT() with ROTATE_LEFT()",
-        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+        "text": "Change the first loop to REPEAT 1 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the shaded square."
       },
       {
         "id": "D",
-        "text": "Change the first loop to REPEAT 2 TIMES",
-        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+        "text": "Replace the second ROTATE_RIGHT() with ROTATE_LEFT()",
+        "rationale": "Trace the program with that change: the robot does not end on the shaded square."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The gray square is in row 4, column 5. To reach it the robot must go 3 squares forward, turn right, 2 squares forward, turn right, 3 squares forward.",
+    "correct_choice": "A",
+    "explanation": "The shaded square is in row 5, column 3. To reach it the robot must go 2 squares forward, turn right, 3 squares forward, turn right, 2 squares forward.",
     "estimated_time_seconds": 100,
     "tags": [
       "computer_science",
@@ -149,9 +149,9 @@
     "stimulus": {
       "type": "code",
       "title": "Grid and program",
-      "text": "· · · · ·\n· · · · ·\n· · · · ·\n· · ▲ · ░\n· · · · ·\n\nREPEAT 3 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nREPEAT 1 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nREPEAT 3 TIMES\n{\n   MOVE_FORWARD()\n}"
+      "text": "· · · · ·\n· · ▶ · ·\n· · · · ·\n· · · · ·\n· · ░ · ·\n\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_LEFT()\nREPEAT 3 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n}"
     },
-    "answer_verification": "Change the second loop to REPEAT 2 TIMES"
+    "answer_verification": "Replace the first ROTATE_LEFT() with ROTATE_RIGHT()"
   },
   {
     "question_id": "apcsp-csp-csp-robot-hard-q04",
@@ -165,31 +165,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "robot",
-    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. Where is the robot, and which way does it face, after the program runs?",
+    "prompt": "The triangle is the robot and points the way it faces. Filled squares are blocked. Rows are numbered from the top and columns from the left. Where is the robot, and which way does it face, after the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "Row 1, column 4, facing up",
-        "rationale": "Run every line, including the last."
+        "text": "Row 4, column 4, facing left",
+        "rationale": "ROTATE_LEFT turns the robot counterclockwise and ROTATE_RIGHT clockwise."
       },
       {
         "id": "B",
-        "text": "Row 1, column 3, facing up",
+        "text": "Row 4, column 5, facing down",
         "rationale": "Each ROTATE changes the way the robot faces."
       },
       {
         "id": "C",
         "text": "Row 1, column 5, facing right",
-        "rationale": "ROTATE_LEFT turns the robot counterclockwise and ROTATE_RIGHT clockwise."
+        "rationale": "MOVE_FORWARD takes the robot one square in the direction it faces."
       },
       {
         "id": "D",
-        "text": "Row 1, column 3, facing left",
+        "text": "Row 4, column 5, facing right",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Starting in row 2, column 4, facing up, the robot makes 2 forward moves and ends in row 1, column 3, facing left.",
+    "explanation": "Starting in row 1, column 5, facing down, the robot makes 3 forward moves and ends in row 4, column 5, facing right.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -200,9 +200,9 @@
     "stimulus": {
       "type": "code",
       "title": "Grid and program",
-      "text": "· · · · ·\n· · · ▲ ■\n■ · · · ·\n· · ■ · ·\n\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}\nIF (CAN_MOVE(left))\n{\n   ROTATE_LEFT()\n   MOVE_FORWARD()\n}\nELSE\n{\n   ROTATE_RIGHT()\n   MOVE_FORWARD()\n}"
+      "text": "■ · · · ▼\n■ · · · ·\n· · · · ·\n· · ■ · ·\n\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}\nROTATE_LEFT()\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}"
     },
-    "answer_verification": "Row 1, column 3, facing left"
+    "answer_verification": "Row 4, column 5, facing right"
   },
   {
     "question_id": "apcsp-csp-csp-robot-hard-q05",
@@ -216,17 +216,17 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "robot",
-    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. How many times does the robot move forward one square while the program runs?",
+    "prompt": "The triangle is the robot and points the way it faces. Filled squares are blocked. Rows are numbered from the top and columns from the left. How many times does the robot move forward one square while the program runs?",
     "choices": [
       {
         "id": "A",
         "text": "3",
-        "rationale": "Follow the program one line at a time: this is off by one."
+        "rationale": "A MOVE_FORWARD inside a loop runs once for each pass of the loop."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "A ROTATE turns the robot in place; it does not move it forward."
+        "text": "6",
+        "rationale": "Count every forward move, not the distance between the first and last squares."
       },
       {
         "id": "C",
@@ -236,11 +236,11 @@
       {
         "id": "D",
         "text": "2",
-        "rationale": "A MOVE_FORWARD inside a loop runs once for each pass of the loop."
+        "rationale": "Follow the program one line at a time: this is off by two."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Following the program from row 4, column 1, the robot makes 4 forward moves and stops in row 1, column 2.",
+    "explanation": "Following the program from row 4, column 4, the robot makes 4 forward moves and stops in row 1, column 5.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -251,7 +251,7 @@
     "stimulus": {
       "type": "code",
       "title": "Grid and program",
-      "text": "· · · · ■\n· · · · ·\n· · · · ·\n◀ · · ■ ■\n\nIF (CAN_MOVE(right))\n{\n   ROTATE_RIGHT()\n}\nELSE\n{\n   ROTATE_LEFT()\n}\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nMOVE_FORWARD()"
+      "text": "■ · ■ · ·\n· · · · ·\n· · · · ·\n· · ■ ▲ ·\n\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}\nIF (CAN_MOVE(left))\n{\n   ROTATE_LEFT()\n   MOVE_FORWARD()\n}\nELSE\n{\n   ROTATE_RIGHT()\n   MOVE_FORWARD()\n}"
     },
     "answer_verification": "4"
   },
@@ -267,7 +267,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "robot",
-    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. The gray square is marked ░. The program is meant to leave the robot on the gray square, but it does not. Which single change makes it work?",
+    "prompt": "The triangle is the robot and points the way it faces. Filled squares are blocked. Rows are numbered from the top and columns from the left. The shaded square is the goal. The program is meant to leave the robot on the shaded square, but it does not. Which single change makes it work?",
     "choices": [
       {
         "id": "A",
@@ -276,22 +276,22 @@
       },
       {
         "id": "B",
-        "text": "Change the first loop to REPEAT 1 TIMES",
-        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+        "text": "Change the third loop to REPEAT 4 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the shaded square."
       },
       {
         "id": "C",
-        "text": "Change the third loop to REPEAT 1 TIMES",
-        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+        "text": "Change the third loop to REPEAT 2 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the shaded square."
       },
       {
         "id": "D",
-        "text": "Change the first loop to REPEAT 3 TIMES",
-        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+        "text": "Replace the first ROTATE_LEFT() with ROTATE_RIGHT()",
+        "rationale": "Trace the program with that change: the robot does not end on the shaded square."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The gray square is in row 3, column 4. To reach it the robot must go 2 squares forward, turn left, 3 squares forward, turn left, 2 squares forward.",
+    "explanation": "The shaded square is in row 3, column 5. To reach it the robot must go 3 squares forward, turn left, 2 squares forward, turn left, 3 squares forward.",
     "estimated_time_seconds": 100,
     "tags": [
       "computer_science",
@@ -303,7 +303,7 @@
     "stimulus": {
       "type": "code",
       "title": "Grid and program",
-      "text": "· · · · ·\n· · · · ·\n▼ · · ░ ·\n· · · · ·\n· · · · ·\n\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_LEFT()\nREPEAT 3 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n}"
+      "text": "· · · · ◀\n· · · · ·\n· · · · ░\n· · · · ·\n· · · · ·\n\nREPEAT 3 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_LEFT()\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nREPEAT 3 TIMES\n{\n   MOVE_FORWARD()\n}"
     },
     "answer_verification": "Replace the second ROTATE_RIGHT() with ROTATE_LEFT()"
   },
@@ -319,31 +319,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "robot",
-    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. Where is the robot, and which way does it face, after the program runs?",
+    "prompt": "The triangle is the robot and points the way it faces. Filled squares are blocked. Rows are numbered from the top and columns from the left. Where is the robot, and which way does it face, after the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "Row 4, column 2, facing down",
+        "text": "Row 4, column 4, facing left",
         "rationale": "Run every line, including the last."
       },
       {
         "id": "B",
-        "text": "Row 4, column 1, facing left",
+        "text": "Row 1, column 3, facing left",
         "rationale": "ROTATE_LEFT turns the robot counterclockwise and ROTATE_RIGHT clockwise."
       },
       {
         "id": "C",
-        "text": "Row 4, column 3, facing down",
-        "rationale": "Each ROTATE changes the way the robot faces."
+        "text": "Row 4, column 3, facing left",
+        "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "Row 4, column 3, facing right",
-        "rationale": "Correct."
+        "rationale": "Each ROTATE changes the way the robot faces."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Starting in row 2, column 2, facing down, the robot makes 3 forward moves and ends in row 4, column 3, facing right.",
+    "correct_choice": "C",
+    "explanation": "Starting in row 3, column 4, facing right, the robot makes 2 forward moves and ends in row 4, column 3, facing left.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -354,9 +354,9 @@
     "stimulus": {
       "type": "code",
       "title": "Grid and program",
-      "text": "■ · ■ · ·\n· ▼ · · ·\n■ · · · ·\n· · · · ·\n\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}\nIF (CAN_MOVE(left))\n{\n   ROTATE_LEFT()\n   MOVE_FORWARD()\n}\nELSE\n{\n   ROTATE_RIGHT()\n   MOVE_FORWARD()\n}"
+      "text": "■ · · · ·\n■ · · · ·\n· · · ▶ ·\n■ · · · ·\n\nIF (CAN_MOVE(right))\n{\n   ROTATE_RIGHT()\n}\nELSE\n{\n   ROTATE_LEFT()\n}\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nMOVE_FORWARD()"
     },
-    "answer_verification": "Row 4, column 3, facing right"
+    "answer_verification": "Row 4, column 3, facing left"
   },
   {
     "question_id": "apcsp-csp-csp-robot-hard-q08",
@@ -370,31 +370,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "robot",
-    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. How many times does the robot move forward one square while the program runs?",
+    "prompt": "The triangle is the robot and points the way it faces. Filled squares are blocked. Rows are numbered from the top and columns from the left. How many times does the robot move forward one square while the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Count every forward move, not the distance between the first and last squares."
-      },
-      {
-        "id": "B",
         "text": "2",
         "rationale": "A MOVE_FORWARD inside a loop runs once for each pass of the loop."
       },
       {
+        "id": "B",
+        "text": "6",
+        "rationale": "Count every forward move, not the distance between the first and last squares."
+      },
+      {
         "id": "C",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "5",
+        "rationale": "Count the moves, not the squares the robot stands on."
       },
       {
         "id": "D",
         "text": "4",
-        "rationale": "Count the moves, not the squares the robot stands on."
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Following the program from row 3, column 4, the robot makes 3 forward moves and stops in row 4, column 2.",
+    "correct_choice": "D",
+    "explanation": "Following the program from row 2, column 1, the robot makes 4 forward moves and stops in row 2, column 5.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -405,9 +405,9 @@
     "stimulus": {
       "type": "code",
       "title": "Grid and program",
-      "text": "· ■ · · ·\n■ · · · ·\n■ · · ◀ ·\n· · · · ·\n\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}\nROTATE_LEFT()\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}"
+      "text": "· · · · ·\n◀ · · · ·\n■ · ■ · ·\n■ · · · ·\n\nREPEAT 2 TIMES\n{\n   IF (CAN_MOVE(forward))\n   {\n      MOVE_FORWARD()\n   }\n   ELSE\n   {\n      ROTATE_LEFT()\n   }\n}\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}"
     },
-    "answer_verification": "3"
+    "answer_verification": "4"
   },
   {
     "question_id": "apcsp-csp-csp-robot-hard-q09",
@@ -421,31 +421,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "robot",
-    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. The gray square is marked ░. The program is meant to leave the robot on the gray square, but it does not. Which single change makes it work?",
+    "prompt": "The triangle is the robot and points the way it faces. Filled squares are blocked. Rows are numbered from the top and columns from the left. The shaded square is the goal. The program is meant to leave the robot on the shaded square, but it does not. Which single change makes it work?",
     "choices": [
       {
         "id": "A",
-        "text": "Replace the second ROTATE_RIGHT() with ROTATE_LEFT()",
-        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+        "text": "Change the second loop to REPEAT 3 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the shaded square."
       },
       {
         "id": "B",
-        "text": "Change the first loop to REPEAT 3 TIMES",
-        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+        "text": "Change the first loop to REPEAT 1 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the shaded square."
       },
       {
         "id": "C",
-        "text": "Change the third loop to REPEAT 4 TIMES",
-        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+        "text": "Change the third loop to REPEAT 3 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the shaded square."
       },
       {
         "id": "D",
-        "text": "Change the second loop to REPEAT 2 TIMES",
+        "text": "Replace the first ROTATE_RIGHT() with ROTATE_LEFT()",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The gray square is in row 1, column 3. To reach it the robot must go 2 squares forward, turn right, 2 squares forward, turn right, 3 squares forward.",
+    "explanation": "The shaded square is in row 4, column 3. To reach it the robot must go 2 squares forward, turn left, 2 squares forward, turn left, 2 squares forward.",
     "estimated_time_seconds": 100,
     "tags": [
       "computer_science",
@@ -457,9 +457,9 @@
     "stimulus": {
       "type": "code",
       "title": "Grid and program",
-      "text": "· · ░ · ·\n· · · · ▼\n· · · · ·\n· · · · ·\n· · · · ·\n\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nREPEAT 1 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nREPEAT 3 TIMES\n{\n   MOVE_FORWARD()\n}"
+      "text": "· · · · ·\n· · ◀ · ·\n· · · · ·\n· · ░ · ·\n· · · · ·\n\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_LEFT()\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n}"
     },
-    "answer_verification": "Change the second loop to REPEAT 2 TIMES"
+    "answer_verification": "Replace the first ROTATE_RIGHT() with ROTATE_LEFT()"
   },
   {
     "question_id": "apcsp-csp-csp-robot-hard-q10",
@@ -473,31 +473,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "robot",
-    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. Where is the robot, and which way does it face, after the program runs?",
+    "prompt": "The triangle is the robot and points the way it faces. Filled squares are blocked. Rows are numbered from the top and columns from the left. Where is the robot, and which way does it face, after the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "Row 2, column 1, facing up",
-        "rationale": "Run every line, including the last."
-      },
-      {
-        "id": "B",
-        "text": "Row 1, column 1, facing up",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Row 1, column 1, facing left",
+        "text": "Row 1, column 1, facing down",
         "rationale": "Each ROTATE changes the way the robot faces."
       },
       {
-        "id": "D",
-        "text": "Row 4, column 1, facing down",
+        "id": "B",
+        "text": "Row 1, column 5, facing right",
         "rationale": "ROTATE_LEFT turns the robot counterclockwise and ROTATE_RIGHT clockwise."
+      },
+      {
+        "id": "C",
+        "text": "Row 1, column 3, facing left",
+        "rationale": "Run every line, including the last."
+      },
+      {
+        "id": "D",
+        "text": "Row 1, column 1, facing left",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Starting in row 2, column 5, facing left, the robot makes 5 forward moves and ends in row 1, column 1, facing up.",
+    "correct_choice": "D",
+    "explanation": "Starting in row 1, column 4, facing down, the robot makes 3 forward moves and ends in row 1, column 1, facing left.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -508,9 +508,9 @@
     "stimulus": {
       "type": "code",
       "title": "Grid and program",
-      "text": "· · · ■ ■\n· · · · ◀\n· · · · ·\n· ■ · · ·\n\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}"
+      "text": "· · · ▼ ·\n· · ■ ■ ■\n· · · · ·\n· · · · ·\n\nREPEAT 2 TIMES\n{\n   IF (CAN_MOVE(forward))\n   {\n      MOVE_FORWARD()\n   }\n   ELSE\n   {\n      ROTATE_RIGHT()\n   }\n}\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}"
     },
-    "answer_verification": "Row 1, column 1, facing up"
+    "answer_verification": "Row 1, column 1, facing left"
   },
   {
     "question_id": "apcsp-csp-csp-robot-hard-q11",
@@ -524,17 +524,17 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "robot",
-    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. How many times does the robot move forward one square while the program runs?",
+    "prompt": "The triangle is the robot and points the way it faces. Filled squares are blocked. Rows are numbered from the top and columns from the left. How many times does the robot move forward one square while the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Count every forward move, not the distance between the first and last squares."
+        "text": "1",
+        "rationale": "Follow the program one line at a time: this is off by two."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "Count the moves, not the squares the robot stands on."
+        "text": "3",
+        "rationale": "Correct."
       },
       {
         "id": "C",
@@ -543,12 +543,12 @@
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "5",
+        "rationale": "Count every forward move, not the distance between the first and last squares."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Following the program from row 1, column 1, the robot makes 3 forward moves and stops in row 4, column 1.",
+    "correct_choice": "B",
+    "explanation": "Following the program from row 1, column 2, the robot makes 3 forward moves and stops in row 1, column 5.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -559,7 +559,7 @@
     "stimulus": {
       "type": "code",
       "title": "Grid and program",
-      "text": "▲ · · · ■\n· · · · ·\n· · · · ·\n· · ■ ■ ·\n\nREPEAT 2 TIMES\n{\n   IF (CAN_MOVE(forward))\n   {\n      MOVE_FORWARD()\n   }\n   ELSE\n   {\n      ROTATE_LEFT()\n   }\n}\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}"
+      "text": "· ▶ · · ·\n· · ■ · ■\n· · ■ · ·\n· · · · ·\n\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nREPEAT UNTIL (NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}"
     },
     "answer_verification": "3"
   },
@@ -575,12 +575,12 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "robot",
-    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. The gray square is marked ░. The program is meant to leave the robot on the gray square, but it does not. Which single change makes it work?",
+    "prompt": "The triangle is the robot and points the way it faces. Filled squares are blocked. Rows are numbered from the top and columns from the left. The shaded square is the goal. The program is meant to leave the robot on the shaded square, but it does not. Which single change makes it work?",
     "choices": [
       {
         "id": "A",
-        "text": "Change the second loop to REPEAT 4 TIMES",
-        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+        "text": "Change the second loop to REPEAT 3 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the shaded square."
       },
       {
         "id": "B",
@@ -589,17 +589,17 @@
       },
       {
         "id": "C",
-        "text": "Change the third loop to REPEAT 1 TIMES",
-        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+        "text": "Replace the first ROTATE_LEFT() with ROTATE_RIGHT()",
+        "rationale": "Trace the program with that change: the robot does not end on the shaded square."
       },
       {
         "id": "D",
-        "text": "Replace the first ROTATE_LEFT() with ROTATE_RIGHT()",
-        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+        "text": "Change the third loop to REPEAT 3 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the shaded square."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The gray square is in row 3, column 2. To reach it the robot must go 3 squares forward, turn left, 3 squares forward, turn left, 2 squares forward.",
+    "explanation": "The shaded square is in row 3, column 2. To reach it the robot must go 2 squares forward, turn left, 2 squares forward, turn left, 2 squares forward.",
     "estimated_time_seconds": 100,
     "tags": [
       "computer_science",
@@ -611,7 +611,7 @@
     "stimulus": {
       "type": "code",
       "title": "Grid and program",
-      "text": "· · · · ·\n· · · · ·\n· ░ · · ·\n· · · · ▲\n· · · · ·\n\nREPEAT 3 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_LEFT()\nREPEAT 3 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n}"
+      "text": "· · · · ·\n· · · · ·\n· ░ · · ·\n· · · · ·\n· ▶ · · ·\n\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_LEFT()\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n}"
     },
     "answer_verification": "Replace the second ROTATE_RIGHT() with ROTATE_LEFT()"
   }

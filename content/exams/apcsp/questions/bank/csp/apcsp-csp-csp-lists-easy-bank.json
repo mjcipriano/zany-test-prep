@@ -10,40 +10,45 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "The use of a procedure by its name and purpose, without needing to know how it works inside. Which term does this describe?",
+    "subskill": "lists",
+    "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "Traversal",
-        "rationale": "That term has a different meaning."
+        "text": "27",
+        "rationale": "Count from 1 at the left."
       },
       {
         "id": "B",
-        "text": "List",
-        "rationale": "That term has a different meaning."
-      },
-      {
-        "id": "C",
-        "text": "Procedural abstraction",
+        "text": "36",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "37",
+        "rationale": "Follow the program one line at a time: this is off by one."
+      },
+      {
         "id": "D",
-        "text": "Index",
-        "rationale": "That term has a different meaning."
+        "text": "5",
+        "rationale": "The first element has index 1, not 0."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Procedural abstraction: the use of a procedure by its name and purpose, without needing to know how it works inside.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Indexes start at 1, so nums[4] is element number 4 from the left: 36.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "cs_lists",
       "computer_science",
-      "definition",
-      "family:cs_lists_define"
+      "code",
+      "index",
+      "family:cp_list"
     ],
-    "answer_verification": "Procedural abstraction"
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "nums ← [22, 17, 27, 36, 5]\nDISPLAY(nums[4])"
+    },
+    "answer_verification": "36"
   },
   {
     "question_id": "apcsp-csp-csp-lists-easy-b0002",
@@ -56,45 +61,45 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "procedures",
+    "subskill": "lists",
     "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "78",
+        "text": "20",
         "rationale": "Follow the program one line at a time: this is off by one."
       },
       {
         "id": "B",
-        "text": "1426",
-        "rationale": "The two results are added."
+        "text": "21",
+        "rationale": "Count from 1 at the left."
       },
       {
         "id": "C",
-        "text": "77",
+        "text": "19",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "71",
-        "rationale": "The procedure is called twice, once with 8 and once with 5; add the two results."
+        "text": "13",
+        "rationale": "The first element has index 1, not 0."
       }
     ],
     "correct_choice": "C",
-    "explanation": "convert(8) returns 8 × 5 + 6 = 46; convert(5) returns 31. The sum is 77.",
+    "explanation": "Indexes start at 1, so nums[2] is element number 2 from the left: 19.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "procedure_call",
-      "family:cp_proc"
+      "index",
+      "family:cp_list"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE convert(n)\n{\n   RETURN(n * 5 + 6)\n}\nDISPLAY(convert(8) + convert(5))"
+      "text": "nums ← [21, 19, 13, 11, 30]\nDISPLAY(nums[2])"
     },
-    "answer_verification": "77"
+    "answer_verification": "19"
   },
   {
     "question_id": "apcsp-csp-csp-lists-easy-b0003",
@@ -107,45 +112,40 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "procedures",
-    "prompt": "What is displayed when the program runs?",
+    "subskill": "applications",
+    "prompt": "A programmer imports ready-made math functions instead of writing them. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Add the result of the second call."
+        "text": "Index",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "B",
-        "text": "18",
-        "rationale": "Each call also adds 6."
+        "text": "Library",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "24",
-        "rationale": "The procedure is called twice, once with 3 and once with 6; add the two results."
+        "text": "Element",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "D",
-        "text": "30",
-        "rationale": "Correct."
+        "text": "Insert",
+        "rationale": "The situation does not show that."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "adjust(3) returns 3 × 2 + 6 = 12; adjust(6) returns 18. The sum is 30.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "The situation shows library: a collection of procedures written by others that can be used in new programs.",
+    "estimated_time_seconds": 80,
     "tags": [
+      "cs_lists",
       "computer_science",
-      "code",
-      "procedure_call",
-      "family:cp_proc"
+      "application",
+      "family:cs_lists_apply"
     ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "PROCEDURE adjust(n)\n{\n   RETURN(n * 2 + 6)\n}\nDISPLAY(adjust(3) + adjust(6))"
-    },
-    "answer_verification": "30"
+    "answer_verification": "Library"
   },
   {
     "question_id": "apcsp-csp-csp-lists-easy-b0004",
@@ -163,27 +163,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "14",
-        "rationale": "Correct."
+        "text": "5",
+        "rationale": "The first element has index 1, not 0."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "Follow the program one line at a time: this is off by two."
+        "text": "4",
+        "rationale": "That is the index, not the element stored there."
       },
       {
         "id": "C",
-        "text": "13",
-        "rationale": "Follow the program one line at a time: this is off by one."
+        "text": "34",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "That is the index, not the element stored there."
+        "text": "27",
+        "rationale": "Count from 1 at the left."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Indexes start at 1, so nums[2] is element number 2 from the left: 14.",
+    "correct_choice": "C",
+    "explanation": "Indexes start at 1, so nums[4] is element number 4 from the left: 34.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -194,9 +194,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "nums ← [35, 14, 29, 12, 10]\nDISPLAY(nums[2])"
+      "text": "nums ← [24, 22, 27, 34, 5]\nDISPLAY(nums[4])"
     },
-    "answer_verification": "14"
+    "answer_verification": "34"
   },
   {
     "question_id": "apcsp-csp-csp-lists-easy-b0005",
@@ -209,40 +209,44 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "An ordered collection of values under one name. Which term does this describe?",
+    "subskill": "two_answers",
+    "prompt": "Each line pairs a term with a definition. Which two definitions are correct?",
     "choices": [
       {
         "id": "A",
-        "text": "Procedure",
-        "rationale": "That term has a different meaning."
+        "text": "I and IV",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "Return value",
-        "rationale": "That term has a different meaning."
+        "text": "II and IV",
+        "rationale": "At least one of those two pairings is wrong."
       },
       {
         "id": "C",
-        "text": "Procedural abstraction",
-        "rationale": "That term has a different meaning."
+        "text": "II and III",
+        "rationale": "At least one of those two pairings is wrong."
       },
       {
         "id": "D",
-        "text": "List",
-        "rationale": "Correct."
+        "text": "I and III",
+        "rationale": "At least one of those two pairings is wrong."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "List: an ordered collection of values under one name.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "I and IV are correct. II: element means an individual value in an ordered collection. III: parameter means a name in a procedure's definition that receives a value when the procedure is called.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "cs_lists",
       "computer_science",
-      "definition",
-      "family:cs_lists_define"
+      "select-two",
+      "family:cs_lists_two"
     ],
-    "answer_verification": "List"
+    "stimulus": {
+      "type": "passage",
+      "text": "I. Procedure: a named group of instructions that can be run whenever it is called.\nII. Element: the name under which a collection is stored.\nIII. Parameter: a value that the calling code supplies to a procedure at the moment the procedure is called.\nIV. Procedural abstraction: the use of a procedure by its name and purpose, without needing to know how it works inside.",
+      "title": "Pairings"
+    },
+    "answer_verification": "I and IV"
   },
   {
     "question_id": "apcsp-csp-csp-lists-easy-b0006",
@@ -256,38 +260,43 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "two_answers",
-    "prompt": "Each line pairs a term with a definition. Which two definitions are correct?\nI. Library: a collection of data files, such as images and sounds, that a program reads while it runs.\nII. Argument: a name in a procedure's definition that stands for a value to be supplied later.\nIII. Traversal: the process of visiting each value of an ordered collection in turn.\nIV. Procedure: a named group of instructions that can be run whenever it is called.",
+    "prompt": "Each line pairs a term with a definition. Which two definitions are correct?",
     "choices": [
       {
         "id": "A",
-        "text": "III and IV",
-        "rationale": "Correct."
+        "text": "I and III",
+        "rationale": "At least one of those two pairings is wrong."
       },
       {
         "id": "B",
-        "text": "I and IV",
+        "text": "II and IV",
         "rationale": "At least one of those two pairings is wrong."
       },
       {
         "id": "C",
         "text": "II and III",
-        "rationale": "At least one of those two pairings is wrong."
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "I and II",
+        "text": "III and IV",
         "rationale": "At least one of those two pairings is wrong."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "III and IV are correct. I: library means a collection of procedures written by others that can be used in new programs. II: argument means a value supplied to a procedure when it is called.",
+    "correct_choice": "C",
+    "explanation": "II and III are correct. I: append means the adding of a value to the end of an ordered collection. IV: index means a number that gives the position of a value in an ordered collection.",
     "estimated_time_seconds": 100,
     "tags": [
       "computer_science",
       "select-two",
       "family:cs_lists_two"
     ],
-    "answer_verification": "III and IV"
+    "stimulus": {
+      "type": "passage",
+      "text": "I. Append: the adding of a value at the start.\nII. Insert: the adding of a value at a chosen position in an ordered collection, shifting later values to the right.\nIII. Parameter: a name in a procedure's definition that receives a value when the procedure is called.\nIV. Index: the name under which a collection is stored.",
+      "title": "Pairings"
+    },
+    "answer_verification": "II and III"
   },
   {
     "question_id": "apcsp-csp-csp-lists-easy-b0007",
@@ -300,40 +309,44 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "The adding of a value at a chosen position in an ordered collection, shifting later values to the right. Which term does this describe?",
+    "subskill": "two_answers",
+    "prompt": "Each line pairs a term with a definition. Which two definitions are correct?",
     "choices": [
       {
         "id": "A",
-        "text": "Argument",
-        "rationale": "That term has a different meaning."
+        "text": "II and III",
+        "rationale": "At least one of those two pairings is wrong."
       },
       {
         "id": "B",
-        "text": "Insert",
+        "text": "I and II",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Procedure",
-        "rationale": "That term has a different meaning."
+        "text": "I and IV",
+        "rationale": "At least one of those two pairings is wrong."
       },
       {
         "id": "D",
-        "text": "Library",
-        "rationale": "That term has a different meaning."
+        "text": "I and III",
+        "rationale": "At least one of those two pairings is wrong."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Insert: the adding of a value at a chosen position in an ordered collection, shifting later values to the right.",
-    "estimated_time_seconds": 80,
+    "explanation": "I and II are correct. III: element means an individual value in an ordered collection. IV: parameter means a name in a procedure's definition that receives a value when the procedure is called.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "cs_lists",
       "computer_science",
-      "definition",
-      "family:cs_lists_define"
+      "select-two",
+      "family:cs_lists_two"
     ],
-    "answer_verification": "Insert"
+    "stimulus": {
+      "type": "passage",
+      "text": "I. Argument: a value supplied to a procedure when it is called.\nII. Procedure: a named group of instructions that can be run whenever it is called.\nIII. Element: the number that gives a value's position in an ordered collection.\nIV. Parameter: a name that can be used anywhere in a program.",
+      "title": "Pairings"
+    },
+    "answer_verification": "I and II"
   },
   {
     "question_id": "apcsp-csp-csp-lists-easy-b0008",
@@ -351,27 +364,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "74",
-        "rationale": "Use the element at index 4, counting from 1."
+        "text": "29",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "24",
-        "rationale": "The second line replaces that element with a sum."
-      },
-      {
-        "id": "C",
-        "text": "45",
+        "text": "46",
         "rationale": "The first element has index 1, not 0."
       },
       {
+        "id": "C",
+        "text": "26",
+        "rationale": "The second line replaces that element with a sum."
+      },
+      {
         "id": "D",
-        "text": "62",
-        "rationale": "Correct."
+        "text": "23",
+        "rationale": "Use the element at index 2, counting from 1."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "nums[1] is 38 and nums[4] is 24. Their sum, 62, is stored at index 4.",
+    "correct_choice": "A",
+    "explanation": "nums[1] is 3 and nums[2] is 26. Their sum, 29, is stored at index 2.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -382,9 +395,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "nums ← [38, 9, 22, 24, 36]\nnums[4] ← nums[1] + nums[4]\nDISPLAY(nums[4])"
+      "text": "nums ← [3, 26, 20, 10, 27]\nnums[2] ← nums[1] + nums[2]\nDISPLAY(nums[2])"
     },
-    "answer_verification": "62"
+    "answer_verification": "29"
   },
   {
     "question_id": "apcsp-csp-csp-lists-easy-b0009",
@@ -397,48 +410,89 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "lists",
-    "prompt": "What is displayed when the program runs?",
+    "subskill": "definitions",
+    "prompt": "The adding of a value to the end of an ordered collection. Which term does this describe?",
     "choices": [
       {
         "id": "A",
-        "text": "38",
-        "rationale": "Use the element at index 3, counting from 1."
+        "text": "Library",
+        "rationale": "That term has a different meaning."
       },
       {
         "id": "B",
-        "text": "21",
-        "rationale": "The second line replaces that element with a sum."
+        "text": "Return value",
+        "rationale": "That term has a different meaning."
       },
       {
         "id": "C",
-        "text": "48",
-        "rationale": "The first element has index 1, not 0."
+        "text": "Argument",
+        "rationale": "That term has a different meaning."
       },
       {
         "id": "D",
-        "text": "24",
+        "text": "Append",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "nums[1] is 3 and nums[3] is 21. Their sum, 24, is stored at index 3.",
-    "estimated_time_seconds": 90,
+    "explanation": "Append: the adding of a value to the end of an ordered collection.",
+    "estimated_time_seconds": 80,
     "tags": [
+      "cs_lists",
       "computer_science",
-      "code",
-      "index",
-      "family:cp_list"
+      "definition",
+      "family:cs_lists_define"
     ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "nums ← [3, 13, 21, 35, 34]\nnums[3] ← nums[1] + nums[3]\nDISPLAY(nums[3])"
-    },
-    "answer_verification": "24"
+    "answer_verification": "Append"
   },
   {
     "question_id": "apcsp-csp-csp-lists-easy-b0010",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "definitions",
+    "prompt": "The adding of a value at a chosen position in an ordered collection, shifting later values to the right. Which term does this describe?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Parameter",
+        "rationale": "That term has a different meaning."
+      },
+      {
+        "id": "B",
+        "text": "Argument",
+        "rationale": "That term has a different meaning."
+      },
+      {
+        "id": "C",
+        "text": "Insert",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Procedure",
+        "rationale": "That term has a different meaning."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Insert: the adding of a value at a chosen position in an ordered collection, shifting later values to the right.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_lists",
+      "computer_science",
+      "definition",
+      "family:cs_lists_define"
+    ],
+    "answer_verification": "Insert"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-easy-b0011",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
     "domain": "computer_science",
@@ -453,26 +507,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "Argument",
+        "text": "Return value",
         "rationale": "That term has a different meaning."
       },
       {
         "id": "B",
-        "text": "Traversal",
-        "rationale": "Correct."
+        "text": "Procedure",
+        "rationale": "That term has a different meaning."
       },
       {
         "id": "C",
-        "text": "Parameter",
+        "text": "Argument",
         "rationale": "That term has a different meaning."
       },
       {
         "id": "D",
-        "text": "Procedure",
-        "rationale": "That term has a different meaning."
+        "text": "Traversal",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "D",
     "explanation": "Traversal: the process of visiting each value of an ordered collection in turn.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -482,57 +536,6 @@
       "family:cs_lists_define"
     ],
     "answer_verification": "Traversal"
-  },
-  {
-    "question_id": "apcsp-csp-csp-lists-easy-b0011",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_lists",
-    "lesson_id": "apcsp-csp-csp-lists-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lists",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "18",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "21",
-        "rationale": "The first element has index 1, not 0."
-      },
-      {
-        "id": "C",
-        "text": "14",
-        "rationale": "Count from 1 at the left."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "That is the index, not the element stored there."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Indexes start at 1, so nums[4] is element number 4 from the left: 18.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "index",
-      "family:cp_list"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "nums ← [19, 31, 14, 18, 21]\nDISPLAY(nums[4])"
-    },
-    "answer_verification": "18"
   },
   {
     "question_id": "apcsp-csp-csp-lists-easy-b0012",
@@ -546,31 +549,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "definitions",
-    "prompt": "Which statement best defines “argument”?",
+    "prompt": "Which statement best defines “parameter”?",
     "choices": [
       {
         "id": "A",
-        "text": "A value supplied to a procedure when it is called",
-        "rationale": "Correct."
+        "text": "A name that can be used anywhere in a program",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "B",
-        "text": "A disagreement between two parts of a program",
+        "text": "The result that a procedure sends back",
         "rationale": "That changes a key part of the definition."
       },
       {
         "id": "C",
-        "text": "A name in a procedure's definition that stands for a value to be supplied later",
-        "rationale": "That changes a key part of the definition."
+        "text": "A name in a procedure's definition that receives a value when the procedure is called",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "A collection of procedures written by others that can be used in new programs",
-        "rationale": "That defines a different concept."
+        "text": "A value that the calling code supplies to a procedure at the moment the procedure is called",
+        "rationale": "That changes a key part of the definition."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Argument: a value supplied to a procedure when it is called.",
+    "correct_choice": "C",
+    "explanation": "Parameter: a name in a procedure's definition that receives a value when the procedure is called.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_lists",
@@ -578,6 +581,6 @@
       "meaning",
       "family:cs_lists_meaning"
     ],
-    "answer_verification": "A value supplied to a procedure when it is called"
+    "answer_verification": "A name in a procedure's definition that receives a value when the procedure is called"
   }
 ]
