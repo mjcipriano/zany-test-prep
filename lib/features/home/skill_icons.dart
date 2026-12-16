@@ -33,6 +33,16 @@ const List<(List<String>, IconData)> _bySkill = [
   (['gov_'], Icons.gavel_rounded),
   (['bio_'], Icons.biotech_rounded),
   (['wh_', 'apush'], Icons.history_edu_rounded),
+  (['eu_'], Icons.castle_rounded),
+  (['env_'], Icons.eco_rounded),
+  (['mac_'], Icons.account_balance_rounded),
+  (['mic_'], Icons.storefront_rounded),
+  (['csp_'], Icons.code_rounded),
+  // AP English Literature: poems, prose and plays, then the terms
+  (['lit_poem_', 'lit_poetics'], Icons.auto_stories_rounded),
+  (['lit_prose_', 'lit_narrative'], Icons.menu_book_rounded),
+  (['lit_drama'], Icons.theater_comedy_rounded),
+  (['lit_'], Icons.format_quote_rounded),
   // AP English Language: reading, revising, then the terms of rhetoric
   (
     ['lang_situation', 'lang_claims', 'lang_reasoning', 'lang_style'],

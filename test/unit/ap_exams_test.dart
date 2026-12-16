@@ -18,12 +18,18 @@ const _apExams = [
   'apphysics1',
   'apchem',
   'apbio',
+  'apes',
+  'apcsp',
   'apush',
   'apworld',
+  'apeuro',
   'apgov',
+  'apmacro',
+  'apmicro',
   'appsych',
   'aphug',
   'aplang',
+  'aplit',
 ];
 
 void main() {
@@ -122,7 +128,7 @@ void main() {
   }
 
   test('SAT and ACT paths get no unit headings', () {
-    for (final id in ['sat', 'psat', 'act']) {
+    for (final id in ['sat', 'psat', 'psat89', 'act']) {
       final bundle = realBundle(id);
       for (final domain in bundle.domainIds) {
         final units = groupIntoUnits(bundle.lessonsForDomain(domain));
@@ -152,32 +158,88 @@ void main() {
     expect(psat.questions.first.id, startsWith('psat-'));
   });
 
-  test('the exam list offers the SAT, PSAT, ACT and thirteen AP courses', () {
-    final index =
-        jsonDecode(File('assets/content/exams.json').readAsStringSync())
-            as Map<String, dynamic>;
-    expect(index['enabled'], ['sat', 'psat', 'act', ..._apExams]);
-    final names = [for (final e in index['exams'] as List) (e as Map)['name']];
+  test(
+    'the exam list offers the SAT, both PSATs, the ACT and nineteen AP courses',
+    () {
+      final index =
+          jsonDecode(File('assets/content/exams.json').readAsStringSync())
+              as Map<String, dynamic>;
+      expect(index['enabled'], ['sat', 'psat', 'psat89', 'act', ..._apExams]);
+      final names = [
+        for (final e in index['exams'] as List) (e as Map)['name'],
+      ];
+      expect(
+        names,
+        containsAll(['PSAT', 'PSAT 8/9', 'AP Physics 1', 'APUSH', 'AP Lit']),
+      );
+      // The picker prints these headings, one per run of exams.
+      final infos = [
+        for (final e in index['exams'] as List) ExamInfo.fromJson(e),
+      ];
+      final groups = ExamInfo.grouped(infos);
+      expect(
+        [for (final g in groups) g.$1],
+        [
+          'College admission',
+          'AP Math & Science',
+          'AP History & Social Science',
+          'AP English',
+        ],
+      );
+      expect([for (final g in groups) g.$2.length], [4, 9, 8, 2]);
+      expect(groups.first.$2.map((e) => e.id), [
+        'sat',
+        'psat',
+        'psat89',
+        'act',
+      ]);
+    },
+  );
+
+  test('the PSAT 8/9 is the PSAT layout on a 240-1440 scale', () {
+    final younger = realBundle('psat89');
+    final psat = realBundle('psat');
+    expect(younger.exam.scoring.scale, ScoreScale.psat1440);
     expect(
-      names,
-      containsAll(['PSAT', 'AP Physics 1', 'APUSH', 'AP Stats', 'AP Lang']),
+      [for (final m in younger.exam.timedTest.modules) (m.count, m.minutes)],
+      [for (final m in psat.exam.timedTest.modules) (m.count, m.minutes)],
     );
-    // The picker prints these headings, one per run of exams.
-    final infos = [
-      for (final e in index['exams'] as List) ExamInfo.fromJson(e),
+    expect(younger.domainIds, psat.domainIds);
+    final scoring = ExamScoring(younger.exam.scoring);
+    expect(scoring.compositeMax(younger.domainIds), 1440);
+    expect(younger.questions.first.id, startsWith('psat89-'));
+  });
+
+  test('the AP Lit practice test is four whole texts, then terms', () {
+    final bundle = realBundle('aplit');
+    for (final seed in [1, 2, 3]) {
+      final module = TestAssembler(
+        bundle.questions,
+        bundle.exam.timedTest,
+        Random(seed),
+      ).buildModule(0);
+      expect(module, hasLength(55));
+      final sets = [for (final q in module) q.passageSetId];
+      expect(sets.take(48).toSet(), hasLength(4));
+      expect(sets.skip(48).every((id) => id == null), isTrue);
+      for (var i = 0; i < 48; i += 12) {
+        final run = module.sublist(i, i + 12);
+        expect(run.map((q) => q.passageSetId).toSet(), hasLength(1));
+        expect(run.map((q) => q.stimulus?.title).toSet(), hasLength(1));
+      }
+    }
+  });
+
+  test('AP Computer Science Principles shows programs as code', () {
+    final bundle = realBundle('apcsp');
+    final programs = [
+      for (final q in bundle.questions)
+        if (q.stimulus?.isCode ?? false) q,
     ];
-    final groups = ExamInfo.grouped(infos);
-    expect(
-      [for (final g in groups) g.$1],
-      [
-        'College admission',
-        'AP Math & Science',
-        'AP History & Social Science',
-        'AP English',
-      ],
-    );
-    expect([for (final g in groups) g.$2.length], [3, 7, 5, 1]);
-    expect(groups.first.$2.map((e) => e.id), ['sat', 'psat', 'act']);
+    expect(programs.length, greaterThan(100));
+    for (final q in programs.take(40)) {
+      expect(q.stimulus!.text, contains('←'));
+    }
   });
 
   test('the AP Lang practice test is three whole passages, then terms', () {

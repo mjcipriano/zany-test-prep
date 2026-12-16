@@ -15,7 +15,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final first = find.byKey(const Key('exam-option-sat'));
-    final last = find.byKey(const Key('exam-option-aplang'));
+    final last = find.byKey(const Key('exam-option-aplit'));
     final position = Scrollable.of(tester.element(last)).position;
     final screen = tester.view.physicalSize / tester.view.devicePixelRatio;
 
@@ -40,7 +40,7 @@ void main() {
     expect(tester.getRect(last).bottom, lessThan(screen.height));
     await tester.tap(last);
     await tester.pumpAndSettle();
-    expect(find.text('Switched to the AP Lang exam.'), findsOneWidget);
+    expect(find.text('Switched to the AP Lit exam.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

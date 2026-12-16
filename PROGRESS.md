@@ -26,7 +26,45 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.4.0)
+## Latest state (v3.5.0)
+
+- **Seven more exams (3.5.0).** PSAT 8/9 (`psat89`, the PSAT plan with its own seed and a
+  240–1440 scale, `ScoreScale.psat1440`), AP Environmental Science (`apes`, `env_gen.py`),
+  AP Macroeconomics and Microeconomics (`apmacro`, `apmicro`; `macro_gen.py`, `micro_gen.py`,
+  which share the basic-concepts table), AP Computer Science Principles (`apcsp`; `csp_gen.py`
+  and `csp_code.py`, seven program-reading families in the exam's pseudocode, shown by a new
+  `code` stimulus and `CodeCard`), AP European History (`apeuro`; `euro_gen.py` on the World
+  History pattern, 90 developments, each with three wrong descriptions, causes and effects in
+  `wrong_euro.py`, and ten source passages) and AP English Literature (`aplit`; `lit_gen.py`,
+  `lit_reading.py`, and `lit_texts.py`, twelve public-domain texts extracted by script from
+  Project Gutenberg editions, 144 hand-written questions, four term tables). 11,259 new
+  questions; 90,333 in all. Practice sections follow the College Board pages read in December
+  2026: APES 80 in 90 minutes, Macro and Micro 60 in 70, CSP 70 in 120, Euro 55 in 55,
+  Lit 55 in 60.
+- **The rules are written down (3.5.0).** `docs/question-rules.md` lists every rule from the
+  content reviews, with the commands that check them; `CLAUDE.md` at the repo root points to
+  it. `tools/tests/test_batch3.py` guards the new tables and sets.
+- **Measured on the new exams.** Right answer longest / shortest (chance 0.25): APES 0.18 /
+  0.19, Macro 0.20 / 0.22, Micro 0.20 / 0.23, CSP 0.17 / 0.20, Euro 0.26 / 0.20, Lit 0.21 /
+  0.17. Sentence-length wrong answers that are another question's right answer: Euro 0.07,
+  APES 0.34, Macro 0.36, Micro 0.33, CSP 0.38, Lit 0.49 (the concept courses' "which
+  situation" questions still borrow; in Lit the term tables are two thirds of the exam).
+  `automated_checks.py`: 55,935 questions, 0 failures.
+- **Numeric answers spread by rank (3.5.0).** `ap_core.by_rank` picks three of a family's
+  wrong answers so the right answer is not usually the smallest or largest, adding a plain
+  slip (double, half, a decimal place; off by one for program output) only where a family
+  wrote too few on one side. `ap_core.retrying` redraws when a family's numbers make two
+  answers equal; four such cases turned up at 600 draws per tier that 20 draws had missed.
+  Used by the four new calculation courses only.
+- **Reproducible builds (3.5.0).** A chemistry family iterated over a set, so two builds of
+  one commit could differ in two files; it now sorts first, and `DeterminismTests` compares
+  two hash seeds. Regenerating every exam showed that Precalculus, both Calculus courses and
+  Chemistry had not been regenerated since shared generator code changed in 3.4.0, and that
+  five `skills.yaml` files and four practice-test intros (a stray `\n`) were stale. All were
+  regenerated and bumped: Precalculus, Calculus AB, Calculus BC, Statistics, Psychology and
+  U.S. Government to 1.2.0; Chemistry, Biology, World History and Human Geography to 1.3.0.
+
+## Earlier: v3.4.0
 
 - **AP English Language (3.4.0).** A sixteenth exam, `aplang`, in a new picker group "AP English":
   four units, ten topics, 396 questions, and a 45-question, 60-minute practice section. Three

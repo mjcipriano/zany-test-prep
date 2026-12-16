@@ -27,10 +27,16 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - A wrong choice must never be true of the thing asked about. Check this especially when
   borrowing the real definition of a related term as a "close cousin".
 - History: three wrong descriptions, three wrong causes and three wrong effects per
-  development (`wrong_apush.py`, `wrong_world.py`). Choices that are names come from the
+  development (`wrong_apush.py`, `wrong_world.py`, `wrong_euro.py`). Choices that are names come from the
   same period and, above the easy tier, from close by in time.
 - Concept tables: two wrong definitions per term (`wrong_concepts.py`). At most one of
   the three wrong definitions shown may be a related term's real definition.
+- A written wrong definition never copies or paraphrases the real definition of another
+  term in the same course. The engine already offers that real definition as the third
+  wrong choice, so a copy gives two near-identical choices, and the question can fail to
+  build.
+- A wrong cause must not be something that did contribute, even indirectly. If a
+  historian could defend it, replace it.
 - No always-wrong catch-all ("Cannot be determined", "None of the above").
 - Known gap: "which situation illustrates X" questions in concept courses still use
   situations written for other terms.
@@ -45,8 +51,19 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   grammatical fit with the stem, or a level of detail that the others lack. Extreme words
   ("always", "never") are not reserved for wrong answers.
 - Numbers: the right answer is not usually the smallest, the largest or the middle value.
+  Calculation families pass their wrong answers through `ap_core.by_rank`, which picks
+  three so the right answer's rank is spread. It uses the family's own wrong answers
+  first and adds a plain slip (double, half, a misplaced decimal point; off by one for a
+  program's output) only on a side where the family wrote too few.
+- Hand-written sets go wrong in the same way every time: the first draft makes the right
+  answer the longest in more than half the questions. Measure before generating, and
+  lengthen wrong answers with a real, specific detail, not padding.
 - The four choices are the same kind of thing: all sentences or all phrases, all in the
   same units.
+
+- A family whose numbers can make two answers equal must redraw (`ap_core.retrying`),
+  and is tested with hundreds of draws per tier, not a handful. Rare collisions do not
+  show up in twenty.
 
 ## 4. Easy, medium and hard are different
 
@@ -85,6 +102,10 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   `OVERLAPS`, so the two are never offered against each other.
 - Situations are concrete cases, one or two sentences, that fit one term only.
 
+- Public-domain texts are extracted by script from a Project Gutenberg edition
+  (`lit_texts.py`), never typed from memory, and the title line carries the year. A test
+  checks that every quotation in a question occurs in its text.
+
 ## 8. Teaching
 
 - Every skill has a mini-lesson (2 to 5 screens) that teaches the method and ends with a
@@ -96,10 +117,21 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - The practice-test intro and `docs/roadmap.md` say what is different or missing
   (free-response sections, listening, essays, small pools).
 
+## 10. The build is reproducible
+
+- The same commit produces the same content every time. Never iterate over a `set` (its
+  order changes from run to run); sort it first. `DeterminismTests` runs the generators
+  under two hash seeds and compares.
+- After changing shared generator code (`ap_core`, `concept_gen`, `registry`, a course
+  class), regenerate every exam with `python3 tools/generate_content.py` and read
+  `git status`. Any exam whose files change is checked and bumped in that release.
+  Regenerating one exam with `--exam` leaves the others stale without saying so.
+
 ## Checklist before a content change is done
 
 ```bash
 python3 tools/generate_content.py --exam <id>       # after: rm -rf content/exams/<id>/{lessons,questions}
+python3 tools/generate_content.py                   # before release: every exam; nothing else may change
 python3 tools/validate_content.py --exam <id>       # must print "all content checks passed"
 python3 tools/build_bundle.py --bump                # once per release; see below
 python3 tools/audit/automated_checks.py --exam <id> # answer keys recomputed
@@ -114,7 +146,8 @@ dart format --output=none --set-exit-if-changed . && dart analyze lib test integ
 2. The commands above, all passing. Record the length and borrowed figures in
    `PROGRESS.md`.
 3. New tables or hand-written sets get a test that keeps them complete, distinct from
-   real answers and balanced in length (see `tools/tests/test_wrong_answers.py`).
+   real answers and balanced in length (see `tools/tests/test_wrong_answers.py` and
+   `tools/tests/test_batch3.py`).
 4. One version bump per release: `git checkout master -- content/exams/<released>/exam.yaml
    content/exams/<released>/content.lock.json`, then `build_bundle.py --bump`. A new exam
    starts at 1.0.0 (delete its `content.lock.json` before the last build).
@@ -122,7 +155,8 @@ dart format --output=none --set-exit-if-changed . && dart analyze lib test integ
    `tools/scaffold_exams.py <id>`, `EXAM_ORDER` and `EXAM_GROUPS` in `build_bundle.py`,
    icons in `lib/features/home/skill_icons.dart`, the exam lists in
    `test/unit/ap_exams_test.dart`, `test/unit/skill_icons_test.dart` and
-   `tools/tests/test_ap_courses2.py`, the last exam in
+   `tools/tests/test_ap_courses2.py` or `test_batch3.py`, the generator's name in
+   `tools/generate_content.py` (and in `teaching_ap2.py` if it has its own cards), the last exam in
    `test/a11y/exam_switcher_scroll_test.dart`, and `README.md`, `PROGRESS.md`,
    `docs/roadmap.md`.
 6. A new kind of screen (a new stimulus, a long title) is rendered with the Screenshots
