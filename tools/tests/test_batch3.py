@@ -88,7 +88,7 @@ class CatalogTests(unittest.TestCase):
         dense = {p["text"] for p in dense[:len(dense) // 3]}
         shown = {q["stimulus"]["text"] for q in _bundle("psat89")
                  if q.get("stimulus", {}).get("type") == "passage" and q["skill"] in
-                 ("main_idea", "inference", "evidence", "structure", "words_in_context")}
+                 ("main_idea", "inferences", "command_of_evidence", "text_structure_purpose", "words_in_context")}
         self.assertTrue(shown)
         self.assertFalse(shown & dense)
 
