@@ -47,7 +47,7 @@ way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 - **Measured on the new exams.** Right answer longest / shortest (chance 0.25): APES 0.18 /
   0.19, Macro 0.20 / 0.22, Micro 0.20 / 0.23, CSP 0.17 / 0.20, Euro 0.26 / 0.20, Lit 0.21 /
   0.17. Sentence-length wrong answers that are another question's right answer: Euro 0.07,
-  APES 0.34, Macro 0.36, Micro 0.33, CSP 0.38, Lit 0.49 (the concept courses' "which
+  APES 0.38, Macro 0.33, Micro 0.35, CSP 0.38, Lit 0.49 (the concept courses' "which
   situation" questions still borrow; in Lit the term tables are two thirds of the exam).
   `automated_checks.py`: 55,935 questions, 0 failures.
 - **Numeric answers spread by rank (3.5.0).** `ap_core.by_rank` picks three of a family's
