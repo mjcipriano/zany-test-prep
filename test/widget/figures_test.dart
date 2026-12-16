@@ -462,6 +462,32 @@ void main() {
       expect(tester.getSize(_canvas), const Size(288, 236));
     });
 
+    testWidgets('dashed reference lines and guides are stroked', (
+      tester,
+    ) async {
+      // They were lost once: a dash drawn as a path needs a stroking paint,
+      // and a test that only looks for exceptions does not see a blank.
+      await _pump(tester, demo['classic'] as Map<String, dynamic>);
+      var dashes = 0;
+      expect(
+        tester.renderObject(
+          find.descendant(of: _canvas, matching: find.byType(CustomPaint)),
+        ),
+        paints..everything((method, arguments) {
+          if (method == #drawPath) {
+            final paint = arguments[1] as Paint;
+            if (paint.strokeWidth == 1.2) {
+              expect(paint.style, PaintingStyle.stroke);
+              dashes++;
+            }
+          }
+          return true;
+        }),
+      );
+      // one price line, one quantity line and two drops from the point
+      expect(dashes, greaterThan(40));
+    });
+
     testWidgets('broken graph data draws what it can and never throws', (
       tester,
     ) async {
