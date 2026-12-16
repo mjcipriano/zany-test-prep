@@ -388,9 +388,14 @@ class CodeCard extends StatelessWidget {
               code,
               softWrap: false,
               style: const TextStyle(
-                fontFamily: 'monospace',
-                fontFamilyFallback: ['Courier New', 'Courier'],
-                fontSize: 14.5,
+                fontFamily: AppTheme.codeFont,
+                fontFamilyFallback: ['monospace', 'Courier New', 'Courier'],
+                // no ligatures: every character of a program is shown as typed
+                fontFeatures: [
+                  FontFeature.disable('liga'),
+                  FontFeature.disable('calt'),
+                ],
+                fontSize: 14,
                 height: 1.45,
               ),
             ),

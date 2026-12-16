@@ -60,7 +60,7 @@ void main() {
     expect(find.byType(CodeCard), findsOneWidget);
     final listing = tester.widget<Text>(find.text(_program));
     expect(listing.softWrap, isFalse);
-    expect(listing.style!.fontFamily, 'monospace');
+    expect(listing.style!.fontFamily, 'JetBrains Mono');
     expect(find.text('Program'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

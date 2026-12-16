@@ -21,6 +21,9 @@ class AppTheme {
   /// labels and numbers.
   static const displayFont = 'Fredoka';
 
+  /// Fixed-width face for program listings (bundled; covers ← ≤ ≥ ≠).
+  static const codeFont = 'JetBrains Mono';
+
   /// Platform face for body copy.
   static const bodyFont = 'Roboto';
 
