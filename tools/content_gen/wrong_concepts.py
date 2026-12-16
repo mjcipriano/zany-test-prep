@@ -976,7 +976,7 @@ total product :: the additional output produced when one more worker is hired | 
 average product :: the additional output from one more unit of an input | total output multiplied by the price
 total revenue :: the amount that remains after a firm's costs are subtracted from its sales | the price of a good multiplied by the cost of making it
 total cost :: the cost of the inputs whose quantity changes with output | the cost of producing one more unit
-average fixed cost :: variable cost divided by the quantity of output | the fixed cost of producing one more unit of output
+average fixed cost :: the rent, insurance and other overhead that a firm pays in a month | the fixed cost of producing one more unit of output
 average variable cost :: the change in a firm's spending on inputs when output doubles | the change in variable cost from one more unit
 break-even price :: the price equal to the minimum of average variable cost, below which a firm shuts down in the short run | the price at which revenue is greatest
 returns to scale :: the change in output that results when one input is increased and the others are held fixed | the profit a firm earns as it grows larger
