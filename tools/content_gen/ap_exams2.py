@@ -98,7 +98,23 @@ def courses(Course):
                "free-response section is not included.\n",
                bank_per_tier=12, stems=True, numeric=False, titles=titles),
     ]
-    return stats + built + [_lang(Course)]
+    return stats + built + [_lang(Course), _lit(Course)]
+
+
+def _lit(Course):
+    # AP English Literature: four concept topics plus reading questions on
+    # public-domain poems and prose, written by hand in fixed numbers per tier.
+    from . import concept_gen, lit_gen
+    return Course(
+        "aplit", "AP Lit", "AP English Literature & Composition", "Poetry, fiction & drama", 20261226,
+        ("english_literature", "English Literature"), "lit", list(lit_gen.UNITS),
+        [("Section I · Multiple choice", 55, 60)],
+        "This mirrors the timing of the multiple-choice section: 55 questions in 60 minutes. You get four sets of "
+        "twelve questions, each on one poem or one passage of fiction or drama, then seven questions on literary "
+        "terms. The real exam has five sets of 8 to 13 questions, at least two on poetry and two on prose, and no "
+        "separate questions on terms. The three essays of the free-response section are not included.\n",
+        bank_per_tier=0, stems=True, numeric=False,
+        titles={**concept_gen.TITLES, **lit_gen.TITLES}, tiers=dict(lit_gen.TIERS), bank=dict(lit_gen.BANK))
 
 
 def _lang(Course):

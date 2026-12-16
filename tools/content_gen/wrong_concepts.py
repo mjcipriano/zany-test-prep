@@ -1121,3 +1121,54 @@ keylogging :: an attempt to trick someone into giving up private information by 
 malware :: software that protects a computer by blocking harmful programs | hardware that has stopped working properly
 rogue access point :: a website built to look exactly like a real one so that visitors will type their passwords into it by mistake | a computer that has been infected with a virus
 """)
+
+WRONG["lit"] = concepts("""
+sonnet :: a twelve-line poem in rhymed pairs of lines that closes on a repeated refrain | a poem of any length that praises one person, in irregular stanzas
+blank verse :: rhymed lines of four stresses, as in most hymns | lines of no fixed length that rhyme only at a stanza's end
+free verse :: poetry in a strict meter invented for one poem | poetry that keeps its rhymes but leaves out punctuation
+couplet :: two lines that repeat the same words at a stanza's end | a pair of stanzas that share one pattern of rhymes
+quatrain :: a line of four stresses | a poem of four stanzas
+volta :: the first eight lines of a sonnet, which state its problem | the steady beat that runs through every line of a sonnet
+enjambment :: the ending of a sentence exactly where a line of verse ends | the dropping of a syllable so that a line will fit its meter
+caesura :: a strong pause at the end of a stanza | an extra syllable at the end of a line
+iambic pentameter :: a line of five feet, each a stressed syllable followed by an unstressed one | a line of four feet, each an unstressed syllable followed by a stressed one
+alliteration :: the repetition of one whole word at the start of successive lines | the repetition of final sounds at the ends of successive lines
+assonance :: the repetition of consonant sounds at the ends of nearby words | the use of harsh, clashing sounds in nearby words
+onomatopoeia :: a word spelled like another but sounded differently | a word whose meaning has changed over time
+metaphor :: a comparison that sets two things side by side to show how they differ | a phrase that names a thing by one of its parts or belongings, such as “sail” for a ship
+simile :: a comparison of two things that are alike in nearly every way | a flat statement that two unlike things are one and the same
+personification :: giving the qualities of an animal to a human character | describing a person by outward appearance alone
+conceit :: a brief, familiar comparison that readers no longer notice | a speaker's exaggerated pride in his or her own cleverness or wit
+apostrophe :: a remark that a speaker makes privately to the reader and to no one else | an omission of words that the reader is left to supply
+symbol :: an object that is described in close and loving detail for its own sake | a word used in place of another with nearly the same meaning
+imagery :: language that states ideas abstractly | pictures printed beside a poem
+hyperbole :: accidental error in a speaker's account | repeating a phrase for effect
+understatement :: leaving the most important event out of a story | presenting something exactly as it is, in plain words
+paradox :: a statement that is false and is meant to deceive the listener | a pair of opposite words set side by side, such as “cold fire”
+allusion :: a false belief that a character holds about another | a long quotation printed at the head of a chapter
+verbal irony :: saying the same thing twice over, in different words, for the sake of emphasis | saying something false in the hope that it will be believed
+first-person narrator :: a storyteller who addresses the reader throughout as “you” | a storyteller who happens to be the first character to appear in the story
+omniscient narrator :: a storyteller inside the story who reports only what he or she sees | a storyteller who reports speech and action but no one's thoughts
+third-person limited narration :: telling by a minor character who watches the main one closely from nearby | telling that covers only a few hours in the life of one character
+unreliable narrator :: a storyteller who dies before the story is finished | a storyteller who admits to not knowing how the story ends
+protagonist :: the character who tells the story | the most admirable character
+antagonist :: the character who is punished or dies at a story's end | the character who secretly assists the central character
+foil :: a character who defeats another's plans by cunning and trickery | a character who closely resembles another and comes to share the same fate
+flashback :: a scene that leaps ahead to show what happens later | a summary of the plot given at the start of a chapter
+foreshadowing :: a reminder of what happened earlier in the story | a full account of the ending, given at the start
+epiphany :: a character's long-delayed punishment | a character's first entrance in a story
+setting :: the order in which a story's events are told | the main problem that a story's characters face
+tone :: the feeling that a reader is left with on finishing a work | the pitch of an actor's voice in speaking a given line
+soliloquy :: a speech in which a character explains the plot so far to the others on stage | a song that one character performs between the acts of a play
+aside :: a brief scene played before the curtain while the set is being changed | a brief remark that one character whispers to another, unheard by the audience
+monologue :: a short exchange between two characters on stage | a speech delivered by several actors in unison
+dialogue :: the summary printed before a play | the unspoken thoughts of a character
+stage direction :: a line spoken to tell the audience where the scene is taking place | a note in the printed program that lists the actors and the parts they will play
+dramatic irony :: a situation in which a character knows something the audience does not | a situation in which two characters each mistake the other's identity
+tragedy :: a play in which every one of the major characters dies | a play that is based on events that really happened
+comedy :: a play in which every scene is written chiefly to make the audience laugh aloud | a play that mocks a living public figure under an invented name
+farce :: a humorous play built on witty talk among realistic characters | a serious play that is interrupted by one humorous scene near its end
+tragic flaw :: the crime for which a villain is punished at the end | the stroke of bad luck that ruins a blameless hero
+catharsis :: the moment near the end of a serious play when the hero at last sees the truth | the sudden reversal of fortune with which a hero's fall begins
+comic relief :: a happy ending added to a work that seemed headed for disaster | a humorous work that makes fun of a well-known serious one
+""")
