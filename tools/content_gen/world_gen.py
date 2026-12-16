@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from .ap_core import Item, passage, text
 from .teaching_ap import card
+from .wrong_world import WRONG
 
 TOPICS = {}     # skill id -> (unit number, title, [entries])
 CARDS = {}
@@ -42,19 +43,34 @@ def _when(e):
     return f" ({e[1]})" if e[1] else ""
 
 
-def _others(rng, skill, entry, field, near=True):
+def _names(rng, skill, entry, near):
+    """Wrong options for a question answered by a development's name: other
+    developments of the same unit from a different group. ``near`` keeps to
+    the question's own topic, where the developments are closest in subject."""
     unit, _, rows = TOPICS[skill]
-    if near:
-        pool = [e for s, (u, _, es) in TOPICS.items() if u == unit for e in es if e[5] != entry[5]]
-    else:
-        pool = [e for s, (u, _, es) in TOPICS.items() if abs(u - unit) >= 2 for e in es]
-    vals = []
-    for e in rng.sample(pool, len(pool)):
-        if e[field] != entry[field] and e[field] not in vals:
-            vals.append(e[field])
-        if len(vals) == 4:
-            break
-    return vals
+    own = [e for e in rows if e[5] != entry[5]]
+    rest = [e for s, (u, _, es) in TOPICS.items() if u == unit and s != skill for e in es if e[5] != entry[5]]
+    rng.shuffle(own)
+    rng.shuffle(rest)
+    pool = own + rest if near else rest + own
+    names = []
+    for e in pool:
+        if e[0] != entry[0] and e[0] not in names:
+            names.append(e[0])
+    return names[:4]
+
+
+# Why an authored wrong answer is wrong, by kind (see wrong_answers).
+_NOT = {"d": "That changes a key fact: compare it with the description in the explanation.",
+        "c": "That is not what brought it about.",
+        "e": "That is not what followed from it."}
+
+
+def _wrong(rng, entry, kind):
+    """The three wrong answers written for this development, in random order."""
+    opts = list(WRONG[entry[0]][kind])
+    rng.shuffle(opts)
+    return [(w, _NOT[kind]) for w in opts]
 
 
 def _make(skill):
@@ -65,30 +81,21 @@ def _make(skill):
     def wh_identify(rng, d):
         e = rng.choice(entries)
         if d == "hard" or (d == "medium" and rng.random() < 0.5):
-            return text(rng, f"Which statement best describes {e[0]}?", e[2].rstrip("."),
-                        [(w.rstrip("."), "That describes a different development.") for w in _others(rng, skill, e, 2)],
+            return text(rng, f"Which statement best describes {e[0]}?", e[2].rstrip("."), _wrong(rng, e, "d"),
                         sub="identification", tags=tags + ["identification"], why=f"{_cap(e[0])}{_when(e)}: {e[2]}")
-        wrong = _others(rng, skill, e, 0) if d != "easy" else _others(rng, skill, e, 0)[:2] + _others(rng, skill, e, 0, False)[:2]
+        wrong = _names(rng, skill, e, near=(d != "easy"))
         return text(rng, f"{e[2]} Which development does this describe?", _cap(e[0]),
-                    [(_cap(w), "Match the description's details to the development.") for w in wrong],
+                    [(_cap(w), "That is a different development of the same era.") for w in wrong],
                     sub="identification", tags=tags + ["identification"], why=f"The description fits {e[0]}{_when(e)}.")
 
     def wh_effect(rng, d):
         e = rng.choice(entries)
-        wrong = _others(rng, skill, e, 4)
-        if d == "easy":
-            wrong = wrong[:1] + _others(rng, skill, e, 4, False)[:3]
-        return text(rng, f"Which of the following was a direct result of {e[0]}?", e[4],
-                    [(w, "That followed from a different development.") for w in wrong],
+        return text(rng, f"Which of the following was a direct result of {e[0]}?", e[4], _wrong(rng, e, "e"),
                     sub="causation", tags=tags + ["effects"], why=f"{_cap(e[0])}{_when(e)}: {e[2]} What followed: {e[4]}.")
 
     def wh_cause(rng, d):
         e = rng.choice(entries)
-        wrong = _others(rng, skill, e, 3)
-        if d == "easy":
-            wrong = wrong[:1] + _others(rng, skill, e, 3, False)[:3]
-        return text(rng, f"Which of the following most directly contributed to {e[0]}?", e[3],
-                    [(w, "That helped bring about a different development.") for w in wrong],
+        return text(rng, f"Which of the following most directly contributed to {e[0]}?", e[3], _wrong(rng, e, "c"),
                     sub="causation", tags=tags + ["causes"], why=f"{_cap(e[0])}{_when(e)}: {e[2]} What lay behind it: {e[3]}.")
 
     def wh_chronology(rng, d):

@@ -25,6 +25,15 @@ void main() {
     expect(skillIcon('rate_laws', 'chemistry'), Icons.science_rounded);
     expect(skillIcon('collisions', 'physics_1'), Icons.bolt_rounded);
     expect(skillIcon('punctuation', 'english'), Icons.edit_rounded);
+    expect(
+      skillIcon('lang_fallacies', 'english_language'),
+      Icons.record_voice_over_rounded,
+    );
+    expect(
+      skillIcon('lang_claims', 'english_language'),
+      Icons.menu_book_rounded,
+    );
+    expect(skillIcon('lang_revision', 'english_language'), Icons.edit_rounded);
   });
 
   test('an unknown skill falls back to its domain, then to the study icon', () {
@@ -49,6 +58,7 @@ void main() {
       'apgov',
       'appsych',
       'aphug',
+      'aplang',
     ]) {
       final bundle = realBundle(id);
       for (final domain in bundle.domainIds) {

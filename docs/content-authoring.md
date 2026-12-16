@@ -125,8 +125,8 @@ schema conformance). See `content/validators/README.md`.
 
 ## Adding a new exam (AP, PSAT, …)
 
-The model is exam-agnostic and the app already switches between the SAT, the ACT and
-twelve AP courses. **AP courses** are declared in `tools/content_gen/ap_exams.py`: add a
+The model is exam-agnostic and the app already switches between the SAT, the PSAT, the ACT and
+thirteen AP courses. **AP courses** are declared in `tools/content_gen/ap_exams.py`: add a
 `Course` (units → topic-level skills in teaching order, the multiple-choice section's
 layout, seed; give every skill at least three families and an id no other exam uses), write its
 question families (`fn(rng, difficulty) -> body`; `ap_core.py` has helpers for numeric
@@ -141,7 +141,13 @@ line of `block` is `term | definition | situation | second situation | group` (a
 least ten lines; no clue may contain its own term). The topic's four question families
 and its teaching card are built from the table; list the module in
 `ap_exams2.CONCEPT_COURSES`, `generate_content.load_families` and the import at the top
-of `teaching_ap2.py`. To add
+of `teaching_ap2.py`. Write two wrong definitions per term in `wrong_concepts.py`
+(`term :: wrong | wrong`, about as long as the real one and never another term's real
+definition); history courses keep three wrong descriptions, causes and effects per
+development in `wrong_apush.py` / `wrong_world.py`. Questions written one at a time on a
+passage (AP English Language, `lang_reading.py` / `lang_writing.py`) are each their own
+family, and the course gives those skills their lesson sizes with `Course(tiers=...,
+bank=...)`. To add
 any other exam by hand:
 
 1. Create `content/exams/<id>/` with `exam.yaml` (id, names, `tagline`, `domains`,

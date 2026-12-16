@@ -10,6 +10,7 @@ Everything here is original text; no exam or textbook material is quoted.
 from __future__ import annotations
 
 from .ap_core import Item, passage, text
+from .wrong_apush import WRONG
 
 # (name as it reads mid-sentence, year or None, description, a main cause, a direct effect, group)
 # Entries in the same group are never offered as wrong answers for one another.
@@ -495,20 +496,33 @@ def _when(entry):
     return f" ({year})" if year and str(year) not in name else ""
 
 
-def _others(rng, period, entry, field, n=3, same_period=True):
-    """Wrong options: the same field of other entries, from this period
-    (different group) or, when ``same_period`` is false, from distant periods."""
-    if same_period:
-        pool = [e for e in PERIODS[period] if e[5] != entry[5]]
-    else:
-        pool = [e for p, es in PERIODS.items() if abs(p - period) >= 2 for e in es]
-    vals = []
-    for e in rng.sample(pool, len(pool)):
-        if e[field] not in vals and e[field] != entry[field]:
-            vals.append(e[field])
-        if len(vals) == n + 1:
-            break
-    return vals
+def _names(rng, period, entry, near):
+    """Wrong options for a question answered by a development's name: other
+    developments of the same period from a different group. ``near`` takes
+    the ones closest to it in the period's sequence, which are the ones a
+    student is most likely to confuse it with."""
+    rows = PERIODS[period]
+    pool = [e for e in rows if e[5] != entry[5]]
+    rng.shuffle(pool)
+    if near:
+        at = rows.index(entry)
+        pool.sort(key=lambda e: abs(rows.index(e) - at))
+        pool = pool[:5]
+        rng.shuffle(pool)
+    return [e[0] for e in pool[:4]]
+
+
+# Why an authored wrong answer is wrong, by kind (see wrong_answers).
+_NOT = {"d": "That changes a key fact: compare it with the description in the explanation.",
+        "c": "That is not what brought it about.",
+        "e": "That is not what followed from it."}
+
+
+def _wrong(rng, entry, kind):
+    """The three wrong answers written for this development, in random order."""
+    opts = list(WRONG[entry[0]][kind])
+    rng.shuffle(opts)
+    return [(w, _NOT[kind]) for w in opts]
 
 
 # Periods 2-8 are each taught as two topics. An entry belongs to the second
@@ -554,36 +568,26 @@ def _make(period, entries=None):
         name, year, desc = e[0], e[1], e[2]
         when = _when(e)
         if d == "hard" or (d == "medium" and rng.random() < 0.5):
-            return text(rng, f"Which statement best describes {name}?", desc.rstrip("."),
-                        [(w.rstrip("."), "That describes a different development of the period.") for w in _others(rng, period, e, 2)],
+            return text(rng, f"Which statement best describes {name}?", desc.rstrip("."), _wrong(rng, e, "d"),
                         sub="identification", tags=["apush", f"period_{period}", "identification"],
                         why=f"{_cap(name)}{when}: {desc}")
-        wrong = _others(rng, period, e, 0, same_period=(d != "easy")) if d != "easy" else \
-            _others(rng, period, e, 0)[:2] + _others(rng, period, e, 0, same_period=False)[:2]
+        wrong = _names(rng, period, e, near=(d != "easy"))
         return text(rng, f"{desc} Which development does this describe?", _cap(name),
-                    [(_cap(w), "Match the description's details to the development.") for w in wrong],
+                    [(_cap(w), "That is a different development of the same period.") for w in wrong],
                     sub="identification", tags=["apush", f"period_{period}", "identification"],
                     why=f"The description fits {name}{when}.")
 
     def us_effect(rng, d):
         e = rng.choice(entries)
         when = _when(e)
-        wrong = _others(rng, period, e, 4)
-        if d == "easy":
-            wrong = wrong[:1] + _others(rng, period, e, 4, same_period=False)[:3]
-        return text(rng, f"Which of the following was a direct result of {e[0]}?", e[4],
-                    [(w, "That followed from a different development.") for w in wrong],
+        return text(rng, f"Which of the following was a direct result of {e[0]}?", e[4], _wrong(rng, e, "e"),
                     sub="causation", tags=["apush", f"period_{period}", "effects"],
                     why=f"{_cap(e[0])}{when}: {e[2]} What followed: {e[4]}.")
 
     def us_cause(rng, d):
         e = rng.choice(entries)
         when = _when(e)
-        wrong = _others(rng, period, e, 3)
-        if d == "easy":
-            wrong = wrong[:1] + _others(rng, period, e, 3, same_period=False)[:3]
-        return text(rng, f"Which of the following most directly contributed to {e[0]}?", e[3],
-                    [(w, "That helped bring about a different development.") for w in wrong],
+        return text(rng, f"Which of the following most directly contributed to {e[0]}?", e[3], _wrong(rng, e, "c"),
                     sub="causation", tags=["apush", f"period_{period}", "causes"],
                     why=f"{_cap(e[0])}{when}: {e[2]} What lay behind it: {e[3]}.")
 

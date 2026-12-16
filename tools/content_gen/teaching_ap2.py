@@ -7,7 +7,7 @@ written out here are for the topics whose questions are generated.
 from __future__ import annotations
 
 from . import concept_gen
-from . import bio_gen, gov_gen, hug_gen, psych_gen, stats_gen, world_gen  # noqa: F401  (importing a generator registers its concept-table cards)
+from . import bio_gen, gov_gen, hug_gen, lang_gen, psych_gen, stats_gen, world_gen  # noqa: F401  (importing a generator registers its concept-table cards)
 from .teaching_ap import card
 
 TEACHING_AP2 = {
@@ -142,7 +142,9 @@ TEACHING_AP2 = {
         "ŷ = 40 + 5x for score against hours studied. For 6 hours, ŷ = 70; a student who scored 76 has a residual of +6."),
 }
 
-# every concept-table topic brings its own card, and so does each World History topic
-for _skill, _card in list(concept_gen.CARDS.items()) + list(world_gen.CARDS.items()):
+# every concept-table topic brings its own card, and so does each World History topic and each
+# AP Lang reading or writing topic
+for _skill, _card in (list(concept_gen.CARDS.items()) + list(world_gen.CARDS.items())
+                      + list(lang_gen.CARDS.items())):
     assert _skill not in TEACHING_AP2, _skill
     TEACHING_AP2[_skill] = _card
