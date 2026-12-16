@@ -126,7 +126,8 @@ class AboutScreen extends ConsumerWidget {
                   'Mono Project Authors, both used under the SIL Open Font '
                   'License 1.1. Interface clicks are CC0 sounds by Kenney. '
                   'AP English Literature reprints poems and passages that are '
-                  'in the public domain, from Project Gutenberg editions.',
+                  'in the public domain, from Project Gutenberg and Standard '
+                  'Ebooks editions.',
                   style: TextStyle(height: 1.5),
                 ),
               ],
