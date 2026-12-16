@@ -998,3 +998,126 @@ fair-return price :: a regulated price set equal to what the firm paid for its p
 WRONG["mic"].update({term: WRONG["mac"][term] for term in (
     "scarcity", "opportunity cost", "marginal analysis", "production possibilities curve", "absolute advantage",
     "comparative advantage", "specialization", "terms of trade", "law of demand", "law of supply", "shortage", "surplus")})
+
+WRONG["csp"] = concepts("""
+program input :: data that a program sends to a screen, speaker or file | the instructions that make up a program's code
+event :: a mistake that makes a program stop while it is running | a block of code that repeats a fixed number of times without any action from the user
+user interface :: the part of a program that stores its data between runs | the written description of how a program was developed, who wrote it and what each part does
+iterative development :: a process of writing an entire program once, from start to finish, and releasing it without changes | the repetition of a block of code
+incremental development :: a process of writing every part of a program first and testing none of it until the whole is finished | the adding of 1 to a counter each time a loop runs
+program documentation :: the instructions, written in a programming language, that the computer carries out when a program runs | a list of the errors found while testing a program
+comment :: a message that a program displays on the screen to tell its user what to do next while it runs | a line of code that the computer runs before all the others
+pair programming :: a practice in which two programs run at the same time on one computer and share its memory and files | the testing of a program by its users
+syntax error :: a mistake that lets a program run from start to finish but makes it give the wrong output for some input | a mistake that appears only when a number is too large to store
+logic error :: a mistake in spelling or punctuation that keeps a program from running at all | a mistake caused by a failure of the computer's hardware
+run-time error :: a mistake that the programming language detects and reports before the program starts running | a mistake that makes a program run more slowly than expected
+overflow error :: an error that occurs when a list is asked for an element beyond the last one it holds | an error caused by rounding a decimal number to fit the bits available
+bit :: a group of four binary digits, enough to store one decimal digit | the smallest dot of color in a digital image, with a single value
+byte :: a single binary digit, the unit in which all data is finally stored | a group of 1,000 binary digits
+binary number :: a number written in base 10, using the digits 0 through 9 | a number that has exactly two digits
+analog data :: data represented by separate values, such as the numbers in a list | data that has been compressed to save space
+digital data :: data whose values change smoothly, with no steps between them | data that can be read only by a computer connected to the Internet
+sampling :: the removal of detail from a file in order to make it smaller | the selection of a few records from a large table so that they can be checked by hand for errors
+abstraction :: the addition of detail to a model so that it matches the real world as closely as possible | the conversion of a number from base 10 to base 2
+roundoff error :: an error that occurs when a whole number is too large for the number of bits set aside to store it | a mistake made by a person typing in data
+character encoding :: a scheme that scrambles text so that only the intended reader can understand it | a way of shrinking a text file by removing repeated letters
+pixel :: the number of bits used to store each color in an image | the smallest unit of sound in a digital recording
+lossless compression :: a reduction in file size that throws away detail people are unlikely to notice | the copying of a file without any change in its size
+lossy compression :: a reduction in file size from which the original can be rebuilt exactly | the accidental loss of data when a file is sent over a network
+information :: the raw facts and figures that are collected before anyone studies them | data that describes when and how other data was created
+metadata :: the patterns and conclusions that people draw from data | a very large collection of data that is hard to process
+data set :: a single value stored under a name in a program | a chart or graph that makes a pattern in a group of numbers easy to see
+data cleaning :: the removal of every record that fails to support the conclusion that a researcher is hoping to reach from the data | the sorting of data
+filtering :: the changing of every value in a table in the same way | the combining of two tables into one larger table
+data transformation :: the choosing of only those records in a table that meet a stated condition | the display of values in a chart or map
+visualization :: the storing of data in tables so that a computer can search it quickly | the collection of data from many volunteers
+correlation :: a relationship in which a change in one variable is known to cause a change in another | a difference between two groups in a sample
+data bias :: a random error that affects each measurement differently and averages out over many readings | the use of too little data
+scalability :: the ability of a system to keep working correctly after some of its parts have failed or been removed | the number of users that a system has at one time
+citizen science :: research that studies how people behave when they use computers | a science course offered free to the public online
+crowdsourcing :: the practice of sending the same message or advertisement to a very large number of people at once | the storing of data on many computers
+variable :: a value that is fixed when a program is written and cannot change while it runs | a procedure that returns a number
+assignment statement :: an instruction that compares two values and gives true or false | an instruction that displays a value on the screen
+initialization :: the changing of a stored value each time a loop repeats | the removal of a name and its value when a program ends
+data abstraction :: the practice of storing every value in a program under its own separate name so that no detail of the data is hidden from view | the encryption of stored data
+expression :: an instruction that displays a value on the screen for the user to read | a group of statements that run only when a condition is true
+arithmetic operator :: a symbol that tests whether one value is larger than, smaller than or equal to another | a word that joins two conditions, such as AND or OR
+modulus operator :: an operation that gives the whole-number result of a division and drops the remainder | an operation that rounds a number
+order of operations :: the sequence in which the statements of a program are run | the rule that a program's statements run one at a time from the top line to the bottom
+Boolean value :: a value that is either 0 or any positive whole number | a piece of text enclosed in quotation marks
+string :: a single letter, digit or symbol | an ordered collection of numbers stored under one name
+concatenation :: the removal of part of a piece of text | the comparison of two pieces of text to see whether they match
+substring :: two pieces of text joined end to end | a piece of text written below the main line
+sequencing :: the repetition of a block of code a fixed number of times, one pass after another | the choice of one block of code or another by a test
+selection :: the execution of statements in the order in which they are written | the picking of the first item from a collection of values
+iteration :: the use of a test to decide which part of a program runs | the running of statements one after another
+trace :: the automatic running of a program many times with random input to see whether it ever fails | a message a program prints when it fails
+conditional statement :: a statement that runs a block of code a fixed number of times | a statement that stores a value under a name
+nested conditional :: two IF statements written one after the other at the same level | an IF statement inside a loop
+Boolean expression :: a piece of code that evaluates to a number | a piece of code that joins two pieces of text
+relational operator :: a symbol that adds, subtracts, multiplies or divides two numbers | a word that reverses a condition
+logical operator :: a symbol, such as < or ≥, that compares two numbers and reports whether the comparison holds | a symbol that gives the remainder of a division
+counted loop :: a block that repeats until a test becomes true, however long that takes | a block that runs only once
+condition-controlled loop :: a block that repeats a number of times fixed in advance, whatever happens | a block that runs when a test is false
+infinite loop :: a block that repeats a very large but fixed number of times and then stops | a block that never runs at all
+list :: a single value stored under a name | a named group of instructions that can be run when it is called
+element :: the number that gives a value's position in an ordered collection | the name under which a collection is stored
+index :: an individual value that is stored at some position in an ordered collection | the number of values that a collection holds
+traversal :: the process of removing every value from an ordered collection | the sorting of a collection into order
+append :: the adding of a value at the beginning of an ordered collection | the joining of two collections into one
+insert :: the replacing of the value at a chosen position in an ordered collection with a new one, leaving the length unchanged | the adding of a value at the end
+procedure :: a single instruction that stores a value under a name | a value that a block of code hands back to the line that asked for it
+parameter :: a value that the calling code supplies to a procedure at the moment the procedure is called | the result that a procedure sends back
+argument :: a name in a procedure's definition that stands for a value to be supplied later | a disagreement between two parts of a program
+return value :: a value passed into a procedure when it is called | the line of code to which a program goes back after a loop
+procedural abstraction :: the rewriting of a procedure's instructions in full at every place in a program where they are needed | the removal of unused procedures
+library :: a collection of data files, such as images and sounds, that a program reads while it runs | a document that explains how a program works
+algorithm :: a programming language used to write instructions for a computer | a problem that no method can solve
+simulation :: a program that controls a real machine directly | a test of a program with every input that a user could possibly give it
+random number generator :: a procedure that returns the same value each time it is called | a procedure that sorts numbers into order
+linear search :: a method that sorts a collection by repeatedly swapping neighboring items that are out of order | a method that sorts data
+binary search :: a method that checks each item of a collection in order from the first to the last until the target turns up | a search of base-2 numbers
+efficiency :: a measure of how often a method gives the correct answer when it is tested | a measure of how many lines of code a program has
+reasonable time :: a running time that doubles, or worse, each time one more item is added to the input | a running time of less than one second
+unreasonable time :: a running time that grows in direct proportion to the size of the input | a running time of more than one minute
+heuristic :: an approach that is guaranteed to find the best possible solution, however long the search takes | a proof that a problem cannot be solved
+optimization problem :: a problem of rewriting a working program so that it uses less memory and time | a problem that no method can solve for every input
+decision problem :: a problem of finding the best of many possible solutions | a problem for which every method runs too slowly
+undecidable problem :: a problem that can be solved, but only by a method that takes far too long to be practical | a problem with two answers
+computer network :: a single computer with more than one processor | the collection of linked pages and files that web browsers request and display
+packet :: the complete message that a sender wants to deliver, sent whole along a single fixed path | the path that data follows to its destination
+routing :: the process of breaking a message into small pieces | the process of checking that data arrived without errors
+protocol :: a device that passes data from one network to another | the unique number that identifies a device
+IP address :: the name of a website, such as example.org | a set of rules for breaking data into pieces
+TCP :: a set of rules for giving every device on the Internet a unique numeric address so that data can find it | a system of linked web pages
+World Wide Web :: the worldwide system of connected networks that carries all kinds of data | a set of rules for sending electronic mail
+bandwidth :: the time that one piece of data takes to travel from its sender to its receiver | the number of devices connected to a network
+fault tolerance :: the ability of a system to handle more users without slowing down | the checking of a program for errors before it is released
+redundancy :: the removal of repeated data from a file in order to make the file take up less space | the sending of every message twice to double its speed
+parallel computing :: the running of the steps of a task one after another, in order, on a single processor | the use of two programs to check each other's work
+distributed computing :: the use of one very powerful computer in a single place to do work that once needed many | the sharing of one file by many users
+computing innovation :: any new machine, whether or not it relies on a program | an improvement in the speed or storage capacity of an existing piece of computer hardware
+unintended consequence :: a feature that designers add to a product on purpose | a bug that stops a program from running
+digital divide :: the difference in speed and storage between older computers and the newest ones on the market | the separation of a network into parts for security
+computing bias :: an error that occurs when a number is too large to store | the preference of many users for one brand of device or one operating system over the others
+targeted advertising :: the showing of exactly the same ads to every person who visits a site | the blocking of ads by software in a browser
+digital footprint :: the amount of storage that a person's files take up | the physical space occupied by a data center
+intellectual property :: physical equipment, such as computers, cables and servers, that a company owns and uses | ideas that belong to everyone and may be used freely
+copyright :: a license that lets anyone copy, change and share a work without asking its creator | the right of the public to use a work after its creator has died
+Creative Commons :: a law that forbids any copying or reuse of a work for a fixed number of years after it is made | a website where people post their photographs
+open source :: software that may be used only by the company that wrote it | software that is given away at no cost but whose code is kept secret by its maker
+open access :: research that only paying subscribers may read | the right of the police to read private messages and files without the owner's permission
+plagiarism :: the reuse of another's work with full credit and permission | the selling of illegal copies of music or software
+personally identifiable information :: data about a group of people from which no individual can be picked out | any data stored on a personal device
+cookie :: a program that hides on a computer in order to damage its files or steal information from them | a message asking a user to reveal a password
+encryption :: the shrinking of a file so that it takes less space | the checking of a user's identity with a password before any access is granted
+symmetric key encryption :: a method in which one key scrambles a message and a second, private key is needed to unscramble it | a method with no key
+public key encryption :: a method in which sender and receiver share one secret key that both scrambles and unscrambles a message, and must keep it from everyone else | a method anyone can undo
+certificate authority :: an organization that assigns numeric addresses and domain names to devices and sites on the Internet | a program that removes malware
+multifactor authentication :: the requirement of a long password that must be changed at least once a month | the use of one password for many accounts
+strong password :: a login secret that is short and easy to remember, such as a pet's name or a birth year | a password that is written down
+phishing :: the secret recording of the keys a person presses in order to capture passwords and card numbers | the flooding of a website with traffic
+keylogging :: an attempt to trick someone into giving up private information by sending a convincing fake message | the keeping of a record of logins
+malware :: software that protects a computer by blocking harmful programs | hardware that has stopped working properly
+rogue access point :: a website built to look exactly like a real one so that visitors will type their passwords into it by mistake | a computer that has been infected with a virus
+""")

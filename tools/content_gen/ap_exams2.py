@@ -56,6 +56,12 @@ CONCEPT_COURSES = [
      "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
      "concepts, recognize them in situations and do the course's standard calculations; the real exam also asks you "
      "to read and reason from graphs of markets and firms. The free-response section is not included.\n", {}),
+    ("csp_gen", "apcsp", "AP CSP", "AP Computer Science Principles", "Programs, data & the Internet", 20261224,
+     ("computer_science", "Computer Science"), "csp", [("End-of-course exam · Multiple choice", 70, 120)],
+     "This mirrors the end-of-course exam: 70 questions in 120 minutes, four choices each. Questions ask you to "
+     "define concepts, recognize them in situations and read programs written in the exam's pseudocode. The real "
+     "exam also has eight questions with two correct answers, a set on a reading passage, and programs that move a "
+     "robot on a grid. The Create performance task is not included.\n", {}),
 ]
 
 
