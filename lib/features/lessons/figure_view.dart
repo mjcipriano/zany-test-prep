@@ -43,6 +43,7 @@ class FigureView extends StatelessWidget {
                     figure,
                     scheme.onSurface,
                     scheme.primary,
+                    DefaultTextStyle.of(context).style.fontFamily,
                   ),
                 ),
               ),
@@ -61,10 +62,13 @@ double _d(Object? v, [double fallback = 0]) => v is num
 String? _s(Object? v) => v?.toString();
 
 class _FigurePainter extends CustomPainter {
-  _FigurePainter(this.f, this.ink, this.accent);
+  _FigurePainter(this.f, this.ink, this.accent, this.font);
   final Map<String, dynamic> f;
   final Color ink;
   final Color accent;
+
+  /// The app's text font, so labels match the text around the figure.
+  final String? font;
 
   late final Paint _stroke = Paint()
     ..color = ink
@@ -107,6 +111,7 @@ class _FigurePainter extends CustomPainter {
         text: text,
         style: TextStyle(
           color: color ?? ink,
+          fontFamily: font,
           fontSize: 13,
           fontWeight: FontWeight.w700,
         ),
@@ -328,6 +333,7 @@ class _FigurePainter extends CustomPainter {
         text: text,
         style: TextStyle(
           color: color ?? ink,
+          fontFamily: font,
           fontSize: bold ? 12.5 : 10.5,
           fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
         ),
