@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "taylor_series",
-    "prompt": "What is the coefficient of x² in the Maclaurin series for e^(2x)?",
+    "prompt": "What is the coefficient of x³ in the Maclaurin series for e^(3x)?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
+        "text": "1/2",
         "rationale": "Raise the constant to the nth power."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "Divide by n!."
-      },
-      {
-        "id": "C",
-        "text": "2",
+        "text": "9/2",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "27",
+        "rationale": "Divide by n!."
+      },
+      {
         "id": "D",
-        "text": "1/2",
+        "text": "1/6",
         "rationale": "Replace x by kx: the constant is raised to the nth power."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "eᵘ = ∑uⁿ/n! with u = 2x gives the coefficient 2²/2! = 2.",
+    "correct_choice": "B",
+    "explanation": "eᵘ = ∑uⁿ/n! with u = 3x gives the coefficient 3³/3! = 9/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "taylor",
       "family:se_taylor"
     ],
-    "answer_verification": "val=2"
+    "answer_verification": "val=9/2"
   },
   {
     "question_id": "apcalcbc-calc-power-series-medium-q02",
@@ -55,38 +55,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "power_series",
-    "prompt": "What is the radius of convergence of the power series ∑ n!·xⁿ?",
+    "prompt": "What is the radius of convergence of the power series ∑ 3ⁿxⁿ?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
+        "text": "0",
         "rationale": "Apply the ratio test and solve for |x|."
       },
       {
         "id": "B",
-        "text": "∞",
-        "rationale": "Apply the ratio test and solve for |x|."
+        "text": "1/3",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "1/7",
+        "text": "1",
         "rationale": "Apply the ratio test and solve for |x|."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "Correct."
+        "text": "∞",
+        "rationale": "Apply the ratio test and solve for |x|."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The ratio (n + 1)|x| tends to ∞ unless x = 0.",
+    "correct_choice": "B",
+    "explanation": "The ratio is 3|x|, which is less than 1 when |x| < 1/3.",
     "estimated_time_seconds": 80,
     "tags": [
       "series",
       "radius",
       "family:se_radius"
     ],
-    "answer_verification": "0"
+    "answer_verification": "1/3"
   },
   {
     "question_id": "apcalcbc-calc-power-series-medium-q03",
@@ -100,38 +100,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "error_bounds",
-    "prompt": "The series ∑ (−1)ⁿ/n! (n ≥ 0) is approximated by the partial sum ending with the n = 4 term. What is the alternating series error bound?",
+    "prompt": "The series ∑ (−1)ⁿ/n! (n ≥ 0) is approximated by the partial sum ending with the n = 3 term. What is the alternating series error bound?",
     "choices": [
       {
         "id": "A",
         "text": "1/120",
-        "rationale": "Correct."
+        "rationale": "Use the very next term."
       },
       {
         "id": "B",
-        "text": "1/24",
+        "text": "1/6",
         "rationale": "The bound is the first omitted term."
       },
       {
         "id": "C",
-        "text": "1/720",
-        "rationale": "Use the very next term."
+        "text": "1/24",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1/5",
+        "text": "1/4",
         "rationale": "The terms are 1/n!, not 1/n."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The first omitted term has size 1/(5)! = 1/120.",
+    "correct_choice": "C",
+    "explanation": "The first omitted term has size 1/(4)! = 1/24.",
     "estimated_time_seconds": 80,
     "tags": [
       "series",
       "error",
       "family:se_error"
     ],
-    "answer_verification": "val=1/120"
+    "answer_verification": "val=1/24"
   },
   {
     "question_id": "apcalcbc-calc-power-series-medium-q04",
@@ -145,38 +145,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "taylor_series",
-    "prompt": "Which is the Maclaurin series for sin(2x)?",
+    "prompt": "Which is the Maclaurin series for 1/(1 + 5x)?",
     "choices": [
       {
         "id": "A",
-        "text": "1 + 2x + 4x² + 8x³ + …",
+        "text": "1 − 25x²/2! + 625x⁴/4! − …",
         "rationale": "Compare the powers, signs and factorials with the standard series."
       },
       {
         "id": "B",
-        "text": "2x − 8x³/3! + 32x⁵/5! − …",
-        "rationale": "Correct."
+        "text": "1 + 5x + 25x²/2! + 125x³/3! + …",
+        "rationale": "Compare the powers, signs and factorials with the standard series."
       },
       {
         "id": "C",
-        "text": "1 − 4x²/2! + 16x⁴/4! − …",
+        "text": "5x − 125x³/3! + 3125x⁵/5! − …",
         "rationale": "Compare the powers, signs and factorials with the standard series."
       },
       {
         "id": "D",
-        "text": "1 + 2x + 4x²/2! + 8x³/3! + …",
-        "rationale": "Compare the powers, signs and factorials with the standard series."
+        "text": "1 − 5x + 25x² − 125x³ + …",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Start from the standard series and substitute 2x (multiplying by any extra power of x).",
+    "correct_choice": "D",
+    "explanation": "Start from the standard series and substitute 5x (multiplying by any extra power of x).",
     "estimated_time_seconds": 80,
     "tags": [
       "taylor",
       "identify",
       "family:se_identify"
     ],
-    "answer_verification": "2x − 8x³/3! + 32x⁵/5! − …"
+    "answer_verification": "1 − 5x + 25x² − 125x³ + …"
   },
   {
     "question_id": "apcalcbc-calc-power-series-medium-q05",
@@ -194,26 +194,26 @@
     "choices": [
       {
         "id": "A",
+        "text": "1/6",
+        "rationale": "Raise the constant to the nth power."
+      },
+      {
+        "id": "B",
         "text": "32/3",
         "rationale": "Correct."
       },
       {
-        "id": "B",
+        "id": "C",
         "text": "1/24",
         "rationale": "Replace x by kx: the constant is raised to the nth power."
       },
       {
-        "id": "C",
+        "id": "D",
         "text": "256",
         "rationale": "Divide by n!."
-      },
-      {
-        "id": "D",
-        "text": "1/6",
-        "rationale": "Raise the constant to the nth power."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "B",
     "explanation": "eᵘ = ∑uⁿ/n! with u = 4x gives the coefficient 4⁴/4! = 32/3.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -234,22 +234,22 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "power_series",
-    "prompt": "What is the radius of convergence of the power series ∑ xⁿ/n!?",
+    "prompt": "What is the radius of convergence of the power series ∑ xⁿ/6ⁿ?",
     "choices": [
       {
         "id": "A",
-        "text": "∞",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
         "text": "0",
         "rationale": "Apply the ratio test and solve for |x|."
       },
       {
-        "id": "C",
-        "text": "1/4",
+        "id": "B",
+        "text": "∞",
         "rationale": "Apply the ratio test and solve for |x|."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "Correct."
       },
       {
         "id": "D",
@@ -257,15 +257,15 @@
         "rationale": "Apply the ratio test and solve for |x|."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The ratio |x|/(n + 1) tends to 0 for every x.",
+    "correct_choice": "C",
+    "explanation": "The ratio is |x|/6, which is less than 1 when |x| < 6.",
     "estimated_time_seconds": 80,
     "tags": [
       "series",
       "radius",
       "family:se_radius"
     ],
-    "answer_verification": "∞"
+    "answer_verification": "6"
   },
   {
     "question_id": "apcalcbc-calc-power-series-medium-q07",
@@ -283,13 +283,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "1/3",
-        "rationale": "The terms are 1/n!, not 1/n."
+        "text": "1/2",
+        "rationale": "The bound is the first omitted term."
       },
       {
         "id": "B",
-        "text": "1/2",
-        "rationale": "The bound is the first omitted term."
+        "text": "1/3",
+        "rationale": "The terms are 1/n!, not 1/n."
       },
       {
         "id": "C",
@@ -324,38 +324,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "taylor_series",
-    "prompt": "Which is the Maclaurin series for 1/(1 + 6x)?",
+    "prompt": "Which is the Maclaurin series for 1/(1 − 5x)?",
     "choices": [
       {
         "id": "A",
-        "text": "6x − 216x³/3! + 7776x⁵/5! − …",
+        "text": "1 − 25x²/2! + 625x⁴/4! − …",
         "rationale": "Compare the powers, signs and factorials with the standard series."
       },
       {
         "id": "B",
-        "text": "1 − 36x²/2! + 1296x⁴/4! − …",
+        "text": "1 + 5x + 25x²/2! + 125x³/3! + …",
         "rationale": "Compare the powers, signs and factorials with the standard series."
       },
       {
         "id": "C",
-        "text": "1 − 6x + 36x² − 216x³ + …",
+        "text": "1 + 5x + 25x² + 125x³ + …",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1 + 6x + 36x²/2! + 216x³/3! + …",
+        "text": "5x − 125x³/3! + 3125x⁵/5! − …",
         "rationale": "Compare the powers, signs and factorials with the standard series."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Start from the standard series and substitute 6x (multiplying by any extra power of x).",
+    "explanation": "Start from the standard series and substitute 5x (multiplying by any extra power of x).",
     "estimated_time_seconds": 80,
     "tags": [
       "taylor",
       "identify",
       "family:se_identify"
     ],
-    "answer_verification": "1 − 6x + 36x² − 216x³ + …"
+    "answer_verification": "1 + 5x + 25x² + 125x³ + …"
   },
   {
     "question_id": "apcalcbc-calc-power-series-medium-q09",
@@ -369,37 +369,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "taylor_series",
-    "prompt": "What is the coefficient of x⁴ in the Maclaurin series for e^(3x)?",
+    "prompt": "What is the coefficient of x² in the Maclaurin series for e^(2x)?",
     "choices": [
       {
         "id": "A",
-        "text": "1/24",
-        "rationale": "Replace x by kx: the constant is raised to the nth power."
-      },
-      {
-        "id": "B",
-        "text": "1/8",
+        "text": "1",
         "rationale": "Raise the constant to the nth power."
       },
       {
+        "id": "B",
+        "text": "1/2",
+        "rationale": "Replace x by kx: the constant is raised to the nth power."
+      },
+      {
         "id": "C",
-        "text": "81",
+        "text": "4",
         "rationale": "Divide by n!."
       },
       {
         "id": "D",
-        "text": "27/8",
+        "text": "2",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "eᵘ = ∑uⁿ/n! with u = 3x gives the coefficient 3⁴/4! = 27/8.",
+    "explanation": "eᵘ = ∑uⁿ/n! with u = 2x gives the coefficient 2²/2! = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "taylor",
       "family:se_taylor"
     ],
-    "answer_verification": "val=27/8"
+    "answer_verification": "val=2"
   },
   {
     "question_id": "apcalcbc-calc-power-series-medium-q10",
@@ -413,7 +413,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "power_series",
-    "prompt": "What is the radius of convergence of the power series ∑ xⁿ/6ⁿ?",
+    "prompt": "What is the radius of convergence of the power series ∑ 7ⁿxⁿ?",
     "choices": [
       {
         "id": "A",
@@ -422,7 +422,7 @@
       },
       {
         "id": "B",
-        "text": "6",
+        "text": "1/7",
         "rationale": "Correct."
       },
       {
@@ -437,14 +437,14 @@
       }
     ],
     "correct_choice": "B",
-    "explanation": "The ratio is |x|/6, which is less than 1 when |x| < 6.",
+    "explanation": "The ratio is 7|x|, which is less than 1 when |x| < 1/7.",
     "estimated_time_seconds": 80,
     "tags": [
       "series",
       "radius",
       "family:se_radius"
     ],
-    "answer_verification": "6"
+    "answer_verification": "1/7"
   },
   {
     "question_id": "apcalcbc-calc-power-series-medium-q11",
@@ -458,38 +458,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "error_bounds",
-    "prompt": "The series ∑ (−1)ⁿ/n! (n ≥ 0) is approximated by the partial sum ending with the n = 3 term. What is the alternating series error bound?",
+    "prompt": "The series ∑ (−1)ⁿ/n! (n ≥ 0) is approximated by the partial sum ending with the n = 5 term. What is the alternating series error bound?",
     "choices": [
       {
         "id": "A",
-        "text": "1/6",
-        "rationale": "The bound is the first omitted term."
+        "text": "1/5040",
+        "rationale": "Use the very next term."
       },
       {
         "id": "B",
-        "text": "1/4",
-        "rationale": "The terms are 1/n!, not 1/n."
+        "text": "1/120",
+        "rationale": "The bound is the first omitted term."
       },
       {
         "id": "C",
-        "text": "1/24",
+        "text": "1/720",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1/120",
-        "rationale": "Use the very next term."
+        "text": "1/6",
+        "rationale": "The terms are 1/n!, not 1/n."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The first omitted term has size 1/(4)! = 1/24.",
+    "explanation": "The first omitted term has size 1/(6)! = 1/720.",
     "estimated_time_seconds": 80,
     "tags": [
       "series",
       "error",
       "family:se_error"
     ],
-    "answer_verification": "val=1/24"
+    "answer_verification": "val=1/720"
   },
   {
     "question_id": "apcalcbc-calc-power-series-medium-q12",
@@ -503,37 +503,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "taylor_series",
-    "prompt": "Which is the Maclaurin series for 1/(1 + 3x)?",
+    "prompt": "Which is the Maclaurin series for cos(4x)?",
     "choices": [
       {
         "id": "A",
-        "text": "3x − 27x³/3! + 243x⁵/5! − …",
+        "text": "1 + 4x + 16x²/2! + 64x³/3! + …",
         "rationale": "Compare the powers, signs and factorials with the standard series."
       },
       {
         "id": "B",
-        "text": "1 − 9x²/2! + 81x⁴/4! − …",
+        "text": "4x − 64x³/3! + 1024x⁵/5! − …",
         "rationale": "Compare the powers, signs and factorials with the standard series."
       },
       {
         "id": "C",
-        "text": "1 − 3x + 9x² − 27x³ + …",
+        "text": "1 − 16x²/2! + 256x⁴/4! − …",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1 + 3x + 9x²/2! + 27x³/3! + …",
+        "text": "1 + 4x + 16x² + 64x³ + …",
         "rationale": "Compare the powers, signs and factorials with the standard series."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Start from the standard series and substitute 3x (multiplying by any extra power of x).",
+    "explanation": "Start from the standard series and substitute 4x (multiplying by any extra power of x).",
     "estimated_time_seconds": 80,
     "tags": [
       "taylor",
       "identify",
       "family:se_identify"
     ],
-    "answer_verification": "1 − 3x + 9x² − 27x³ + …"
+    "answer_verification": "1 − 16x²/2! + 256x⁴/4! − …"
   }
 ]

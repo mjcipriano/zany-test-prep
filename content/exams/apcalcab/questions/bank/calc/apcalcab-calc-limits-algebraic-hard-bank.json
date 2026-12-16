@@ -10,39 +10,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "limit_laws",
-    "prompt": "Suppose the limit of f(x) as x approaches −3 is 3 and the limit of g(x) as x approaches −3 is 5. What is the limit of [f(x)]² / (g(x) − 3) as x approaches −3?",
+    "subskill": "squeeze_theorem",
+    "prompt": "Suppose 8x ≤ f(x) ≤ x² + 16 for all x. What is the limit of f(x) as x approaches 4?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "[f(x)]² tends to the square of the limit, not twice the limit."
+        "text": "16",
+        "rationale": "Both bounds equal 2a² at the point."
       },
       {
         "id": "B",
-        "text": "3/2",
-        "rationale": "Square the limit of f."
+        "text": "0",
+        "rationale": "The bounds meet at a non-zero value."
       },
       {
         "id": "C",
-        "text": "9/2",
+        "text": "32",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "9/8",
-        "rationale": "Keep the sign in the denominator."
+        "text": "8",
+        "rationale": "Evaluate the bounds at x = 4."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Powers, differences and quotients of limits behave as expected when the denominator's limit is not 0: (3)² / (5 − 3) = 9/2.",
+    "explanation": "At x = 4 both bounds equal 32: 8(4) = 32 and 4² + 16 = 32. By the squeeze theorem the limit is 32.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
-      "properties",
-      "family:lim_laws"
+      "squeeze",
+      "family:lim_squeeze"
     ],
-    "answer_verification": "val=9/2"
+    "answer_verification": "val=32"
   },
   {
     "question_id": "apcalcab-calc-limits-algebraic-hard-b0002",
@@ -55,39 +55,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "evaluate_limits",
-    "prompt": "What is the limit of (x³ − 125) / (x − 5) as x approaches 5?",
+    "subskill": "squeeze_theorem",
+    "prompt": "Suppose 2x ≤ f(x) ≤ x² + 1 for all x. What is the limit of f(x) as x approaches 1?",
     "choices": [
       {
         "id": "A",
-        "text": "25",
-        "rationale": "x³ − a³ = (x − a)(x² + ax + a²): all three terms tend to a²."
+        "text": "12",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "0/0 is indeterminate: factor the difference of cubes."
+        "text": "1",
+        "rationale": "Both bounds equal 2a² at the point."
       },
       {
         "id": "C",
-        "text": "75",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "The bounds meet at a non-zero value."
       },
       {
         "id": "D",
-        "text": "50",
-        "rationale": "The remaining factor is x² + ax + a², which tends to 3a²."
+        "text": "2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "x³ − 125 = (x − 5)(x² + 5x + 25). After cancelling, substitute x = 5: 3·25 = 75.",
+    "correct_choice": "D",
+    "explanation": "At x = 1 both bounds equal 2: 2(1) = 2 and 1² + 1 = 2. By the squeeze theorem the limit is 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
-      "factoring",
-      "family:lim_algebraic"
+      "squeeze",
+      "family:lim_squeeze"
     ],
-    "answer_verification": "val=75"
+    "answer_verification": "val=2"
   },
   {
     "question_id": "apcalcab-calc-limits-algebraic-hard-b0003",
@@ -101,266 +101,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate_limits",
-    "prompt": "What is the limit of (x³ − 8) / (x − 2) as x approaches 2?",
+    "prompt": "What is the limit of (1 − cos(4x)) / x² as x approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "The remaining factor is x² + ax + a², which tends to 3a²."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "0/0 is indeterminate: factor the difference of cubes."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "x³ − a³ = (x − a)(x² + ax + a²): all three terms tend to a²."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "x³ − 8 = (x − 2)(x² + 2x + 4). After cancelling, substitute x = 2: 3·4 = 12.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "factoring",
-      "family:lim_algebraic"
-    ],
-    "answer_verification": "val=12"
-  },
-  {
-    "question_id": "apcalcab-calc-limits-algebraic-hard-b0004",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcab-calc-limits-algebraic-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "limit_laws",
-    "prompt": "Suppose the limit of f(x) as x approaches 5 is 6 and the limit of g(x) as x approaches 5 is −1. What is the limit of [f(x)]² / (g(x) + 3) as x approaches 5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-9",
-        "rationale": "Keep the sign in the denominator."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Square the limit of f."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "[f(x)]² tends to the square of the limit, not twice the limit."
-      },
-      {
-        "id": "D",
-        "text": "18",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Powers, differences and quotients of limits behave as expected when the denominator's limit is not 0: (6)² / (−1 + 3) = 18.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "properties",
-      "family:lim_laws"
-    ],
-    "answer_verification": "val=18"
-  },
-  {
-    "question_id": "apcalcab-calc-limits-algebraic-hard-b0005",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcab-calc-limits-algebraic-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "squeeze_theorem",
-    "prompt": "Suppose 8x ≤ f(x) ≤ x² + 16 for all x. What is the limit of f(x) as x approaches 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "32",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "The bounds meet at a non-zero value."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "Evaluate the bounds at x = 4."
-      },
-      {
-        "id": "D",
-        "text": "16",
-        "rationale": "Both bounds equal 2a² at the point."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "At x = 4 both bounds equal 32: 8(4) = 32 and 4² + 16 = 32. By the squeeze theorem the limit is 32.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "squeeze",
-      "family:lim_squeeze"
-    ],
-    "answer_verification": "val=32"
-  },
-  {
-    "question_id": "apcalcab-calc-limits-algebraic-hard-b0006",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcab-calc-limits-algebraic-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "limit_laws",
-    "prompt": "Suppose the limit of f(x) as x approaches 6 is −2 and the limit of g(x) as x approaches 6 is 7. What is the limit of [f(x)]² / (g(x) − 3) as x approaches 6?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-1",
-        "rationale": "[f(x)]² tends to the square of the limit, not twice the limit."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-1/2",
-        "rationale": "Square the limit of f."
-      },
-      {
-        "id": "D",
-        "text": "2/5",
-        "rationale": "Keep the sign in the denominator."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Powers, differences and quotients of limits behave as expected when the denominator's limit is not 0: (−2)² / (7 − 3) = 1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "properties",
-      "family:lim_laws"
-    ],
-    "answer_verification": "val=1"
-  },
-  {
-    "question_id": "apcalcab-calc-limits-algebraic-hard-b0007",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcab-calc-limits-algebraic-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "evaluate_limits",
-    "prompt": "What is the limit of (1 − cos(5x)) / x² as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; the quotient tends to a non-zero number."
-      },
-      {
-        "id": "B",
-        "text": "25/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "1",
         "rationale": "sin(u)/u → 1 only when the same u appears on top and bottom."
       },
       {
-        "id": "D",
-        "text": "5/2",
+        "id": "B",
+        "text": "2",
         "rationale": "Check which coefficient belongs on top."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "0/0 is indeterminate; the quotient tends to a non-zero number."
+      },
+      {
+        "id": "D",
+        "text": "8",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "1 − cos(u) behaves like u²/2 near 0, so the quotient tends to (5x)²/(2x²) = 25/2. (L'Hospital's rule twice gives the same value.)",
+    "correct_choice": "D",
+    "explanation": "1 − cos(u) behaves like u²/2 near 0, so the quotient tends to (4x)²/(2x²) = 8. (L'Hospital's rule twice gives the same value.)",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
       "trig",
       "family:lim_trig"
     ],
-    "answer_verification": "val=25/2"
+    "answer_verification": "val=8"
   },
   {
-    "question_id": "apcalcab-calc-limits-algebraic-hard-b0008",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcab-calc-limits-algebraic-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "squeeze_theorem",
-    "prompt": "Suppose 6x ≤ f(x) ≤ x² + 9 for all x. What is the limit of f(x) as x approaches 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9",
-        "rationale": "Both bounds equal 2a² at the point."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "The bounds meet at a non-zero value."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "Evaluate the bounds at x = 3."
-      },
-      {
-        "id": "D",
-        "text": "18",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "At x = 3 both bounds equal 18: 6(3) = 18 and 3² + 9 = 18. By the squeeze theorem the limit is 18.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "squeeze",
-      "family:lim_squeeze"
-    ],
-    "answer_verification": "val=18"
-  },
-  {
-    "question_id": "apcalcab-calc-limits-algebraic-hard-b0009",
+    "question_id": "apcalcab-calc-limits-algebraic-hard-b0004",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -405,7 +180,7 @@
     "answer_verification": "val=9/2"
   },
   {
-    "question_id": "apcalcab-calc-limits-algebraic-hard-b0010",
+    "question_id": "apcalcab-calc-limits-algebraic-hard-b0005",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -450,7 +225,7 @@
     "answer_verification": "val=9/4"
   },
   {
-    "question_id": "apcalcab-calc-limits-algebraic-hard-b0011",
+    "question_id": "apcalcab-calc-limits-algebraic-hard-b0006",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -495,7 +270,7 @@
     "answer_verification": "val=2"
   },
   {
-    "question_id": "apcalcab-calc-limits-algebraic-hard-b0012",
+    "question_id": "apcalcab-calc-limits-algebraic-hard-b0007",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -540,7 +315,7 @@
     "answer_verification": "val=8"
   },
   {
-    "question_id": "apcalcab-calc-limits-algebraic-hard-b0013",
+    "question_id": "apcalcab-calc-limits-algebraic-hard-b0008",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -585,7 +360,7 @@
     "answer_verification": "val=32"
   },
   {
-    "question_id": "apcalcab-calc-limits-algebraic-hard-b0014",
+    "question_id": "apcalcab-calc-limits-algebraic-hard-b0009",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -630,7 +405,7 @@
     "answer_verification": "val=-3"
   },
   {
-    "question_id": "apcalcab-calc-limits-algebraic-hard-b0015",
+    "question_id": "apcalcab-calc-limits-algebraic-hard-b0010",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -675,7 +450,7 @@
     "answer_verification": "val=2"
   },
   {
-    "question_id": "apcalcab-calc-limits-algebraic-hard-b0016",
+    "question_id": "apcalcab-calc-limits-algebraic-hard-b0011",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -720,7 +495,7 @@
     "answer_verification": "val=108"
   },
   {
-    "question_id": "apcalcab-calc-limits-algebraic-hard-b0017",
+    "question_id": "apcalcab-calc-limits-algebraic-hard-b0012",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -765,7 +540,7 @@
     "answer_verification": "val=16/3"
   },
   {
-    "question_id": "apcalcab-calc-limits-algebraic-hard-b0018",
+    "question_id": "apcalcab-calc-limits-algebraic-hard-b0013",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -810,7 +585,7 @@
     "answer_verification": "val=18"
   },
   {
-    "question_id": "apcalcab-calc-limits-algebraic-hard-b0019",
+    "question_id": "apcalcab-calc-limits-algebraic-hard-b0014",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -855,7 +630,7 @@
     "answer_verification": "val=2"
   },
   {
-    "question_id": "apcalcab-calc-limits-algebraic-hard-b0020",
+    "question_id": "apcalcab-calc-limits-algebraic-hard-b0015",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -898,5 +673,230 @@
       "family:lim_laws"
     ],
     "answer_verification": "val=32"
+  },
+  {
+    "question_id": "apcalcab-calc-limits-algebraic-hard-b0016",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcab-calc-limits-algebraic-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "limit_laws",
+    "prompt": "Suppose the limit of f(x) as x approaches 2 is 6 and the limit of g(x) as x approaches 2 is 3. What is the limit of [f(x)]² / (g(x) + 1) as x approaches 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "18",
+        "rationale": "Keep the sign in the denominator."
+      },
+      {
+        "id": "B",
+        "text": "9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "3/2",
+        "rationale": "Square the limit of f."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "[f(x)]² tends to the square of the limit, not twice the limit."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Powers, differences and quotients of limits behave as expected when the denominator's limit is not 0: (6)² / (3 + 1) = 9.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "properties",
+      "family:lim_laws"
+    ],
+    "answer_verification": "val=9"
+  },
+  {
+    "question_id": "apcalcab-calc-limits-algebraic-hard-b0017",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcab-calc-limits-algebraic-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate_limits",
+    "prompt": "What is the limit of (1 − cos(9x)) / x² as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "0/0 is indeterminate; the quotient tends to a non-zero number."
+      },
+      {
+        "id": "B",
+        "text": "9/2",
+        "rationale": "Check which coefficient belongs on top."
+      },
+      {
+        "id": "C",
+        "text": "81/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "1",
+        "rationale": "sin(u)/u → 1 only when the same u appears on top and bottom."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "1 − cos(u) behaves like u²/2 near 0, so the quotient tends to (9x)²/(2x²) = 81/2. (L'Hospital's rule twice gives the same value.)",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "trig",
+      "family:lim_trig"
+    ],
+    "answer_verification": "val=81/2"
+  },
+  {
+    "question_id": "apcalcab-calc-limits-algebraic-hard-b0018",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcab-calc-limits-algebraic-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate_limits",
+    "prompt": "What is the limit of (√(x + 36) − 6) / x as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/12",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "0/0 is indeterminate: multiply by the conjugate first."
+      },
+      {
+        "id": "C",
+        "text": "1/72",
+        "rationale": "The denominator tends to 2a, not 2a²."
+      },
+      {
+        "id": "D",
+        "text": "1/6",
+        "rationale": "Multiplying by the conjugate leaves √(x + a²) + a, which tends to 2a."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Multiply top and bottom by √(x + 36) + 6: the quotient becomes 1/(√(x + 36) + 6), which tends to 1/12.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "conjugate",
+      "family:lim_algebraic"
+    ],
+    "answer_verification": "val=1/12"
+  },
+  {
+    "question_id": "apcalcab-calc-limits-algebraic-hard-b0019",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcab-calc-limits-algebraic-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate_limits",
+    "prompt": "What is the limit of (x³ − 125) / (x − 5) as x approaches 5?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "75",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "25",
+        "rationale": "x³ − a³ = (x − a)(x² + ax + a²): all three terms tend to a²."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "0/0 is indeterminate: factor the difference of cubes."
+      },
+      {
+        "id": "D",
+        "text": "50",
+        "rationale": "The remaining factor is x² + ax + a², which tends to 3a²."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "x³ − 125 = (x − 5)(x² + 5x + 25). After cancelling, substitute x = 5: 3·25 = 75.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "factoring",
+      "family:lim_algebraic"
+    ],
+    "answer_verification": "val=75"
+  },
+  {
+    "question_id": "apcalcab-calc-limits-algebraic-hard-b0020",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcab-calc-limits-algebraic-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "squeeze_theorem",
+    "prompt": "Suppose 2x ≤ f(x) ≤ x² + 1 for all x. What is the limit of f(x) as x approaches 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "Both bounds equal 2a² at the point."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "The bounds meet at a non-zero value."
+      },
+      {
+        "id": "D",
+        "text": "-1",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "At x = 1 both bounds equal 2: 2(1) = 2 and 1² + 1 = 2. By the squeeze theorem the limit is 2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "squeeze",
+      "family:lim_squeeze"
+    ],
+    "answer_verification": "val=2"
   }
 ]

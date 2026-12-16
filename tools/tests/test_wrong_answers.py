@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from content_gen import apush_gen, concept_gen, lang_gen, world_gen  # noqa: E402,F401
 from content_gen import bio_gen, gov_gen, hug_gen, psych_gen, stats_gen  # noqa: E402,F401  (fill concept_gen.ROWS)
+from content_gen import csp_gen, env_gen, lit_gen, macro_gen, micro_gen  # noqa: E402,F401  (the same)
 from content_gen import wrong_apush, wrong_concepts, wrong_world  # noqa: E402
 from content_gen.lang_reading import READ  # noqa: E402
 from content_gen.lang_writing import WRITE  # noqa: E402
@@ -89,7 +90,7 @@ class ConceptTableTests(unittest.TestCase):
         covered = collections.defaultdict(dict)
         for skill, rows in concept_gen.ROWS.items():
             covered[skill.split("_")[0]].update({r[0]: r[1] for r in rows})
-        self.assertEqual(set(wrong_concepts.WRONG), {"psy", "hug", "gov", "bio", "stat", "lang"})
+        self.assertEqual(set(wrong_concepts.WRONG), {"psy", "hug", "gov", "bio", "stat", "lang", "env", "mac", "mic", "csp", "lit"})
         for prefix, table in wrong_concepts.WRONG.items():
             self.assertEqual(set(table), set(covered[prefix]), prefix)
             real = set(covered[prefix].values())

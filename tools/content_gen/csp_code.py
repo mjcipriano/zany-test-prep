@@ -7,7 +7,7 @@ Every answer is computed here by running the same steps in Python.
 """
 from __future__ import annotations
 
-from .ap_core import code, text
+from .ap_core import Degenerate, by_rank, code, retrying, text
 
 TAGS = ["computer_science", "code"]
 RUN = "What is displayed when the program runs?"
@@ -38,12 +38,14 @@ def ask(rng, stim, prompt, right, wrong, *, sub, why, tags=()):
             if w not in seen and len(opts) < 3:
                 seen.add(w)
                 opts.append((w, "Follow the program one line at a time."))
-    assert len(opts) >= 3, (prompt, right, wrong)
-    return text(rng, prompt, right, opts[:4], sub=sub, why=why, est=90, tags=TAGS + list(tags), stim=stim)
+    if len(opts) < 3:
+        raise Degenerate(prompt, right, wrong)
+    return text(rng, prompt, right, by_rank(rng, right, opts, slips="step"), sub=sub, why=why, est=90, tags=TAGS + list(tags), stim=stim)
 
 
 # --------------------------------------------------------------------------- variables
 
+@retrying
 def cp_assign(rng, d):
     """Assignment: values change in order, and MOD gives a remainder."""
     if d == "easy":
@@ -113,6 +115,7 @@ def cp_assign(rng, d):
 
 # --------------------------------------------------------------------------- selection
 
+@retrying
 def cp_cond(rng, d):
     """IF and ELSE, nested conditions, AND / OR / NOT."""
     if d == "easy":
@@ -177,6 +180,7 @@ def cp_cond(rng, d):
 
 # --------------------------------------------------------------------------- iteration
 
+@retrying
 def cp_loop(rng, d):
     """REPEAT n TIMES and REPEAT UNTIL."""
     if d == "easy":
@@ -241,6 +245,7 @@ def _show(xs):
     return "[" + ", ".join(map(str, xs)) + "]"
 
 
+@retrying
 def cp_list(rng, d):
     """Lists start at index 1; APPEND, INSERT, REMOVE, LENGTH, FOR EACH."""
     xs = rng.sample(range(2, 40), 5)
@@ -323,6 +328,7 @@ def cp_list(rng, d):
 
 # --------------------------------------------------------------------------- procedures
 
+@retrying
 def cp_proc(rng, d):
     """Procedures: parameters, arguments and returned values."""
     if d == "easy":
@@ -364,6 +370,7 @@ def cp_proc(rng, d):
 
 # --------------------------------------------------------------------------- searching
 
+@retrying
 def cp_search(rng, d):
     """Linear and binary search: how many elements are examined."""
     if d == "easy":
@@ -401,6 +408,7 @@ def cp_search(rng, d):
 
 # --------------------------------------------------------------------------- binary numbers
 
+@retrying
 def cp_binary(rng, d):
     """Binary and decimal, and how many values a number of bits can hold."""
     if d == "easy":

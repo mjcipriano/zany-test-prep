@@ -10,39 +10,59 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "electrolysis",
-    "prompt": "A current of 9.65 A flows for 10,000 s through a solution containing Au³⁺. How many moles of gold are deposited? (F = 96,500 C/mol e⁻)",
+    "subskill": "cell_roles",
+    "prompt": "A galvanic cell is built from Pb and Mg electrodes in solutions of their ions. Based on the table, which species is reduced?",
     "choices": [
       {
         "id": "A",
-        "text": "1 mol",
-        "rationale": "Each Au³⁺ ion needs 3 electrons."
+        "text": "Mg(s)",
+        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
       },
       {
         "id": "B",
-        "text": "3 mol",
-        "rationale": "Divide the moles of electrons by the charge on the ion."
+        "text": "Pb²⁺(aq)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.25 mol",
-        "rationale": "Each Au³⁺ ion needs 3 electrons."
+        "text": "Mg²⁺(aq)",
+        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
       },
       {
         "id": "D",
-        "text": "0.333 mol",
-        "rationale": "Correct."
+        "text": "Pb(s)",
+        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "96500 C ÷ 96,500 = 1 mol e⁻. Each Au³⁺ needs 3 e⁻, so 1/3 = 0.3333 mol of gold.",
+    "correct_choice": "B",
+    "explanation": "The half-reaction with the higher E° runs as a reduction.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
-      "electrolysis",
-      "family:te_electrolysis"
+      "galvanic",
+      "family:te_cell"
     ],
-    "answer_verification": "val=0.333 mol"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Standard reduction potentials",
+        "headers": [
+          "Half-reaction",
+          "E° (V)"
+        ],
+        "rows": [
+          [
+            "Pb²⁺(aq) + 2e⁻ → Pb(s)",
+            "−0.13"
+          ],
+          [
+            "Mg²⁺(aq) + 2e⁻ → Mg(s)",
+            "−2.37"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Pb²⁺(aq)"
   },
   {
     "question_id": "apchem-chem-electrochemistry-medium-b0002",
@@ -56,38 +76,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "electrolysis",
-    "prompt": "A current of 19.3 A flows for 2,500 s through a solution containing Ni²⁺. How many moles of nickel are deposited? (F = 96,500 C/mol e⁻)",
+    "prompt": "A current of 9.65 A flows for 1,000 s through a solution containing Zn²⁺. How many moles of zinc are deposited? (F = 96,500 C/mol e⁻)",
     "choices": [
       {
         "id": "A",
-        "text": "0.5 mol",
-        "rationale": "Each Ni²⁺ ion needs 2 electrons."
+        "text": "0.0333 mol",
+        "rationale": "Each Zn²⁺ ion needs 2 electrons."
       },
       {
         "id": "B",
-        "text": "0.25 mol",
-        "rationale": "Correct."
+        "text": "0.1 mol",
+        "rationale": "Each Zn²⁺ ion needs 2 electrons."
       },
       {
         "id": "C",
-        "text": "1 mol",
-        "rationale": "Divide the moles of electrons by the charge on the ion."
+        "text": "0.05 mol",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.167 mol",
-        "rationale": "Each Ni²⁺ ion needs 2 electrons."
+        "text": "0.2 mol",
+        "rationale": "Divide the moles of electrons by the charge on the ion."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "48250 C ÷ 96,500 = 0.5 mol e⁻. Each Ni²⁺ needs 2 e⁻, so 0.5/2 = 0.25 mol of nickel.",
+    "correct_choice": "C",
+    "explanation": "9650 C ÷ 96,500 = 0.1 mol e⁻. Each Zn²⁺ needs 2 e⁻, so 0.1/2 = 0.05 mol of zinc.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
       "electrolysis",
       "family:te_electrolysis"
     ],
-    "answer_verification": "val=0.25 mol"
+    "answer_verification": "val=0.05 mol"
   },
   {
     "question_id": "apchem-chem-electrochemistry-medium-b0003",
@@ -101,31 +121,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "cell_roles",
-    "prompt": "A galvanic cell is built from Cu and Zn electrodes in solutions of their ions. Based on the table, which metal is the cathode?",
+    "prompt": "A galvanic cell is built from Fe and Zn electrodes in solutions of their ions. Based on the table, which metal is the cathode?",
     "choices": [
       {
         "id": "A",
-        "text": "Zn",
-        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
-      },
-      {
-        "id": "B",
         "text": "Neither; the salt bridge is the cathode",
         "rationale": "The salt bridge only carries ions to balance charge."
       },
       {
+        "id": "B",
+        "text": "Fe",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "Both, depending on the time elapsed",
-        "rationale": "The roles are fixed by the reduction potentials."
+        "text": "Zn",
+        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
       },
       {
         "id": "D",
-        "text": "Cu",
-        "rationale": "Correct."
+        "text": "Both, depending on the time elapsed",
+        "rationale": "The roles are fixed by the reduction potentials."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Cu's ion has the higher reduction potential, so it is reduced, and reduction occurs at the cathode.",
+    "correct_choice": "B",
+    "explanation": "Fe's ion has the higher reduction potential, so it is reduced, and reduction occurs at the cathode.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
@@ -142,8 +162,8 @@
         ],
         "rows": [
           [
-            "Cu²⁺(aq) + 2e⁻ → Cu(s)",
-            "+0.34"
+            "Fe²⁺(aq) + 2e⁻ → Fe(s)",
+            "−0.44"
           ],
           [
             "Zn²⁺(aq) + 2e⁻ → Zn(s)",
@@ -152,7 +172,7 @@
         ]
       }
     },
-    "answer_verification": "Cu"
+    "answer_verification": "Fe"
   },
   {
     "question_id": "apchem-chem-electrochemistry-medium-b0004",
@@ -166,31 +186,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "cell_roles",
-    "prompt": "A galvanic cell is built from Ag and Zn electrodes in solutions of their ions. Based on the table, which species is reduced?",
+    "prompt": "A galvanic cell is built from Ni and Mg electrodes in solutions of their ions. Based on the table, which metal is the cathode?",
     "choices": [
       {
         "id": "A",
-        "text": "Zn²⁺(aq)",
+        "text": "Mg",
         "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
       },
       {
         "id": "B",
-        "text": "Ag⁺(aq)",
+        "text": "Ni",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Zn(s)",
-        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
+        "text": "Neither; the salt bridge is the cathode",
+        "rationale": "The salt bridge only carries ions to balance charge."
       },
       {
         "id": "D",
-        "text": "Ag(s)",
-        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
+        "text": "Both, depending on the time elapsed",
+        "rationale": "The roles are fixed by the reduction potentials."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The half-reaction with the higher E° runs as a reduction.",
+    "explanation": "Ni's ion has the higher reduction potential, so it is reduced, and reduction occurs at the cathode.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
@@ -207,17 +227,17 @@
         ],
         "rows": [
           [
-            "Ag⁺(aq) + e⁻ → Ag(s)",
-            "+0.80"
+            "Ni²⁺(aq) + 2e⁻ → Ni(s)",
+            "−0.25"
           ],
           [
-            "Zn²⁺(aq) + 2e⁻ → Zn(s)",
-            "−0.76"
+            "Mg²⁺(aq) + 2e⁻ → Mg(s)",
+            "−2.37"
           ]
         ]
       }
     },
-    "answer_verification": "Ag⁺(aq)"
+    "answer_verification": "Ni"
   },
   {
     "question_id": "apchem-chem-electrochemistry-medium-b0005",
@@ -231,31 +251,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "cell_roles",
-    "prompt": "A galvanic cell is built from Ni and Zn electrodes in solutions of their ions. Based on the table, which metal is the anode?",
+    "prompt": "A galvanic cell is built from Fe and Zn electrodes in solutions of their ions. Based on the table, which species is oxidized?",
     "choices": [
       {
         "id": "A",
-        "text": "Ni",
+        "text": "Fe²⁺(aq)",
         "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
       },
       {
         "id": "B",
-        "text": "Both, depending on the time elapsed",
-        "rationale": "The roles are fixed by the reduction potentials."
+        "text": "Fe(s)",
+        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
       },
       {
         "id": "C",
-        "text": "Zn",
+        "text": "Zn(s)",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Neither; the salt bridge is the anode",
-        "rationale": "The salt bridge only carries ions to balance charge."
+        "text": "Zn²⁺(aq)",
+        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Zn has the lower reduction potential, so it is oxidized, and oxidation occurs at the anode.",
+    "explanation": "Zn has the lower reduction potential, so the metal is oxidized.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
@@ -272,8 +292,8 @@
         ],
         "rows": [
           [
-            "Ni²⁺(aq) + 2e⁻ → Ni(s)",
-            "−0.25"
+            "Fe²⁺(aq) + 2e⁻ → Fe(s)",
+            "−0.44"
           ],
           [
             "Zn²⁺(aq) + 2e⁻ → Zn(s)",
@@ -282,7 +302,7 @@
         ]
       }
     },
-    "answer_verification": "Zn"
+    "answer_verification": "Zn(s)"
   },
   {
     "question_id": "apchem-chem-electrochemistry-medium-b0006",
@@ -295,59 +315,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "cell_roles",
-    "prompt": "A galvanic cell is built from Pb and Ni electrodes in solutions of their ions. Based on the table, which metal is the anode?",
+    "subskill": "electrolysis",
+    "prompt": "A current of 9.65 A flows for 1,000 s through a solution containing Ag⁺. How many moles of silver are deposited? (F = 96,500 C/mol e⁻)",
     "choices": [
       {
         "id": "A",
-        "text": "Ni",
+        "text": "0.1 mol",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "Pb",
-        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
+        "text": "0.4 mol",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "C",
-        "text": "Neither; the salt bridge is the anode",
-        "rationale": "The salt bridge only carries ions to balance charge."
+        "text": "0.05 mol",
+        "rationale": "Each Ag⁺ ion needs 1 electron."
       },
       {
         "id": "D",
-        "text": "Both, depending on the time elapsed",
-        "rationale": "The roles are fixed by the reduction potentials."
+        "text": "0.2 mol",
+        "rationale": "Divide the moles of electrons by the charge on the ion."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Ni has the lower reduction potential, so it is oxidized, and oxidation occurs at the anode.",
+    "explanation": "9650 C ÷ 96,500 = 0.1 mol e⁻. Each Ag⁺ needs 1 e⁻, so 0.1/1 = 0.1 mol of silver.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
-      "galvanic",
-      "family:te_cell"
+      "electrolysis",
+      "family:te_electrolysis"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Standard reduction potentials",
-        "headers": [
-          "Half-reaction",
-          "E° (V)"
-        ],
-        "rows": [
-          [
-            "Pb²⁺(aq) + 2e⁻ → Pb(s)",
-            "−0.13"
-          ],
-          [
-            "Ni²⁺(aq) + 2e⁻ → Ni(s)",
-            "−0.25"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Ni"
+    "answer_verification": "val=0.1 mol"
   },
   {
     "question_id": "apchem-chem-electrochemistry-medium-b0007",
@@ -361,38 +361,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "electrolysis",
-    "prompt": "A current of 9.65 A flows for 1,000 s through a solution containing Cu²⁺. How many moles of copper are deposited? (F = 96,500 C/mol e⁻)",
+    "prompt": "A current of 9.65 A flows for 10,000 s through a solution containing Al³⁺. How many moles of aluminum are deposited? (F = 96,500 C/mol e⁻)",
     "choices": [
       {
         "id": "A",
-        "text": "0.0333 mol",
-        "rationale": "Each Cu²⁺ ion needs 2 electrons."
-      },
-      {
-        "id": "B",
-        "text": "0.2 mol",
+        "text": "3 mol",
         "rationale": "Divide the moles of electrons by the charge on the ion."
       },
       {
+        "id": "B",
+        "text": "0.25 mol",
+        "rationale": "Each Al³⁺ ion needs 3 electrons."
+      },
+      {
         "id": "C",
-        "text": "0.1 mol",
-        "rationale": "Each Cu²⁺ ion needs 2 electrons."
+        "text": "0.333 mol",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.05 mol",
-        "rationale": "Correct."
+        "text": "1 mol",
+        "rationale": "Each Al³⁺ ion needs 3 electrons."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "9650 C ÷ 96,500 = 0.1 mol e⁻. Each Cu²⁺ needs 2 e⁻, so 0.1/2 = 0.05 mol of copper.",
+    "correct_choice": "C",
+    "explanation": "96500 C ÷ 96,500 = 1 mol e⁻. Each Al³⁺ needs 3 e⁻, so 1/3 = 0.3333 mol of aluminum.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
       "electrolysis",
       "family:te_electrolysis"
     ],
-    "answer_verification": "val=0.05 mol"
+    "answer_verification": "val=0.333 mol"
   },
   {
     "question_id": "apchem-chem-electrochemistry-medium-b0008",
@@ -405,59 +405,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "cell_roles",
-    "prompt": "A galvanic cell is built from Pb and Al electrodes in solutions of their ions. Based on the table, which species is reduced?",
+    "subskill": "electrolysis",
+    "prompt": "A current of 4.825 A flows for 2,000 s through a solution containing Ni²⁺. How many moles of nickel are deposited? (F = 96,500 C/mol e⁻)",
     "choices": [
       {
         "id": "A",
-        "text": "Pb²⁺(aq)",
-        "rationale": "Correct."
+        "text": "0.1 mol",
+        "rationale": "Each Ni²⁺ ion needs 2 electrons."
       },
       {
         "id": "B",
-        "text": "Al³⁺(aq)",
-        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
+        "text": "0.0333 mol",
+        "rationale": "Each Ni²⁺ ion needs 2 electrons."
       },
       {
         "id": "C",
-        "text": "Al(s)",
-        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
+        "text": "0.05 mol",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Pb(s)",
-        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
+        "text": "0.2 mol",
+        "rationale": "Divide the moles of electrons by the charge on the ion."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The half-reaction with the higher E° runs as a reduction.",
+    "correct_choice": "C",
+    "explanation": "9650 C ÷ 96,500 = 0.1 mol e⁻. Each Ni²⁺ needs 2 e⁻, so 0.1/2 = 0.05 mol of nickel.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
-      "galvanic",
-      "family:te_cell"
+      "electrolysis",
+      "family:te_electrolysis"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Standard reduction potentials",
-        "headers": [
-          "Half-reaction",
-          "E° (V)"
-        ],
-        "rows": [
-          [
-            "Pb²⁺(aq) + 2e⁻ → Pb(s)",
-            "−0.13"
-          ],
-          [
-            "Al³⁺(aq) + 3e⁻ → Al(s)",
-            "−1.66"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Pb²⁺(aq)"
+    "answer_verification": "val=0.05 mol"
   },
   {
     "question_id": "apchem-chem-electrochemistry-medium-b0009",
@@ -470,77 +450,32 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "electrolysis",
-    "prompt": "A current of 19.3 A flows for 2,500 s through a solution containing Ag⁺. How many moles of silver are deposited? (F = 96,500 C/mol e⁻)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1 mol",
-        "rationale": "Divide the moles of electrons by the charge on the ion."
-      },
-      {
-        "id": "B",
-        "text": "2 mol",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "C",
-        "text": "0.5 mol",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.25 mol",
-        "rationale": "Each Ag⁺ ion needs 1 electron."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "48250 C ÷ 96,500 = 0.5 mol e⁻. Each Ag⁺ needs 1 e⁻, so 0.5/1 = 0.5 mol of silver.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "electrochemistry",
-      "electrolysis",
-      "family:te_electrolysis"
-    ],
-    "answer_verification": "val=0.5 mol"
-  },
-  {
-    "question_id": "apchem-chem-electrochemistry-medium-b0010",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "thermodynamics",
-    "skill": "electrochemistry",
-    "lesson_id": "apchem-chem-electrochemistry-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
     "subskill": "cell_roles",
-    "prompt": "A galvanic cell is built from Cu and Pb electrodes in solutions of their ions. Based on the table, which species is oxidized?",
+    "prompt": "A galvanic cell is built from Cu and Pb electrodes in solutions of their ions. Based on the table, which species is reduced?",
     "choices": [
       {
         "id": "A",
-        "text": "Cu(s)",
-        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
-      },
-      {
-        "id": "B",
-        "text": "Pb(s)",
+        "text": "Cu²⁺(aq)",
         "rationale": "Correct."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Pb²⁺(aq)",
         "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
       },
       {
+        "id": "C",
+        "text": "Cu(s)",
+        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
+      },
+      {
         "id": "D",
-        "text": "Cu²⁺(aq)",
+        "text": "Pb(s)",
         "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Pb has the lower reduction potential, so the metal is oxidized.",
+    "correct_choice": "A",
+    "explanation": "The half-reaction with the higher E° runs as a reduction.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
@@ -567,10 +502,10 @@
         ]
       }
     },
-    "answer_verification": "Pb(s)"
+    "answer_verification": "Cu²⁺(aq)"
   },
   {
-    "question_id": "apchem-chem-electrochemistry-medium-b0011",
+    "question_id": "apchem-chem-electrochemistry-medium-b0010",
     "exam_id": "apchem",
     "exam_name": "AP Chem",
     "domain": "chemistry",
@@ -581,31 +516,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "cell_roles",
-    "prompt": "A galvanic cell is built from Ni and Al electrodes in solutions of their ions. Based on the table, which species is reduced?",
+    "prompt": "A galvanic cell is built from Ni and Al electrodes in solutions of their ions. Based on the table, which species is oxidized?",
     "choices": [
       {
         "id": "A",
-        "text": "Ni(s)",
-        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
+        "text": "Al(s)",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "Al(s)",
-        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
-      },
-      {
-        "id": "C",
         "text": "Al³⁺(aq)",
         "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Ni²⁺(aq)",
-        "rationale": "Correct."
+        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
+      },
+      {
+        "id": "D",
+        "text": "Ni(s)",
+        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The half-reaction with the higher E° runs as a reduction.",
+    "correct_choice": "A",
+    "explanation": "Al has the lower reduction potential, so the metal is oxidized.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
@@ -632,7 +567,72 @@
         ]
       }
     },
-    "answer_verification": "Ni²⁺(aq)"
+    "answer_verification": "Al(s)"
+  },
+  {
+    "question_id": "apchem-chem-electrochemistry-medium-b0011",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "thermodynamics",
+    "skill": "electrochemistry",
+    "lesson_id": "apchem-chem-electrochemistry-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "cell_roles",
+    "prompt": "A galvanic cell is built from Fe and Zn electrodes in solutions of their ions. Based on the table, which species is reduced?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Fe(s)",
+        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
+      },
+      {
+        "id": "B",
+        "text": "Zn²⁺(aq)",
+        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
+      },
+      {
+        "id": "C",
+        "text": "Fe²⁺(aq)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Zn(s)",
+        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The half-reaction with the higher E° runs as a reduction.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "electrochemistry",
+      "galvanic",
+      "family:te_cell"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Standard reduction potentials",
+        "headers": [
+          "Half-reaction",
+          "E° (V)"
+        ],
+        "rows": [
+          [
+            "Fe²⁺(aq) + 2e⁻ → Fe(s)",
+            "−0.44"
+          ],
+          [
+            "Zn²⁺(aq) + 2e⁻ → Zn(s)",
+            "−0.76"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Fe²⁺(aq)"
   },
   {
     "question_id": "apchem-chem-electrochemistry-medium-b0012",
@@ -646,38 +646,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "electrolysis",
-    "prompt": "A current of 1.93 A flows for 5,000 s through a solution containing Zn²⁺. How many moles of zinc are deposited? (F = 96,500 C/mol e⁻)",
+    "prompt": "A current of 9.65 A flows for 6,000 s through a solution containing Ni²⁺. How many moles of nickel are deposited? (F = 96,500 C/mol e⁻)",
     "choices": [
       {
         "id": "A",
-        "text": "0.0333 mol",
-        "rationale": "Each Zn²⁺ ion needs 2 electrons."
+        "text": "0.3 mol",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.05 mol",
-        "rationale": "Correct."
+        "text": "0.6 mol",
+        "rationale": "Each Ni²⁺ ion needs 2 electrons."
       },
       {
         "id": "C",
         "text": "0.2 mol",
-        "rationale": "Divide the moles of electrons by the charge on the ion."
+        "rationale": "Each Ni²⁺ ion needs 2 electrons."
       },
       {
         "id": "D",
-        "text": "0.1 mol",
-        "rationale": "Each Zn²⁺ ion needs 2 electrons."
+        "text": "1.2 mol",
+        "rationale": "Divide the moles of electrons by the charge on the ion."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "9650 C ÷ 96,500 = 0.1 mol e⁻. Each Zn²⁺ needs 2 e⁻, so 0.1/2 = 0.05 mol of zinc.",
+    "correct_choice": "A",
+    "explanation": "57900 C ÷ 96,500 = 0.6 mol e⁻. Each Ni²⁺ needs 2 e⁻, so 0.6/2 = 0.3 mol of nickel.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
       "electrolysis",
       "family:te_electrolysis"
     ],
-    "answer_verification": "val=0.05 mol"
+    "answer_verification": "val=0.3 mol"
   },
   {
     "question_id": "apchem-chem-electrochemistry-medium-b0013",
@@ -691,31 +691,206 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "cell_roles",
-    "prompt": "A galvanic cell is built from Ag and Pb electrodes in solutions of their ions. Based on the table, which species is reduced?",
+    "prompt": "A galvanic cell is built from Al and Mg electrodes in solutions of their ions. Based on the table, which species is oxidized?",
     "choices": [
       {
         "id": "A",
-        "text": "Ag(s)",
+        "text": "Al(s)",
         "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
       },
       {
         "id": "B",
-        "text": "Ag⁺(aq)",
+        "text": "Mg(s)",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Pb²⁺(aq)",
+        "text": "Al³⁺(aq)",
         "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
       },
       {
         "id": "D",
-        "text": "Pb(s)",
+        "text": "Mg²⁺(aq)",
         "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The half-reaction with the higher E° runs as a reduction.",
+    "explanation": "Mg has the lower reduction potential, so the metal is oxidized.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "electrochemistry",
+      "galvanic",
+      "family:te_cell"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Standard reduction potentials",
+        "headers": [
+          "Half-reaction",
+          "E° (V)"
+        ],
+        "rows": [
+          [
+            "Al³⁺(aq) + 3e⁻ → Al(s)",
+            "−1.66"
+          ],
+          [
+            "Mg²⁺(aq) + 2e⁻ → Mg(s)",
+            "−2.37"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Mg(s)"
+  },
+  {
+    "question_id": "apchem-chem-electrochemistry-medium-b0014",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "thermodynamics",
+    "skill": "electrochemistry",
+    "lesson_id": "apchem-chem-electrochemistry-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "electrolysis",
+    "prompt": "A current of 9.65 A flows for 3,000 s through a solution containing Ag⁺. How many moles of silver are deposited? (F = 96,500 C/mol e⁻)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.3 mol",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0.6 mol",
+        "rationale": "Divide the moles of electrons by the charge on the ion."
+      },
+      {
+        "id": "C",
+        "text": "1.2 mol",
+        "rationale": "Recheck each factor in the calculation."
+      },
+      {
+        "id": "D",
+        "text": "0.15 mol",
+        "rationale": "Each Ag⁺ ion needs 1 electron."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "28950 C ÷ 96,500 = 0.3 mol e⁻. Each Ag⁺ needs 1 e⁻, so 0.3/1 = 0.3 mol of silver.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "electrochemistry",
+      "electrolysis",
+      "family:te_electrolysis"
+    ],
+    "answer_verification": "val=0.3 mol"
+  },
+  {
+    "question_id": "apchem-chem-electrochemistry-medium-b0015",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "thermodynamics",
+    "skill": "electrochemistry",
+    "lesson_id": "apchem-chem-electrochemistry-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "cell_roles",
+    "prompt": "A galvanic cell is built from Zn and Mg electrodes in solutions of their ions. Based on the table, which metal is the anode?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Mg",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Zn",
+        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
+      },
+      {
+        "id": "C",
+        "text": "Both, depending on the time elapsed",
+        "rationale": "The roles are fixed by the reduction potentials."
+      },
+      {
+        "id": "D",
+        "text": "Neither; the salt bridge is the anode",
+        "rationale": "The salt bridge only carries ions to balance charge."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Mg has the lower reduction potential, so it is oxidized, and oxidation occurs at the anode.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "electrochemistry",
+      "galvanic",
+      "family:te_cell"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Standard reduction potentials",
+        "headers": [
+          "Half-reaction",
+          "E° (V)"
+        ],
+        "rows": [
+          [
+            "Zn²⁺(aq) + 2e⁻ → Zn(s)",
+            "−0.76"
+          ],
+          [
+            "Mg²⁺(aq) + 2e⁻ → Mg(s)",
+            "−2.37"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Mg"
+  },
+  {
+    "question_id": "apchem-chem-electrochemistry-medium-b0016",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "thermodynamics",
+    "skill": "electrochemistry",
+    "lesson_id": "apchem-chem-electrochemistry-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "cell_roles",
+    "prompt": "A galvanic cell is built from Ag and Cu electrodes in solutions of their ions. Based on the table, which metal is the cathode?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Ag",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Cu",
+        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
+      },
+      {
+        "id": "C",
+        "text": "Both, depending on the time elapsed",
+        "rationale": "The roles are fixed by the reduction potentials."
+      },
+      {
+        "id": "D",
+        "text": "Neither; the salt bridge is the cathode",
+        "rationale": "The salt bridge only carries ions to balance charge."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Ag's ion has the higher reduction potential, so it is reduced, and reduction occurs at the cathode.",
     "estimated_time_seconds": 80,
     "tags": [
       "electrochemistry",
@@ -736,207 +911,12 @@
             "+0.80"
           ],
           [
-            "Pb²⁺(aq) + 2e⁻ → Pb(s)",
-            "−0.13"
+            "Cu²⁺(aq) + 2e⁻ → Cu(s)",
+            "+0.34"
           ]
         ]
       }
     },
-    "answer_verification": "Ag⁺(aq)"
-  },
-  {
-    "question_id": "apchem-chem-electrochemistry-medium-b0014",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "thermodynamics",
-    "skill": "electrochemistry",
-    "lesson_id": "apchem-chem-electrochemistry-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "cell_roles",
-    "prompt": "A galvanic cell is built from Pb and Zn electrodes in solutions of their ions. Based on the table, which metal is the anode?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Zn",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Both, depending on the time elapsed",
-        "rationale": "The roles are fixed by the reduction potentials."
-      },
-      {
-        "id": "C",
-        "text": "Neither; the salt bridge is the anode",
-        "rationale": "The salt bridge only carries ions to balance charge."
-      },
-      {
-        "id": "D",
-        "text": "Pb",
-        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Zn has the lower reduction potential, so it is oxidized, and oxidation occurs at the anode.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "electrochemistry",
-      "galvanic",
-      "family:te_cell"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Standard reduction potentials",
-        "headers": [
-          "Half-reaction",
-          "E° (V)"
-        ],
-        "rows": [
-          [
-            "Pb²⁺(aq) + 2e⁻ → Pb(s)",
-            "−0.13"
-          ],
-          [
-            "Zn²⁺(aq) + 2e⁻ → Zn(s)",
-            "−0.76"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Zn"
-  },
-  {
-    "question_id": "apchem-chem-electrochemistry-medium-b0015",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "thermodynamics",
-    "skill": "electrochemistry",
-    "lesson_id": "apchem-chem-electrochemistry-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "cell_roles",
-    "prompt": "A galvanic cell is built from Pb and Fe electrodes in solutions of their ions. Based on the table, which species is oxidized?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Pb(s)",
-        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
-      },
-      {
-        "id": "B",
-        "text": "Fe²⁺(aq)",
-        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
-      },
-      {
-        "id": "C",
-        "text": "Fe(s)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Pb²⁺(aq)",
-        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Fe has the lower reduction potential, so the metal is oxidized.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "electrochemistry",
-      "galvanic",
-      "family:te_cell"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Standard reduction potentials",
-        "headers": [
-          "Half-reaction",
-          "E° (V)"
-        ],
-        "rows": [
-          [
-            "Pb²⁺(aq) + 2e⁻ → Pb(s)",
-            "−0.13"
-          ],
-          [
-            "Fe²⁺(aq) + 2e⁻ → Fe(s)",
-            "−0.44"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Fe(s)"
-  },
-  {
-    "question_id": "apchem-chem-electrochemistry-medium-b0016",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "thermodynamics",
-    "skill": "electrochemistry",
-    "lesson_id": "apchem-chem-electrochemistry-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "cell_roles",
-    "prompt": "A galvanic cell is built from Pb and Al electrodes in solutions of their ions. Based on the table, which metal is the anode?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Pb",
-        "rationale": "The half-reaction with the higher E° is the reduction (cathode); the other runs in reverse (anode)."
-      },
-      {
-        "id": "B",
-        "text": "Neither; the salt bridge is the anode",
-        "rationale": "The salt bridge only carries ions to balance charge."
-      },
-      {
-        "id": "C",
-        "text": "Al",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Both, depending on the time elapsed",
-        "rationale": "The roles are fixed by the reduction potentials."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Al has the lower reduction potential, so it is oxidized, and oxidation occurs at the anode.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "electrochemistry",
-      "galvanic",
-      "family:te_cell"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Standard reduction potentials",
-        "headers": [
-          "Half-reaction",
-          "E° (V)"
-        ],
-        "rows": [
-          [
-            "Pb²⁺(aq) + 2e⁻ → Pb(s)",
-            "−0.13"
-          ],
-          [
-            "Al³⁺(aq) + 3e⁻ → Al(s)",
-            "−1.66"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Al"
+    "answer_verification": "Ag"
   }
 ]

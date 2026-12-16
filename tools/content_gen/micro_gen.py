@@ -4,7 +4,7 @@ Unit 1 (basic economic concepts) is the same table as AP Macroeconomics uses.
 """
 from __future__ import annotations
 
-from .ap_core import dec, table_of
+from .ap_core import dec, retrying, table_of
 from .concept_gen import topic
 from .macro_gen import BASICS, BASICS_INTRO, BASICS_OVERLAP, ec_advantage, money, n, nq
 
@@ -69,6 +69,7 @@ def cash(x):
 
 # --------------------------------------------------------------------------- calculations
 
+@retrying
 def mi_advantage(rng, d):
     """Opportunity cost, comparative advantage and terms of trade."""
     return ec_advantage(rng, d, tags=TAGS + ["advantage"])
@@ -78,6 +79,7 @@ _PRODUCTS = ["movie tickets", "bus rides", "coffee", "sneakers", "apples", "hair
              "textbooks", "pizza", "concert tickets", "bottled water"]
 
 
+@retrying
 def mi_elasticity(rng, d):
     """Price, income and cross-price elasticity of demand."""
     good = rng.choice(_PRODUCTS)
@@ -139,6 +141,7 @@ def mi_elasticity(rng, d):
               why=f"{_signed(dq, 1)}% ÷ {dp}% = {_signed(ec)}. The sign is {'positive' if ec > 0 else 'negative'}, so the goods are {kind}.")
 
 
+@retrying
 def mi_utility(rng, d):
     """Marginal utility per dollar and the utility-maximizing rule."""
     a, b = rng.choice([("tacos", "smoothies"), ("books", "games"), ("apples", "muffins"), ("songs", "movies"),
@@ -197,6 +200,7 @@ def mi_utility(rng, d):
               why=f"At the optimum, MU ÷ price is equal: {mua} ÷ {pa} = {per} utils per dollar, so the last {b[:-1]} gave {per} × {pb} = {mub} utils.")
 
 
+@retrying
 def mi_surplus(rng, d):
     """Consumer surplus, tax burden and deadweight loss."""
     if d == "easy":
@@ -208,13 +212,15 @@ def mi_surplus(rng, d):
         buyers = [w for w in wtp if w >= price]
         cs = sum(w - price for w in buyers)
         item = rng.choice(["a concert ticket", "a used textbook", "a haircut", "a sweater", "a video game"])
+        wrong = [(money(sum(buyers)), "That is what the buyers are willing to pay; subtract what they actually pay."),
+                 (money(sum(wtp) - 4 * price) if 0 < sum(wtp) - 4 * price != cs else money(cs + price), "Count only those who buy: people who value the good below the price do not buy it."),
+                 (money(len(buyers) * price), "That is what the buyers spend, not their surplus."),
+                 (money(wtp[0] - price) if len(buyers) > 1 else money(wtp[0]), "Add the surplus of every buyer."),
+                 (money(sum(wtp)), "That is what all four are willing to pay; count only buyers, and subtract what they pay.")]
+        if len({w for w, _ in wrong} - {money(cs)}) < 3:        # one buyer whose surplus equals the price
+            return mi_surplus(rng, d)
         return nq(rng, f"Four people are each willing to pay at most ${wtp[0]}, ${wtp[1]}, ${wtp[2]} and ${wtp[3]} for {item}. "
-                       f"If the price is ${price}, what is the total consumer surplus?", money(cs),
-                  [(money(sum(buyers)), "That is what the buyers are willing to pay; subtract what they actually pay."),
-                   (money(sum(wtp) - 4 * price) if 0 < sum(wtp) - 4 * price != cs else money(cs + price), "Count only those who buy: people who value the good below the price do not buy it."),
-                   (money(len(buyers) * price), "That is what the buyers spend, not their surplus."),
-                   (money(wtp[0] - price) if len(buyers) > 1 else money(wtp[0]), "Add the surplus of every buyer."),
-                   (money(sum(wtp)), "That is what all four are willing to pay; count only buyers, and subtract what they pay.")],
+                       f"If the price is ${price}, what is the total consumer surplus?", money(cs), wrong,
                   sub="surplus", tags=TAGS + ["consumer_surplus"],
                   why="Buyers are those willing to pay at least the price. Surplus = " +
                       " + ".join(f"({w} − {price})" for w in buyers) + f" = {money(cs)}.")
@@ -244,6 +250,7 @@ def mi_surplus(rng, d):
               why=f"½ × tax × fall in quantity = ½ × {tax} × ({q0:,} − {q1:,}) = {money(dwl)}.")
 
 
+@retrying
 def mi_costs(rng, d):
     """Average and marginal cost, profit and the shutdown decision."""
     thing = rng.choice(["chairs", "lamps", "backpacks", "candles", "bicycles", "mugs", "T-shirts"])
@@ -329,6 +336,7 @@ def mi_costs(rng, d):
                   f"{money(abs(loss))}; shutting down loses only the fixed cost, {money(fc)}.")
 
 
+@retrying
 def mi_mrp(rng, d):
     """Marginal revenue product, hiring and the least-cost rule."""
     thing = rng.choice(["shirts", "pies", "kites", "baskets", "candles", "birdhouses"])

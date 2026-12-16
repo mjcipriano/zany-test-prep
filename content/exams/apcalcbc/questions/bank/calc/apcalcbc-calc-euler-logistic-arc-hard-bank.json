@@ -10,39 +10,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "A curve is given by x = 5 cos t and y = 5 sin t for 0 ≤ t ≤ 2π/3. What is its length?",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = y − x with f(0) = 0. What is the approximation for f(1) from Euler's method with 2 steps of size 1/2?",
     "choices": [
       {
         "id": "A",
-        "text": "2π/3",
-        "rationale": "The speed is 5, not 1."
-      },
-      {
-        "id": "B",
-        "text": "10π/3",
+        "text": "-1/4",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "-11/12",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
         "id": "C",
-        "text": "50π/3",
-        "rationale": "The speed is √(a² sin²t + a² cos²t) = a."
+        "text": "0",
+        "rationale": "Multiply each slope by the step size."
       },
       {
         "id": "D",
-        "text": "20π/3",
-        "rationale": "Integrate the speed, 5, over the interval."
+        "text": "-7/4",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "√((dx/dt)² + (dy/dt)²) = √(25sin²t + 25cos²t) = 5, so the length is 5·2π/3 = 10π/3.",
+    "correct_choice": "A",
+    "explanation": "Step by step: slope 0 gives y ≈ 0 at x = 1/2; slope −1/2 gives y ≈ −1/4 at x = 1.",
     "estimated_time_seconds": 80,
     "tags": [
-      "parametric",
-      "arc-length",
-      "family:bi_arc_length"
+      "euler",
+      "family:bi_euler"
     ],
-    "answer_verification": "10π/3"
+    "answer_verification": "val=-1/4"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0002",
@@ -55,42 +54,527 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "A curve is given by x = 5 cos t and y = 5 sin t for 0 ≤ t ≤ π/3. What is its length?",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(0) = −1. What is the approximation for f(1) from Euler's method with 2 steps of size 1/2?",
     "choices": [
       {
         "id": "A",
-        "text": "5π/3",
+        "text": "1/4",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "10π/3",
-        "rationale": "Integrate the speed, 5, over the interval."
+        "text": "5/4",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
-        "text": "π/3",
-        "rationale": "The speed is 5, not 1."
+        "text": "0",
+        "rationale": "Multiply each slope by the step size."
       },
       {
         "id": "D",
-        "text": "25π/3",
-        "rationale": "The speed is √(a² sin²t + a² cos²t) = a."
+        "text": "-1/2",
+        "rationale": "Use the stated number of steps."
       }
     ],
     "correct_choice": "A",
-    "explanation": "√((dx/dt)² + (dy/dt)²) = √(25sin²t + 25cos²t) = 5, so the length is 5·π/3 = 5π/3.",
+    "explanation": "Step by step: slope 1 gives y ≈ −1/2 at x = 1/2; slope 3/2 gives y ≈ 1/4 at x = 1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "euler",
+      "family:bi_euler"
+    ],
+    "answer_verification": "val=1/4"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0003",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(1) = −1. What is the approximation for f(3/2) from Euler's method with 2 steps of size 1/4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-1/4",
+        "rationale": "Use the stated number of steps."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "Multiply each slope by the step size."
+      },
+      {
+        "id": "C",
+        "text": "1/2",
+        "rationale": "Recompute the slope at each new point."
+      },
+      {
+        "id": "D",
+        "text": "7/16",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Step by step: slope 3 gives y ≈ −1/4 at x = 5/4; slope 11/4 gives y ≈ 7/16 at x = 3/2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "euler",
+      "family:bi_euler"
+    ],
+    "answer_verification": "val=7/16"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0004",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = x + y with f(2) = 2. What is the approximation for f(3) from Euler's method with 2 steps of size 1/2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9/4",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "29/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "Use the stated number of steps."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "Multiply each slope by the step size."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Step by step: slope 4 gives y ≈ 4 at x = 5/2; slope 13/2 gives y ≈ 29/4 at x = 3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "euler",
+      "family:bi_euler"
+    ],
+    "answer_verification": "val=29/4"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0005",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(0) = 3. What is the approximation for f(1/2) from Euler's method with 2 steps of size 1/4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "29/16",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "3/2",
+        "rationale": "Recompute the slope at each new point."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "Multiply each slope by the step size."
+      },
+      {
+        "id": "D",
+        "text": "9/4",
+        "rationale": "Use the stated number of steps."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Step by step: slope −3 gives y ≈ 9/4 at x = 1/4; slope −7/4 gives y ≈ 29/16 at x = 1/2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "euler",
+      "family:bi_euler"
+    ],
+    "answer_verification": "val=29/16"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0006",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = x + y with f(1) = 1. What is the approximation for f(2) from Euler's method with 2 steps of size 1/2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Use the stated number of steps."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "Multiply each slope by the step size."
+      },
+      {
+        "id": "C",
+        "text": "-5/4",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "15/4",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Step by step: slope 2 gives y ≈ 2 at x = 3/2; slope 7/2 gives y ≈ 15/4 at x = 2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "euler",
+      "family:bi_euler"
+    ],
+    "answer_verification": "val=15/4"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0007",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "logistic",
+    "prompt": "A population P, in thousands, satisfies dP/dt = P(60 − 2P)/100. What is the carrying capacity, in thousands?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "30",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "6/5",
+        "rationale": "Set the growth rate equal to 0."
+      },
+      {
+        "id": "C",
+        "text": "15",
+        "rationale": "That is where growth is fastest."
+      },
+      {
+        "id": "D",
+        "text": "60",
+        "rationale": "Solve a − bP = 0 for P."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Growth stops when 60 − 2P = 0, so the carrying capacity is 30.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "logistic",
+      "family:bi_logistic"
+    ],
+    "answer_verification": "val=30"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0008",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "logistic",
+    "prompt": "A population P, in thousands, satisfies dP/dt = P(40 − 4P)/100. What is the carrying capacity, in thousands?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8/5",
+        "rationale": "Set the growth rate equal to 0."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "40",
+        "rationale": "Solve a − bP = 0 for P."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "That is where growth is fastest."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Growth stops when 40 − 4P = 0, so the carrying capacity is 10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "logistic",
+      "family:bi_logistic"
+    ],
+    "answer_verification": "val=10"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0009",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = x·y with f(1) = −2. What is the approximation for f(2) from Euler's method with 2 steps of size 1/2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3/4",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "-4",
+        "rationale": "Multiply each slope by the step size."
+      },
+      {
+        "id": "C",
+        "text": "-21/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-3",
+        "rationale": "Use the stated number of steps."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Step by step: slope −2 gives y ≈ −3 at x = 3/2; slope −9/2 gives y ≈ −21/4 at x = 2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "euler",
+      "family:bi_euler"
+    ],
+    "answer_verification": "val=-21/4"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0010",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_length",
+    "prompt": "A particle's position is x = 3t², y = 4t² for 0 ≤ t ≤ 7. What is the length of its path?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "70",
+        "rationale": "That is the speed at the final time; integrate the speed."
+      },
+      {
+        "id": "B",
+        "text": "35",
+        "rationale": "The speed is 10t; integrate it from 0 to 7."
+      },
+      {
+        "id": "C",
+        "text": "343",
+        "rationale": "Combine the components with the Pythagorean theorem."
+      },
+      {
+        "id": "D",
+        "text": "245",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Speed = √((6t)² + (8t)²) = 10t. Length = ∫ 10t dt from 0 to 7 = 5(7)² = 245.",
     "estimated_time_seconds": 80,
     "tags": [
       "parametric",
       "arc-length",
       "family:bi_arc_length"
     ],
-    "answer_verification": "5π/3"
+    "answer_verification": "val=245"
   },
   {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0003",
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0011",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = x·y with f(0) = 0. What is the approximation for f(1) from Euler's method with 2 steps of size 1/2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-1/3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "-5/2",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Step by step: slope 0 gives y ≈ 0 at x = 1/2; slope 0 gives y ≈ 0 at x = 1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "euler",
+      "family:bi_euler"
+    ],
+    "answer_verification": "val=0"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0012",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_length",
+    "prompt": "A curve is given by x = 7 cos t and y = 7 sin t for 0 ≤ t ≤ 2π/3. What is its length?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2π/3",
+        "rationale": "The speed is 7, not 1."
+      },
+      {
+        "id": "B",
+        "text": "14π/3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "28π/3",
+        "rationale": "Integrate the speed, 7, over the interval."
+      },
+      {
+        "id": "D",
+        "text": "98π/3",
+        "rationale": "The speed is √(a² sin²t + a² cos²t) = a."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "√((dx/dt)² + (dy/dt)²) = √(49sin²t + 49cos²t) = 7, so the length is 7·2π/3 = 14π/3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "parametric",
+      "arc-length",
+      "family:bi_arc_length"
+    ],
+    "answer_verification": "14π/3"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0013",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "logistic",
+    "prompt": "A population P, in thousands, satisfies dP/dt = P(20 − 2P)/100. What is the carrying capacity, in thousands?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2/5",
+        "rationale": "Set the growth rate equal to 0."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "That is where growth is fastest."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "20",
+        "rationale": "Solve a − bP = 0 for P."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Growth stops when 20 − 2P = 0, so the carrying capacity is 10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "logistic",
+      "family:bi_logistic"
+    ],
+    "answer_verification": "val=10"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0014",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -105,26 +589,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "30",
-        "rationale": "That is the speed at the final time; integrate the speed."
-      },
-      {
-        "id": "B",
         "text": "15",
         "rationale": "The speed is 10t; integrate it from 0 to 3."
       },
       {
+        "id": "B",
+        "text": "30",
+        "rationale": "That is the speed at the final time; integrate the speed."
+      },
+      {
         "id": "C",
-        "text": "63",
-        "rationale": "Combine the components with the Pythagorean theorem."
+        "text": "45",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "45",
-        "rationale": "Correct."
+        "text": "63",
+        "rationale": "Combine the components with the Pythagorean theorem."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "C",
     "explanation": "Speed = √((6t)² + (8t)²) = 10t. Length = ∫ 10t dt from 0 to 3 = 5(3)² = 45.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -135,7 +619,7 @@
     "answer_verification": "val=45"
   },
   {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0004",
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0015",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -146,7 +630,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "logistic",
-    "prompt": "A population P, in thousands, satisfies dP/dt = P(60 − 8P)/100. What is the carrying capacity, in thousands?",
+    "prompt": "A population P, in thousands, satisfies dP/dt = P(60 − 4P)/100. What is the carrying capacity, in thousands?",
     "choices": [
       {
         "id": "A",
@@ -155,75 +639,31 @@
       },
       {
         "id": "B",
-        "text": "15/4",
+        "text": "15/2",
         "rationale": "That is where growth is fastest."
       },
       {
         "id": "C",
-        "text": "24/5",
+        "text": "12/5",
         "rationale": "Set the growth rate equal to 0."
       },
       {
         "id": "D",
-        "text": "15/2",
+        "text": "15",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Growth stops when 60 − 8P = 0, so the carrying capacity is 15/2.",
+    "explanation": "Growth stops when 60 − 4P = 0, so the carrying capacity is 15.",
     "estimated_time_seconds": 80,
     "tags": [
       "logistic",
       "family:bi_logistic"
     ],
-    "answer_verification": "val=15/2"
+    "answer_verification": "val=15"
   },
   {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0005",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "logistic",
-    "prompt": "A population P, in thousands, satisfies dP/dt = P(20 − 8P)/100. What is the carrying capacity, in thousands?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5/4",
-        "rationale": "That is where growth is fastest."
-      },
-      {
-        "id": "B",
-        "text": "5/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "20",
-        "rationale": "Solve a − bP = 0 for P."
-      },
-      {
-        "id": "D",
-        "text": "8/5",
-        "rationale": "Set the growth rate equal to 0."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Growth stops when 20 − 8P = 0, so the carrying capacity is 5/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "logistic",
-      "family:bi_logistic"
-    ],
-    "answer_verification": "val=5/2"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0006",
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0016",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -234,41 +674,174 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arc_length",
-    "prompt": "A particle's position is x = 3t², y = 4t² for 0 ≤ t ≤ 4. What is the length of its path?",
+    "prompt": "A curve is given by x = 7 cos t and y = 7 sin t for 0 ≤ t ≤ π/6. What is its length?",
     "choices": [
       {
         "id": "A",
-        "text": "20",
-        "rationale": "The speed is 10t; integrate it from 0 to 4."
+        "text": "7π/3",
+        "rationale": "Integrate the speed, 7, over the interval."
       },
       {
         "id": "B",
-        "text": "112",
-        "rationale": "Combine the components with the Pythagorean theorem."
+        "text": "π/6",
+        "rationale": "The speed is 7, not 1."
       },
       {
         "id": "C",
-        "text": "40",
-        "rationale": "That is the speed at the final time; integrate the speed."
+        "text": "7π/6",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "80",
-        "rationale": "Correct."
+        "text": "49π/6",
+        "rationale": "The speed is √(a² sin²t + a² cos²t) = a."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Speed = √((6t)² + (8t)²) = 10t. Length = ∫ 10t dt from 0 to 4 = 5(4)² = 80.",
+    "correct_choice": "C",
+    "explanation": "√((dx/dt)² + (dy/dt)²) = √(49sin²t + 49cos²t) = 7, so the length is 7·π/6 = 7π/6.",
     "estimated_time_seconds": 80,
     "tags": [
       "parametric",
       "arc-length",
       "family:bi_arc_length"
     ],
-    "answer_verification": "val=80"
+    "answer_verification": "7π/6"
   },
   {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0007",
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0017",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "logistic",
+    "prompt": "A population P, in thousands, satisfies dP/dt = P(80 − 4P)/100. What is the carrying capacity, in thousands?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "20",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "That is where growth is fastest."
+      },
+      {
+        "id": "C",
+        "text": "80",
+        "rationale": "Solve a − bP = 0 for P."
+      },
+      {
+        "id": "D",
+        "text": "16/5",
+        "rationale": "Set the growth rate equal to 0."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Growth stops when 80 − 4P = 0, so the carrying capacity is 20.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "logistic",
+      "family:bi_logistic"
+    ],
+    "answer_verification": "val=20"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0018",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "logistic",
+    "prompt": "A population P, in thousands, satisfies dP/dt = P(40 − 2P)/100. What is the carrying capacity, in thousands?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "20",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "40",
+        "rationale": "Solve a − bP = 0 for P."
+      },
+      {
+        "id": "C",
+        "text": "4/5",
+        "rationale": "Set the growth rate equal to 0."
+      },
+      {
+        "id": "D",
+        "text": "10",
+        "rationale": "That is where growth is fastest."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Growth stops when 40 − 2P = 0, so the carrying capacity is 20.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "logistic",
+      "family:bi_logistic"
+    ],
+    "answer_verification": "val=20"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0019",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_length",
+    "prompt": "A curve is given by x = 5 cos t and y = 5 sin t for 0 ≤ t ≤ π/2. What is its length?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "π/2",
+        "rationale": "The speed is 5, not 1."
+      },
+      {
+        "id": "B",
+        "text": "25π/2",
+        "rationale": "The speed is √(a² sin²t + a² cos²t) = a."
+      },
+      {
+        "id": "C",
+        "text": "5π/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "5π",
+        "rationale": "Integrate the speed, 5, over the interval."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "√((dx/dt)² + (dy/dt)²) = √(25sin²t + 25cos²t) = 5, so the length is 5·π/2 = 5π/2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "parametric",
+      "arc-length",
+      "family:bi_arc_length"
+    ],
+    "answer_verification": "5π/2"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0020",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -288,21 +861,21 @@
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "Multiply each slope by the step size."
-      },
-      {
-        "id": "C",
         "text": "39/16",
         "rationale": "Correct."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "5/2",
         "rationale": "Recompute the slope at each new point."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Multiply each slope by the step size."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "B",
     "explanation": "Step by step: slope 3 gives y ≈ 7/4 at x = 9/4; slope 11/4 gives y ≈ 39/16 at x = 5/2.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -310,582 +883,5 @@
       "family:bi_euler"
     ],
     "answer_verification": "val=39/16"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0008",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "A curve is given by x = 5 cos t and y = 5 sin t for 0 ≤ t ≤ π. What is its length?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "π",
-        "rationale": "The speed is 5, not 1."
-      },
-      {
-        "id": "B",
-        "text": "10π",
-        "rationale": "Integrate the speed, 5, over the interval."
-      },
-      {
-        "id": "C",
-        "text": "25π",
-        "rationale": "The speed is √(a² sin²t + a² cos²t) = a."
-      },
-      {
-        "id": "D",
-        "text": "5π",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "√((dx/dt)² + (dy/dt)²) = √(25sin²t + 25cos²t) = 5, so the length is 5·π = 5π.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "parametric",
-      "arc-length",
-      "family:bi_arc_length"
-    ],
-    "answer_verification": "5π"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0009",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "logistic",
-    "prompt": "A population P, in thousands, satisfies dP/dt = P(40 − 2P)/100. What is the carrying capacity, in thousands?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10",
-        "rationale": "That is where growth is fastest."
-      },
-      {
-        "id": "B",
-        "text": "20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "4/5",
-        "rationale": "Set the growth rate equal to 0."
-      },
-      {
-        "id": "D",
-        "text": "40",
-        "rationale": "Solve a − bP = 0 for P."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Growth stops when 40 − 2P = 0, so the carrying capacity is 20.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "logistic",
-      "family:bi_logistic"
-    ],
-    "answer_verification": "val=20"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0010",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "logistic",
-    "prompt": "A population P, in thousands, satisfies dP/dt = P(40 − 4P)/100. What is the carrying capacity, in thousands?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "40",
-        "rationale": "Solve a − bP = 0 for P."
-      },
-      {
-        "id": "B",
-        "text": "5",
-        "rationale": "That is where growth is fastest."
-      },
-      {
-        "id": "C",
-        "text": "8/5",
-        "rationale": "Set the growth rate equal to 0."
-      },
-      {
-        "id": "D",
-        "text": "10",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Growth stops when 40 − 4P = 0, so the carrying capacity is 10.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "logistic",
-      "family:bi_logistic"
-    ],
-    "answer_verification": "val=10"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0011",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(2) = −1. What is the approximation for f(5/2) from Euler's method with 2 steps of size 1/4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "21/16",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Multiply each slope by the step size."
-      },
-      {
-        "id": "C",
-        "text": "1/4",
-        "rationale": "Use the stated number of steps."
-      },
-      {
-        "id": "D",
-        "text": "3/2",
-        "rationale": "Recompute the slope at each new point."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Step by step: slope 5 gives y ≈ 1/4 at x = 9/4; slope 17/4 gives y ≈ 21/16 at x = 5/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "euler",
-      "family:bi_euler"
-    ],
-    "answer_verification": "val=21/16"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0012",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "A curve is given by x = 3 cos t and y = 3 sin t for 0 ≤ t ≤ 2π/3. What is its length?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2π/3",
-        "rationale": "The speed is 3, not 1."
-      },
-      {
-        "id": "C",
-        "text": "4π",
-        "rationale": "Integrate the speed, 3, over the interval."
-      },
-      {
-        "id": "D",
-        "text": "6π",
-        "rationale": "The speed is √(a² sin²t + a² cos²t) = a."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "√((dx/dt)² + (dy/dt)²) = √(9sin²t + 9cos²t) = 3, so the length is 3·2π/3 = 2π.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "parametric",
-      "arc-length",
-      "family:bi_arc_length"
-    ],
-    "answer_verification": "2π"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0013",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "logistic",
-    "prompt": "A population P, in thousands, satisfies dP/dt = P(120 − 4P)/100. What is the carrying capacity, in thousands?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15",
-        "rationale": "That is where growth is fastest."
-      },
-      {
-        "id": "B",
-        "text": "30",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "120",
-        "rationale": "Solve a − bP = 0 for P."
-      },
-      {
-        "id": "D",
-        "text": "24/5",
-        "rationale": "Set the growth rate equal to 0."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Growth stops when 120 − 4P = 0, so the carrying capacity is 30.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "logistic",
-      "family:bi_logistic"
-    ],
-    "answer_verification": "val=30"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0014",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "A particle's position is x = 3t², y = 4t² for 0 ≤ t ≤ 6. What is the length of its path?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "60",
-        "rationale": "That is the speed at the final time; integrate the speed."
-      },
-      {
-        "id": "B",
-        "text": "36",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "180",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "30",
-        "rationale": "The speed is 10t; integrate it from 0 to 6."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Speed = √((6t)² + (8t)²) = 10t. Length = ∫ 10t dt from 0 to 6 = 5(6)² = 180.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "parametric",
-      "arc-length",
-      "family:bi_arc_length"
-    ],
-    "answer_verification": "val=180"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0015",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = y − x with f(1) = 2. What is the approximation for f(3/2) from Euler's method with 2 steps of size 1/4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "11/2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Multiply each slope by the step size."
-      },
-      {
-        "id": "C",
-        "text": "9/4",
-        "rationale": "Use the stated number of steps."
-      },
-      {
-        "id": "D",
-        "text": "5/2",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Step by step: slope 1 gives y ≈ 9/4 at x = 5/4; slope 1 gives y ≈ 5/2 at x = 3/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "euler",
-      "family:bi_euler"
-    ],
-    "answer_verification": "val=5/2"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0016",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "A particle's position is x = 3t², y = 4t² for 0 ≤ t ≤ 7. What is the length of its path?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "245",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "70",
-        "rationale": "That is the speed at the final time; integrate the speed."
-      },
-      {
-        "id": "C",
-        "text": "35",
-        "rationale": "The speed is 10t; integrate it from 0 to 7."
-      },
-      {
-        "id": "D",
-        "text": "343",
-        "rationale": "Combine the components with the Pythagorean theorem."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Speed = √((6t)² + (8t)²) = 10t. Length = ∫ 10t dt from 0 to 7 = 5(7)² = 245.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "parametric",
-      "arc-length",
-      "family:bi_arc_length"
-    ],
-    "answer_verification": "val=245"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0017",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(1) = 2. What is the approximation for f(2) from Euler's method with 2 steps of size 1/2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Multiply each slope by the step size."
-      },
-      {
-        "id": "C",
-        "text": "7/2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "9/2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Step by step: slope 0 gives y ≈ 2 at x = 3/2; slope 1 gives y ≈ 5/2 at x = 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "euler",
-      "family:bi_euler"
-    ],
-    "answer_verification": "val=5/2"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0018",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "logistic",
-    "prompt": "A population P, in thousands, satisfies dP/dt = P(80 − 2P)/100. What is the carrying capacity, in thousands?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "20",
-        "rationale": "That is where growth is fastest."
-      },
-      {
-        "id": "B",
-        "text": "80",
-        "rationale": "Solve a − bP = 0 for P."
-      },
-      {
-        "id": "C",
-        "text": "40",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "8/5",
-        "rationale": "Set the growth rate equal to 0."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Growth stops when 80 − 2P = 0, so the carrying capacity is 40.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "logistic",
-      "family:bi_logistic"
-    ],
-    "answer_verification": "val=40"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0019",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "logistic",
-    "prompt": "A population P, in thousands, satisfies dP/dt = P(120 − 2P)/100. What is the carrying capacity, in thousands?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "120",
-        "rationale": "Solve a − bP = 0 for P."
-      },
-      {
-        "id": "B",
-        "text": "12/5",
-        "rationale": "Set the growth rate equal to 0."
-      },
-      {
-        "id": "C",
-        "text": "30",
-        "rationale": "That is where growth is fastest."
-      },
-      {
-        "id": "D",
-        "text": "60",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Growth stops when 120 − 2P = 0, so the carrying capacity is 60.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "logistic",
-      "family:bi_logistic"
-    ],
-    "answer_verification": "val=60"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-hard-b0020",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "A particle's position is x = 3t², y = 4t² for 0 ≤ t ≤ 6. What is the length of its path?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "252",
-        "rationale": "Combine the components with the Pythagorean theorem."
-      },
-      {
-        "id": "B",
-        "text": "30",
-        "rationale": "The speed is 10t; integrate it from 0 to 6."
-      },
-      {
-        "id": "C",
-        "text": "180",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "60",
-        "rationale": "That is the speed at the final time; integrate the speed."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Speed = √((6t)² + (8t)²) = 10t. Length = ∫ 10t dt from 0 to 6 = 5(6)² = 180.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "parametric",
-      "arc-length",
-      "family:bi_arc_length"
-    ],
-    "answer_verification": "val=180"
   }
 ]

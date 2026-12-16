@@ -106,7 +106,7 @@ def _lit(Course):
     # public-domain poems and prose, written by hand in fixed numbers per tier.
     from . import concept_gen, lit_gen
     return Course(
-        "aplit", "AP Lit", "AP English Literature & Composition", "Poetry, fiction & drama", 20261226,
+        "aplit", "AP Lit", "AP English Literature & Composition", "Poetry, fiction & drama", 20261228,
         ("english_literature", "English Literature"), "lit", list(lit_gen.UNITS),
         [("Section I · Multiple choice", 55, 60)],
         "This mirrors the timing of the multiple-choice section: 55 questions in 60 minutes. You get four sets of "

@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "hess_law",
-    "prompt": "Given: A → B, ΔH = −250 kJ, and B → C, ΔH = −310 kJ. What is ΔH for the reaction A → C?",
+    "prompt": "Given: A → B, ΔH = +250 kJ, and B → C, ΔH = +120 kJ. What is ΔH for the reaction A → C?",
     "choices": [
       {
         "id": "A",
-        "text": "−560 kJ",
-        "rationale": "Correct."
+        "text": "−130 kJ",
+        "rationale": "The two steps add directly."
       },
       {
         "id": "B",
-        "text": "560 kJ",
+        "text": "−370 kJ",
         "rationale": "Neither step was reversed."
       },
       {
         "id": "C",
-        "text": "60 kJ",
+        "text": "130 kJ",
         "rationale": "The two steps add directly."
       },
       {
         "id": "D",
-        "text": "−60 kJ",
-        "rationale": "The two steps add directly."
+        "text": "370 kJ",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Adding the two steps gives A → C, so ΔH = −250 kJ + (−310 kJ) = −560 kJ.",
+    "correct_choice": "D",
+    "explanation": "Adding the two steps gives A → C, so ΔH = +250 kJ + (+120 kJ) = +370 kJ.",
     "estimated_time_seconds": 80,
     "tags": [
       "thermochemistry",
       "hess",
       "family:th_hess"
     ],
-    "answer_verification": "val=−560 kJ"
+    "answer_verification": "val=370 kJ"
   },
   {
     "question_id": "apchem-chem-enthalpy-medium-q02",
@@ -56,31 +56,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "enthalpy_of_formation",
-    "prompt": "Using the table, what is ΔH° for the reaction 2CO(g) + O₂(g) → 2CO₂(g)? (ΔH°f of an element in its standard state is zero.)",
+    "prompt": "Using the table, what is ΔH° for the reaction N₂(g) + 3H₂(g) → 2NH₃(g)? (ΔH°f of an element in its standard state is zero.)",
     "choices": [
       {
         "id": "A",
-        "text": "−283 kJ",
+        "text": "−46 kJ",
         "rationale": "Multiply each ΔH°f by its coefficient."
       },
       {
         "id": "B",
-        "text": "−1010 kJ",
-        "rationale": "Subtract the reactants' total from the products' total."
+        "text": "−184 kJ",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "C",
-        "text": "566 kJ",
+        "text": "92 kJ",
         "rationale": "ΔH° = Σ(products) − Σ(reactants), not the reverse."
       },
       {
         "id": "D",
-        "text": "−566 kJ",
+        "text": "−92 kJ",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "ΔH° = Σ nΔH°f(products) − Σ nΔH°f(reactants) = (−788) − (−222) = −566 kJ.",
+    "explanation": "ΔH° = Σ nΔH°f(products) − Σ nΔH°f(reactants) = (−92) − (0) = −92 kJ.",
     "estimated_time_seconds": 80,
     "tags": [
       "thermochemistry",
@@ -97,20 +97,199 @@
         ],
         "rows": [
           [
-            "CO(g)",
-            "−111"
-          ],
-          [
-            "CO₂(g)",
-            "−394"
+            "NH₃(g)",
+            "−46"
           ]
         ]
       }
     },
-    "answer_verification": "val=−566 kJ"
+    "answer_verification": "val=−92 kJ"
   },
   {
     "question_id": "apchem-chem-enthalpy-medium-q03",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "thermochemistry",
+    "skill": "enthalpy",
+    "lesson_id": "apchem-chem-enthalpy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "bond_enthalpy",
+    "prompt": "Using the table, estimate ΔH for the reaction C₂H₄(g) + H₂(g) → C₂H₆(g). (Bonds broken: 1 C=C, 1 H–H. Bonds formed: 1 C–C, 2 C–H.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "124 kJ",
+        "rationale": "ΔH = energy absorbed breaking bonds − energy released forming bonds."
+      },
+      {
+        "id": "B",
+        "text": "2224 kJ",
+        "rationale": "Forming bonds releases energy, so subtract it."
+      },
+      {
+        "id": "C",
+        "text": "289 kJ",
+        "rationale": "Count every bond: multiply each enthalpy by the number of bonds."
+      },
+      {
+        "id": "D",
+        "text": "−124 kJ",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Bonds broken: 1050 kJ. Bonds formed: 1174 kJ. ΔH ≈ 1050 − 1174 = −124 kJ.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "thermochemistry",
+      "bond_enthalpy",
+      "family:th_bond"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Average bond enthalpies",
+        "headers": [
+          "Bond",
+          "Enthalpy (kJ/mol)"
+        ],
+        "rows": [
+          [
+            "C=C",
+            "614"
+          ],
+          [
+            "H–H",
+            "436"
+          ],
+          [
+            "C–C",
+            "348"
+          ],
+          [
+            "C–H",
+            "413"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=−124 kJ"
+  },
+  {
+    "question_id": "apchem-chem-enthalpy-medium-q04",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "thermochemistry",
+    "skill": "enthalpy",
+    "lesson_id": "apchem-chem-enthalpy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "hess_law",
+    "prompt": "Given: A → B, ΔH = +290 kJ, and B → C, ΔH = −190 kJ. What is ΔH for the reaction A → C?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "100 kJ",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "480 kJ",
+        "rationale": "The two steps add directly."
+      },
+      {
+        "id": "C",
+        "text": "−100 kJ",
+        "rationale": "Neither step was reversed."
+      },
+      {
+        "id": "D",
+        "text": "−480 kJ",
+        "rationale": "The two steps add directly."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Adding the two steps gives A → C, so ΔH = +290 kJ + (−190 kJ) = +100 kJ.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "thermochemistry",
+      "hess",
+      "family:th_hess"
+    ],
+    "answer_verification": "val=100 kJ"
+  },
+  {
+    "question_id": "apchem-chem-enthalpy-medium-q05",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "thermochemistry",
+    "skill": "enthalpy",
+    "lesson_id": "apchem-chem-enthalpy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "enthalpy_of_formation",
+    "prompt": "Using the table, what is ΔH° for the reaction 2SO₂(g) + O₂(g) → 2SO₃(g)? (ΔH°f of an element in its standard state is zero.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "198 kJ",
+        "rationale": "ΔH° = Σ(products) − Σ(reactants), not the reverse."
+      },
+      {
+        "id": "B",
+        "text": "−1386 kJ",
+        "rationale": "Subtract the reactants' total from the products' total."
+      },
+      {
+        "id": "C",
+        "text": "−99 kJ",
+        "rationale": "Multiply each ΔH°f by its coefficient."
+      },
+      {
+        "id": "D",
+        "text": "−198 kJ",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "ΔH° = Σ nΔH°f(products) − Σ nΔH°f(reactants) = (−792) − (−594) = −198 kJ.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "thermochemistry",
+      "formation",
+      "family:th_formation"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Standard enthalpies of formation",
+        "headers": [
+          "Substance",
+          "ΔH°f (kJ/mol)"
+        ],
+        "rows": [
+          [
+            "SO₂(g)",
+            "−297"
+          ],
+          [
+            "SO₃(g)",
+            "−396"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=−198 kJ"
+  },
+  {
+    "question_id": "apchem-chem-enthalpy-medium-q06",
     "exam_id": "apchem",
     "exam_name": "AP Chem",
     "domain": "chemistry",
@@ -125,26 +304,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "990 kJ",
-        "rationale": "Count every bond: multiply each enthalpy by the number of bonds."
-      },
-      {
-        "id": "B",
-        "text": "4599 kJ",
-        "rationale": "Forming bonds releases energy, so subtract it."
-      },
-      {
-        "id": "C",
         "text": "93 kJ",
         "rationale": "ΔH = energy absorbed breaking bonds − energy released forming bonds."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "990 kJ",
+        "rationale": "Count every bond: multiply each enthalpy by the number of bonds."
+      },
+      {
+        "id": "C",
         "text": "−93 kJ",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4599 kJ",
+        "rationale": "Forming bonds releases energy, so subtract it."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "C",
     "explanation": "Bonds broken: 2253 kJ. Bonds formed: 2346 kJ. ΔH ≈ 2253 − 2346 = −93 kJ.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -179,189 +358,6 @@
     "answer_verification": "val=−93 kJ"
   },
   {
-    "question_id": "apchem-chem-enthalpy-medium-q04",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "thermochemistry",
-    "skill": "enthalpy",
-    "lesson_id": "apchem-chem-enthalpy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "hess_law",
-    "prompt": "Given: A → B, ΔH = +400 kJ, and B → C, ΔH = −160 kJ. What is ΔH for the reaction A → C?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "240 kJ",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "560 kJ",
-        "rationale": "The two steps add directly."
-      },
-      {
-        "id": "C",
-        "text": "−560 kJ",
-        "rationale": "The two steps add directly."
-      },
-      {
-        "id": "D",
-        "text": "−240 kJ",
-        "rationale": "Neither step was reversed."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Adding the two steps gives A → C, so ΔH = +400 kJ + (−160 kJ) = +240 kJ.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "thermochemistry",
-      "hess",
-      "family:th_hess"
-    ],
-    "answer_verification": "val=240 kJ"
-  },
-  {
-    "question_id": "apchem-chem-enthalpy-medium-q05",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "thermochemistry",
-    "skill": "enthalpy",
-    "lesson_id": "apchem-chem-enthalpy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "enthalpy_of_formation",
-    "prompt": "Using the table, what is ΔH° for the reaction 2NO(g) + O₂(g) → 2NO₂(g)? (ΔH°f of an element in its standard state is zero.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "114 kJ",
-        "rationale": "ΔH° = Σ(products) − Σ(reactants), not the reverse."
-      },
-      {
-        "id": "B",
-        "text": "−57 kJ",
-        "rationale": "Multiply each ΔH°f by its coefficient."
-      },
-      {
-        "id": "C",
-        "text": "−114 kJ",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "246 kJ",
-        "rationale": "Subtract the reactants' total from the products' total."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "ΔH° = Σ nΔH°f(products) − Σ nΔH°f(reactants) = (66) − (180) = −114 kJ.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "thermochemistry",
-      "formation",
-      "family:th_formation"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Standard enthalpies of formation",
-        "headers": [
-          "Substance",
-          "ΔH°f (kJ/mol)"
-        ],
-        "rows": [
-          [
-            "NO(g)",
-            "90"
-          ],
-          [
-            "NO₂(g)",
-            "33"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=−114 kJ"
-  },
-  {
-    "question_id": "apchem-chem-enthalpy-medium-q06",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "thermochemistry",
-    "skill": "enthalpy",
-    "lesson_id": "apchem-chem-enthalpy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "bond_enthalpy",
-    "prompt": "Using the table, estimate ΔH for the reaction CH₄(g) + Cl₂(g) → CH₃Cl(g) + HCl(g). (Bonds broken: 1 C–H, 1 Cl–Cl. Bonds formed: 1 C–Cl, 1 H–Cl.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "115 kJ",
-        "rationale": "ΔH = energy absorbed breaking bonds − energy released forming bonds."
-      },
-      {
-        "id": "B",
-        "text": "1427 kJ",
-        "rationale": "Count every bond: multiply each enthalpy by the number of bonds."
-      },
-      {
-        "id": "C",
-        "text": "−115 kJ",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "656 kJ",
-        "rationale": "Forming bonds releases energy, so subtract it."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Bonds broken: 656 kJ. Bonds formed: 771 kJ. ΔH ≈ 656 − 771 = −115 kJ.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "thermochemistry",
-      "bond_enthalpy",
-      "family:th_bond"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Average bond enthalpies",
-        "headers": [
-          "Bond",
-          "Enthalpy (kJ/mol)"
-        ],
-        "rows": [
-          [
-            "C–H",
-            "413"
-          ],
-          [
-            "Cl–Cl",
-            "243"
-          ],
-          [
-            "C–Cl",
-            "339"
-          ],
-          [
-            "H–Cl",
-            "432"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=−115 kJ"
-  },
-  {
     "question_id": "apchem-chem-enthalpy-medium-q07",
     "exam_id": "apchem",
     "exam_name": "AP Chem",
@@ -373,38 +369,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "hess_law",
-    "prompt": "Given: A → B, ΔH = +320 kJ, and B → C, ΔH = −190 kJ. What is ΔH for the reaction A → C?",
+    "prompt": "Given: A → B, ΔH = −190 kJ, and B → C, ΔH = +40 kJ. What is ΔH for the reaction A → C?",
     "choices": [
       {
         "id": "A",
-        "text": "−510 kJ",
+        "text": "230 kJ",
         "rationale": "The two steps add directly."
       },
       {
         "id": "B",
-        "text": "−130 kJ",
+        "text": "150 kJ",
         "rationale": "Neither step was reversed."
       },
       {
         "id": "C",
-        "text": "130 kJ",
+        "text": "−150 kJ",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "510 kJ",
+        "text": "−230 kJ",
         "rationale": "The two steps add directly."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Adding the two steps gives A → C, so ΔH = +320 kJ + (−190 kJ) = +130 kJ.",
+    "explanation": "Adding the two steps gives A → C, so ΔH = −190 kJ + (+40 kJ) = −150 kJ.",
     "estimated_time_seconds": 80,
     "tags": [
       "thermochemistry",
       "hess",
       "family:th_hess"
     ],
-    "answer_verification": "val=130 kJ"
+    "answer_verification": "val=−150 kJ"
   },
   {
     "question_id": "apchem-chem-enthalpy-medium-q08",
@@ -422,26 +418,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "−605 kJ",
-        "rationale": "Multiply each ΔH°f by its coefficient."
-      },
-      {
-        "id": "B",
         "text": "−1041 kJ",
         "rationale": "Subtract the reactants' total from the products' total."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "−891 kJ",
         "rationale": "Correct."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "891 kJ",
         "rationale": "ΔH° = Σ(products) − Σ(reactants), not the reverse."
+      },
+      {
+        "id": "D",
+        "text": "−605 kJ",
+        "rationale": "Multiply each ΔH°f by its coefficient."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "B",
     "explanation": "ΔH° = Σ nΔH°f(products) − Σ nΔH°f(reactants) = (−966) − (−75) = −891 kJ.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -601,31 +597,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "enthalpy_of_formation",
-    "prompt": "Using the table, what is ΔH° for the reaction N₂(g) + 3H₂(g) → 2NH₃(g)? (ΔH°f of an element in its standard state is zero.)",
+    "prompt": "Using the table, what is ΔH° for the reaction 2CO(g) + O₂(g) → 2CO₂(g)? (ΔH°f of an element in its standard state is zero.)",
     "choices": [
       {
         "id": "A",
-        "text": "−184 kJ",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "−283 kJ",
+        "rationale": "Multiply each ΔH°f by its coefficient."
       },
       {
         "id": "B",
-        "text": "−92 kJ",
+        "text": "−566 kJ",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "92 kJ",
-        "rationale": "ΔH° = Σ(products) − Σ(reactants), not the reverse."
+        "text": "−1010 kJ",
+        "rationale": "Subtract the reactants' total from the products' total."
       },
       {
         "id": "D",
-        "text": "−46 kJ",
-        "rationale": "Multiply each ΔH°f by its coefficient."
+        "text": "566 kJ",
+        "rationale": "ΔH° = Σ(products) − Σ(reactants), not the reverse."
       }
     ],
     "correct_choice": "B",
-    "explanation": "ΔH° = Σ nΔH°f(products) − Σ nΔH°f(reactants) = (−92) − (0) = −92 kJ.",
+    "explanation": "ΔH° = Σ nΔH°f(products) − Σ nΔH°f(reactants) = (−788) − (−222) = −566 kJ.",
     "estimated_time_seconds": 80,
     "tags": [
       "thermochemistry",
@@ -642,13 +638,17 @@
         ],
         "rows": [
           [
-            "NH₃(g)",
-            "−46"
+            "CO(g)",
+            "−111"
+          ],
+          [
+            "CO₂(g)",
+            "−394"
           ]
         ]
       }
     },
-    "answer_verification": "val=−92 kJ"
+    "answer_verification": "val=−566 kJ"
   },
   {
     "question_id": "apchem-chem-enthalpy-medium-q12",
@@ -662,31 +662,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "bond_enthalpy",
-    "prompt": "Using the table, estimate ΔH for the reaction C₂H₄(g) + H₂(g) → C₂H₆(g). (Bonds broken: 1 C=C, 1 H–H. Bonds formed: 1 C–C, 2 C–H.)",
+    "prompt": "Using the table, estimate ΔH for the reaction CH₄(g) + Cl₂(g) → CH₃Cl(g) + HCl(g). (Bonds broken: 1 C–H, 1 Cl–Cl. Bonds formed: 1 C–Cl, 1 H–Cl.)",
     "choices": [
       {
         "id": "A",
-        "text": "124 kJ",
-        "rationale": "ΔH = energy absorbed breaking bonds − energy released forming bonds."
+        "text": "656 kJ",
+        "rationale": "Forming bonds releases energy, so subtract it."
       },
       {
         "id": "B",
-        "text": "289 kJ",
+        "text": "1427 kJ",
         "rationale": "Count every bond: multiply each enthalpy by the number of bonds."
       },
       {
         "id": "C",
-        "text": "2224 kJ",
-        "rationale": "Forming bonds releases energy, so subtract it."
+        "text": "−115 kJ",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−124 kJ",
-        "rationale": "Correct."
+        "text": "115 kJ",
+        "rationale": "ΔH = energy absorbed breaking bonds − energy released forming bonds."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Bonds broken: 1050 kJ. Bonds formed: 1174 kJ. ΔH ≈ 1050 − 1174 = −124 kJ.",
+    "correct_choice": "C",
+    "explanation": "Bonds broken: 656 kJ. Bonds formed: 771 kJ. ΔH ≈ 656 − 771 = −115 kJ.",
     "estimated_time_seconds": 80,
     "tags": [
       "thermochemistry",
@@ -703,24 +703,24 @@
         ],
         "rows": [
           [
-            "C=C",
-            "614"
-          ],
-          [
-            "H–H",
-            "436"
-          ],
-          [
-            "C–C",
-            "348"
-          ],
-          [
             "C–H",
             "413"
+          ],
+          [
+            "Cl–Cl",
+            "243"
+          ],
+          [
+            "C–Cl",
+            "339"
+          ],
+          [
+            "H–Cl",
+            "432"
           ]
         ]
       }
     },
-    "answer_verification": "val=−124 kJ"
+    "answer_verification": "val=−115 kJ"
   }
 ]

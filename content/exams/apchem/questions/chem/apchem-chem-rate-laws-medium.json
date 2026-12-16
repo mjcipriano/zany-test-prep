@@ -20,22 +20,22 @@
       },
       {
         "id": "B",
-        "text": "rate = k[A]²",
+        "text": "rate = k[A]²[B]",
         "rationale": "Find each order separately from the pair of experiments in which only that concentration changes."
       },
       {
         "id": "C",
-        "text": "rate = k[B]²",
+        "text": "rate = k[A]²[B]²",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "rate = k[A]²[B]",
+        "text": "rate = k[A][B]²",
         "rationale": "Find each order separately from the pair of experiments in which only that concentration changes."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Doubling [A] multiplies the rate by 1; doubling [B] multiplies it by 4. So rate = k[B]².",
+    "explanation": "Doubling [A] multiplies the rate by 4; doubling [B] multiplies it by 4. So rate = k[A]²[B]².",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
@@ -57,24 +57,24 @@
             "1",
             "0.10",
             "0.10",
-            "0.005"
+            "0.002"
           ],
           [
             "2",
             "0.20",
             "0.10",
-            "0.005"
+            "0.008"
           ],
           [
             "3",
             "0.10",
             "0.20",
-            "0.02"
+            "0.008"
           ]
         ]
       }
     },
-    "answer_verification": "rate = k[B]²"
+    "answer_verification": "rate = k[A]²[B]²"
   },
   {
     "question_id": "apchem-chem-rate-laws-medium-q02",
@@ -88,38 +88,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "half_life",
-    "prompt": "A first-order reactant has a half-life of 30 days. How long does it take for its concentration to fall to 1/4 of its initial value?",
+    "prompt": "A first-order reactant has a half-life of 20 s. How long does it take for its concentration to fall to 1/16 of its initial value?",
     "choices": [
       {
         "id": "A",
-        "text": "120 days",
-        "rationale": "The number of half-lives is the power of 2, not the denominator itself."
+        "text": "100 s",
+        "rationale": "1/2ⁿ remains after n half-lives."
       },
       {
         "id": "B",
-        "text": "60 days",
+        "text": "80 s",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "90 days",
-        "rationale": "1/2ⁿ remains after n half-lives."
+        "text": "320 s",
+        "rationale": "The number of half-lives is the power of 2, not the denominator itself."
       },
       {
         "id": "D",
-        "text": "30 days",
+        "text": "20 s",
         "rationale": "That is the time to fall to one-half."
       }
     ],
     "correct_choice": "B",
-    "explanation": "1/4 = (½)², which takes 2 half-lives: 2 × 30 = 60 days.",
+    "explanation": "1/16 = (½)⁴, which takes 4 half-lives: 4 × 20 = 80 s.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
       "half_life",
       "family:ki_half_life"
     ],
-    "answer_verification": "val=60 days"
+    "answer_verification": "val=80 s"
   },
   {
     "question_id": "apchem-chem-rate-laws-medium-q03",
@@ -133,38 +133,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "relative_rates",
-    "prompt": "For the reaction N₂ + 3H₂ → 2NH₃, N₂ is consumed at a rate of 0.1 M/s. At what rate is H₂ consumed?",
+    "prompt": "For the reaction 2H₂O₂ → 2H₂O + O₂, H₂O₂ is consumed at a rate of 0.1 M/s. At what rate is O₂ formed?",
     "choices": [
       {
         "id": "A",
-        "text": "0.3 M/s",
-        "rationale": "Correct."
+        "text": "0.2 M/s",
+        "rationale": "Multiply by the coefficient of the species asked for, over the coefficient of the one given."
       },
       {
         "id": "B",
-        "text": "0.6 M/s",
+        "text": "0.025 M/s",
         "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "C",
-        "text": "0.1 M/s",
-        "rationale": "The rates differ when the coefficients differ."
+        "text": "0.05 M/s",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.0333 M/s",
-        "rationale": "Multiply by the coefficient of the species asked for, over the coefficient of the one given."
+        "text": "0.1 M/s",
+        "rationale": "The rates differ when the coefficients differ."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Rates are in the ratio of the coefficients: 0.1 × 3/1 = 0.3 M/s.",
+    "correct_choice": "C",
+    "explanation": "Rates are in the ratio of the coefficients: 0.1 × 1/2 = 0.05 M/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
       "rates",
       "family:ki_rates"
     ],
-    "answer_verification": "val=0.3 M/s"
+    "answer_verification": "val=0.05 M/s"
   },
   {
     "question_id": "apchem-chem-rate-laws-medium-q04",
@@ -182,26 +182,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "rate = k[A]",
-        "rationale": "Find each order separately from the pair of experiments in which only that concentration changes."
-      },
-      {
-        "id": "B",
         "text": "rate = k[A][B]",
         "rationale": "Correct."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "rate = k[A]²[B]",
         "rationale": "Find each order separately from the pair of experiments in which only that concentration changes."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "rate = k[A][B]²",
+        "rationale": "Find each order separately from the pair of experiments in which only that concentration changes."
+      },
+      {
+        "id": "D",
+        "text": "rate = k[A]",
         "rationale": "Find each order separately from the pair of experiments in which only that concentration changes."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "A",
     "explanation": "Doubling [A] multiplies the rate by 2; doubling [B] multiplies it by 2. So rate = k[A][B].",
     "estimated_time_seconds": 80,
     "tags": [
@@ -255,38 +255,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "half_life",
-    "prompt": "A first-order reactant has a half-life of 5 h. How long does it take for its concentration to fall to 1/8 of its initial value?",
+    "prompt": "A first-order reactant has a half-life of 12 min. How long does it take for its concentration to fall to 1/16 of its initial value?",
     "choices": [
       {
         "id": "A",
-        "text": "20 h",
-        "rationale": "1/2ⁿ remains after n half-lives."
+        "text": "192 min",
+        "rationale": "The number of half-lives is the power of 2, not the denominator itself."
       },
       {
         "id": "B",
-        "text": "15 h",
+        "text": "48 min",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "40 h",
-        "rationale": "The number of half-lives is the power of 2, not the denominator itself."
+        "text": "12 min",
+        "rationale": "That is the time to fall to one-half."
       },
       {
         "id": "D",
-        "text": "5 h",
-        "rationale": "That is the time to fall to one-half."
+        "text": "60 min",
+        "rationale": "1/2ⁿ remains after n half-lives."
       }
     ],
     "correct_choice": "B",
-    "explanation": "1/8 = (½)³, which takes 3 half-lives: 3 × 5 = 15 h.",
+    "explanation": "1/16 = (½)⁴, which takes 4 half-lives: 4 × 12 = 48 min.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
       "half_life",
       "family:ki_half_life"
     ],
-    "answer_verification": "val=15 h"
+    "answer_verification": "val=48 min"
   },
   {
     "question_id": "apchem-chem-rate-laws-medium-q06",
@@ -300,38 +300,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "relative_rates",
-    "prompt": "For the reaction 2H₂O₂ → 2H₂O + O₂, H₂O₂ is consumed at a rate of 0.008 M/s. At what rate is O₂ formed?",
+    "prompt": "For the reaction 2N₂O₅ → 4NO₂ + O₂, N₂O₅ is consumed at a rate of 0.04 M/s. At what rate is NO₂ formed?",
     "choices": [
       {
         "id": "A",
-        "text": "0.008 M/s",
-        "rationale": "The rates differ when the coefficients differ."
-      },
-      {
-        "id": "B",
-        "text": "0.002 M/s",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "C",
-        "text": "0.016 M/s",
+        "text": "0.02 M/s",
         "rationale": "Multiply by the coefficient of the species asked for, over the coefficient of the one given."
       },
       {
-        "id": "D",
-        "text": "0.004 M/s",
+        "id": "B",
+        "text": "0.08 M/s",
         "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.04 M/s",
+        "rationale": "The rates differ when the coefficients differ."
+      },
+      {
+        "id": "D",
+        "text": "0.16 M/s",
+        "rationale": "Recheck each factor in the calculation."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Rates are in the ratio of the coefficients: 0.008 × 1/2 = 0.004 M/s.",
+    "correct_choice": "B",
+    "explanation": "Rates are in the ratio of the coefficients: 0.04 × 4/2 = 0.08 M/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
       "rates",
       "family:ki_rates"
     ],
-    "answer_verification": "val=0.004 M/s"
+    "answer_verification": "val=0.08 M/s"
   },
   {
     "question_id": "apchem-chem-rate-laws-medium-q07",
@@ -349,27 +349,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "rate = k[A][B]",
-        "rationale": "Find each order separately from the pair of experiments in which only that concentration changes."
+        "text": "rate = k[A][B]²",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "rate = k[A][B]²",
-        "rationale": "Find each order separately from the pair of experiments in which only that concentration changes."
-      },
-      {
-        "id": "C",
         "text": "rate = k[A]",
         "rationale": "Find each order separately from the pair of experiments in which only that concentration changes."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "rate = k[A]²[B]",
-        "rationale": "Correct."
+        "rationale": "Find each order separately from the pair of experiments in which only that concentration changes."
+      },
+      {
+        "id": "D",
+        "text": "rate = k[A][B]",
+        "rationale": "Find each order separately from the pair of experiments in which only that concentration changes."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Doubling [A] multiplies the rate by 4; doubling [B] multiplies it by 2. So rate = k[A]²[B].",
+    "correct_choice": "A",
+    "explanation": "Doubling [A] multiplies the rate by 2; doubling [B] multiplies it by 4. So rate = k[A][B]².",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
@@ -391,24 +391,24 @@
             "1",
             "0.10",
             "0.10",
-            "0.002"
+            "0.03"
           ],
           [
             "2",
             "0.20",
             "0.10",
-            "0.008"
+            "0.06"
           ],
           [
             "3",
             "0.10",
             "0.20",
-            "0.004"
+            "0.12"
           ]
         ]
       }
     },
-    "answer_verification": "rate = k[A]²[B]"
+    "answer_verification": "rate = k[A][B]²"
   },
   {
     "question_id": "apchem-chem-rate-laws-medium-q08",
@@ -422,38 +422,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "half_life",
-    "prompt": "A first-order reactant has a half-life of 12 h. How long does it take for its concentration to fall to 1/8 of its initial value?",
+    "prompt": "A first-order reactant has a half-life of 8 min. How long does it take for its concentration to fall to 1/8 of its initial value?",
     "choices": [
       {
         "id": "A",
-        "text": "96 h",
-        "rationale": "The number of half-lives is the power of 2, not the denominator itself."
-      },
-      {
-        "id": "B",
-        "text": "36 h",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "48 h",
+        "text": "32 min",
         "rationale": "1/2ⁿ remains after n half-lives."
       },
       {
-        "id": "D",
-        "text": "12 h",
+        "id": "B",
+        "text": "8 min",
         "rationale": "That is the time to fall to one-half."
+      },
+      {
+        "id": "C",
+        "text": "64 min",
+        "rationale": "The number of half-lives is the power of 2, not the denominator itself."
+      },
+      {
+        "id": "D",
+        "text": "24 min",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "1/8 = (½)³, which takes 3 half-lives: 3 × 12 = 36 h.",
+    "correct_choice": "D",
+    "explanation": "1/8 = (½)³, which takes 3 half-lives: 3 × 8 = 24 min.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
       "half_life",
       "family:ki_half_life"
     ],
-    "answer_verification": "val=36 h"
+    "answer_verification": "val=24 min"
   },
   {
     "question_id": "apchem-chem-rate-laws-medium-q09",
@@ -467,38 +467,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "relative_rates",
-    "prompt": "For the reaction 2SO₂ + O₂ → 2SO₃, SO₃ is formed at a rate of 0.008 M/s. At what rate is SO₂ consumed?",
+    "prompt": "For the reaction H₂ + I₂ → 2HI, HI is formed at a rate of 0.2 M/s. At what rate is H₂ consumed?",
     "choices": [
       {
         "id": "A",
-        "text": "0.032 M/s",
+        "text": "0.05 M/s",
         "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "B",
-        "text": "0.008 M/s",
-        "rationale": "Correct."
+        "text": "0.2 M/s",
+        "rationale": "The rates differ when the coefficients differ."
       },
       {
         "id": "C",
-        "text": "0.004 M/s",
-        "rationale": "That is the rate per unit coefficient; multiply by the coefficient."
+        "text": "0.4 M/s",
+        "rationale": "Multiply by the coefficient of the species asked for, over the coefficient of the one given."
       },
       {
         "id": "D",
-        "text": "0.016 M/s",
-        "rationale": "Equal coefficients mean equal rates."
+        "text": "0.1 M/s",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Rates are in the ratio of the coefficients: 0.008 × 2/2 = 0.008 M/s.",
+    "correct_choice": "D",
+    "explanation": "Rates are in the ratio of the coefficients: 0.2 × 1/2 = 0.1 M/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
       "rates",
       "family:ki_rates"
     ],
-    "answer_verification": "val=0.008 M/s"
+    "answer_verification": "val=0.1 M/s"
   },
   {
     "question_id": "apchem-chem-rate-laws-medium-q10",
@@ -516,27 +516,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "rate = k[A][B]",
+        "text": "rate = k[A]²[B]",
         "rationale": "Find each order separately from the pair of experiments in which only that concentration changes."
       },
       {
         "id": "B",
         "text": "rate = k[B]",
-        "rationale": "Find each order separately from the pair of experiments in which only that concentration changes."
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "rate = k[A]²[B]",
+        "text": "rate = k[A]",
         "rationale": "Find each order separately from the pair of experiments in which only that concentration changes."
       },
       {
         "id": "D",
-        "text": "rate = k[A]",
-        "rationale": "Correct."
+        "text": "rate = k[A][B]",
+        "rationale": "Find each order separately from the pair of experiments in which only that concentration changes."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Doubling [A] multiplies the rate by 2; doubling [B] multiplies it by 1. So rate = k[A].",
+    "correct_choice": "B",
+    "explanation": "Doubling [A] multiplies the rate by 1; doubling [B] multiplies it by 2. So rate = k[B].",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
@@ -558,24 +558,24 @@
             "1",
             "0.10",
             "0.10",
-            "0.004"
+            "0.005"
           ],
           [
             "2",
             "0.20",
             "0.10",
-            "0.008"
+            "0.005"
           ],
           [
             "3",
             "0.10",
             "0.20",
-            "0.004"
+            "0.01"
           ]
         ]
       }
     },
-    "answer_verification": "rate = k[A]"
+    "answer_verification": "rate = k[B]"
   },
   {
     "question_id": "apchem-chem-rate-laws-medium-q11",
@@ -589,38 +589,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "half_life",
-    "prompt": "A first-order reactant has a half-life of 12 days. How long does it take for its concentration to fall to 1/16 of its initial value?",
+    "prompt": "A first-order reactant has a half-life of 12 h. How long does it take for its concentration to fall to 1/4 of its initial value?",
     "choices": [
       {
         "id": "A",
-        "text": "192 days",
-        "rationale": "The number of half-lives is the power of 2, not the denominator itself."
-      },
-      {
-        "id": "B",
-        "text": "48 days",
+        "text": "24 h",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "48 h",
+        "rationale": "The number of half-lives is the power of 2, not the denominator itself."
+      },
+      {
         "id": "C",
-        "text": "60 days",
+        "text": "36 h",
         "rationale": "1/2ⁿ remains after n half-lives."
       },
       {
         "id": "D",
-        "text": "12 days",
+        "text": "12 h",
         "rationale": "That is the time to fall to one-half."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "1/16 = (½)⁴, which takes 4 half-lives: 4 × 12 = 48 days.",
+    "correct_choice": "A",
+    "explanation": "1/4 = (½)², which takes 2 half-lives: 2 × 12 = 24 h.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
       "half_life",
       "family:ki_half_life"
     ],
-    "answer_verification": "val=48 days"
+    "answer_verification": "val=24 h"
   },
   {
     "question_id": "apchem-chem-rate-laws-medium-q12",
@@ -634,37 +634,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "relative_rates",
-    "prompt": "For the reaction N₂ + 3H₂ → 2NH₃, N₂ is consumed at a rate of 0.004 M/s. At what rate is H₂ consumed?",
+    "prompt": "For the reaction 2NO + O₂ → 2NO₂, NO is consumed at a rate of 0.04 M/s. At what rate is NO₂ formed?",
     "choices": [
       {
         "id": "A",
-        "text": "0.024 M/s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "0.08 M/s",
+        "rationale": "Equal coefficients mean equal rates."
       },
       {
         "id": "B",
-        "text": "0.004 M/s",
-        "rationale": "The rates differ when the coefficients differ."
-      },
-      {
-        "id": "C",
-        "text": "0.012 M/s",
+        "text": "0.04 M/s",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "0.02 M/s",
+        "rationale": "That is the rate per unit coefficient; multiply by the coefficient."
+      },
+      {
         "id": "D",
-        "text": "0.00133 M/s",
-        "rationale": "Multiply by the coefficient of the species asked for, over the coefficient of the one given."
+        "text": "0.16 M/s",
+        "rationale": "Recheck each factor in the calculation."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Rates are in the ratio of the coefficients: 0.004 × 3/1 = 0.012 M/s.",
+    "correct_choice": "B",
+    "explanation": "Rates are in the ratio of the coefficients: 0.04 × 2/2 = 0.04 M/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
       "rates",
       "family:ki_rates"
     ],
-    "answer_verification": "val=0.012 M/s"
+    "answer_verification": "val=0.04 M/s"
   }
 ]

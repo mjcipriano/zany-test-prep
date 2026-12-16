@@ -10,45 +10,45 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "loops",
+    "subskill": "conditionals",
     "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "34",
-        "rationale": "The block runs 5 times, not 6."
+        "text": "25",
+        "rationale": "Follow the program one line at a time: this is off by two."
       },
       {
         "id": "B",
-        "text": "26",
-        "rationale": "The block runs 5 times, not 4."
+        "text": "12",
+        "rationale": "Check the condition: 17 > 25 is false."
       },
       {
         "id": "C",
-        "text": "14",
-        "rationale": "The addition happens once for each repetition."
+        "text": "23",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "30",
-        "rationale": "Correct."
+        "text": "24",
+        "rationale": "Follow the program one line at a time: this is off by one."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "total starts at 10 and gains 4 on each of 5 repetitions: 10 + 5 × 4 = 30.",
+    "correct_choice": "C",
+    "explanation": "17 > 25 is false, so the ELSE block runs and x becomes 23.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "repeat_n",
-      "family:cp_loop"
+      "if_else",
+      "family:cp_cond"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "total ← 10\nREPEAT 5 TIMES\n{\n   total ← total + 4\n}\nDISPLAY(total)"
+      "text": "x ← 17\nIF (x > 25)\n{\n   x ← x − 5\n}\nELSE\n{\n   x ← x + 6\n}\nDISPLAY(x)"
     },
-    "answer_verification": "30"
+    "answer_verification": "23"
   },
   {
     "question_id": "apcsp-csp-csp-control-easy-b0002",
@@ -62,31 +62,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "definitions",
-    "prompt": "A block whose ending condition is never met, so that it repeats forever. Which term does this describe?",
+    "prompt": "A statement that runs a block of code only when a test is true. Which term does this describe?",
     "choices": [
       {
         "id": "A",
-        "text": "Trace",
+        "text": "Counted loop",
         "rationale": "That term has a different meaning."
       },
       {
         "id": "B",
-        "text": "Selection",
-        "rationale": "That term has a different meaning."
+        "text": "Conditional statement",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Nested conditional",
+        "text": "Logical operator",
         "rationale": "That term has a different meaning."
       },
       {
         "id": "D",
-        "text": "Infinite loop",
-        "rationale": "Correct."
+        "text": "Relational operator",
+        "rationale": "That term has a different meaning."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Infinite loop: a block whose ending condition is never met, so that it repeats forever.",
+    "correct_choice": "B",
+    "explanation": "Conditional statement: a statement that runs a block of code only when a test is true.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_contro",
@@ -94,7 +94,7 @@
       "definition",
       "family:cs_contro_define"
     ],
-    "answer_verification": "Infinite loop"
+    "answer_verification": "Conditional statement"
   },
   {
     "question_id": "apcsp-csp-csp-control-easy-b0003",
@@ -107,94 +107,43 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "conditionals",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "14",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "17",
-        "rationale": "One of the two branches changes x."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "Follow the program one line at a time."
-      },
-      {
-        "id": "D",
-        "text": "20",
-        "rationale": "Check the condition: 17 < 20 is true."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "17 < 20 is true, so the IF block runs and x becomes 14.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "if_else",
-      "family:cp_cond"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "x ← 17\nIF (x < 20)\n{\n   x ← x − 3\n}\nELSE\n{\n   x ← x + 3\n}\nDISPLAY(x)"
-    },
-    "answer_verification": "14"
-  },
-  {
-    "question_id": "apcsp-csp-csp-control-easy-b0004",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_control",
-    "lesson_id": "apcsp-csp-csp-control-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
     "subskill": "definitions",
-    "prompt": "The execution of statements one after another in the order they are written. Which term does this describe?",
+    "prompt": "Which statement best defines “trace”?",
     "choices": [
       {
         "id": "A",
-        "text": "Relational operator",
-        "rationale": "That term has a different meaning."
+        "text": "The automatic running of a program many times with random input to see whether it ever fails",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "B",
-        "text": "Condition-controlled loop",
-        "rationale": "That term has a different meaning."
+        "text": "A message a program prints when it fails",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "C",
-        "text": "Boolean expression",
-        "rationale": "That term has a different meaning."
+        "text": "The following of a program by hand, one step at a time, to record how its values change",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Sequencing",
-        "rationale": "Correct."
+        "text": "An IF statement placed inside another IF statement",
+        "rationale": "That defines a different concept."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Sequencing: the execution of statements one after another in the order they are written.",
+    "correct_choice": "C",
+    "explanation": "Trace: the following of a program by hand, one step at a time, to record how its values change.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_contro",
       "computer_science",
-      "definition",
-      "family:cs_contro_define"
+      "meaning",
+      "family:cs_contro_meaning"
     ],
-    "answer_verification": "Sequencing"
+    "answer_verification": "The following of a program by hand, one step at a time, to record how its values change"
   },
   {
-    "question_id": "apcsp-csp-csp-control-easy-b0005",
+    "question_id": "apcsp-csp-csp-control-easy-b0004",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
     "domain": "computer_science",
@@ -209,27 +158,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "The addition happens once for each repetition."
+        "text": "10",
+        "rationale": "Start from the first value of total and add once per repetition."
       },
       {
         "id": "B",
-        "text": "9",
-        "rationale": "The block runs 4 times, not 3."
+        "text": "6",
+        "rationale": "The addition happens once for each repetition."
       },
       {
         "id": "C",
-        "text": "15",
-        "rationale": "The block runs 4 times, not 5."
+        "text": "24",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "18",
+        "rationale": "The block runs 4 times, not 3."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "total starts at 0 and gains 3 on each of 4 repetitions: 0 + 4 × 3 = 12.",
+    "correct_choice": "C",
+    "explanation": "total starts at 0 and gains 6 on each of 4 repetitions: 0 + 4 × 6 = 24.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -240,9 +189,55 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "total ← 0\nREPEAT 4 TIMES\n{\n   total ← total + 3\n}\nDISPLAY(total)"
+      "text": "total ← 0\nREPEAT 4 TIMES\n{\n   total ← total + 6\n}\nDISPLAY(total)"
     },
-    "answer_verification": "12"
+    "answer_verification": "24"
+  },
+  {
+    "question_id": "apcsp-csp-csp-control-easy-b0005",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_control",
+    "lesson_id": "apcsp-csp-csp-control-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "applications",
+    "prompt": "A program first checks whether a user is logged in and, only if so, checks whether the user is an administrator. Which of the following does this best illustrate?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Logical operator",
+        "rationale": "The situation does not show that."
+      },
+      {
+        "id": "B",
+        "text": "Nested conditional",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Relational operator",
+        "rationale": "The situation does not show that."
+      },
+      {
+        "id": "D",
+        "text": "Infinite loop",
+        "rationale": "The situation does not show that."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The situation shows nested conditional: an IF statement placed inside another IF statement.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_contro",
+      "computer_science",
+      "application",
+      "family:cs_contro_apply"
+    ],
+    "answer_verification": "Nested conditional"
   },
   {
     "question_id": "apcsp-csp-csp-control-easy-b0006",
@@ -260,27 +255,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "20",
-        "rationale": "The block runs 4 times, not 3."
+        "text": "18",
+        "rationale": "The block runs 3 times, not 4."
       },
       {
         "id": "B",
-        "text": "10",
-        "rationale": "The addition happens once for each repetition."
-      },
-      {
-        "id": "C",
-        "text": "25",
+        "text": "14",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "10",
+        "rationale": "The block runs 3 times, not 2."
+      },
+      {
         "id": "D",
-        "text": "30",
-        "rationale": "The block runs 4 times, not 5."
+        "text": "6",
+        "rationale": "The addition happens once for each repetition."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "total starts at 5 and gains 5 on each of 4 repetitions: 5 + 4 × 5 = 25.",
+    "correct_choice": "B",
+    "explanation": "total starts at 2 and gains 4 on each of 3 repetitions: 2 + 3 × 4 = 14.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -291,9 +286,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "total ← 5\nREPEAT 4 TIMES\n{\n   total ← total + 5\n}\nDISPLAY(total)"
+      "text": "total ← 2\nREPEAT 3 TIMES\n{\n   total ← total + 4\n}\nDISPLAY(total)"
     },
-    "answer_verification": "25"
+    "answer_verification": "14"
   },
   {
     "question_id": "apcsp-csp-csp-control-easy-b0007",
@@ -306,40 +301,40 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "A student writes the value of each variable beside every line of a short program. Which of the following does this best illustrate?",
+    "subskill": "definitions",
+    "prompt": "A block that repeats until a test becomes true. Which term does this describe?",
     "choices": [
       {
         "id": "A",
-        "text": "Trace",
-        "rationale": "Correct."
+        "text": "Conditional statement",
+        "rationale": "That term has a different meaning."
       },
       {
         "id": "B",
-        "text": "Relational operator",
-        "rationale": "The situation does not show that."
+        "text": "Condition-controlled loop",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Infinite loop",
-        "rationale": "The situation does not show that."
+        "text": "Nested conditional",
+        "rationale": "That term has a different meaning."
       },
       {
         "id": "D",
-        "text": "Counted loop",
-        "rationale": "The situation does not show that."
+        "text": "Selection",
+        "rationale": "That term has a different meaning."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The situation shows trace: the following of a program by hand, one step at a time, to record how its values change.",
+    "correct_choice": "B",
+    "explanation": "Condition-controlled loop: a block that repeats until a test becomes true.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_contro",
       "computer_science",
-      "application",
-      "family:cs_contro_apply"
+      "definition",
+      "family:cs_contro_define"
     ],
-    "answer_verification": "Trace"
+    "answer_verification": "Condition-controlled loop"
   },
   {
     "question_id": "apcsp-csp-csp-control-easy-b0008",
@@ -352,48 +347,135 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "loops",
-    "prompt": "What is displayed when the program runs?",
+    "subskill": "definitions",
+    "prompt": "A block whose ending condition is never met, so that it repeats forever. Which term does this describe?",
     "choices": [
       {
         "id": "A",
-        "text": "32",
-        "rationale": "Correct."
+        "text": "Sequencing",
+        "rationale": "That term has a different meaning."
       },
       {
         "id": "B",
-        "text": "26",
-        "rationale": "The block runs 5 times, not 4."
+        "text": "Relational operator",
+        "rationale": "That term has a different meaning."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "The addition happens once for each repetition."
+        "text": "Infinite loop",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "38",
-        "rationale": "The block runs 5 times, not 6."
+        "text": "Conditional statement",
+        "rationale": "That term has a different meaning."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "total starts at 2 and gains 6 on each of 5 repetitions: 2 + 5 × 6 = 32.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "Infinite loop: a block whose ending condition is never met, so that it repeats forever.",
+    "estimated_time_seconds": 80,
     "tags": [
+      "cs_contro",
       "computer_science",
-      "code",
-      "repeat_n",
-      "family:cp_loop"
+      "definition",
+      "family:cs_contro_define"
     ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "total ← 2\nREPEAT 5 TIMES\n{\n   total ← total + 6\n}\nDISPLAY(total)"
-    },
-    "answer_verification": "32"
+    "answer_verification": "Infinite loop"
   },
   {
     "question_id": "apcsp-csp-csp-control-easy-b0009",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_control",
+    "lesson_id": "apcsp-csp-csp-control-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "definitions",
+    "prompt": "A block that repeats a fixed number of times. Which term does this describe?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Boolean expression",
+        "rationale": "That term has a different meaning."
+      },
+      {
+        "id": "B",
+        "text": "Counted loop",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Selection",
+        "rationale": "That term has a different meaning."
+      },
+      {
+        "id": "D",
+        "text": "Trace",
+        "rationale": "That term has a different meaning."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Counted loop: a block that repeats a fixed number of times.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_contro",
+      "computer_science",
+      "definition",
+      "family:cs_contro_define"
+    ],
+    "answer_verification": "Counted loop"
+  },
+  {
+    "question_id": "apcsp-csp-csp-control-easy-b0010",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_control",
+    "lesson_id": "apcsp-csp-csp-control-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "definitions",
+    "prompt": "The following of a program by hand, one step at a time, to record how its values change. Which term does this describe?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Relational operator",
+        "rationale": "That term has a different meaning."
+      },
+      {
+        "id": "B",
+        "text": "Trace",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Boolean expression",
+        "rationale": "That term has a different meaning."
+      },
+      {
+        "id": "D",
+        "text": "Counted loop",
+        "rationale": "That term has a different meaning."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Trace: the following of a program by hand, one step at a time, to record how its values change.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_contro",
+      "computer_science",
+      "definition",
+      "family:cs_contro_define"
+    ],
+    "answer_verification": "Trace"
+  },
+  {
+    "question_id": "apcsp-csp-csp-control-easy-b0011",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
     "domain": "computer_science",
@@ -408,27 +490,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "27",
-        "rationale": "Correct."
+        "text": "41",
+        "rationale": "Follow the program one line at a time."
       },
       {
         "id": "B",
-        "text": "23",
-        "rationale": "One of the two branches changes x."
+        "text": "40",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "24",
-        "rationale": "Only one branch runs, never both."
+        "text": "42",
+        "rationale": "One of the two branches changes x."
       },
       {
         "id": "D",
-        "text": "20",
-        "rationale": "Check the condition: 23 < 20 is false."
+        "text": "44",
+        "rationale": "Check the condition: 42 < 50 is true."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "23 < 20 is false, so the ELSE block runs and x becomes 27.",
+    "correct_choice": "B",
+    "explanation": "42 < 50 is true, so the IF block runs and x becomes 40.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -439,106 +521,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "x ← 23\nIF (x < 20)\n{\n   x ← x − 3\n}\nELSE\n{\n   x ← x + 4\n}\nDISPLAY(x)"
+      "text": "x ← 42\nIF (x < 50)\n{\n   x ← x − 2\n}\nELSE\n{\n   x ← x + 2\n}\nDISPLAY(x)"
     },
-    "answer_verification": "27"
-  },
-  {
-    "question_id": "apcsp-csp-csp-control-easy-b0010",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_control",
-    "lesson_id": "apcsp-csp-csp-control-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "loops",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "The addition happens once for each repetition."
-      },
-      {
-        "id": "B",
-        "text": "14",
-        "rationale": "The block runs 3 times, not 2."
-      },
-      {
-        "id": "C",
-        "text": "18",
-        "rationale": "The block runs 3 times, not 4."
-      },
-      {
-        "id": "D",
-        "text": "16",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "total starts at 10 and gains 2 on each of 3 repetitions: 10 + 3 × 2 = 16.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "repeat_n",
-      "family:cp_loop"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "total ← 10\nREPEAT 3 TIMES\n{\n   total ← total + 2\n}\nDISPLAY(total)"
-    },
-    "answer_verification": "16"
-  },
-  {
-    "question_id": "apcsp-csp-csp-control-easy-b0011",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_control",
-    "lesson_id": "apcsp-csp-csp-control-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "Which statement best defines “Boolean expression”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The following of a program by hand, one step at a time, to record how its values change",
-        "rationale": "That defines a different concept."
-      },
-      {
-        "id": "B",
-        "text": "A piece of code that joins two pieces of text",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "C",
-        "text": "A piece of code that evaluates to true or false",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "A piece of code that evaluates to a number",
-        "rationale": "That changes a key part of the definition."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Boolean expression: a piece of code that evaluates to true or false.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_contro",
-      "computer_science",
-      "meaning",
-      "family:cs_contro_meaning"
-    ],
-    "answer_verification": "A piece of code that evaluates to true or false"
+    "answer_verification": "40"
   },
   {
     "question_id": "apcsp-csp-csp-control-easy-b0012",
@@ -551,39 +536,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "The symbols =, ≠, <, >, ≤ and ≥ appear in conditions. Which of the following does this best illustrate?",
+    "subskill": "definitions",
+    "prompt": "The execution of statements one after another in the order they are written. Which term does this describe?",
     "choices": [
       {
         "id": "A",
-        "text": "Relational operator",
+        "text": "Sequencing",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "Infinite loop",
-        "rationale": "The situation does not show that."
+        "text": "Boolean expression",
+        "rationale": "That term has a different meaning."
       },
       {
         "id": "C",
-        "text": "Trace",
-        "rationale": "The situation does not show that."
+        "text": "Condition-controlled loop",
+        "rationale": "That term has a different meaning."
       },
       {
         "id": "D",
-        "text": "Condition-controlled loop",
-        "rationale": "The situation does not show that."
+        "text": "Infinite loop",
+        "rationale": "That term has a different meaning."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The situation shows relational operator: a symbol that compares two values and gives true or false.",
+    "explanation": "Sequencing: the execution of statements one after another in the order they are written.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_contro",
       "computer_science",
-      "application",
-      "family:cs_contro_apply"
+      "definition",
+      "family:cs_contro_define"
     ],
-    "answer_verification": "Relational operator"
+    "answer_verification": "Sequencing"
   }
 ]

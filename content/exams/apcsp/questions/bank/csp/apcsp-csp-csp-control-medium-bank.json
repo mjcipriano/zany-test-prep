@@ -11,39 +11,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "A program keeps asking for a password until the right one is entered. Which of the following does this best illustrate?",
+    "prompt": "Which of the following best illustrates “infinite loop”?",
     "choices": [
       {
         "id": "A",
-        "text": "Nested conditional",
-        "rationale": "The situation does not show that."
+        "text": "A condition is reversed by placing NOT in front of it.",
+        "rationale": "That situation shows a different concept."
       },
       {
         "id": "B",
-        "text": "Iteration",
+        "text": "A program repeats until x = 0, but x only ever grows.",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Logical operator",
-        "rationale": "The situation does not show that."
+        "text": "A student writes the value of each variable beside every line of a short program.",
+        "rationale": "That situation shows a different concept."
       },
       {
         "id": "D",
-        "text": "Boolean expression",
-        "rationale": "The situation does not show that."
+        "text": "A loop continues until x > 100 becomes true.",
+        "rationale": "That situation shows a different concept."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The situation shows iteration: the repetition of part of a program.",
+    "explanation": "Infinite loop: a block whose ending condition is never met, so that it repeats forever.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_contro",
       "computer_science",
-      "application",
-      "family:cs_contro_apply"
+      "example",
+      "family:cs_contro_example"
     ],
-    "answer_verification": "Iteration"
+    "answer_verification": "A program repeats until x = 0, but x only ever grows."
   },
   {
     "question_id": "apcsp-csp-csp-control-medium-b0002",
@@ -56,89 +56,48 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "A block runs exactly once for each of the 12 months. Which of the following does this best illustrate?",
+    "subskill": "loops",
+    "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "Sequencing",
-        "rationale": "The situation does not show that."
-      },
-      {
-        "id": "B",
-        "text": "Condition-controlled loop",
-        "rationale": "The situation does not show that."
-      },
-      {
-        "id": "C",
-        "text": "Counted loop",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Nested conditional",
-        "rationale": "The situation does not show that."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The situation shows counted loop: a block that repeats a fixed number of times.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_contro",
-      "computer_science",
-      "application",
-      "family:cs_contro_apply"
-    ],
-    "answer_verification": "Counted loop"
-  },
-  {
-    "question_id": "apcsp-csp-csp-control-medium-b0003",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_control",
-    "lesson_id": "apcsp-csp-csp-control-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "A program repeats until x = 0, but x only ever grows. Which statement describes the idea this situation illustrates?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "A block whose ending condition is never met, so that it repeats forever",
+        "text": "11",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "A block that repeats a very large but fixed number of times and then stops",
-        "rationale": "That changes a key part of the definition."
+        "text": "8",
+        "rationale": "count has also been added."
       },
       {
         "id": "C",
-        "text": "A block that repeats a fixed number of times",
-        "rationale": "That defines a different concept."
+        "text": "9",
+        "rationale": "x doubles on each repetition; it is not multiplied by 2 once per count and added."
       },
       {
         "id": "D",
-        "text": "A block that never runs at all",
-        "rationale": "That changes a key part of the definition."
+        "text": "6",
+        "rationale": "The block runs 3 times."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The situation shows infinite loop: a block whose ending condition is never met, so that it repeats forever.",
-    "estimated_time_seconds": 80,
+    "explanation": "After 3 doublings x is 1 × 2^3 = 8, and count is 3. Their sum is 11.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "cs_contro",
       "computer_science",
-      "principle",
-      "family:cs_contro_principle"
+      "code",
+      "repeat_n",
+      "family:cp_loop"
     ],
-    "answer_verification": "A block whose ending condition is never met, so that it repeats forever"
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "x ← 1\ncount ← 0\nREPEAT 3 TIMES\n{\n   x ← x * 2\n   count ← count + 1\n}\nDISPLAY(x + count)"
+    },
+    "answer_verification": "11"
   },
   {
-    "question_id": "apcsp-csp-csp-control-medium-b0004",
+    "question_id": "apcsp-csp-csp-control-medium-b0003",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
     "domain": "computer_science",
@@ -153,27 +112,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "hot",
-        "rationale": "Correct."
+        "text": "fast steady",
+        "rationale": "The second IF is inside the ELSE, so at most one word is displayed."
       },
       {
         "id": "B",
-        "text": "warm",
-        "rationale": "Test each condition with temp = 86; note whether the comparison includes equality."
+        "text": "slow",
+        "rationale": "Test each condition with speed = 31; note whether the comparison includes equality."
       },
       {
         "id": "C",
-        "text": "cool",
-        "rationale": "Test each condition with temp = 86; note whether the comparison includes equality."
+        "text": "fast",
+        "rationale": "Test each condition with speed = 31; note whether the comparison includes equality."
       },
       {
         "id": "D",
-        "text": "hot warm",
-        "rationale": "The second IF is inside the ELSE, so at most one word is displayed."
+        "text": "steady",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "86 ≥ 85 is true. The program displays hot.",
+    "correct_choice": "D",
+    "explanation": "31 ≥ 55 is false; 31 ≥ 30 is true. The program displays steady.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -184,9 +143,55 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "temp ← 86\nIF (temp ≥ 85)\n{\n   DISPLAY(\"hot\")\n}\nELSE\n{\n   IF (temp ≥ 60)\n   {\n      DISPLAY(\"warm\")\n   }\n   ELSE\n   {\n      DISPLAY(\"cool\")\n   }\n}"
+      "text": "speed ← 31\nIF (speed ≥ 55)\n{\n   DISPLAY(\"fast\")\n}\nELSE\n{\n   IF (speed ≥ 30)\n   {\n      DISPLAY(\"steady\")\n   }\n   ELSE\n   {\n      DISPLAY(\"slow\")\n   }\n}"
     },
-    "answer_verification": "hot"
+    "answer_verification": "steady"
+  },
+  {
+    "question_id": "apcsp-csp-csp-control-medium-b0004",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_control",
+    "lesson_id": "apcsp-csp-csp-control-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "applications",
+    "prompt": "An app freezes because a condition that should end its repetition can never become true. Which of the following does this best illustrate?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Infinite loop",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Conditional statement",
+        "rationale": "The situation does not show that."
+      },
+      {
+        "id": "C",
+        "text": "Counted loop",
+        "rationale": "The situation does not show that."
+      },
+      {
+        "id": "D",
+        "text": "Sequencing",
+        "rationale": "The situation does not show that."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The situation shows infinite loop: a block whose ending condition is never met, so that it repeats forever.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_contro",
+      "computer_science",
+      "application",
+      "family:cs_contro_apply"
+    ],
+    "answer_verification": "Infinite loop"
   },
   {
     "question_id": "apcsp-csp-csp-control-medium-b0005",
@@ -200,39 +205,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "Which of the following best illustrates “infinite loop”?",
+    "prompt": "Swapping two lines of a program changes its result. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "An IF block gives a discount when the total is over $50.",
-        "rationale": "That situation shows a different concept."
+        "text": "Relational operator",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "B",
-        "text": "An IF with an ELSE prints one of two messages.",
-        "rationale": "That situation shows a different concept."
+        "text": "Sequencing",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Code checks whether a password matches before opening an account.",
-        "rationale": "That situation shows a different concept."
+        "text": "Counted loop",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "D",
-        "text": "A program repeats until x = 0, but x only ever grows.",
-        "rationale": "Correct."
+        "text": "Conditional statement",
+        "rationale": "The situation does not show that."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Infinite loop: a block whose ending condition is never met, so that it repeats forever.",
+    "correct_choice": "B",
+    "explanation": "The situation shows sequencing: the execution of statements one after another in the order they are written.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_contro",
       "computer_science",
-      "example",
-      "family:cs_contro_example"
+      "application",
+      "family:cs_contro_apply"
     ],
-    "answer_verification": "A program repeats until x = 0, but x only ever grows."
+    "answer_verification": "Sequencing"
   },
   {
     "question_id": "apcsp-csp-csp-control-medium-b0006",
@@ -245,45 +250,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "conditionals",
-    "prompt": "What is displayed when the program runs?",
+    "subskill": "applications",
+    "prompt": "Which of the following best illustrates “trace”?",
     "choices": [
       {
         "id": "A",
-        "text": "steady",
+        "text": "A student writes the value of each variable beside every line of a short program.",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "fast steady",
-        "rationale": "The second IF is inside the ELSE, so at most one word is displayed."
+        "text": "Code checks whether a password matches before opening an account.",
+        "rationale": "That situation shows a different concept."
       },
       {
         "id": "C",
-        "text": "slow",
-        "rationale": "Test each condition with speed = 42; note whether the comparison includes equality."
+        "text": "A program keeps asking for a password until the right one is entered.",
+        "rationale": "That situation shows a different concept."
       },
       {
         "id": "D",
-        "text": "fast",
-        "rationale": "Test each condition with speed = 42; note whether the comparison includes equality."
+        "text": "A program displays \"pass\" if a score is at least 60 and \"retry\" otherwise.",
+        "rationale": "That situation shows a different concept."
       }
     ],
     "correct_choice": "A",
-    "explanation": "42 ≥ 55 is false; 42 ≥ 30 is true. The program displays steady.",
-    "estimated_time_seconds": 90,
+    "explanation": "Trace: the following of a program by hand, one step at a time, to record how its values change.",
+    "estimated_time_seconds": 80,
     "tags": [
+      "cs_contro",
       "computer_science",
-      "code",
-      "nested_if",
-      "family:cp_cond"
+      "example",
+      "family:cs_contro_example"
     ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "speed ← 42\nIF (speed ≥ 55)\n{\n   DISPLAY(\"fast\")\n}\nELSE\n{\n   IF (speed ≥ 30)\n   {\n      DISPLAY(\"steady\")\n   }\n   ELSE\n   {\n      DISPLAY(\"slow\")\n   }\n}"
-    },
-    "answer_verification": "steady"
+    "answer_verification": "A student writes the value of each variable beside every line of a short program."
   },
   {
     "question_id": "apcsp-csp-csp-control-medium-b0007",
@@ -296,45 +296,45 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "conditionals",
+    "subskill": "loops",
     "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "fast",
-        "rationale": "Test each condition with speed = 54; note whether the comparison includes equality."
+        "text": "3",
+        "rationale": "That is how many times the loop ran, not the value of x."
       },
       {
         "id": "B",
-        "text": "steady",
+        "text": "25",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "fast steady",
-        "rationale": "The second IF is inside the ELSE, so at most one word is displayed."
+        "text": "18",
+        "rationale": "18 is still below 24, so the loop runs once more."
       },
       {
         "id": "D",
-        "text": "slow",
-        "rationale": "Test each condition with speed = 54; note whether the comparison includes equality."
+        "text": "24",
+        "rationale": "x moves in steps and may pass the limit before the loop stops."
       }
     ],
     "correct_choice": "B",
-    "explanation": "54 ≥ 55 is false; 54 ≥ 30 is true. The program displays steady.",
+    "explanation": "x takes the values 4, 11, 18, 25. 25 is the first that is at least 24, so the loop stops.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "nested_if",
-      "family:cp_cond"
+      "repeat_until",
+      "family:cp_loop"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "speed ← 54\nIF (speed ≥ 55)\n{\n   DISPLAY(\"fast\")\n}\nELSE\n{\n   IF (speed ≥ 30)\n   {\n      DISPLAY(\"steady\")\n   }\n   ELSE\n   {\n      DISPLAY(\"slow\")\n   }\n}"
+      "text": "x ← 4\nREPEAT UNTIL (x ≥ 24)\n{\n   x ← x + 7\n}\nDISPLAY(x)"
     },
-    "answer_verification": "steady"
+    "answer_verification": "25"
   },
   {
     "question_id": "apcsp-csp-csp-control-medium-b0008",
@@ -347,45 +347,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "conditionals",
-    "prompt": "What is displayed when the program runs?",
+    "subskill": "applications",
+    "prompt": "Two conditions are joined so that both must hold. Which statement describes the idea this situation illustrates?",
     "choices": [
       {
         "id": "A",
-        "text": "warm",
-        "rationale": "Correct."
+        "text": "A symbol, such as < or ≥, that compares two numbers and reports whether the comparison holds",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "B",
-        "text": "hot warm",
-        "rationale": "The second IF is inside the ELSE, so at most one word is displayed."
+        "text": "A symbol that gives the remainder of a division",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "C",
-        "text": "hot",
-        "rationale": "Test each condition with temp = 72; note whether the comparison includes equality."
+        "text": "A word, such as AND, OR or NOT, that combines or reverses true-or-false values",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "cool",
-        "rationale": "Test each condition with temp = 72; note whether the comparison includes equality."
+        "text": "A symbol that compares two values and gives true or false",
+        "rationale": "That defines a different concept."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "72 ≥ 85 is false; 72 ≥ 60 is true. The program displays warm.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "The situation shows logical operator: a word, such as AND, OR or NOT, that combines or reverses true-or-false values.",
+    "estimated_time_seconds": 80,
     "tags": [
+      "cs_contro",
       "computer_science",
-      "code",
-      "nested_if",
-      "family:cp_cond"
+      "principle",
+      "family:cs_contro_principle"
     ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "temp ← 72\nIF (temp ≥ 85)\n{\n   DISPLAY(\"hot\")\n}\nELSE\n{\n   IF (temp ≥ 60)\n   {\n      DISPLAY(\"warm\")\n   }\n   ELSE\n   {\n      DISPLAY(\"cool\")\n   }\n}"
-    },
-    "answer_verification": "warm"
+    "answer_verification": "A word, such as AND, OR or NOT, that combines or reverses true-or-false values"
   },
   {
     "question_id": "apcsp-csp-csp-control-medium-b0009",
@@ -403,18 +398,18 @@
     "choices": [
       {
         "id": "A",
-        "text": "hot",
-        "rationale": "Test each condition with temp = 85; note whether the comparison includes equality."
-      },
-      {
-        "id": "B",
         "text": "hot warm",
         "rationale": "The second IF is inside the ELSE, so at most one word is displayed."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "warm",
         "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "hot",
+        "rationale": "Test each condition with temp = 85; note whether the comparison includes equality."
       },
       {
         "id": "D",
@@ -422,7 +417,7 @@
         "rationale": "Test each condition with temp = 85; note whether the comparison includes equality."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "B",
     "explanation": "85 > 85 is false; 85 > 60 is true. The program displays warm.",
     "estimated_time_seconds": 90,
     "tags": [
@@ -450,39 +445,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "Inside the ELSE part of one IF, a second IF tests a further condition. Which of the following does this best illustrate?",
+    "prompt": "A student writes the value of each variable beside every line of a short program. Which statement describes the idea this situation illustrates?",
     "choices": [
       {
         "id": "A",
-        "text": "Iteration",
-        "rationale": "The situation does not show that."
+        "text": "The automatic running of a program many times with random input to see whether it ever fails",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "B",
-        "text": "Relational operator",
-        "rationale": "The situation does not show that."
+        "text": "A message a program prints when it fails",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "C",
-        "text": "Nested conditional",
+        "text": "The following of a program by hand, one step at a time, to record how its values change",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Infinite loop",
-        "rationale": "The situation does not show that."
+        "text": "The repetition of part of a program",
+        "rationale": "That defines a different concept."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The situation shows nested conditional: an IF statement placed inside another IF statement.",
+    "explanation": "The situation shows trace: the following of a program by hand, one step at a time, to record how its values change.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_contro",
       "computer_science",
-      "application",
-      "family:cs_contro_apply"
+      "principle",
+      "family:cs_contro_principle"
     ],
-    "answer_verification": "Nested conditional"
+    "answer_verification": "The following of a program by hand, one step at a time, to record how its values change"
   },
   {
     "question_id": "apcsp-csp-csp-control-medium-b0011",
@@ -495,45 +490,45 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "loops",
+    "subskill": "conditionals",
     "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "36",
-        "rationale": "The block runs 5 times."
+        "text": "warm",
+        "rationale": "Test each condition with temp = 86; note whether the comparison includes equality."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "x doubles on each repetition; it is not multiplied by 2 once per count and added."
+        "text": "hot warm",
+        "rationale": "The second IF is inside the ELSE, so at most one word is displayed."
       },
       {
         "id": "C",
-        "text": "64",
-        "rationale": "count has also been added."
+        "text": "hot",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "69",
-        "rationale": "Correct."
+        "text": "cool",
+        "rationale": "Test each condition with temp = 86; note whether the comparison includes equality."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "After 5 doublings x is 2 × 2^5 = 64, and count is 5. Their sum is 69.",
+    "correct_choice": "C",
+    "explanation": "86 > 85 is true. The program displays hot.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "repeat_n",
-      "family:cp_loop"
+      "nested_if",
+      "family:cp_cond"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "x ← 2\ncount ← 0\nREPEAT 5 TIMES\n{\n   x ← x * 2\n   count ← count + 1\n}\nDISPLAY(x + count)"
+      "text": "temp ← 86\nIF (temp > 85)\n{\n   DISPLAY(\"hot\")\n}\nELSE\n{\n   IF (temp > 60)\n   {\n      DISPLAY(\"warm\")\n   }\n   ELSE\n   {\n      DISPLAY(\"cool\")\n   }\n}"
     },
-    "answer_verification": "69"
+    "answer_verification": "hot"
   },
   {
     "question_id": "apcsp-csp-csp-control-medium-b0012",
@@ -546,44 +541,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "loops",
-    "prompt": "What is displayed when the program runs?",
+    "subskill": "applications",
+    "prompt": "Which of the following best illustrates “logical operator”?",
     "choices": [
       {
         "id": "A",
-        "text": "14",
-        "rationale": "14 is still below 15, so the loop runs once more."
+        "text": "Code checks whether a password matches before opening an account.",
+        "rationale": "That situation shows a different concept."
       },
       {
         "id": "B",
-        "text": "18",
+        "text": "Two conditions are joined so that both must hold.",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "15",
-        "rationale": "x moves in steps and may pass the limit before the loop stops."
+        "text": "A student writes the value of each variable beside every line of a short program.",
+        "rationale": "That situation shows a different concept."
       },
       {
         "id": "D",
-        "text": "22",
-        "rationale": "The loop stops as soon as the condition is true."
+        "text": "An IF with an ELSE prints one of two messages.",
+        "rationale": "That situation shows a different concept."
       }
     ],
     "correct_choice": "B",
-    "explanation": "x takes the values 6, 10, 14, 18. 18 is the first that is at least 15, so the loop stops.",
-    "estimated_time_seconds": 90,
+    "explanation": "Logical operator: a word, such as AND, OR or NOT, that combines or reverses true-or-false values.",
+    "estimated_time_seconds": 80,
     "tags": [
+      "cs_contro",
       "computer_science",
-      "code",
-      "repeat_until",
-      "family:cp_loop"
+      "example",
+      "family:cs_contro_example"
     ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "x ← 6\nREPEAT UNTIL (x ≥ 15)\n{\n   x ← x + 4\n}\nDISPLAY(x)"
-    },
-    "answer_verification": "18"
+    "answer_verification": "Two conditions are joined so that both must hold."
   }
 ]

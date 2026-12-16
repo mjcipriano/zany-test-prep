@@ -2276,7 +2276,8 @@ def at_ions(rng, d):
     if d == "medium":
         (mn, ms, mc), (_, xn, xs, xc) = rng.choice(CATIONS), rng.choice(ANIONS)
         right = _binary(ms, mc, xs, xc)
-        wrong = [w for w in {ms + xs, _binary(ms, xc, xs, mc), ms + "₂" + xs, ms + xs + "₂", ms + "₂" + xs + "₃", ms + "₃" + xs + "₂", ms + xs + "₃"} if w != right]
+        # sorted: the order of a set changes from run to run, and the content must not
+        wrong = [w for w in sorted({ms + xs, _binary(ms, xc, xs, mc), ms + "₂" + xs, ms + xs + "₂", ms + "₂" + xs + "₃", ms + "₃" + xs + "₂", ms + xs + "₃"}) if w != right]
         rng.shuffle(wrong)
         return text(rng, f"What is the formula of {mn} {xn}?", right,
                     [(w, "The total positive charge must balance the total negative charge.") for w in wrong[:4]],

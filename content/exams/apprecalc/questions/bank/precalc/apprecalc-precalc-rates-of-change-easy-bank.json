@@ -10,106 +10,37 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "Using the table, on which interval is the average rate of change of f greatest?",
+    "subskill": "concavity",
+    "prompt": "The table gives values of f at equally spaced inputs. On the interval shown, the average rates of change of f over consecutive intervals are",
     "choices": [
       {
         "id": "A",
-        "text": "[0, 2]",
-        "rationale": "There the average rate of change is −11/2."
-      },
-      {
-        "id": "B",
-        "text": "[6, 8]",
-        "rationale": "There the average rate of change is −6."
-      },
-      {
-        "id": "C",
-        "text": "[2, 4]",
-        "rationale": "There the average rate of change is 2."
-      },
-      {
-        "id": "D",
-        "text": "[4, 6]",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Average rates: [0, 2]: −11/2, [2, 4]: 2, [4, 6]: 5/2, [6, 8]: −6. The greatest is on [4, 6].",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "table",
-      "family:rc_compare"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "2",
-          "4",
-          "6",
-          "8"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "20",
-            "9",
-            "13",
-            "18",
-            "6"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "[4, 6]"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0002",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "function_types",
-    "prompt": "The table gives values of f at equally spaced inputs. Which type of function best models f?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Linear",
-        "rationale": "Check the first differences, second differences and successive ratios."
-      },
-      {
-        "id": "B",
-        "text": "Quadratic",
+        "text": "increasing",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "Exponential",
-        "rationale": "Check the first differences, second differences and successive ratios."
+        "id": "B",
+        "text": "constant",
+        "rationale": "The differences between consecutive outputs are not equal."
       },
       {
-        "id": "D",
-        "text": "Constant",
+        "id": "C",
+        "text": "zero",
         "rationale": "The outputs change."
+      },
+      {
+        "id": "D",
+        "text": "decreasing",
+        "rationale": "Compute the differences between consecutive outputs and compare them."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The first differences are not constant, but the second differences are.",
+    "correct_choice": "A",
+    "explanation": "The consecutive differences are 3, 6, 8, 9, which are increasing.",
     "estimated_time_seconds": 80,
     "tags": [
       "rate-of-change",
-      "table",
-      "family:rc_function_type"
+      "concavity",
+      "family:rc_concavity"
     ],
     "stimulus": {
       "type": "table",
@@ -126,16 +57,60 @@
         "rows": [
           [
             "f(x)",
-            "2",
-            "3",
-            "2",
-            "−1",
-            "−6"
+            "−2",
+            "1",
+            "7",
+            "15",
+            "24"
           ]
         ]
       }
     },
-    "answer_verification": "Quadratic"
+    "answer_verification": "increasing"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0002",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_rate",
+    "prompt": "What is the average rate of change of f(x) = 2x² − 3x + 3 on the interval [−3, 1]?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-28",
+        "rationale": "Divide the change in f by the change in x."
+      },
+      {
+        "id": "B",
+        "text": "-7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "7",
+        "rationale": "Subtract in the same order on top and bottom."
+      },
+      {
+        "id": "D",
+        "text": "16",
+        "rationale": "That is the average of two outputs, not a rate."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "(f(1) − f(−3))/(1 − (−3)) = (2 − (30))/4 = −7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "family:rc_average"
+    ],
+    "answer_verification": "val=-7"
   },
   {
     "question_id": "apprecalc-precalc-rates-of-change-easy-b0003",
@@ -149,37 +124,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "average_rate",
-    "prompt": "What is the average rate of change of f(x) = 2x² + x + 6 on the interval [3, 6]?",
+    "prompt": "What is the average rate of change of f(x) = −2x² + 4x − 6 on the interval [2, 3]?",
     "choices": [
       {
         "id": "A",
-        "text": "19",
-        "rationale": "Correct."
+        "text": "-4",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
-        "text": "-19",
-        "rationale": "Subtract in the same order on top and bottom."
+        "text": "-6",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "57",
-        "rationale": "Divide the change in f by the change in x."
+        "text": "6",
+        "rationale": "Subtract in the same order on top and bottom."
       },
       {
         "id": "D",
-        "text": "111/2",
+        "text": "-9",
         "rationale": "That is the average of two outputs, not a rate."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "(f(6) − f(3))/(6 − (3)) = (84 − (27))/3 = 19.",
+    "correct_choice": "B",
+    "explanation": "(f(3) − f(2))/(3 − (2)) = (−12 − (−6))/1 = −6.",
     "estimated_time_seconds": 80,
     "tags": [
       "rate-of-change",
       "family:rc_average"
     ],
-    "answer_verification": "val=19"
+    "answer_verification": "val=-6"
   },
   {
     "question_id": "apprecalc-precalc-rates-of-change-easy-b0004",
@@ -193,62 +168,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "average_rate",
-    "prompt": "Using the table, on which interval is the average rate of change of f greatest?",
+    "prompt": "What is the average rate of change of f(x) = x² + 3x + 3 on the interval [3, 4]?",
     "choices": [
       {
         "id": "A",
-        "text": "[0, 2]",
-        "rationale": "There the average rate of change is −1/2."
+        "text": "26",
+        "rationale": "That is the average of two outputs, not a rate."
       },
       {
         "id": "B",
-        "text": "[6, 8]",
-        "rationale": "There the average rate of change is −8."
+        "text": "-10",
+        "rationale": "Subtract in the same order on top and bottom."
       },
       {
         "id": "C",
-        "text": "[2, 4]",
-        "rationale": "Correct."
+        "text": "20/3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "[4, 6]",
-        "rationale": "There the average rate of change is −7/2."
+        "text": "10",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Average rates: [0, 2]: −1/2, [2, 4]: 17/2, [4, 6]: −7/2, [6, 8]: −8. The greatest is on [2, 4].",
+    "correct_choice": "D",
+    "explanation": "(f(4) − f(3))/(4 − (3)) = (31 − (21))/1 = 10.",
     "estimated_time_seconds": 80,
     "tags": [
       "rate-of-change",
-      "table",
-      "family:rc_compare"
+      "family:rc_average"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "2",
-          "4",
-          "6",
-          "8"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "0",
-            "−1",
-            "16",
-            "9",
-            "−7"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "[2, 4]"
+    "answer_verification": "val=10"
   },
   {
     "question_id": "apprecalc-precalc-rates-of-change-easy-b0005",
@@ -266,8 +216,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "Exponential",
-        "rationale": "Check the first differences, second differences and successive ratios."
+        "text": "Constant",
+        "rationale": "The outputs change."
       },
       {
         "id": "B",
@@ -281,8 +231,8 @@
       },
       {
         "id": "D",
-        "text": "Constant",
-        "rationale": "The outputs change."
+        "text": "Exponential",
+        "rationale": "Check the first differences, second differences and successive ratios."
       }
     ],
     "correct_choice": "C",
@@ -309,10 +259,10 @@
           [
             "f(x)",
             "4",
-            "1",
-            "−4",
-            "−11",
-            "−20"
+            "7",
+            "12",
+            "19",
+            "28"
           ]
         ]
       }
@@ -330,805 +280,13 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "Using the table, on which interval is the average rate of change of f greatest?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "[0, 2]",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "[4, 6]",
-        "rationale": "There the average rate of change is −1/2."
-      },
-      {
-        "id": "C",
-        "text": "[2, 4]",
-        "rationale": "There the average rate of change is 2."
-      },
-      {
-        "id": "D",
-        "text": "[6, 8]",
-        "rationale": "There the average rate of change is −3."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Average rates: [0, 2]: 17/2, [2, 4]: 2, [4, 6]: −1/2, [6, 8]: −3. The greatest is on [0, 2].",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "table",
-      "family:rc_compare"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "2",
-          "4",
-          "6",
-          "8"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "−4",
-            "13",
-            "17",
-            "16",
-            "10"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "[0, 2]"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0007",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "function_types",
-    "prompt": "The table gives values of f at equally spaced inputs. Which type of function best models f?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Exponential",
-        "rationale": "Check the first differences, second differences and successive ratios."
-      },
-      {
-        "id": "B",
-        "text": "Constant",
-        "rationale": "The outputs change."
-      },
-      {
-        "id": "C",
-        "text": "Quadratic",
-        "rationale": "Check the first differences, second differences and successive ratios."
-      },
-      {
-        "id": "D",
-        "text": "Linear",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The outputs change by a constant amount over equal input intervals.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "table",
-      "family:rc_function_type"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "2",
-            "0",
-            "−10",
-            "−13",
-            "19"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Linear"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0008",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "concavity",
-    "prompt": "The table gives values of f at equally spaced inputs. On the interval shown, the average rates of change of f over consecutive intervals are",
-    "choices": [
-      {
-        "id": "A",
-        "text": "increasing",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "decreasing",
-        "rationale": "Compute the differences between consecutive outputs and compare them."
-      },
-      {
-        "id": "C",
-        "text": "constant",
-        "rationale": "The differences between consecutive outputs are not equal."
-      },
-      {
-        "id": "D",
-        "text": "zero",
-        "rationale": "The outputs change."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The consecutive differences are 3, 5, 6, 8, which are increasing.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "concavity",
-      "family:rc_concavity"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "−2",
-            "1",
-            "6",
-            "12",
-            "20"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "increasing"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0009",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "What is the average rate of change of f(x) = −2x² − 3x + 3 on the interval [1, 2]?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-13/2",
-        "rationale": "That is the average of two outputs, not a rate."
-      },
-      {
-        "id": "B",
-        "text": "9",
-        "rationale": "Subtract in the same order on top and bottom."
-      },
-      {
-        "id": "C",
-        "text": "-9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "-21/2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "(f(2) − f(1))/(2 − (1)) = (−11 − (−2))/1 = −9.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "family:rc_average"
-    ],
-    "answer_verification": "val=-9"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0010",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "The population of a town was 457 people at year 3 and 381 people at year 7. What was the average rate of change, in people per year?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-76",
-        "rationale": "Divide by the number of time units."
-      },
-      {
-        "id": "B",
-        "text": "19",
-        "rationale": "Subtract the earlier value from the later one."
-      },
-      {
-        "id": "C",
-        "text": "-19",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "381/7",
-        "rationale": "Use the change in the quantity, not the quantity itself."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "(381 − 457)/4 = −19 people per year.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "context",
-      "family:rc_context"
-    ],
-    "answer_verification": "val=-19"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0011",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "Using the table, on which interval is the average rate of change of f greatest?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "[6, 8]",
-        "rationale": "There the average rate of change is −7."
-      },
-      {
-        "id": "B",
-        "text": "[2, 4]",
-        "rationale": "There the average rate of change is −2."
-      },
-      {
-        "id": "C",
-        "text": "[4, 6]",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "[0, 2]",
-        "rationale": "There the average rate of change is −3/2."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Average rates: [0, 2]: −3/2, [2, 4]: −2, [4, 6]: 14, [6, 8]: −7. The greatest is on [4, 6].",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "table",
-      "family:rc_compare"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "2",
-          "4",
-          "6",
-          "8"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "−2",
-            "−5",
-            "−9",
-            "19",
-            "5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "[4, 6]"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0012",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
     "subskill": "function_types",
     "prompt": "The table gives values of f at equally spaced inputs. Which type of function best models f?",
     "choices": [
       {
         "id": "A",
         "text": "Linear",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Quadratic",
         "rationale": "Check the first differences, second differences and successive ratios."
-      },
-      {
-        "id": "C",
-        "text": "Exponential",
-        "rationale": "Check the first differences, second differences and successive ratios."
-      },
-      {
-        "id": "D",
-        "text": "Constant",
-        "rationale": "The outputs change."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The outputs change by a constant amount over equal input intervals.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "table",
-      "family:rc_function_type"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "−5",
-            "0",
-            "13",
-            "−5",
-            "2"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Linear"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0013",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "function_types",
-    "prompt": "The table gives values of f at equally spaced inputs. Which type of function best models f?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Linear",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Constant",
-        "rationale": "The outputs change."
-      },
-      {
-        "id": "C",
-        "text": "Exponential",
-        "rationale": "Check the first differences, second differences and successive ratios."
-      },
-      {
-        "id": "D",
-        "text": "Quadratic",
-        "rationale": "Check the first differences, second differences and successive ratios."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The outputs change by a constant amount over equal input intervals.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "table",
-      "family:rc_function_type"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "6",
-            "9",
-            "−12",
-            "−11",
-            "−1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Linear"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0014",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "concavity",
-    "prompt": "The table gives values of f at equally spaced inputs. On the interval shown, the average rates of change of f over consecutive intervals are",
-    "choices": [
-      {
-        "id": "A",
-        "text": "zero",
-        "rationale": "The outputs change."
-      },
-      {
-        "id": "B",
-        "text": "constant",
-        "rationale": "The differences between consecutive outputs are not equal."
-      },
-      {
-        "id": "C",
-        "text": "decreasing",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "increasing",
-        "rationale": "Compute the differences between consecutive outputs and compare them."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The consecutive differences are −3, −5, −6, −9, which are decreasing.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "concavity",
-      "family:rc_concavity"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "−2",
-            "−5",
-            "−10",
-            "−16",
-            "−25"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "decreasing"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0015",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "What is the average rate of change of f(x) = −3x² − 3x + 1 on the interval [−2, 0]?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-3",
-        "rationale": "Subtract in the same order on top and bottom."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "Divide the change in f by the change in x."
-      },
-      {
-        "id": "D",
-        "text": "-2",
-        "rationale": "That is the average of two outputs, not a rate."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "(f(0) − f(−2))/(0 − (−2)) = (1 − (−5))/2 = 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "family:rc_average"
-    ],
-    "answer_verification": "val=3"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0016",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "What is the average rate of change of f(x) = −x² + 3x − 5 on the interval [1, 3]?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-4",
-        "rationale": "That is the average of two outputs, not a rate."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "Subtract in the same order on top and bottom."
-      },
-      {
-        "id": "C",
-        "text": "-1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "-2",
-        "rationale": "Divide the change in f by the change in x."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "(f(3) − f(1))/(3 − (1)) = (−5 − (−3))/2 = −1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "family:rc_average"
-    ],
-    "answer_verification": "val=-1"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0017",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "What is the average rate of change of f(x) = x² − 4x + 4 on the interval [1, 2]?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/2",
-        "rationale": "That is the average of two outputs, not a rate."
-      },
-      {
-        "id": "B",
-        "text": "-2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "-1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "Subtract in the same order on top and bottom."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "(f(2) − f(1))/(2 − (1)) = (0 − (1))/1 = −1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "family:rc_average"
-    ],
-    "answer_verification": "val=-1"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0018",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "What is the average rate of change of f(x) = −3x² + 2x − 1 on the interval [2, 6]?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-88",
-        "rationale": "Divide the change in f by the change in x."
-      },
-      {
-        "id": "B",
-        "text": "-22",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "22",
-        "rationale": "Subtract in the same order on top and bottom."
-      },
-      {
-        "id": "D",
-        "text": "-53",
-        "rationale": "That is the average of two outputs, not a rate."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "(f(6) − f(2))/(6 − (2)) = (−97 − (−9))/4 = −22.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "family:rc_average"
-    ],
-    "answer_verification": "val=-22"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0019",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "What is the average rate of change of f(x) = −3x² + 4x + 2 on the interval [0, 2]?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-4",
-        "rationale": "Divide the change in f by the change in x."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "That is the average of two outputs, not a rate."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "Subtract in the same order on top and bottom."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "(f(2) − f(0))/(2 − (0)) = (−2 − (2))/2 = −2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "family:rc_average"
-    ],
-    "answer_verification": "val=-2"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0020",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "function_types",
-    "prompt": "The table gives values of f at equally spaced inputs. Which type of function best models f?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Quadratic",
-        "rationale": "Correct."
       },
       {
         "id": "B",
@@ -1137,8 +295,8 @@
       },
       {
         "id": "C",
-        "text": "Linear",
-        "rationale": "Check the first differences, second differences and successive ratios."
+        "text": "Quadratic",
+        "rationale": "Correct."
       },
       {
         "id": "D",
@@ -1146,7 +304,7 @@
         "rationale": "The outputs change."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "C",
     "explanation": "The first differences are not constant, but the second differences are.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -1169,11 +327,11 @@
         "rows": [
           [
             "f(x)",
-            "−1",
-            "−1",
-            "1",
-            "5",
-            "11"
+            "−5",
+            "−3",
+            "−5",
+            "−11",
+            "−21"
           ]
         ]
       }
@@ -1181,7 +339,7 @@
     "answer_verification": "Quadratic"
   },
   {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0021",
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0007",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -1192,85 +350,40 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "average_rate",
-    "prompt": "What is the average rate of change of f(x) = −x² + x − 6 on the interval [−3, 0]?",
+    "prompt": "What is the average rate of change of f(x) = −2x² + 5x + 3 on the interval [−3, 1]?",
     "choices": [
       {
         "id": "A",
-        "text": "-12",
-        "rationale": "That is the average of two outputs, not a rate."
-      },
-      {
-        "id": "B",
-        "text": "-4",
+        "text": "-9",
         "rationale": "Subtract in the same order on top and bottom."
       },
       {
+        "id": "B",
+        "text": "36",
+        "rationale": "Divide the change in f by the change in x."
+      },
+      {
         "id": "C",
-        "text": "4",
+        "text": "9",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "Divide the change in f by the change in x."
+        "text": "-12",
+        "rationale": "That is the average of two outputs, not a rate."
       }
     ],
     "correct_choice": "C",
-    "explanation": "(f(0) − f(−3))/(0 − (−3)) = (−6 − (−18))/3 = 4.",
+    "explanation": "(f(1) − f(−3))/(1 − (−3)) = (6 − (−30))/4 = 9.",
     "estimated_time_seconds": 80,
     "tags": [
       "rate-of-change",
       "family:rc_average"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "val=9"
   },
   {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0022",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "The number of subscribers to a service was 829 subscribers at month 0 and 903 subscribers at month 2. What was the average rate of change, in subscribers per month?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "37",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "903/2",
-        "rationale": "Use the change in the quantity, not the quantity itself."
-      },
-      {
-        "id": "C",
-        "text": "-37",
-        "rationale": "Subtract the earlier value from the later one."
-      },
-      {
-        "id": "D",
-        "text": "74",
-        "rationale": "Divide by the number of time units."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "(903 − 829)/2 = 37 subscribers per month.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "context",
-      "family:rc_context"
-    ],
-    "answer_verification": "val=37"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0023",
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0008",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -1286,7 +399,7 @@
       {
         "id": "A",
         "text": "decreasing",
-        "rationale": "Compute the differences between consecutive outputs and compare them."
+        "rationale": "Correct."
       },
       {
         "id": "B",
@@ -1301,11 +414,11 @@
       {
         "id": "D",
         "text": "increasing",
-        "rationale": "Correct."
+        "rationale": "Compute the differences between consecutive outputs and compare them."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The consecutive differences are −9, −5, −2, −1, which are increasing.",
+    "correct_choice": "A",
+    "explanation": "The consecutive differences are −2, −3, −9, −10, which are decreasing.",
     "estimated_time_seconds": 80,
     "tags": [
       "rate-of-change",
@@ -1328,18 +441,221 @@
           [
             "f(x)",
             "6",
-            "−3",
+            "4",
+            "1",
             "−8",
-            "−10",
-            "−11"
+            "−18"
           ]
         ]
       }
     },
-    "answer_verification": "increasing"
+    "answer_verification": "decreasing"
   },
   {
-    "question_id": "apprecalc-precalc-rates-of-change-easy-b0024",
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0009",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_rate",
+    "prompt": "The depth of water in a reservoir was 741 feet at day 0 and 685 feet at day 2. What was the average rate of change, in feet per day?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "28",
+        "rationale": "Subtract the earlier value from the later one."
+      },
+      {
+        "id": "B",
+        "text": "-28",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "685/2",
+        "rationale": "Use the change in the quantity, not the quantity itself."
+      },
+      {
+        "id": "D",
+        "text": "-56",
+        "rationale": "Divide by the number of time units."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "(685 − 741)/2 = −28 feet per day.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "context",
+      "family:rc_context"
+    ],
+    "answer_verification": "val=-28"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0010",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "function_types",
+    "prompt": "The table gives values of f at equally spaced inputs. Which type of function best models f?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Constant",
+        "rationale": "The outputs change."
+      },
+      {
+        "id": "B",
+        "text": "Quadratic",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Linear",
+        "rationale": "Check the first differences, second differences and successive ratios."
+      },
+      {
+        "id": "D",
+        "text": "Exponential",
+        "rationale": "Check the first differences, second differences and successive ratios."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The first differences are not constant, but the second differences are.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "table",
+      "family:rc_function_type"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "3",
+            "−1",
+            "−9",
+            "−21",
+            "−37"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Quadratic"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0011",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_rate",
+    "prompt": "What is the average rate of change of f(x) = −2x² − 2x + 5 on the interval [0, 4]?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-40",
+        "rationale": "Divide the change in f by the change in x."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "Subtract in the same order on top and bottom."
+      },
+      {
+        "id": "C",
+        "text": "-10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-15",
+        "rationale": "That is the average of two outputs, not a rate."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "(f(4) − f(0))/(4 − (0)) = (−35 − (5))/4 = −10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "family:rc_average"
+    ],
+    "answer_verification": "val=-10"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0012",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_rate",
+    "prompt": "The mass of a culture was 775 grams at hour 1 and 679 grams at hour 7. What was the average rate of change, in grams per hour?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-96",
+        "rationale": "Divide by the number of time units."
+      },
+      {
+        "id": "B",
+        "text": "-16",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "16",
+        "rationale": "Subtract the earlier value from the later one."
+      },
+      {
+        "id": "D",
+        "text": "97",
+        "rationale": "Use the change in the quantity, not the quantity itself."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "(679 − 775)/6 = −16 grams per hour.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "context",
+      "family:rc_context"
+    ],
+    "answer_verification": "val=-16"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0013",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -1354,27 +670,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "[4, 6]",
-        "rationale": "There the average rate of change is −5."
+        "text": "[6, 8]",
+        "rationale": "There the average rate of change is 2."
       },
       {
         "id": "B",
-        "text": "[6, 8]",
-        "rationale": "Correct."
+        "text": "[2, 4]",
+        "rationale": "There the average rate of change is −3/2."
       },
       {
         "id": "C",
-        "text": "[2, 4]",
-        "rationale": "There the average rate of change is −1/2."
+        "text": "[4, 6]",
+        "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "[0, 2]",
-        "rationale": "There the average rate of change is 2."
+        "rationale": "There the average rate of change is −4."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Average rates: [0, 2]: 2, [2, 4]: −1/2, [4, 6]: −5, [6, 8]: 7/2. The greatest is on [6, 8].",
+    "correct_choice": "C",
+    "explanation": "Average rates: [0, 2]: −4, [2, 4]: −3/2, [4, 6]: 13/2, [6, 8]: 2. The greatest is on [4, 6].",
     "estimated_time_seconds": 80,
     "tags": [
       "rate-of-change",
@@ -1396,15 +712,678 @@
         "rows": [
           [
             "f(x)",
-            "7",
-            "11",
-            "10",
-            "0",
-            "7"
+            "6",
+            "−2",
+            "−5",
+            "8",
+            "12"
           ]
         ]
       }
     },
-    "answer_verification": "[6, 8]"
+    "answer_verification": "[4, 6]"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0014",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "function_types",
+    "prompt": "The table gives values of f at equally spaced inputs. Which type of function best models f?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Linear",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Constant",
+        "rationale": "The outputs change."
+      },
+      {
+        "id": "C",
+        "text": "Quadratic",
+        "rationale": "Check the first differences, second differences and successive ratios."
+      },
+      {
+        "id": "D",
+        "text": "Exponential",
+        "rationale": "Check the first differences, second differences and successive ratios."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The outputs change by a constant amount over equal input intervals.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "table",
+      "family:rc_function_type"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "−3",
+            "0",
+            "0",
+            "−11",
+            "17"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Linear"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0015",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_rate",
+    "prompt": "The mass of a culture was 674 grams at hour 4 and 914 grams at hour 9. What was the average rate of change, in grams per hour?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "48",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "240",
+        "rationale": "Divide by the number of time units."
+      },
+      {
+        "id": "C",
+        "text": "-48",
+        "rationale": "Subtract the earlier value from the later one."
+      },
+      {
+        "id": "D",
+        "text": "914/9",
+        "rationale": "Use the change in the quantity, not the quantity itself."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "(914 − 674)/5 = 48 grams per hour.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "context",
+      "family:rc_context"
+    ],
+    "answer_verification": "val=48"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0016",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "concavity",
+    "prompt": "The table gives values of f at equally spaced inputs. On the interval shown, the average rates of change of f over consecutive intervals are",
+    "choices": [
+      {
+        "id": "A",
+        "text": "constant",
+        "rationale": "The differences between consecutive outputs are not equal."
+      },
+      {
+        "id": "B",
+        "text": "zero",
+        "rationale": "The outputs change."
+      },
+      {
+        "id": "C",
+        "text": "decreasing",
+        "rationale": "Compute the differences between consecutive outputs and compare them."
+      },
+      {
+        "id": "D",
+        "text": "increasing",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The consecutive differences are 1, 3, 4, 11, which are increasing.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "concavity",
+      "family:rc_concavity"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "−5",
+            "−4",
+            "−1",
+            "3",
+            "14"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "increasing"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0017",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_rate",
+    "prompt": "Using the table, on which interval is the average rate of change of f greatest?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[6, 8]",
+        "rationale": "There the average rate of change is −9/2."
+      },
+      {
+        "id": "B",
+        "text": "[2, 4]",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "[0, 2]",
+        "rationale": "There the average rate of change is 1."
+      },
+      {
+        "id": "D",
+        "text": "[4, 6]",
+        "rationale": "There the average rate of change is −7."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Average rates: [0, 2]: 1, [2, 4]: 17/2, [4, 6]: −7, [6, 8]: −9/2. The greatest is on [2, 4].",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "table",
+      "family:rc_compare"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "−4",
+            "−2",
+            "15",
+            "1",
+            "−8"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "[2, 4]"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0018",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "function_types",
+    "prompt": "The table gives values of f at equally spaced inputs. Which type of function best models f?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Constant",
+        "rationale": "The outputs change."
+      },
+      {
+        "id": "B",
+        "text": "Linear",
+        "rationale": "Check the first differences, second differences and successive ratios."
+      },
+      {
+        "id": "C",
+        "text": "Quadratic",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Exponential",
+        "rationale": "Check the first differences, second differences and successive ratios."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The first differences are not constant, but the second differences are.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "table",
+      "family:rc_function_type"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "−5",
+            "−3",
+            "5",
+            "19",
+            "39"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Quadratic"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0019",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "function_types",
+    "prompt": "The table gives values of f at equally spaced inputs. Which type of function best models f?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Exponential",
+        "rationale": "Check the first differences, second differences and successive ratios."
+      },
+      {
+        "id": "B",
+        "text": "Linear",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Constant",
+        "rationale": "The outputs change."
+      },
+      {
+        "id": "D",
+        "text": "Quadratic",
+        "rationale": "Check the first differences, second differences and successive ratios."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The outputs change by a constant amount over equal input intervals.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "table",
+      "family:rc_function_type"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "−1",
+            "0",
+            "16",
+            "7",
+            "11"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Linear"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0020",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "concavity",
+    "prompt": "The table gives values of f at equally spaced inputs. On the interval shown, the average rates of change of f over consecutive intervals are",
+    "choices": [
+      {
+        "id": "A",
+        "text": "decreasing",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "constant",
+        "rationale": "The differences between consecutive outputs are not equal."
+      },
+      {
+        "id": "C",
+        "text": "increasing",
+        "rationale": "Compute the differences between consecutive outputs and compare them."
+      },
+      {
+        "id": "D",
+        "text": "zero",
+        "rationale": "The outputs change."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The consecutive differences are −2, −3, −7, −10, which are decreasing.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "concavity",
+      "family:rc_concavity"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "1",
+            "−1",
+            "−4",
+            "−11",
+            "−21"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "decreasing"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0021",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_rate",
+    "prompt": "The number of subscribers to a service was 652 subscribers at month 4 and 696 subscribers at month 8. What was the average rate of change, in subscribers per month?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "44",
+        "rationale": "Divide by the number of time units."
+      },
+      {
+        "id": "B",
+        "text": "11",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "-11",
+        "rationale": "Subtract the earlier value from the later one."
+      },
+      {
+        "id": "D",
+        "text": "87",
+        "rationale": "Use the change in the quantity, not the quantity itself."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "(696 − 652)/4 = 11 subscribers per month.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "context",
+      "family:rc_context"
+    ],
+    "answer_verification": "val=11"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0022",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_rate",
+    "prompt": "The depth of water in a reservoir was 410 feet at day 2 and 398 feet at day 8. What was the average rate of change, in feet per day?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "199/4",
+        "rationale": "Use the change in the quantity, not the quantity itself."
+      },
+      {
+        "id": "B",
+        "text": "-12",
+        "rationale": "Divide by the number of time units."
+      },
+      {
+        "id": "C",
+        "text": "-2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "Subtract the earlier value from the later one."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "(398 − 410)/6 = −2 feet per day.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "context",
+      "family:rc_context"
+    ],
+    "answer_verification": "val=-2"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0023",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "function_types",
+    "prompt": "The table gives values of f at equally spaced inputs. Which type of function best models f?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Quadratic",
+        "rationale": "Check the first differences, second differences and successive ratios."
+      },
+      {
+        "id": "B",
+        "text": "Exponential",
+        "rationale": "Check the first differences, second differences and successive ratios."
+      },
+      {
+        "id": "C",
+        "text": "Linear",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Constant",
+        "rationale": "The outputs change."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The outputs change by a constant amount over equal input intervals.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "table",
+      "family:rc_function_type"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "−5",
+            "6",
+            "5",
+            "15",
+            "−11"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Linear"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-easy-b0024",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_rate",
+    "prompt": "The population of a town was 563 people at year 4 and 593 people at year 6. What was the average rate of change, in people per year?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "593/6",
+        "rationale": "Use the change in the quantity, not the quantity itself."
+      },
+      {
+        "id": "B",
+        "text": "15",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "-15",
+        "rationale": "Subtract the earlier value from the later one."
+      },
+      {
+        "id": "D",
+        "text": "30",
+        "rationale": "Divide by the number of time units."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "(593 − 563)/2 = 15 people per year.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "context",
+      "family:rc_context"
+    ],
+    "answer_verification": "val=15"
   }
 ]

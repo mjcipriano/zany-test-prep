@@ -1,7 +1,7 @@
 """Concept tables and calculation families for AP Environmental Science."""
 from __future__ import annotations
 
-from .ap_core import dec, table_of, text
+from .ap_core import Degenerate, by_rank, dec, retrying, table_of, text
 from .concept_gen import topic
 
 TAGS = ["environmental_science"]
@@ -52,8 +52,9 @@ def _nq(rng, prompt, right, wrong, *, sub, why, tags=()):
         if w not in seen:
             seen.add(w)
             opts.append((w, note))
-    assert len(opts) >= 3, (prompt, right, wrong)
-    return text(rng, prompt, right, opts[:4], sub=sub, why=why, tags=TAGS + list(tags))
+    if len(opts) < 3:
+        raise Degenerate(prompt, right, wrong)
+    return text(rng, prompt, right, by_rank(rng, right, opts), sub=sub, why=why, tags=TAGS + list(tags))
 
 
 def _n(x, places=2):
@@ -65,6 +66,7 @@ def _n(x, places=2):
 
 # --------------------------------------------------------------------------- calculations
 
+@retrying
 def ev_trophic(rng, d):
     """Energy passed between trophic levels, and net primary productivity."""
     levels = ["producers", "primary consumers", "secondary consumers", "tertiary consumers"]
@@ -122,6 +124,7 @@ def ev_trophic(rng, d):
                sub="productivity", tags=["npp"], why=f"GPP = NPP + respiration = {npp:,} + {resp:,} = {gpp:,}.")
 
 
+@retrying
 def ev_growth(rng, d):
     """Population growth rate and doubling time (rule of 70)."""
     country = rng.choice(["Country A", "Country B", "A country", "An island nation", "A region"])
@@ -159,6 +162,7 @@ def ev_growth(rng, d):
                why=f"Growth rate = ({cbr} − {cdr}) ÷ 10 = {dec(diff / 10, 1)}%. Doubling time ≈ 70 ÷ {dec(diff / 10, 1)} = {t} years.")
 
 
+@retrying
 def ev_energy_calc(rng, d):
     """Kilowatt-hours, cost and efficiency."""
     if d == "easy":
@@ -218,6 +222,7 @@ def ev_energy_calc(rng, d):
                why=f"Input = {out} ÷ {eff / 100:.2f} = {need:,} MJ. Lost = {need:,} − {out} = {need - out:,} MJ.")
 
 
+@retrying
 def ev_halflife(rng, d):
     """Radioactive decay by half-lives."""
     iso, hl, unit = rng.choice([("cesium-137", 30, "years"), ("strontium-90", 29, "years"), ("iodine-131", 8, "days"),
@@ -268,6 +273,7 @@ def ev_halflife(rng, d):
                why=f"{hl * n:,} {unit} is {n} half-lives. Working back, {dec(left, 2)} g × {2 ** n} = {start} g.")
 
 
+@retrying
 def ev_percent(rng, d):
     """Percent change in a measured quantity."""
     what, a, b, unit = rng.choice([
@@ -302,12 +308,14 @@ def ev_percent(rng, d):
                     (f"{_n(a / other, 1)} {unit}", "Multiply the starting value by one plus or minus the percent as a decimal."),
                     (f"{_n(a * factor * factor)} {unit}", "Apply the percent once, to the starting value.")],
                    sub="percent_change", tags=["percent_change"], why=f"{a:,} × {dec(factor)} = {_n(end)} {unit}.")
+    wrong = [(f"{_n(end * other, 1)} {unit}", "Undo the change by dividing; a percent of the new value is not the same as a percent of the old one."),
+             (f"{_n(end * pct / 100, 1)} {unit}", "That is a percent of the new value, not the original value."),
+             (f"{_n(end / other, 1)} {unit}", "Check the direction of the change."),
+             (f"{_n(end * factor, 1)} {unit}", "That applies the change a second time instead of undoing it.")]
+    if len({f"{a:,} {unit}", *(w for w, _ in wrong)}) < 4:      # small values can round two answers together
+        return ev_percent(rng, d)
     return _nq(rng, f"{subject} has {'risen' if up else 'fallen'} by {pct}% and now stands at {_n(end)} {unit}. What was the "
-                    f"original value?", f"{a:,} {unit}",
-               [(f"{_n(end * other, 1)} {unit}", "Undo the change by dividing; a percent of the new value is not the same as a percent of the old one."),
-                (f"{_n(end * pct / 100, 1)} {unit}", "That is a percent of the new value, not the original value."),
-                (f"{_n(end / other, 1)} {unit}", "Check the direction of the change."),
-                (f"{_n(end * factor, 1)} {unit}", "That applies the change a second time instead of undoing it.")],
+                    f"original value?", f"{a:,} {unit}", wrong,
                sub="percent_change", tags=["percent_change"],
                why=f"Original × {dec(factor)} = {_n(end)}, so original = {_n(end)} ÷ {dec(factor)} = {a:,} {unit}.")
 

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 
-from .ap_core import dec, table_of, text
+from .ap_core import Degenerate, by_rank, dec, retrying, table_of, text
 from .concept_gen import topic
 
 TAGS = ["macroeconomics"]
@@ -80,8 +80,9 @@ def nq(rng, prompt, right, wrong, *, sub, why, tags=()):
         if w not in seen:
             seen.add(w)
             opts.append((w, note))
-    assert len(opts) >= 3, (prompt, right, wrong)
-    return text(rng, prompt, right, opts[:4], sub=sub, why=why, tags=list(tags))
+    if len(opts) < 3:
+        raise Degenerate(prompt, right, wrong)
+    return text(rng, prompt, right, by_rank(rng, right, opts), sub=sub, why=why, tags=list(tags))
 
 
 def money(x, places=0):
@@ -121,6 +122,7 @@ _OUTPUTS = [((6, 3), (4, 4)), ((8, 2), (6, 3)), ((12, 4), (6, 6)), ((10, 5), (9,
             ((12, 3), (10, 5)), ((6, 6), (10, 2)), ((8, 4), (15, 3)), ((4, 4), (12, 4)), ((6, 2), (5, 5))]
 
 
+@retrying
 def ec_advantage(rng, d, tags=("basics",)):
     """Opportunity cost, comparative advantage and terms of trade from outputs."""
     a, b = rng.choice(_PRODUCERS)
@@ -185,6 +187,7 @@ BASICS_INTRO = ("Economics starts from scarcity: there is never enough of everyt
 
 # --------------------------------------------------------------------------- calculations
 
+@retrying
 def ma_gdp(rng, d):
     """GDP from its components; real GDP and the deflator; real growth."""
     if d == "easy":
@@ -232,6 +235,7 @@ def ma_gdp(rng, d):
                   f"nominal GDP are equal, ${real1} billion. Growth = ({n(real2)} − {real1}) ÷ {real1} = {g}%.")
 
 
+@retrying
 def ma_labor(rng, d):
     """Unemployment rate and labor force participation."""
     e, u = rng.choice([(180, 20), (190, 10), (144, 6), (92, 8), (285, 15), (470, 30), (376, 24), (114, 6)])
@@ -269,6 +273,7 @@ def ma_labor(rng, d):
                   f"Rate = {u - quit_} ÷ {lf - quit_} = {n(new, 1)}%, although no one found work.")
 
 
+@retrying
 def ma_prices(rng, d):
     """CPI, the inflation rate and real wages."""
     if d == "easy":
@@ -302,6 +307,7 @@ def ma_prices(rng, d):
               sub="price_indices", tags=["real_income"], why=f"Real income = nominal ÷ CPI × 100 = {wage:,} ÷ {cpi} × 100 = ${n(real)}.")
 
 
+@retrying
 def ma_multiplier(rng, d):
     """Spending and tax multipliers."""
     mpc = rng.choice([0.6, 0.75, 0.8, 0.9, 0.95])
@@ -382,6 +388,7 @@ def ma_multiplier(rng, d):
                   f"{n(amt * taxm)}. Net change = +${amt} billion.")
 
 
+@retrying
 def ma_banking(rng, d):
     """Reserves, loans and the money multiplier."""
     rr = rng.choice([0.05, 0.1, 0.2, 0.25])
@@ -425,6 +432,7 @@ def ma_banking(rng, d):
               why=f"Excess reserves = ${n(dep * (1 - rr))}. Multiplied by {n(mult)}, new loans and deposits total ${n(dep * (1 - rr) * mult)}.")
 
 
+@retrying
 def ma_fisher(rng, d):
     """Nominal and real interest rates."""
     real, infl = rng.choice([1, 2, 3, 4]), rng.choice([1, 2, 3, 5, 6])
@@ -459,6 +467,7 @@ def ma_fisher(rng, d):
                   f"helps borrowers and hurts lenders.")
 
 
+@retrying
 def ma_velocity(rng, d):
     """The equation of exchange, MV = PQ."""
     m, v = rng.choice([2, 4, 5, 8, 10]), rng.choice([2, 3, 4, 5, 6])
@@ -490,6 +499,7 @@ def ma_velocity(rng, d):
               why=f"With velocity constant, %ΔM ≈ %ΔP + %ΔQ, so %ΔP ≈ {mg} − {qg} = {mg - qg}%.")
 
 
+@retrying
 def ma_exchange(rng, d):
     """Exchange rates and the price of traded goods."""
     cur, rate = rng.choice([("euro", 1.10), ("euro", 1.25), ("pound", 1.30), ("pound", 1.20), ("Swiss franc", 1.15),
@@ -516,6 +526,8 @@ def ma_exchange(rng, d):
     up = rng.random() < 0.5
     pct = rng.choice([10, 20, 25])
     new = rate * (100 + pct) / 100 if up else rate * (100 - pct) / 100
+    if abs(new - 1) < 0.005 or abs(new - rate) < 0.005:     # at $1.00 multiplying and dividing give the same price
+        return ma_exchange(rng, d)
     shown = f"{new:.3f}"[:-1] if f"{new:.3f}".endswith("0") else f"{new:.3f}"
     return nq(rng, f"The price of one {cur} moves from ${rate:.2f} to ${shown}. Which statement is correct?",
               (f"The U.S. dollar has depreciated, and a good priced at {price:,} {cur}s now costs Americans ${price * new:,.2f}" if up else
@@ -534,6 +546,7 @@ def ma_exchange(rng, d):
                   f"{price:,} × ${shown} = ${price * new:,.2f}.")
 
 
+@retrying
 def ma_advantage(rng, d):
     """Opportunity cost, comparative advantage and terms of trade."""
     return ec_advantage(rng, d, tags=TAGS + ["advantage"])

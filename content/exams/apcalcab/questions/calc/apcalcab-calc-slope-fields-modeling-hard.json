@@ -11,22 +11,22 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = (x + y)/y. What is the slope of the segment at the point (−1, 2)?",
+    "prompt": "A slope field is drawn for the differential equation dy/dx = x/y. What is the slope of the segment at the point (−1, 2)?",
     "choices": [
       {
         "id": "A",
-        "text": "-1/2",
-        "rationale": "Substitute both coordinates with their signs."
+        "text": "-2",
+        "rationale": "The slope comes from the equation, not from y/x."
       },
       {
         "id": "B",
-        "text": "1/2",
+        "text": "-1/2",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-2",
-        "rationale": "The slope comes from the equation, not from y/x."
+        "text": "1/2",
+        "rationale": "Substitute both coordinates with their signs."
       },
       {
         "id": "D",
@@ -35,13 +35,13 @@
       }
     ],
     "correct_choice": "B",
-    "explanation": "Substitute x = −1 and y = 2 into (x + y)/y: the slope is 1/2.",
+    "explanation": "Substitute x = −1 and y = 2 into x/y: the slope is −1/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "slope-field",
       "family:de_slope"
     ],
-    "answer_verification": "val=1/2"
+    "answer_verification": "val=-1/2"
   },
   {
     "question_id": "apcalcab-calc-slope-fields-modeling-hard-q02",
@@ -55,37 +55,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solutions",
-    "prompt": "For which value of the constant r is y = e^(rx) a solution of dy/dx − 15y = 0?",
+    "prompt": "For which value of the constant r is y = e^(rx) a solution of dy/dx − 20y = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "-15",
-        "rationale": "Substitute y = e^(rx) and solve for r, keeping the sign."
+        "text": "0",
+        "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
       },
       {
         "id": "B",
-        "text": "15",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "8",
+        "text": "9",
         "rationale": "Substitute y and dy/dx and factor out e^(rx)."
       },
       {
+        "id": "C",
+        "text": "20",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "0",
-        "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
+        "text": "-20",
+        "rationale": "Substitute y = e^(rx) and solve for r, keeping the sign."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (15))y = 0 and r = 15.",
+    "correct_choice": "C",
+    "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (20))y = 0 and r = 20.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "family:de_verify"
     ],
-    "answer_verification": "15"
+    "answer_verification": "20"
   },
   {
     "question_id": "apcalcab-calc-slope-fields-modeling-hard-q03",
@@ -99,41 +99,307 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "de_modeling",
-    "prompt": "Consider the number N of people who have heard a rumor, which varies with time t. Suppose the rate of change of N is proportional to both N and the time t. Which differential equation, with k a constant, models this situation?",
+    "prompt": "Consider a population P, which varies with time t. Suppose the rate of change of P is proportional to the product of P and the amount by which a limit L exceeds it. Which differential equation, with k a constant, models this situation?",
     "choices": [
       {
         "id": "A",
-        "text": "dN/dt = kN/t",
+        "text": "dP/dt = kP − L",
         "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "B",
-        "text": "dN/dt = kNt",
+        "text": "dP/dt = kP(L − P)",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "dN/dt = k(N + t)",
+        "text": "dP/dt = kPL",
         "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "D",
-        "text": "dN/dt = kN",
+        "text": "dP/dt = k(L − P)",
         "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       }
     ],
     "correct_choice": "B",
-    "explanation": "'Rate of change of N' is dN/dt, and the description gives its right-hand side: dN/dt = kNt.",
+    "explanation": "'Rate of change of P' is dP/dt, and the description gives its right-hand side: dP/dt = kP(L − P).",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "modeling",
       "family:de_model"
     ],
-    "answer_verification": "dN/dt = kNt"
+    "answer_verification": "dP/dt = kP(L − P)"
   },
   {
     "question_id": "apcalcab-calc-slope-fields-modeling-hard-q04",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_fields",
+    "prompt": "A slope field has horizontal segments exactly at the points on the line y = 1. Which differential equation could it represent?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dy/dx = x + y",
+        "rationale": "Its slopes are zero on a different set of points."
+      },
+      {
+        "id": "B",
+        "text": "dy/dx = y − 1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "dy/dx = x − y",
+        "rationale": "Its slopes are zero on a different set of points."
+      },
+      {
+        "id": "D",
+        "text": "dy/dx = x − 2",
+        "rationale": "Its slopes are zero on a different set of points."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Horizontal segments mean dy/dx = 0; for dy/dx = y − 1 that happens on the line y = 1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "slope-field",
+      "family:de_slope"
+    ],
+    "answer_verification": "dy/dx = y − 1"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-hard-q05",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solutions",
+    "prompt": "For which value of the constant r is y = e^(rx) a solution of dy/dx − 2y = 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "Substitute y and dy/dx and factor out e^(rx)."
+      },
+      {
+        "id": "C",
+        "text": "-2",
+        "rationale": "Substitute y = e^(rx) and solve for r, keeping the sign."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (2))y = 0 and r = 2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "differential-equations",
+      "family:de_verify"
+    ],
+    "answer_verification": "2"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-hard-q06",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "de_modeling",
+    "prompt": "Consider the temperature H of an object, which varies with time t. Suppose the rate of change of H is proportional to both H and the time t. Which differential equation, with k a constant, models this situation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dH/dt = kH/t",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "B",
+        "text": "dH/dt = kH",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "C",
+        "text": "dH/dt = k(H + t)",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "D",
+        "text": "dH/dt = kHt",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "'Rate of change of H' is dH/dt, and the description gives its right-hand side: dH/dt = kHt.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "differential-equations",
+      "modeling",
+      "family:de_model"
+    ],
+    "answer_verification": "dH/dt = kHt"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-hard-q07",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_fields",
+    "prompt": "A slope field has horizontal segments exactly at the points on the line y = x. Which differential equation could it represent?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dy/dx = x − 2",
+        "rationale": "Its slopes are zero on a different set of points."
+      },
+      {
+        "id": "B",
+        "text": "dy/dx = x − y",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "dy/dx = x + y",
+        "rationale": "Its slopes are zero on a different set of points."
+      },
+      {
+        "id": "D",
+        "text": "dy/dx = y − 1",
+        "rationale": "Its slopes are zero on a different set of points."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Horizontal segments mean dy/dx = 0; for dy/dx = x − y that happens on the line y = x.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "slope-field",
+      "family:de_slope"
+    ],
+    "answer_verification": "dy/dx = x − y"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-hard-q08",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solutions",
+    "prompt": "For which value of the constant r is y = e^(rx) a solution of dy/dx + 8y = 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Substitute y and dy/dx and factor out e^(rx)."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "Substitute y = e^(rx) and solve for r, keeping the sign."
+      },
+      {
+        "id": "D",
+        "text": "-8",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (−8))y = 0 and r = −8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "differential-equations",
+      "family:de_verify"
+    ],
+    "answer_verification": "-8"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-hard-q09",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "de_modeling",
+    "prompt": "Consider the number N of people who have heard a rumor, which varies with time t. Suppose N increases at a constant rate r while also decreasing at a rate proportional to N. Which differential equation, with k a constant, models this situation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dN/dt = kN − r",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "B",
+        "text": "dN/dt = r − kN",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "dN/dt = (r − k)N",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "D",
+        "text": "dN/dt = r·kN",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "'Rate of change of N' is dN/dt, and the description gives its right-hand side: dN/dt = r − kN.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "differential-equations",
+      "modeling",
+      "family:de_model"
+    ],
+    "answer_verification": "dN/dt = r − kN"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-hard-q10",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -148,12 +414,12 @@
     "choices": [
       {
         "id": "A",
-        "text": "dy/dx = x + y",
+        "text": "dy/dx = x − y",
         "rationale": "Its slopes are zero on a different set of points."
       },
       {
         "id": "B",
-        "text": "dy/dx = x − y",
+        "text": "dy/dx = x + y",
         "rationale": "Its slopes are zero on a different set of points."
       },
       {
@@ -177,272 +443,6 @@
     "answer_verification": "dy/dx = x − 2"
   },
   {
-    "question_id": "apcalcab-calc-slope-fields-modeling-hard-q05",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solutions",
-    "prompt": "For which value of the constant r is y = e^(rx) a solution of dy/dx − 8y = 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-8",
-        "rationale": "Substitute y = e^(rx) and solve for r, keeping the sign."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "Substitute y and dy/dx and factor out e^(rx)."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
-      },
-      {
-        "id": "D",
-        "text": "8",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (8))y = 0 and r = 8.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "differential-equations",
-      "family:de_verify"
-    ],
-    "answer_verification": "8"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-hard-q06",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "de_modeling",
-    "prompt": "Consider the amount A of a drug in the body, which varies with time t. Suppose the rate of change of A is proportional to the product of A and the amount by which a limit L exceeds it. Which differential equation, with k a constant, models this situation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "dA/dt = kA(L − A)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "dA/dt = k(L − A)",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "C",
-        "text": "dA/dt = kAL",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "D",
-        "text": "dA/dt = kA − L",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "'Rate of change of A' is dA/dt, and the description gives its right-hand side: dA/dt = kA(L − A).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "differential-equations",
-      "modeling",
-      "family:de_model"
-    ],
-    "answer_verification": "dA/dt = kA(L − A)"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-hard-q07",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = x/y. What is the slope of the segment at the point (3, −3)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-4",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "-2",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "-3",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Substitute x = 3 and y = −3 into x/y: the slope is −1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "slope-field",
-      "family:de_slope"
-    ],
-    "answer_verification": "val=-1"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-hard-q08",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solutions",
-    "prompt": "For which value of the constant r is y = e^(rx) a solution of dy/dx − 10y = 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-10",
-        "rationale": "Substitute y = e^(rx) and solve for r, keeping the sign."
-      },
-      {
-        "id": "B",
-        "text": "7",
-        "rationale": "Substitute y and dy/dx and factor out e^(rx)."
-      },
-      {
-        "id": "C",
-        "text": "10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (10))y = 0 and r = 10.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "differential-equations",
-      "family:de_verify"
-    ],
-    "answer_verification": "10"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-hard-q09",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "de_modeling",
-    "prompt": "Consider the number N of people who have heard a rumor, which varies with time t. Suppose the rate of change of N is proportional to the product of N and the amount by which a limit L exceeds it. Which differential equation, with k a constant, models this situation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "dN/dt = kN(L − N)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "dN/dt = k(L − N)",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "C",
-        "text": "dN/dt = kNL",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "D",
-        "text": "dN/dt = kN − L",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "'Rate of change of N' is dN/dt, and the description gives its right-hand side: dN/dt = kN(L − N).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "differential-equations",
-      "modeling",
-      "family:de_model"
-    ],
-    "answer_verification": "dN/dt = kN(L − N)"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-hard-q10",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "slope_fields",
-    "prompt": "A slope field has horizontal segments exactly at the points on the line y = x. Which differential equation could it represent?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "dy/dx = x − 2",
-        "rationale": "Its slopes are zero on a different set of points."
-      },
-      {
-        "id": "B",
-        "text": "dy/dx = x + y",
-        "rationale": "Its slopes are zero on a different set of points."
-      },
-      {
-        "id": "C",
-        "text": "dy/dx = x − y",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "dy/dx = y − 1",
-        "rationale": "Its slopes are zero on a different set of points."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Horizontal segments mean dy/dx = 0; for dy/dx = x − y that happens on the line y = x.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "slope-field",
-      "family:de_slope"
-    ],
-    "answer_verification": "dy/dx = x − y"
-  },
-  {
     "question_id": "apcalcab-calc-slope-fields-modeling-hard-q11",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
@@ -454,37 +454,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solutions",
-    "prompt": "For which value of the constant r is y = e^(rx) a solution of dy/dx + 3y = 0?",
+    "prompt": "For which value of the constant r is y = e^(rx) a solution of dy/dx + 4y = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "-3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
         "text": "0",
         "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
       },
       {
-        "id": "C",
-        "text": "2",
+        "id": "B",
+        "text": "3",
         "rationale": "Substitute y and dy/dx and factor out e^(rx)."
       },
       {
+        "id": "C",
+        "text": "-4",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "3",
+        "text": "4",
         "rationale": "Substitute y = e^(rx) and solve for r, keeping the sign."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (−3))y = 0 and r = −3.",
+    "correct_choice": "C",
+    "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (−4))y = 0 and r = −4.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "family:de_verify"
     ],
-    "answer_verification": "-3"
+    "answer_verification": "-4"
   },
   {
     "question_id": "apcalcab-calc-slope-fields-modeling-hard-q12",
@@ -498,37 +498,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "de_modeling",
-    "prompt": "Consider the amount A of a drug in the body, which varies with time t. Suppose A increases at a constant rate r while also decreasing at a rate proportional to A. Which differential equation, with k a constant, models this situation?",
+    "prompt": "Consider a quantity y, which varies with time t. Suppose y increases at a constant rate r while also decreasing at a rate proportional to y. Which differential equation, with k a constant, models this situation?",
     "choices": [
       {
         "id": "A",
-        "text": "dA/dt = r·kA",
+        "text": "dy/dt = (r − k)y",
         "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "B",
-        "text": "dA/dt = kA − r",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+        "text": "dy/dt = r − ky",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "dA/dt = (r − k)A",
+        "text": "dy/dt = ky − r",
         "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "D",
-        "text": "dA/dt = r − kA",
-        "rationale": "Correct."
+        "text": "dy/dt = r·ky",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "'Rate of change of A' is dA/dt, and the description gives its right-hand side: dA/dt = r − kA.",
+    "correct_choice": "B",
+    "explanation": "'Rate of change of y' is dy/dt, and the description gives its right-hand side: dy/dt = r − ky.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "modeling",
       "family:de_model"
     ],
-    "answer_verification": "dA/dt = r − kA"
+    "answer_verification": "dy/dt = r − ky"
   }
 ]

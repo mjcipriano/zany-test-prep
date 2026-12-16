@@ -1,0 +1,294 @@
+"""The third group of exams: PSAT 8/9, AP Environmental Science, Macroeconomics,
+Microeconomics, Computer Science Principles, European History and English
+Literature. See docs/question-rules.md for the rules these tests guard."""
+import collections
+import json
+import random
+import re
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from content_gen import (concept_gen, csp_code, csp_gen, env_gen, euro_gen, exam_plans, lit_gen, macro_gen,  # noqa: E402
+                         micro_gen, wrong_concepts, wrong_euro)
+from content_gen.ap_exams import COURSES  # noqa: E402
+from content_gen.lit_reading import KEYS, SETS  # noqa: E402
+from content_gen.lit_texts import TEXTS  # noqa: E402
+from content_gen.teaching_ap2 import TEACHING_AP2  # noqa: E402
+from tests import helpers  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+ASSETS = ROOT / "assets" / "content"
+NEW = {"apes": env_gen, "apmacro": macro_gen, "apmicro": micro_gen, "apcsp": csp_gen, "apeuro": euro_gen,
+       "aplit": lit_gen}
+NEW_PREFIXES = ("env", "mac", "mic", "csp", "lit")
+FIELD = {"d": 2, "c": 3, "e": 4}
+# explanations that put a paraphrase, or a common saying, in quotation marks
+OWN_WORDS = {"this is what you see in me", "come down handsomely"}
+
+
+def _bundle(exam):
+    data = json.loads((ASSETS / f"{exam}.bundle.json").read_text())
+    qs = data["questions"]
+    return qs if isinstance(qs, list) else list(qs.values())
+
+
+def _euro_entries():
+    return [e for _, _, entries in euro_gen.TOPICS.values() for e in entries]
+
+
+class CatalogTests(unittest.TestCase):
+    def test_new_courses_are_complete(self):
+        courses = {c.id: c for c in COURSES}
+        for cid, mod in NEW.items():
+            course = courses[cid]
+            self.assertGreaterEqual(len(course.skills), 10, cid)
+            self.assertEqual(len(set(course.skills)), len(course.skills), cid)
+            plan = course.plan()
+            for skill in course.skills:
+                self.assertIn(skill, mod.FAMILIES, f"{cid}: no families for {skill}")
+                self.assertIn(skill, plan.skill_titles, f"{cid}: no title for {skill}")
+                card = TEACHING_AP2[skill]
+                self.assertGreaterEqual(len(card["screens"]), 2, skill)
+                self.assertGreaterEqual(len(card["key_points"]), 2, skill)
+
+    def test_every_family_builds_valid_questions(self):
+        for cid, mod in NEW.items():
+            with self.subTest(exam=cid):
+                helpers.check_family_table(self, mod.FAMILIES, samples=20, min_families=3)
+
+    def test_multiple_choice_layouts(self):
+        layout = {c.id: [(n, m) for _, n, m in c.modules] for c in COURSES}
+        self.assertEqual(layout["apes"], [(80, 90)])
+        self.assertEqual(layout["apmacro"], [(60, 70)])
+        self.assertEqual(layout["apmicro"], [(60, 70)])
+        self.assertEqual(layout["apcsp"], [(70, 120)])
+        self.assertEqual(layout["apeuro"], [(55, 55)])
+        self.assertEqual(layout["aplit"], [(55, 60)])
+
+    def test_the_psat_8_9_is_the_psat_plan_with_its_own_seed(self):
+        psat, younger = exam_plans.PLANS["psat"], exam_plans.PLANS["psat89"]
+        self.assertEqual([s.skill for s in younger.skills], [s.skill for s in psat.skills])
+        self.assertNotEqual(younger.seed, psat.seed)
+        self.assertEqual(younger.exam_id, "psat89")
+
+    def test_no_practice_test_intro_carries_a_stray_backslash(self):
+        for path in sorted((ROOT / "content" / "exams").glob("*/exam.yaml")):
+            self.assertNotIn("\\n", path.read_text(), path.parent.name)
+            self.assertNotIn("\\\\", path.read_text(), path.parent.name)
+
+
+class ConceptWrongAnswerTests(unittest.TestCase):
+    def test_wrong_definitions_are_complete_and_copy_no_real_definition(self):
+        covered = collections.defaultdict(dict)
+        for skill, rows in concept_gen.ROWS.items():
+            covered[skill.split("_")[0]].update({r[0]: r[1] for r in rows})
+        for prefix in NEW_PREFIXES:
+            table = wrong_concepts.WRONG[prefix]
+            self.assertEqual(set(table), set(covered[prefix]), prefix)
+            real = {d.lower().rstrip(".") for d in covered[prefix].values()}
+            for term, options in table.items():
+                self.assertEqual(len(set(options)), 2, term)
+                for option in options:
+                    self.assertNotIn(option.lower().rstrip("."), real, f"{prefix}: {term} copies a real definition")
+
+    def test_the_right_definition_is_not_usually_the_longest_or_shortest(self):
+        covered = collections.defaultdict(dict)
+        for skill, rows in concept_gen.ROWS.items():
+            covered[skill.split("_")[0]].update({r[0]: r[1] for r in rows})
+        for prefix in NEW_PREFIXES:
+            table = wrong_concepts.WRONG[prefix]
+            longest = sum(len(covered[prefix][t]) > max(map(len, w)) for t, w in table.items()) / len(table)
+            shortest = sum(len(covered[prefix][t]) < min(map(len, w)) for t, w in table.items()) / len(table)
+            self.assertLess(longest, 0.33, prefix)
+            self.assertLess(shortest, 0.33, prefix)
+
+
+class CodeQuestionTests(unittest.TestCase):
+    FAMILIES = (csp_code.cp_assign, csp_code.cp_cond, csp_code.cp_loop, csp_code.cp_list, csp_code.cp_proc,
+                csp_code.cp_search, csp_code.cp_binary)
+
+    def test_program_questions_have_four_distinct_answers_at_every_tier(self):
+        rng = random.Random(7)
+        for fn in self.FAMILIES:
+            for d in helpers.DIFFICULTIES:
+                for _ in range(60):
+                    body = fn(rng, d)
+                    self.assertEqual(len({c["text"] for c in body["choices"]}), 4, (fn.__name__, d))
+
+    def test_listings_use_the_exam_s_pseudocode(self):
+        rng = random.Random(8)
+        seen = ""
+        for fn in self.FAMILIES:
+            for d in helpers.DIFFICULTIES:
+                for _ in range(20):
+                    stim = fn(rng, d).get("stimulus")
+                    if stim:
+                        self.assertEqual(stim["type"], "code", fn.__name__)
+                        seen += stim["text"] + "\n"
+        self.assertIn("←", seen)
+        self.assertIn("REPEAT", seen)
+        self.assertIn("DISPLAY", seen)
+        for word in ("def ", "print(", "elif", "for i in", "=="):       # not Python
+            self.assertFalse(word in seen, word)
+
+
+class EuropeanHistoryTests(unittest.TestCase):
+    def test_topics_have_dated_developments_and_each_has_a_passage(self):
+        units = set()
+        for skill, (unit, title, rows) in euro_gen.TOPICS.items():
+            self.assertGreaterEqual(len(rows), 8, skill)
+            self.assertGreaterEqual(len({e[5] for e in rows}), 2, skill)
+            dated = [e for e in rows if e[1] and not any(ch.isdigit() for ch in e[0])]
+            self.assertGreaterEqual(len(dated), 4, skill)
+            for e in rows:
+                if e[1]:
+                    self.assertTrue(1400 <= e[1] <= 2010, e[0])
+            self.assertIn(skill, euro_gen.SOURCES)
+            units.add(unit)
+        self.assertEqual(sorted(units), list(range(1, 10)))
+        names = [e[0] for e in _euro_entries()]
+        self.assertEqual(len(set(names)), len(names))
+
+    def test_every_development_has_its_own_wrong_answers(self):
+        entries = _euro_entries()
+        self.assertEqual({e[0] for e in entries}, set(wrong_euro.WRONG))
+        real = {e[i].rstrip(".").lower() for e in entries for i in FIELD.values()}
+        for name, kinds in wrong_euro.WRONG.items():
+            self.assertEqual(set(kinds), set(FIELD), name)
+            for kind, options in kinds.items():
+                self.assertEqual(len(set(options)), 3, f"{name}/{kind}")
+                for option in options:
+                    self.assertNotIn(option.rstrip(".").lower(), real, f"{name}/{kind}")
+
+    def test_the_right_answer_is_not_usually_the_longest(self):
+        rows = _euro_entries()
+        for kind, i in FIELD.items():
+            longest = sum(len(e[i].rstrip(".")) > max(map(len, wrong_euro.WRONG[e[0]][kind])) for e in rows)
+            shortest = sum(len(e[i].rstrip(".")) < min(map(len, wrong_euro.WRONG[e[0]][kind])) for e in rows)
+            self.assertLess(longest / len(rows), 0.33, kind)
+            self.assertLess(shortest / len(rows), 0.33, kind)
+
+    def test_source_questions_do_not_point_to_the_answer_by_length(self):
+        items = []
+        for fn in euro_gen.SOURCES.values():
+            for cell in fn.__closure__:
+                if isinstance(cell.cell_contents, dict):
+                    items += [it for pool in cell.cell_contents.values() for it in pool]
+        self.assertEqual(len(items), 30)
+        longest = sum(len(it.right) > max(len(w) for w, _ in it.wrong) for it in items) / len(items)
+        self.assertLess(longest, 0.33)
+
+
+class LiteratureTests(unittest.TestCase):
+    def test_two_poems_and_two_prose_passages_in_each_tier(self):
+        count = collections.Counter((tier, kind) for tier, kind, _, _ in SETS)
+        self.assertEqual(set(count.values()), {2})
+        self.assertEqual(len(count), 6)
+
+    def test_every_text_is_old_enough_to_be_in_the_public_domain(self):
+        # United States: published before 1929. The titles carry the year.
+        self.assertEqual(len(TEXTS), 12)
+        for _, _, stim, _ in SETS:
+            year = int(re.search(r"(\d{4})$", stim["title"]).group(1))
+            self.assertLess(year, 1929, stim["title"])
+            self.assertIn(stim["text"], TEXTS.values(), stim["title"])
+
+    def test_sets_are_complete(self):
+        for tier, kind, stim, questions in SETS:
+            self.assertEqual(len(questions), 12, stim["title"])
+            self.assertEqual(collections.Counter(q[0] for q in questions), {k: 4 for k in KEYS[kind]})
+            self.assertEqual(len({q[1] for q in questions}), 12, stim["title"])
+            for _, prompt, right, wrong, why in questions:
+                self.assertEqual(len({right, *wrong}), 4, prompt)
+                self.assertTrue(why.strip(), prompt)
+
+    def test_quotations_come_from_the_text(self):
+        for _, _, stim, questions in SETS:
+            body = " ".join(stim["text"].lower().split())
+            for _, prompt, _, _, why in questions:
+                for quoted in re.findall(r"“([^”]+)”", prompt + " " + why):
+                    part = " ".join(quoted.replace(" / ", " ").split()).rstrip(",.;:").lower()
+                    if len(part.split()) >= 3 and "…" not in part and part not in OWN_WORDS:
+                        self.assertIn(part, body, f"{stim['title']}: {quoted}")
+
+    def test_length_does_not_point_to_the_answer(self):
+        questions = [q for _, _, _, qs in SETS for q in qs]
+        longest = sum(len(q[2]) > max(map(len, q[3])) for q in questions) / len(questions)
+        shortest = sum(len(q[2]) < min(map(len, q[3])) for q in questions) / len(questions)
+        self.assertLess(longest, 0.33)
+        self.assertLess(shortest, 0.33)
+
+    def test_the_bundle_keeps_each_text_together_and_uses_every_question_once(self):
+        reading = [q for q in _bundle("aplit") if q["question_type"] == "passage_reading"]
+        sets = collections.Counter()
+        for q in reading:
+            tags = [t for t in q["tags"] if t.startswith(lit_gen.SET_TAG)]
+            self.assertEqual(len(tags), 1, q["question_id"])
+            sets.update(tags)
+        self.assertEqual(len(sets), 12)
+        self.assertEqual(set(sets.values()), {12})
+        prompts = collections.Counter((q["stimulus"]["title"], q["prompt"]) for q in reading)
+        written = [(stim["title"], q[1]) for _, _, stim, qs in SETS for q in qs]
+        self.assertEqual(sorted(prompts), sorted(written))
+        self.assertEqual(set(prompts.values()), {1})
+        by_lesson = collections.defaultdict(list)
+        for q in reading:
+            by_lesson[q["lesson_id"]].append(q)
+        self.assertEqual(len(by_lesson), 18)        # six reading topics, three tiers each
+        for lesson, questions in by_lesson.items():
+            questions.sort(key=lambda q: q["question_id"])
+            titles = [q["stimulus"]["title"] for q in questions]
+            runs = [t for i, t in enumerate(titles) if i == 0 or titles[i - 1] != t]
+            self.assertEqual(len(runs), 2, lesson)
+            self.assertEqual(len(questions), 8, lesson)
+
+
+class BundleTests(unittest.TestCase):
+    def test_wrong_statements_are_rarely_another_questions_answer(self):
+        from tests.test_wrong_answers import _borrowed_statements
+        self.assertLess(_borrowed_statements("apeuro"), 0.15)
+        for exam in ("apes", "apmacro", "apmicro", "apcsp", "aplit"):
+            self.assertLess(_borrowed_statements(exam), 0.50, exam)
+
+    def test_every_new_exam_is_in_the_catalog(self):
+        catalog = json.loads((ASSETS / "exams.json").read_text())
+        ids = [e["id"] for e in catalog["exams"]]
+        self.assertEqual(sorted(ids), sorted(catalog["enabled"]))
+        for exam in ("psat89", *NEW):
+            self.assertIn(exam, ids)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class DeterminismTests(unittest.TestCase):
+    """Content must not depend on Python's per-run string hashing (a set's
+    order does), or two builds of the same commit would differ."""
+
+    SCRIPT = (
+        "import hashlib, json, random, sys\n"
+        "sys.path.insert(0, 'tools')\n"
+        "import generate_content as g\n"
+        "h = hashlib.sha256()\n"
+        "for skill, tiers in sorted(g.load_families().items()):\n"
+        "    for d in ('easy', 'medium', 'hard'):\n"
+        "        for i, fn in enumerate(tiers.get(d, [])):\n"
+        "            rng = random.Random(f'{skill}/{d}/{i}')\n"
+        "            for _ in range(4):\n"
+        "                h.update(json.dumps(fn(rng, d), sort_keys=True, default=str).encode())\n"
+        "print(h.hexdigest())\n")
+
+    def test_two_runs_with_different_hash_seeds_agree(self):
+        import os
+        import subprocess
+        out = []
+        for seed in ("1", "2"):
+            env = dict(os.environ, PYTHONHASHSEED=seed)
+            run = subprocess.run([sys.executable, "-c", self.SCRIPT], cwd=ROOT, env=env, capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr[-800:])
+            out.append(run.stdout.strip())
+        self.assertEqual(out[0], out[1])

@@ -361,7 +361,7 @@ _p("hard", "poem", "death", "“Death, be not proud”", "John Donne, published 
     ("ps", "The question “Why swell’st thou then?” follows the list of Death's masters and rivals. Its placement suggests that",
      "the evidence has left Death nothing to be proud of",
      ["the speaker has run out of arguments to make against it", "Death is about to give the speaker an answer", "the speaker has begun to doubt his own case"],
-     "“Then” means “given all this”: the question draws the conclusion from the list."),
+     "“Then” asks what follows from the list just given: nothing is left to be proud of."),
 ])
 
 # ----------------------------------------------------------------------------- prose fiction and drama
