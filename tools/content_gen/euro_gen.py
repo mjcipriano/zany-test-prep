@@ -433,14 +433,14 @@ SOURCES = dict([
     _src("eu_industry",
          "Did the first generation of factory workers live better or worse than their parents? Historians have "
          "argued the point for a century, and the answer depends on what is counted. Wages, measured against the "
-         "price of bread and rent, hardly moved in Britain between 1780 and 1820 and rose steadily after that. "
+         "price of bread and rent, hardly moved in Britain between 1780 and the 1830s and rose steadily only after that. "
          "But a wage does not record the fourteen-hour day, the loss of the garden plot, or the discipline of the "
          "factory bell imposed on people who had once set their own pace. Nor does it record the death rate in "
          "Manchester and Liverpool, where a laborer's child born in the 1840s could expect to live about half as "
          "long as one born in a farming county. People were paid more to live shorter lives in dirtier places.",
          ("The author's position in the debate described is that",
           "wage figures alone give too favorable a picture of workers' lives",
-          [("workers' wages fell throughout the nineteenth century", "The passage says wages rose steadily after 1820."),
+          [("workers' wages fell throughout the nineteenth century", "The passage says wages rose steadily after the 1830s."),
            ("factory work improved the health of laborers' children", "The passage reports far shorter lives in the cities."),
            ("the question cannot be studied because no records survive", "The author cites wages, hours and death rates.")],
           "The author accepts the wage evidence but lists what it leaves out."),
@@ -510,8 +510,9 @@ SOURCES = dict([
           "The unopposed remilitarization of 1936 showed that no power would enforce the settlement.")),
     _src("eu_wwii",
          "Appeasement has become a word of abuse, and the men who practiced it are remembered as fools. They were "
-         "not. In 1938 the British chiefs of staff told the cabinet that the country could not defend London from "
-         "the air, and the dominions said plainly that they would not fight for Czechoslovakia. Voters remembered "
+         "not. In 1938 the British chiefs of staff warned the cabinet that the country was not ready for war and "
+         "that London lay open to attack from the air, and several of the dominions made it plain that they did "
+         "not want to fight for Czechoslovakia. Voters remembered "
          "the Somme. Many thought, besides, that Germany had a fair case: three million German speakers had been "
          "placed under Czech rule without being asked. What Chamberlain got wrong was not the arithmetic of 1938. "
          "It was the man across the table. He took Hitler for a statesman with limited aims who could be "

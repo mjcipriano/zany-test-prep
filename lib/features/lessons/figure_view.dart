@@ -445,10 +445,13 @@ class _FigurePainter extends CustomPainter {
       }
       final atStart = m['label_at'] == 'start';
       final end = atStart ? pts.first : pts.last;
+      // a line that ends on the bottom axis, short of the right edge, has
+      // its name lifted clear of the tick numbers
+      final onFloor = end.dy >= plot.bottom - 1 && end.dx < plot.right - 1;
       _small(
         c,
         _s(m['label']) ?? '',
-        end + Offset(atStart ? -5 : 5, 0),
+        end + Offset(atStart ? -5 : (onFloor ? 7 : 5), onFloor ? -10 : 0),
         anchor: atStart ? 1 : -1,
         color: paint.color,
         bold: true,

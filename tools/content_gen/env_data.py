@@ -300,7 +300,7 @@ def ed_age(rng, d):
     old = [max(3, round(30 - y * 0.6 + rng.choice([-2, 0, 2]))) for y in young]
     work = [100 - y - o for y, o in zip(young, old)]
     stim = table("Percent of each country's population in each age group",
-                 ["Country", "Under 15", "15 to 64", "65 and over"],
+                 ["Country", "Under 15", "15 to 64", "65+"],
                  [[c, y, w, o] for c, y, w, o in zip(_COUNTRIES, young, work, old)])
     if d == "easy":
         best = max(range(4), key=lambda i: young[i])
