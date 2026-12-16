@@ -90,6 +90,8 @@ track), then regenerate. New families need a unit test in `tools/tests/` — the
 
 ### Checking quality
 
+The full list of rules and the checklist to run is in [question-rules.md](question-rules.md).
+
 `python tools/audit/quality_report.py` reads the built bundles and prints, per exam, the
 share of right answers in each position, how often the right answer is the longest or
 shortest choice, and how much of each tier uses question forms the other tiers do not.

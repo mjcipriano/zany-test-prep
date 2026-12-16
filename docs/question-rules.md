@@ -1,0 +1,130 @@
+# Question and answer rules
+
+The rules every question in this app has to meet, and the checks that enforce them.
+Read this before writing or generating any content, and run the checklist at the end
+before calling a content change done. When a review finds a new kind of problem, add the
+rule here and, where a script can catch it, a test in `tools/tests/`.
+
+## 1. Correct, and only one answer correct
+
+- Exactly one choice is right. No second choice can be defended by a careful student.
+- Numbers come from code that computes them, never from typing the answer in.
+- Facts (dates, laws, definitions, formulas, exam formats) are checked against a source,
+  not recalled. Exam formats and unit lists are looked up on the official course page at
+  the time of writing, because they change.
+- A script cannot judge meaning. Hand-written questions are all read once more after the
+  last edit; generated questions are read in samples from every family and tier.
+- Every question has an explanation of the right answer and a reason for each wrong one.
+  A quotation in a question or explanation must appear in its passage word for word.
+
+## 2. Wrong answers are written for their own question
+
+- A wrong choice is not the right answer to some other question. Students learn to spot
+  "that belongs to a different question" without knowing the material.
+- Each wrong choice is a believable mistake: a changed detail, a reversed outcome, a
+  common mix-up, the result of a typical slip (sign error, off by one, half or double,
+  wrong formula), or a true statement that does not answer the question.
+- A wrong choice must never be true of the thing asked about. Check this especially when
+  borrowing the real definition of a related term as a "close cousin".
+- History: three wrong descriptions, three wrong causes and three wrong effects per
+  development (`wrong_apush.py`, `wrong_world.py`). Choices that are names come from the
+  same period and, above the easy tier, from close by in time.
+- Concept tables: two wrong definitions per term (`wrong_concepts.py`). At most one of
+  the three wrong definitions shown may be a related term's real definition.
+- No always-wrong catch-all ("Cannot be determined", "None of the above").
+- Known gap: "which situation illustrates X" questions in concept courses still use
+  situations written for other terms.
+
+## 3. Nothing but knowledge points to the answer
+
+- Position: right answers are spread evenly over A to D (or A to E).
+- Length: across an exam the right answer is the longest choice, and the shortest, no
+  more often than chance plus 0.08. Write wrong choices about as long as the right one,
+  some longer. Check after every edit; the first draft is usually too short.
+- Wording: the right answer does not share a first word, a hedge ("often", "may"), a
+  grammatical fit with the stem, or a level of detail that the others lack. Extreme words
+  ("always", "never") are not reserved for wrong answers.
+- Numbers: the right answer is not usually the smallest, the largest or the middle value.
+- The four choices are the same kind of thing: all sentences or all phrases, all in the
+  same units.
+
+## 4. Easy, medium and hard are different
+
+- A harder tier asks for more steps, less familiar material, closer wrong answers or a
+  harder passage. It is not the same question with bigger numbers.
+- A question family listed in more than one tier must change with `difficulty`.
+- At least 0.7 of each tier uses question forms the other tiers do not.
+- In concept courses the wrong answers get closer as the tier rises: unrelated terms at
+  easy, terms from the same group at hard.
+
+## 5. Variety, and few repeats
+
+- No question appears twice in an exam. In concept and history courses a stem appears
+  once (`stems=True`).
+- Each skill has a practice bank beyond its lessons where the questions are generated.
+  Hand-written skills state their size honestly in `docs/roadmap.md`.
+- Prompts for the same idea vary in wording. Names, settings and numbers vary.
+
+## 6. Passages
+
+- Written for the app, or public domain (first published before 1929) and credited by
+  author and title. Never text from a real exam or a copyrighted book, article or poem.
+- A passage written in an older style says so in its source line.
+- Passages should not read as machine-written: a particular person in a particular
+  place, concrete details and numbers, plain words, sentences of different lengths, a
+  point of view. No stock phrases, no lists of three for rhythm, no moral at the end.
+- A passage has to be worth reading. If it is dull, rewrite it.
+- Student drafts for revision questions have numbered sentences and planned faults.
+- A passage's questions are tagged `passage-set:<id>` when the practice test should deal
+  them together.
+
+## 7. Concept tables
+
+- A term never appears in its own definition or situation.
+- Every pair of terms that one situation could illustrate is listed in the module's
+  `OVERLAPS`, so the two are never offered against each other.
+- Situations are concrete cases, one or two sentences, that fit one term only.
+
+## 8. Teaching
+
+- Every skill has a mini-lesson (2 to 5 screens) that teaches the method and ends with a
+  worked example. The example must agree with the questions that follow.
+
+## 9. The exam is described honestly
+
+- Question count, minutes, number of choices and units follow the real exam.
+- The practice-test intro and `docs/roadmap.md` say what is different or missing
+  (free-response sections, listening, essays, small pools).
+
+## Checklist before a content change is done
+
+```bash
+python3 tools/generate_content.py --exam <id>       # after: rm -rf content/exams/<id>/{lessons,questions}
+python3 tools/validate_content.py --exam <id>       # must print "all content checks passed"
+python3 tools/build_bundle.py --bump                # once per release; see below
+python3 tools/audit/automated_checks.py --exam <id> # answer keys recomputed
+python3 tools/audit/quality_report.py --exam <id> --tells   # position, length, rank, tier forms
+python3 tools/audit/borrowed.py <id> ...            # wrong choices that are another question's answer
+python3 -m unittest discover -s tools/tests -t .    # thresholds for all of the above
+dart format --output=none --set-exit-if-changed . && dart analyze lib test integration_test
+```
+
+1. Every rule above, by reading: all hand-written questions; a sample of every generated
+   family at every tier.
+2. The commands above, all passing. Record the length and borrowed figures in
+   `PROGRESS.md`.
+3. New tables or hand-written sets get a test that keeps them complete, distinct from
+   real answers and balanced in length (see `tools/tests/test_wrong_answers.py`).
+4. One version bump per release: `git checkout master -- content/exams/<released>/exam.yaml
+   content/exams/<released>/content.lock.json`, then `build_bundle.py --bump`. A new exam
+   starts at 1.0.0 (delete its `content.lock.json` before the last build).
+5. A new exam also needs: `Course(...)` in `ap_exams.py` / `ap_exams2.py`,
+   `tools/scaffold_exams.py <id>`, `EXAM_ORDER` and `EXAM_GROUPS` in `build_bundle.py`,
+   icons in `lib/features/home/skill_icons.dart`, the exam lists in
+   `test/unit/ap_exams_test.dart`, `test/unit/skill_icons_test.dart` and
+   `tools/tests/test_ap_courses2.py`, the last exam in
+   `test/a11y/exam_switcher_scroll_test.dart`, and `README.md`, `PROGRESS.md`,
+   `docs/roadmap.md`.
+6. A new kind of screen (a new stimulus, a long title) is rendered with the Screenshots
+   workflow and looked at before release.
+7. Report what was not done or not checked.
