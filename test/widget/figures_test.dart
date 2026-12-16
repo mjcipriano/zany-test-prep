@@ -476,7 +476,8 @@ void main() {
         paints..everything((method, arguments) {
           if (method == #drawPath) {
             final paint = arguments[1] as Paint;
-            if (paint.strokeWidth == 1.2) {
+            // a Paint keeps its width as a 32-bit float
+            if ((paint.strokeWidth - 1.2).abs() < 0.001) {
               expect(paint.style, PaintingStyle.stroke);
               dashes++;
             }
