@@ -145,15 +145,12 @@ void main() {
             theme: AppTheme.light(),
             home: Scaffold(
               body: SafeArea(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(16),
-                  child: QuestionView(
-                    question: q,
-                    answered: false,
-                    selectedChoiceId: null,
-                    textController: TextEditingController(),
-                    onSelectChoice: (_) {},
-                  ),
+                child: QuestionView(
+                  question: q,
+                  answered: false,
+                  selectedChoiceId: null,
+                  textController: TextEditingController(),
+                  onSelectChoice: (_) {},
                 ),
               ),
             ),

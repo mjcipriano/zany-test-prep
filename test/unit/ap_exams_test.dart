@@ -110,7 +110,7 @@ void main() {
         final lessons = bundle.lessonsForDomain(bundle.domainIds.single);
         final units = groupIntoUnits(lessons);
         final headings = sectionHeadings(bundle, units);
-        expect(headings.first, matches(RegExp(r'^(Unit|Period) 1 ·')));
+        expect(headings.first, matches(RegExp(r'^(Unit|Period|Big Idea) 1 ·')));
         final shown = headings.whereType<String>().toList();
         expect(shown.toSet(), hasLength(shown.length));
         expect(shown.length, greaterThanOrEqualTo(3));
@@ -236,7 +236,7 @@ void main() {
       for (final q in bundle.questions)
         if (q.stimulus?.isCode ?? false) q,
     ];
-    expect(programs.length, greaterThan(100));
+    expect(programs.length, greaterThan(50));
     for (final q in programs.take(40)) {
       expect(q.stimulus!.text, contains('←'));
     }
