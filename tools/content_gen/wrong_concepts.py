@@ -1,0 +1,589 @@
+"""Wrong definitions written for each concept (see wrong_answers).
+
+Two per term: a definition with a changed detail, a reversed direction or a
+common mix-up. The concept engine adds the real definition of the closest
+related term as the third wrong option.
+"""
+from __future__ import annotations
+
+from .wrong_answers import concepts
+
+WRONG = {}
+
+WRONG["psy"] = concepts("""
+independent variable :: a factor that a researcher holds constant for every participant in a study | the factor that differs by chance between groups and cannot be controlled
+dependent variable :: the outcome a researcher predicts before any data have been collected | a characteristic of participants that the researcher cannot change, such as age
+operational definition :: a general statement of what a concept means in everyday language | a prediction about how two variables in a study will be related
+confounding variable :: a factor the researcher changes on purpose to see what effect it has | an outcome that turns out differently from what the hypothesis predicted
+random assignment :: letting participants choose the group that they would prefer to join | placing participants into groups so that each group differs in a known way
+random sampling :: choosing the participants who are easiest for the researcher to reach and recruit | dividing the people already in a study into groups by the flip of a coin
+case study :: a brief survey given once to a very large number of people | an experiment in which one variable is changed for a single group
+naturalistic observation :: recording behavior in a laboratory where conditions can be controlled | asking people to report their own behavior on a questionnaire
+correlational study :: research that changes one variable to see whether it causes a change in another variable | research that follows one person in depth over many years without measuring any variables
+double-blind procedure :: a procedure in which participants do not know which group they are in but the researchers who run it do | a procedure in which two researchers independently score every participant's results and compare them
+informed consent :: an explanation of a study's true purpose given after it has ended | approval from an ethics board that a study may go ahead
+debriefing :: telling participants what a study involves before they agree to take part | removing participants' names from the data so that results stay private
+action potential :: a chemical message that crosses the gap between two neurons | the stable negative charge of a neuron that is not firing
+neurotransmitter :: a chemical released by a gland that travels through the bloodstream | an electrical charge that jumps directly from one neuron to the next
+reuptake :: the breakdown of a neurotransmitter by enzymes in the synapse | the release of a neurotransmitter from its vesicles into the synapse
+myelin sheath :: the branching fibers of a neuron that receive incoming signals | a fatty covering on the cell body that blocks the transmission of impulses
+agonist :: a drug that destroys the neurons that produce a neurotransmitter | a neurotransmitter that makes the receiving neuron more likely to fire
+antagonist :: a hormone that opposes the effect of another hormone in the blood | a neurotransmitter that makes the receiving neuron less likely to fire
+sympathetic nervous system :: the set of glands that prepares the body for action by releasing hormones | the division of the nervous system that carries touch and pain signals to the brain
+parasympathetic nervous system :: the division of the central nervous system that controls sleep and dreaming | the nerves that carry commands from the brain to the skeletal muscles while the body is at rest
+somatic nervous system :: the part of the peripheral nervous system that controls the glands and the internal organs | the part of the central nervous system that produces reflexes without involving the brain
+endocrine system :: the body's network of neurons that send fast electrical signals to muscles | the body's set of glands that release neurotransmitters into synapses
+hippocampus :: a brain structure essential for storing skills and habits such as riding a bicycle | a brain structure that relays incoming sensory signals to the cortex
+amygdala :: a brain structure central to balance and coordination | a brain structure central to hunger and thirst
+cerebellum :: the brain structure that controls heartbeat, breathing and other vital functions | the brain structure that plans voluntary movements and sends the commands to begin them
+hypothalamus :: a brain structure that relays incoming sensory information to the cerebral cortex | a brain structure that stores long-term memories of facts, events and personal experiences
+frontal lobe :: the region of the cerebral cortex that receives information about touch and body position | the region of the cerebral cortex involved in hearing and in understanding spoken language
+occipital lobe :: the region of the cerebral cortex that processes sounds | the region of the brain stem that controls movements of the eyes
+Broca's area :: a region, usually in the right frontal lobe, that controls the recognition of faces | a region of the motor cortex that controls the muscles of the hands and fingers
+Wernicke's area :: a region, usually in the right temporal lobe, involved in recognizing melodies | a region of the occipital lobe involved in reading printed words
+REM sleep :: the deepest stage of sleep, with slow brain waves, little dreaming and difficulty in waking | the stage of sleep with rapid eye movements, during which sleepwalking and night terrors usually occur
+circadian rhythm :: the body's roughly 90-minute cycle through the stages of sleep | the body's monthly cycle of rising and falling hormone levels
+transduction :: the conversion of neural signals into conscious perceptions | the transmission of neural signals from one neuron to the next
+sensory adaptation :: reduced sensitivity caused by damage to a sense organ | increased sensitivity to a stimulus that is repeated
+top-down processing :: perception built up entirely from the features of the stimulus | perception that happens without attention or awareness
+bottom-up processing :: perception that begins with expectations and then fills in the sensory details | perception that begins in the brain's memory stores before the senses respond
+selective attention :: dividing awareness evenly among several tasks at once | failing to notice a large change in a visual scene
+perceptual set :: the smallest difference between two stimuli that can be detected | a tendency to see objects as unchanging despite changes in the image
+availability heuristic :: judging how likely something is by calculating its actual frequency | judging a later estimate by adjusting from the first number one heard
+representativeness heuristic :: judging how likely something is from a carefully chosen random sample | judging a whole group by the first member of it that one happens to meet
+confirmation bias :: the tendency to believe, after an outcome is known, that one saw it coming | the tendency to be more confident in one's judgments than the evidence supports
+functional fixedness :: the inability to solve a problem for lack of knowledge | the inability to recall the usual name of a familiar object
+framing :: the way the amount of information available changes how confident people feel | the way an early number pulls later estimates toward it
+algorithm :: a rule of thumb that is quick but can lead to errors | a sudden solution that arrives without step-by-step effort
+insight :: a solution reached by trying each possibility in turn | a solution found by following a fixed procedure
+mental set :: the tendency to search for information that supports one's view | the tendency to give up on a problem after early failures
+encoding :: the process of holding information in memory over time | the process of bringing information back into awareness
+retrieval :: the process of keeping information in memory over a long period | the process of converting sensations into a form memory can hold
+working memory :: the unlimited, permanent store that holds a person's knowledge, skills and experiences | the brief sensory record that holds an exact image or sound for a fraction of a second
+implicit memory :: retention of facts and events that a person can consciously recall and describe | retention of information for a few seconds before it fades unless it is rehearsed
+episodic memory :: implicit memory of how to perform practiced skills | memory for tasks one intends to carry out in the future
+semantic memory :: implicit memory for well-practiced physical skills | explicit memory of events from one's own childhood
+chunking :: repeating items over and over to keep them in mind | linking each item to a vivid image or a place
+spacing effect :: the tendency for a single long study session to produce better retention than several short ones | the tendency to remember material better when tested in the same place where it was learned
+proactive interference :: the fading of a memory simply because time has passed | the blocking of a painful memory from awareness
+retroactive interference :: the loss of memories for events before an injury | the improvement of old memories by similar new ones
+misinformation effect :: the forgetting of where and when a piece of information was first learned | the strengthening of a memory each time it is recalled and described accurately
+serial position effect :: the tendency to recall items better when they are grouped into units | the tendency to recall the middle items of a list best
+reliability :: the extent to which a test is given the same way to everyone | the extent to which test scores form a bell-shaped curve
+validity :: the extent to which a test is free of questions that are too difficult | the extent to which scores have been compared with those of a sample group
+standardization :: giving a test twice to the same people to see whether their scores stay the same | adjusting each person's score for age and schooling before comparing it with others
+general intelligence :: a set of several unrelated mental abilities that operate independently of one another | the knowledge and vocabulary that a person gains from schooling and everyday experience
+multiple intelligences :: the theory that one general ability underlies every mental skill, from music to mathematics | the theory that intelligence has exactly three parts: analytical, creative and practical ability
+fluid intelligence :: the store of facts and vocabulary a person has built up, which tends to grow with age | the ability to understand and manage emotions in oneself and in other people
+crystallized intelligence :: the speed with which a person can solve new kinds of puzzles | inborn ability that is unaffected by schooling or experience
+stereotype threat :: the tendency to judge individuals by widely held beliefs about the group they belong to | the expectation of others that leads a person to behave in the way that was predicted
+growth mindset :: the belief that abilities are set at birth and cannot change | the belief that success depends mainly on luck
+Flynn effect :: the decline in an individual's test scores during old age | the tendency of extreme scores to move toward the average on retesting
+object permanence :: the understanding that objects keep the same size when seen from far away | the ability to imitate an action that was seen some time earlier
+conservation :: the understanding that objects still exist when they are out of sight | the ability to sort objects into classes and subclasses
+egocentrism :: a young child's belief that lifeless objects have feelings | an adolescent's refusal to follow rules set by adults
+assimilation :: building a completely new schema for each new experience | forgetting an old schema once a new one is learned
+accommodation :: fitting new information into a schema unchanged | repeating an action because of its pleasing result
+secure attachment :: a bond in which an infant shows little distress when the caregiver leaves and avoids the caregiver on return | a bond in which an infant clings anxiously, is very upset by separation and is not comforted on reunion
+authoritative parenting :: a parenting style that sets few rules and makes few demands | a parenting style that offers warmth but leaves every decision to the child
+authoritarian parenting :: a parenting style that is uninvolved and offers neither rules nor support | a parenting style that is indulgent and avoids all confrontation with the child
+identity versus role confusion :: Erikson's stage in which infants learn whether the world can be relied on | Erikson's stage in which young adults seek close relationships
+critical period :: a time in adolescence when abstract reasoning first appears and schooling matters most | any period in which a child happens to be learning faster than other children
+scaffolding :: support from a more skilled person that stays the same however much the learner improves | learning that takes place by watching a more skilled person and copying what that person does
+theory of mind :: the belief that everyone else sees and understands the world exactly as one does | the understanding that thinking develops through a fixed series of stages
+""")
+
+WRONG["psy"].update(concepts("""
+classical conditioning :: learning in which a behavior becomes more likely because it is followed by a reward or by the removal of something unpleasant | learning in which a response to a stimulus weakens because the stimulus is presented again and again with no consequence
+extinction :: the sudden return of a learned response after a pause, without any new pairing of the conditioned stimulus and the unconditioned stimulus | the weakening of a behavior because it is followed by an unpleasant consequence, such as a reprimand or the loss of a privilege
+stimulus generalization :: responding only to the exact stimulus used in training | responding more strongly each time a stimulus is repeated
+stimulus discrimination :: learning to respond to every stimulus that resembles the original | losing a response because the stimulus is no longer presented
+positive reinforcement :: making a behavior more likely by giving a reward before it occurs | making a neutral stimulus pleasant by pairing it with a reward
+negative reinforcement :: strengthening a behavior by rewarding it only some of the time | reducing a behavior by no longer rewarding it
+positive punishment :: weakening a behavior by rewarding a different behavior | strengthening a behavior by following it with mild discomfort
+negative punishment :: weakening a behavior by no longer paying attention to it | weakening a behavior by delaying the reward it earns
+variable-ratio schedule :: reinforcement after an unpredictable amount of time | reinforcement after every single correct response
+fixed-interval schedule :: reinforcement after a set number of responses | reinforcement at unpredictable times, with or without a response
+observational learning :: learning through rewards and punishments alone | learning by sudden insight into a problem
+latent learning :: learning that occurs only when each correct response is immediately rewarded | learning that is displayed at once but is quickly forgotten when rewards come to an end
+fundamental attribution error :: the tendency to explain other people's behavior by the situation while underestimating their character | the tendency to assume that other people share one's opinions and would act as one does
+self-serving bias :: the tendency to blame one's successes on luck and one's failures on lack of ability | the tendency to judge people by the group they belong to rather than as individuals
+cognitive dissonance :: the discomfort felt when a person's beliefs conflict with a group's, which leads to conformity | the relief felt when actions and beliefs agree, which makes people resist all new information
+conformity :: changing a group's view to match one's own | performing better because others are watching
+obedience :: agreeing to a request made by a friend or equal | copying the behavior of an admired model
+foot-in-the-door technique :: gaining agreement to a small request by first making a large one that is refused | gaining agreement by offering a good deal and then raising its cost
+social facilitation :: improved performance on difficult, unfamiliar tasks in the presence of others | reduced effort by individuals when their work is pooled with a group's
+social loafing :: the tendency to perform worse on hard tasks when being watched | the tendency to lose self-awareness and restraint when part of a crowd
+groupthink :: a pattern of decision making in which a group weighs so many alternatives that it cannot reach agreement | a pattern in which individuals work less hard because responsibility is shared across the whole group
+bystander effect :: the tendency for a person to be more likely to help when other people are present | the tendency to help others in the expectation that they will return the favor
+group polarization :: the weakening of a group's opinion as members hear other views | the splitting of a group into two hostile camps after discussion
+in-group bias :: the tendency to see members of other groups as all alike | the tendency to blame another group for one's troubles
+conscientiousness :: the Big Five trait of being trusting, helpful and good-natured | the Big Five trait of being imaginative and curious
+extraversion :: the Big Five trait of being imaginative and open to new ideas | the Big Five trait of being cooperative, kind and trusting
+neuroticism :: the Big Five trait of being careless, disorganized and impulsive | the Big Five trait of preferring routine and resisting new experiences
+projection :: a defense mechanism in which a person returns to the behavior of an earlier stage of development | a defense mechanism in which a person refuses to accept that a painful fact is true
+displacement :: a defense mechanism in which unacceptable impulses are turned into socially valued activities | a defense mechanism in which a person acts in the opposite way to his or her real feelings
+rationalization :: a defense mechanism in which a person pushes anxiety-arousing thoughts and memories out of conscious awareness | a defense mechanism in which a person deals with a threat by thinking about it in a detached, purely abstract way
+self-efficacy :: a person's overall sense of his or her own worth | a person's belief that outcomes are controlled by outside forces
+intrinsic motivation :: the desire to do something to earn praise | the desire to avoid failure at any cost
+extrinsic motivation :: the desire to do something because of an inborn, unlearned instinct | the desire to reach one's full potential once basic needs are met
+drive-reduction theory :: the idea that people are motivated to seek an optimal level of stimulation, neither too little nor too much | the idea that behavior is pulled by external rewards rather than pushed by internal needs
+facial feedback effect :: the tendency of people to read emotions from others' faces across cultures | the tendency of emotions to produce the same expression in everyone
+display rules :: inborn facial expressions shared by all cultures | laws that limit the public expression of opinions
+general adaptation syndrome :: the immediate response to a sudden threat: a burst of energy to fight or flee | the three-stage process of learning: acquisition, extinction and recovery
+problem-focused coping :: reducing stress by avoiding thoughts of its source | reducing stress by seeking comfort from friends
+emotion-focused coping :: increasing stress by dwelling on one's reaction to it | reducing stress with medication prescribed by a doctor
+learned helplessness :: active resistance that develops after repeated exposure to events one cannot control | passive resignation that is present from birth and is unaffected by experience
+internal locus of control :: the belief that one's abilities are fixed and cannot be improved | the belief that one can succeed at one specific task
+external locus of control :: the belief that other people's outcomes are determined by their character | the belief that effort always leads to success
+eustress :: stress that is experienced as harmful and overwhelming | stress that lasts so long it exhausts the body
+tend-and-befriend response :: a reaction to stress marked by attacking or fleeing its source | a reaction to stress marked by withdrawal and giving up
+resilience :: the ability to avoid ever experiencing adversity | the tendency to blame oneself for setbacks
+gratitude :: confidence in one's ability to handle future difficulties | pleasure taken in possessions, a habit linked to lower well-being
+generalized anxiety disorder :: a disorder marked by intense fear of one particular object or situation, with little other worry | a disorder marked by excessive worry about having a serious illness despite medical reassurance
+panic disorder :: a disorder marked by intense fear of being judged or embarrassed in social situations and avoidance of them | a disorder marked by sudden loss of muscle tone and attacks of sleep during a person's waking hours
+specific phobia :: a mild, reasonable caution about a dangerous situation | an intense fear of being unable to escape from crowded places
+obsessive-compulsive disorder :: a disorder marked by a rigid need for order and perfection that the person regards as reasonable and correct | a disorder marked by repeated checking of the body for signs of illness in spite of reassurance from doctors
+posttraumatic stress disorder :: a disorder that follows a traumatic event, marked by a complete and permanent loss of all memory for it | a disorder present from early childhood, marked by fear of separation from caregivers and refusal to be alone
+major depressive disorder :: a disorder marked by mild but long-lasting low mood on most days for at least two years, without the more severe symptoms | a disorder marked by a low mood that appears only in the weeks after a specific loss and lifts without any other symptoms
+bipolar disorder :: a disorder in which mood changes with the seasons of the year | a disorder in which a person alternates between anxiety and episodes of panic
+schizophrenia :: a disorder marked by loss of memory for personal information after a trauma | a disorder marked by distrust of others but no hallucinations or delusions
+dissociative identity disorder :: a disorder in which a person loses touch with reality and hears voices | a disorder in which a person forgets his or her identity and travels away
+antisocial personality disorder :: a disorder marked by extreme shyness and avoidance of social contact for fear of rejection | a disorder marked by unstable moods, relationships and self-image, with impulsive behavior
+psychodynamic therapy :: therapy that rewards desired behaviors and ignores unwanted ones | therapy that challenges irrational beliefs through logical argument
+person-centered therapy :: humanistic therapy in which the therapist interprets the client's dreams and resistance to uncover hidden conflicts | directive therapy in which the therapist assigns homework and corrects the client's errors in thinking
+active listening :: giving advice and solutions as soon as a problem is described | interpreting the hidden meaning of what a person says
+systematic desensitization :: a behavior therapy that exposes a person all at once to the most feared stimulus | a behavior therapy that rewards a person with tokens for approaching a feared object
+aversive conditioning :: a behavior therapy that pairs a feared object with relaxation | a behavior therapy that removes rewards for an unwanted behavior
+token economy :: a behavior therapy in which unwanted behaviors are paired with an unpleasant stimulus | a cognitive therapy in which clients keep a record of their thoughts and exchange it for feedback
+cognitive therapy :: therapy that teaches people to relax in the presence of feared stimuli | therapy that explores childhood experiences to explain present feelings
+cognitive-behavioral therapy :: therapy that combines medication with the interpretation of dreams | therapy that changes behavior through rewards without addressing thoughts
+antidepressant drugs :: medications, including lithium, used to level the extreme highs and lows of bipolar disorder | medications that slow central nervous system activity, used for short-term relief of anxiety and insomnia
+antipsychotic drugs :: medications that raise serotonin levels to relieve depressed mood | medications that stimulate the nervous system to improve attention
+group therapy :: treatment in which several therapists work together with a single client | treatment in which family members are seen separately to protect their privacy
+placebo effect :: improvement that results from the active ingredient in a medication | improvement that happens naturally as time passes
+"""))
+
+WRONG["hug"] = concepts("""
+absolute location :: the position of a place described by its distance and direction from a well-known landmark | the exact height of a place above sea level, given in meters or feet
+relative location :: the position of a place given by its latitude and longitude | the physical features found at the place where a town stands
+site :: the position of a settlement in relation to trade routes and other towns | the total area of land that a settlement and its suburbs cover
+situation :: the physical features of the exact spot where a place stands, such as its soil, slope and water | the political status of a place, such as whether it is a capital, a colony or a free port
+formal region :: an area served by a single city's transport and media | an area that people identify by reputation alone
+functional region :: an area in which everyone shares one language, climate or crop | an area whose limits exist only in the minds of the people who live there
+perceptual region :: an area defined by an official boundary, such as a state or a county line | an area defined by the reach of a service, such as a newspaper's delivery zone
+choropleth map :: a map that uses dots to show where each occurrence of something is located | a map that uses lines to connect places that share the same value
+map scale :: the relationship between the size of a symbol on a map and the quantity that it represents | the level of detail at which a region is divided into states, counties and towns
+distance decay :: the strengthening of interaction between places as the distance between them increases | the gradual loss of a culture's traits as its people move away from their homeland
+time-space compression :: the growing difficulty of travel between places as cities become larger and more congested | the tendency of people to settle closer together as transport and communication improve
+environmental determinism :: the belief that people can overcome any limit set by the environment | the belief that the environment offers choices among which societies decide
+arithmetic density :: the total number of people divided by the area of farmland | the number of farmers divided by the area of arable land
+physiological density :: the number of people per unit of total land | the number of farmers per unit of arable land
+crude birth rate :: the number of live births in a year per 1,000 women | the number of infant deaths per 1,000 live births
+total fertility rate :: the average number of children born each year for every 1,000 people | the number of children per woman needed to keep a population the same size
+rate of natural increase :: the percentage by which a population grows in a year once migration is added in | the number of years a population will take to double at its current rate
+demographic transition model :: a model of how people move from the countryside to cities | a model of how the main causes of death change as a country develops
+population pyramid :: a graph showing how a population has grown over time | a map showing where a country's people are concentrated
+dependency ratio :: the number of people without jobs compared with the number who are in paid employment | the number of children under five compared with the number of people aged over sixty-five
+Malthusian theory :: the argument that food supply grows faster than population, ending famine | the argument that population growth spurs the inventions needed to feed more people
+pronatalist policy :: a government program that limits the number of children per family | a government program that encourages people to move to rural areas
+antinatalist policy :: a government program that pays families a bonus for each new child | a government program that restricts immigration from other countries
+carrying capacity :: the largest population a country's government has planned to allow | the number of people an area's farms currently feed
+push factor :: a condition that draws people toward a new place | an obstacle that stops people on the way
+pull factor :: a condition that drives people from their home | a law that limits who may enter a country
+intervening obstacle :: an attraction along the route that leads a migrant to settle there | a condition at the origin that makes people want to leave
+chain migration :: movement in which whole villages are relocated together by order of a government | movement in which migrants return each year to their homes after a season of work elsewhere
+step migration :: migration within a country from region to region | migration that is reversed by a return home
+forced migration :: movement in which people choose to seek better jobs | movement that takes place each season with the herds
+refugee :: a person who moves to another country by choice in search of higher wages | a person who has applied for protection in another country and awaits a decision
+internally displaced person :: a person who moves within a country to take a better-paid job | a person who is denied citizenship by every country
+guest worker :: a migrant who settles permanently and becomes a citizen | a worker who commutes daily across a nearby border
+remittances :: taxes paid by migrants to the host country | wages earned by guest workers abroad
+brain drain :: the arrival of skilled workers recruited from abroad | the loss of unskilled workers to seasonal farm labor
+transhumance :: the permanent movement of farmers from villages to cities | the shifting of fields every few years as the soil is exhausted
+cultural landscape :: the natural features of a place before people arrive | the beliefs and values that a group holds
+sequent occupance :: the idea that the latest society erases all traces of earlier ones | the idea that a place's culture is fixed by its physical environment
+relocation diffusion :: the spread of a trait through mass media alone | the spread of a trait outward from a city to its suburbs
+contagious diffusion :: the spread of a trait from important people or cities down to others | the spread of a trait carried by migrants to a distant place
+hierarchical diffusion :: the spread of a trait evenly outward through direct contact between neighbors | the spread of a trait when people who hold it move to a new region
+stimulus diffusion :: the spread of a trait in exactly the same form to every place it reaches | the spread of a trait that weakens and then disappears as distance grows
+acculturation :: the complete replacement of one's culture by that of another group | the blending of two cultures into a new one unlike either
+assimilation :: the process by which two groups exchange a few traits while each remains fully distinct | the process by which a minority group preserves its culture by living apart from others
+syncretism :: the rejection of outside influences to keep a tradition unchanged | the replacement of a local tradition by a global one
+cultural relativism :: the belief that all cultures are becoming the same | the practice of ranking cultures from simple to advanced
+ethnocentrism :: the practice of studying a culture by living among its people | the belief that every culture should be understood on its own terms
+placelessness :: the strong attachment that people feel to a particular place | the lack of permanent settlements among nomads
+language family :: a group of dialects spoken within a single country | a group of languages that have borrowed words from one another
+dialect :: a separate language that speakers of the standard form cannot understand | a simplified language used for trade between two groups
+lingua franca :: the official language that a government requires in its schools | a language that has no surviving native speakers
+pidgin :: a secret vocabulary used by the members of one trade or social group, with no fixed grammar | an ancient language preserved only in religious texts and ceremonies, with no native speakers
+creole :: a language imposed by a colonial power and spoken without change by the colonized people | a regional accent of a language that develops when its speakers are isolated by mountains or seas
+universalizing religion :: a religion practiced by every person in a country | a religion that rejects all rituals and places
+ethnic religion :: a religion that actively seeks converts among all peoples and has spread across the world | a religion that has no sacred places and is practiced in the same way in every country
+pilgrimage :: a mission to convert other peoples | a migration to escape persecution
+ethnic enclave :: a neighborhood where many ethnic groups live mixed together and lose their cultures | a rural region set aside by a government for the use of one indigenous people
+ethnic cleansing :: the voluntary migration of a group to its homeland | the blending of ethnic groups through intermarriage
+toponym :: a map symbol | a family name
+secularism :: a policy that makes one religion the official faith of the state and its laws | a belief that sacred texts should be read literally and followed exactly
+state :: a group of people who share a culture and identity but have no government or territory of their own | a territory that is governed by another country and has no control over its own affairs
+nation :: a territory with borders and a government | a union of several countries under one treaty
+nation-state :: a state that contains several nations, each with its own language and homeland | a state made up of one city and the land around it
+stateless nation :: a state that has no single dominant nation | a nation spread across many continents
+multinational state :: a company that operates in many states | a nation divided among several states
+sovereignty :: a state's obligation to follow the decisions of international bodies | a people's sense of loyalty and attachment to their nation
+superimposed boundary :: a boundary that follows a physical feature such as a river or mountain range | a boundary that divides the seabed between two neighboring coastal states
+relic boundary :: a boundary that is heavily guarded and difficult to cross legally | a boundary that two states both claim and have never agreed upon
+antecedent boundary :: a boundary imposed by a colonial power on its subjects | a boundary marked by walls after a long conflict
+subsequent boundary :: a boundary drawn before people arrived in a region | a boundary that follows a line of latitude or longitude
+gerrymandering :: redrawing electoral districts so that each has the same population | moving a country's capital to a more central location
+exclusive economic zone :: the area up to 12 nautical miles from a coast over which a state has full sovereignty | the area of open ocean beyond any state's control, where all countries may fish and sail
+""")
+
+WRONG["hug"].update(concepts("""
+unitary state :: a state in which regional governments hold most of the power | a state ruled by a single hereditary monarch
+federal state :: a state in which all power is held by the central government and regions merely carry out its orders | a loose alliance of independent states that keep their sovereignty and may leave at will
+devolution :: the transfer of power from regional governments to the central government | the surrender of some national powers to an international body
+centripetal force :: something that isolates a state from others | something that pulls a region away from it
+centrifugal force :: something that binds a state's regions closer | something that attracts migrants to a state
+supranational organization :: an association of regions inside a state that seek independence | a company that operates in many countries at once
+balkanization :: the union of several small states into one larger federation | the takeover of a weak state by a stronger neighbor
+irredentism :: a region's demand to leave its state and become independent | a state's policy of settling its own people in territory it has conquered
+colonialism :: the practice of a state influencing weaker countries through trade and loans without settling them | the practice of a state granting independence to its overseas territories
+neocolonialism :: the use of military conquest and settlement by powerful states to rule other territories directly | the use of international law by weaker states to recover territory and resources lost under colonial rule
+choke point :: a wide stretch of open ocean beyond any state's control | a border crossing where two states check travelers
+shatterbelt :: a region of stable borders protected by neutral treaties | a narrow strip of land linking a state to the sea
+subsistence agriculture :: farming in which families sell most of what they grow | farming carried out by large companies for export
+commercial agriculture :: farming in which families eat nearly all they produce | farming on land cleared and then left to regrow
+intensive agriculture :: farming that depends entirely on rainfall and uses no fertilizer or machinery | farming of a single crop on plantations in tropical regions for export
+extensive agriculture :: farming that grows several crops in the same field each year | farming under glass or in heated buildings year-round
+shifting cultivation :: farming in which different crops are grown in a fixed order on the same permanent fields | farming in which herders move livestock between summer and winter pastures
+plantation agriculture :: small-scale farming of mixed food crops for the family's own use | large-scale grazing of cattle on dry grasslands for meat
+Green Revolution :: the first domestication of plants and animals, which allowed people to settle in permanent villages | the movement toward organic farming without chemical fertilizers or pesticides in wealthy countries
+von Thünen model :: a model in which a city's land uses form rings around a central business district as the city grows | a model in which settlements of different sizes are spaced evenly according to the services they offer
+agribusiness :: small family farming that sells its produce directly at local markets | government ownership of all farmland and the planning of what is grown
+desertification :: the clearing of forest to make room for farms and pasture | the buildup of salt in soil from repeated irrigation
+metes and bounds :: a survey system that divides land into long narrow strips running back from a river or road | a survey system that numbers every parcel on a regular grid of square-mile sections
+township and range :: a survey system that follows streams, trees and other landmarks | a system of sharing village fields among families
+central business district :: the ring of new housing at the outer edge of a city | the industrial zone beside a city's port or rail yards
+concentric zone model :: a model in which a city grows in wedges along its main roads | a model in which a city has no single center at all
+sector model :: a model in which land uses form complete rings around the center, each farther from the core | a model in which a city grows around many separate business centers of equal importance
+multiple nuclei model :: a model in which a city grows evenly outward from one center | a model in which the wealthy live along a spine from the center
+central place theory :: a theory that explains where a factory locates by its costs of transport, labor and clustering | a theory that explains the rings of farming around a market by transport cost and land rent
+primate city :: a city that is about half the size of its country's largest and follows the expected pattern of city sizes | a city that is a center of global finance and trade, whatever its rank within its own country
+rank-size rule :: the pattern in which one city is many times larger than all the others in its country | the rule that a city's land values fall steadily with distance from its center
+gentrification :: the decline of a neighborhood as wealthier residents leave for the suburbs and buildings are abandoned | the building of new low-cost public housing in a neighborhood to keep rents affordable for residents
+suburbanization :: the movement of people from rural areas into the central city | the return of wealthier residents to inner-city neighborhoods
+urban sprawl :: the dense, walkable growth of a city along its transit lines | the decline in a city's population as industry closes
+redlining :: the practice of persuading owners to sell cheaply by stirring fears about new neighbors | the practice of setting aside neighborhoods for single-family houses on large lots
+edge city :: a residential suburb with few jobs, whose residents commute to the central city | an informal settlement of self-built housing on the fringe of a city
+gross domestic product :: the total income earned by a country's citizens wherever they live | the value of a country's exports minus the value of its imports
+Human Development Index :: a measure of the income gap between a country's rich and poor | a measure based on a country's total output alone
+Gender Inequality Index :: a measure of the share of a country's wealth held by its richest citizens | a measure of the number of women compared with men in a country's population
+Rostow's stages of growth :: a model in which countries are locked into core and periphery roles and cannot all develop in the same way | a model in which birth and death rates fall in a set order as a country moves from farming to industry
+dependency theory :: the argument that poor countries will become rich by following the same path as today's rich ones | the argument that countries prosper by specializing in whatever they produce most cheaply
+world-systems theory :: a theory that every country passes through the same five stages of economic growth | a theory that explains the location of factories by the weight of their inputs
+microfinance :: large loans from international banks to governments | grants of food and medicine during emergencies
+fair trade :: a system that removes all tariffs and quotas so that goods move freely between countries | a system in which governments set high tariffs to protect their own farmers from foreign competition
+sustainable development :: development that maximizes present income by using resources as quickly as markets will buy them | development that halts all economic growth in order to return the environment to its natural state
+ecotourism :: travel to large resorts that are owned by international companies | travel to cities to visit museums and historic buildings
+informal economy :: economic activity carried out by government-owned companies | economic activity in services rather than farming or manufacturing
+commodity dependence :: reliance of a country on imported manufactured goods | reliance of a country on tourism for most of its income
+primary sector :: the part of the economy that processes raw materials | the part of the economy that sells goods to consumers
+secondary sector :: the part of the economy that grows crops | the part of the economy that manages information
+tertiary sector :: the part of the economy that mines minerals | the part of the economy that builds machinery
+quaternary sector :: the part of the economy that transports and sells goods | the part of the economy made up of top executives
+least-cost theory :: Weber's theory that a factory locates wherever its sales will be highest, whatever its costs | Christaller's theory that settlements are spaced according to the services they provide
+bulk-reducing industry :: an industry whose product spoils quickly, so it locates close to the people who buy it | an industry that needs little transport, so it can locate wherever labor is cheapest
+bulk-gaining industry :: an industry that depends on cheap electricity, so it locates near power plants | an industry whose inputs come from abroad, so it locates at a port
+agglomeration :: the spreading out of firms to avoid competing for the same customers | the merging of many firms into a single large corporation
+outsourcing :: moving a company's headquarters to a lower-tax country | bringing work back inside a company that once hired it out
+special economic zone :: an area where a government bans foreign firms to protect local industry | an area set aside for farming where factories may not be built
+comparative advantage :: the ability to produce more of every good than any other country, which removes the need for trade | the ability to sell a good abroad for less than it costs to make, with the help of government subsidies
+deindustrialization :: the growth of factory jobs in a developing region | the movement of offices out of a city center
+"""))
+
+WRONG["gov"] = concepts("""
+natural rights :: rights that a government grants to its citizens by law and may change or withdraw by passing a new law | rights that belong only to citizens who own property and pay taxes, which a government must protect
+popular sovereignty :: the principle that a monarch's authority comes from God | the principle that the national government is supreme over the states
+social contract :: the idea that people keep all their natural freedoms and owe no obedience to any government they form | the idea that rulers receive their power by inheritance and that subjects owe them loyalty in return for order
+limited government :: the principle that government may do anything the Constitution does not specifically forbid | the principle that the national government has fewer powers than the governments of the states
+republicanism :: the principle that citizens vote directly on every law | the principle that power belongs to the states rather than the people
+participatory democracy :: a model of democracy in which citizens leave decisions to a few experts | a model of democracy in which organized groups bargain on citizens' behalf
+pluralist democracy :: a model of democracy in which citizens vote directly on most laws | a model of democracy in which one dominant group sets policy
+elite democracy :: a model of democracy in which all citizens take part directly in making most decisions | a model of democracy in which competing interest groups share influence so that none dominates
+Federalist No. 10 :: the essay arguing that each branch must have the means to resist the others | the essay arguing that a strong single executive is needed for good government
+Brutus No. 1 :: the essay arguing that a large republic would control the effects of faction | the Anti-Federalist essay arguing that the national government would be too weak to defend the states
+Federalist No. 51 :: the essay arguing that the judiciary is the weakest branch and needs life tenure | the essay arguing that a large republic makes it hard for any one faction to gain control
+Articles of Confederation :: the first national framework, which created a strong president and federal courts | the document that listed the colonies' grievances and declared their independence
+separation of powers :: the division of power between the national government and the governments of the fifty states | the rule that no person may serve in Congress or as president for more than a fixed number of terms
+checks and balances :: the assignment of lawmaking to Congress alone | the division of authority between nation and states
+federalism :: the division of the national government into three separate branches | the concentration of all governing power in one central government
+enumerated powers :: powers that are not listed but are needed to carry out listed ones | powers that the Constitution denies to the national government
+reserved powers :: powers that the Constitution gives only to Congress | powers that belong to the president in wartime
+concurrent powers :: powers denied to both levels of government | powers that states hold but the nation lacks
+necessary and proper clause :: the clause that reserves to the states all powers not given to Congress | the clause that requires states to honor one another's laws and court rulings
+supremacy clause :: the clause that lets Congress make laws needed to carry out its powers | the clause that gives states the final say when laws conflict
+commerce clause :: the clause that gives Congress power to tax and to borrow money | the clause that bars states from making treaties with other nations
+categorical grant :: federal money given to states to spend as they choose, with no conditions | a federal loan that a state must repay with interest
+block grant :: federal money given to states for one narrow project, with strict rules | federal money paid directly to individual citizens
+unfunded mandate :: a federal grant that states may accept or refuse without any penalty | a state law that the federal government must pay to carry out
+McCulloch v. Maryland :: the decision that established the Supreme Court's power to strike down acts of Congress | the decision that let states tax federal agencies operating within their borders
+United States v. Lopez :: the decision that expanded Congress's commerce power to cover any activity that might affect the economy | the decision that struck down a state law because it conflicted with a federal law regulating guns
+filibuster :: a tactic in the House of limiting debate so that a bill passes quickly | a vote by the Senate to reject a presidential nominee
+cloture :: a vote to send a bill back to committee | a simple-majority vote to begin debate
+standing committee :: a temporary committee formed to investigate one particular problem | a committee of party leaders that assigns members to other committees
+conference committee :: a temporary committee of one chamber created to investigate a particular issue and report its findings | a permanent committee of both chambers that oversees an area such as taxation but does not write bills
+House Rules Committee :: the committee that writes all tax bills | the committee that investigates members accused of misconduct
+discharge petition :: a petition signed by voters to remove a member of Congress from office | a motion in the Senate to end debate and move to a vote
+pork-barrel legislation :: spending that is required by existing law, such as Social Security | a bill with unrelated amendments attached to help it pass
+logrolling :: delaying a bill by long debate | adding local projects to a bill
+trustee model :: the view that a representative should follow the party's leaders on every vote, whatever voters think | the view that a representative should act as constituents wish on some issues and use judgment on others
+delegate model :: the view that a representative should follow his or her own conscience | the view that a representative should vote with the president
+oversight :: presidential review of bills before they are signed into law | judicial review of whether a law is constitutional
+power of the purse :: the president's authority to refuse to spend money | the Treasury's authority to print currency
+Baker v. Carr :: the decision that federal courts may not hear disputes over how legislative districts are drawn, since they are political | the decision that states may set limits on the number of terms their members of Congress serve
+Shaw v. Reno :: the decision that legislative districts must be roughly equal in population | the decision that race may never be considered at all when districts are drawn
+veto :: the president's formal rejection of a bill, which Congress cannot override under any circumstances | the president's power to cancel individual spending items in a bill while signing the rest into law
+pocket veto :: the president's rejection of a bill by returning it to Congress with a list of objections | the president's approval of a bill by leaving it unsigned for ten days while Congress is in session
+executive order :: a presidential directive that must be approved by two-thirds of the Senate | a law passed by Congress that the president must carry out
+executive agreement :: a formal treaty that takes effect only after two-thirds of the Senate votes to ratify it | an agreement between the president and congressional leaders on the federal budget
+signing statement :: a president's written explanation of why a bill is being returned to Congress unsigned | a president's order directing agencies how to act, issued without any action by Congress
+bully pulpit :: the president's power to pardon federal offenses | the president's role as commander of the armed forces
+Federalist No. 70 :: the essay arguing for a weak plural executive | the essay arguing for lifetime terms for judges
+War Powers Resolution :: the 1973 law giving the president unlimited authority to use military force without consulting Congress | the 1964 resolution authorizing the president to take all necessary measures in Southeast Asia
+rule making :: the process by which Congress writes the laws that agencies must follow | the process by which courts decide whether a regulation is constitutional
+bureaucratic discretion :: the power of Congress to cut the budgets of agencies it disapproves of | the requirement that agencies follow the exact wording of every law
+iron triangle :: the system by which the three branches of government check one another's powers | the loose network of experts, journalists and officials who debate an issue
+merit system :: hiring government workers as a reward for supporting the winning party | electing the heads of executive agencies by popular vote
+judicial review :: the power of Congress to change the number of justices on the Court | the power of higher courts to rehear the facts of any trial
+Marbury v. Madison :: the 1819 decision that upheld the national bank | the 1803 decision that upheld state nullification
+Federalist No. 78 :: the essay arguing that the executive must be a single person so that government can act with energy and be held accountable | the essay arguing that judges should be elected for short terms so that they remain answerable to the voters
+stare decisis :: the practice of overturning rulings when the Court's membership changes | the power to refuse to hear a case
+precedent :: a law passed by Congress that overrides a court's ruling | a written argument submitted by someone not party to a case
+judicial activism :: the view that judges should interpret the Constitution only by its meaning when it was written | the view that judges should be chosen by election rather than by appointment
+judicial restraint :: the view that courts should strike down any law that judges consider unwise or outdated | the view that courts may not review acts of the president
+original jurisdiction :: the authority to review a lower court's ruling | the authority to interpret the Constitution's original meaning
+appellate jurisdiction :: the authority of a court to hold the first trial in a case | the authority of a court to advise Congress on bills
+writ of certiorari :: an order requiring that a prisoner be brought before a judge | a brief filed by an outside group in support of one side
+life tenure :: the provision that judges serve one long fixed term | the provision that judges may be removed by the president
+majority opinion :: a statement by a judge who agrees with the outcome but for different reasons | a statement by judges who disagree with the outcome
+establishment clause :: the First Amendment clause that requires government to support all religions equally with public funds | the clause that bars any religious test for holding federal office
+free exercise clause :: the First Amendment clause that protects the right to gather peacefully | the clause that lets religious groups ignore any law that conflicts with their beliefs
+Engel v. Vitale :: the decision that public schools may open the day with a prayer as long as it names no religion | the decision that public schools may not teach about religion in any class
+Wisconsin v. Yoder :: the decision that states may require all children to attend school until sixteen regardless of religious objections | the decision that public funds may not be used to pay for the transport of students to religious schools
+symbolic speech :: spoken words that directly urge others to break the law at once | written statements that damage a person's reputation
+Tinker v. Des Moines :: the decision that school officials may censor student newspapers that are produced as part of a class | the decision that students have no free speech rights at school because officials act in place of parents
+prior restraint :: punishment of a publisher after a false story appears | a rule limiting the time and place of protests
+New York Times Co. v. United States :: the decision that public officials must prove actual malice to win a libel suit | the decision that the government may stop publication of any classified document
+Schenck v. United States :: the decision that burning a draft card is protected symbolic speech | the decision that speech is protected unless it incites imminent lawless action
+selective incorporation :: the process by which Congress has extended the protections of the Bill of Rights to the states by passing civil rights laws | the doctrine that the entire Bill of Rights applied to the states from the moment the Fourteenth Amendment was ratified
+exclusionary rule :: the rule that suspects must be told of their rights | the rule that a person may not be tried twice
+Gideon v. Wainwright :: the decision that police must inform suspects of their rights before questioning them in custody | the decision that illegally seized evidence may not be used in state criminal trials
+McDonald v. Chicago :: the decision that the Second Amendment protects an individual right in federal enclaves | the decision that states may ban handguns because the Second Amendment limits only Congress
+equal protection clause :: the Fifth Amendment clause that requires the federal government to pay for property it takes | the Fourteenth Amendment clause that makes everyone born in the United States a citizen
+due process clause :: the clause that guarantees a speedy and public trial by jury in criminal cases | the clause that bars government from punishing an act that was legal when committed
+Brown v. Board of Education :: the decision that upheld separate facilities so long as they were equal | the decision that ordered busing to integrate schools
+Civil Rights Act of 1964 :: the law that banned discrimination in the sale and rental of housing | the amendment that abolished poll taxes in federal elections
+Voting Rights Act of 1965 :: the law that banned discrimination in hotels, restaurants and hiring and cut federal funds to programs that discriminated | the constitutional amendment that barred the states from denying the right to vote on account of race or color
+Title IX :: the section of the 1964 law that bans job discrimination on the basis of race and sex | the 1990 law that bans discrimination against people with disabilities
+Letter from Birmingham Jail :: the speech in which Martin Luther King Jr. described his dream of racial equality at the Lincoln Memorial | the document in which civil rights leaders urged patience and asked protesters to wait for the courts
+civil disobedience :: the use of violence to resist a government considered illegitimate | the refusal to vote in protest at the candidates on offer
+affirmative action :: policies that forbid any consideration of race or sex in hiring | laws that punish employers who discriminate
+de jure segregation :: separation that arises from private choices | separation that courts have ordered ended
+de facto segregation :: separation of groups that is written into law and enforced by the government | separation of groups that ended when the courts struck down segregation laws
+Nineteenth Amendment :: the amendment that provided for the direct election of senators | the amendment that guaranteed equal pay for women
+political socialization :: the process by which parties choose their candidates | the movement of voters from one party to another
+liberal ideology :: the belief that government should leave the economy alone but enforce traditional values in personal life | the belief that government should own the major industries and plan the economy in place of private markets
+conservative ideology :: the belief that government should expand social programs and regulate business more closely | the belief that government should stay out of the economy and out of all questions of personal morality
+libertarian ideology :: the belief that government should regulate the economy closely but leave personal choices free | the belief that government should guide both the economy and personal conduct
+Keynesian economics :: the view that government should balance its budget every year, even in a recession | the view that controlling the money supply is the key to a stable economy
+supply-side economics :: the view that government spending is the best cure for unemployment | the view that higher taxes on the wealthy speed economic growth
+fiscal policy :: the government's rules on what businesses may produce and sell | the government's agreements on tariffs with other countries
+monetary policy :: the regulation of banks' lending practices by state governments | the setting of the minimum wage and price controls by federal agencies
+random sample :: a sample made up of the people who choose to respond to a survey | a sample chosen to include only likely voters
+sampling error :: the mistake made when a poll's questions are worded in a way that pushes respondents toward an answer | the difference between what people tell pollsters they will do and what they actually do on election day
+tracking poll :: a poll taken once, just after an election | a poll designed to spread negative claims
+exit poll :: a survey of voters taken a week before an election | a survey of people who chose not to vote
+rational-choice voting :: voting for the same party in every election out of habit | voting on the basis of a candidate's personality
+retrospective voting :: voting on the basis of one's parents' party loyalty | voting on the basis of advice from interest groups
+prospective voting :: voting on the basis of which candidate leads in the polls | voting on the basis of one's long-standing party identification
+party-line voting :: voting for candidates of different parties on one ballot | voting only in presidential elections
+political efficacy :: a citizen's knowledge of how government works | a citizen's loyalty to one political party
+voter turnout :: the share of citizens registered to vote | the number of votes the winner receives
+Fifteenth Amendment :: the amendment that gave women the right to vote | the amendment that abolished slavery
+Twenty-Sixth Amendment :: the amendment that banned poll taxes | the amendment that limited presidents to two terms
+Twenty-Fourth Amendment :: the amendment that lowered the voting age | the amendment that gave electoral votes to the District of Columbia
+linkage institution :: an agency that carries out federal law | a court that settles disputes between states
+voter registration :: the requirement that citizens show identification at the polls | the requirement that citizens vote or pay a fine
+political party :: an organization that seeks to influence policy without running candidates | a committee that raises money for candidates
+closed primary :: a primary election in which any voter may take part | a general election between two parties' nominees
+open primary :: a primary election in which only voters registered with a party may take part in that party's contest | a single primary in which all candidates appear on one ballot and the top two advance, whatever their party
+caucus :: a statewide election held by secret ballot | a convention at which a party adopts its platform
+Electoral College :: the body that counts the national popular vote | the group of party leaders who pick nominees
+winner-take-all :: the rule by which a state's electoral votes are divided in proportion to each candidate's share of the vote | the rule by which the candidate with the most votes nationwide wins the presidency
+incumbency advantage :: the edge that challengers gain from voter anger | the boost a party gets from a popular president
+political action committee :: a government agency that enforces the laws on campaign finance | a party committee that writes the platform at the national convention
+super PAC :: a committee formed by a political party to coordinate spending with its candidates in a general election | a federal program that gives public money to presidential candidates who agree to limit their spending
+Citizens United v. FEC :: the decision that limits on contributions to candidates are constitutional | the decision that corporations may give unlimited money directly to candidates
+free-rider problem :: the tendency of groups to form around narrow economic interests | the tendency of members to leave a group once it has won its goals
+lobbying :: attempts to win office by campaigning | contributions made to candidates' campaigns
+horse-race journalism :: news coverage that investigates wrongdoing by officials | news coverage that favors one party's point of view
+""")
+
+WRONG["bio"] = concepts("""
+hydrogen bond :: a strong bond formed when two atoms share a pair of electrons equally within the same molecule | an attraction between a positive ion and a negative ion formed when one atom transfers electrons to another
+cohesion :: the attraction of water molecules to other surfaces | the tendency of water to dissolve polar substances
+high specific heat :: the large amount of heat that water must absorb in order to change from a liquid into a gas | the tendency of water to become less dense as it freezes, so that ice floats on liquid water
+dehydration synthesis :: a reaction that splits a molecule in two by adding a molecule of water | a reaction that joins two molecules by adding a molecule of oxygen
+hydrolysis :: a reaction that joins two molecules and releases water | a reaction that removes hydrogen atoms from a molecule
+carbohydrate :: a molecule built from amino acids, used to speed reactions | a molecule built from nucleotides, used to store information
+lipid :: a polar molecule built from chains of sugars, such as starch | a molecule built from amino acids that repels water
+protein :: a polymer of nucleotides whose sequence stores hereditary information | a polymer of sugars whose branching determines its function
+nucleic acid :: a polymer of amino acids that speeds up chemical reactions in cells | a polymer of fatty acids that forms the membranes around cells
+denaturation :: the breaking of a protein's peptide bonds, releasing its amino acids one at a time | the folding of a newly made protein into its working shape with the help of other proteins
+primary structure :: the coils and folds held by hydrogen bonds | the overall three-dimensional shape of a protein
+tertiary structure :: the combination of two or more polypeptide chains into one working protein | the local coils and pleats of a polypeptide, held by hydrogen bonds along its backbone
+ribosome :: the structure that copies DNA before a cell divides | the structure that breaks down worn-out proteins
+rough endoplasmic reticulum :: a membrane network without ribosomes that makes lipids and detoxifies drugs and poisons | a membrane network inside chloroplasts where the light reactions of photosynthesis take place
+Golgi apparatus :: the organelle that assembles amino acids into polypeptides | the organelle that digests worn-out cell parts with enzymes
+lysosome :: a membrane-bound sac that stores water | a membrane-bound sac that makes lipids
+mitochondrion :: the organelle where light energy is converted into chemical energy | the organelle where glucose is first split into two molecules of pyruvate
+chloroplast :: the organelle where cellular respiration occurs | the organelle where plant cells store starch only
+central vacuole :: a large sac in animal cells that pumps out excess water to keep the cell from bursting | a large sac in plant cells that captures light energy and stores it as sugar
+cell wall :: a flexible layer of lipids and proteins that surrounds every cell | a rigid layer inside the plasma membrane of animal cells
+endosymbiosis :: the theory that the nucleus and endoplasmic reticulum formed when the plasma membrane of an ancestral cell folded inward | the theory that all eukaryotic organelles arose when several bacteria fused into a single large cell at the same time
+surface area-to-volume ratio :: the relationship that lets cells grow without limit, because membrane area increases faster than volume as a cell enlarges | the relationship between the number of organelles in a cell and the amount of energy that the cell is able to produce
+cytoskeleton :: a network of membranes that makes proteins and lipids and carries them through the cell | a rigid layer of cellulose that surrounds a plant cell and gives it a fixed shape
+nucleus :: the region of a prokaryotic cell where its DNA is found | the organelle that makes most of a cell's ATP
+phospholipid bilayer :: the double layer of lipids, with hydrophobic heads outward and hydrophilic tails inward, that forms a membrane | the single layer of proteins, joined by carbohydrate chains, that forms the rigid outer boundary of a cell
+selective permeability :: the property of a membrane that lets every substance cross at the same rate | the property of a membrane that blocks all substances unless energy is used
+simple diffusion :: the movement of molecules from lower to higher concentration directly across a membrane, using energy | the movement of molecules from higher to lower concentration through a pump that uses ATP
+facilitated diffusion :: the movement of molecules against their concentration gradient through a membrane protein, using ATP | the movement of molecules down their concentration gradient directly through the lipid bilayer, with no protein
+osmosis :: the diffusion of solutes across a selectively permeable membrane | the active pumping of water across a membrane using ATP
+active transport :: the movement of a substance down its concentration gradient, without energy | the movement of water toward a region of higher solute concentration
+endocytosis :: the process by which a cell takes in small ions one at a time through channel proteins | the process by which a cell divides its cytoplasm by pinching its membrane inward
+exocytosis :: the process by which a cell engulfs a large particle by wrapping its membrane around it | the process by which a cell pumps ions out through a carrier protein using energy from ATP
+aquaporin :: a carrier protein that pumps water against its gradient using ATP | a channel protein that allows sodium ions to cross a membrane
+sodium-potassium pump :: a protein that uses ATP to move sodium ions into a cell and potassium ions out | a channel that lets sodium and potassium ions diffuse freely without energy
+activation energy :: the energy released when a reaction ends | the energy stored in the bonds of the products
+active site :: the region of an enzyme where an inhibitor binds to change its shape | the region of a substrate that is altered
+substrate :: the substance an enzyme produces | a molecule that blocks an enzyme
+induced fit :: the exact, rigid match between an enzyme and its substrate, with no change in shape as they bind | the permanent change in an enzyme's shape after a reaction, which prevents it from being used again
+competitive inhibitor :: a molecule that speeds a reaction by binding to an enzyme's active site along with the substrate | a molecule that slows a reaction by breaking down the substrate before the enzyme can reach it
+noncompetitive inhibitor :: a molecule that slows a reaction by binding to the substrate and changing the shape of the substrate | a molecule that speeds a reaction by binding to an enzyme away from the active site and improving its fit
+allosteric regulation :: the control of an enzyme by changing the amount of substrate available to it | the control of an enzyme by a molecule that binds permanently in its active site
+feedback inhibition :: the speeding of a pathway by its own end product | the blocking of an enzyme by a competing substrate
+cofactor :: a protein that carries a substrate to an enzyme and releases it once the reaction is complete | a molecule that binds an enzyme's active site and permanently prevents it from working
+optimum pH :: the pH at which an enzyme denatures | the pH of pure water at 25 °C
+light reactions :: the stage of photosynthesis in which light energy is used directly to join carbon dioxide molecules into glucose | the stage of cellular respiration in which light is released as electrons pass down a transport chain
+Calvin cycle :: the stage of photosynthesis in which water is split and oxygen is released using light | the stage of cellular respiration in which acetyl groups are oxidized to carbon dioxide
+glycolysis :: the splitting of glucose into carbon dioxide and water in the mitochondrion | the joining of two pyruvate molecules to form glucose in the cytoplasm
+Krebs cycle :: the cycle in the chloroplast stroma that uses carbon dioxide to build sugar, consuming ATP and NADPH | the pathway in the cytoplasm that splits glucose into two molecules of pyruvate without using oxygen
+electron transport chain :: a series of enzymes in the cytoplasm that split glucose and pass its carbon atoms along | a series of membrane proteins that pump electrons across the membrane and pass protons along
+chemiosmosis :: the production of ATP by direct transfer of a phosphate from a substrate | the movement of water across a membrane toward higher solute concentration
+fermentation :: a pathway that makes large amounts of ATP by using oxygen as an acceptor | a pathway that breaks down fats for energy when glucose is unavailable
+final electron acceptor :: the molecule that donates electrons at the start of an electron transport chain | the enzyme that makes ATP as protons flow through it
+photolysis :: the splitting of glucose by enzymes during glycolysis | the release of light by excited chlorophyll
+carbon fixation :: the release of carbon dioxide from an organic molecule | the conversion of nitrogen gas into ammonia
+ligand :: a membrane protein that binds a signaling molecule | an enzyme that adds phosphate groups to proteins
+reception :: the last stage of cell signaling, in which the cell carries out its response | the stage of cell signaling in which a receptor is broken down and recycled
+signal transduction :: the binding of a signal molecule to a receptor on the cell surface | the final change in the cell's activity that a signal brings about
+second messenger :: a signaling molecule from outside the cell that binds a surface receptor | a large protein that copies a signal into messenger RNA
+phosphorylation cascade :: a series of protein phosphatases, each switching off the next by removing a phosphate | a series of second messengers, each binding directly to DNA to start transcription
+negative feedback :: a response that prevents any signal from reaching a cell's receptors | a response that harms an organism by disrupting its internal balance
+positive feedback :: a response that benefits the organism by restoring normal conditions | a response that keeps a variable constant by switching itself off
+paracrine signaling :: signaling in which a cell responds to molecules it releases itself | signaling that requires direct contact between two cells' membranes
+endocrine signaling :: signaling in which neurotransmitters cross a narrow gap to a neighboring cell | signaling in which molecules pass directly between cells through junctions
+quorum sensing :: communication among bacteria that lets each cell act alone whatever the size of its population | the exchange of DNA between bacteria through a tube joining two cells
+apoptosis :: uncontrolled cell death caused by injury | uncontrolled cell division without signals
+""")
+
+WRONG["bio"].update(concepts("""
+interphase :: the part of the cell cycle in which chromosomes are pulled apart | the resting state in which a cell neither grows nor copies DNA
+S phase :: the stage of interphase in which the cell grows before DNA copying | the stage of mitosis in which sister chromatids separate
+prophase :: the stage of mitosis in which chromosomes decondense and nuclear envelopes re-form | the stage of interphase in which each chromosome is copied to form two chromatids
+metaphase :: the stage of mitosis in which chromosomes first condense and become visible | the stage of mitosis in which chromatids arrive at opposite poles
+anaphase :: the stage of mitosis in which homologous chromosomes pair up and exchange segments | the stage of mitosis in which two new nuclei form around the separated chromosomes
+cytokinesis :: the division of the nucleus that produces two identical nuclei | the copying of the cytoplasm's organelles before mitosis
+cell cycle checkpoint :: a stage at which the cycle speeds up regardless of DNA damage | a point at which chromosomes attach to the spindle
+cyclin :: an enzyme that is present at a constant level and copies DNA during S phase | a protein fiber that pulls chromatids toward the poles of the cell
+tumor suppressor gene :: a gene whose product speeds cell division when growth signals arrive | a gene that causes cancer only when two extra copies are inherited
+proto-oncogene :: a mutated gene that has already lost the ability to affect cell division in any way | a viral gene that protects infected cells from dividing too quickly
+crossing over :: the separation of sister chromatids to opposite poles during anaphase II of meiosis | the pairing of nonhomologous chromosomes during prophase of mitosis
+independent assortment :: the random fusion of any sperm with any egg at fertilization, so that each offspring receives a unique set of chromosomes | the fixed orientation of homologous pairs in meiosis, so that all maternal chromosomes always enter the same gamete together
+law of segregation :: Mendel's principle that a dominant allele always masks a recessive one in the heterozygote | Mendel's principle that the alleles of one gene blend to give offspring an intermediate trait
+nondisjunction :: the breaking of a chromosome and loss of a segment | the exchange of segments between two chromosomes
+incomplete dominance :: a pattern in which the heterozygote shows the phenotype of the dominant homozygote | a pattern in which a single gene affects several unrelated traits at the same time
+codominance :: a pattern in which neither allele is expressed in the heterozygote | a pattern in which one gene masks the expression of a different gene
+sex-linked trait :: a trait that appears in the body of only one sex | a trait controlled by genes in mitochondria
+polygenic inheritance :: a pattern in which one gene has more than two alleles in the population, as with human blood groups | a pattern in which a single gene influences many different traits, producing a set of related symptoms
+linked genes :: genes located on different chromosomes, which assort independently in meiosis | genes located on the X chromosome, which are expressed more often in males
+test cross :: a cross between two individuals that are both heterozygous for a gene, which produces offspring in a 3 to 1 ratio of phenotypes | a cross between an individual of unknown genotype and a homozygous dominant individual, to reveal whether the first carries a recessive allele
+semiconservative replication :: the copying of DNA so that one molecule keeps both old strands and the other is new | the copying of DNA so that every strand is a patchwork of old and new segments
+DNA polymerase :: the enzyme that joins RNA nucleotides using a DNA template | the enzyme that seals gaps between DNA fragments
+helicase :: the enzyme that lays down a short RNA primer to start a new strand | the enzyme that relieves twisting ahead of the fork by cutting DNA
+transcription :: the synthesis of DNA from a DNA template | the synthesis of protein from mRNA
+translation :: the synthesis of mRNA in the nucleus using the sequence of DNA | the copying of a polypeptide's sequence back into RNA
+RNA splicing :: the removal of exons from a pre-mRNA and the joining of introns | the addition of a cap and a poly-A tail to a pre-mRNA
+codon :: a sequence of three tRNA nucleotides that pairs with a matching sequence in mRNA | a sequence of DNA where RNA polymerase binds to begin transcription
+point mutation :: the loss of a whole chromosome | a change in the number of chromosome sets
+frameshift mutation :: a substitution of one nucleotide for another that changes a single amino acid in the protein | an insertion or deletion of exactly three nucleotides, which adds or removes one amino acid
+silent mutation :: a change in DNA that creates an early stop codon | a change in DNA that replaces one amino acid with another
+operon :: a single eukaryotic gene with its own promoter and several enhancers | a segment of DNA that can move from one place in a genome to another
+repressor :: a protein that binds DNA and increases transcription | an RNA that blocks a ribosome
+transcription factor :: an enzyme that joins RNA nucleotides into a strand along a DNA template | a protein that binds mRNA and controls how quickly it is translated
+epigenetic change :: a change in the DNA sequence that is passed to daughter cells | a change in gene expression that lasts only while a signal is present
+cell differentiation :: the process by which cells become specialized by losing the genes they do not need | the process by which a specialized cell divides to make identical copies of itself
+polymerase chain reaction :: a technique that separates DNA fragments by size | a technique that determines the order of bases in DNA
+gel electrophoresis :: a technique that copies a DNA segment many times with repeated heating | a technique that cuts DNA at specific sequences with enzymes
+restriction enzyme :: an enzyme that joins DNA fragments | an enzyme that copies RNA into DNA
+bacterial transformation :: the transfer of DNA by a virus | the transfer of DNA through a pilus
+microRNA :: a small RNA molecule that carries an amino acid to the ribosome and pairs with a codon | a small RNA molecule that forms part of the ribosome and catalyzes peptide bond formation
+natural selection :: the process in which individuals acquire useful traits during their lives and pass them to their offspring | the process in which humans choose which individuals breed in order to produce desired traits
+genetic drift :: a change in allele frequencies caused by differences in survival and reproduction | a change in allele frequencies caused by migrants arriving from other populations
+bottleneck effect :: the gain of genetic variation when two populations merge | the loss of genetic variation caused by selection against rare alleles
+founder effect :: the change in allele frequencies when new mutations arise in a large population | the return of allele frequencies to their original values after migration
+gene flow :: the random loss of alleles by chance | the origin of new alleles by mutation
+directional selection :: selection that acts equally on all forms of a trait | selection by humans for a desired trait
+stabilizing selection :: selection that favors rare phenotypes | selection that increases variation
+disruptive selection :: selection that favors the heterozygote over both homozygotes | selection that acts only on traits used in attracting mates
+allopatric speciation :: the formation of new species when two existing species interbreed and their hybrids replace them | the merging of two species into one after a geographic barrier between them is removed
+sympatric speciation :: the formation of new species on separate islands | the extinction of a species that shares its range
+homologous structures :: features in different species that perform the same function but evolved independently | features that have lost their original function and are reduced in size in a species
+convergent evolution :: the evolution of many different species from one ancestor as they adapt to different environments | the evolution of two species in response to each other, as with a flower and its pollinator
+exponential growth :: population growth by a constant number each year, producing a straight line | population growth that rises and falls in regular cycles around a fixed level
+logistic growth :: population growth that speeds up as the population nears its carrying capacity, producing a J-shaped curve | population growth that overshoots its carrying capacity and then crashes to zero, producing a single sharp peak
+carrying capacity :: the fastest rate at which a population can grow | the smallest population that can survive
+density-dependent factor :: a limiting factor whose effect grows weaker as population density rises | a resource that becomes more plentiful as a population grows
+density-independent factor :: a limiting factor that affects only very small populations | a limiting factor caused by competition among members of a species
+mutualism :: an interaction in which both species are harmed | an interaction in which one eats the other
+commensalism :: an interaction in which neither species is affected by the other | an interaction in which two species compete for the same food
+parasitism :: an interaction in which one species kills and eats another, removing the prey from the population at once | an interaction in which two species each lose resources because they use the same limited food supply
+keystone species :: a species that is the most abundant in its community and makes up most of its biomass | a species whose presence shows that an ecosystem has been damaged by pollution
+trophic cascade :: the loss of about ninety percent of the available energy at each step from one level of a food web to the next | the buildup of a toxin to higher concentrations in organisms at each higher level of a food chain
+primary productivity :: the rate at which consumers convert food into new body tissue | the total mass of living organisms in an ecosystem
+invasive species :: a species found naturally in only one small area | a species that is the first to colonize bare rock after a disturbance
+"""))
+
+WRONG["stat"] = concepts("""
+simple random sample :: a sample chosen so that every individual, but not every group, has the same chance of selection | a sample chosen by taking the first individuals who happen to be available on the day
+stratified random sample :: a sample made by dividing the population into similar groups and letting volunteers from each group take part | a sample made by choosing individuals until fixed quotas for each type of person have been filled by the interviewer
+cluster sample :: a sample made by choosing the groups that are nearest and including a few people from each | a sample made by letting whole groups volunteer and then surveying every member of them
+systematic sample :: a sample made by choosing every individual with a random number generator, one at a time | a sample made by taking the first k individuals on a list and then stopping
+convenience sample :: a sample made up of individuals chosen by a random process | a sample made up of every member of the population
+voluntary response sample :: a sample of people chosen at random who then agree to take part | a sample of people who are required by law to respond
+undercoverage :: a flaw in which the sample is too small to give a precise estimate | a flaw in which some individuals are counted more than once
+nonresponse bias :: bias that arises when the same people are surveyed more than once | bias that arises when a sample is chosen from volunteers
+response bias :: bias that arises when a random sample happens, by chance alone, to differ from the population it was drawn from | bias that arises when the researcher chooses a sample that is too small to represent every part of the population
+census :: a study that collects data from a random sample of the population | a study that assigns treatments to every individual
+observational study :: a study that surveys every member of a population | a study that records data only on volunteers
+experiment :: a study in which the researcher records what individuals choose to do without interfering in any way | a study in which the researcher surveys a random sample of a population about its opinions or habits
+confounding :: a situation in which a treatment has no effect on the response at all | a situation in which subjects know which treatment they received
+placebo effect :: a response caused by the active ingredient in a treatment | a difference between groups that arises from chance alone
+control group :: a group that receives the new treatment being tested so that its effect can be measured directly | a group of volunteers who choose not to take part and whose results are left out of the study
+random assignment :: using chance to decide which members of a population are chosen for a study | letting experimental units choose which treatment to receive
+blocking :: grouping units at random and then giving every unit in a group the same treatment | keeping subjects and evaluators unaware of which treatment each unit received
+double-blind experiment :: an experiment in which the subjects do not know which treatment they received but the people measuring the response do | an experiment in which each subject receives both treatments in a random order and serves as his or her own comparison
+matched pairs design :: a design that assigns every unit to one of two treatments completely at random | a design that divides units into several blocks and compares many treatments within each
+replication :: repeating the measurement on a single experimental unit many times to reduce errors in measurement | using chance to decide which treatment each unit receives so that groups are alike at the start
+""")

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from .ap_core import text
 from .teaching_ap import card
+from .wrong_concepts import WRONG
 
 CARDS = {}      # skill id -> teaching card, filled by topic()
 ROWS = {}       # skill id -> parsed concept rows
@@ -48,8 +49,9 @@ def parse_overlap(text, rows):
     return pairs
 
 
-def families(rows, prefix, tags, overlap=frozenset()):
-    """Per-difficulty families for one concept table.
+def families(rows, prefix, tags, overlap=frozenset(), wrong=None):
+    """Per-difficulty families for one concept table. ``wrong`` maps a term
+    to the wrong definitions written for it (see wrong_concepts).
 
     * easy    recall: name the term, choose its meaning, and recognise it in a
               situation when the other options are unrelated concepts
@@ -76,6 +78,27 @@ def families(rows, prefix, tags, overlap=frozenset()):
                 out.append(r[field])
         return out[:4]
 
+    def definitions(rng, row, mode):
+        """Wrong options for a question answered by a definition. Where wrong
+        definitions were written for the term, two of the three are those and
+        the third is the real definition of a related term. Right definitions
+        run a little longer than wrong ones, so now and then the related term
+        is picked for having a longer definition still, which brings "pick the
+        longest" back to chance. Otherwise all come from other terms."""
+        borrowed = others(rng, row, 1, mode)
+        authored = list((wrong or {}).get(row[0], ()))
+        if not authored:
+            return [(cap(w), "That describes a different concept.") for w in borrowed]
+        close = others(rng, row, 1, "close")
+        fit = []
+        if len(row[1]) > max(len(a) for a in authored) and rng.random() < 0.25:
+            fit = [c for c in close if len(c) > len(row[1])]
+        related = (fit or close or borrowed)[0]
+        out = [(cap(a), "That changes a key part of the definition.") for a in authored]
+        out.append((cap(related), "That defines a different concept."))
+        rng.shuffle(out)
+        return out
+
     def define(rng, d):
         r = rng.choice(rows)
         return text(rng, f"{cap(r[1])}. Which term does this describe?", cap(r[0]),
@@ -84,8 +107,7 @@ def families(rows, prefix, tags, overlap=frozenset()):
 
     def meaning(rng, d):
         r = rng.choice(rows)
-        return text(rng, f"Which statement best defines “{r[0]}”?", cap(r[1]),
-                    [(cap(w), "That describes a different concept.") for w in others(rng, r, 1, "far")],
+        return text(rng, f"Which statement best defines “{r[0]}”?", cap(r[1]), definitions(rng, r, "far"),
                     sub="definitions", tags=tags + ["meaning"], why=f"{cap(r[0])}: {r[1]}.")
 
     def apply(rng, d):
@@ -113,7 +135,7 @@ def families(rows, prefix, tags, overlap=frozenset()):
         r = rng.choice(rows)
         scene, mode = (r[2], "mixed") if d == "medium" else (r[3], "close")
         return text(rng, f"{scene} Which statement describes the idea this situation illustrates?", cap(r[1]),
-                    [(cap(w), "That describes a different concept from the one shown.") for w in others(rng, r, 1, mode)],
+                    definitions(rng, r, mode),
                     sub="applications", tags=tags + ["principle"],
                     why=f"The situation shows {r[0]}: {r[1]}.")
 
@@ -159,5 +181,6 @@ def topic(skill, title, intro, block, *, prefix, tags, extra=(), overlap=""):
          [point(r) for r in rows[4:8]]))
     TITLES[skill] = title
     ROWS[skill] = rows
-    by_tier = families(rows, prefix, [prefix] + list(tags), parse_overlap(overlap, rows))
+    by_tier = families(rows, prefix, [prefix] + list(tags), parse_overlap(overlap, rows),
+                       wrong=WRONG.get(skill.split("_")[0], {}))
     return skill, {d: fns + list(extra) for d, fns in by_tier.items()}
