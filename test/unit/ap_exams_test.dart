@@ -212,6 +212,10 @@ void main() {
 
   test('the AP Lit practice test is five texts, two or more of each kind', () {
     final bundle = realBundle('aplit');
+    final place = {
+      for (var i = 0; i < bundle.questions.length; i++)
+        bundle.questions[i].id: i,
+    };
     for (final seed in [1, 2, 3, 4]) {
       final module = TestAssembler(
         bundle.questions,
@@ -226,9 +230,9 @@ void main() {
         final run = module.sublist(i, i + 11);
         expect(run.map((q) => q.passageSetId).toSet(), hasLength(1));
         expect(run.map((q) => q.stimulus?.title).toSet(), hasLength(1));
-        // a text's questions stay in their written order
-        final ids = [for (final q in run) q.id];
-        expect(ids, [...ids]..sort());
+        // a text's questions stay in the order they have in the course
+        final places = [for (final q in run) place[q.id]!];
+        expect(places, [...places]..sort());
         if (run.first.tags.contains('poetry')) poems++;
       }
       expect(poems, inInclusiveRange(2, 3));
