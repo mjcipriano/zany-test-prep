@@ -38,7 +38,9 @@ way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
   family function, so a lesson serves a passage's questions together, in order, and never
   repeats one. A reading lesson is 9 questions on 3 passages, a writing lesson 8 on 2 drafts;
   `Course` takes per-skill `tiers` and `bank` for this. These topics have no practice bank
-  beyond their lessons. Essays are not included.
+  beyond their lessons. Each passage's questions carry a `passage-set:` tag, so the practice
+  test deals three whole sets of twelve and then nine questions on terms (the same dealing the
+  ACT Reading section uses). Essays are not included.
 - **Wrong answers written for their own question (3.4.0).** History and concept courses used
   to fill wrong options with the right answers to other questions, so a wrong "effect" was
   often the effect of an unrelated event. Now:

@@ -102,14 +102,19 @@ _SUB = {"sit": "rhetorical_situation", "cla": "claims_evidence", "rea": "reasoni
         "evi": "claims_evidence", "org": "reasoning_organization", "rev": "style"}
 
 
-def _question(name, key, stim, prompt, right, wrong, why, est):
+def _question(name, key, stim, prompt, right, wrong, why, est, set_id):
     def fn(rng, d):
         return text(rng, prompt, right, [(w, _NOT[key]) for w in wrong], sub=_SUB[key], why=why, est=est,
-                    tags=["english_language", "reading" if key in READING else "writing"], stim=stim,
-                    qtype="passage_reading")
+                    tags=["english_language", "reading" if key in READING else "writing", SET_TAG + set_id],
+                    stim=stim, qtype="passage_reading")
     fn.__name__ = name
     fn.__doc__ = prompt
     return fn
+
+
+# The practice test deals questions that share this tag as one run, so a
+# passage's twelve questions arrive together, as on the exam.
+SET_TAG = "passage-set:"
 
 
 def _authored(sets, skills, prefix, est):
@@ -118,7 +123,8 @@ def _authored(sets, skills, prefix, est):
     for n, (tier, stim, questions) in enumerate(sets, 1):
         for k, (key, prompt, right, wrong, why) in enumerate(questions, 1):
             out[skills[key]][tier].append(
-                _question(f"lg_{prefix}{n}_{key}{k}", key, stim, prompt, right, wrong, why, est))
+                _question(f"lg_{prefix}{n}_{key}{k}", key, stim, prompt, right, wrong, why, est,
+                          f"lang-{prefix}{n}"))
     return out
 
 

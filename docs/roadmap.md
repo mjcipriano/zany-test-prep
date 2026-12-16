@@ -19,9 +19,10 @@
   question still takes its wrong options from situations written for other terms.
 - **AP English Language is small.** Nine reading passages and six drafts give 396
   questions, all written by hand; the real section has five passages and 45 questions,
-  so a practice test repeats material after a few sittings. A practice test draws
-  single questions, each shown with its passage, where the real exam asks a run of
-  questions on one passage. The three essays are not offered.
+  so a practice test repeats material after a few sittings. A practice test is three
+  sets of twelve questions (any mix of passages and drafts) and nine questions on
+  terms, where the real exam has five shorter sets, two or three of each kind, and no
+  questions on terms alone. The three essays are not offered.
 - **Reading passages are still the thinnest content.** Each SAT/PSAT reading skill has 84
   passages (14 per lesson, 14 more per tier in the bank). The first 32 were rewritten in
   3.3.0; the 37 longer ones of sets 2 and 3 keep their original wording because their

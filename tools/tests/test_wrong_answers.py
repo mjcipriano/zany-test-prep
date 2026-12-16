@@ -177,6 +177,15 @@ class LangTests(unittest.TestCase):
             self.assertIn(len(set(titles)), (2, 3), lesson)
             self.assertEqual(len({(q["stimulus"]["title"], q["prompt"]) for q in questions}), len(questions), lesson)
 
+    def test_the_practice_test_can_deal_each_passage_as_a_set(self):
+        sets = collections.Counter()
+        for q in _bundle("aplang"):
+            tags = [t for t in q["tags"] if t.startswith(lang_gen.SET_TAG)]
+            self.assertEqual(len(tags), 1 if q["question_type"] == "passage_reading" else 0, q["question_id"])
+            sets.update(tags)
+        self.assertEqual(len(sets), 15)
+        self.assertEqual(set(sets.values()), {12})
+
     def test_every_written_question_is_in_the_exam_once(self):
         prompts = collections.Counter((q["stimulus"]["title"], q["prompt"]) for q in _bundle("aplang")
                                       if q["question_type"] == "passage_reading")

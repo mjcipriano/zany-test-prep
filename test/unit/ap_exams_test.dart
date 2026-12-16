@@ -1,9 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zany_test_prep/domain/models/exam.dart';
 import 'package:zany_test_prep/domain/services/scoring.dart';
+import 'package:zany_test_prep/domain/services/timed_test.dart';
 import 'package:zany_test_prep/features/home/skill_path.dart';
 
 import '../helpers/adaptive_fixtures.dart';
@@ -176,6 +178,27 @@ void main() {
     );
     expect([for (final g in groups) g.$2.length], [3, 7, 5, 1]);
     expect(groups.first.$2.map((e) => e.id), ['sat', 'psat', 'act']);
+  });
+
+  test('the AP Lang practice test is three whole passages, then terms', () {
+    final bundle = realBundle('aplang');
+    for (final seed in [1, 2, 3]) {
+      final module = TestAssembler(
+        bundle.questions,
+        bundle.exam.timedTest,
+        Random(seed),
+      ).buildModule(0);
+      expect(module, hasLength(45));
+      final sets = [for (final q in module) q.passageSetId];
+      expect(sets.take(36).toSet(), hasLength(3));
+      expect(sets.skip(36).every((id) => id == null), isTrue);
+      for (var i = 0; i < 36; i += 12) {
+        final run = module.sublist(i, i + 12);
+        expect(run.map((q) => q.passageSetId).toSet(), hasLength(1));
+        expect(run.first.passageSetId, isNotNull);
+        expect(run.map((q) => q.stimulus?.title).toSet(), hasLength(1));
+      }
+    }
   });
 
   test('AP U.S. History mixes source passages into every lesson tier', () {
