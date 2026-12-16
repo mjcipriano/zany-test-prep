@@ -158,6 +158,50 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   `git status`. Any exam whose files change is checked and bumped in that release.
   Regenerating one exam with `--exam` leaves the others stale without saying so.
 
+## 11. Figures
+
+- Where the real exam would show a graph or a diagram, the question shows one. A curve,
+  a circuit or a food web is not replaced by a sentence that describes it.
+- Figures are built with `tools/content_gen/figures.py` (`curve`, `histogram`,
+  `boxplot`, `free_body`, `circuit`, `food_web`, `layers`, `tree` and the rest), not
+  written out as dicts by hand. The builder checks the figure and writes its `alt`
+  description; `docs/content.md` has the schema.
+- The numbers in the figure and the right answer come from the same variables. A value
+  the student has to read lies on a grid line or a tick, and the question asks for no
+  more precision than the figure shows.
+- The `alt` text lets someone who cannot see the figure answer the question: it gives
+  every value and relationship the figure shows, and it starts with the data, not with
+  a phrase shared by all figures of the type (the duplicate check reads its first
+  words). It says what is drawn, not what it means: it never states the answer in a
+  way the figure does not.
+- Nothing in a question depends on colour. Colours change between the light and the
+  dark theme, and some students cannot tell them apart. A prompt names a line by its
+  label ("curve ATC", "the dashed line"), never "the purple line"; every line, bar
+  series and region has a label, a legend entry or a pattern.
+- A figure is read on a phone. Names inside it are short: a symbol on a force arrow, a
+  number or one word in a Venn region, at most four series, category names of one or
+  two words. What a symbol stands for goes in the prompt or the caption. If a builder
+  refuses a label as too long, shorten the label; do not shrink the figure.
+- Text inside a figure is drawn in the app's font. Subscript digits and arrow
+  characters show as empty boxes in the headless previews (a phone supplies them from
+  its own fonts), so a label written with them cannot be checked before release:
+  prefer "R1", "CO2" and an arrow element or a word.
+- A fact shown in a figure (the height of a layer, the order of a model's zones, a
+  trait on a cladogram) is checked against a source like any other fact. The drawing
+  and its data are ours: no figure is copied from an exam or a textbook.
+- A family that draws figures varies the data, not only the caption, and its tiers
+  differ in what is asked of the figure (read a value; compare or combine two
+  readings; reason about a shift, an area or a missing part), as rule 4 requires.
+- A new type of figure, or a figure laid out in a new way, is added to
+  `tools/make_figures_demo.py`, rendered with the Screenshots workflow
+  (`build/previews/figure_<name>.png`) and looked at in the light and the dark theme
+  before release: labels that overlap, text cut off at the edge and symbols that
+  cannot be recognised do not show up in a test that only checks for exceptions.
+- Known gap: the geometry figures of the first exams (`right_triangle`, `rect`,
+  `circle`, `box`, `cylinder`, `scatter`) carry no `alt` text; their prompts state the
+  measurements. The validator counts them (`figures_without_alt`) and requires `alt`
+  on every graph and diagram.
+
 ## Checklist before a content change is done
 
 ```bash

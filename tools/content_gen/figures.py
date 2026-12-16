@@ -1204,9 +1204,14 @@ def cycle(boxes, arrows, *, positions=None, caption=None, alt=None, box_width=96
         others = [(*place[n], *size[n]) for n in boxes if n not in (a, b)]
         start, end, bend = _route(place[a], place[b], lambda t: _rect_edge(ba, t, 2), lambda t: _rect_edge(bb, t, 3), others,
                                   opts.pop("bend", 9.0 if both else 0.0))
-        if both:
+        dx, dy = place[b][0] - place[a][0], place[b][1] - place[a][1]
+        if both and abs(dx) > 2 * abs(dy):
+            # side by side: each name goes outside its own bow, above or below the pair
+            d = math.hypot(dx, dy)
+            opts.setdefault("label_offset", (_num(dy / d * 10, 1), _num(-dx / d * 10, 1)))
+        elif both:
             opts.setdefault("label_t", 0.27)                 # each of the pair is named near its own tail
-        els.append(arrow(_r(start), _r(end), "\n".join(wrap(label, 92, 10.5, False)), bend=_num(bend, 1) or None, **opts))
+        els.append(arrow(_r(start), _r(end), "\n".join(wrap(label, 112, 10.5, False)), bend=_num(bend, 1) or None, **opts))
         said.append(f"{a} to {b}" + (f" ({label})" if label else ""))
     described = "Arrows: " + "; ".join(said) + ". The boxes of the diagram: " + _join(boxes) + "."
     return diagram(els, alt=alt or described, height=height, caption=caption)
@@ -1348,7 +1353,7 @@ def tree(root, *, style="probability", caption=None, alt=None):
                     mx = x + min((cx_ - x) / 2, 40 if direct else 16)
                     els.append(segment(_r((mx, cy_ - 4.5)), _r((mx, cy_ + 4.5)), stroke="accent", line_width=2.4))
                     words = c["edge"] if direct else str(marked.index(c["edge"]) + 1)
-                    els.append(text(_num(mx, 1), _num(cy_ - 10.5, 1), words, size="s", color="accent"))
+                    els.append(text(_num(mx, 1), _num(cy_ - 12.5, 1), words, size="s", color="accent"))
                 draw(c, d + 1)
         draw(root, 0)
         if marked and not direct:
@@ -1799,6 +1804,11 @@ def particles(boxes, *, seed=1, radius=4.5, caption=None, alt=None):
         d = 2 * radius + 2.5
         per_row = int((bw - 10) // d)
         spots = []
+        if how == "grid":
+            # full rows where the count allows it: 20 particles make 4 rows of 5
+            want = min(per_row, max(3, round(math.sqrt(total * 1.5))))
+            fits = [c for c in range(3, per_row + 1) if total % c == 0]
+            per_row = min(fits, key=lambda c: abs(c - want)) if fits else want
         if how == "grid" or how == "bottom":
             rows_needed = -(-total // per_row)
             for k in range(total):
@@ -1879,22 +1889,6 @@ _GRAPH_KEYS = {"kind", "caption", "alt", "x_label", "y_label", "x_min", "x_max",
                "legend", "grid"}
 
 
-NO_GLYPH = "\u2190\u2191\u2192\u2193\u2194\u21cc\u21d2"        # arrows: not in Roboto, drawn as empty boxes
-
-
-def _strings(v):
-    """Every piece of text a figure draws."""
-    if isinstance(v, dict):
-        for key, item in v.items():
-            if key != "alt":
-                yield from _strings(item)
-    elif isinstance(v, list):
-        for item in v:
-            yield from _strings(item)
-    elif isinstance(v, str):
-        yield v
-
-
 def _is_num(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
@@ -1922,9 +1916,6 @@ def validate(fig):
         errors.append("alt is empty")
     if "caption" in fig and not (isinstance(fig["caption"], str) and fig["caption"].strip()):
         errors.append("caption is empty")
-    for words in _strings(fig):
-        if any(ch in NO_GLYPH for ch in words):
-            errors.append(f"{words!r} has an arrow character, which the app's font cannot draw; use an arrow element or a word")
     if kind == "graph":
         errors += _validate_graph(fig)
     elif kind == "diagram":

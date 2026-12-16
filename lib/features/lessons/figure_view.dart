@@ -28,6 +28,7 @@ class FigureView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final caption = figure['caption'] as String?;
+    final alt = figure['alt'] as String?;
     final scheme = Theme.of(context).colorScheme;
     final kind = figure['kind'];
     return AppCard(
@@ -43,8 +44,12 @@ class FigureView extends StatelessWidget {
               ),
             ),
           Center(
+            // A described figure is one item for a screen reader, apart
+            // from its caption: an image whose label is the description.
             child: Semantics(
-              label: figure['alt'] as String?,
+              container: alt != null,
+              image: alt != null,
+              label: alt,
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   final room = constraints.maxWidth.isFinite

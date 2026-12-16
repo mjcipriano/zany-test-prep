@@ -14,10 +14,13 @@ import 'package:zany_test_prep/domain/models/question.dart';
 import 'package:zany_test_prep/features/lessons/figure_view.dart';
 import 'package:zany_test_prep/features/lessons/question_view.dart';
 
+import '../test/fixtures/figures_demo.dart';
+
 /// On-device smoke test for the screens added with the graph, table, program
 /// and two-answer questions. It runs on an Android emulator (the "Device smoke
 /// test" workflow) with the real engine, the real asset bundle and the device's
-/// own fonts, which the headless widget tests do not have.
+/// own fonts, which the headless widget tests do not have. It also draws one
+/// figure of every type (graphs and diagrams) in both themes.
 ///
 /// Run with: flutter test integration_test/new_screens_test.dart
 void main() {
@@ -104,6 +107,42 @@ void main() {
         in csp.questions.where((q) => q.tags.contains('select-two')).take(3)) {
       await show(tester, q);
       expect(find.textContaining(' and '), findsWidgets);
+    }
+  });
+
+  testWidgets('graphs and diagrams of every type draw on a device', (
+    tester,
+  ) async {
+    // one of each: curves, shaded regions, bars, box plots, circuits, food
+    // webs, trees, pedigrees... (tools/make_figures_demo.py builds them)
+    final figures = (jsonDecode(figuresDemoJson) as Map)
+        .cast<String, dynamic>();
+    expect(figures.length, greaterThan(30));
+    for (final dark in [false, true]) {
+      for (final entry in figures.entries) {
+        final figure = (entry.value as Map).cast<String, dynamic>();
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: dark ? AppTheme.dark() : AppTheme.light(),
+            home: Scaffold(
+              body: SafeArea(
+                child: ListView(
+                  padding: kPagePadding,
+                  children: [FigureView(figure: figure)],
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(tester.takeException(), isNull, reason: entry.key);
+        expect(find.byType(FigureView), findsOneWidget);
+        expect(
+          find.bySemanticsLabel(figure['alt'] as String),
+          findsOneWidget,
+          reason: entry.key,
+        );
+      }
     }
   });
 }

@@ -127,7 +127,7 @@ def demo():
         [("N", 120, 1.7), ("mg", 270, 2), ("f", 30, 1)], surface=30, caption="A block at rest on a ramp")
 
     figs["circuit"] = F.circuit(
-        [("resistor", "R₁ = 4 Ω"), F.parallel(("resistor", "R₂ = 6 Ω"), ("resistor", "R₃ = 3 Ω"))],
+        [("resistor", "R1 = 4 Ω"), F.parallel(("resistor", "R2 = 6 Ω"), ("resistor", "R3 = 3 Ω"))],
         source=("battery", "12 V"), bottom=[("switch", "S", {"closed": True}), ("ammeter", "")],
         caption="A circuit with one battery")
 

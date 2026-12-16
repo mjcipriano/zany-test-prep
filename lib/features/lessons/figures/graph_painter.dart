@@ -243,6 +243,7 @@ class GraphPainter extends CustomPainter {
     final grid = f['grid'] != false;
     final dash = Paint()
       ..color = k.ink.withValues(alpha: 0.7)
+      ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2;
 
     final lines = <_Line>[];
@@ -804,8 +805,33 @@ class _Line {
 
   String get name => figStr(m['label']) ?? '';
 
+  bool get _arrowAtStart => const ['start', 'both'].contains(m['arrows']);
+  bool get _arrowAtEnd => const ['end', 'both'].contains(m['arrows']);
+
+  /// [seg] without its last [by] pixels, so that the line stops inside its
+  /// arrowhead and not beyond the tip.
+  static List<Offset> _shorten(List<Offset> seg, double by) {
+    final out = [...seg];
+    if (out.length < 2) return out;
+    var left = by;
+    while (out.length > 2 &&
+        (out.last - out[out.length - 2]).distance <= left) {
+      left -= (out.last - out[out.length - 2]).distance;
+      out.removeLast();
+    }
+    final a = out[out.length - 2], b = out.last;
+    final d = (b - a).distance;
+    if (d > left) out[out.length - 1] = b - (b - a) / d * left;
+    return out;
+  }
+
   void draw(Canvas c) {
-    for (final seg in dense) {
+    for (var i = 0; i < dense.length; i++) {
+      var seg = dense[i];
+      if (_arrowAtEnd && i == dense.length - 1) seg = _shorten(seg, 5);
+      if (_arrowAtStart && i == 0) {
+        seg = _shorten(seg.reversed.toList(), 5).reversed.toList();
+      }
       final path = Path()..moveTo(seg.first.dx, seg.first.dy);
       for (final p in seg.skip(1)) {
         path.lineTo(p.dx, p.dy);
@@ -851,7 +877,6 @@ class _Line {
         }
       }
     }
-    final arrows = figStr(m['arrows']);
     Offset back(List<Offset> seg, bool atEnd) {
       // a point a few pixels back along the line, to aim the arrowhead
       final pts = atEnd ? seg.reversed.toList() : seg;
@@ -861,11 +886,11 @@ class _Line {
       return pts.last;
     }
 
-    if (arrows == 'end' || arrows == 'both') {
+    if (_arrowAtEnd) {
       final seg = dense.last;
       g.k.arrowHead(c, seg.last, seg.last - back(seg, true), color);
     }
-    if (arrows == 'start' || arrows == 'both') {
+    if (_arrowAtStart) {
       final seg = dense.first;
       g.k.arrowHead(c, seg.first, seg.first - back(seg, false), color);
     }
@@ -913,18 +938,19 @@ class _Line {
     final atStart = at == 'start';
     final end = atStart ? dense.first.first : dense.last.last;
     final plot = g._plot;
-    final arrow = figStr(m['arrows']);
-    final headed = arrow == 'both' || arrow == (atStart ? 'start' : 'end')
-        ? 3.0
-        : 0.0;
+    final headed = (atStart ? _arrowAtStart : _arrowAtEnd) ? 3.0 : 0.0;
     // a line that ends on the bottom axis, short of the right edge, has its
     // name lifted clear of the tick numbers
     final onFloor = end.dy >= plot.bottom - 1 && end.dx < plot.right - 1;
     final out = atStart ? -1.0 : 1.0;
     final side = atStart ? 1 : -1;
+    final inCorner = !onFloor && end.dy >= plot.bottom - 1;
     final rect = g._labels.place(tp.size, end, [
       _Cand(
-        Offset(out * ((onFloor ? 7 : 5) + headed), onFloor ? -10 : 0),
+        Offset(
+          out * ((onFloor ? 7 : 5) + headed),
+          onFloor ? -10 : (inCorner ? -9 : 0),
+        ),
         side,
       ),
       _Cand(Offset(out * (5 + headed), -11), side),

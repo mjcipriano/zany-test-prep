@@ -148,7 +148,7 @@ is typically `"Correct."`). Every choice must have a non-empty rationale.
 
 ```jsonc
 {
-  "type": "passage" | "table" | "paired_passages",
+  "type": "passage" | "table" | "paired_passages" | "figure" | "code",
   "title": "optional title",
   "text": "passage text",          // primary passage / table intro
   "text_b": "second passage",      // only for paired_passages
@@ -156,7 +156,8 @@ is typically `"Correct."`). Every choice must have a non-empty rationale.
     "caption": "optional",
     "headers": ["Year", "Sales"],
     "rows": [["2019", "120"], ["2020", "98"]]
-  }
+  },
+  "figure": { "kind": "graph", "alt": "..." }   // only for figure stimuli; see Figures below
 }
 ```
 
@@ -222,6 +223,98 @@ exact decimals compare cleanly.
   "tags": ["algebra", "linear", "grid-in"]
 }
 ```
+
+## Figures
+
+A question shows a figure with `"stimulus": {"type": "figure", "figure": {...}}`. The
+figure is a declarative spec, `{"kind": ..., ...}`, drawn by
+`lib/features/lessons/figure_view.dart`. Build figures with
+`tools/content_gen/figures.py` (one function for each type of figure, each writing the
+`alt` description from the same data) and wrap the result with `figures.stimulus(fig)`.
+`tools/validate_content.py` runs `figures.validate` on every figure in the bank: an
+unknown kind, a graph or diagram without `alt`, a point outside the axes or the canvas,
+and a malformed part are errors. `tools/make_figures_demo.py` builds one of everything
+into `test/fixtures/figures_demo.json`, which the Flutter tests and the screenshot
+previews (`test/screenshots/figures_preview_test.dart`) draw.
+
+Every figure may carry `caption` (bold text above it) and `alt` (the screen-reader
+description, required for `graph` and `diagram`).
+
+| `kind` | What it draws |
+| --- | --- |
+| `right_triangle`, `rect`, `circle`, `box`, `cylinder` | A labelled geometry figure: `labels` (`a`, `b`, `c`, `w`, `h`, `l`, `r`, `d`), `angle`, `sector`. |
+| `scatter` | Unnumbered scatterplot: `points` (`[x, y]` pairs), `line` (`m`, `b`), `xlabel`. Kept for released content; new scatterplots use `graph`. |
+| `graph` | Numbered axes with lines, curves, points, shaded regions, a histogram, a bar chart, a dot plot or box plots. |
+| `diagram` | Shapes, arrows, text and standard symbols on a logical canvas. |
+
+### `graph`
+
+Released content uses the first block of keys below, and they keep their meaning.
+
+| Key | Meaning |
+| --- | --- |
+| `x_label`, `y_label` | Axis titles. |
+| `x_min`, `x_max`, `y_min`, `y_max` | Axis ranges (`*_min` defaults to 0). A range may be negative; the axis lines are drawn through zero when zero is inside the range. |
+| `x_ticks`, `y_ticks` | Where the grid lines and tick labels go: numbers, or `{"value": 1.5708, "label": "π/2"}` for a tick with its own text. |
+| `lines[]` | `label`, `points` (`[x, y]` pairs), `dashed`, `label_at` (`"start"`, `"end"`, `"none"` or `[x, y]`). |
+| `points[]` | `x`, `y`, `label`. |
+| `guides[]` | `x`, `y`: dashed drops from a point to both axes. |
+| `hlines[]`, `vlines[]` | `y` (or `x`) and `label`: a dashed reference line. |
+| `lines[].curve` | `true` draws a smooth curve through the points that never swings past them (a monotone cubic). A line given as many sample points needs no flag. |
+| `lines[].segments` | Instead of `points`: a list of point lists, for a line with gaps (1/x, a piecewise function). |
+| `lines[].style` | `"dashed"`, `"dotted"`, `"dashdot"`, `"long"`. |
+| `lines[].arrows` | `"start"`, `"end"` or `"both"`: arrowheads at the ends. |
+| `lines[].markers` | `true`, or `"circle"`, `"square"`, `"triangle"`, `"diamond"`: a marker at each given point. |
+| `lines[].color` | A palette slot (below) instead of the next series colour. |
+| `points[].open` | `true` for an open circle (a value that is not included). |
+| `points[].label_pos` | `"n"`, `"ne"`, `"e"`, `"se"`, `"s"`, `"sw"`, `"w"`, `"nw"`; left out, the label goes where it is clear of lines and other labels. |
+| `regions[]` | A shaded area: `{"kind": "under", "line": "D", "from": 0, "to": 40, "base": 0}`, `{"kind": "between", "lines": ["f", "g"], "from": 0, "to": 6}` or `{"kind": "polygon", "points": [...]}`; each takes `label`, `label_at`, `color`, `hatch`. |
+| `notes[]` | `x`, `y`, `text`: words written on the plot. |
+| `legend` | `true` names the lines in a legend under the graph (each with its own dash pattern) instead of at their ends. |
+| `grid` | `false` hides the grid lines. |
+| `histogram` | `{"edges": [...], "counts": [...]}` on the numeric axes: touching bars. |
+| `bars` | `{"categories": [...], "series": [{"label", "values"}], "show_values"}`: a bar chart on a category axis (no `x_*` keys). Two to four series are drawn side by side, each with its own fill pattern, and get a legend. |
+| `dots` | `{"values": [[value, count], ...]}`: a dot plot above a number line (no `y_*` keys). |
+| `boxes[]` | `label`, `min`, `q1`, `median`, `q3`, `max`, `outliers`: box plots, one under another on a shared axis (no `y_*` keys). |
+
+A figure shows one of `bars`, `dots`, `boxes` or the line-and-point graph (which may
+also carry a `histogram`).
+
+### `diagram`
+
+`{"kind": "diagram", "width": 300, "height": 180, "elements": [...], "alt": "..."}`. The
+canvas is `width` by `height` logical units and is scaled to the card; with `width`
+300, a unit is about one pixel on a phone. Positions and sizes are in units; text sizes
+and line widths are in pixels, so text is the same size on every figure. Elements are
+drawn in order. Angles are in degrees, counter-clockwise from "to the right" (90 is up).
+
+| `type` | Keys |
+| --- | --- |
+| `rect` | `x`, `y`, `w`, `h`, `r` (corner radius), `label` |
+| `circle`, `ellipse` | `cx`, `cy`, `r` (or `rx`, `ry`), `label` |
+| `polygon` | `points`, `label`, `label_at`, `label_width` |
+| `line` | `from`, `to` |
+| `polyline` | `points`, `smooth` |
+| `arrow` | `from`, `to`, `bend` (a curved arrow), `via` (an elbowed arrow), `heads` (`end`, `start`, `both`, `none`), `label`, `label_t`, `label_offset` |
+| `arc` | `cx`, `cy`, `r`, `start`, `sweep`, `label`, `heads` |
+| `wedge` | `cx`, `cy`, `r`, `r_inner`, `start`, `sweep`, `label`, `label_r` |
+| `text` | `x`, `y`, `text`, `anchor` (`start`, `middle`, `end`), `max_width`, `halo` |
+| `band` | `y`, `h`, `x`, `w`, `label`, `note`: a level layer |
+| `dots` | `points`, `r`, `hollow`, `shape` (`square`): particles |
+| `resistor`, `battery`, `capacitor`, `switch`, `bulb`, `ammeter`, `voltmeter` | `from`, `to` (the symbol is drawn half-way, with wire to both ends), `label`, `label_side`, `closed` (switch). A battery's `to` end is its positive terminal. |
+| `force` | `from`, and `to` or `angle` and `length`; `label` is written past the arrowhead |
+| `male`, `female` | `x`, `y`, `size`, `filled` (affected), `half` (carrier), `label`: pedigree symbols |
+
+Shapes and lines also take `fill`, `stroke`, `solid` (a full fill, not a tint), `dashed`,
+`line_width`, and labels take `size` (`xs`, `s`, `m`, `l`), `weight` (`normal`) and
+`color`. Colours are never hex values. They are palette slots, mapped to the light and
+the dark theme by the app: `ink`, `accent`, `amber`, `teal`, `rose`, `muted`, `surface`
+(and `none`). Graph series take the slots in that order.
+
+Text is drawn in the app's font, as question text is. In the headless tests and
+screenshot previews that font has Greek letters, °, −, ½ and Ω but not subscript
+digits or arrow characters, which show there as empty boxes (a phone supplies them
+from its own fonts). A label that has to be checked in a preview avoids them.
 
 ## The six question types
 

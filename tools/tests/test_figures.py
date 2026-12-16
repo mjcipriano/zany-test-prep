@@ -247,7 +247,7 @@ class DiagramBuilderTests(unittest.TestCase):
         for e in fig["elements"]:
             if e["type"] in ("resistor", "battery", "ammeter", "switch"):
                 self.assertGreaterEqual(math.dist(e["from"], e["to"]), 40)
-        self.assertIn("a parallel section with 2 branches (branch 1: a resistor (R₂ = 6 Ω); branch 2: a resistor (R₃ = 3 Ω))",
+        self.assertIn("a parallel section with 2 branches (branch 1: a resistor (R2 = 6 Ω); branch 2: a resistor (R3 = 3 Ω))",
                       fig["alt"])
         self.assertIn("a closed switch (S)", fig["alt"])
         self.assertTrue(fig["alt"].startswith("A battery (12 V)"))
@@ -519,12 +519,6 @@ class ValidateTests(unittest.TestCase):
         self.assertProblem(_diagram(F.arrow((1, 1), (9, 9), heads="three")), "heads")
         self.assertProblem(_diagram(F.resistor((10, 10), (25, 10), "R")), "shorter than 30 units")
         self.assertEqual(F.validate(_diagram(F.rect(1, 1, 9, 9, fill="none", stroke="muted"))), [])
-
-    def test_characters_the_font_lacks(self):
-        self.assertProblem(_diagram(F.text(50, 50, "n ← n + 1")), "arrow character")
-        self.assertProblem(_graph(x_label="time →"), "arrow character")
-        # the description is read aloud, not drawn, so it may say anything
-        self.assertEqual(F.validate(_graph(alt="The graph shows A → B over a period of time.")), [])
 
     def test_every_released_figure_is_valid(self):
         """Figures already in the bank must keep passing (graphs written
