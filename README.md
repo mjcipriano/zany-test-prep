@@ -1,16 +1,18 @@
 # Zany Test Prep
 
-An **offline-first, Duolingo-style prep app for the SAT, the ACT and six AP exams**, built in Flutter. Short
+An **offline-first, Duolingo-style prep app for the SAT, the PSAT, the ACT and nineteen AP exams**, built in Flutter. Short
 5–15 minute challenge lessons, gamified progression (XP, levels, streaks,
 mastery, badges, crowns), full-length timed practice tests, and a spaced review
 system — all working **completely offline after install**. No backend, no login,
 no network.
 
 - **Platform:** Android-first, architected cross-platform (iOS/web/desktop ready).
-- **Exams:** pick the **SAT**, the **PSAT/NMSQT**, the **ACT** or one of thirteen
-  **AP courses** (Precalculus, Calculus AB, Calculus BC, Statistics, Physics 1,
-  Chemistry, Biology, U.S. History, World History, U.S. Government, Psychology,
-  Human Geography, English Language) at onboarding and
+- **Exams:** pick the **SAT**, the **PSAT/NMSQT**, the **PSAT 8/9**, the **ACT** or
+  one of nineteen **AP courses** (Precalculus, Calculus AB, Calculus BC, Statistics,
+  Physics 1, Chemistry, Biology, Environmental Science, Computer Science Principles,
+  U.S. History, World History, European History, U.S. Government, Macroeconomics,
+  Microeconomics, Psychology, Human Geography, English Language, English Literature)
+  at onboarding and
   switch any time by tapping the exam name in the Home title, or in Settings
   (XP, streaks and rewards carry across; each exam
   keeps its own path). AP practice is multiple choice only, laid out by course
@@ -27,6 +29,9 @@ no network.
     15 ACT-length passage sets, 1,500 Science), with 5-choice Math and NO CHANGE-style English.
   - PSAT: 126 lessons, 7,155 questions, with the SAT's question types and test
     layout and a 320–1520 score estimate.
+  - PSAT 8/9: 126 lessons, 7,015 questions of its own, the same layout and a
+    240–1440 estimate, pitched a step below the PSAT/NMSQT (its medium and hard
+    tiers draw on easier forms, and the densest reading passages are left out).
   - AP (topics / lessons / questions): Precalculus 15 / 45 / 1,614; Calculus AB
     20 / 60 / 1,920; Calculus BC 26 / 78 / 2,496; Statistics 16 / 48 / 1,136
     (the five-unit course examined from May 2027); Physics 1 17 / 51 / 1,419;
@@ -34,7 +39,16 @@ no network.
     World History 15 / 45 / 1,048; U.S. Government 10 / 30 / 720; Psychology
     13 / 39 / 936; Human Geography 11 / 33 / 792; English Language 10 / 30 / 396
     (nine nonfiction passages and six student drafts, every question written by
-    hand). Free-response questions are not covered.
+    hand); Environmental Science 12 / 36 / 864 (with data tables and graphs to
+    read); Macroeconomics 11 / 33 / 792 and Microeconomics 11 / 33 / 792 (with
+    graphs to read: supply and demand, monopoly, production possibilities,
+    AD–AS, the money market, loanable funds, foreign exchange); Computer Science
+    Principles 14 / 42 / 966 (programs in the exam's pseudocode, robot-grid
+    programs, reading sets and two-answer questions); European History
+    10 / 30 / 720; English Literature 10 / 30 / 792 (21 poems and 21 passages
+    of fiction and drama, from Shakespeare to Faulkner, all in the public domain,
+    every question written by hand).
+    Free-response questions are not covered.
   - No copyrighted College Board or ACT, Inc. material.
 - **Learning:** an optional placement check at onboarding, "Recommended for you"
   picks and Smart practice that adapts difficulty, per-question lesson resume, an

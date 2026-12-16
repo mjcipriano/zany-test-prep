@@ -161,7 +161,7 @@ class TestResultsView extends StatelessWidget {
 
   /// The caveat under the scores, worded for the exam's scale.
   String get estimateNote => switch (scoring.spec.scale) {
-    ScoreScale.sat1600 || ScoreScale.psat1520 =>
+    ScoreScale.sat1600 || ScoreScale.psat1520 || ScoreScale.psat1440 =>
       'Estimate only, not an official score. We convert your raw correct '
           'answers with our own curve, shaped like published practice-test '
           'tables${adaptive ? ', and adjust for which second module you got '

@@ -57,7 +57,7 @@ class Stimulus {
     this.figure,
   });
 
-  /// 'passage', 'table', 'paired_passages', or 'figure'.
+  /// 'passage', 'table', 'paired_passages', 'figure' or 'code'.
   final String type;
   final String? title;
   final String? text;
@@ -70,6 +70,10 @@ class Stimulus {
   bool get isPaired => type == 'paired_passages';
   bool get isTable => type == 'table';
   bool get isFigure => type == 'figure';
+
+  /// A program listing: shown in a fixed-width font with its line breaks and
+  /// indentation kept (AP Computer Science Principles pseudocode).
+  bool get isCode => type == 'code';
 
   /// Passages at least this long (both texts together) are ACT-length and get
   /// the phone reader layout (a scrollable, height-capped passage panel with

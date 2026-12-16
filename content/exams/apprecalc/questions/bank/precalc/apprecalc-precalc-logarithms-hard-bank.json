@@ -10,39 +10,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "evaluate",
-    "prompt": "What is the value of log_5(25) + log_5(5)?",
+    "subskill": "solve_exponential",
+    "prompt": "An account earning 6% interest compounded annually grows from $1500 to $1500(1.06)^t after t years. Which expression gives the number of years needed for the account to reach $4500?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Logs of a product add; logs of a quotient subtract (exponents, not multiply/divide)."
+        "text": "t = log(3·1.06)",
+        "rationale": "Divide the logs; don't multiply the arguments."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "t = log(1.06)/log(3)",
+        "rationale": "Solve (1.06)^t = 3 by taking logs: t·log(1.06) = log 3."
       },
       {
         "id": "C",
-        "text": "125",
-        "rationale": "That is the argument, not the logarithm."
+        "text": "t = log(3)/log(1.06)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Check the operation."
+        "text": "t = 3/1.06",
+        "rationale": "t is an exponent; use logarithms."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "log_5(25) = 2 and log_5(5) = 1; 2 + 1 = 3.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "1500(1.06)^t = 4500 → (1.06)^t = 3 → t·log(1.06) = log 3 → t = log(3)/log(1.06).",
+    "estimated_time_seconds": 100,
     "tags": [
       "logarithms",
-      "evaluate",
-      "family:lg_evaluate"
+      "word-problem",
+      "family:lg_word"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "t = log(3)/log(1.06)"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-hard-b0002",
@@ -56,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "properties",
-    "prompt": "Which of the following is equivalent to 5·log_5(m) + log_5(x) − log_5(m) for positive m and x?",
+    "prompt": "Which of the following is equivalent to log(m^3/a^4) for positive m and a?",
     "choices": [
       {
         "id": "A",
-        "text": "log_5(m^4·x)",
+        "text": "3·log(m) − 4·log(a)",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "log_5(m^5 + x − m)",
-        "rationale": "Sums of logs become products, not sums of arguments."
+        "text": "(3/4)·log(m/a)",
+        "rationale": "Each exponent applies to its own log."
       },
       {
         "id": "C",
-        "text": "log_5(m^5·x)",
-        "rationale": "The −log(m) term divides by m, lowering the exponent."
+        "text": "3·log(m) + 4·log(a)",
+        "rationale": "A quotient gives a difference of logs."
       },
       {
         "id": "D",
-        "text": "log_5(m^4 + x)",
-        "rationale": "Adding logs multiplies the arguments."
+        "text": "3·log(m) / (4·log(a))",
+        "rationale": "Quotient inside becomes subtraction outside, not division."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Combine: 5·log p − log p = 4·log p = log(p^4); adding log q gives log_5(m^4·x).",
+    "explanation": "log(p^k/q^j) = log(p^k) − log(q^j) = 3·log(m) − 4·log(a).",
     "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
       "properties",
       "family:lg_properties"
     ],
-    "answer_verification": "log_5(m^4·x)"
+    "answer_verification": "3·log(m) − 4·log(a)"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-hard-b0003",
@@ -101,38 +101,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_exponential",
-    "prompt": "Which of the following is the solution to e^(2x − 3) = 5?",
+    "prompt": "What is the solution to log_6(x) − log_6(2) = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "x = ln(5 + 3)/2",
-        "rationale": "ln applies to 5 alone; move −3 afterward."
+        "text": "0",
+        "rationale": "x itself is not 0; the logs are equal when the arguments are equal."
       },
       {
         "id": "B",
-        "text": "x = ln(5)/2 − 3",
-        "rationale": "Divide the whole expression ln(5) − (−3) by 2."
+        "text": "2",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "x = (ln(5) − 3)/2",
-        "rationale": "Subtract −3 after taking ln; the sign is wrong."
+        "text": "8",
+        "rationale": "Set the arguments equal."
       },
       {
         "id": "D",
-        "text": "x = (ln(5) + 3)/2",
-        "rationale": "Correct."
+        "text": "6",
+        "rationale": "The base is 6; the arguments must match."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "ln both sides: 2x − 3 = ln(5), so x = (ln(5) + 3)/2.",
+    "correct_choice": "B",
+    "explanation": "log_6(x) = log_6(2), so x = 2.",
     "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
-      "natural",
-      "family:lg_natural"
+      "solve",
+      "family:lg_solve"
     ],
-    "answer_verification": "x = (ln(5) + 3)/2"
+    "answer_verification": "x=2"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-hard-b0004",
@@ -146,38 +146,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_exponential",
-    "prompt": "An account earning 9% interest compounded annually grows from $8000 to $8000(1.09)^t after t years. Which expression gives the number of years needed for the account to reach $24000?",
+    "prompt": "Which of the following is the solution to e^(3x + 4) = 23?",
     "choices": [
       {
         "id": "A",
-        "text": "t = log(3)/log(1.09)",
-        "rationale": "Correct."
+        "text": "x = ln(23 − 4)/3",
+        "rationale": "ln applies to 23 alone; move 4 afterward."
       },
       {
         "id": "B",
-        "text": "t = 3/1.09",
-        "rationale": "t is an exponent; use logarithms."
+        "text": "x = ln(23)/3 + 4",
+        "rationale": "Divide the whole expression ln(23) − (4) by 3."
       },
       {
         "id": "C",
-        "text": "t = log(1.09)/log(3)",
-        "rationale": "Solve (1.09)^t = 3 by taking logs: t·log(1.09) = log 3."
+        "text": "x = (ln(23) − 4)/3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "t = log(3·1.09)",
-        "rationale": "Divide the logs; don't multiply the arguments."
+        "text": "x = (ln(23) + 4)/3",
+        "rationale": "Subtract 4 after taking ln; the sign is wrong."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "8000(1.09)^t = 24000 → (1.09)^t = 3 → t·log(1.09) = log 3 → t = log(3)/log(1.09).",
-    "estimated_time_seconds": 100,
+    "correct_choice": "C",
+    "explanation": "ln both sides: 3x + 4 = ln(23), so x = (ln(23) − 4)/3.",
+    "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
-      "word-problem",
-      "family:lg_word"
+      "natural",
+      "family:lg_natural"
     ],
-    "answer_verification": "t = log(3)/log(1.09)"
+    "answer_verification": "x = (ln(23) − 4)/3"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-hard-b0005",
@@ -191,38 +191,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_exponential",
-    "prompt": "What is the solution to 8^(3x) = 16?",
+    "prompt": "An account earning 9% interest compounded annually grows from $2000 to $2000(1.09)^t after t years. Which expression gives the number of years needed for the account to reach $6000?",
     "choices": [
       {
         "id": "A",
-        "text": "4/9",
-        "rationale": "Correct."
+        "text": "t = log(1.09)/log(3)",
+        "rationale": "Solve (1.09)^t = 3 by taking logs: t·log(1.09) = log 3."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "x is an exponent, not a quotient."
+        "text": "t = 3/1.09",
+        "rationale": "t is an exponent; use logarithms."
       },
       {
         "id": "C",
-        "text": "4/3",
-        "rationale": "Account for 8 = 2^3."
+        "text": "t = log(3)/log(1.09)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "9/4",
-        "rationale": "This inverts the exponent ratio."
+        "text": "t = log(3·1.09)",
+        "rationale": "Divide the logs; don't multiply the arguments."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Write both sides with base 2: 2^(9x) = 2^4, so x = 4/9.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "2000(1.09)^t = 6000 → (1.09)^t = 3 → t·log(1.09) = log 3 → t = log(3)/log(1.09).",
+    "estimated_time_seconds": 100,
     "tags": [
       "logarithms",
-      "solve",
-      "family:lg_solve"
+      "word-problem",
+      "family:lg_word"
     ],
-    "answer_verification": "x=4/9"
+    "answer_verification": "t = log(3)/log(1.09)"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-hard-b0006",
@@ -235,807 +235,42 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "evaluate",
-    "prompt": "What is the value of log_3(9) − log_3(27)?",
+    "subskill": "properties",
+    "prompt": "Which of the following is equivalent to 5·log_5(a) + log_5(x) − log_5(a) for positive a and x?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Check the operation."
+        "text": "log_5(a^5 + x − a)",
+        "rationale": "Sums of logs become products, not sums of arguments."
       },
       {
         "id": "B",
-        "text": "-1",
-        "rationale": "Correct."
+        "text": "log_5(a^5·x)",
+        "rationale": "The −log(a) term divides by a, lowering the exponent."
       },
       {
         "id": "C",
-        "text": "1/3",
-        "rationale": "That is the argument, not the logarithm."
+        "text": "log_5(a^4·x)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "2/3",
-        "rationale": "Logs of a product add; logs of a quotient subtract (exponents, not multiply/divide)."
+        "text": "log_5(a^4 + x)",
+        "rationale": "Adding logs multiplies the arguments."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "log_3(9) = 2 and log_3(27) = 3; 2 − 3 = −1.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "Combine: 5·log p − log p = 4·log p = log(p^4); adding log q gives log_5(a^4·x).",
+    "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
-      "evaluate",
-      "family:lg_evaluate"
+      "properties",
+      "family:lg_properties"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "log_5(a^4·x)"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-hard-b0007",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "logarithms",
-    "lesson_id": "apprecalc-precalc-logarithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "An account earning 3% interest compounded annually grows from $1000 to $1000(1.03)^t after t years. Which expression gives the number of years needed for the account to reach $4000?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "t = 4/1.03",
-        "rationale": "t is an exponent; use logarithms."
-      },
-      {
-        "id": "B",
-        "text": "t = log(4·1.03)",
-        "rationale": "Divide the logs; don't multiply the arguments."
-      },
-      {
-        "id": "C",
-        "text": "t = log(1.03)/log(4)",
-        "rationale": "Solve (1.03)^t = 4 by taking logs: t·log(1.03) = log 4."
-      },
-      {
-        "id": "D",
-        "text": "t = log(4)/log(1.03)",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "1000(1.03)^t = 4000 → (1.03)^t = 4 → t·log(1.03) = log 4 → t = log(4)/log(1.03).",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "logarithms",
-      "word-problem",
-      "family:lg_word"
-    ],
-    "answer_verification": "t = log(4)/log(1.03)"
-  },
-  {
-    "question_id": "apprecalc-precalc-logarithms-hard-b0008",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "logarithms",
-    "lesson_id": "apprecalc-precalc-logarithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "evaluate",
-    "prompt": "What is the value of log_10(100000)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Check the operation."
-      },
-      {
-        "id": "C",
-        "text": "100000",
-        "rationale": "That is the argument, not the logarithm."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "Logs of a product add; logs of a quotient subtract (exponents, not multiply/divide)."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "100000 = 10^5, so the logarithm is 5.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "logarithms",
-      "evaluate",
-      "family:lg_evaluate"
-    ],
-    "answer_verification": "val=5"
-  },
-  {
-    "question_id": "apprecalc-precalc-logarithms-hard-b0009",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "logarithms",
-    "lesson_id": "apprecalc-precalc-logarithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "properties",
-    "prompt": "Which of the following is equivalent to 3·log_2(y) + log_2(x) − log_2(y) for positive y and x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "log_2(y^2·x)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "log_2(y^2 + x)",
-        "rationale": "Adding logs multiplies the arguments."
-      },
-      {
-        "id": "C",
-        "text": "log_2(y^3·x)",
-        "rationale": "The −log(y) term divides by y, lowering the exponent."
-      },
-      {
-        "id": "D",
-        "text": "log_2(y^3 + x − y)",
-        "rationale": "Sums of logs become products, not sums of arguments."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Combine: 3·log p − log p = 2·log p = log(p^2); adding log q gives log_2(y^2·x).",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "logarithms",
-      "properties",
-      "family:lg_properties"
-    ],
-    "answer_verification": "log_2(y^2·x)"
-  },
-  {
-    "question_id": "apprecalc-precalc-logarithms-hard-b0010",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "logarithms",
-    "lesson_id": "apprecalc-precalc-logarithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "Which of the following is the solution to e^(5x − 8) = 28?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x = (ln(28) + 8)/5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "x = ln(28)/5 − 8",
-        "rationale": "Divide the whole expression ln(28) − (−8) by 5."
-      },
-      {
-        "id": "C",
-        "text": "x = ln(28 + 8)/5",
-        "rationale": "ln applies to 28 alone; move −8 afterward."
-      },
-      {
-        "id": "D",
-        "text": "x = (ln(28) − 8)/5",
-        "rationale": "Subtract −8 after taking ln; the sign is wrong."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "ln both sides: 5x − 8 = ln(28), so x = (ln(28) + 8)/5.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "logarithms",
-      "natural",
-      "family:lg_natural"
-    ],
-    "answer_verification": "x = (ln(28) + 8)/5"
-  },
-  {
-    "question_id": "apprecalc-precalc-logarithms-hard-b0011",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "logarithms",
-    "lesson_id": "apprecalc-precalc-logarithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "An account earning 9% interest compounded annually grows from $1000 to $1000(1.09)^t after t years. Which expression gives the number of years needed for the account to reach $5000?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "t = log(1.09)/log(5)",
-        "rationale": "Solve (1.09)^t = 5 by taking logs: t·log(1.09) = log 5."
-      },
-      {
-        "id": "B",
-        "text": "t = log(5·1.09)",
-        "rationale": "Divide the logs; don't multiply the arguments."
-      },
-      {
-        "id": "C",
-        "text": "t = log(5)/log(1.09)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "t = 5/1.09",
-        "rationale": "t is an exponent; use logarithms."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "1000(1.09)^t = 5000 → (1.09)^t = 5 → t·log(1.09) = log 5 → t = log(5)/log(1.09).",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "logarithms",
-      "word-problem",
-      "family:lg_word"
-    ],
-    "answer_verification": "t = log(5)/log(1.09)"
-  },
-  {
-    "question_id": "apprecalc-precalc-logarithms-hard-b0012",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "logarithms",
-    "lesson_id": "apprecalc-precalc-logarithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "An account earning 12% interest compounded annually grows from $5000 to $5000(1.12)^t after t years. Which expression gives the number of years needed for the account to reach $25000?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "t = log(5)/log(1.12)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "t = 5/1.12",
-        "rationale": "t is an exponent; use logarithms."
-      },
-      {
-        "id": "C",
-        "text": "t = log(1.12)/log(5)",
-        "rationale": "Solve (1.12)^t = 5 by taking logs: t·log(1.12) = log 5."
-      },
-      {
-        "id": "D",
-        "text": "t = log(5·1.12)",
-        "rationale": "Divide the logs; don't multiply the arguments."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "5000(1.12)^t = 25000 → (1.12)^t = 5 → t·log(1.12) = log 5 → t = log(5)/log(1.12).",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "logarithms",
-      "word-problem",
-      "family:lg_word"
-    ],
-    "answer_verification": "t = log(5)/log(1.12)"
-  },
-  {
-    "question_id": "apprecalc-precalc-logarithms-hard-b0013",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "logarithms",
-    "lesson_id": "apprecalc-precalc-logarithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "An account earning 10% interest compounded annually grows from $5000 to $5000(1.10)^t after t years. Which expression gives the number of years needed for the account to reach $15000?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "t = 3/1.10",
-        "rationale": "t is an exponent; use logarithms."
-      },
-      {
-        "id": "B",
-        "text": "t = log(3)/log(1.10)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "t = log(3·1.10)",
-        "rationale": "Divide the logs; don't multiply the arguments."
-      },
-      {
-        "id": "D",
-        "text": "t = log(1.10)/log(3)",
-        "rationale": "Solve (1.10)^t = 3 by taking logs: t·log(1.10) = log 3."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "5000(1.10)^t = 15000 → (1.10)^t = 3 → t·log(1.10) = log 3 → t = log(3)/log(1.10).",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "logarithms",
-      "word-problem",
-      "family:lg_word"
-    ],
-    "answer_verification": "t = log(3)/log(1.10)"
-  },
-  {
-    "question_id": "apprecalc-precalc-logarithms-hard-b0014",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "logarithms",
-    "lesson_id": "apprecalc-precalc-logarithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "Which of the following is the solution to e^(5x + 4) = 49?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x = (ln(49) − 4)/5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "x = ln(49 − 4)/5",
-        "rationale": "ln applies to 49 alone; move 4 afterward."
-      },
-      {
-        "id": "C",
-        "text": "x = (ln(49) + 4)/5",
-        "rationale": "Subtract 4 after taking ln; the sign is wrong."
-      },
-      {
-        "id": "D",
-        "text": "x = ln(49)/5 + 4",
-        "rationale": "Divide the whole expression ln(49) − (4) by 5."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "ln both sides: 5x + 4 = ln(49), so x = (ln(49) − 4)/5.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "logarithms",
-      "natural",
-      "family:lg_natural"
-    ],
-    "answer_verification": "x = (ln(49) − 4)/5"
-  },
-  {
-    "question_id": "apprecalc-precalc-logarithms-hard-b0015",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "logarithms",
-    "lesson_id": "apprecalc-precalc-logarithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "evaluate",
-    "prompt": "What is the value of log_10(10000) − log_10(100)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "Check the operation."
-      },
-      {
-        "id": "B",
-        "text": "100",
-        "rationale": "That is the argument, not the logarithm."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "log_10(10000) = 4 and log_10(100) = 2; 4 − 2 = 2.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "logarithms",
-      "evaluate",
-      "family:lg_evaluate"
-    ],
-    "answer_verification": "val=2"
-  },
-  {
-    "question_id": "apprecalc-precalc-logarithms-hard-b0016",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "logarithms",
-    "lesson_id": "apprecalc-precalc-logarithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "properties",
-    "prompt": "Which of the following is equivalent to 2·log_2(x) + log_2(a) − log_2(x) for positive x and a?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "log_2(x^2 + a − x)",
-        "rationale": "Sums of logs become products, not sums of arguments."
-      },
-      {
-        "id": "B",
-        "text": "log_2(x^2·a)",
-        "rationale": "The −log(x) term divides by x, lowering the exponent."
-      },
-      {
-        "id": "C",
-        "text": "log_2(xa)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "log_2(x^1 + a)",
-        "rationale": "Adding logs multiplies the arguments."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Combine: 2·log p − log p = 1·log p = log(p^1); adding log q gives log_2(xa).",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "logarithms",
-      "properties",
-      "family:lg_properties"
-    ],
-    "answer_verification": "log_2(xa)"
-  },
-  {
-    "question_id": "apprecalc-precalc-logarithms-hard-b0017",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "logarithms",
-    "lesson_id": "apprecalc-precalc-logarithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "Which of the following is the solution to e^(5x + 1) = 28?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x = (ln(28) + 1)/5",
-        "rationale": "Subtract 1 after taking ln; the sign is wrong."
-      },
-      {
-        "id": "B",
-        "text": "x = ln(28)/5 + 1",
-        "rationale": "Divide the whole expression ln(28) − (1) by 5."
-      },
-      {
-        "id": "C",
-        "text": "x = (ln(28) − 1)/5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "x = ln(28 − 1)/5",
-        "rationale": "ln applies to 28 alone; move 1 afterward."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "ln both sides: 5x + 1 = ln(28), so x = (ln(28) − 1)/5.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "logarithms",
-      "natural",
-      "family:lg_natural"
-    ],
-    "answer_verification": "x = (ln(28) − 1)/5"
-  },
-  {
-    "question_id": "apprecalc-precalc-logarithms-hard-b0018",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "logarithms",
-    "lesson_id": "apprecalc-precalc-logarithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "convert_forms",
-    "prompt": "If log_9(y) = 9, which of the following gives y?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "y = 9^9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "y = 9/9",
-        "rationale": "Rewrite as a power: y = 9^9."
-      },
-      {
-        "id": "C",
-        "text": "y = 9^(1/9)",
-        "rationale": "The exponent is 9, not 1/9."
-      },
-      {
-        "id": "D",
-        "text": "y = 9·9",
-        "rationale": "A logarithm is an exponent."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "log_9(y) = 9 means 9^9 = y.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "logarithms",
-      "convert",
-      "family:lg_convert"
-    ],
-    "answer_verification": "y = 9^9"
-  },
-  {
-    "question_id": "apprecalc-precalc-logarithms-hard-b0019",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "logarithms",
-    "lesson_id": "apprecalc-precalc-logarithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "What is the solution to 27^(2x) = 9?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "This inverts the exponent ratio."
-      },
-      {
-        "id": "B",
-        "text": "1/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "4/3",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "Account for 27 = 3^3."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Write both sides with base 3: 3^(6x) = 3^2, so x = 1/3.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "logarithms",
-      "solve",
-      "family:lg_solve"
-    ],
-    "answer_verification": "x=1/3"
-  },
-  {
-    "question_id": "apprecalc-precalc-logarithms-hard-b0020",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "logarithms",
-    "lesson_id": "apprecalc-precalc-logarithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "Which of the following is the solution to e^(3x + 6) = 20?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x = (ln(20) − 6)/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "x = (ln(20) + 6)/3",
-        "rationale": "Subtract 6 after taking ln; the sign is wrong."
-      },
-      {
-        "id": "C",
-        "text": "x = ln(20 − 6)/3",
-        "rationale": "ln applies to 20 alone; move 6 afterward."
-      },
-      {
-        "id": "D",
-        "text": "x = ln(20)/3 + 6",
-        "rationale": "Divide the whole expression ln(20) − (6) by 3."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "ln both sides: 3x + 6 = ln(20), so x = (ln(20) − 6)/3.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "logarithms",
-      "natural",
-      "family:lg_natural"
-    ],
-    "answer_verification": "x = (ln(20) − 6)/3"
-  },
-  {
-    "question_id": "apprecalc-precalc-logarithms-hard-b0021",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "logarithms",
-    "lesson_id": "apprecalc-precalc-logarithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "properties",
-    "prompt": "Which of the following is equivalent to 5·log_3(n) + log_3(y) − log_3(n) for positive n and y?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "log_3(n^5·y)",
-        "rationale": "The −log(n) term divides by n, lowering the exponent."
-      },
-      {
-        "id": "B",
-        "text": "log_3(n^4·y)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "log_3(n^5 + y − n)",
-        "rationale": "Sums of logs become products, not sums of arguments."
-      },
-      {
-        "id": "D",
-        "text": "log_3(n^4 + y)",
-        "rationale": "Adding logs multiplies the arguments."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Combine: 5·log p − log p = 4·log p = log(p^4); adding log q gives log_3(n^4·y).",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "logarithms",
-      "properties",
-      "family:lg_properties"
-    ],
-    "answer_verification": "log_3(n^4·y)"
-  },
-  {
-    "question_id": "apprecalc-precalc-logarithms-hard-b0022",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "logarithms",
-    "lesson_id": "apprecalc-precalc-logarithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "evaluate",
-    "prompt": "What is the value of log_10(100000)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "-2",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "-1",
-        "rationale": "Check the operation."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "100000 = 10^5, so the logarithm is 5.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "logarithms",
-      "evaluate",
-      "family:lg_evaluate"
-    ],
-    "answer_verification": "val=5"
-  },
-  {
-    "question_id": "apprecalc-precalc-logarithms-hard-b0023",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "logarithms",
-    "lesson_id": "apprecalc-precalc-logarithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "properties",
-    "prompt": "Which of the following is equivalent to 4·log_5(x) + log_5(m) − log_5(x) for positive x and m?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "log_5(x^4 + m − x)",
-        "rationale": "Sums of logs become products, not sums of arguments."
-      },
-      {
-        "id": "B",
-        "text": "log_5(x^4·m)",
-        "rationale": "The −log(x) term divides by x, lowering the exponent."
-      },
-      {
-        "id": "C",
-        "text": "log_5(x^3·m)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "log_5(x^3 + m)",
-        "rationale": "Adding logs multiplies the arguments."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Combine: 4·log p − log p = 3·log p = log(p^3); adding log q gives log_5(x^3·m).",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "logarithms",
-      "properties",
-      "family:lg_properties"
-    ],
-    "answer_verification": "log_5(x^3·m)"
-  },
-  {
-    "question_id": "apprecalc-precalc-logarithms-hard-b0024",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -1078,5 +313,770 @@
       "family:lg_word"
     ],
     "answer_verification": "t = log(5)/log(1.02)"
+  },
+  {
+    "question_id": "apprecalc-precalc-logarithms-hard-b0008",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "logarithms",
+    "lesson_id": "apprecalc-precalc-logarithms-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "convert_forms",
+    "prompt": "Which of the following is equivalent to 25^(3/2) = 125?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "log_25(125) = 3/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "log_25(125) = 2/3",
+        "rationale": "The log equals the exponent 3/2, not its reciprocal."
+      },
+      {
+        "id": "C",
+        "text": "log_125(25) = 3/2",
+        "rationale": "The base of the power is the base of the log."
+      },
+      {
+        "id": "D",
+        "text": "log_25(3/2) = 125",
+        "rationale": "The argument is 125."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "b^y = x ⇔ log_b(x) = y, so log_25(125) = 3/2.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "logarithms",
+      "convert",
+      "family:lg_convert"
+    ],
+    "answer_verification": "log_25(125) = 3/2"
+  },
+  {
+    "question_id": "apprecalc-precalc-logarithms-hard-b0009",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "logarithms",
+    "lesson_id": "apprecalc-precalc-logarithms-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "convert_forms",
+    "prompt": "If log_7(y) = 5, which of the following gives y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = 5/7",
+        "rationale": "Rewrite as a power: y = 7^5."
+      },
+      {
+        "id": "B",
+        "text": "y = 7·5",
+        "rationale": "A logarithm is an exponent."
+      },
+      {
+        "id": "C",
+        "text": "y = 7^5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "y = 5^7",
+        "rationale": "The log's base is the base of the power."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "log_7(y) = 5 means 7^5 = y.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "logarithms",
+      "convert",
+      "family:lg_convert"
+    ],
+    "answer_verification": "y = 7^5"
+  },
+  {
+    "question_id": "apprecalc-precalc-logarithms-hard-b0010",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "logarithms",
+    "lesson_id": "apprecalc-precalc-logarithms-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_exponential",
+    "prompt": "Which of the following is the solution to e^(8x − 3) = 11?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x = ln(11)/8 − 3",
+        "rationale": "Divide the whole expression ln(11) − (−3) by 8."
+      },
+      {
+        "id": "B",
+        "text": "x = (ln(11) − 3)/8",
+        "rationale": "Subtract −3 after taking ln; the sign is wrong."
+      },
+      {
+        "id": "C",
+        "text": "x = ln(11 + 3)/8",
+        "rationale": "ln applies to 11 alone; move −3 afterward."
+      },
+      {
+        "id": "D",
+        "text": "x = (ln(11) + 3)/8",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "ln both sides: 8x − 3 = ln(11), so x = (ln(11) + 3)/8.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "logarithms",
+      "natural",
+      "family:lg_natural"
+    ],
+    "answer_verification": "x = (ln(11) + 3)/8"
+  },
+  {
+    "question_id": "apprecalc-precalc-logarithms-hard-b0011",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "logarithms",
+    "lesson_id": "apprecalc-precalc-logarithms-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_exponential",
+    "prompt": "Which of the following is the solution to 7^x = 15?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x = log(15/7)",
+        "rationale": "x = log c ÷ log b, not log(c ÷ b)."
+      },
+      {
+        "id": "B",
+        "text": "x = log(15)/log(7)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "x = log(15) − log(7)",
+        "rationale": "Divide the logs; don't subtract."
+      },
+      {
+        "id": "D",
+        "text": "x = log(7)/log(15)",
+        "rationale": "Taking logs gives x·log(7) = log(15), so x = log(15)/log(7)."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Take the log of both sides: x·log 7 = log 15, so x = log(15)/log(7).",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "logarithms",
+      "solve",
+      "family:lg_solve"
+    ],
+    "answer_verification": "x = log(15)/log(7)"
+  },
+  {
+    "question_id": "apprecalc-precalc-logarithms-hard-b0012",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "logarithms",
+    "lesson_id": "apprecalc-precalc-logarithms-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "properties",
+    "prompt": "Which of the following is equivalent to log(n^5/m^3) for positive n and m?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5·log(n) + 3·log(m)",
+        "rationale": "A quotient gives a difference of logs."
+      },
+      {
+        "id": "B",
+        "text": "5·log(n) / (3·log(m))",
+        "rationale": "Quotient inside becomes subtraction outside, not division."
+      },
+      {
+        "id": "C",
+        "text": "(5/3)·log(n/m)",
+        "rationale": "Each exponent applies to its own log."
+      },
+      {
+        "id": "D",
+        "text": "5·log(n) − 3·log(m)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "log(p^k/q^j) = log(p^k) − log(q^j) = 5·log(n) − 3·log(m).",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "logarithms",
+      "properties",
+      "family:lg_properties"
+    ],
+    "answer_verification": "5·log(n) − 3·log(m)"
+  },
+  {
+    "question_id": "apprecalc-precalc-logarithms-hard-b0013",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "logarithms",
+    "lesson_id": "apprecalc-precalc-logarithms-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_exponential",
+    "prompt": "An account earning 8% interest compounded annually grows from $4000 to $4000(1.08)^t after t years. Which expression gives the number of years needed for the account to reach $20000?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "t = log(5)/log(1.08)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "t = log(1.08)/log(5)",
+        "rationale": "Solve (1.08)^t = 5 by taking logs: t·log(1.08) = log 5."
+      },
+      {
+        "id": "C",
+        "text": "t = log(5·1.08)",
+        "rationale": "Divide the logs; don't multiply the arguments."
+      },
+      {
+        "id": "D",
+        "text": "t = 5/1.08",
+        "rationale": "t is an exponent; use logarithms."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "4000(1.08)^t = 20000 → (1.08)^t = 5 → t·log(1.08) = log 5 → t = log(5)/log(1.08).",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "logarithms",
+      "word-problem",
+      "family:lg_word"
+    ],
+    "answer_verification": "t = log(5)/log(1.08)"
+  },
+  {
+    "question_id": "apprecalc-precalc-logarithms-hard-b0014",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "logarithms",
+    "lesson_id": "apprecalc-precalc-logarithms-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "convert_forms",
+    "prompt": "If log_5(y) = 2, which of the following gives y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = 2/5",
+        "rationale": "Rewrite as a power: y = 5^2."
+      },
+      {
+        "id": "B",
+        "text": "y = 5^2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "y = 5·2",
+        "rationale": "A logarithm is an exponent."
+      },
+      {
+        "id": "D",
+        "text": "y = 2^5",
+        "rationale": "The log's base is the base of the power."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "log_5(y) = 2 means 5^2 = y.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "logarithms",
+      "convert",
+      "family:lg_convert"
+    ],
+    "answer_verification": "y = 5^2"
+  },
+  {
+    "question_id": "apprecalc-precalc-logarithms-hard-b0015",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "logarithms",
+    "lesson_id": "apprecalc-precalc-logarithms-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "properties",
+    "prompt": "Which of the following is equivalent to log(n^4/a^4) for positive n and a?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(4/4)·log(n/a)",
+        "rationale": "Each exponent applies to its own log."
+      },
+      {
+        "id": "B",
+        "text": "4·log(n) / (4·log(a))",
+        "rationale": "Quotient inside becomes subtraction outside, not division."
+      },
+      {
+        "id": "C",
+        "text": "4·log(n) + 4·log(a)",
+        "rationale": "A quotient gives a difference of logs."
+      },
+      {
+        "id": "D",
+        "text": "4·log(n) − 4·log(a)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "log(p^k/q^j) = log(p^k) − log(q^j) = 4·log(n) − 4·log(a).",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "logarithms",
+      "properties",
+      "family:lg_properties"
+    ],
+    "answer_verification": "4·log(n) − 4·log(a)"
+  },
+  {
+    "question_id": "apprecalc-precalc-logarithms-hard-b0016",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "logarithms",
+    "lesson_id": "apprecalc-precalc-logarithms-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate",
+    "prompt": "What is the value of log_10(1000) + log_10(100)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "Check the operation."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "Logs of a product add; logs of a quotient subtract (exponents, not multiply/divide)."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "100000",
+        "rationale": "That is the argument, not the logarithm."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "log_10(1000) = 3 and log_10(100) = 2; 3 + 2 = 5.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "logarithms",
+      "evaluate",
+      "family:lg_evaluate"
+    ],
+    "answer_verification": "val=5"
+  },
+  {
+    "question_id": "apprecalc-precalc-logarithms-hard-b0017",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "logarithms",
+    "lesson_id": "apprecalc-precalc-logarithms-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_exponential",
+    "prompt": "What is the solution to log_8(x) + log_8(3) = log_8(33)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "11",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "log_8(x) + log_8(3) = log_8(3x), so 3x = 33 and x = 11.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "logarithms",
+      "solve",
+      "family:lg_solve"
+    ],
+    "answer_verification": "x=11"
+  },
+  {
+    "question_id": "apprecalc-precalc-logarithms-hard-b0018",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "logarithms",
+    "lesson_id": "apprecalc-precalc-logarithms-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "convert_forms",
+    "prompt": "If log_12(y) = 9, which of the following gives y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = 9^12",
+        "rationale": "The log's base is the base of the power."
+      },
+      {
+        "id": "B",
+        "text": "y = 12·9",
+        "rationale": "A logarithm is an exponent."
+      },
+      {
+        "id": "C",
+        "text": "y = 12^9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "y = 9/12",
+        "rationale": "Rewrite as a power: y = 12^9."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "log_12(y) = 9 means 12^9 = y.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "logarithms",
+      "convert",
+      "family:lg_convert"
+    ],
+    "answer_verification": "y = 12^9"
+  },
+  {
+    "question_id": "apprecalc-precalc-logarithms-hard-b0019",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "logarithms",
+    "lesson_id": "apprecalc-precalc-logarithms-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate",
+    "prompt": "What is the value of log_2(8/2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "Logs of a product add; logs of a quotient subtract (exponents, not multiply/divide)."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "Check the operation."
+      },
+      {
+        "id": "D",
+        "text": "1",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "8/2 = 2^2, so the logarithm is 2.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "logarithms",
+      "evaluate",
+      "family:lg_evaluate"
+    ],
+    "answer_verification": "val=2"
+  },
+  {
+    "question_id": "apprecalc-precalc-logarithms-hard-b0020",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "logarithms",
+    "lesson_id": "apprecalc-precalc-logarithms-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_exponential",
+    "prompt": "An account earning 9% interest compounded annually grows from $2000 to $2000(1.09)^t after t years. Which expression gives the number of years needed for the account to reach $10000?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "t = log(5)/log(1.09)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "t = log(5·1.09)",
+        "rationale": "Divide the logs; don't multiply the arguments."
+      },
+      {
+        "id": "C",
+        "text": "t = 5/1.09",
+        "rationale": "t is an exponent; use logarithms."
+      },
+      {
+        "id": "D",
+        "text": "t = log(1.09)/log(5)",
+        "rationale": "Solve (1.09)^t = 5 by taking logs: t·log(1.09) = log 5."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "2000(1.09)^t = 10000 → (1.09)^t = 5 → t·log(1.09) = log 5 → t = log(5)/log(1.09).",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "logarithms",
+      "word-problem",
+      "family:lg_word"
+    ],
+    "answer_verification": "t = log(5)/log(1.09)"
+  },
+  {
+    "question_id": "apprecalc-precalc-logarithms-hard-b0021",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "logarithms",
+    "lesson_id": "apprecalc-precalc-logarithms-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_exponential",
+    "prompt": "Which of the following is the solution to e^(6x + 5) = 15?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x = (ln(15) + 5)/6",
+        "rationale": "Subtract 5 after taking ln; the sign is wrong."
+      },
+      {
+        "id": "B",
+        "text": "x = ln(15 − 5)/6",
+        "rationale": "ln applies to 15 alone; move 5 afterward."
+      },
+      {
+        "id": "C",
+        "text": "x = ln(15)/6 + 5",
+        "rationale": "Divide the whole expression ln(15) − (5) by 6."
+      },
+      {
+        "id": "D",
+        "text": "x = (ln(15) − 5)/6",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "ln both sides: 6x + 5 = ln(15), so x = (ln(15) − 5)/6.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "logarithms",
+      "natural",
+      "family:lg_natural"
+    ],
+    "answer_verification": "x = (ln(15) − 5)/6"
+  },
+  {
+    "question_id": "apprecalc-precalc-logarithms-hard-b0022",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "logarithms",
+    "lesson_id": "apprecalc-precalc-logarithms-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate",
+    "prompt": "What is the value of log_2(2) − log_2(8)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "Check the operation."
+      },
+      {
+        "id": "B",
+        "text": "-2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "1/3",
+        "rationale": "Logs of a product add; logs of a quotient subtract (exponents, not multiply/divide)."
+      },
+      {
+        "id": "D",
+        "text": "1/4",
+        "rationale": "That is the argument, not the logarithm."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "log_2(2) = 1 and log_2(8) = 3; 1 − 3 = −2.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "logarithms",
+      "evaluate",
+      "family:lg_evaluate"
+    ],
+    "answer_verification": "val=-2"
+  },
+  {
+    "question_id": "apprecalc-precalc-logarithms-hard-b0023",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "logarithms",
+    "lesson_id": "apprecalc-precalc-logarithms-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "solve_exponential",
+    "prompt": "What is the solution to 8^(2x) = 16?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Account for 8 = 2^3."
+      },
+      {
+        "id": "B",
+        "text": "5/3",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "C",
+        "text": "2/3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "3/2",
+        "rationale": "This inverts the exponent ratio."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Write both sides with base 2: 2^(6x) = 2^4, so x = 2/3.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "logarithms",
+      "solve",
+      "family:lg_solve"
+    ],
+    "answer_verification": "x=2/3"
+  },
+  {
+    "question_id": "apprecalc-precalc-logarithms-hard-b0024",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "logarithms",
+    "lesson_id": "apprecalc-precalc-logarithms-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate",
+    "prompt": "What is the value of log_2(32)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "32",
+        "rationale": "That is the argument, not the logarithm."
+      },
+      {
+        "id": "C",
+        "text": "-1",
+        "rationale": "Check the operation."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "Logs of a product add; logs of a quotient subtract (exponents, not multiply/divide)."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "32 = 2^5, so the logarithm is 5.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "logarithms",
+      "evaluate",
+      "family:lg_evaluate"
+    ],
+    "answer_verification": "val=5"
   }
 ]

@@ -14,6 +14,7 @@ de-duplication and shuffling behave exactly as they do for the SAT and ACT.
 """
 from __future__ import annotations
 
+import functools
 import math
 import re
 from fractions import Fraction
@@ -142,6 +143,151 @@ def passage(body, title=None):
     if title:
         stim["title"] = title
     return stim
+
+
+class Degenerate(AssertionError):
+    """A draw whose numbers leave too few distinct wrong answers."""
+
+
+def retrying(fn):
+    """Draw again when a family's numbers happen to make two of its answers
+    equal (a firm whose marginal cost equals its average cost, say)."""
+    @functools.wraps(fn)
+    def family(rng, d, *args, **kwargs):
+        for _ in range(80):
+            try:
+                return fn(rng, d, *args, **kwargs)
+            except Degenerate:
+                continue
+        return fn(rng, d, *args, **kwargs)
+    return family
+
+
+_NUMBER = re.compile(r"\s*\$?(-?[\d,]*\.?\d+)\s*(%|[^\d\s].*)?")
+
+
+def _parts(option):
+    """(value, text before the number, text after it) for an option that is one
+    number with an optional unit, or None."""
+    text = str(option).replace("\u2212", "-")
+    m = _NUMBER.fullmatch(text)
+    return (float(m.group(1).replace(",", "")), text[:m.start(1)], text[m.end(1):]) if m else None
+
+
+def numeric_values(options):
+    """The numbers a set of options states, if every option is one number in
+    the same unit ("12%", "$1,200", "35 years"); otherwise None."""
+    parts = [_parts(o) for o in options]
+    if any(p is None for p in parts) or len({(p[1].strip(), p[2].strip()) for p in parts}) != 1:
+        return None
+    return [p[0] for p in parts]
+
+
+_SCALE = ((2, "That is double the answer: check each step of the calculation."),
+          (10, "That is ten times too large: check the decimal point."),
+          (0.5, "That is half the answer: check each step of the calculation."),
+          (0.1, "That is ten times too small: check the decimal point."))
+_STEP = ((1, "Follow the program one line at a time: this is off by one."),
+         (2, "Follow the program one line at a time: this is off by two."),
+         (-1, "Follow the program one line at a time: this is off by one."),
+         (-2, "Follow the program one line at a time: this is off by two."))
+
+
+def _slips(right, r, taken, slips):
+    """Arithmetic slips of a positive numeric answer, written in the answer's own
+    format: (value, text, note). Used only on the side where a family wrote too
+    few wrong answers of its own."""
+    m = _NUMBER.fullmatch(right.replace("\u2212", "-"))
+    digits = m.group(1)
+    places = len(digits.split(".")[1]) if "." in digits else 0
+    prefix, suffix = right[:right.index(digits[0])], right[m.end(1):]
+    commas = "," in digits or not any(v >= 1000 for v in taken)
+    out = []
+    for step, note in (_SCALE if slips == "scale" else _STEP):
+        v = r * step if slips == "scale" else r + step
+        if v <= 0 or abs(round(v, places) - v) > 1e-9 or (suffix.strip().startswith("%") and r <= 100 < v):
+            continue
+        if v == 1 and any(ch.isalpha() for ch in suffix):       # "1 tables" would not agree with its unit
+            continue
+        v = round(v, places)
+        if any(abs(v - t) < 1e-9 for t in taken):
+            continue
+        out.append((v, f"{prefix}{v:,.{places}f}{suffix}" if commas else f"{prefix}{v:.{places}f}{suffix}", note))
+    return out
+
+
+_NEAR_NOTE = "Close, but not what the numbers give: work the last step again."
+
+
+def _near(right, r, taken, sign, want):
+    """Up to ``want`` values one, two or three steps of the answer's leading place
+    below (``sign`` -1) or above it, in the answer's own format. They fill a side
+    only when doubling, halving and the decimal point could not: an odd whole
+    number has no half and no tenth, and without these the right answer would
+    almost never be the largest choice."""
+    m = _NUMBER.fullmatch(right.replace("\u2212", "-"))
+    digits = m.group(1)
+    places = len(digits.split(".")[1]) if "." in digits else 0
+    prefix, suffix = right[:right.index(digits[0])], right[m.end(1):]
+    commas = "," in digits or not any(v >= 1000 for v in taken)
+    unit = 10.0 ** math.floor(math.log10(r))
+    if sign < 0 and r - unit <= 0:
+        unit /= 10                                  # 100 has no "one hundred less"
+    unit = max(unit, 10.0 ** -places)
+    out = []
+    for k in (1, 2, 3):
+        v = round(r + sign * k * unit, places)
+        if v <= 0 or (suffix.strip().startswith("%") and r <= 100 < v):
+            continue
+        if v == 1 and any(ch.isalpha() for ch in suffix):
+            continue
+        if any(abs(v - t) < 1e-9 for t in taken):
+            continue
+        out.append((f"{prefix}{v:,.{places}f}{suffix}" if commas else f"{prefix}{v:.{places}f}{suffix}", _NEAR_NOTE))
+        taken = [*taken, v]
+        if len(out) == want:
+            break
+    return out
+
+
+def by_rank(rng, right, wrong, slips="scale"):
+    """Three wrong answers, chosen so that a numeric right answer is as likely
+    to be the smallest option as the largest or one in between.
+
+    Taken in the order written, wrong answers tend to fall on one side of the
+    right one, and "never the smallest" becomes a way to guess. A family's own
+    wrong answers are used first. Where it wrote too few on one side, a plain
+    arithmetic slip fills the place: double, half or a misplaced decimal point
+    (``slips="scale"``), or off by one or two for a program's output
+    (``slips="step"``).
+    """
+    right = str(right)
+    values = numeric_values([right, *(w for w, _ in wrong)])
+    if values is None or len(wrong) < 3:
+        return list(wrong[:3])
+    r, values = values[0], values[1:]
+    below = [pair for pair, v in zip(wrong, values) if v < r]
+    above = [pair for pair, v in zip(wrong, values) if v > r]
+    if r > 0:
+        taken = [r, *values]
+        for v, option, note in _slips(right, r, taken, slips):
+            (below if v < r else above).append((option, note))
+            taken.append(v)
+        if slips == "scale":
+            for side, sign in ((below, -1), (above, 1)):
+                if len(side) < 3:
+                    side.extend(_near(right, r, taken, sign, 3 - len(side)))
+    target = rng.randrange(4)               # how many wrong answers sit below the right one
+    feasible = [k for k in range(4) if k <= len(below) and 3 - k <= len(above)]
+    if not feasible:
+        return list(wrong[:3])
+    k = min(feasible, key=lambda k: (abs(k - target), k))
+    return below[:k] + above[:3 - k]
+
+
+def code(body, title="Program"):
+    """A program listing, shown in a fixed-width font with its indentation kept."""
+    return {"type": "code", "title": title, "text": body}
 
 
 def pick(rng, d, easy, medium, hard):

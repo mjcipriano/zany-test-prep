@@ -15,26 +15,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "130 kJ/mol",
-        "rationale": "Measure from the reactants, not from zero."
-      },
-      {
-        "id": "B",
-        "text": "20 kJ/mol",
-        "rationale": "That is the size of ΔH."
-      },
-      {
-        "id": "C",
         "text": "80 kJ/mol",
         "rationale": "Correct."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "100 kJ/mol",
         "rationale": "That is the activation energy of the reverse reaction."
+      },
+      {
+        "id": "C",
+        "text": "20 kJ/mol",
+        "rationale": "That is the size of ΔH."
+      },
+      {
+        "id": "D",
+        "text": "130 kJ/mol",
+        "rationale": "Measure from the reactants, not from zero."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "A",
     "explanation": "Eₐ = E(transition state) − E(reactants) = 130 − 50 = 80 kJ/mol.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -80,6 +80,486 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mechanisms",
+    "prompt": "A reaction is proposed to occur by this mechanism. Step 1 (slow): A + B → C. Step 2 (fast): C + B → D. Which rate law is consistent with this mechanism?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "rate = k[A][B]",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "rate = k[A]",
+        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
+      },
+      {
+        "id": "C",
+        "text": "rate = k[A][B]²",
+        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
+      },
+      {
+        "id": "D",
+        "text": "rate = k[C][B]",
+        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The slow step sets the rate, and for an elementary step the orders equal its coefficients: rate = k[A][B].",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinetics",
+      "mechanism",
+      "rate_law",
+      "family:ki_mechanism"
+    ],
+    "answer_verification": "rate = k[A][B]"
+  },
+  {
+    "question_id": "apchem-chem-mechanisms-energy-medium-q03",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "kinetics",
+    "skill": "mechanisms_energy",
+    "lesson_id": "apchem-chem-mechanisms-energy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "collision_theory",
+    "prompt": "A mechanism has two steps. Step 1 (slow): NO₂ + NO₂ → NO₃ + NO. Step 2 (fast): NO₃ + CO → NO₂ + CO₂. What rate law does this mechanism predict?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "rate = k[NO₃][CO]",
+        "rationale": "NO₃ is an intermediate and that step is fast."
+      },
+      {
+        "id": "B",
+        "text": "rate = k[NO₂]²",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "rate = k[NO₂][CO]",
+        "rationale": "CO appears only after the slow step, so it is not in the rate law."
+      },
+      {
+        "id": "D",
+        "text": "rate = k[NO₂]",
+        "rationale": "Two NO₂ molecules collide in the slow step."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The rate law follows the molecularity of the slow step: two NO₂ molecules.",
+    "estimated_time_seconds": 60,
+    "tags": [
+      "kinetics",
+      "concept",
+      "family:ki_concepts"
+    ],
+    "answer_verification": "rate = k[NO₂]²"
+  },
+  {
+    "question_id": "apchem-chem-mechanisms-energy-medium-q04",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "kinetics",
+    "skill": "mechanisms_energy",
+    "lesson_id": "apchem-chem-mechanisms-energy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "energy_profile",
+    "prompt": "Based on the table, what is the activation energy of the forward reaction?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "70 kJ/mol",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "40 kJ/mol",
+        "rationale": "That is the activation energy of the reverse reaction."
+      },
+      {
+        "id": "C",
+        "text": "30 kJ/mol",
+        "rationale": "That is the size of ΔH."
+      },
+      {
+        "id": "D",
+        "text": "110 kJ/mol",
+        "rationale": "Measure from the reactants, not from zero."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Eₐ = E(transition state) − E(reactants) = 110 − 40 = 70 kJ/mol.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinetics",
+      "activation_energy",
+      "family:ki_energy"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Energies along a reaction pathway",
+        "headers": [
+          "Point",
+          "Potential energy (kJ/mol)"
+        ],
+        "rows": [
+          [
+            "Reactants",
+            "40"
+          ],
+          [
+            "Transition state",
+            "110"
+          ],
+          [
+            "Products",
+            "70"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=70 kJ/mol"
+  },
+  {
+    "question_id": "apchem-chem-mechanisms-energy-medium-q05",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "kinetics",
+    "skill": "mechanisms_energy",
+    "lesson_id": "apchem-chem-mechanisms-energy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mechanisms",
+    "prompt": "A reaction is proposed to occur by this mechanism. Step 1 (slow): 2X → Z. Step 2 (fast): Z + Y → W. Which rate law is consistent with this mechanism?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "rate = k[X]²[Y]",
+        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
+      },
+      {
+        "id": "B",
+        "text": "rate = k[Z][Y]",
+        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
+      },
+      {
+        "id": "C",
+        "text": "rate = k[X]",
+        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
+      },
+      {
+        "id": "D",
+        "text": "rate = k[X]²",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The slow step sets the rate, and for an elementary step the orders equal its coefficients: rate = k[X]².",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinetics",
+      "mechanism",
+      "rate_law",
+      "family:ki_mechanism"
+    ],
+    "answer_verification": "rate = k[X]²"
+  },
+  {
+    "question_id": "apchem-chem-mechanisms-energy-medium-q06",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "kinetics",
+    "skill": "mechanisms_energy",
+    "lesson_id": "apchem-chem-mechanisms-energy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "collision_theory",
+    "prompt": "A mechanism is: Step 1: Cl + O₃ → ClO + O₂. Step 2: ClO + O → Cl + O₂. What is the role of Cl?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It is a catalyst",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "It is an intermediate",
+        "rationale": "An intermediate is formed first and then consumed; Cl is consumed first and regenerated."
+      },
+      {
+        "id": "C",
+        "text": "It is a product",
+        "rationale": "It does not appear in the overall equation."
+      },
+      {
+        "id": "D",
+        "text": "It is the rate-determining step",
+        "rationale": "A species is not a step."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Cl is consumed in step 1 and regenerated in step 2, so it speeds the reaction without being used up.",
+    "estimated_time_seconds": 60,
+    "tags": [
+      "kinetics",
+      "concept",
+      "family:ki_concepts"
+    ],
+    "answer_verification": "It is a catalyst"
+  },
+  {
+    "question_id": "apchem-chem-mechanisms-energy-medium-q07",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "kinetics",
+    "skill": "mechanisms_energy",
+    "lesson_id": "apchem-chem-mechanisms-energy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "energy_profile",
+    "prompt": "Based on the table, what is the activation energy of the forward reaction?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "150 kJ/mol",
+        "rationale": "Measure from the reactants, not from zero."
+      },
+      {
+        "id": "B",
+        "text": "10 kJ/mol",
+        "rationale": "That is the size of ΔH."
+      },
+      {
+        "id": "C",
+        "text": "70 kJ/mol",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "60 kJ/mol",
+        "rationale": "That is the activation energy of the reverse reaction."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Eₐ = E(transition state) − E(reactants) = 150 − 80 = 70 kJ/mol.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinetics",
+      "activation_energy",
+      "family:ki_energy"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Energies along a reaction pathway",
+        "headers": [
+          "Point",
+          "Potential energy (kJ/mol)"
+        ],
+        "rows": [
+          [
+            "Reactants",
+            "80"
+          ],
+          [
+            "Transition state",
+            "150"
+          ],
+          [
+            "Products",
+            "90"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=70 kJ/mol"
+  },
+  {
+    "question_id": "apchem-chem-mechanisms-energy-medium-q08",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "kinetics",
+    "skill": "mechanisms_energy",
+    "lesson_id": "apchem-chem-mechanisms-energy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mechanisms",
+    "prompt": "A reaction is proposed to occur by this mechanism. Step 1 (slow): 2M → Q. Step 2 (fast): Q + N → R. Which rate law is consistent with this mechanism?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "rate = k[M]²",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "rate = k[Q][N]",
+        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
+      },
+      {
+        "id": "C",
+        "text": "rate = k[M]²[N]",
+        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
+      },
+      {
+        "id": "D",
+        "text": "rate = k[M]",
+        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The slow step sets the rate, and for an elementary step the orders equal its coefficients: rate = k[M]².",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinetics",
+      "mechanism",
+      "rate_law",
+      "family:ki_mechanism"
+    ],
+    "answer_verification": "rate = k[M]²"
+  },
+  {
+    "question_id": "apchem-chem-mechanisms-energy-medium-q09",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "kinetics",
+    "skill": "mechanisms_energy",
+    "lesson_id": "apchem-chem-mechanisms-energy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "collision_theory",
+    "prompt": "Not every collision between reactant molecules leads to products. Besides sufficient energy, what else is required?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The molecules must have the same mass",
+        "rationale": "Mass is not a requirement."
+      },
+      {
+        "id": "B",
+        "text": "A catalyst must always be present",
+        "rationale": "Many reactions proceed without a catalyst."
+      },
+      {
+        "id": "C",
+        "text": "The collision must occur at the container wall",
+        "rationale": "Reactions happen wherever suitable collisions occur."
+      },
+      {
+        "id": "D",
+        "text": "The molecules must collide with a suitable orientation",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Effective collisions need both enough energy and the right orientation for bonds to rearrange.",
+    "estimated_time_seconds": 60,
+    "tags": [
+      "kinetics",
+      "concept",
+      "family:ki_concepts"
+    ],
+    "answer_verification": "The molecules must collide with a suitable orientation"
+  },
+  {
+    "question_id": "apchem-chem-mechanisms-energy-medium-q10",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "kinetics",
+    "skill": "mechanisms_energy",
+    "lesson_id": "apchem-chem-mechanisms-energy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "energy_profile",
+    "prompt": "Based on the table, what is the activation energy of the forward reaction?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "110 kJ/mol",
+        "rationale": "Measure from the reactants, not from zero."
+      },
+      {
+        "id": "B",
+        "text": "10 kJ/mol",
+        "rationale": "That is the size of ΔH."
+      },
+      {
+        "id": "C",
+        "text": "50 kJ/mol",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "40 kJ/mol",
+        "rationale": "That is the activation energy of the reverse reaction."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Eₐ = E(transition state) − E(reactants) = 110 − 60 = 50 kJ/mol.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinetics",
+      "activation_energy",
+      "family:ki_energy"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Energies along a reaction pathway",
+        "headers": [
+          "Point",
+          "Potential energy (kJ/mol)"
+        ],
+        "rows": [
+          [
+            "Reactants",
+            "60"
+          ],
+          [
+            "Transition state",
+            "110"
+          ],
+          [
+            "Products",
+            "70"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=50 kJ/mol"
+  },
+  {
+    "question_id": "apchem-chem-mechanisms-energy-medium-q11",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "kinetics",
+    "skill": "mechanisms_energy",
+    "lesson_id": "apchem-chem-mechanisms-energy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mechanisms",
     "prompt": "A reaction is proposed to occur by this mechanism. Step 1 (slow): X → Z + W. Step 2 (fast): Z + Y → V. Which rate law is consistent with this mechanism?",
     "choices": [
       {
@@ -115,167 +595,7 @@
     "answer_verification": "rate = k[X]"
   },
   {
-    "question_id": "apchem-chem-mechanisms-energy-medium-q03",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "kinetics",
-    "skill": "mechanisms_energy",
-    "lesson_id": "apchem-chem-mechanisms-energy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "collision_theory",
-    "prompt": "A mechanism has two steps. Step 1 (slow): NO₂ + NO₂ → NO₃ + NO. Step 2 (fast): NO₃ + CO → NO₂ + CO₂. What rate law does this mechanism predict?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "rate = k[NO₂][CO]",
-        "rationale": "CO appears only after the slow step, so it is not in the rate law."
-      },
-      {
-        "id": "B",
-        "text": "rate = k[NO₃][CO]",
-        "rationale": "NO₃ is an intermediate and that step is fast."
-      },
-      {
-        "id": "C",
-        "text": "rate = k[NO₂]²",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "rate = k[NO₂]",
-        "rationale": "Two NO₂ molecules collide in the slow step."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The rate law follows the molecularity of the slow step: two NO₂ molecules.",
-    "estimated_time_seconds": 60,
-    "tags": [
-      "kinetics",
-      "concept",
-      "family:ki_concepts"
-    ],
-    "answer_verification": "rate = k[NO₂]²"
-  },
-  {
-    "question_id": "apchem-chem-mechanisms-energy-medium-q04",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "kinetics",
-    "skill": "mechanisms_energy",
-    "lesson_id": "apchem-chem-mechanisms-energy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "energy_profile",
-    "prompt": "Based on the table, what is the activation energy of the forward reaction?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "110 kJ/mol",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "80 kJ/mol",
-        "rationale": "That is the activation energy of the reverse reaction."
-      },
-      {
-        "id": "C",
-        "text": "190 kJ/mol",
-        "rationale": "Measure from the reactants, not from zero."
-      },
-      {
-        "id": "D",
-        "text": "30 kJ/mol",
-        "rationale": "That is the size of ΔH."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Eₐ = E(transition state) − E(reactants) = 190 − 80 = 110 kJ/mol.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinetics",
-      "activation_energy",
-      "family:ki_energy"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Energies along a reaction pathway",
-        "headers": [
-          "Point",
-          "Potential energy (kJ/mol)"
-        ],
-        "rows": [
-          [
-            "Reactants",
-            "80"
-          ],
-          [
-            "Transition state",
-            "190"
-          ],
-          [
-            "Products",
-            "110"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=110 kJ/mol"
-  },
-  {
-    "question_id": "apchem-chem-mechanisms-energy-medium-q05",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "kinetics",
-    "skill": "mechanisms_energy",
-    "lesson_id": "apchem-chem-mechanisms-energy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mechanisms",
-    "prompt": "A reaction is proposed to occur by this mechanism. Step 1 (slow): 2X → Z. Step 2 (fast): Z + Y → W. Which rate law is consistent with this mechanism?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "rate = k[Z][Y]",
-        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
-      },
-      {
-        "id": "B",
-        "text": "rate = k[X]",
-        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
-      },
-      {
-        "id": "C",
-        "text": "rate = k[X]²",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "rate = k[X]²[Y]",
-        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The slow step sets the rate, and for an elementary step the orders equal its coefficients: rate = k[X]².",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinetics",
-      "mechanism",
-      "rate_law",
-      "family:ki_mechanism"
-    ],
-    "answer_verification": "rate = k[X]²"
-  },
-  {
-    "question_id": "apchem-chem-mechanisms-energy-medium-q06",
+    "question_id": "apchem-chem-mechanisms-energy-medium-q12",
     "exam_id": "apchem",
     "exam_name": "AP Chem",
     "domain": "chemistry",
@@ -290,8 +610,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "CO",
-        "rationale": "CO is a reactant."
+        "text": "NO",
+        "rationale": "NO is a product."
       },
       {
         "id": "B",
@@ -305,8 +625,8 @@
       },
       {
         "id": "D",
-        "text": "NO",
-        "rationale": "NO is a product."
+        "text": "CO",
+        "rationale": "CO is a reactant."
       }
     ],
     "correct_choice": "C",
@@ -318,325 +638,5 @@
       "family:ki_concepts"
     ],
     "answer_verification": "NO₃"
-  },
-  {
-    "question_id": "apchem-chem-mechanisms-energy-medium-q07",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "kinetics",
-    "skill": "mechanisms_energy",
-    "lesson_id": "apchem-chem-mechanisms-energy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "energy_profile",
-    "prompt": "Based on the table, what is the activation energy of the forward reaction?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "80 kJ/mol",
-        "rationale": "That is the activation energy of the reverse reaction."
-      },
-      {
-        "id": "B",
-        "text": "150 kJ/mol",
-        "rationale": "Measure from the reactants, not from zero."
-      },
-      {
-        "id": "C",
-        "text": "90 kJ/mol",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "10 kJ/mol",
-        "rationale": "That is the size of ΔH."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Eₐ = E(transition state) − E(reactants) = 150 − 60 = 90 kJ/mol.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinetics",
-      "activation_energy",
-      "family:ki_energy"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Energies along a reaction pathway",
-        "headers": [
-          "Point",
-          "Potential energy (kJ/mol)"
-        ],
-        "rows": [
-          [
-            "Reactants",
-            "60"
-          ],
-          [
-            "Transition state",
-            "150"
-          ],
-          [
-            "Products",
-            "70"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=90 kJ/mol"
-  },
-  {
-    "question_id": "apchem-chem-mechanisms-energy-medium-q08",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "kinetics",
-    "skill": "mechanisms_energy",
-    "lesson_id": "apchem-chem-mechanisms-energy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mechanisms",
-    "prompt": "A reaction is proposed to occur by this mechanism. Step 1 (slow): 2A → C. Step 2 (fast): C + B → D. Which rate law is consistent with this mechanism?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "rate = k[A]",
-        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
-      },
-      {
-        "id": "B",
-        "text": "rate = k[C][B]",
-        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
-      },
-      {
-        "id": "C",
-        "text": "rate = k[A]²",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "rate = k[A]²[B]",
-        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The slow step sets the rate, and for an elementary step the orders equal its coefficients: rate = k[A]².",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinetics",
-      "mechanism",
-      "rate_law",
-      "family:ki_mechanism"
-    ],
-    "answer_verification": "rate = k[A]²"
-  },
-  {
-    "question_id": "apchem-chem-mechanisms-energy-medium-q09",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "kinetics",
-    "skill": "mechanisms_energy",
-    "lesson_id": "apchem-chem-mechanisms-energy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "collision_theory",
-    "prompt": "A mechanism is: Step 1: Cl + O₃ → ClO + O₂. Step 2: ClO + O → Cl + O₂. What is the role of Cl?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It is the rate-determining step",
-        "rationale": "A species is not a step."
-      },
-      {
-        "id": "B",
-        "text": "It is a catalyst",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "It is an intermediate",
-        "rationale": "An intermediate is formed first and then consumed; Cl is consumed first and regenerated."
-      },
-      {
-        "id": "D",
-        "text": "It is a product",
-        "rationale": "It does not appear in the overall equation."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Cl is consumed in step 1 and regenerated in step 2, so it speeds the reaction without being used up.",
-    "estimated_time_seconds": 60,
-    "tags": [
-      "kinetics",
-      "concept",
-      "family:ki_concepts"
-    ],
-    "answer_verification": "It is a catalyst"
-  },
-  {
-    "question_id": "apchem-chem-mechanisms-energy-medium-q10",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "kinetics",
-    "skill": "mechanisms_energy",
-    "lesson_id": "apchem-chem-mechanisms-energy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "energy_profile",
-    "prompt": "Based on the table, what is the activation energy of the forward reaction?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "130 kJ/mol",
-        "rationale": "Measure from the reactants, not from zero."
-      },
-      {
-        "id": "B",
-        "text": "60 kJ/mol",
-        "rationale": "That is the activation energy of the reverse reaction."
-      },
-      {
-        "id": "C",
-        "text": "90 kJ/mol",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "30 kJ/mol",
-        "rationale": "That is the size of ΔH."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Eₐ = E(transition state) − E(reactants) = 130 − 40 = 90 kJ/mol.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinetics",
-      "activation_energy",
-      "family:ki_energy"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Energies along a reaction pathway",
-        "headers": [
-          "Point",
-          "Potential energy (kJ/mol)"
-        ],
-        "rows": [
-          [
-            "Reactants",
-            "40"
-          ],
-          [
-            "Transition state",
-            "130"
-          ],
-          [
-            "Products",
-            "70"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=90 kJ/mol"
-  },
-  {
-    "question_id": "apchem-chem-mechanisms-energy-medium-q11",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "kinetics",
-    "skill": "mechanisms_energy",
-    "lesson_id": "apchem-chem-mechanisms-energy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mechanisms",
-    "prompt": "A reaction is proposed to occur by this mechanism. Step 1 (slow): M + N → Q. Step 2 (fast): Q + N → R. Which rate law is consistent with this mechanism?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "rate = k[M]",
-        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
-      },
-      {
-        "id": "B",
-        "text": "rate = k[M][N]²",
-        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
-      },
-      {
-        "id": "C",
-        "text": "rate = k[Q][N]",
-        "rationale": "The rate law comes from the reactants of the slow step, each raised to its coefficient there."
-      },
-      {
-        "id": "D",
-        "text": "rate = k[M][N]",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The slow step sets the rate, and for an elementary step the orders equal its coefficients: rate = k[M][N].",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinetics",
-      "mechanism",
-      "rate_law",
-      "family:ki_mechanism"
-    ],
-    "answer_verification": "rate = k[M][N]"
-  },
-  {
-    "question_id": "apchem-chem-mechanisms-energy-medium-q12",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "kinetics",
-    "skill": "mechanisms_energy",
-    "lesson_id": "apchem-chem-mechanisms-energy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "collision_theory",
-    "prompt": "Not every collision between reactant molecules leads to products. Besides sufficient energy, what else is required?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The collision must occur at the container wall",
-        "rationale": "Reactions happen wherever suitable collisions occur."
-      },
-      {
-        "id": "B",
-        "text": "The molecules must have the same mass",
-        "rationale": "Mass is not a requirement."
-      },
-      {
-        "id": "C",
-        "text": "The molecules must collide with a suitable orientation",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "A catalyst must always be present",
-        "rationale": "Many reactions proceed without a catalyst."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Effective collisions need both enough energy and the right orientation for bonds to rearrange.",
-    "estimated_time_seconds": 60,
-    "tags": [
-      "kinetics",
-      "concept",
-      "family:ki_concepts"
-    ],
-    "answer_verification": "The molecules must collide with a suitable orientation"
   }
 ]

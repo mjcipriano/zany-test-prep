@@ -1,0 +1,239 @@
+# Question and answer rules
+
+The rules every question in this app has to meet, and the checks that enforce them.
+Read this before writing or generating any content, and run the checklist at the end
+before calling a content change done. When a review finds a new kind of problem, add the
+rule here and, where a script can catch it, a test in `tools/tests/`.
+
+## 1. Correct, and only one answer correct
+
+- Exactly one choice is right. No second choice can be defended by a careful student.
+- Numbers come from code that computes them, never from typing the answer in.
+- Facts (dates, laws, definitions, formulas, exam formats) are checked against a source,
+  not recalled. Exam formats and unit lists are looked up on the official course page at
+  the time of writing, because they change.
+- A script cannot judge meaning. Hand-written questions are all read once more after the
+  last edit; generated questions are read in samples from every family and tier.
+- Every question has an explanation of the right answer and a reason for each wrong one.
+  A quotation in a question or explanation must appear in its passage word for word.
+
+## 2. Wrong answers are written for their own question
+
+- A wrong choice is not the right answer to some other question. Students learn to spot
+  "that belongs to a different question" without knowing the material.
+- Each wrong choice is a believable mistake: a changed detail, a reversed outcome, a
+  common mix-up, the result of a typical slip (sign error, off by one, half or double,
+  wrong formula), or a true statement that does not answer the question.
+- A wrong choice must never be true of the thing asked about. Check this especially when
+  borrowing the real definition of a related term as a "close cousin".
+- History: three wrong descriptions, three wrong causes and three wrong effects per
+  development (`wrong_apush.py`, `wrong_world.py`, `wrong_euro.py`). Choices that are names come from the
+  same period and, above the easy tier, from close by in time.
+- Concept tables: two wrong definitions per term (`wrong_concepts.py`). At most one of
+  the three wrong definitions shown may be a related term's real definition.
+- New concept courses go further (`wrong_more.py`, one `wrong_more_<course>.py` each): a
+  third wrong definition and three near-miss situations for every term, so a question
+  answered by a definition or a situation borrows nothing. A near miss shares the
+  setting or the surface of the idea and lacks what defines it. It must not be a fair
+  example of the term: a scene that shows the term's opposite in passing, or a special
+  case of it, is a fair example. Written at the same length as the real situations,
+  with one near miss longer than both of them for most terms; the first draft is
+  always too short (right answer longest in 55 to 72% of cases across five courses).
+- A third wrong definition written without looking at the first two repeats one of them
+  about one time in six. Compare before keeping it (`nstat.py` in the session notes;
+  the tests require three distinct ones).
+- A written wrong definition never copies or paraphrases the real definition of another
+  term in the same course. The engine already offers that real definition as the third
+  wrong choice, so a copy gives two near-identical choices, and the question can fail to
+  build.
+- A wrong cause must not be something that did contribute, even indirectly. If a
+  historian could defend it, replace it.
+- No always-wrong catch-all ("Cannot be determined", "None of the above").
+- Known gap: in the four courses released before `wrong_more.py` (Psychology, Human
+  Geography, U.S. Government, Biology), "which situation illustrates X" questions still
+  use situations written for other terms.
+
+## 3. Nothing but knowledge points to the answer
+
+- Position: right answers are spread evenly over A to D (or A to E).
+- Length: across an exam the right answer is the longest choice, and the shortest, no
+  more often than chance plus 0.08. Write wrong choices about as long as the right one,
+  some longer. Check after every edit; the first draft is usually too short.
+- Wording: the right answer does not share a first word, a hedge ("often", "may"), a
+  grammatical fit with the stem, or a level of detail that the others lack. Extreme words
+  ("always", "never") are not reserved for wrong answers.
+- Numbers: the right answer is not usually the smallest, the largest or the middle value.
+  Calculation families pass their wrong answers through `ap_core.by_rank`, which picks
+  three so the right answer's rank is spread. It uses the family's own wrong answers
+  first and adds a plain slip (double, half, a misplaced decimal point; off by one for a
+  program's output) only on a side where the family wrote too few.
+- Hand-written sets go wrong in the same way every time: the first draft makes the right
+  answer the longest in more than half the questions. Measure before generating, and
+  lengthen wrong answers with a real, specific detail, not padding.
+- The four choices are the same kind of thing: all sentences or all phrases, all in the
+  same units.
+
+- A family whose numbers can make two answers equal must redraw (`ap_core.retrying`),
+  and is tested with hundreds of draws per tier, not a handful. Rare collisions do not
+  show up in twenty.
+
+## 4. Easy, medium and hard are different
+
+- A harder tier asks for more steps, less familiar material, closer wrong answers or a
+  harder passage. It is not the same question with bigger numbers.
+- A question family listed in more than one tier must change with `difficulty`.
+- At least 0.7 of each tier uses question forms the other tiers do not.
+- In concept courses the wrong answers get closer as the tier rises: unrelated terms at
+  easy, terms from the same group at hard.
+
+## 5. Variety, and few repeats
+
+- No question appears twice in an exam. In concept and history courses a stem appears
+  once (`stems=True`).
+- Each skill has a practice bank beyond its lessons where the questions are generated.
+  Hand-written skills state their size honestly in `docs/roadmap.md`.
+- Prompts for the same idea vary in wording. Names, settings and numbers vary.
+
+## 6. Passages
+
+- Written for the app, or public domain in the United States (in 2026: first published in 1930 or earlier; the line moves a year every January, so check it, and record each text's first publication year and where you read it) and credited by
+  author and title. Never text from a real exam or a copyrighted book, article or poem.
+- A passage written in an older style says so in its source line.
+- Passages should not read as machine-written: a particular person in a particular
+  place, concrete details and numbers, plain words, sentences of different lengths, a
+  point of view. No stock phrases, no lists of three for rhythm, no moral at the end.
+- A passage has to be worth reading. If it is dull, rewrite it.
+- Student drafts for revision questions have numbered sentences and planned faults.
+- A passage's questions are tagged `passage-set:<id>` when the practice test should deal
+  them together.
+
+## 7. Concept tables
+
+- A family whose right answer is the same in every draw ("Site 5", "$100 billion") is a
+  tell. Sample 200 draws per tier and count the distinct right answers.
+- A family used by two skills (a topic and a graphs-only skill) needs enough distinct
+  items for both, or the validator finds the same question twice. Cosmetic variety (a
+  product name in the caption) hides duplicates from the check and not from the
+  student: remove it.
+- A question that could be asking for a cause or for an effect is rewritten until it
+  can only be one.
+
+- A term never appears in its own definition or situation.
+- Every pair of terms that one situation could illustrate is listed in the module's
+  `OVERLAPS`, so the two are never offered against each other.
+- Situations are concrete cases, one or two sentences, that fit one term only.
+
+- Public-domain texts are extracted by script from a Project Gutenberg edition
+  (`lit_texts.py`), never typed from memory, and the title line carries the year. A test
+  checks that every quotation in a question occurs in its text.
+
+## 8. Teaching
+
+- Every skill has a mini-lesson (2 to 5 screens) that teaches the method and ends with a
+  worked example. The example must agree with the questions that follow.
+
+## 9. The exam is described honestly
+
+- Question count, minutes, number of choices and units follow the real exam.
+- The practice-test intro and `docs/roadmap.md` say what is different or missing
+  (free-response sections, listening, essays, small pools).
+- A practice test deals what the real section holds: sets by kind and size, and a fixed
+  number of special questions (`sets` and `quotas` on the course's module; AP Lit, AP
+  Lang and AP CSP use them).
+- Every figure carries an `alt` description, and text drawn inside a figure uses the
+  app's font. A new kind of screen is looked at as a rendered screenshot before it is
+  called done: the graph labels were black boxes in the first render, and a program
+  line cut off at the card's edge looked complete until a scroll bar was added.
+- A fact stated in a passage written for the app is checked against a source when it
+  carries a number or a date. Where historians disagree, the passage says so or takes
+  the better-supported figure.
+
+## 10. The build is reproducible
+
+- The same commit produces the same content every time. Never iterate over a `set` (its
+  order changes from run to run); sort it first. `DeterminismTests` runs the generators
+  under two hash seeds and compares.
+- After changing shared generator code (`ap_core`, `concept_gen`, `registry`, a course
+  class), regenerate every exam with `python3 tools/generate_content.py` and read
+  `git status`. Any exam whose files change is checked and bumped in that release.
+  Regenerating one exam with `--exam` leaves the others stale without saying so.
+
+## 11. Figures
+
+- Where the real exam would show a graph or a diagram, the question shows one. A curve,
+  a circuit or a food web is not replaced by a sentence that describes it.
+- Figures are built with `tools/content_gen/figures.py` (`curve`, `histogram`,
+  `boxplot`, `free_body`, `circuit`, `food_web`, `layers`, `tree` and the rest), not
+  written out as dicts by hand. The builder checks the figure and writes its `alt`
+  description; `docs/content.md` has the schema.
+- The numbers in the figure and the right answer come from the same variables. A value
+  the student has to read lies on a grid line or a tick, and the question asks for no
+  more precision than the figure shows.
+- The `alt` text lets someone who cannot see the figure answer the question: it gives
+  every value and relationship the figure shows, and it starts with the data, not with
+  a phrase shared by all figures of the type (the duplicate check reads its first
+  words). It says what is drawn, not what it means: it never states the answer in a
+  way the figure does not.
+- Nothing in a question depends on colour. Colours change between the light and the
+  dark theme, and some students cannot tell them apart. A prompt names a line by its
+  label ("curve ATC", "the dashed line"), never "the purple line"; every line, bar
+  series and region has a label, a legend entry or a pattern.
+- A figure is read on a phone. Names inside it are short: a symbol on a force arrow, a
+  number or one word in a Venn region, at most four series, category names of one or
+  two words. What a symbol stands for goes in the prompt or the caption. If a builder
+  refuses a label as too long, shorten the label; do not shrink the figure.
+- Text inside a figure is drawn in the app's font. Subscript digits and arrow
+  characters show as empty boxes in the headless previews (a phone supplies them from
+  its own fonts), so a label written with them cannot be checked before release:
+  prefer "R1", "CO2" and an arrow element or a word.
+- A fact shown in a figure (the height of a layer, the order of a model's zones, a
+  trait on a cladogram) is checked against a source like any other fact. The drawing
+  and its data are ours: no figure is copied from an exam or a textbook.
+- A family that draws figures varies the data, not only the caption, and its tiers
+  differ in what is asked of the figure (read a value; compare or combine two
+  readings; reason about a shift, an area or a missing part), as rule 4 requires.
+- A new type of figure, or a figure laid out in a new way, is added to
+  `tools/make_figures_demo.py`, rendered with the Screenshots workflow
+  (`build/previews/figure_<name>.png`) and looked at in the light and the dark theme
+  before release: labels that overlap, text cut off at the edge and symbols that
+  cannot be recognised do not show up in a test that only checks for exceptions.
+- Known gap: the geometry figures of the first exams (`right_triangle`, `rect`,
+  `circle`, `box`, `cylinder`, `scatter`) carry no `alt` text; their prompts state the
+  measurements. The validator counts them (`figures_without_alt`) and requires `alt`
+  on every graph and diagram.
+
+## Checklist before a content change is done
+
+```bash
+python3 tools/generate_content.py --exam <id>       # after: rm -rf content/exams/<id>/{lessons,questions}
+python3 tools/generate_content.py                   # before release: every exam; nothing else may change
+python3 tools/validate_content.py --exam <id>       # must print "all content checks passed"
+python3 tools/build_bundle.py --bump                # once per release; see below
+python3 tools/audit/automated_checks.py --exam <id> # answer keys recomputed
+python3 tools/audit/quality_report.py --exam <id> --tells   # position, length, rank, tier forms
+python3 tools/audit/borrowed.py <id> ...            # wrong choices that are another question's answer
+python3 -m unittest discover -s tools/tests -t .    # thresholds for all of the above
+dart format --output=none --set-exit-if-changed . && dart analyze lib test integration_test
+```
+
+1. Every rule above, by reading: all hand-written questions; a sample of every generated
+   family at every tier.
+2. The commands above, all passing. Record the length and borrowed figures in
+   `PROGRESS.md`.
+3. New tables or hand-written sets get a test that keeps them complete, distinct from
+   real answers and balanced in length (see `tools/tests/test_wrong_answers.py` and
+   `tools/tests/test_batch3.py`).
+4. One version bump per release: `git checkout master -- content/exams/<released>/exam.yaml
+   content/exams/<released>/content.lock.json`, then `build_bundle.py --bump`. A new exam
+   starts at 1.0.0 (delete its `content.lock.json` before the last build).
+5. A new exam also needs: `Course(...)` in `ap_exams.py` / `ap_exams2.py`,
+   `tools/scaffold_exams.py <id>`, `EXAM_ORDER` and `EXAM_GROUPS` in `build_bundle.py`,
+   icons in `lib/features/home/skill_icons.dart`, the exam lists in
+   `test/unit/ap_exams_test.dart`, `test/unit/skill_icons_test.dart` and
+   `tools/tests/test_ap_courses2.py` or `test_batch3.py`, the generator's name in
+   `tools/generate_content.py` (and in `teaching_ap2.py` if it has its own cards), the last exam in
+   `test/a11y/exam_switcher_scroll_test.dart`, and `README.md`, `PROGRESS.md`,
+   `docs/roadmap.md`.
+6. A new kind of screen (a new stimulus, a long title) is rendered with the Screenshots
+   workflow and looked at before release.
+7. Report what was not done or not checked.

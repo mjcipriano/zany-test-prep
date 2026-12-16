@@ -626,3 +626,589 @@ allusion :: a direct quotation with its source named | a comparison that speaks 
 periodic sentence :: a sentence that states its main clause first | a sentence that repeats its opening phrase at the start of each clause
 imagery :: abstract and general language | language that compares two things without using "like" or "as"
 """)
+
+WRONG["env"] = concepts("""
+predation :: an interaction in which one organism lives inside another and slowly weakens it | an interaction in which two species hunt the same prey
+mutualism :: an interaction in which one species benefits and the other is harmed | an interaction between members of one species that share food
+commensalism :: an interaction in which both species benefit about equally and neither can survive without the other | an interaction in which one species benefits and the other is slowly harmed
+parasitism :: an interaction in which one organism kills another outright and then feeds on its body over several days | an interaction in which an organism lives on a host and both benefit
+competition :: an interaction in which two species divide a resource so that neither is limited by it | an interaction in which one organism feeds on another
+resource partitioning :: the exclusion of one species by another that uses a resource more efficiently | the sharing of one food supply among the members of a single species, which lowers the survival of each
+tundra :: a cold biome of coniferous forest with long, snowy winters and short, mild summers | a dry, treeless biome with hot days and very little rainfall
+taiga :: a cold, treeless biome with permafrost and a short growing season | a biome of coniferous forest on high tropical mountains, where it is cool but never freezes
+tropical rainforest :: a warm, wet biome near the equator with deep, nutrient-rich soil and few species | a warm biome of grasses and scattered trees with a long dry season
+savanna :: a warm grassland biome with no trees at all and no dry season in any year | a warm, wet forest biome with rain in every month of the year
+desert :: a biome that is hot in every month of the year, whatever its rainfall | a biome that receives 50 to 75 cm of precipitation a year, most of it as winter snow
+estuary :: a body of fresh water that collects behind a dam on a river and floods the valley upstream of it | a shallow part of the ocean above the continental shelf
+gross primary productivity :: the energy that producers have left for growth and reproduction after their own respiration | the total energy stored in the bodies of all the consumers in an ecosystem
+net primary productivity :: the total energy that producers capture through photosynthesis | the energy that consumers lose as heat each time one organism feeds on another
+trophic level :: the number of species that feed on a given organism | the amount of energy that is lost as heat each time one organism eats another
+ten percent rule :: the approximate share of energy that is lost as heat at each feeding step | the share of the sunlight striking an ecosystem that its producers convert to chemical energy
+food web :: a single line of feeding relationships from one producer to one top predator | a diagram of the energy stored at each feeding step
+decomposer :: an organism, such as a plant or alga, that makes its own food from sunlight or chemicals and supports the consumers above it | an organism that hunts and feeds on living animals
+carbon cycle :: the movement of an element from weathered rock through soil, water and living things and back to sediment, with no important gas phase | the passage of energy from the sun through producers to consumers
+nitrogen fixation :: the conversion of nitrates in the soil back into nitrogen gas by bacteria that live without oxygen | the uptake of nitrates from the soil by plant roots
+denitrification :: the conversion of nitrogen gas into forms that plants can use | the conversion of ammonia into nitrates by soil bacteria
+phosphorus cycle :: the movement of an element between the atmosphere and living things, mainly as a gas | the movement of water among the oceans, the air and the land through evaporation, precipitation and runoff
+transpiration :: the uptake of water from the soil by the roots of plants | the change of liquid water on the ground into vapor without passing through a plant
+infiltration :: the flow of water over the land surface into streams | the rise of groundwater toward the surface through plant roots
+species richness :: the number of individuals of each species in an area | the variety of genes within one population
+genetic diversity :: the number of different species living in an area | the variety of habitats found within a region
+keystone species :: the species with the largest population in its community, which therefore uses most of its resources | a species whose members are the largest animals in their community
+island biogeography :: the theory that species on islands evolve faster than species on continents | the theory that the number of species in an isolated habitat depends only on its climate and on the length of time it has existed
+ecosystem services :: the work that people do to restore damaged natural systems | the products that people manufacture from natural resources
+provisioning service :: a benefit from nature's control of floods, climate or disease | a benefit from nature that people can enjoy only by leaving it completely untouched
+regulating service :: a benefit from nature in the form of a product such as food, fiber, fuel or fresh water | a benefit from the laws that protect natural areas
+habitat fragmentation :: the complete conversion of a habitat to farmland or housing | the gradual replacement of one community by another over time
+ecological tolerance :: the largest population of a species that an area's food, water and shelter can support over time | the ability of a community to return to its original state after a disturbance
+primary succession :: the regrowth of a community after a fire or storm that leaves the soil | the final, stable community that develops in an area
+secondary succession :: the development of a community on bare rock or sand that has never had any soil | the loss of species from a community after a disturbance
+pioneer species :: the organisms that dominate a mature, stable community at the end of succession | the last organisms to arrive as a community develops
+generalist species :: a species that needs a narrow range of food and habitat | a species that produces many offspring and gives each of them very little care
+specialist species :: a species that can use many kinds of food and habitat | a species whose population stays near what its habitat can support
+K-selected species :: a species with many small offspring that receive no parental care and a population that rises and crashes with conditions | a species that can live in many habitats and eat many foods
+r-selected species :: a species with few offspring, each given long care, and a population that changes little from year to year | a species that needs one narrow kind of habitat
+survivorship curve :: a graph of the size of a population over time | a graph of the average number of offspring that females of a population have at each age
+carrying capacity :: the size at which a population is growing at its fastest rate | the number of individuals of a species living in a given area at one moment
+overshoot :: the leveling off of a population's growth as it approaches the largest size its environment can support | the rapid growth of a small population with plentiful resources
+density-independent factor :: a limit on population that acts only when the population is at its most crowded |a resource whose shortage limits the growth of a population
+total fertility rate :: the number of births per 1,000 people in a year | the number of children needed to keep a population the same size
+replacement-level fertility :: the average number of children that a woman in a given country actually has in her lifetime | the birth rate at which a population doubles in one generation
+demographic transition :: the movement of people from rural areas to cities as a country industrializes and develops | the shift of a country from low birth and death rates to high ones
+age structure diagram :: a graph of a country's birth rate and death rate over the course of its development | a map showing where a country's people live
+convergent boundary :: a place where two plates pull away from each other and new crust forms | a place where a plate moves over a stationary hot spot
+divergent boundary :: a place where two tectonic plates collide | a place where one plate slides sideways past another
+transform boundary :: a place where one plate sinks beneath another | a place where new crust forms as plates separate
+watershed :: an underground layer of rock that holds water | the level below which the ground is completely saturated with water
+soil horizon :: the share of sand, silt and clay particles in a sample of soil | the depth to which plant roots reach
+soil texture :: the amount of organic matter in a soil | the arrangement of a soil into distinct layers
+porosity :: the ease with which water moves through soil or rock | the share of a soil's weight that is clay
+permeability :: the fraction of a soil or rock that is made up of empty pores | the ability of a soil to hold nutrients on its particles
+troposphere :: the layer of the atmosphere that holds the ozone layer | the outermost layer of the atmosphere, which fades into space
+stratosphere :: the layer of the atmosphere nearest the ground, where clouds and storms form | the layer of the atmosphere where most water vapor is found
+Coriolis effect :: the rising of warm air at the equator and its sinking at about 30° latitude | the pull of the moon and sun on the oceans
+El Niño :: a periodic warming of the western tropical Pacific that brings drought to Peru | a seasonal reversal of winds that brings heavy rain to South Asia
+Green Revolution :: the late-twentieth-century shift away from synthetic chemicals toward organic farming, crop rotation and local markets | the first domestication of plants and animals about ten thousand years ago
+monoculture :: the planting of several crops together in one field | the planting of one small plot with many varieties of the same crop
+tilling :: the planting of seeds in undisturbed soil through the last crop's residue | the planting of a cover crop to protect soil between harvests
+slash-and-burn agriculture :: the planting of crops in level strips along the contours of a slope so that rain soaks in and soil stays in place | the growing of crops among trees that are left standing
+drip irrigation :: the flooding of a whole field with water from a canal | the spraying of water over a whole field from a long rotating arm
+salinization :: the loss of topsoil to wind and water | the saturation of soil with water as the water table rises
+waterlogging :: the crusting of soil with salt left behind when irrigation water evaporates | the lowering of the water table by heavy pumping
+integrated pest management :: the control of pests by spraying one broad-spectrum chemical on a fixed schedule, whether or not pests are present | the control of pests without any use of chemicals
+pesticide resistance :: the buildup of a pesticide in the tissues of animals that feed on sprayed crops | the killing of helpful insects along with the pests
+concentrated animal feeding operation :: a ranch on which livestock graze freely over open land and are moved from pasture to pasture | a fenced pond in which fish are raised
+overgrazing :: the raising of large numbers of animals in crowded pens | the moving of livestock from pasture to pasture often enough that the plants in each can recover
+aquaculture :: the catching of wild fish with large nets | the growing of crops in water without soil
+tragedy of the commons :: the overuse of privately owned land by its owner for short-term profit | the passing of a cost, such as pollution, to people who took no part in the sale or purchase that produced it
+maximum sustainable yield :: the largest harvest that can be taken from a population in a single year before it is wiped out | the largest population that an environment can support
+bycatch :: the catching of more fish than a population can replace | the fish that a boat is licensed to catch
+ecological footprint :: the total mass of carbon dioxide and other greenhouse gases that a person's activities release in a year | the area of land that a person owns or occupies
+clearcutting :: the removal of only the oldest trees from a forest | the planting of trees on land that has been logged
+selective cutting :: the harvest of every tree on a tract in a single operation | the replanting of a logged area with seedlings of a single fast-growing species of tree
+prescribed burn :: a wildfire that is allowed to burn without any control | a strip of cleared land made to stop a fire from spreading
+surface mining :: the extraction of minerals through shafts and tunnels | the dissolving of minerals underground with chemicals and the pumping of the solution to the surface
+overburden :: the waste left after ore has been crushed and processed | the rock that contains enough of a mineral to be worth mining
+tailings :: the soil and rock that must be removed to reach an ore deposit | the metal that remains after ore is smelted
+urban sprawl :: the movement of people from the countryside into dense city centers | the building of dense housing close to public transit
+impervious surface :: a layer of rock or clay that holds groundwater | a surface of gravel or porous pavers that lets rain soak into the ground
+nonrenewable resource :: a resource that is replaced as fast as it is used | a resource that cannot be used up however fast it is consumed, such as sunlight or wind
+cogeneration :: the burning of two fuels together in one power plant | the storage of electricity for use at times of peak demand
+coal :: a solid fossil fuel formed from ancient plant matter, which burns with almost no ash, soot or sulfur dioxide |a solid fuel that releases the least carbon dioxide per unit of energy
+natural gas :: a fossil fuel made mostly of carbon that is mined as a solid and burned mainly for electricity | a fuel made by fermenting crops such as corn
+hydraulic fracturing :: the removal of the rock and soil above a deposit in order to reach coal or oil sands that lie near the surface | the pumping of steam into old wells to thin heavy oil
+nuclear fission :: the joining of light atomic nuclei to release energy | the natural decay of an unstable nucleus over time
+radioactive half-life :: the time needed for all of a radioactive sample to decay | half the time needed for a radioactive sample to become safe
+photovoltaic cell :: a device that uses sunlight to heat water for a building | a device that stores electricity made by wind turbines
+passive solar design :: the use of pumps, fans and rooftop collectors to gather the sun's heat and move it through a building's rooms | the use of panels to convert sunlight into electricity
+hydroelectric power :: electricity generated by passing a current through water to split it into two gases | electricity generated from steam heated by burning fuel
+geothermal energy :: energy from the sun stored in the upper layer of the ocean | energy released by burning gases from landfills
+biomass :: the total energy stored in fossil fuels | fuel made from the remains of ancient plants
+primary pollutant :: a harmful substance that forms in the air from other emissions | the most abundant harmful substance in a sample of air
+secondary pollutant :: a harmful substance released directly into the air from a tailpipe or smokestack | a harmful substance present in the air in small amounts
+particulate matter :: gases that react in sunlight to form ozone | gases too heavy to rise, which collect near the ground
+acid deposition :: rain made acidic by the carbon monoxide that vehicles and furnaces release | the settling of soot and dust on buildings
+photochemical smog :: a gray haze of smoke and sulfur dioxide that forms over cities burning large amounts of coal in cold weather | a haze of water droplets that forms on cold mornings
+thermal inversion :: a layer of cold air above warmer air near the ground, which disperses pollutants | the warming of a city compared with the countryside around it
+catalytic converter :: a device that removes soot particles from a smokestack's exhaust by giving them an electric charge | a device that recovers gasoline vapor at a filling station
+scrubber :: a device that uses charged plates to remove ash from exhaust | a device in a car's exhaust system that converts carbon monoxide and nitrogen oxides to less harmful gases
+electrostatic precipitator :: a device that sprays exhaust gases with a limestone slurry to remove sulfur dioxide | a device that filters exhaust through fabric bags
+radon :: a gas given off by new carpet, paint and furniture that irritates the eyes and throat | a radioactive metal that is mined as fuel for nuclear reactors
+volatile organic compound :: a metal that is released as a vapor when coal is burned | a carbon-based chemical that does not evaporate or break down
+noise pollution :: excess artificial light that disrupts wildlife at night | the crowding of radio channels by too many transmitters
+point source :: pollution that comes from many scattered places | the place where a river begins
+nonpoint source :: a single pipe, ditch or smokestack from which pollution is discharged into the environment | a source of pollution that lies outside a watershed
+eutrophication :: the clouding of water by soil washed from farms and building sites | the buildup of a toxin in the tissues of fish
+hypoxia :: a condition of very high nutrient levels in water | a condition of low pH in water
+biochemical oxygen demand :: the amount of oxygen dissolved in a sample of water | the least amount of dissolved oxygen that fish and other animals need in order to survive in water
+bioaccumulation :: the rise in a substance's concentration from each feeding level to the next one up | the breakdown of a substance by living things
+biomagnification :: the buildup of a substance in the body of one organism over the course of its lifetime | the dilution of a substance as it moves up a food chain
+LD50 :: the dose of a substance that kills all of a test population | the largest dose of a substance that has no effect on test animals
+endocrine disruptor :: a chemical that damages the nervous system | a chemical that causes cancer
+sanitary landfill :: an open pit where solid waste is dumped and left without any liner, compaction or cover | a plant where waste is burned to make electricity
+leachate :: the methane and other gases given off by buried waste as it decays without oxygen | the soil used to cover buried waste each day
+composting :: the burning of organic waste at high temperature to reduce its volume | the burial of organic waste in lined cells
+stratospheric ozone depletion :: the buildup of a harmful gas near the ground on sunny days | the warming of the lower atmosphere by gases that trap heat leaving Earth's surface
+chlorofluorocarbons :: gases from burning fossil fuels that react to form acid rain | natural gases, such as water vapor and carbon dioxide, that trap most of the heat leaving Earth's surface
+greenhouse effect :: the warming of Earth's surface as the ozone layer thins and admits more ultraviolet light | the warming of cities by pavement and buildings
+global warming potential :: a measure of how much of a gas a country releases each year | a measure of how long a gas remains in the atmosphere before it is broken down or absorbed by the ocean
+carbon sequestration :: the release of stored carbon when forests are cleared | the trading of permits to emit carbon dioxide
+albedo :: the share of incoming sunlight that a surface absorbs | the heat that a surface gives off at night
+positive feedback loop :: a process in which a change causes effects that reduce the original change | a process that benefits an ecosystem
+thermal expansion :: the rise in sea level caused by the melting of glaciers and ice sheets | the spread of warm surface water toward the poles
+ocean acidification :: the rise in the pH of seawater as it warms | the pollution of seawater by acid rain
+coral bleaching :: the breaking of reefs by storms and boat anchors | the dissolving of the limestone skeletons of reef-building animals as seawater becomes more acidic
+invasive species :: a native species whose numbers have grown quickly after a predator was removed | a species that people have moved to a new area where it causes no harm
+endangered species :: a species that no longer exists anywhere | a species found in only one place on Earth
+temperate grassland :: a biome of grasses that is warm in every month and has two rainy seasons a year | a biome of grasses and reeds that grow in standing water for most of the year
+temperate seasonal forest :: a biome of broadleaf trees that keep their leaves all year, with warm, wet weather in every month | a biome of low, tough-leaved shrubs with mild, wet winters and hot, dry summers
+wetland :: a deep lake whose cold bottom water never mixes with the water at its surface | a stretch of fast, shallow water where a stream runs over rocks
+indicator species :: a species that is the most abundant in its ecosystem and so is the easiest to count | a species that people have chosen as the symbol of a conservation campaign
+cultural service :: a benefit from nature in the form of a crop or animal that people have domesticated | a benefit that people create by building parks, gardens and zoos in cities
+supporting service :: a subsidy that a government pays to farmers who protect wildlife on their land | a benefit that people receive from nature only through recreation and tourism
+density-dependent factor :: a limit on population that weakens as the population becomes more crowded | a change in the weather that kills a fixed share of a population, whatever its size
+biotic potential :: the number of offspring that an average female actually raises to adulthood | the total mass of living tissue that a population adds in one year
+infant mortality rate :: the number of deaths in a year for every 1,000 people in a population | the share of women who die of causes related to pregnancy or childbirth
+rain shadow :: a wet region on the side of a mountain range that faces the wind | a dry belt near 30° latitude where air that rose at the equator sinks
+La Niña :: a cold current that flows north along the coast of South America in every year | a yearly shift of the winds that brings a dry season to South Asia
+desertification :: the natural shift of a desert's sand dunes with the prevailing wind | the planting of drought-resistant crops on land too dry for ordinary ones
+crop rotation :: the growing of two crops in alternating strips across the same field in one season | the plowing of a harvested crop's stalks back into the soil
+genetically engineered crop :: a crop bred over many generations by saving seed from the best plants | a crop grown without synthetic fertilizers or pesticides
+saltwater intrusion :: the flooding of coastal streets by seawater during the highest tides | the washing of road salt into streams and lakes with melting snow
+wind energy :: the use of moving air to cool a building without fans or air conditioners | electricity generated by burning gas in a turbine like a jet engine
+hydrogen fuel cell :: a device that burns hydrogen in an engine to turn a generator | a device that stores electricity in chemicals and must be recharged from the grid
+crude oil :: a liquid fuel pressed from the seeds of crops such as soybeans and canola | a liquid fossil fuel that is burned just as it comes from the ground, with no refining
+carbon monoxide :: a colorless, odorless gas that animals breathe out and plants take in | a brown gas from engines that reacts in sunlight to form smog
+asbestos :: a metal once added to paint and gasoline, which can damage a child's developing brain | a gas given off by the glues in pressed-wood furniture and paneling
+thermal pollution :: the warming of the whole atmosphere by gases that trap heat | the smoke and heat given off by wildfires and burning fields
+persistent organic pollutant :: a natural carbon-based chemical that bacteria break down within a few days | a metal, such as lead or mercury, that stays toxic however long it lies in soil
+secondary treatment :: the stage of sewage treatment in which screens and settling tanks remove large objects and solids | the stage of sewage treatment in which chlorine, ozone or ultraviolet light kills the remaining microbes
+hydrofluorocarbons :: synthetic compounds that destroy ozone faster than the refrigerants they replaced | natural gases released by the oceans that help to rebuild the ozone layer
+""")
+
+WRONG["mac"] = concepts("""
+scarcity :: the condition in which a good's price is too high for most buyers to afford | a temporary situation in which sellers run out of a product at the current price
+opportunity cost :: the total amount of money spent in order to obtain a good or service | the value of all the alternatives given up when a choice is made, added together
+marginal analysis :: the comparison of the total benefit of an activity with its total cost over its whole life | the study of how an entire economy grows and changes over time
+production possibilities curve :: a graph of the quantities of one good that buyers are willing to purchase and sellers are willing to offer at each price | a graph of the output a firm can produce as it hires additional workers
+absolute advantage :: the ability to produce a good using resources that no other producer has any access to | the ability to sell a good at a lower price than any competitor
+comparative advantage :: the ability to produce more of a good than another producer with the same resources | the ability to produce every good more cheaply than a trading partner can
+specialization :: the production by one person or country of everything it consumes | the division of a market among a few large producers
+terms of trade :: the taxes and limits that a government places on imported goods | the difference between the value of a country's exports and its imports
+law of demand :: the principle that a higher price increases the quantity buyers want | the principle that, other things equal, buyers want more of a good when their incomes rise
+law of supply :: the principle that a higher price reduces the quantity sellers offer | the principle that, other things equal, sellers offer more of a good when their costs of production rise
+shortage :: a situation in which a good's price has risen so high that most buyers can no longer afford it | a situation in which a resource is limited relative to people's wants
+surplus :: a situation in which buyers pay less for a good than the most they would have been willing to pay | the amount by which a firm's revenue exceeds its total costs
+gross domestic product :: the market value of all goods and services produced by a country's citizens, wherever they live | the total income that a country's households have left after paying taxes
+nominal GDP :: the value of a country's final output after subtracting the value of the capital worn out in producing it | the value of a country's output per person in a given year
+real GDP :: the value of a country's final output measured in the prices of the current year | the value of a country's output after subtracting worn-out capital
+business cycle :: the steady long-run rise in an economy's capacity to produce | the seasonal rise and fall of sales in industries such as retailing and farming
+GDP deflator :: a price index for a fixed basket of goods and services bought by a typical urban household, found by dividing its current cost by its base-year cost | the amount by which output at current prices exceeds output at base-year prices
+consumer price index :: a measure of the prices of all final goods and services produced in an economy | a measure of the average income of a typical household after it has been adjusted for changes in the cost of living
+inflation :: a rise in the price of one good relative to the prices of other goods | a sustained rise in the quantity of goods and services an economy produces
+labor force :: all people aged 16 and over, whether or not they are working or looking for work | all people who currently hold a full-time or part-time job
+unemployment rate :: the percentage of the adult population that does not have a job | the percentage of the labor force that has been out of work for more than six months
+frictional unemployment :: joblessness caused by a recession that reduces spending throughout the economy | joblessness of workers whose skills are no longer wanted by any employer
+structural unemployment :: joblessness of workers who are briefly between jobs while they search for a position that suits them | joblessness that rises and falls with the seasons of the year
+cyclical unemployment :: joblessness that remains even when the economy is producing at its full potential | joblessness caused by new technology that makes certain skills obsolete
+aggregate demand :: the quantity of a single good that buyers want at each price | the total quantity of output that firms are willing to produce and sell at each price level
+short-run aggregate supply :: the total quantity of goods and services that buyers want at each price level | the level of output an economy produces once every wage and price has fully adjusted to a change in total spending
+long-run aggregate supply :: the total output firms produce at each price level while wages are fixed by contract, shown as an upward-sloping curve | the largest output an economy has ever produced
+full-employment output :: the level of real GDP at which every adult in the country has a job | the largest output an economy can produce for a short time by overworking its resources
+recessionary gap :: the amount by which an economy's output this year is below what it produced in the year before | the amount by which government spending exceeds tax revenue in a downturn
+inflationary gap :: the amount by which this year's rate of inflation is above the rate the central bank aims for | the difference between the nominal and the real rate of interest
+demand-pull inflation :: a rise in the price level caused by higher costs of production | a fall in the price level caused by a sharp drop in total spending across the economy
+cost-push inflation :: a rise in the price level that people expect and build into their wage contracts | a rise in the price level caused by a larger money supply
+stagflation :: a combination of falling prices and falling output | a combination of rising prices and rapidly rising output
+sticky wages :: pay that rises automatically each year with the cost of living | pay that is set by the government and cannot fall below a legal minimum
+wealth effect :: the change in exports that results when a change in the price level alters the prices foreigners pay | the rise in total income that follows an initial increase in spending as each dollar is spent again and again by others
+long-run self-adjustment :: the return of an economy to full employment as the government changes its taxes and spending | the tendency of prices to stay fixed when demand changes
+fiscal policy :: the use of the money supply and interest rates to influence the economy | the rules that govern how much banks may lend
+expansionary fiscal policy :: a purchase of government bonds by the central bank meant to lower interest rates and raise spending | a law requiring the government to spend no more than it collects in taxes each year
+contractionary fiscal policy :: a sale of government bonds by the central bank meant to raise interest rates and slow spending | a limit set by law on the total amount that the government is allowed to borrow
+automatic stabilizers :: spending increases and tax cuts that Congress debates and passes after a recession has begun | limits on the size of the deficit that a government may run
+policy lag :: the time it takes an economy to return to full employment by itself when no policy is used | the period for which a tax cut or spending program remains in effect
+marginal propensity to consume :: the fraction of total income that households spend | the fraction of an additional dollar of income that is saved
+marginal propensity to save :: the fraction of total income that households save | the fraction of an additional dollar of income that is spent on imports
+spending multiplier :: the ratio of the change in tax revenue to the change in real GDP that caused it | the fraction of each additional dollar of income that households choose to spend instead of saving it
+tax multiplier :: the ratio of the total change in real GDP to the change in government purchases that caused it | the share of an additional dollar of income that is paid in taxes
+budget deficit :: the amount by which a country's spending on imports exceeds its earnings from exports in one year | the interest that a government must pay each year on what it has borrowed
+national debt :: the total amount that a country's residents owe to lenders in other countries | the total amount that a country's households and firms owe to banks
+crowding out :: the reduction in household consumption caused by an increase in income taxes that lowers take-home pay | the fall in exports caused by government limits on trade
+medium of exchange :: the function of money as a reserve that banks must hold against their customers' deposits | the function of money as a common measure for stating prices
+store of value :: the function of money as something accepted in payment for goods | the function of money as a standard for stating prices and recording debts
+unit of account :: the function of money as a record of how much each customer has deposited in a bank | the function of money as a way to save purchasing power
+M1 :: a measure of the money supply made up of savings accounts, certificates of deposit and money market funds | a measure of the reserves that banks hold at the central bank
+demand deposit :: a bank account from which funds can be withdrawn only after a fixed term | the amount of money that the public wants to hold at each interest rate
+fractional reserve banking :: a system in which banks must keep every dollar of their deposits on hand | a system in which only the central bank is allowed to accept deposits and make loans to firms
+required reserves :: the funds a bank holds above the legal minimum and is therefore free to lend out | the total deposits that customers have placed in a bank
+excess reserves :: the deposits that a bank has accepted beyond the amount for which it is insured | the loans that a bank has made beyond what regulators allow
+money multiplier :: the total change in real GDP that results from each dollar of new government spending, equal to one divided by the marginal propensity to save | the number of times a dollar is spent in a year
+bond :: a share of ownership in a corporation that entitles its holder to a part of the firm's profits | a deposit in a bank that can be withdrawn at any time
+nominal interest rate :: the rate of interest after the rate of inflation has been subtracted | the rate that banks charge one another for overnight loans
+real interest rate :: the stated rate of interest on a loan, before any adjustment | the rate of interest that the central bank charges on its loans to banks
+central bank :: the largest commercial bank in a country, which holds most of its deposits | the government department that collects taxes and pays the government's bills
+open market operations :: the lending of reserves by the central bank directly to commercial banks that are short of funds | the buying and selling of foreign currencies by the Treasury
+discount rate :: the interest rate that banks charge their most creditworthy business borrowers for short-term loans | the amount by which a bond's price is below its face value
+reserve requirement :: the fraction of deposits that banks choose to hold beyond the legal minimum | the interest rate that the central bank pays on balances banks keep with it
+federal funds rate :: the interest rate the central bank charges on loans it makes to banks | the interest rate that the Treasury pays on the bonds it sells to the public
+interest on reserves :: the rate banks pay the central bank when they borrow from it | the rate banks pay depositors on their savings accounts
+expansionary monetary policy :: action by the central bank that shrinks the supply of money in order to push interest rates up and slow spending | a tax cut or spending increase meant to raise total spending
+contractionary monetary policy :: action by the central bank that adds to the supply of money in order to bring interest rates down and lift spending | a tax increase or spending cut meant to reduce total spending
+money demand :: the amount of new loans that households and firms want to take out from banks at each interest rate | the amount of money that the central bank chooses to supply
+loanable funds market :: the market in which the central bank buys and sells government bonds, setting the nominal interest rate | the market in which currencies are exchanged
+quantity theory of money :: the theory that a change in the money supply permanently changes real output and leaves the price level unchanged | the theory that money has no effect on prices
+velocity of money :: the rate at which a country's supply of currency and deposits grows from one year to the next | the number of times banks can lend each dollar of reserves
+short-run Phillips curve :: a curve showing that inflation and unemployment rise and fall together | a curve showing the output firms supply at each price level
+long-run Phillips curve :: a downward-sloping line showing that lower unemployment can be bought permanently with higher inflation | a vertical line at the level of full-employment output
+natural rate of unemployment :: the share of the labor force that is without work at the bottom of a typical recession | the lowest rate of joblessness that an economy has ever reached
+expected inflation :: the rate at which prices actually rose over the past year | the rate of price increase that the central bank has set as its target
+supply shock :: a sudden change in consumer or government spending | a gradual increase in the stock of capital and the skills of workers
+deflation :: a fall in the rate at which the general level of prices is rising | a sustained fall in the quantity of goods and services produced
+economic growth :: a rise in an economy's nominal output caused by higher prices | a recovery of output to its earlier level after a recession ends
+productivity :: the total amount of output that an economy produces in a year | the number of hours that an average employee works in a typical week of the year
+human capital :: the money that workers have saved and invested for retirement | the total number of people who are working or looking for work
+physical capital :: the stocks, bonds and bank deposits that households and firms own | the land and natural resources used in producing goods
+technological progress :: an increase in the number of machines available to each worker | an increase in the share of the population that has a job
+supply-side policy :: government action meant to increase total spending by raising its own purchases or cutting taxes during a recession | central bank action that lowers interest rates
+balance of payments :: the difference between what a government spends and what it collects in taxes in a single year | the record of a country's exports and imports of goods only
+current account :: the part of a country's international accounts that records purchases and sales of stocks, bonds and real estate | the checking accounts held in a country's banks
+capital and financial account :: the part of a country's international accounts that records trade in goods and services | the record of a government's spending on roads and buildings
+trade deficit :: the amount by which a government's spending exceeds its tax revenue | the amount by which a country's exports exceed its imports
+net exports :: the total value of the goods and services a country sells abroad | the value of a country's imports minus the value of its exports
+capital inflow :: the movement of a country's savings abroad to buy foreign assets | the payment that a country receives for the goods it exports
+exchange rate :: the interest rate that banks in one country charge banks in another | the ratio of one country's price level to another country's
+foreign exchange market :: the market in which countries trade goods and services | the market in which savers lend to borrowers in other countries
+appreciation :: a rise in the prices of goods and services within a country over a year | an increase in the quantity of a currency that a central bank issues
+depreciation :: a fall in the prices of goods and services within a country over a year | a decrease in the quantity of a currency that a central bank issues
+tariff :: a payment from the government to domestic producers for each unit they sell abroad | a rule that imported goods must meet the same safety standards as domestic ones
+quota :: a tax that is collected on each unit of a good that is imported | a complete ban on trade with another country
+final good :: a good that has been fully paid for by the buyer | a good used up by a firm in producing something else
+intermediate good :: a good of medium quality and price | a good that is bought by a household for its own use
+value added :: the total amount for which a firm sells its output | the tax collected on a good at each stage of production
+underground economy :: the extraction of minerals, oil and gas from below the surface of the land | goods made in a country by foreign firms
+expenditure approach :: the calculation of GDP by adding the incomes that households earn from wages, rent, interest and profit | the totaling of government spending
+income approach :: the calculation of GDP by adding what households, firms, government and foreigners spend on final output | the totaling of tax revenue
+circular flow :: the regular rise and fall of output over the course of the business cycle | the movement of goods between countries that trade with each other
+GDP per capita :: a country's total output divided by the number of people who hold jobs | a country's total output in its capital city
+consumption :: spending by firms on machinery, buildings and additions to their inventories | the using up of capital goods over time
+investment spending :: the purchase of stocks and bonds by households that are saving for the future | household spending on durable goods such as cars
+government purchases :: all payments by government, including benefits for which nothing is received in return | spending by government on imports only
+transfer payment :: a payment from a household to a firm in exchange for a good or service | a payment that moves money between two banks
+liquidity :: the rate of return that an asset pays its holder each year | the total value of the assets that a person or firm owns
+stock :: a certificate of debt that pays its holder a fixed rate of interest | the goods that a firm holds in its warehouse
+rate of return :: the price at which an asset can be sold today | the interest rate that the central bank charges
+present value :: the amount that a sum of money held today will grow to at a future date | the current market price of a share
+financial intermediary :: a government agency that insures deposits against the failure of a bank | a firm that sells goods on credit
+bank assets :: the things a bank owes to others, chiefly the deposits of its customers | the profits a bank pays to its owners
+bank liabilities :: the things a bank owns or is owed, such as reserves and loans | the fines a bank pays to regulators
+monetary base :: the total of checkable deposits and savings deposits held at commercial banks | the lowest interest rate that banks charge
+M2 :: a measure of the money supply that counts only the currency held by the public and the reserves that banks keep on deposit at the central bank | total bank lending
+private saving :: the amount by which a government's tax revenue exceeds its spending | the profits that firms pay out to their owners
+public saving :: the income that households have left after paying taxes and buying goods | the money that citizens deposit in government-owned banks
+national saving :: the total amount that a country's residents have deposited in its banks | the gold and foreign currency held by a central bank
+""")
+
+WRONG["mic"] = concepts("""
+normal good :: a good for which demand rises when its own price falls | a good that most households buy in about the same amount whatever their incomes
+inferior good :: a good of lower quality than others sold in the same market | a good for which demand falls when its own price rises, other things equal
+substitute goods :: two goods that are usually bought and used together | two goods whose prices tend to rise and fall together because they share inputs
+complementary goods :: two goods that satisfy the same want, so that buyers choose one or the other | two goods that are produced together from the same raw material
+change in quantity demanded :: a shift of the whole demand curve when buyers' incomes or tastes change | a change in the amount of a good that sellers bring to market
+change in demand :: a movement from one point to another along a demand curve when the price of the good itself changes | a change in the price buyers must pay after a tax is imposed
+consumer surplus :: the amount by which the quantity buyers want exceeds the quantity sellers offer at the current price | the total amount of money that buyers spend on a good in a market
+producer surplus :: the amount by which the quantity sellers offer exceeds the quantity buyers want at the current price | the profit that remains after a firm pays all of its costs
+deadweight loss :: the revenue that a government collects from a tax on a good | the money that sellers lose when a price ceiling forces them to accept less than the market price for their goods
+price ceiling :: a legal minimum price, set above the market price | a tax that rises as the price of a good rises
+price floor :: a legal maximum price, set below the market price | the lowest price at which a firm can cover its costs
+tax incidence :: the total revenue that a government collects from a tax | the fall in the quantity sold that a tax causes
+price elasticity of demand :: a measure of how strongly the price of a good responds to a change in the quantity sold | the slope of the demand curve
+elastic demand :: demand for which the quantity bought stays almost the same when the price of the good rises or falls sharply | demand that increases when consumers' incomes rise
+inelastic demand :: demand for which the percentage change in quantity is larger than the percentage change in income | demand that never changes over time
+perfectly inelastic demand :: demand for which any rise in price, however small, reduces the quantity demanded to zero | demand shown as a horizontal line
+total revenue test :: a method of finding a firm's profit by subtracting its total cost from its total revenue at each possible level of output | a comparison of this year's sales with last year's
+income elasticity of demand :: a measure of how strongly consumers' incomes respond to a change in the prices that they must pay | the share of income spent on a good
+cross-price elasticity of demand :: a measure of how strongly the quantity demanded of a good responds to a change in that good's own price over time | the ratio of two goods' prices
+price elasticity of supply :: a measure of how strongly the quantity demanded responds to a change in the costs of production | the slope of the supply curve
+utility :: the usefulness of a good as measured by the price buyers pay for it | the money a consumer has left after buying a good
+marginal utility :: the total satisfaction from all the units of a good that a person consumes | the satisfaction from a good divided by its price
+law of diminishing marginal utility :: the principle that a person's total satisfaction falls with each additional unit of a good that is consumed | the principle that people buy less of a good as its price rises
+utility-maximizing rule :: the principle that a consumer does best by buying the good that gives the highest total satisfaction, whatever its price may be | the principle that all income should be spent
+marginal product :: the total output of a firm divided by the number of workers it employs | the extra money a firm takes in when it sells one more unit of what it makes
+law of diminishing marginal returns :: the principle that, with other inputs fixed, a firm's total output eventually falls to zero as it goes on hiring more and more workers | the principle that long-run average cost rises as a firm grows larger
+fixed cost :: a cost that rises in step with the quantity of output produced | the total cost of production divided by the number of units made
+variable cost :: a cost that stays the same whatever quantity of output is produced | a cost that the firm has already paid and cannot get back
+marginal cost :: the total cost of production divided by the quantity of output | the cost of the inputs that do not change with output
+average total cost :: the cost of the most expensive unit that the firm produces | the cost of labor and materials for a typical unit of output
+explicit cost :: the value of the owner's own time and resources, for which no payment is made | a cost that cannot be recovered once it is paid
+implicit cost :: a cost for which the firm writes a check to someone outside it, such as wages, rent or interest | a cost that is hidden from the firm's customers
+accounting profit :: total revenue minus all opportunity costs, including those for which no money is paid | total revenue divided by total cost
+economic profit :: total revenue minus only the costs that are paid in money | the profit a firm reports on its tax return
+economies of scale :: the fall in average fixed cost in the short run as a firm spreads its overhead over more units | the savings from producing several different products together
+diseconomies of scale :: the rise in marginal cost in the short run as more workers share a fixed amount of equipment | the fall in long-run average cost as a firm grows
+perfect competition :: a market with many sellers of slightly different products | a market in which a few large firms compete fiercely with one another on price
+price taker :: a firm that can set its own price because it has no close rivals in the market it serves | a buyer who pays whatever price a seller asks
+short-run supply curve :: the portion of a competitive firm's average total cost curve that lies above marginal cost | the firm's demand curve
+marginal revenue :: total revenue divided by the number of units sold | the additional profit from selling one more unit of output
+profit-maximizing rule :: the principle that a firm should produce the quantity at which total revenue is as large as possible | the principle that price should equal average total cost
+shutdown rule :: the principle that a firm should stop producing in the short run whenever price is below average total cost | the principle that a firm should leave an industry in the long run when it has losses
+sunk cost :: a cost that changes with the quantity of output | the opportunity cost of resources that the firm owns
+normal profit :: the profit that the average firm in an industry reports to its shareholders in a typical year of business | the largest profit a firm can earn
+long-run equilibrium :: the state of a competitive market in which every firm earns the largest economic profit that it has ever made | the point at which a firm's revenue first covers its variable cost
+free entry and exit :: the right of consumers to buy from any seller they choose | the ability of a firm to change its price without losing customers
+allocative efficiency :: the production of each unit of output with the fewest possible workers | the equal division of goods among all consumers
+productive efficiency :: the production of the mix of goods that consumers value most highly | the use of the newest technology available
+monopoly :: a market with a single buyer of a product or resource | a market with a few large sellers who watch one another closely
+barrier to entry :: a cost that a firm must pay in order to leave a market | a tax on goods brought in from another country
+natural monopoly :: an industry in which one firm owns the entire supply of a natural resource, such as a mineral deposit or a spring | a monopoly created by a government license
+price discrimination :: the practice of charging a price below cost for a time in order to drive rival firms out of the market altogether | the practice of charging more for higher quality
+monopolistic competition :: a market with a few large sellers of identical products and high barriers | a market with one seller and many buyers
+product differentiation :: the practice of charging different groups of customers different prices for a product that is identical | the production of several unrelated products by one firm
+excess capacity :: the production of more output than consumers are willing to buy at the current price | the ownership of more factories than a firm's rivals have
+oligopoly :: a market with many small sellers of differentiated products | a market with a single seller
+cartel :: a single firm that controls the entire supply of a product | a group of buyers who agree to purchase from only one seller
+game theory :: the study of how consumers divide their budgets among goods | the study of how firms choose the cheapest combination of labor and capital to produce a given output
+dominant strategy :: the strategy chosen by the largest firm in a market, which its rivals then copy | a choice that is best only if the rival cooperates
+Nash equilibrium :: an outcome in which the players together receive the highest total payoff that the game makes available to them | an outcome in which every player chooses the same strategy
+derived demand :: the demand for a good that rises when the price of one of its substitutes goes up | the demand for a product that comes from advertising
+marginal revenue product :: the additional output a firm gains by employing one more unit of an input | the total revenue a firm earns divided by the number of workers
+marginal factor cost :: the total amount a firm spends on an input divided by the number of units it employs | the average wage a firm pays its workers
+profit-maximizing hiring rule :: the principle that a firm should go on employing workers up to the point where the output added by the last one hired falls to zero | the principle that wages should equal average product
+least-cost rule :: the principle that a firm should use only the input with the lowest price | the principle that a firm should hire each input until the marginal product of that input has fallen to zero
+wage taker :: a firm that sets the rate of pay in its labor market because it is the only employer of that kind of worker there | a worker who accepts the first job offered
+monopsony :: a market with a single seller of a product | a market in which a union represents all the workers
+human capital :: the machines and buildings that workers use in production | the money a firm sets aside to pay its workers
+compensating differential :: extra pay that rewards workers who have more education and training | the gap in pay between union and non-union workers
+economic rent :: the price paid for the use of land or a building for a period of time | the return that just keeps a resource in its current use
+labor union :: an association of employers that jointly sets wages for everyone working in an industry | a government agency that enforces workplace safety rules
+minimum wage :: a legal ceiling on the hourly pay employers may offer | the lowest pay a worker is willing to accept for a job
+negative externality :: a cost of an activity that is paid by the buyer through a higher price | a loss that a firm suffers when demand for its product falls and its revenue drops
+positive externality :: a benefit of an activity that goes to the person who paid for it | a gain that a firm receives when the costs of its inputs fall and its profit rises
+marginal social cost :: the cost that the production of one more unit imposes on bystanders alone | the total cost of producing a good
+marginal social benefit :: the benefit that one more unit gives to the person who buys it | the total benefit of a good to all of society
+Pigouvian tax :: a tax on income that takes a larger share from those who earn more | a payment to firms that reduce their pollution
+subsidy :: a tax collected on each unit of a good that is sold | a legal limit on the quantity of a good that may be produced
+public good :: a good that is provided by the government, whatever its characteristics | a good that is both rival and excludable
+free rider :: a person who pays for a good but receives no benefit from it | a firm that enters a market without paying a license fee
+nonrival :: describing a good for which there is only one producer | describing a good that people cannot be prevented from using, whether or not they have paid for it
+nonexcludable :: describing a good that one person can use without leaving less for others | describing a good that everyone is required by law to buy
+Lorenz curve :: a graph showing the trade-off between the rate of inflation and the rate of unemployment in an economy | a graph showing the tax revenue collected at each tax rate
+Gini coefficient :: the share of a country's income received by the richest tenth of households | a number that measures the average income of a country
+short run :: a period of less than one year | a period too brief for a firm to change the amount of labor or materials that it uses
+long run :: a period of more than one year | a period in which the size of a firm's plant is fixed but its workforce can change
+total product :: the additional output produced when one more worker is hired | the revenue a firm earns from all the goods it sells
+average product :: the additional output from one more unit of an input | total output multiplied by the price
+total revenue :: the amount that remains after a firm's costs are subtracted from its sales | the price of a good multiplied by the cost of making it
+total cost :: the cost of the inputs whose quantity changes with output | the cost of producing one more unit
+average fixed cost :: the rent, insurance and other overhead that a firm pays in a month | the fixed cost of producing one more unit of output
+average variable cost :: the change in a firm's spending on inputs when output doubles | the change in variable cost from one more unit
+break-even price :: the price equal to the minimum of average variable cost, below which a firm shuts down in the short run | the price at which revenue is greatest
+returns to scale :: the change in output that results when one input is increased and the others are held fixed | the profit a firm earns as it grows larger
+constant returns to scale :: the condition in which marginal cost stays the same as a firm hires more workers | the condition in which output does not change when inputs increase
+minimum efficient scale :: the smallest output at which a firm can cover its variable cost | the lowest price at which a firm will produce
+excise tax :: a tax on a person's total income from all sources | a tax on the value of land and buildings
+progressive tax :: a tax that takes the same share of income at every level of income | a tax that rises each year with inflation
+regressive tax :: a tax whose rate is cut each time the economy slows down | a tax that falls only on businesses, not on households
+proportional tax :: a tax of the same dollar amount for every person, whatever his or her income | a tax in proportion to a household's size
+marginal tax rate :: the share of a person's total income that is paid in taxes | the highest rate in the tax schedule
+income redistribution :: the change in the prices of goods that follows a change in the incomes of the people who buy them | the taxing of all incomes at one rate
+tariff :: a limit on the number of units of a good that may be imported | a payment to domestic firms for each unit they export
+import quota :: a tax collected on each unit of a foreign good that enters a country | a ban on selling a good abroad
+world price :: the price of a good inside a country that does not trade | the average of the prices charged in every country
+antitrust law :: legislation that protects inventors from having their ideas copied | legislation that sets the lowest wage an employer may pay
+socially optimal price :: a regulated price set at the level that gives the firm the largest profit | the price that an unregulated monopoly would choose
+fair-return price :: a regulated price set equal to what the firm paid for its plant and equipment | the price at which a monopoly's profit is greatest
+""")
+WRONG["mic"].update({term: WRONG["mac"][term] for term in (
+    "scarcity", "opportunity cost", "marginal analysis", "production possibilities curve", "absolute advantage",
+    "comparative advantage", "specialization", "terms of trade", "law of demand", "law of supply", "shortage", "surplus")})
+
+WRONG["csp"] = concepts("""
+program input :: data that a program sends to a screen, speaker or file | the instructions that make up a program's code
+event :: a mistake that makes a program stop while it is running | a block of code that repeats a fixed number of times without any action from the user
+user interface :: the part of a program that stores its data between runs | the written description of how a program was developed, who wrote it and what each part does
+iterative development :: a process of writing an entire program once, from start to finish, and releasing it without changes | the repetition of a block of code
+incremental development :: a process of writing every part of a program first and testing none of it until the whole is finished | the adding of 1 to a counter each time a loop runs
+program documentation :: the instructions, written in a programming language, that the computer carries out when a program runs | a list of the errors found while testing a program
+comment :: a message that a program displays on the screen to tell its user what to do next while it runs | a line of code that the computer runs before all the others
+pair programming :: a practice in which two programs run at the same time on one computer and share its memory and files | the testing of a program by its users
+syntax error :: a mistake that lets a program run from start to finish but makes it give the wrong output for some input | a mistake that appears only when a number is too large to store
+logic error :: a mistake in spelling or punctuation that keeps a program from running at all | a mistake caused by a failure of the computer's hardware
+run-time error :: a mistake that the programming language detects and reports before the program starts running | a mistake that makes a program run more slowly than expected
+overflow error :: an error that occurs when a list is asked for an element beyond the last one it holds | an error caused by rounding a decimal number to fit the bits available
+bit :: a group of four binary digits, enough to store one decimal digit | the smallest dot of color in a digital image, with a single value
+byte :: a single binary digit, the unit in which all data is finally stored | a group of 1,000 binary digits
+binary number :: a number written in base 10, using the digits 0 through 9 | a number that has exactly two digits
+analog data :: data represented by separate values, such as the numbers in a list | data that has been compressed to save space
+digital data :: data whose values change smoothly, with no steps between them | data that can be read only by a computer connected to the Internet
+sampling :: the removal of detail from a file in order to make it smaller | the turning of stored numbers back into a smooth, continuous signal that a speaker or a screen can play
+abstraction :: the addition of detail to a model so that it matches the real world as closely as possible | the conversion of a number from base 10 to base 2
+roundoff error :: an error that occurs when a whole number is too large for the number of bits set aside to store it | a mistake made by a person typing in data
+character encoding :: a scheme that scrambles text so that only the intended reader can understand it | a way of shrinking a text file by removing repeated letters
+pixel :: the number of bits used to store each color in an image | the smallest unit of sound in a digital recording
+lossless compression :: a reduction in file size that throws away detail people are unlikely to notice | the copying of a file without any change in its size
+lossy compression :: a reduction in file size from which the original can be rebuilt exactly | the accidental loss of data when a file is sent over a network
+information :: the raw facts and figures that are collected before anyone studies them | data that describes when and how other data was created
+metadata :: the patterns and conclusions that people draw from data | a very large collection of data that is hard to process
+data set :: a single value stored under a name in a program | a chart or graph that makes a pattern in a group of numbers easy to see
+data cleaning :: the removal of every record that fails to support the conclusion that a researcher is hoping to reach from the data | the sorting of data
+filtering :: the changing of every value in a table in the same way | the combining of two tables into one larger table
+data transformation :: the choosing of only those records in a table that meet a stated condition | the display of values in a chart or map
+visualization :: the storing of data in tables so that a computer can search it quickly | the collection of data from many volunteers
+correlation :: a relationship in which a change in one variable is known to cause a change in another | a difference between two groups in a sample
+data bias :: a random error that affects each measurement differently and averages out over many readings | the use of too little data
+scalability :: the ability of a system to keep working correctly after some of its parts have failed or been removed | the number of users that a system has at one time
+citizen science :: research that studies how people behave when they use computers | a science course offered free to the public online
+crowdsourcing :: the practice of sending the same message or advertisement to a very large number of people at once | the storing of data on many computers
+variable :: a value that is fixed when a program is written and cannot change while it runs | a procedure that returns a number
+assignment statement :: an instruction that compares two values and gives true or false | an instruction that displays a value on the screen
+initialization :: the changing of a stored value each time a loop repeats | the removal of a name and its value when a program ends
+data abstraction :: the practice of storing every value in a program under its own separate name so that no detail of the data is hidden from view | the encryption of stored data
+expression :: an instruction that displays a value on the screen for the user to read | a group of statements that run only when a condition is true
+arithmetic operator :: a symbol that tests whether one value is larger than, smaller than or equal to another | a word that joins two conditions, such as AND or OR
+modulus operator :: an operation that gives the whole-number result of a division and drops the remainder | an operation that rounds a number
+order of operations :: the sequence in which the statements of a program are run | the rules that decide which of a program's procedures is called before the others
+Boolean value :: a value that is either 0 or any positive whole number | a piece of text enclosed in quotation marks
+string :: a single letter, digit or symbol | an ordered collection of numbers stored under one name
+concatenation :: the removal of part of a piece of text | the comparison of two pieces of text to see whether they match
+substring :: two pieces of text joined end to end | a piece of text written below the main line
+sequencing :: the repetition of a block of code a fixed number of times, one pass after another | the choice of one block of code or another by a test
+selection :: the execution of statements in the order in which they are written | the picking of the first item from a collection of values
+iteration :: the use of a test to decide which part of a program runs | the running of statements one after another
+hand tracing :: the automatic running of a program many times with random input to see whether it ever fails | a message a program prints when it fails
+conditional statement :: a statement that runs a block of code a fixed number of times | a statement that stores a value under a name
+nested conditional :: two IF statements written one after the other at the same level | an IF statement inside a loop
+Boolean expression :: a piece of code that evaluates to a number | a piece of code that joins two pieces of text
+relational operator :: a symbol that adds, subtracts, multiplies or divides two numbers | a word that reverses a condition
+logical operator :: a symbol, such as < or ≥, that compares two numbers and reports whether the comparison holds | a symbol that gives the remainder of a division
+counted loop :: a block that repeats until a test becomes true, however long that takes | a block that runs only once
+condition-controlled loop :: a block that repeats a number of times fixed in advance, whatever happens | a block that repeats once for each value held in a list
+infinite loop :: a block that repeats a very large but fixed number of times and then stops | a block that never runs at all
+list :: a single value stored under a name | a named group of instructions that can be run when it is called
+element :: the number that gives a value's position in an ordered collection | the name under which a collection is stored
+index :: an individual value that is stored at some position in an ordered collection | the number of values that a collection holds
+traversal :: the process of removing every value from an ordered collection | the sorting of a collection into order
+append :: the adding of a value at the beginning of an ordered collection | the joining of two collections into one
+insert :: the replacing of the value at a chosen position in an ordered collection with a new one, leaving the length unchanged | the swapping of two values in an ordered collection
+procedure :: a single instruction that stores a value under a name | a value that a block of code hands back to the line that asked for it
+parameter :: a value that the calling code supplies to a procedure at the moment the procedure is called | the result that a procedure sends back
+argument :: a name in a procedure's definition that stands for a value to be supplied later | a disagreement between two parts of a program
+return value :: a value passed into a procedure when it is called | the line of code to which a program goes back after a loop
+procedural abstraction :: the rewriting of a procedure's instructions in full at every place in a program where they are needed | the removal of unused procedures
+library :: a collection of data files, such as images and sounds, that a program reads while it runs | a document that explains how a program works
+algorithm :: a programming language used to write instructions for a computer | a problem that no method can solve
+simulation :: a program that controls a real machine directly | a test of a program with every input that a user could possibly give it
+random number generator :: a procedure that returns the same value each time it is called | a procedure that sorts numbers into order
+linear search :: a method that sorts a collection by repeatedly swapping neighboring items that are out of order | a method that looks only at the first and the last item of a collection
+binary search :: a method that checks each item of a collection in order from the first to the last until the target turns up | a search of base-2 numbers
+efficiency :: a measure of how often a method gives the correct answer when it is tested | a measure of how many lines of code a program has
+reasonable time :: a running time that doubles, or worse, each time one more item is added to the input | a running time of less than one second
+unreasonable time :: a running time that grows in direct proportion to the size of the input | a running time of more than one minute
+heuristic :: an approach that is guaranteed to find the best possible solution, however long the search takes | a proof that a problem cannot be solved
+optimization problem :: a problem of rewriting a working program so that it uses less memory and time | a problem that no method can solve for every input
+decision problem :: a problem of finding the best of many possible solutions | a problem for which every method runs too slowly
+undecidable problem :: a problem that can be solved, but only by a method that takes far too long to be practical | a problem with two answers
+computer network :: a single computer with more than one processor | the collection of linked pages and files that web browsers request and display
+packet :: the complete message that a sender wants to deliver, sent whole along a single fixed path | the path that data follows to its destination
+routing :: the process of breaking a message into small pieces | the process of checking that data arrived without errors
+protocol :: a device that passes data from one network to another | the unique number that identifies a device
+IP address :: the name of a website, such as example.org | a set of rules for breaking data into pieces
+TCP :: a set of rules for giving every device on the Internet a unique numeric address so that data can find it | a system of linked web pages
+World Wide Web :: the worldwide system of connected networks that carries all kinds of data | a set of rules for sending electronic mail
+bandwidth :: the time that one piece of data takes to travel from its sender to its receiver | the number of devices connected to a network
+fault tolerance :: the ability of a system to handle more users without slowing down | the checking of a program for errors before it is released
+redundancy :: the removal of repeated data from a file in order to make the file take up less space | the sending of every message twice to double its speed
+parallel computing :: the running of the steps of a task one after another, in order, on a single processor | the use of two programs to check each other's work
+distributed computing :: the use of one very powerful computer in a single place to do work that once needed many | the sharing of one file by many users
+computing innovation :: any new machine, whether or not it relies on a program | an improvement in the speed or storage capacity of an existing piece of computer hardware
+unintended consequence :: a feature that designers add to a product on purpose | a bug that stops a program from running
+digital divide :: the difference in speed and storage between older computers and the newest ones on the market | the separation of a network into parts for security
+computing bias :: an error that occurs when a number is too large to store | the preference of many users for one brand of device or one operating system over the others
+targeted advertising :: the showing of exactly the same ads to every person who visits a site | the blocking of ads by software in a browser
+digital footprint :: the amount of storage that a person's files take up | the physical space occupied by a data center
+intellectual property :: physical equipment, such as computers, cables and servers, that a company owns and uses | ideas that belong to everyone and may be used freely
+copyright :: a license that lets anyone copy, change and share a work without asking its creator | the right of the public to use a work after its creator has died
+Creative Commons :: a law that forbids any copying or reuse of a work for a fixed number of years after it is made | a website where people post their photographs
+open source :: software that may be used only by the company that wrote it | software that is given away at no cost but whose code is kept secret by its maker
+open access :: research that only paying subscribers may read | the right of the police to read private messages and files without the owner's permission
+plagiarism :: the reuse of another's work with full credit and permission | the selling of illegal copies of music or software
+personally identifiable information :: data about a group of people from which no individual can be picked out | any data stored on a personal device
+cookie :: a program that hides on a computer in order to damage its files or steal information from them | a message asking a user to reveal a password
+encryption :: the shrinking of a file so that it takes less space | the checking of a user's identity with a password before any access is granted
+symmetric key encryption :: a method in which one key scrambles a message and a second, private key is needed to unscramble it | a method with no key
+public key encryption :: a method in which sender and receiver share one secret key that both scrambles and unscrambles a message, and must keep it from everyone else | a method anyone can undo
+certificate authority :: an organization that assigns numeric addresses and domain names to devices and sites on the Internet | a program that removes malware
+multifactor authentication :: the requirement of a long password that must be changed at least once a month | the use of one password for many accounts
+strong password :: a login secret that is short and easy to remember, such as a pet's name or a birth year | a password that is written down
+phishing :: the secret recording of the keys a person presses in order to capture passwords and card numbers | the flooding of a website with traffic
+keylogging :: an attempt to trick someone into giving up private information by sending a convincing fake message | the keeping of a record of logins
+malware :: software that protects a computer by blocking harmful programs | hardware that has stopped working properly
+rogue access point :: a website built to look exactly like a real one so that visitors will type their passwords into it by mistake | a computer that has been infected with a virus
+program output :: data that a user or a sensor supplies to a program for it to work on | the instructions that a programmer types in order to create a program
+program specification :: a description, written after a program is finished, of how its code works | the set of rules of the language in which a program is written
+testing :: the writing of notes that explain to other people how a program works | the correcting of every error before a program has been run even once
+modularity :: the joining of every part of a program into one long block of code | the ability of a program to run on many different kinds of computer
+application program interface (API) :: a collection of ready-made procedures that can be imported into a new program | the screen through which a person gives a program its input and reads its output
+decidable problem :: a problem for which no method can give a correct yes-or-no answer for every input | a problem that can be answered correctly only when its input is small
+Internet :: a system of linked pages and files that browsers request from servers | a single network owned and run by one company, which decides who may join it
+sequential computing :: a model in which a task is split into parts that run at the same time on several processors | a model in which a computer chooses at random which operation to carry out next
+speedup :: the time a task takes when run in parallel divided by the time it takes when run sequentially | the number of processors that a computer uses to carry out a task
+computer virus :: a mistake in a program's code that makes it give wrong answers | a program that scans a computer for harmful software and removes it
+decryption :: the scrambling of data so that only someone who holds the key can read it | the guessing of a password by trying every possible one in turn
+debugging :: the removal of comments and blank lines from a program to make it shorter | the writing of a program's code for the first time
+computing device :: a program that controls the hardware of a computer | a set of instructions stored in a file, ready to be run
+computing system :: a single machine that works entirely alone, with no connection to any other machine or network | the main program that manages a computer's memory and files
+path :: the address that tells a network where a message is to be delivered | the single cable or wireless link that joins two devices that sit next to each other in a network
+HTTP :: the language of angle-bracket tags in which the headings, text and layout of a web page are written | the numeric address that identifies a web server on the Internet
+""")
+
+WRONG["lit"] = concepts("""
+sonnet :: a twelve-line poem in rhymed pairs of lines that closes on a repeated refrain | a poem of any length that praises one person, in irregular stanzas
+blank verse :: rhymed lines of four stresses, as in most hymns | lines of no fixed length that rhyme only at a stanza's end
+free verse :: poetry in a strict meter invented for one poem | poetry that keeps its rhymes but leaves out punctuation
+couplet :: two lines that repeat the same words at a stanza's end | a pair of stanzas that share one pattern of rhymes
+quatrain :: a line of four stresses | a poem of four stanzas
+volta :: the first eight lines of a sonnet, which state its problem | the steady beat that runs through every line of a sonnet
+enjambment :: the ending of a sentence exactly where a line of verse ends | the dropping of a syllable so that a line will fit its meter
+caesura :: a strong pause at the end of a stanza | an extra syllable at the end of a line
+iambic pentameter :: a line of five feet, each a stressed syllable followed by an unstressed one | a line of four feet, each an unstressed syllable followed by a stressed one
+alliteration :: the repetition of one whole word at the start of successive lines | the repetition of final sounds at the ends of successive lines
+assonance :: the repetition of consonant sounds at the ends of nearby words | the use of harsh, clashing sounds in nearby words
+onomatopoeia :: a word spelled like another but sounded differently | a word whose meaning has changed over time
+metaphor :: a comparison that sets two things side by side to show how they differ | a phrase that names a thing by one of its parts or belongings, such as “sail” for a ship
+simile :: a comparison of two things that are alike in nearly every way | a flat statement that two unlike things are one and the same
+personification :: giving the qualities of an animal to a human character | describing a person by outward appearance alone
+conceit :: a brief, familiar comparison that readers no longer notice | a speaker's exaggerated pride in his or her own cleverness or wit
+apostrophe :: a remark that a speaker makes privately to the reader and to no one else | an omission of words that the reader is left to supply
+symbol :: an object that is described in close and loving detail for its own sake | a word used in place of another with nearly the same meaning
+imagery :: language that states ideas abstractly | pictures printed beside a poem
+hyperbole :: accidental error in a speaker's account | repeating a phrase for effect
+understatement :: leaving the most important event out of a story | presenting something exactly as it is, in plain words
+paradox :: a statement that is false and is meant to deceive the listener | a pair of opposite words set side by side, such as “cold fire”
+allusion :: a false belief that a character holds about another | a long quotation printed at the head of a chapter
+verbal irony :: saying the same thing twice over, in different words, for the sake of emphasis | saying something false in the hope that it will be believed
+first-person narrator :: a storyteller who addresses the reader throughout as “you” | a storyteller who happens to be the first character to appear in the story
+omniscient narrator :: a storyteller inside the story who reports only what he or she sees | a storyteller who reports speech and action but no one's thoughts
+third-person limited narration :: telling by a minor character who watches the main one closely from nearby | telling that covers only a few hours in the life of one character
+unreliable narrator :: a storyteller who dies before the story is finished | a storyteller who admits to not knowing how the story ends
+protagonist :: the character who tells the story | the most admirable character
+antagonist :: the character who is punished or dies at a story's end | the character who secretly assists the central character
+foil :: a character who defeats another's plans by cunning and trickery | a character who closely resembles another and comes to share the same fate
+flashback :: a scene that leaps ahead to show what happens later | a summary of the plot given at the start of a chapter
+foreshadowing :: a reminder of what happened earlier in the story | a full account of the ending, given at the start
+epiphany :: a character's long-delayed punishment | a character's first entrance in a story
+setting :: the order in which a story's events are told | the main problem that a story's characters face
+tone :: the feeling that a reader is left with on finishing a work | the pitch of an actor's voice in speaking a given line
+soliloquy :: a speech in which a character explains the plot so far to the others on stage | a song that one character performs between the acts of a play
+aside :: a brief scene played before the curtain while the set is being changed | a brief remark that one character whispers to another, unheard by the audience
+monologue :: a short exchange between two characters on stage | a speech delivered by several actors in unison
+dialogue :: the summary printed before a play | the unspoken thoughts of a character
+stage direction :: a line spoken to tell the audience where the scene is taking place | a note in the printed program that lists the actors and the parts they will play
+dramatic irony :: a situation in which a character knows something the audience does not | a situation in which two characters each mistake the other's identity
+tragedy :: a play in which every one of the major characters dies | a play that is based on events that really happened
+comedy :: a play in which every scene is written chiefly to make the audience laugh aloud | a play that mocks a living public figure under an invented name
+farce :: a humorous play built on witty talk among realistic characters | a serious play that is interrupted by one humorous scene near its end
+tragic flaw :: the crime for which a villain is punished at the end | the stroke of bad luck that ruins a blameless hero
+catharsis :: the moment near the end of a serious play when the hero at last sees the truth | the sudden reversal of fortune with which a hero's fall begins
+comic relief :: a happy ending added to a work that seemed headed for disaster | a humorous work that makes fun of a well-known serious one
+""")

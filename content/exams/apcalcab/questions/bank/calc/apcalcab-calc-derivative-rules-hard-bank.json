@@ -10,38 +10,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "power_rule",
-    "prompt": "If f(x) = 7/x², what is f′(4)?",
+    "subskill": "product_rule",
+    "prompt": "What is the derivative of f(x) = 4x²·cos x?",
     "choices": [
       {
         "id": "A",
-        "text": "-7/32",
-        "rationale": "Correct."
+        "text": "4x²·cos x − 4x²·sin x",
+        "rationale": "Differentiate the power in the first term."
       },
       {
         "id": "B",
-        "text": "7/2",
-        "rationale": "Subtract 1 from the exponent; do not add."
+        "text": "−8x·sin x",
+        "rationale": "That multiplies the two derivatives; the product rule adds two terms."
       },
       {
         "id": "C",
-        "text": "7/4",
-        "rationale": "Rewrite as a power of x, then apply the power rule."
+        "text": "8x·cos x − 4x²·sin x",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "7/32",
-        "rationale": "Check the sign of the exponent after differentiating."
+        "text": "8x·cos x + 4x²·sin x",
+        "rationale": "Check the sign of the second term."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = −14/x³, so f′(4) = −7/32.",
+    "correct_choice": "C",
+    "explanation": "Product rule: (first)′(second) + (first)(second)′ = 8x·cos x − 4x²·sin x.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "family:dv_power"
+      "product-rule",
+      "family:dv_product_quotient"
     ],
-    "answer_verification": "val=-7/32"
+    "answer_verification": "8x·cos x − 4x²·sin x"
   },
   {
     "question_id": "apcalcab-calc-derivative-rules-hard-b0002",
@@ -54,42 +55,107 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "transcendental",
-    "prompt": "If f(x) = 6xeˣ, what is f′(2)?",
+    "subskill": "power_rule",
+    "prompt": "If f(x) = 9√x, what is f′(4)?",
     "choices": [
       {
         "id": "A",
-        "text": "18e²",
-        "rationale": "Correct."
+        "text": "-9/4",
+        "rationale": "Check the sign of the exponent after differentiating."
       },
       {
         "id": "B",
-        "text": "12e¹",
-        "rationale": "eˣ is its own derivative; the power rule does not apply to it."
+        "text": "9/4",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "6e²",
-        "rationale": "The product rule gives two terms: a·eˣ + ax·eˣ."
+        "text": "9",
+        "rationale": "Subtract 1 from the exponent; do not add."
       },
       {
         "id": "D",
-        "text": "12e²",
-        "rationale": "Add the term from differentiating x as well."
+        "text": "9/5",
+        "rationale": "Rewrite as a power of x, then apply the power rule."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = 6eˣ + 6x·eˣ = 6(1 + x)eˣ, so f′(2) = 18e².",
+    "correct_choice": "B",
+    "explanation": "f′(x) = 9/(2√x), so f′(4) = 9/4.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "product-rule",
-      "family:dv_transcendental"
+      "family:dv_power"
     ],
-    "answer_verification": "18e²"
+    "answer_verification": "val=9/4"
   },
   {
     "question_id": "apcalcab-calc-derivative-rules-hard-b0003",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_rules",
+    "lesson_id": "apcalcab-calc-derivative-rules-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "derivative_rules",
+    "prompt": "Using the table, if h(x) = f(x)/g(x), what is h′(1)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-2/9",
+        "rationale": "The numerator is f′g − fg′, in that order."
+      },
+      {
+        "id": "B",
+        "text": "-1",
+        "rationale": "The derivative of a quotient is not the quotient of the derivatives."
+      },
+      {
+        "id": "C",
+        "text": "10/9",
+        "rationale": "The quotient rule subtracts in the numerator."
+      },
+      {
+        "id": "D",
+        "text": "2/9",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "h′ = (f′g − fg′)/g² = ((2)(3) − (−2)(−2))/9 = 2/9.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "quotient-rule",
+      "table",
+      "family:dv_table_rules"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values at x = 1",
+        "headers": [
+          "f",
+          "f′",
+          "g",
+          "g′"
+        ],
+        "rows": [
+          [
+            "−2",
+            "2",
+            "3",
+            "−2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=2/9"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-rules-hard-b0004",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -104,27 +170,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "-2/9",
-        "rationale": "The numerator is f′g − fg′, in that order."
-      },
-      {
-        "id": "B",
-        "text": "2/9",
+        "text": "0",
         "rationale": "Correct."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "-1",
         "rationale": "The derivative of a quotient is not the quotient of the derivatives."
       },
       {
-        "id": "D",
-        "text": "-14/9",
+        "id": "C",
+        "text": "-1/2",
         "rationale": "The quotient rule subtracts in the numerator."
+      },
+      {
+        "id": "D",
+        "text": "-2",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "h′ = (f′g − fg′)/g² = ((−2)(3) − (−4)(2))/9 = 2/9.",
+    "correct_choice": "A",
+    "explanation": "h′ = (f′g − fg′)/g² = ((−1)(4) − (−4)(1))/16 = 0.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
@@ -145,59 +211,14 @@
         "rows": [
           [
             "−4",
-            "−2",
-            "3",
-            "2"
+            "−1",
+            "4",
+            "1"
           ]
         ]
       }
     },
-    "answer_verification": "val=2/9"
-  },
-  {
-    "question_id": "apcalcab-calc-derivative-rules-hard-b0004",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_rules",
-    "lesson_id": "apcalcab-calc-derivative-rules-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transcendental",
-    "prompt": "If f(x) = 3xeˣ, what is f′(4)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3e⁴",
-        "rationale": "The product rule gives two terms: a·eˣ + ax·eˣ."
-      },
-      {
-        "id": "B",
-        "text": "12e³",
-        "rationale": "eˣ is its own derivative; the power rule does not apply to it."
-      },
-      {
-        "id": "C",
-        "text": "15e⁴",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "12e⁴",
-        "rationale": "Add the term from differentiating x as well."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "f′(x) = 3eˣ + 3x·eˣ = 3(1 + x)eˣ, so f′(4) = 15e⁴.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "product-rule",
-      "family:dv_transcendental"
-    ],
-    "answer_verification": "15e⁴"
+    "answer_verification": "val=0"
   },
   {
     "question_id": "apcalcab-calc-derivative-rules-hard-b0005",
@@ -211,663 +232,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "transcendental",
-    "prompt": "If f(x) = 5xeˣ, what is f′(4)?",
+    "prompt": "If f(x) = 5xeˣ, what is f′(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "5e⁴",
-        "rationale": "The product rule gives two terms: a·eˣ + ax·eˣ."
+        "text": "15e²",
+        "rationale": "eˣ is its own derivative; the power rule does not apply to it."
       },
       {
         "id": "B",
-        "text": "25e⁴",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "20e⁴",
+        "text": "15e³",
         "rationale": "Add the term from differentiating x as well."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "20e³",
-        "rationale": "eˣ is its own derivative; the power rule does not apply to it."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "f′(x) = 5eˣ + 5x·eˣ = 5(1 + x)eˣ, so f′(4) = 25e⁴.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "product-rule",
-      "family:dv_transcendental"
-    ],
-    "answer_verification": "25e⁴"
-  },
-  {
-    "question_id": "apcalcab-calc-derivative-rules-hard-b0006",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_rules",
-    "lesson_id": "apcalcab-calc-derivative-rules-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "power_rule",
-    "prompt": "If f(x) = 5√x, what is f′(9)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15/2",
-        "rationale": "Subtract 1 from the exponent; do not add."
-      },
-      {
-        "id": "B",
-        "text": "-5/6",
-        "rationale": "Check the sign of the exponent after differentiating."
-      },
-      {
-        "id": "C",
-        "text": "5/9",
-        "rationale": "Rewrite as a power of x, then apply the power rule."
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "5/6",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "f′(x) = 5/(2√x), so f′(9) = 5/6.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "family:dv_power"
-    ],
-    "answer_verification": "val=5/6"
-  },
-  {
-    "question_id": "apcalcab-calc-derivative-rules-hard-b0007",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_rules",
-    "lesson_id": "apcalcab-calc-derivative-rules-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "power_rule",
-    "prompt": "If f(x) = 5√x, what is f′(16)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-5/8",
-        "rationale": "Check the sign of the exponent after differentiating."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "Subtract 1 from the exponent; do not add."
-      },
-      {
-        "id": "C",
-        "text": "5/16",
-        "rationale": "Rewrite as a power of x, then apply the power rule."
-      },
-      {
-        "id": "D",
-        "text": "5/8",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "f′(x) = 5/(2√x), so f′(16) = 5/8.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "family:dv_power"
-    ],
-    "answer_verification": "val=5/8"
-  },
-  {
-    "question_id": "apcalcab-calc-derivative-rules-hard-b0008",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_rules",
-    "lesson_id": "apcalcab-calc-derivative-rules-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "derivative_rules",
-    "prompt": "Using the table, if h(x) = f(x)/g(x), what is h′(3)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/4",
-        "rationale": "The derivative of a quotient is not the quotient of the derivatives."
-      },
-      {
-        "id": "B",
-        "text": "1/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-3/2",
-        "rationale": "The quotient rule subtracts in the numerator."
-      },
-      {
-        "id": "D",
-        "text": "-1/2",
-        "rationale": "The numerator is f′g − fg′, in that order."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "h′ = (f′g − fg′)/g² = ((−1)(2) − (1)(−4))/4 = 1/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "quotient-rule",
-      "table",
-      "family:dv_table_rules"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values at x = 3",
-        "headers": [
-          "f",
-          "f′",
-          "g",
-          "g′"
-        ],
-        "rows": [
-          [
-            "1",
-            "−1",
-            "2",
-            "−4"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=1/2"
-  },
-  {
-    "question_id": "apcalcab-calc-derivative-rules-hard-b0009",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_rules",
-    "lesson_id": "apcalcab-calc-derivative-rules-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "power_rule",
-    "prompt": "If f(x) = 5/x³, what is f′(1)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "Rewrite as a power of x, then apply the power rule."
-      },
-      {
-        "id": "B",
-        "text": "-15",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "Check the sign of the exponent after differentiating."
-      },
-      {
-        "id": "D",
-        "text": "-43/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "f′(x) = −15/x⁴, so f′(1) = −15.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "family:dv_power"
-    ],
-    "answer_verification": "val=-15"
-  },
-  {
-    "question_id": "apcalcab-calc-derivative-rules-hard-b0010",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_rules",
-    "lesson_id": "apcalcab-calc-derivative-rules-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transcendental",
-    "prompt": "If f(x) = −4xeˣ, what is f′(1)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−8e¹",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−8e",
-        "rationale": "Evaluate eˣ at the given point."
-      },
-      {
-        "id": "C",
-        "text": "−4e¹",
+        "text": "5e³",
         "rationale": "The product rule gives two terms: a·eˣ + ax·eˣ."
-      },
-      {
-        "id": "D",
-        "text": "−4e⁰",
-        "rationale": "eˣ is its own derivative; the power rule does not apply to it."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = −4eˣ + −4x·eˣ = −4(1 + x)eˣ, so f′(1) = −8e¹.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "product-rule",
-      "family:dv_transcendental"
-    ],
-    "answer_verification": "−8e¹"
-  },
-  {
-    "question_id": "apcalcab-calc-derivative-rules-hard-b0011",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_rules",
-    "lesson_id": "apcalcab-calc-derivative-rules-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transcendental",
-    "prompt": "If f(x) = 3xeˣ, what is f′(2)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3e²",
-        "rationale": "The product rule gives two terms: a·eˣ + ax·eˣ."
-      },
-      {
-        "id": "B",
-        "text": "6e²",
-        "rationale": "Add the term from differentiating x as well."
-      },
-      {
-        "id": "C",
-        "text": "6e¹",
-        "rationale": "eˣ is its own derivative; the power rule does not apply to it."
-      },
-      {
-        "id": "D",
-        "text": "9e²",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "f′(x) = 3eˣ + 3x·eˣ = 3(1 + x)eˣ, so f′(2) = 9e².",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "product-rule",
-      "family:dv_transcendental"
-    ],
-    "answer_verification": "9e²"
-  },
-  {
-    "question_id": "apcalcab-calc-derivative-rules-hard-b0012",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_rules",
-    "lesson_id": "apcalcab-calc-derivative-rules-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "power_rule",
-    "prompt": "If f(x) = 7√x, what is f′(16)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7/8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "7/16",
-        "rationale": "Rewrite as a power of x, then apply the power rule."
-      },
-      {
-        "id": "C",
-        "text": "-7/8",
-        "rationale": "Check the sign of the exponent after differentiating."
-      },
-      {
-        "id": "D",
-        "text": "14",
-        "rationale": "Subtract 1 from the exponent; do not add."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = 7/(2√x), so f′(16) = 7/8.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "family:dv_power"
-    ],
-    "answer_verification": "val=7/8"
-  },
-  {
-    "question_id": "apcalcab-calc-derivative-rules-hard-b0013",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_rules",
-    "lesson_id": "apcalcab-calc-derivative-rules-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "product_rule",
-    "prompt": "What is the derivative of f(x) = 6x⁴·sin x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6x⁴·sin x + 6x⁴·cos x",
-        "rationale": "Differentiate the power in the first term."
-      },
-      {
-        "id": "B",
-        "text": "24x³·cos x",
-        "rationale": "That multiplies the two derivatives; the product rule adds two terms."
-      },
-      {
-        "id": "C",
-        "text": "24x³·sin x + 6x⁴·cos x",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "24x³·sin x − 6x⁴·cos x",
-        "rationale": "Check the sign of the second term."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Product rule: (first)′(second) + (first)(second)′ = 24x³·sin x + 6x⁴·cos x.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "product-rule",
-      "family:dv_product_quotient"
-    ],
-    "answer_verification": "24x³·sin x + 6x⁴·cos x"
-  },
-  {
-    "question_id": "apcalcab-calc-derivative-rules-hard-b0014",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_rules",
-    "lesson_id": "apcalcab-calc-derivative-rules-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transcendental",
-    "prompt": "If f(x) = −3xeˣ, what is f′(2)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−6e¹",
-        "rationale": "eˣ is its own derivative; the power rule does not apply to it."
-      },
-      {
-        "id": "B",
-        "text": "−6e²",
-        "rationale": "Add the term from differentiating x as well."
-      },
-      {
-        "id": "C",
-        "text": "−3e²",
-        "rationale": "The product rule gives two terms: a·eˣ + ax·eˣ."
-      },
-      {
-        "id": "D",
-        "text": "−9e²",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "f′(x) = −3eˣ + −3x·eˣ = −3(1 + x)eˣ, so f′(2) = −9e².",
+    "explanation": "f′(x) = 5eˣ + 5x·eˣ = 5(1 + x)eˣ, so f′(3) = 20e³.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
       "product-rule",
       "family:dv_transcendental"
     ],
-    "answer_verification": "−9e²"
+    "answer_verification": "20e³"
   },
   {
-    "question_id": "apcalcab-calc-derivative-rules-hard-b0015",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_rules",
-    "lesson_id": "apcalcab-calc-derivative-rules-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transcendental",
-    "prompt": "If f(x) = 2xeˣ, what is f′(2)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4e¹",
-        "rationale": "eˣ is its own derivative; the power rule does not apply to it."
-      },
-      {
-        "id": "B",
-        "text": "4e²",
-        "rationale": "Add the term from differentiating x as well."
-      },
-      {
-        "id": "C",
-        "text": "2e²",
-        "rationale": "The product rule gives two terms: a·eˣ + ax·eˣ."
-      },
-      {
-        "id": "D",
-        "text": "6e²",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "f′(x) = 2eˣ + 2x·eˣ = 2(1 + x)eˣ, so f′(2) = 6e².",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "product-rule",
-      "family:dv_transcendental"
-    ],
-    "answer_verification": "6e²"
-  },
-  {
-    "question_id": "apcalcab-calc-derivative-rules-hard-b0016",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_rules",
-    "lesson_id": "apcalcab-calc-derivative-rules-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "power_rule",
-    "prompt": "If f(x) = 8/x³, what is f′(1)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "24",
-        "rationale": "Check the sign of the exponent after differentiating."
-      },
-      {
-        "id": "B",
-        "text": "-24",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "Rewrite as a power of x, then apply the power rule."
-      },
-      {
-        "id": "D",
-        "text": "-18",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "f′(x) = −24/x⁴, so f′(1) = −24.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "family:dv_power"
-    ],
-    "answer_verification": "val=-24"
-  },
-  {
-    "question_id": "apcalcab-calc-derivative-rules-hard-b0017",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_rules",
-    "lesson_id": "apcalcab-calc-derivative-rules-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "product_rule",
-    "prompt": "What is the derivative of f(x) = 5x⁵·sin x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "25x⁴·cos x",
-        "rationale": "That multiplies the two derivatives; the product rule adds two terms."
-      },
-      {
-        "id": "B",
-        "text": "5x⁵·sin x + 5x⁵·cos x",
-        "rationale": "Differentiate the power in the first term."
-      },
-      {
-        "id": "C",
-        "text": "25x⁴·sin x − 5x⁵·cos x",
-        "rationale": "Check the sign of the second term."
-      },
-      {
-        "id": "D",
-        "text": "25x⁴·sin x + 5x⁵·cos x",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Product rule: (first)′(second) + (first)(second)′ = 25x⁴·sin x + 5x⁵·cos x.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "product-rule",
-      "family:dv_product_quotient"
-    ],
-    "answer_verification": "25x⁴·sin x + 5x⁵·cos x"
-  },
-  {
-    "question_id": "apcalcab-calc-derivative-rules-hard-b0018",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_rules",
-    "lesson_id": "apcalcab-calc-derivative-rules-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "derivative_rules",
-    "prompt": "Using the table, if h(x) = f(x)/g(x), what is h′(2)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-2",
-        "rationale": "The numerator is f′g − fg′, in that order."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-3",
-        "rationale": "The quotient rule subtracts in the numerator."
-      },
-      {
-        "id": "D",
-        "text": "-1/2",
-        "rationale": "The derivative of a quotient is not the quotient of the derivatives."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "h′ = (f′g − fg′)/g² = ((−1)(2) − (−5)(2))/4 = 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "quotient-rule",
-      "table",
-      "family:dv_table_rules"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values at x = 2",
-        "headers": [
-          "f",
-          "f′",
-          "g",
-          "g′"
-        ],
-        "rows": [
-          [
-            "−5",
-            "−1",
-            "2",
-            "2"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=2"
-  },
-  {
-    "question_id": "apcalcab-calc-derivative-rules-hard-b0019",
+    "question_id": "apcalcab-calc-derivative-rules-hard-b0006",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -882,27 +281,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "-1",
-        "rationale": "The derivative of a quotient is not the quotient of the derivatives."
-      },
-      {
-        "id": "B",
-        "text": "2/25",
+        "text": "3",
         "rationale": "The quotient rule subtracts in the numerator."
       },
       {
-        "id": "C",
-        "text": "8/25",
+        "id": "B",
+        "text": "-1",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "-1/2",
+        "rationale": "The derivative of a quotient is not the quotient of the derivatives."
+      },
+      {
         "id": "D",
-        "text": "-8/25",
+        "text": "1",
         "rationale": "The numerator is f′g − fg′, in that order."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "h′ = (f′g − fg′)/g² = ((1)(5) − (3)(−1))/25 = 8/25.",
+    "correct_choice": "B",
+    "explanation": "h′ = (f′g − fg′)/g² = ((2)(2) − (−2)(−4))/4 = −1.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
@@ -922,18 +321,482 @@
         ],
         "rows": [
           [
-            "3",
-            "1",
-            "5",
-            "−1"
+            "−2",
+            "2",
+            "2",
+            "−4"
           ]
         ]
       }
     },
-    "answer_verification": "val=8/25"
+    "answer_verification": "val=-1"
   },
   {
-    "question_id": "apcalcab-calc-derivative-rules-hard-b0020",
+    "question_id": "apcalcab-calc-derivative-rules-hard-b0007",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_rules",
+    "lesson_id": "apcalcab-calc-derivative-rules-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "power_rule",
+    "prompt": "If f(x) = 4/x², what is f′(4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "Rewrite as a power of x, then apply the power rule."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "Subtract 1 from the exponent; do not add."
+      },
+      {
+        "id": "C",
+        "text": "1/8",
+        "rationale": "Check the sign of the exponent after differentiating."
+      },
+      {
+        "id": "D",
+        "text": "-1/8",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "f′(x) = −8/x³, so f′(4) = −1/8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "family:dv_power"
+    ],
+    "answer_verification": "val=-1/8"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-rules-hard-b0008",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_rules",
+    "lesson_id": "apcalcab-calc-derivative-rules-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "transcendental",
+    "prompt": "If f(x) = 2xeˣ, what is f′(4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8e⁴",
+        "rationale": "Add the term from differentiating x as well."
+      },
+      {
+        "id": "B",
+        "text": "10e⁴",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "8e³",
+        "rationale": "eˣ is its own derivative; the power rule does not apply to it."
+      },
+      {
+        "id": "D",
+        "text": "2e⁴",
+        "rationale": "The product rule gives two terms: a·eˣ + ax·eˣ."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "f′(x) = 2eˣ + 2x·eˣ = 2(1 + x)eˣ, so f′(4) = 10e⁴.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "product-rule",
+      "family:dv_transcendental"
+    ],
+    "answer_verification": "10e⁴"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-rules-hard-b0009",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_rules",
+    "lesson_id": "apcalcab-calc-derivative-rules-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "power_rule",
+    "prompt": "If f(x) = 7√x, what is f′(4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "Subtract 1 from the exponent; do not add."
+      },
+      {
+        "id": "B",
+        "text": "7/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "-7/4",
+        "rationale": "Check the sign of the exponent after differentiating."
+      },
+      {
+        "id": "D",
+        "text": "7/5",
+        "rationale": "Rewrite as a power of x, then apply the power rule."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "f′(x) = 7/(2√x), so f′(4) = 7/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "family:dv_power"
+    ],
+    "answer_verification": "val=7/4"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-rules-hard-b0010",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_rules",
+    "lesson_id": "apcalcab-calc-derivative-rules-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "power_rule",
+    "prompt": "If f(x) = 8√x, what is f′(1)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "11/3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "-4",
+        "rationale": "Check the sign of the exponent after differentiating."
+      },
+      {
+        "id": "D",
+        "text": "8",
+        "rationale": "Rewrite as a power of x, then apply the power rule."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "f′(x) = 8/(2√x), so f′(1) = 4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "family:dv_power"
+    ],
+    "answer_verification": "val=4"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-rules-hard-b0011",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_rules",
+    "lesson_id": "apcalcab-calc-derivative-rules-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "derivative_rules",
+    "prompt": "Using the table, if h(x) = f(x)/g(x), what is h′(1)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "11/25",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "-1/3",
+        "rationale": "The derivative of a quotient is not the quotient of the derivatives."
+      },
+      {
+        "id": "C",
+        "text": "-11/25",
+        "rationale": "The numerator is f′g − fg′, in that order."
+      },
+      {
+        "id": "D",
+        "text": "-1/25",
+        "rationale": "The quotient rule subtracts in the numerator."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "h′ = (f′g − fg′)/g² = ((1)(5) − (2)(−3))/25 = 11/25.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "quotient-rule",
+      "table",
+      "family:dv_table_rules"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values at x = 1",
+        "headers": [
+          "f",
+          "f′",
+          "g",
+          "g′"
+        ],
+        "rows": [
+          [
+            "2",
+            "1",
+            "5",
+            "−3"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=11/25"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-rules-hard-b0012",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_rules",
+    "lesson_id": "apcalcab-calc-derivative-rules-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "derivative_rules",
+    "prompt": "Using the table, if h(x) = f(x)/g(x), what is h′(2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-9",
+        "rationale": "The quotient rule subtracts in the numerator."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "The derivative of a quotient is not the quotient of the derivatives."
+      },
+      {
+        "id": "C",
+        "text": "-15",
+        "rationale": "The numerator is f′g − fg′, in that order."
+      },
+      {
+        "id": "D",
+        "text": "15",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "h′ = (f′g − fg′)/g² = ((3)(1) − (−4)(3))/1 = 15.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "quotient-rule",
+      "table",
+      "family:dv_table_rules"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values at x = 2",
+        "headers": [
+          "f",
+          "f′",
+          "g",
+          "g′"
+        ],
+        "rows": [
+          [
+            "−4",
+            "3",
+            "1",
+            "3"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=15"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-rules-hard-b0013",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_rules",
+    "lesson_id": "apcalcab-calc-derivative-rules-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "power_rule",
+    "prompt": "If f(x) = 4/x³, what is f′(2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3/4",
+        "rationale": "Check the sign of the exponent after differentiating."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "Rewrite as a power of x, then apply the power rule."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "Subtract 1 from the exponent; do not add."
+      },
+      {
+        "id": "D",
+        "text": "-3/4",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "f′(x) = −12/x⁴, so f′(2) = −3/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "family:dv_power"
+    ],
+    "answer_verification": "val=-3/4"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-rules-hard-b0014",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_rules",
+    "lesson_id": "apcalcab-calc-derivative-rules-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "derivative_rules",
+    "prompt": "Using the table, if h(x) = f(x)/g(x), what is h′(5)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "The derivative of a quotient is not the quotient of the derivatives."
+      },
+      {
+        "id": "B",
+        "text": "-1",
+        "rationale": "The quotient rule subtracts in the numerator."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "The numerator is f′g − fg′, in that order."
+      },
+      {
+        "id": "D",
+        "text": "-3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "h′ = (f′g − fg′)/g² = ((−4)(2) − (−2)(−2))/4 = −3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "quotient-rule",
+      "table",
+      "family:dv_table_rules"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values at x = 5",
+        "headers": [
+          "f",
+          "f′",
+          "g",
+          "g′"
+        ],
+        "rows": [
+          [
+            "−2",
+            "−4",
+            "2",
+            "−2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=-3"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-rules-hard-b0015",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_rules",
+    "lesson_id": "apcalcab-calc-derivative-rules-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "transcendental",
+    "prompt": "If f(x) = −5xeˣ, what is f′(4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−5e⁴",
+        "rationale": "The product rule gives two terms: a·eˣ + ax·eˣ."
+      },
+      {
+        "id": "B",
+        "text": "−20e³",
+        "rationale": "eˣ is its own derivative; the power rule does not apply to it."
+      },
+      {
+        "id": "C",
+        "text": "−25e⁴",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−20e⁴",
+        "rationale": "Add the term from differentiating x as well."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "f′(x) = −5eˣ + −5x·eˣ = −5(1 + x)eˣ, so f′(4) = −25e⁴.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "product-rule",
+      "family:dv_transcendental"
+    ],
+    "answer_verification": "−25e⁴"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-rules-hard-b0016",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -948,26 +811,26 @@
     "choices": [
       {
         "id": "A",
+        "text": "−18e²",
+        "rationale": "eˣ is its own derivative; the power rule does not apply to it."
+      },
+      {
+        "id": "B",
         "text": "−6e³",
         "rationale": "The product rule gives two terms: a·eˣ + ax·eˣ."
       },
       {
-        "id": "B",
+        "id": "C",
         "text": "−18e³",
         "rationale": "Add the term from differentiating x as well."
       },
       {
-        "id": "C",
+        "id": "D",
         "text": "−24e³",
         "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "−18e²",
-        "rationale": "eˣ is its own derivative; the power rule does not apply to it."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "D",
     "explanation": "f′(x) = −6eˣ + −6x·eˣ = −6(1 + x)eˣ, so f′(3) = −24e³.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -976,5 +839,184 @@
       "family:dv_transcendental"
     ],
     "answer_verification": "−24e³"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-rules-hard-b0017",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_rules",
+    "lesson_id": "apcalcab-calc-derivative-rules-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "product_rule",
+    "prompt": "What is the derivative of f(x) = 6x⁵·ln x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "30x⁴·ln x − 6x⁴",
+        "rationale": "Check the sign of the second term."
+      },
+      {
+        "id": "B",
+        "text": "30x³",
+        "rationale": "That multiplies the two derivatives; the product rule adds two terms."
+      },
+      {
+        "id": "C",
+        "text": "30x⁴·ln x + 6x⁴",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "6x⁵·ln x + 6x⁴",
+        "rationale": "Differentiate the power in the first term."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Product rule: (first)′(second) + (first)(second)′ = 30x⁴·ln x + 6x⁴.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "product-rule",
+      "family:dv_product_quotient"
+    ],
+    "answer_verification": "30x⁴·ln x + 6x⁴"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-rules-hard-b0018",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_rules",
+    "lesson_id": "apcalcab-calc-derivative-rules-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "product_rule",
+    "prompt": "What is the derivative of f(x) = 6x⁴·cos x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "24x³·cos x − 6x⁴·sin x",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "6x⁴·cos x − 6x⁴·sin x",
+        "rationale": "Differentiate the power in the first term."
+      },
+      {
+        "id": "C",
+        "text": "−24x³·sin x",
+        "rationale": "That multiplies the two derivatives; the product rule adds two terms."
+      },
+      {
+        "id": "D",
+        "text": "24x³·cos x + 6x⁴·sin x",
+        "rationale": "Check the sign of the second term."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Product rule: (first)′(second) + (first)(second)′ = 24x³·cos x − 6x⁴·sin x.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "product-rule",
+      "family:dv_product_quotient"
+    ],
+    "answer_verification": "24x³·cos x − 6x⁴·sin x"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-rules-hard-b0019",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_rules",
+    "lesson_id": "apcalcab-calc-derivative-rules-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "power_rule",
+    "prompt": "If f(x) = 8/x², what is f′(4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/4",
+        "rationale": "Check the sign of the exponent after differentiating."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "Rewrite as a power of x, then apply the power rule."
+      },
+      {
+        "id": "C",
+        "text": "-1/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Subtract 1 from the exponent; do not add."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "f′(x) = −16/x³, so f′(4) = −1/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "family:dv_power"
+    ],
+    "answer_verification": "val=-1/4"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-rules-hard-b0020",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_rules",
+    "lesson_id": "apcalcab-calc-derivative-rules-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "product_rule",
+    "prompt": "What is the derivative of f(x) = 2x²·ln x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4x·ln x − 2x",
+        "rationale": "Check the sign of the second term."
+      },
+      {
+        "id": "B",
+        "text": "4x·ln x + 2x",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "2x²·ln x + 2x",
+        "rationale": "Differentiate the power in the first term."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "That multiplies the two derivatives; the product rule adds two terms."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Product rule: (first)′(second) + (first)(second)′ = 4x·ln x + 2x.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "product-rule",
+      "family:dv_product_quotient"
+    ],
+    "answer_verification": "4x·ln x + 2x"
   }
 ]

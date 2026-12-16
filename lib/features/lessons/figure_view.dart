@@ -3,12 +3,24 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../design/widgets.dart';
+import 'figures/diagram_painter.dart';
+import 'figures/figure_ink.dart';
+import 'figures/graph_painter.dart';
 
-/// Renders a declarative figure spec (a `figure` stimulus) as a diagram, the
-/// way the SAT shows one for geometry, scatterplots, etc. The spec is
-/// `{ "kind": ..., ...params }`; supported kinds: right_triangle, rect, circle,
-/// box, cylinder, scatter. Unknown kinds render nothing (the prompt text still
-/// fully describes the problem).
+/// Renders a declarative figure spec (a `figure` stimulus), the way an exam
+/// shows a figure beside a question. The spec is `{ "kind": ..., ...params }`.
+///
+/// Kinds: `right_triangle`, `rect`, `circle`, `box`, `cylinder` and `scatter`
+/// (the geometry figures, drawn here); `graph` (numbered axes with lines,
+/// curves, points, shaded regions, bars, a histogram, a dot plot or box
+/// plots, drawn by [GraphPainter]); and `diagram` (shapes, arrows, labels
+/// and the symbols of circuits, free-body diagrams and pedigrees on a
+/// logical canvas, drawn by [DiagramPainter]). `docs/content.md` has the
+/// schema. An unknown kind draws nothing: the prompt and the `alt` text
+/// still describe the problem.
+///
+/// The figure's `alt` text is its semantics label, so a screen-reader user
+/// hears what a sighted user sees.
 class FigureView extends StatelessWidget {
   const FigureView({super.key, required this.figure});
   final Map<String, dynamic> figure;
@@ -16,7 +28,9 @@ class FigureView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final caption = figure['caption'] as String?;
+    final alt = figure['alt'] as String?;
     final scheme = Theme.of(context).colorScheme;
+    final kind = figure['kind'];
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -30,15 +44,42 @@ class FigureView extends StatelessWidget {
               ),
             ),
           Center(
-            child: SizedBox(
-              width: 248,
-              height: 196,
-              child: CustomPaint(
-                painter: _FigurePainter(
-                  figure,
-                  scheme.onSurface,
-                  scheme.primary,
-                ),
+            // A described figure is one item for a screen reader, apart
+            // from its caption: an image whose label is the description.
+            child: Semantics(
+              container: alt != null,
+              image: alt != null,
+              label: alt,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final room = constraints.maxWidth.isFinite
+                      ? constraints.maxWidth
+                      : 300.0;
+                  final ink = FigureInk.of(context);
+                  final Size size;
+                  final CustomPainter painter;
+                  if (kind == 'graph') {
+                    size = GraphPainter.sizeFor(figure, room, ink);
+                    painter = GraphPainter(figure, ink);
+                  } else if (kind == 'diagram') {
+                    size = DiagramPainter.sizeFor(figure, room);
+                    painter = DiagramPainter(figure, ink);
+                  } else {
+                    size = const Size(248, 196);
+                    painter = _FigurePainter(
+                      figure,
+                      scheme.onSurface,
+                      scheme.primary,
+                      DefaultTextStyle.of(context).style.fontFamily,
+                    );
+                  }
+                  return SizedBox(
+                    key: const ValueKey('figure-canvas'),
+                    width: size.width,
+                    height: size.height,
+                    child: CustomPaint(painter: painter),
+                  );
+                },
               ),
             ),
           ),
@@ -55,10 +96,13 @@ double _d(Object? v, [double fallback = 0]) => v is num
 String? _s(Object? v) => v?.toString();
 
 class _FigurePainter extends CustomPainter {
-  _FigurePainter(this.f, this.ink, this.accent);
+  _FigurePainter(this.f, this.ink, this.accent, this.font);
   final Map<String, dynamic> f;
   final Color ink;
   final Color accent;
+
+  /// The app's text font, so labels match the text around the figure.
+  final String? font;
 
   late final Paint _stroke = Paint()
     ..color = ink
@@ -99,6 +143,7 @@ class _FigurePainter extends CustomPainter {
         text: text,
         style: TextStyle(
           color: color ?? ink,
+          fontFamily: font,
           fontSize: 13,
           fontWeight: FontWeight.w700,
         ),

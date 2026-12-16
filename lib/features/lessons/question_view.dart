@@ -297,6 +297,12 @@ class _StimulusView extends StatelessWidget {
     if (stimulus.isFigure && stimulus.figure != null) {
       return FigureView(figure: stimulus.figure!);
     }
+    if (stimulus.isCode) {
+      return CodeCard(
+        title: stimulus.title ?? 'Program',
+        code: stimulus.text ?? '',
+      );
+    }
     if (stimulus.isLongPassage) {
       return LongPassagePanel(stimulus: stimulus);
     }
@@ -314,9 +320,10 @@ class _StimulusView extends StatelessWidget {
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
+            SideScroll(
               child: DataTable(
+                columnSpacing: 22,
+                horizontalMargin: 8,
                 columns: [
                   for (final h in t.headers)
                     DataColumn(
@@ -348,6 +355,88 @@ class _StimulusView extends StatelessWidget {
     return _PassageCard(
       title: stimulus.title ?? 'Passage',
       text: stimulus.text ?? '',
+    );
+  }
+}
+
+/// Content that may be wider than the screen (a table, a program). It scrolls
+/// sideways, and a bar under it shows when there is more to see: without the
+/// bar a cut-off line looks complete.
+class SideScroll extends StatefulWidget {
+  const SideScroll({super.key, required this.child});
+  final Widget child;
+
+  @override
+  State<SideScroll> createState() => _SideScrollState();
+}
+
+class _SideScrollState extends State<SideScroll> {
+  final _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scrollbar(
+      controller: _controller,
+      thumbVisibility: true,
+      child: SingleChildScrollView(
+        controller: _controller,
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.only(bottom: 10),
+        child: widget.child,
+      ),
+    );
+  }
+}
+
+/// A program listing in a fixed-width font. Lines never wrap, so indentation
+/// keeps its meaning; a long line scrolls sideways.
+class CodeCard extends StatelessWidget {
+  const CodeCard({super.key, required this.title, required this.code});
+  final String title;
+  final String code;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return AppCard(
+      color: scheme.surfaceContainer,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: scheme.primary,
+              fontFamily: AppTheme.displayFont,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          Gap.s,
+          SideScroll(
+            child: Text(
+              code,
+              softWrap: false,
+              style: const TextStyle(
+                fontFamily: AppTheme.codeFont,
+                fontFamilyFallback: ['monospace', 'Courier New', 'Courier'],
+                // no ligatures: every character of a program is shown as typed
+                fontFeatures: [
+                  FontFeature.disable('liga'),
+                  FontFeature.disable('calt'),
+                ],
+                fontSize: 14,
+                height: 1.45,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

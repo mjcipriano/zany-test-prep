@@ -122,8 +122,12 @@ class AboutScreen extends ConsumerWidget {
                 Gap.s,
                 Text(
                   'Headings are set in Fredoka, © The Fredoka Project Authors, '
-                  'used under the SIL Open Font License 1.1. Interface clicks '
-                  'are CC0 sounds by Kenney.',
+                  'and program listings in JetBrains Mono, © The JetBrains '
+                  'Mono Project Authors, both used under the SIL Open Font '
+                  'License 1.1. Interface clicks are CC0 sounds by Kenney. '
+                  'AP English Literature reprints poems and passages that are '
+                  'in the public domain, from Project Gutenberg and Standard '
+                  'Ebooks editions.',
                   style: TextStyle(height: 1.5),
                 ),
               ],

@@ -42,17 +42,19 @@ ASSETS = ROOT / "assets" / "content"
 
 # Order exams are listed in (the picker shows them in this order); any exam
 # not named here follows alphabetically.
-EXAM_ORDER = ["sat", "psat", "act",
-              "apprecalc", "apcalcab", "apcalcbc", "apstats", "apphysics1", "apchem", "apbio",
-              "apush", "apworld", "apgov", "appsych", "aphug",
-              "aplang"]
+EXAM_ORDER = ["sat", "psat", "psat89", "act",
+              "apprecalc", "apcalcab", "apcalcbc", "apstats", "apphysics1", "apchem", "apbio", "apes",
+              "apcsp",
+              "apush", "apworld", "apeuro", "apgov", "apmacro", "apmicro", "appsych", "aphug",
+              "aplang", "aplit"]
 
 # Headings for the app's exam picker; exams are listed group by group.
 EXAM_GROUPS = {
-    "College admission": ["sat", "psat", "act"],
-    "AP Math & Science": ["apprecalc", "apcalcab", "apcalcbc", "apstats", "apphysics1", "apchem", "apbio"],
-    "AP History & Social Science": ["apush", "apworld", "apgov", "appsych", "aphug"],
-    "AP English": ["aplang"],
+    "College admission": ["sat", "psat", "psat89", "act"],
+    "AP Math & Science": ["apprecalc", "apcalcab", "apcalcbc", "apstats", "apphysics1", "apchem", "apbio",
+                          "apes", "apcsp"],
+    "AP History & Social Science": ["apush", "apworld", "apeuro", "apgov", "apmacro", "apmicro", "appsych", "aphug"],
+    "AP English": ["aplang", "aplit"],
 }
 GROUP_OF = {exam: group for group, exams in EXAM_GROUPS.items() for exam in exams}
 

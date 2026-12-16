@@ -10,39 +10,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "modeling",
-    "prompt": "The rate of change of the amount A of a drug in the bloodstream with respect to time t is proportional to the amount present, and the amount is decreasing. Which equation models this, where k is a positive constant?",
+    "subskill": "de_modeling",
+    "prompt": "Consider the number N of people who have heard a rumor, which varies with time t. Suppose the rate of change of N is proportional to the difference between N and a constant level A. Which differential equation, with k a constant, models this situation?",
     "choices": [
       {
         "id": "A",
-        "text": "dA/dt = −kt",
-        "rationale": "The rate is proportional to the amount, not to time."
+        "text": "dN/dt = kA",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "B",
-        "text": "dA/dt = −k",
-        "rationale": "A constant rate is not proportional to the amount."
+        "text": "dN/dt = kNA",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "C",
-        "text": "dA/dt = −kA",
-        "rationale": "Correct."
+        "text": "dN/dt = kN − A",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "D",
-        "text": "dA/dt = kA",
-        "rationale": "Check the sign: growth needs a positive rate."
+        "text": "dN/dt = k(N − A)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "“Proportional to the amount present” means the derivative equals a constant times the amount.",
+    "correct_choice": "D",
+    "explanation": "'Rate of change of N' is dN/dt, and the description gives its right-hand side: dN/dt = k(N − A).",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "modeling",
-      "family:de_verify"
+      "family:de_model"
     ],
-    "answer_verification": "dA/dt = −kA"
+    "answer_verification": "dN/dt = k(N − A)"
   },
   {
     "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0002",
@@ -55,38 +55,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = xy. What is the slope of the segment at the point (1, −1)?",
+    "subskill": "de_modeling",
+    "prompt": "Consider the volume V of water in a tank, which varies with time t. Suppose the rate of change of V is proportional to the square root of V. Which differential equation, with k a constant, models this situation?",
     "choices": [
       {
         "id": "A",
-        "text": "-3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "dV/dt = k/√t",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "B",
-        "text": "-1",
+        "text": "dV/dt = k√V",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "1",
-        "rationale": "Substitute both coordinates with their signs."
+        "text": "dV/dt = kV²",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "Use the given expression for dy/dx."
+        "text": "dV/dt = √(kVt)",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Substitute x = 1 and y = −1 into xy: the slope is −1.",
+    "explanation": "'Rate of change of V' is dV/dt, and the description gives its right-hand side: dV/dt = k√V.",
     "estimated_time_seconds": 80,
     "tags": [
-      "slope-field",
-      "family:de_slope"
+      "differential-equations",
+      "modeling",
+      "family:de_model"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "dV/dt = k√V"
   },
   {
     "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0003",
@@ -99,27 +100,429 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "modeling",
-    "prompt": "The rate of change of the charge Q on a capacitor with respect to time t is proportional to the amount present, and the amount is decreasing. Which equation models this, where k is a positive constant?",
+    "subskill": "slope_fields",
+    "prompt": "A slope field is drawn for the differential equation dy/dx = y − x². What is the slope of the segment at the point (−2, −2)?",
     "choices": [
       {
         "id": "A",
-        "text": "dQ/dt = kQ",
-        "rationale": "Check the sign: growth needs a positive rate."
+        "text": "-22",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "B",
-        "text": "dQ/dt = −kQ",
+        "text": "-6",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "dQ/dt = −k",
+        "text": "-10",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "-12",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Substitute x = −2 and y = −2 into y − x²: the slope is −6.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "slope-field",
+      "family:de_slope"
+    ],
+    "answer_verification": "val=-6"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0004",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "de_modeling",
+    "prompt": "Consider the volume V of water in a tank, which varies with time t. Suppose the rate of change of V is proportional to the square of V. Which differential equation, with k a constant, models this situation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dV/dt = kV²",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "dV/dt = kV",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "C",
+        "text": "dV/dt = kt²",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "D",
+        "text": "dV/dt = 2kV",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "'Rate of change of V' is dV/dt, and the description gives its right-hand side: dV/dt = kV².",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "differential-equations",
+      "modeling",
+      "family:de_model"
+    ],
+    "answer_verification": "dV/dt = kV²"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0005",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "de_modeling",
+    "prompt": "Consider the number N of people who have heard a rumor, which varies with time t. Suppose the rate of change of N is inversely proportional to N. Which differential equation, with k a constant, models this situation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dN/dt = −kN",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "B",
+        "text": "dN/dt = k/N",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "dN/dt = k/t",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "D",
+        "text": "dN/dt = kN",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "'Rate of change of N' is dN/dt, and the description gives its right-hand side: dN/dt = k/N.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "differential-equations",
+      "modeling",
+      "family:de_model"
+    ],
+    "answer_verification": "dN/dt = k/N"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0006",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "de_modeling",
+    "prompt": "Consider the temperature H of an object, which varies with time t. Suppose the rate of change of H is proportional to the square root of H. Which differential equation, with k a constant, models this situation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dH/dt = √(kHt)",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "B",
+        "text": "dH/dt = k/√t",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "C",
+        "text": "dH/dt = k√H",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "dH/dt = kH²",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "'Rate of change of H' is dH/dt, and the description gives its right-hand side: dH/dt = k√H.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "differential-equations",
+      "modeling",
+      "family:de_model"
+    ],
+    "answer_verification": "dH/dt = k√H"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0007",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_fields",
+    "prompt": "A slope field is drawn for the differential equation dy/dx = y − x². What is the slope of the segment at the point (−3, 2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-2/3",
+        "rationale": "The slope comes from the equation, not from y/x."
+      },
+      {
+        "id": "B",
+        "text": "-7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "-1",
+        "rationale": "Use the given expression for dy/dx."
+      },
+      {
+        "id": "D",
+        "text": "7",
+        "rationale": "Substitute both coordinates with their signs."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Substitute x = −3 and y = 2 into y − x²: the slope is −7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "slope-field",
+      "family:de_slope"
+    ],
+    "answer_verification": "val=-7"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0008",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "de_modeling",
+    "prompt": "Consider the amount A of a drug in the body, which varies with time t. Suppose the rate of change of A is proportional to the square of A. Which differential equation, with k a constant, models this situation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dA/dt = kA²",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "dA/dt = kt²",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "C",
+        "text": "dA/dt = 2kA",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "D",
+        "text": "dA/dt = kA",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "'Rate of change of A' is dA/dt, and the description gives its right-hand side: dA/dt = kA².",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "differential-equations",
+      "modeling",
+      "family:de_model"
+    ],
+    "answer_verification": "dA/dt = kA²"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0009",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "de_modeling",
+    "prompt": "Consider the temperature H of an object, which varies with time t. Suppose the rate of change of H is proportional to the square of H. Which differential equation, with k a constant, models this situation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dH/dt = 2kH",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "B",
+        "text": "dH/dt = kt²",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "C",
+        "text": "dH/dt = kH",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "D",
+        "text": "dH/dt = kH²",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "'Rate of change of H' is dH/dt, and the description gives its right-hand side: dH/dt = kH².",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "differential-equations",
+      "modeling",
+      "family:de_model"
+    ],
+    "answer_verification": "dH/dt = kH²"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0010",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "de_modeling",
+    "prompt": "Consider a population P, which varies with time t. Suppose the rate of change of P is proportional to the square of P. Which differential equation, with k a constant, models this situation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dP/dt = kt²",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "B",
+        "text": "dP/dt = 2kP",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "C",
+        "text": "dP/dt = kP",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "D",
+        "text": "dP/dt = kP²",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "'Rate of change of P' is dP/dt, and the description gives its right-hand side: dP/dt = kP².",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "differential-equations",
+      "modeling",
+      "family:de_model"
+    ],
+    "answer_verification": "dP/dt = kP²"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0011",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_fields",
+    "prompt": "A slope field is drawn for the differential equation dy/dx = xy. What is the slope of the segment at the point (1, −3)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "Substitute both coordinates with their signs."
+      },
+      {
+        "id": "C",
+        "text": "-1",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "-2",
+        "rationale": "Use the given expression for dy/dx."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Substitute x = 1 and y = −3 into xy: the slope is −3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "slope-field",
+      "family:de_slope"
+    ],
+    "answer_verification": "val=-3"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0012",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "modeling",
+    "prompt": "The rate of change of the amount A of a drug in the bloodstream with respect to time t is proportional to the amount present, and the amount is decreasing. Which equation models this, where k is a positive constant?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dA/dt = kA",
+        "rationale": "Check the sign: growth needs a positive rate."
+      },
+      {
+        "id": "B",
+        "text": "dA/dt = −kA",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "dA/dt = −k",
         "rationale": "A constant rate is not proportional to the amount."
       },
       {
         "id": "D",
-        "text": "dQ/dt = −kt",
+        "text": "dA/dt = −kt",
         "rationale": "The rate is proportional to the amount, not to time."
       }
     ],
@@ -131,10 +534,55 @@
       "modeling",
       "family:de_verify"
     ],
-    "answer_verification": "dQ/dt = −kQ"
+    "answer_verification": "dA/dt = −kA"
   },
   {
-    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0004",
+    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0013",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "modeling",
+    "prompt": "The rate of change of a population P with respect to time t is proportional to the amount present, and the amount is increasing. Which equation models this, where k is a positive constant?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dP/dt = kP",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "dP/dt = kt",
+        "rationale": "The rate is proportional to the amount, not to time."
+      },
+      {
+        "id": "C",
+        "text": "dP/dt = k",
+        "rationale": "A constant rate is not proportional to the amount."
+      },
+      {
+        "id": "D",
+        "text": "dP/dt = −kP",
+        "rationale": "Check the sign: growth needs a positive rate."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "“Proportional to the amount present” means the derivative equals a constant times the amount.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "differential-equations",
+      "modeling",
+      "family:de_verify"
+    ],
+    "answer_verification": "dP/dt = kP"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0014",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -154,17 +602,17 @@
       },
       {
         "id": "B",
-        "text": "dy/dt = kA",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "C",
         "text": "dy/dt = kyA",
         "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "dy/dt = ky − A",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "D",
+        "text": "dy/dt = kA",
         "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       }
     ],
@@ -179,7 +627,187 @@
     "answer_verification": "dy/dt = k(y − A)"
   },
   {
-    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0005",
+    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0015",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "modeling",
+    "prompt": "The rate of change of the charge Q on a capacitor with respect to time t is proportional to the amount present, and the amount is decreasing. Which equation models this, where k is a positive constant?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dQ/dt = −kQ",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "dQ/dt = −kt",
+        "rationale": "The rate is proportional to the amount, not to time."
+      },
+      {
+        "id": "C",
+        "text": "dQ/dt = −k",
+        "rationale": "A constant rate is not proportional to the amount."
+      },
+      {
+        "id": "D",
+        "text": "dQ/dt = kQ",
+        "rationale": "Check the sign: growth needs a positive rate."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "“Proportional to the amount present” means the derivative equals a constant times the amount.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "differential-equations",
+      "modeling",
+      "family:de_verify"
+    ],
+    "answer_verification": "dQ/dt = −kQ"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0016",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "de_modeling",
+    "prompt": "Consider a quantity y, which varies with time t. Suppose the rate of change of y is inversely proportional to y. Which differential equation, with k a constant, models this situation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dy/dt = k/y",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "dy/dt = k/t",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "C",
+        "text": "dy/dt = ky",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "D",
+        "text": "dy/dt = −ky",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "'Rate of change of y' is dy/dt, and the description gives its right-hand side: dy/dt = k/y.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "differential-equations",
+      "modeling",
+      "family:de_model"
+    ],
+    "answer_verification": "dy/dt = k/y"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0017",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "de_modeling",
+    "prompt": "Consider a quantity y, which varies with time t. Suppose the rate of change of y is proportional to the square of y. Which differential equation, with k a constant, models this situation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dy/dt = ky",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "B",
+        "text": "dy/dt = 2ky",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "C",
+        "text": "dy/dt = ky²",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "dy/dt = kt²",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "'Rate of change of y' is dy/dt, and the description gives its right-hand side: dy/dt = ky².",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "differential-equations",
+      "modeling",
+      "family:de_model"
+    ],
+    "answer_verification": "dy/dt = ky²"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0018",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "modeling",
+    "prompt": "The rate of change of the mass M of a substance with respect to time t is proportional to the amount present, and the amount is increasing. Which equation models this, where k is a positive constant?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dM/dt = kt",
+        "rationale": "The rate is proportional to the amount, not to time."
+      },
+      {
+        "id": "B",
+        "text": "dM/dt = −kM",
+        "rationale": "Check the sign: growth needs a positive rate."
+      },
+      {
+        "id": "C",
+        "text": "dM/dt = kM",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "dM/dt = k",
+        "rationale": "A constant rate is not proportional to the amount."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "“Proportional to the amount present” means the derivative equals a constant times the amount.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "differential-equations",
+      "modeling",
+      "family:de_verify"
+    ],
+    "answer_verification": "dM/dt = kM"
+  },
+  {
+    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0019",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -190,84 +818,40 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = y − x². What is the slope of the segment at the point (−2, 1)?",
+    "prompt": "A slope field is drawn for the differential equation dy/dx = x² − y. What is the slope of the segment at the point (−3, 1)?",
     "choices": [
       {
         "id": "A",
-        "text": "-1",
-        "rationale": "Use the given expression for dy/dx."
-      },
-      {
-        "id": "B",
-        "text": "3",
+        "text": "-8",
         "rationale": "Substitute both coordinates with their signs."
       },
       {
-        "id": "C",
-        "text": "-1/2",
+        "id": "B",
+        "text": "-1/3",
         "rationale": "The slope comes from the equation, not from y/x."
       },
       {
+        "id": "C",
+        "text": "-2",
+        "rationale": "Use the given expression for dy/dx."
+      },
+      {
         "id": "D",
-        "text": "-3",
+        "text": "8",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Substitute x = −2 and y = 1 into y − x²: the slope is −3.",
+    "explanation": "Substitute x = −3 and y = 1 into x² − y: the slope is 8.",
     "estimated_time_seconds": 80,
     "tags": [
       "slope-field",
       "family:de_slope"
     ],
-    "answer_verification": "val=-3"
+    "answer_verification": "val=8"
   },
   {
-    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0006",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = x² − y. What is the slope of the segment at the point (−2, 1)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-1/2",
-        "rationale": "The slope comes from the equation, not from y/x."
-      },
-      {
-        "id": "B",
-        "text": "-3",
-        "rationale": "Substitute both coordinates with their signs."
-      },
-      {
-        "id": "C",
-        "text": "-1",
-        "rationale": "Use the given expression for dy/dx."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Substitute x = −2 and y = 1 into x² − y: the slope is 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "slope-field",
-      "family:de_slope"
-    ],
-    "answer_verification": "val=3"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0007",
+    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0020",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -310,587 +894,5 @@
       "family:de_verify"
     ],
     "answer_verification": "dV/dt = kV"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0008",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "modeling",
-    "prompt": "The rate of change of an account balance B with respect to time t is proportional to the amount present, and the amount is increasing. Which equation models this, where k is a positive constant?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "dB/dt = kB",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "dB/dt = k",
-        "rationale": "A constant rate is not proportional to the amount."
-      },
-      {
-        "id": "C",
-        "text": "dB/dt = kt",
-        "rationale": "The rate is proportional to the amount, not to time."
-      },
-      {
-        "id": "D",
-        "text": "dB/dt = −kB",
-        "rationale": "Check the sign: growth needs a positive rate."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "“Proportional to the amount present” means the derivative equals a constant times the amount.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "differential-equations",
-      "modeling",
-      "family:de_verify"
-    ],
-    "answer_verification": "dB/dt = kB"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0009",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "modeling",
-    "prompt": "The rate of change of the mass M of a substance with respect to time t is proportional to the amount present, and the amount is decreasing. Which equation models this, where k is a positive constant?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "dM/dt = −kt",
-        "rationale": "The rate is proportional to the amount, not to time."
-      },
-      {
-        "id": "B",
-        "text": "dM/dt = −k",
-        "rationale": "A constant rate is not proportional to the amount."
-      },
-      {
-        "id": "C",
-        "text": "dM/dt = −kM",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "dM/dt = kM",
-        "rationale": "Check the sign: growth needs a positive rate."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "“Proportional to the amount present” means the derivative equals a constant times the amount.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "differential-equations",
-      "modeling",
-      "family:de_verify"
-    ],
-    "answer_verification": "dM/dt = −kM"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0010",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "modeling",
-    "prompt": "The rate of change of the value V of a machine with respect to time t is proportional to the amount present, and the amount is decreasing. Which equation models this, where k is a positive constant?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "dV/dt = −kV",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "dV/dt = kV",
-        "rationale": "Check the sign: growth needs a positive rate."
-      },
-      {
-        "id": "C",
-        "text": "dV/dt = −k",
-        "rationale": "A constant rate is not proportional to the amount."
-      },
-      {
-        "id": "D",
-        "text": "dV/dt = −kt",
-        "rationale": "The rate is proportional to the amount, not to time."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "“Proportional to the amount present” means the derivative equals a constant times the amount.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "differential-equations",
-      "modeling",
-      "family:de_verify"
-    ],
-    "answer_verification": "dV/dt = −kV"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0011",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "de_modeling",
-    "prompt": "Consider the temperature H of an object, which varies with time t. Suppose the rate of change of H is proportional to the difference between H and a constant level A. Which differential equation, with k a constant, models this situation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "dH/dt = k(H − A)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "dH/dt = kH − A",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "C",
-        "text": "dH/dt = kA",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "D",
-        "text": "dH/dt = kHA",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "'Rate of change of H' is dH/dt, and the description gives its right-hand side: dH/dt = k(H − A).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "differential-equations",
-      "modeling",
-      "family:de_model"
-    ],
-    "answer_verification": "dH/dt = k(H − A)"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0012",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = xy. What is the slope of the segment at the point (−2, −3)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-6",
-        "rationale": "Substitute both coordinates with their signs."
-      },
-      {
-        "id": "B",
-        "text": "-5",
-        "rationale": "Use the given expression for dy/dx."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "3/2",
-        "rationale": "The slope comes from the equation, not from y/x."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Substitute x = −2 and y = −3 into xy: the slope is 6.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "slope-field",
-      "family:de_slope"
-    ],
-    "answer_verification": "val=6"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0013",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "modeling",
-    "prompt": "The rate of change of the charge Q on a capacitor with respect to time t is proportional to the amount present, and the amount is increasing. Which equation models this, where k is a positive constant?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "dQ/dt = k",
-        "rationale": "A constant rate is not proportional to the amount."
-      },
-      {
-        "id": "B",
-        "text": "dQ/dt = kQ",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "dQ/dt = −kQ",
-        "rationale": "Check the sign: growth needs a positive rate."
-      },
-      {
-        "id": "D",
-        "text": "dQ/dt = kt",
-        "rationale": "The rate is proportional to the amount, not to time."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "“Proportional to the amount present” means the derivative equals a constant times the amount.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "differential-equations",
-      "modeling",
-      "family:de_verify"
-    ],
-    "answer_verification": "dQ/dt = kQ"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0014",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "de_modeling",
-    "prompt": "Consider a population P, which varies with time t. Suppose the rate of change of P is inversely proportional to P. Which differential equation, with k a constant, models this situation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "dP/dt = k/P",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "dP/dt = kP",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "C",
-        "text": "dP/dt = k/t",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "D",
-        "text": "dP/dt = −kP",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "'Rate of change of P' is dP/dt, and the description gives its right-hand side: dP/dt = k/P.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "differential-equations",
-      "modeling",
-      "family:de_model"
-    ],
-    "answer_verification": "dP/dt = k/P"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0015",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = xy. What is the slope of the segment at the point (−2, −1)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-2",
-        "rationale": "Substitute both coordinates with their signs."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-3",
-        "rationale": "Use the given expression for dy/dx."
-      },
-      {
-        "id": "D",
-        "text": "1/2",
-        "rationale": "The slope comes from the equation, not from y/x."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Substitute x = −2 and y = −1 into xy: the slope is 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "slope-field",
-      "family:de_slope"
-    ],
-    "answer_verification": "val=2"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0016",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = xy. What is the slope of the segment at the point (1, −2)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-1",
-        "rationale": "Use the given expression for dy/dx."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "-2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "Substitute both coordinates with their signs."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Substitute x = 1 and y = −2 into xy: the slope is −2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "slope-field",
-      "family:de_slope"
-    ],
-    "answer_verification": "val=-2"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0017",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "de_modeling",
-    "prompt": "Consider the mass M of a substance, which varies with time t. Suppose the rate of change of M is inversely proportional to M. Which differential equation, with k a constant, models this situation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "dM/dt = k/M",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "dM/dt = −kM",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "C",
-        "text": "dM/dt = k/t",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "D",
-        "text": "dM/dt = kM",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "'Rate of change of M' is dM/dt, and the description gives its right-hand side: dM/dt = k/M.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "differential-equations",
-      "modeling",
-      "family:de_model"
-    ],
-    "answer_verification": "dM/dt = k/M"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0018",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "modeling",
-    "prompt": "The rate of change of an account balance B with respect to time t is proportional to the amount present, and the amount is decreasing. Which equation models this, where k is a positive constant?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "dB/dt = −k",
-        "rationale": "A constant rate is not proportional to the amount."
-      },
-      {
-        "id": "B",
-        "text": "dB/dt = −kB",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "dB/dt = −kt",
-        "rationale": "The rate is proportional to the amount, not to time."
-      },
-      {
-        "id": "D",
-        "text": "dB/dt = kB",
-        "rationale": "Check the sign: growth needs a positive rate."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "“Proportional to the amount present” means the derivative equals a constant times the amount.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "differential-equations",
-      "modeling",
-      "family:de_verify"
-    ],
-    "answer_verification": "dB/dt = −kB"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0019",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "de_modeling",
-    "prompt": "Consider the mass M of a substance, which varies with time t. Suppose the rate of change of M is proportional to the square root of M. Which differential equation, with k a constant, models this situation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "dM/dt = k/√t",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "B",
-        "text": "dM/dt = √(kMt)",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "C",
-        "text": "dM/dt = k√M",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "dM/dt = kM²",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "'Rate of change of M' is dM/dt, and the description gives its right-hand side: dM/dt = k√M.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "differential-equations",
-      "modeling",
-      "family:de_model"
-    ],
-    "answer_verification": "dM/dt = k√M"
-  },
-  {
-    "question_id": "apcalcab-calc-slope-fields-modeling-medium-b0020",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcab-calc-slope-fields-modeling-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "modeling",
-    "prompt": "The rate of change of the number N of bacteria with respect to time t is proportional to the amount present, and the amount is increasing. Which equation models this, where k is a positive constant?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "dN/dt = kt",
-        "rationale": "The rate is proportional to the amount, not to time."
-      },
-      {
-        "id": "B",
-        "text": "dN/dt = k",
-        "rationale": "A constant rate is not proportional to the amount."
-      },
-      {
-        "id": "C",
-        "text": "dN/dt = −kN",
-        "rationale": "Check the sign: growth needs a positive rate."
-      },
-      {
-        "id": "D",
-        "text": "dN/dt = kN",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "“Proportional to the amount present” means the derivative equals a constant times the amount.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "differential-equations",
-      "modeling",
-      "family:de_verify"
-    ],
-    "answer_verification": "dN/dt = kN"
   }
 ]

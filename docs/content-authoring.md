@@ -5,6 +5,10 @@ Board or ACT, Inc. items. The canonical source lives in `content/exams/<exam>/`
 (`sat`, `act`); the app loads one bundle per exam. See [content.md](content.md)
 for the full schema.
 
+Graphs and diagrams are built with `tools/content_gen/figures.py`; the schema is in
+[content.md](content.md) under "Figures" and the rules are in
+[question-rules.md](question-rules.md), section 11.
+
 ## The pipeline
 
 ```
@@ -89,6 +93,8 @@ track), then regenerate. New families need a unit test in `tools/tests/` — the
 (`tools/tests/helpers.py`) validates every family against the schema on every tier.
 
 ### Checking quality
+
+The full list of rules and the checklist to run is in [question-rules.md](question-rules.md).
 
 `python tools/audit/quality_report.py` reads the built bundles and prints, per exam, the
 share of right answers in each position, how often the right answer is the longest or

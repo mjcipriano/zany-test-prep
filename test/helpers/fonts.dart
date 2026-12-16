@@ -43,7 +43,7 @@ Future<void> _load(String family, Iterable<String> paths) async {
 
 /// Loads the fonts the app draws with, so text measures and renders like on
 /// a phone: Roboto and Material Icons from the SDK and the bundled Fredoka
-/// display face from assets/fonts. With [emoji], also an emoji font (when
+/// display face and the JetBrains Mono code face from assets/fonts. With [emoji], also an emoji font (when
 /// one is installed) for the theme's `NotoEmoji` fallback family, so
 /// screenshots show emoji instead of empty boxes. The SDK fonts are skipped
 /// when [kRealFontsAvailable] is false.
@@ -60,6 +60,7 @@ Future<void> loadRealFonts({bool emoji = false}) async {
     for (final weight in ['Medium', 'SemiBold', 'Bold'])
       'assets/fonts/Fredoka-$weight.ttf',
   ]);
+  await _load('JetBrains Mono', ['assets/fonts/JetBrainsMono-Regular.ttf']);
   if (!emoji) return;
   await _load('NotoEmoji', [
     '.tooling/fonts/NotoEmoji-Regular.ttf',

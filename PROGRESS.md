@@ -26,7 +26,95 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.4.0)
+## Latest state (v3.5.0)
+
+- **Seven more exams (3.5.0).** PSAT 8/9 (`psat89`, the PSAT plan with its own seed and a
+  240–1440 scale, `ScoreScale.psat1440`), AP Environmental Science (`apes`, `env_gen.py`),
+  AP Macroeconomics and Microeconomics (`apmacro`, `apmicro`; `macro_gen.py`, `micro_gen.py`,
+  which share the basic-concepts table), AP Computer Science Principles (`apcsp`; `csp_gen.py`
+  and `csp_code.py`, seven program-reading families in the exam's pseudocode, shown by a new
+  `code` stimulus and `CodeCard`), AP European History (`apeuro`; `euro_gen.py` on the World
+  History pattern, 90 developments, each with three wrong descriptions, causes and effects in
+  `wrong_euro.py`, and ten source passages) and AP English Literature (`aplit`; `lit_gen.py`,
+  `lit_reading.py`, and `lit_texts.py`, eighteen public-domain texts extracted by script from
+  Project Gutenberg editions, 216 hand-written questions, four term tables). 11,941 new
+  questions; 91,015 in all. Practice sections follow the College Board pages read in December
+  2026: APES 80 in 90 minutes, Macro and Micro 60 in 70, CSP 70 in 120, Euro 55 in 55,
+  Lit 55 in 60.
+- **The rules are written down (3.5.0).** `docs/question-rules.md` lists every rule from the
+  content reviews, with the commands that check them; `CLAUDE.md` at the repo root points to
+  it. `tools/tests/test_batch3.py` guards the new tables and sets.
+- **After the owner's review of the limits (3.5.0).** Each limit first reported for this
+  batch was worked on:
+  - *Borrowed wrong answers.* `wrong_more.py` adds a third wrong definition and three
+    near-miss situations for each of the 540 terms of the five new concept courses, so
+    definition and situation questions borrow nothing. Sentence-length wrong answers
+    that are another question's right answer fell from 0.33–0.49 to 0.01–0.03 (what is
+    left is the "name both situations" form, whose choices are pairs of term names).
+  - *Economics graphs.* A `graph` figure (labelled straight lines on numbered axes, with
+    an `alt` description) and eight graph families in `econ_graphs.py`; 135 Macro and 126
+    Micro questions show one.
+  - *Environmental Science data.* Six table and graph families in `env_data.py`; 133
+    questions show one. Maps and diagrams are still not drawn.
+  - *AP CSP.* Robot-grid programs, Boolean and FOR EACH programs, six reading sets and
+    two-answer questions (`csp_extra.py`); 14 topics, 966 questions, 277 with a program.
+    The practice test holds one reading set, 57 single questions and 8 two-answer ones.
+  - *AP Lit.* Six more texts (Whitman, Dunbar, Yeats; Mansfield, Glaspell, Joyce): 18 in
+    all, 216 reading questions. The practice test deals five texts, at least two of each
+    kind; AP Lang's deals two passages and three drafts.
+  - *PSAT 8/9.* Tiers blended a step down and the densest third of reading passages
+    left out (`tier_levels`, `reading_ceiling` on the plan); 7,015 questions.
+  - *Section lengths.* AP European History (55 questions, 55 minutes) and AP Literature
+    (55 questions, one hour, five sets) confirmed on AP Central.
+  - *Checks.* The 90 European History dates and descriptions re-read; six passage
+    claims checked on the web, two reworded (the date real wages began to rise, and what
+    the chiefs of staff and the dominions said in 1938). 72 of the 216 Lit keys and 36
+    regenerated Precalculus, Calculus and Chemistry questions worked again by hand, all
+    correct. New screens looked at as screenshots and run on an Android emulator.
+- **Checked against sources, and a figure system (3.5.0).** The owner asked for real graphs
+  and diagrams, more literature, and facts checked against sources, not from memory.
+  - *Figures.* `figures.py` and the app's `graph` and new `diagram` kinds: smooth curves,
+    shaded regions, open and closed points, negative axes, bars, histograms, dot and box
+    plots; circuits, free-body diagrams, food webs, cycles, layers, trees, pedigrees, Venn
+    diagrams, networks, flowcharts, particle boxes. `validate_content.py` rejects a
+    malformed figure. Reference: `docs/content.md` "Figures". No course question uses the
+    new kinds yet; that is the next piece of work.
+  - *AP Lit.* 24 more texts (42 in all, 504 reading questions), from Herbert to Faulkner.
+    The public-domain line in the United States is now first publication in 1930 or
+    earlier; each text's year and the page it was read on are in
+    `tools/audit/extract_lit_texts.py`. The new sets are the practice bank; lessons keep
+    the first 18 texts.
+  - *AP CSP.* Every term, wrong answer and near miss read against the course description;
+    10,800 generated programs run through a separate interpreter and 868 traced by hand,
+    all agreeing with the keys; binary-search questions with a second defensible answer
+    reworked; 16 terms added (136).
+  - *AP Environmental Science.* Every definition, situation, wrong answer and number read
+    against the course description and agency sources; ten answers a student could defend
+    replaced; 58 third wrong definitions that repeated an earlier one rewritten; numbers
+    corrected; two data families whose right answer sat at one end of the range spread
+    out; 9,900 calculation questions recomputed from their own text; 24 terms added (156).
+  - *Not yet checked against sources:* European History (beyond six passage claims),
+    Macroeconomics and Microeconomics, and 144 of the first 216 AP Lit answer keys.
+- **Measured on the new exams.** Right answer longest / shortest (chance 0.25): APES 0.23 /
+  0.18, Macro 0.23 / 0.18, Micro 0.23 / 0.17, CSP 0.25 / 0.16, Euro 0.26 / 0.20, Lit 0.24 /
+  0.14, Lang 0.23 / 0.15. `automated_checks.py`: 0 families with failures of 658. The PSAT
+  8/9 shares the SAT families' known cues (concision, pronoun and agreement answers tend
+  to be the shortest; a few math skills lean to one end of the number range).
+- **Numeric answers spread by rank (3.5.0).** `ap_core.by_rank` picks three of a family's
+  wrong answers so the right answer is not usually the smallest or largest, adding a plain
+  slip (double, half, a decimal place; off by one for program output) only where a family
+  wrote too few on one side. `ap_core.retrying` redraws when a family's numbers make two
+  answers equal; four such cases turned up at 600 draws per tier that 20 draws had missed.
+  Used by the four new calculation courses only.
+- **Reproducible builds (3.5.0).** A chemistry family iterated over a set, so two builds of
+  one commit could differ in two files; it now sorts first, and `DeterminismTests` compares
+  two hash seeds. Regenerating every exam showed that Precalculus, both Calculus courses and
+  Chemistry had not been regenerated since shared generator code changed in 3.4.0, and that
+  five `skills.yaml` files and four practice-test intros (a stray `\n`) were stale. All were
+  regenerated and bumped: Precalculus, Calculus AB, Calculus BC, Statistics, Psychology and
+  U.S. Government to 1.2.0; Chemistry, Biology, World History and Human Geography to 1.3.0.
+
+## Earlier: v3.4.0
 
 - **AP English Language (3.4.0).** A sixteenth exam, `aplang`, in a new picker group "AP English":
   four units, ten topics, 396 questions, and a 45-question, 60-minute practice section. Three

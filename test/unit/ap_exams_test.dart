@@ -18,12 +18,18 @@ const _apExams = [
   'apphysics1',
   'apchem',
   'apbio',
+  'apes',
+  'apcsp',
   'apush',
   'apworld',
+  'apeuro',
   'apgov',
+  'apmacro',
+  'apmicro',
   'appsych',
   'aphug',
   'aplang',
+  'aplit',
 ];
 
 void main() {
@@ -104,7 +110,7 @@ void main() {
         final lessons = bundle.lessonsForDomain(bundle.domainIds.single);
         final units = groupIntoUnits(lessons);
         final headings = sectionHeadings(bundle, units);
-        expect(headings.first, matches(RegExp(r'^(Unit|Period) 1 ·')));
+        expect(headings.first, matches(RegExp(r'^(Unit|Period|Big Idea) 1 ·')));
         final shown = headings.whereType<String>().toList();
         expect(shown.toSet(), hasLength(shown.length));
         expect(shown.length, greaterThanOrEqualTo(3));
@@ -122,7 +128,7 @@ void main() {
   }
 
   test('SAT and ACT paths get no unit headings', () {
-    for (final id in ['sat', 'psat', 'act']) {
+    for (final id in ['sat', 'psat', 'psat89', 'act']) {
       final bundle = realBundle(id);
       for (final domain in bundle.domainIds) {
         final units = groupIntoUnits(bundle.lessonsForDomain(domain));
@@ -152,35 +158,140 @@ void main() {
     expect(psat.questions.first.id, startsWith('psat-'));
   });
 
-  test('the exam list offers the SAT, PSAT, ACT and thirteen AP courses', () {
-    final index =
-        jsonDecode(File('assets/content/exams.json').readAsStringSync())
-            as Map<String, dynamic>;
-    expect(index['enabled'], ['sat', 'psat', 'act', ..._apExams]);
-    final names = [for (final e in index['exams'] as List) (e as Map)['name']];
+  test(
+    'the exam list offers the SAT, both PSATs, the ACT and nineteen AP courses',
+    () {
+      final index =
+          jsonDecode(File('assets/content/exams.json').readAsStringSync())
+              as Map<String, dynamic>;
+      expect(index['enabled'], ['sat', 'psat', 'psat89', 'act', ..._apExams]);
+      final names = [
+        for (final e in index['exams'] as List) (e as Map)['name'],
+      ];
+      expect(
+        names,
+        containsAll(['PSAT', 'PSAT 8/9', 'AP Physics 1', 'APUSH', 'AP Lit']),
+      );
+      // The picker prints these headings, one per run of exams.
+      final infos = [
+        for (final e in index['exams'] as List) ExamInfo.fromJson(e),
+      ];
+      final groups = ExamInfo.grouped(infos);
+      expect(
+        [for (final g in groups) g.$1],
+        [
+          'College admission',
+          'AP Math & Science',
+          'AP History & Social Science',
+          'AP English',
+        ],
+      );
+      expect([for (final g in groups) g.$2.length], [4, 9, 8, 2]);
+      expect(groups.first.$2.map((e) => e.id), [
+        'sat',
+        'psat',
+        'psat89',
+        'act',
+      ]);
+    },
+  );
+
+  test('the PSAT 8/9 is the PSAT layout on a 240-1440 scale', () {
+    final younger = realBundle('psat89');
+    final psat = realBundle('psat');
+    expect(younger.exam.scoring.scale, ScoreScale.psat1440);
     expect(
-      names,
-      containsAll(['PSAT', 'AP Physics 1', 'APUSH', 'AP Stats', 'AP Lang']),
+      [for (final m in younger.exam.timedTest.modules) (m.count, m.minutes)],
+      [for (final m in psat.exam.timedTest.modules) (m.count, m.minutes)],
     );
-    // The picker prints these headings, one per run of exams.
-    final infos = [
-      for (final e in index['exams'] as List) ExamInfo.fromJson(e),
-    ];
-    final groups = ExamInfo.grouped(infos);
-    expect(
-      [for (final g in groups) g.$1],
-      [
-        'College admission',
-        'AP Math & Science',
-        'AP History & Social Science',
-        'AP English',
-      ],
-    );
-    expect([for (final g in groups) g.$2.length], [3, 7, 5, 1]);
-    expect(groups.first.$2.map((e) => e.id), ['sat', 'psat', 'act']);
+    expect(younger.domainIds, psat.domainIds);
+    final scoring = ExamScoring(younger.exam.scoring);
+    expect(scoring.compositeMax(younger.domainIds), 1440);
+    expect(younger.questions.first.id, startsWith('psat89-'));
   });
 
-  test('the AP Lang practice test is three whole passages, then terms', () {
+  test('the AP Lit practice test is five texts, two or more of each kind', () {
+    final bundle = realBundle('aplit');
+    final place = {
+      for (var i = 0; i < bundle.questions.length; i++)
+        bundle.questions[i].id: i,
+    };
+    for (final seed in [1, 2, 3, 4]) {
+      final module = TestAssembler(
+        bundle.questions,
+        bundle.exam.timedTest,
+        Random(seed),
+      ).buildModule(0);
+      expect(module, hasLength(55));
+      expect(module.every((q) => q.passageSetId != null), isTrue);
+      expect(module.map((q) => q.passageSetId).toSet(), hasLength(5));
+      var poems = 0;
+      for (var i = 0; i < 55; i += 11) {
+        final run = module.sublist(i, i + 11);
+        expect(run.map((q) => q.passageSetId).toSet(), hasLength(1));
+        expect(run.map((q) => q.stimulus?.title).toSet(), hasLength(1));
+        // a text's questions stay in the order they have in the course
+        final places = [for (final q in run) place[q.id]!];
+        expect(places, [...places]..sort());
+        if (run.first.tags.contains('poetry')) poems++;
+      }
+      expect(poems, inInclusiveRange(2, 3));
+    }
+  });
+
+  test(
+    'the AP CSP practice test has a reading set and ends with two-answer questions',
+    () {
+      final bundle = realBundle('apcsp');
+      for (final seed in [1, 2, 3]) {
+        final module = TestAssembler(
+          bundle.questions,
+          bundle.exam.timedTest,
+          Random(seed),
+        ).buildModule(0);
+        expect(module, hasLength(70));
+        final set = module.sublist(0, 5);
+        expect(set.map((q) => q.passageSetId).toSet(), hasLength(1));
+        expect(set.first.passageSetId, isNotNull);
+        final singles = module.sublist(5, 62);
+        expect(singles.every((q) => q.passageSetId == null), isTrue);
+        expect(singles.any((q) => q.tags.contains('select-two')), isFalse);
+        expect(singles.where((q) => q.stimulus?.isCode ?? false), isNotEmpty);
+        final pairs = module.sublist(62);
+        expect(pairs.every((q) => q.tags.contains('select-two')), isTrue);
+        for (final q in pairs) {
+          expect(q.choices.map((c) => c.text), everyElement(contains(' and ')));
+        }
+      }
+    },
+  );
+
+  test('AP Computer Science Principles shows programs as code', () {
+    final bundle = realBundle('apcsp');
+    final programs = [
+      for (final q in bundle.questions)
+        if (q.stimulus?.isCode ?? false) q,
+    ];
+    expect(programs.length, greaterThan(240));
+    expect(
+      programs.where((q) => q.stimulus!.text!.contains('←')).length,
+      greaterThan(40),
+    );
+    for (final q in programs) {
+      // the exam's pseudocode, not a real language
+      expect(
+        q.stimulus!.text,
+        anyOf(
+          contains('DISPLAY'),
+          contains('RETURN'),
+          contains('MOVE_FORWARD'),
+        ),
+      );
+      expect(q.stimulus!.text, isNot(contains('==')));
+    }
+  });
+
+  test('the AP Lang practice test is two passages, then three drafts', () {
     final bundle = realBundle('aplang');
     for (final seed in [1, 2, 3]) {
       final module = TestAssembler(
@@ -189,15 +300,20 @@ void main() {
         Random(seed),
       ).buildModule(0);
       expect(module, hasLength(45));
-      final sets = [for (final q in module) q.passageSetId];
-      expect(sets.take(36).toSet(), hasLength(3));
-      expect(sets.skip(36).every((id) => id == null), isTrue);
-      for (var i = 0; i < 36; i += 12) {
-        final run = module.sublist(i, i + 12);
+      expect(module.every((q) => q.passageSetId != null), isTrue);
+      final reading = module.sublist(0, 24);
+      final writing = module.sublist(24);
+      expect(reading.every((q) => q.tags.contains('reading')), isTrue);
+      expect(writing.every((q) => q.tags.contains('writing')), isTrue);
+      for (var i = 0; i < 24; i += 12) {
+        final run = reading.sublist(i, i + 12);
         expect(run.map((q) => q.passageSetId).toSet(), hasLength(1));
-        expect(run.first.passageSetId, isNotNull);
-        expect(run.map((q) => q.stimulus?.title).toSet(), hasLength(1));
       }
+      for (var i = 0; i < 21; i += 7) {
+        final run = writing.sublist(i, i + 7);
+        expect(run.map((q) => q.passageSetId).toSet(), hasLength(1));
+      }
+      expect(module.map((q) => q.passageSetId).toSet(), hasLength(5));
     }
   });
 

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools" / "audit"))
 
-from content_gen import (apush_gen, bio_gen, concept_gen, gov_gen, hug_gen, math_act,  # noqa: E402
+from content_gen import (apush_gen, bio_gen, concept_gen, exam_plans, gov_gen, hug_gen, math_act,  # noqa: E402
                          math_extra, math_gen, psych_gen, registry, rw_concision, rw_gen, stats_gen,
                          util, world_gen)
 import quality_report  # noqa: E402
@@ -278,7 +278,10 @@ class BundleTellTests(unittest.TestCase):
         for exam in quality_report.exams():
             m = quality_report.measure(exam)
             own = [sum(o.values()) / len(o) for _, o in m["tiers"]]
-            self.assertGreater(sum(own) / len(own), 0.7, exam)
+            # The PSAT 8/9 builds each tier from two neighbouring levels on
+            # purpose (exam_plans.tier_levels), so its tiers overlap by design.
+            floor = 0.45 if exam_plans.PLANS[exam].tier_levels else 0.7
+            self.assertGreater(sum(own) / len(own), floor, exam)
 
 
 if __name__ == "__main__":

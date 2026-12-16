@@ -10,38 +10,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "related_rates",
-    "prompt": "Each edge of a cube grows at 2 centimeters per second. How fast is its volume increasing, in cubic centimeters per second, when each edge is 6 centimeters long?",
+    "subskill": "related_rates_setup",
+    "prompt": "A related-rates problem involves the volume V of a cube of edge s, linked by V = s³. Differentiating with respect to time t, which equation relates the rates of change?",
     "choices": [
       {
         "id": "A",
-        "text": "36",
-        "rationale": "The edge is squared: 3s²."
+        "text": "dV/dt = s³·(ds/dt)",
+        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
       },
       {
         "id": "B",
-        "text": "72",
-        "rationale": "dV/dt = 3s²·(ds/dt); keep the factor of 3."
+        "text": "dV/dt = 3s²",
+        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
       },
       {
         "id": "C",
-        "text": "216",
+        "text": "dV/dt = 3s²·(ds/dt)",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "432",
-        "rationale": "Differentiate s³ to get 3s²."
+        "text": "dV/dt = 3s·(ds/dt)",
+        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
       }
     ],
     "correct_choice": "C",
-    "explanation": "V = s³, so dV/dt = 3s²·(ds/dt) = 3(36)(2) = 216.",
+    "explanation": "Differentiating V = s³ with respect to t, with the chain rule on each changing quantity, gives dV/dt = 3s²·(ds/dt).",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
-      "family:ca_related_shapes"
+      "setup",
+      "family:ca_related_setup"
     ],
-    "answer_verification": "val=216"
+    "answer_verification": "dV/dt = 3s²·(ds/dt)"
   },
   {
     "question_id": "apcalcbc-calc-related-rates-medium-b0002",
@@ -55,40 +56,217 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "related_rates",
-    "prompt": "Each edge of a cube grows at 2 centimeters per second. How fast is its volume increasing, in cubic centimeters per second, when each edge is 9 centimeters long?",
+    "prompt": "A 13-foot ladder leans against a wall. Its base slides away from the wall at 4 feet per second. How fast is the top moving, in feet per second, when the base is 12 feet from the wall? (A negative rate means the top is moving down.)",
     "choices": [
       {
         "id": "A",
-        "text": "54",
-        "rationale": "The edge is squared: 3s²."
+        "text": "-48/5",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "162",
-        "rationale": "dV/dt = 3s²·(ds/dt); keep the factor of 3."
+        "text": "-5/3",
+        "rationale": "dy/dt = −(x/y)(dx/dt): the base distance goes on top."
       },
       {
         "id": "C",
-        "text": "1458",
-        "rationale": "Differentiate s³ to get 3s²."
+        "text": "-4",
+        "rationale": "The two ends do not move at the same speed."
       },
       {
         "id": "D",
-        "text": "486",
+        "text": "48/5",
+        "rationale": "The top moves down as the base moves out, so the rate is negative."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "x² + y² = 169 gives 2x(dx/dt) + 2y(dy/dt) = 0. With x = 12, y = 5: dy/dt = −(12)(4)/5 = −48/5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "related-rates",
+      "family:ca_related_rates"
+    ],
+    "answer_verification": "val=-48/5"
+  },
+  {
+    "question_id": "apcalcbc-calc-related-rates-medium-b0003",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "related_rates",
+    "lesson_id": "apcalcbc-calc-related-rates-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "related_rates",
+    "prompt": "A 17-foot ladder leans against a wall. Its base slides away from the wall at 3 feet per second. How fast is the top moving, in feet per second, when the base is 8 feet from the wall? (A negative rate means the top is moving down.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-45/8",
+        "rationale": "dy/dt = −(x/y)(dx/dt): the base distance goes on top."
+      },
+      {
+        "id": "B",
+        "text": "8/5",
+        "rationale": "The top moves down as the base moves out, so the rate is negative."
+      },
+      {
+        "id": "C",
+        "text": "-3",
+        "rationale": "The two ends do not move at the same speed."
+      },
+      {
+        "id": "D",
+        "text": "-8/5",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "V = s³, so dV/dt = 3s²·(ds/dt) = 3(81)(2) = 486.",
+    "explanation": "x² + y² = 289 gives 2x(dx/dt) + 2y(dy/dt) = 0. With x = 8, y = 15: dy/dt = −(8)(3)/15 = −8/5.",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
-      "family:ca_related_shapes"
+      "family:ca_related_rates"
     ],
-    "answer_verification": "val=486"
+    "answer_verification": "val=-8/5"
   },
   {
-    "question_id": "apcalcbc-calc-related-rates-medium-b0003",
+    "question_id": "apcalcbc-calc-related-rates-medium-b0004",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "related_rates",
+    "lesson_id": "apcalcbc-calc-related-rates-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "related_rates",
+    "prompt": "A 13-foot ladder leans against a wall. Its base slides away from the wall at 5 feet per second. How fast is the top moving, in feet per second, when the base is 5 feet from the wall? (A negative rate means the top is moving down.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "25/12",
+        "rationale": "The top moves down as the base moves out, so the rate is negative."
+      },
+      {
+        "id": "B",
+        "text": "-25/12",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "-12",
+        "rationale": "dy/dt = −(x/y)(dx/dt): the base distance goes on top."
+      },
+      {
+        "id": "D",
+        "text": "-5",
+        "rationale": "The two ends do not move at the same speed."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "x² + y² = 169 gives 2x(dx/dt) + 2y(dy/dt) = 0. With x = 5, y = 12: dy/dt = −(5)(5)/12 = −25/12.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "related-rates",
+      "family:ca_related_rates"
+    ],
+    "answer_verification": "val=-25/12"
+  },
+  {
+    "question_id": "apcalcbc-calc-related-rates-medium-b0005",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "related_rates",
+    "lesson_id": "apcalcbc-calc-related-rates-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "related_rates",
+    "prompt": "A 17-foot ladder leans against a wall. Its base slides away from the wall at 6 feet per second. How fast is the top moving, in feet per second, when the base is 8 feet from the wall? (A negative rate means the top is moving down.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-16/5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "-6",
+        "rationale": "The two ends do not move at the same speed."
+      },
+      {
+        "id": "C",
+        "text": "16/5",
+        "rationale": "The top moves down as the base moves out, so the rate is negative."
+      },
+      {
+        "id": "D",
+        "text": "-45/4",
+        "rationale": "dy/dt = −(x/y)(dx/dt): the base distance goes on top."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "x² + y² = 289 gives 2x(dx/dt) + 2y(dy/dt) = 0. With x = 8, y = 15: dy/dt = −(8)(6)/15 = −16/5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "related-rates",
+      "family:ca_related_rates"
+    ],
+    "answer_verification": "val=-16/5"
+  },
+  {
+    "question_id": "apcalcbc-calc-related-rates-medium-b0006",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "related_rates",
+    "lesson_id": "apcalcbc-calc-related-rates-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "related_rates_setup",
+    "prompt": "A related-rates problem involves the volume V of a cube of edge s, linked by V = s³. Which equation results from differentiating both sides with respect to time t?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dV/dt = 3s²",
+        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
+      },
+      {
+        "id": "B",
+        "text": "dV/dt = 3s·(ds/dt)",
+        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
+      },
+      {
+        "id": "C",
+        "text": "dV/dt = s³·(ds/dt)",
+        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
+      },
+      {
+        "id": "D",
+        "text": "dV/dt = 3s²·(ds/dt)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Differentiating V = s³ with respect to t, with the chain rule on each changing quantity, gives dV/dt = 3s²·(ds/dt).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "related-rates",
+      "setup",
+      "family:ca_related_setup"
+    ],
+    "answer_verification": "dV/dt = 3s²·(ds/dt)"
+  },
+  {
+    "question_id": "apcalcbc-calc-related-rates-medium-b0007",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -103,18 +281,18 @@
     "choices": [
       {
         "id": "A",
-        "text": "-3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
         "text": "-4",
         "rationale": "The two ends do not move at the same speed."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "3",
         "rationale": "The top moves down as the base moves out, so the rate is negative."
+      },
+      {
+        "id": "C",
+        "text": "-3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
@@ -122,7 +300,7 @@
         "rationale": "dy/dt = −(x/y)(dx/dt): the base distance goes on top."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "C",
     "explanation": "x² + y² = 25 gives 2x(dx/dt) + 2y(dy/dt) = 0. With x = 3, y = 4: dy/dt = −(3)(4)/4 = −3.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -132,7 +310,183 @@
     "answer_verification": "val=-3"
   },
   {
-    "question_id": "apcalcbc-calc-related-rates-medium-b0004",
+    "question_id": "apcalcbc-calc-related-rates-medium-b0008",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "related_rates",
+    "lesson_id": "apcalcbc-calc-related-rates-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "related_rates",
+    "prompt": "Each edge of a cube grows at 6 centimeters per second. How fast is its volume increasing, in cubic centimeters per second, when each edge is 9 centimeters long?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "162",
+        "rationale": "The edge is squared: 3s²."
+      },
+      {
+        "id": "B",
+        "text": "486",
+        "rationale": "dV/dt = 3s²·(ds/dt); keep the factor of 3."
+      },
+      {
+        "id": "C",
+        "text": "4374",
+        "rationale": "Differentiate s³ to get 3s²."
+      },
+      {
+        "id": "D",
+        "text": "1458",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "V = s³, so dV/dt = 3s²·(ds/dt) = 3(81)(6) = 1458.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "related-rates",
+      "family:ca_related_shapes"
+    ],
+    "answer_verification": "val=1458"
+  },
+  {
+    "question_id": "apcalcbc-calc-related-rates-medium-b0009",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "related_rates",
+    "lesson_id": "apcalcbc-calc-related-rates-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "related_rates",
+    "prompt": "Each edge of a cube grows at 3 centimeters per second. How fast is its volume increasing, in cubic centimeters per second, when each edge is 4 centimeters long?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "192",
+        "rationale": "Differentiate s³ to get 3s²."
+      },
+      {
+        "id": "B",
+        "text": "144",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "48",
+        "rationale": "dV/dt = 3s²·(ds/dt); keep the factor of 3."
+      },
+      {
+        "id": "D",
+        "text": "36",
+        "rationale": "The edge is squared: 3s²."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "V = s³, so dV/dt = 3s²·(ds/dt) = 3(16)(3) = 144.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "related-rates",
+      "family:ca_related_shapes"
+    ],
+    "answer_verification": "val=144"
+  },
+  {
+    "question_id": "apcalcbc-calc-related-rates-medium-b0010",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "related_rates",
+    "lesson_id": "apcalcbc-calc-related-rates-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "related_rates",
+    "prompt": "Each edge of a cube grows at 4 centimeters per second. How fast is its volume increasing, in cubic centimeters per second, when each edge is 6 centimeters long?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "432",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "72",
+        "rationale": "The edge is squared: 3s²."
+      },
+      {
+        "id": "C",
+        "text": "144",
+        "rationale": "dV/dt = 3s²·(ds/dt); keep the factor of 3."
+      },
+      {
+        "id": "D",
+        "text": "864",
+        "rationale": "Differentiate s³ to get 3s²."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "V = s³, so dV/dt = 3s²·(ds/dt) = 3(36)(4) = 432.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "related-rates",
+      "family:ca_related_shapes"
+    ],
+    "answer_verification": "val=432"
+  },
+  {
+    "question_id": "apcalcbc-calc-related-rates-medium-b0011",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "related_rates",
+    "lesson_id": "apcalcbc-calc-related-rates-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "related_rates",
+    "prompt": "Each edge of a cube grows at 3 centimeters per second. How fast is its volume increasing, in cubic centimeters per second, when each edge is 12 centimeters long?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "432",
+        "rationale": "dV/dt = 3s²·(ds/dt); keep the factor of 3."
+      },
+      {
+        "id": "B",
+        "text": "1296",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "108",
+        "rationale": "The edge is squared: 3s²."
+      },
+      {
+        "id": "D",
+        "text": "5184",
+        "rationale": "Differentiate s³ to get 3s²."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "V = s³, so dV/dt = 3s²·(ds/dt) = 3(144)(3) = 1296.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "related-rates",
+      "family:ca_related_shapes"
+    ],
+    "answer_verification": "val=1296"
+  },
+  {
+    "question_id": "apcalcbc-calc-related-rates-medium-b0012",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -147,26 +501,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "-8/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
         "text": "-75/8",
         "rationale": "dy/dt = −(x/y)(dx/dt): the base distance goes on top."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "-5",
         "rationale": "The two ends do not move at the same speed."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "8/3",
         "rationale": "The top moves down as the base moves out, so the rate is negative."
+      },
+      {
+        "id": "D",
+        "text": "-8/3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "D",
     "explanation": "x² + y² = 289 gives 2x(dx/dt) + 2y(dy/dt) = 0. With x = 8, y = 15: dy/dt = −(8)(5)/15 = −8/3.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -176,228 +530,7 @@
     "answer_verification": "val=-8/3"
   },
   {
-    "question_id": "apcalcbc-calc-related-rates-medium-b0005",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "related_rates",
-    "lesson_id": "apcalcbc-calc-related-rates-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "related_rates",
-    "prompt": "Each edge of a cube grows at 3 centimeters per second. How fast is its volume increasing, in cubic centimeters per second, when each edge is 11 centimeters long?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3993",
-        "rationale": "Differentiate s³ to get 3s²."
-      },
-      {
-        "id": "B",
-        "text": "363",
-        "rationale": "dV/dt = 3s²·(ds/dt); keep the factor of 3."
-      },
-      {
-        "id": "C",
-        "text": "1089",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "99",
-        "rationale": "The edge is squared: 3s²."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "V = s³, so dV/dt = 3s²·(ds/dt) = 3(121)(3) = 1089.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "related-rates",
-      "family:ca_related_shapes"
-    ],
-    "answer_verification": "val=1089"
-  },
-  {
-    "question_id": "apcalcbc-calc-related-rates-medium-b0006",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "related_rates",
-    "lesson_id": "apcalcbc-calc-related-rates-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "related_rates",
-    "prompt": "Each edge of a cube grows at 6 centimeters per second. How fast is its volume increasing, in cubic centimeters per second, when each edge is 8 centimeters long?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1152",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "3072",
-        "rationale": "Differentiate s³ to get 3s²."
-      },
-      {
-        "id": "C",
-        "text": "144",
-        "rationale": "The edge is squared: 3s²."
-      },
-      {
-        "id": "D",
-        "text": "384",
-        "rationale": "dV/dt = 3s²·(ds/dt); keep the factor of 3."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "V = s³, so dV/dt = 3s²·(ds/dt) = 3(64)(6) = 1152.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "related-rates",
-      "family:ca_related_shapes"
-    ],
-    "answer_verification": "val=1152"
-  },
-  {
-    "question_id": "apcalcbc-calc-related-rates-medium-b0007",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "related_rates",
-    "lesson_id": "apcalcbc-calc-related-rates-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "related_rates_setup",
-    "prompt": "A related-rates problem involves the distances x and y of a ladder's base and top from a corner, for a ladder of fixed length L, linked by x² + y² = L². Differentiating with respect to time t, which equation relates the rates of change?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x·(dx/dt) + y·(dy/dt) = L",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
-      },
-      {
-        "id": "B",
-        "text": "(dx/dt)² + (dy/dt)² = 0",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
-      },
-      {
-        "id": "C",
-        "text": "x·(dy/dt) + y·(dx/dt) = 0",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
-      },
-      {
-        "id": "D",
-        "text": "x·(dx/dt) + y·(dy/dt) = 0",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Differentiating x² + y² = L² with respect to t, with the chain rule on each changing quantity, gives x·(dx/dt) + y·(dy/dt) = 0.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "related-rates",
-      "setup",
-      "family:ca_related_setup"
-    ],
-    "answer_verification": "x·(dx/dt) + y·(dy/dt) = 0"
-  },
-  {
-    "question_id": "apcalcbc-calc-related-rates-medium-b0008",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "related_rates",
-    "lesson_id": "apcalcbc-calc-related-rates-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "related_rates",
-    "prompt": "Each edge of a cube grows at 2 centimeters per second. How fast is its volume increasing, in cubic centimeters per second, when each edge is 4 centimeters long?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "32",
-        "rationale": "dV/dt = 3s²·(ds/dt); keep the factor of 3."
-      },
-      {
-        "id": "B",
-        "text": "24",
-        "rationale": "The edge is squared: 3s²."
-      },
-      {
-        "id": "C",
-        "text": "96",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "64",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "V = s³, so dV/dt = 3s²·(ds/dt) = 3(16)(2) = 96.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "related-rates",
-      "family:ca_related_shapes"
-    ],
-    "answer_verification": "val=96"
-  },
-  {
-    "question_id": "apcalcbc-calc-related-rates-medium-b0009",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "related_rates",
-    "lesson_id": "apcalcbc-calc-related-rates-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "related_rates",
-    "prompt": "A 13-foot ladder leans against a wall. Its base slides away from the wall at 5 feet per second. How fast is the top moving, in feet per second, when the base is 12 feet from the wall? (A negative rate means the top is moving down.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-25/12",
-        "rationale": "dy/dt = −(x/y)(dx/dt): the base distance goes on top."
-      },
-      {
-        "id": "B",
-        "text": "-5",
-        "rationale": "The two ends do not move at the same speed."
-      },
-      {
-        "id": "C",
-        "text": "12",
-        "rationale": "The top moves down as the base moves out, so the rate is negative."
-      },
-      {
-        "id": "D",
-        "text": "-12",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "x² + y² = 169 gives 2x(dx/dt) + 2y(dy/dt) = 0. With x = 12, y = 5: dy/dt = −(12)(5)/5 = −12.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "related-rates",
-      "family:ca_related_rates"
-    ],
-    "answer_verification": "val=-12"
-  },
-  {
-    "question_id": "apcalcbc-calc-related-rates-medium-b0010",
+    "question_id": "apcalcbc-calc-related-rates-medium-b0013",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -441,139 +574,6 @@
     "answer_verification": "val=900"
   },
   {
-    "question_id": "apcalcbc-calc-related-rates-medium-b0011",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "related_rates",
-    "lesson_id": "apcalcbc-calc-related-rates-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "related_rates_setup",
-    "prompt": "A related-rates problem involves the volume V of a sphere of radius r, linked by V = (4/3)πr³. Differentiating with respect to time t, which equation relates the rates of change?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "dV/dt = 4πr³·(dr/dt)",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
-      },
-      {
-        "id": "B",
-        "text": "dV/dt = (4/3)πr²·(dr/dt)",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
-      },
-      {
-        "id": "C",
-        "text": "dV/dt = 4πr²·(dr/dt)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "dV/dt = 4πr²",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Differentiating V = (4/3)πr³ with respect to t, with the chain rule on each changing quantity, gives dV/dt = 4πr²·(dr/dt).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "related-rates",
-      "setup",
-      "family:ca_related_setup"
-    ],
-    "answer_verification": "dV/dt = 4πr²·(dr/dt)"
-  },
-  {
-    "question_id": "apcalcbc-calc-related-rates-medium-b0012",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "related_rates",
-    "lesson_id": "apcalcbc-calc-related-rates-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "related_rates",
-    "prompt": "Each edge of a cube grows at 5 centimeters per second. How fast is its volume increasing, in cubic centimeters per second, when each edge is 4 centimeters long?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "320",
-        "rationale": "Differentiate s³ to get 3s²."
-      },
-      {
-        "id": "B",
-        "text": "80",
-        "rationale": "dV/dt = 3s²·(ds/dt); keep the factor of 3."
-      },
-      {
-        "id": "C",
-        "text": "240",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "60",
-        "rationale": "The edge is squared: 3s²."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "V = s³, so dV/dt = 3s²·(ds/dt) = 3(16)(5) = 240.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "related-rates",
-      "family:ca_related_shapes"
-    ],
-    "answer_verification": "val=240"
-  },
-  {
-    "question_id": "apcalcbc-calc-related-rates-medium-b0013",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "related_rates",
-    "lesson_id": "apcalcbc-calc-related-rates-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "related_rates",
-    "prompt": "A 13-foot ladder leans against a wall. Its base slides away from the wall at 4 feet per second. How fast is the top moving, in feet per second, when the base is 5 feet from the wall? (A negative rate means the top is moving down.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5/3",
-        "rationale": "The top moves down as the base moves out, so the rate is negative."
-      },
-      {
-        "id": "B",
-        "text": "-4",
-        "rationale": "The two ends do not move at the same speed."
-      },
-      {
-        "id": "C",
-        "text": "-48/5",
-        "rationale": "dy/dt = −(x/y)(dx/dt): the base distance goes on top."
-      },
-      {
-        "id": "D",
-        "text": "-5/3",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "x² + y² = 169 gives 2x(dx/dt) + 2y(dy/dt) = 0. With x = 5, y = 12: dy/dt = −(5)(4)/12 = −5/3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "related-rates",
-      "family:ca_related_rates"
-    ],
-    "answer_verification": "val=-5/3"
-  },
-  {
     "question_id": "apcalcbc-calc-related-rates-medium-b0014",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
@@ -585,37 +585,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "related_rates",
-    "prompt": "A 13-foot ladder leans against a wall. Its base slides away from the wall at 2 feet per second. How fast is the top moving, in feet per second, when the base is 5 feet from the wall? (A negative rate means the top is moving down.)",
+    "prompt": "Each edge of a cube grows at 6 centimeters per second. How fast is its volume increasing, in cubic centimeters per second, when each edge is 3 centimeters long?",
     "choices": [
       {
         "id": "A",
-        "text": "-5/6",
-        "rationale": "Correct."
+        "text": "54",
+        "rationale": "dV/dt = 3s²·(ds/dt); keep the factor of 3."
       },
       {
         "id": "B",
-        "text": "5/6",
-        "rationale": "The top moves down as the base moves out, so the rate is negative."
+        "text": "162",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-24/5",
-        "rationale": "dy/dt = −(x/y)(dx/dt): the base distance goes on top."
+        "text": "160",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "-2",
-        "rationale": "The two ends do not move at the same speed."
+        "text": "163",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "x² + y² = 169 gives 2x(dx/dt) + 2y(dy/dt) = 0. With x = 5, y = 12: dy/dt = −(5)(2)/12 = −5/6.",
+    "correct_choice": "B",
+    "explanation": "V = s³, so dV/dt = 3s²·(ds/dt) = 3(9)(6) = 162.",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
-      "family:ca_related_rates"
+      "family:ca_related_shapes"
     ],
-    "answer_verification": "val=-5/6"
+    "answer_verification": "val=162"
   },
   {
     "question_id": "apcalcbc-calc-related-rates-medium-b0015",
@@ -629,128 +629,40 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "related_rates",
-    "prompt": "Each edge of a cube grows at 5 centimeters per second. How fast is its volume increasing, in cubic centimeters per second, when each edge is 3 centimeters long?",
+    "prompt": "Each edge of a cube grows at 4 centimeters per second. How fast is its volume increasing, in cubic centimeters per second, when each edge is 8 centimeters long?",
     "choices": [
       {
         "id": "A",
-        "text": "45",
-        "rationale": "dV/dt = 3s²·(ds/dt); keep the factor of 3."
-      },
-      {
-        "id": "B",
-        "text": "133",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "135",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "138",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "V = s³, so dV/dt = 3s²·(ds/dt) = 3(9)(5) = 135.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "related-rates",
-      "family:ca_related_shapes"
-    ],
-    "answer_verification": "val=135"
-  },
-  {
-    "question_id": "apcalcbc-calc-related-rates-medium-b0016",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "related_rates",
-    "lesson_id": "apcalcbc-calc-related-rates-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "related_rates",
-    "prompt": "A 5-foot ladder leans against a wall. Its base slides away from the wall at 5 feet per second. How fast is the top moving, in feet per second, when the base is 4 feet from the wall? (A negative rate means the top is moving down.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-20/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-5",
-        "rationale": "The two ends do not move at the same speed."
-      },
-      {
-        "id": "C",
-        "text": "20/3",
-        "rationale": "The top moves down as the base moves out, so the rate is negative."
-      },
-      {
-        "id": "D",
-        "text": "-15/4",
-        "rationale": "dy/dt = −(x/y)(dx/dt): the base distance goes on top."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "x² + y² = 25 gives 2x(dx/dt) + 2y(dy/dt) = 0. With x = 4, y = 3: dy/dt = −(4)(5)/3 = −20/3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "related-rates",
-      "family:ca_related_rates"
-    ],
-    "answer_verification": "val=-20/3"
-  },
-  {
-    "question_id": "apcalcbc-calc-related-rates-medium-b0017",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "related_rates",
-    "lesson_id": "apcalcbc-calc-related-rates-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "related_rates",
-    "prompt": "Each edge of a cube grows at 5 centimeters per second. How fast is its volume increasing, in cubic centimeters per second, when each edge is 6 centimeters long?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "540",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1080",
+        "text": "2048",
         "rationale": "Differentiate s³ to get 3s²."
       },
       {
+        "id": "B",
+        "text": "256",
+        "rationale": "dV/dt = 3s²·(ds/dt); keep the factor of 3."
+      },
+      {
         "id": "C",
-        "text": "90",
-        "rationale": "The edge is squared: 3s²."
+        "text": "768",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "180",
-        "rationale": "dV/dt = 3s²·(ds/dt); keep the factor of 3."
+        "text": "96",
+        "rationale": "The edge is squared: 3s²."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "V = s³, so dV/dt = 3s²·(ds/dt) = 3(36)(5) = 540.",
+    "correct_choice": "C",
+    "explanation": "V = s³, so dV/dt = 3s²·(ds/dt) = 3(64)(4) = 768.",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
       "family:ca_related_shapes"
     ],
-    "answer_verification": "val=540"
+    "answer_verification": "val=768"
   },
   {
-    "question_id": "apcalcbc-calc-related-rates-medium-b0018",
+    "question_id": "apcalcbc-calc-related-rates-medium-b0016",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -794,6 +706,94 @@
     "answer_verification": "val=-9/4"
   },
   {
+    "question_id": "apcalcbc-calc-related-rates-medium-b0017",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "related_rates",
+    "lesson_id": "apcalcbc-calc-related-rates-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "related_rates",
+    "prompt": "A 13-foot ladder leans against a wall. Its base slides away from the wall at 2 feet per second. How fast is the top moving, in feet per second, when the base is 5 feet from the wall? (A negative rate means the top is moving down.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-24/5",
+        "rationale": "dy/dt = −(x/y)(dx/dt): the base distance goes on top."
+      },
+      {
+        "id": "B",
+        "text": "-2",
+        "rationale": "The two ends do not move at the same speed."
+      },
+      {
+        "id": "C",
+        "text": "-5/6",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "5/6",
+        "rationale": "The top moves down as the base moves out, so the rate is negative."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "x² + y² = 169 gives 2x(dx/dt) + 2y(dy/dt) = 0. With x = 5, y = 12: dy/dt = −(5)(2)/12 = −5/6.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "related-rates",
+      "family:ca_related_rates"
+    ],
+    "answer_verification": "val=-5/6"
+  },
+  {
+    "question_id": "apcalcbc-calc-related-rates-medium-b0018",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "related_rates",
+    "lesson_id": "apcalcbc-calc-related-rates-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "related_rates",
+    "prompt": "A 10-foot ladder leans against a wall. Its base slides away from the wall at 5 feet per second. How fast is the top moving, in feet per second, when the base is 6 feet from the wall? (A negative rate means the top is moving down.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-20/3",
+        "rationale": "dy/dt = −(x/y)(dx/dt): the base distance goes on top."
+      },
+      {
+        "id": "B",
+        "text": "-5",
+        "rationale": "The two ends do not move at the same speed."
+      },
+      {
+        "id": "C",
+        "text": "-15/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "15/4",
+        "rationale": "The top moves down as the base moves out, so the rate is negative."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "x² + y² = 100 gives 2x(dx/dt) + 2y(dy/dt) = 0. With x = 6, y = 8: dy/dt = −(6)(5)/8 = −15/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "related-rates",
+      "family:ca_related_rates"
+    ],
+    "answer_verification": "val=-15/4"
+  },
+  {
     "question_id": "apcalcbc-calc-related-rates-medium-b0019",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
@@ -805,37 +805,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "related_rates",
-    "prompt": "A 17-foot ladder leans against a wall. Its base slides away from the wall at 6 feet per second. How fast is the top moving, in feet per second, when the base is 8 feet from the wall? (A negative rate means the top is moving down.)",
+    "prompt": "A 10-foot ladder leans against a wall. Its base slides away from the wall at 4 feet per second. How fast is the top moving, in feet per second, when the base is 6 feet from the wall? (A negative rate means the top is moving down.)",
     "choices": [
       {
         "id": "A",
-        "text": "-16/5",
+        "text": "-3",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "16/5",
+        "text": "3",
         "rationale": "The top moves down as the base moves out, so the rate is negative."
       },
       {
         "id": "C",
-        "text": "-6",
+        "text": "-4",
         "rationale": "The two ends do not move at the same speed."
       },
       {
         "id": "D",
-        "text": "-45/4",
+        "text": "-16/3",
         "rationale": "dy/dt = −(x/y)(dx/dt): the base distance goes on top."
       }
     ],
     "correct_choice": "A",
-    "explanation": "x² + y² = 289 gives 2x(dx/dt) + 2y(dy/dt) = 0. With x = 8, y = 15: dy/dt = −(8)(6)/15 = −16/5.",
+    "explanation": "x² + y² = 100 gives 2x(dx/dt) + 2y(dy/dt) = 0. With x = 6, y = 8: dy/dt = −(6)(4)/8 = −3.",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
       "family:ca_related_rates"
     ],
-    "answer_verification": "val=-16/5"
+    "answer_verification": "val=-3"
   },
   {
     "question_id": "apcalcbc-calc-related-rates-medium-b0020",
@@ -849,36 +849,36 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "related_rates",
-    "prompt": "Each edge of a cube grows at 6 centimeters per second. How fast is its volume increasing, in cubic centimeters per second, when each edge is 3 centimeters long?",
+    "prompt": "A 17-foot ladder leans against a wall. Its base slides away from the wall at 2 feet per second. How fast is the top moving, in feet per second, when the base is 8 feet from the wall? (A negative rate means the top is moving down.)",
     "choices": [
       {
         "id": "A",
-        "text": "165",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "159",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "162",
+        "text": "-16/15",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "16/15",
+        "rationale": "The top moves down as the base moves out, so the rate is negative."
+      },
+      {
+        "id": "C",
+        "text": "-15/4",
+        "rationale": "dy/dt = −(x/y)(dx/dt): the base distance goes on top."
+      },
+      {
         "id": "D",
-        "text": "54",
-        "rationale": "dV/dt = 3s²·(ds/dt); keep the factor of 3."
+        "text": "-2",
+        "rationale": "The two ends do not move at the same speed."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "V = s³, so dV/dt = 3s²·(ds/dt) = 3(9)(6) = 162.",
+    "correct_choice": "A",
+    "explanation": "x² + y² = 289 gives 2x(dx/dt) + 2y(dy/dt) = 0. With x = 8, y = 15: dy/dt = −(8)(2)/15 = −16/15.",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
-      "family:ca_related_shapes"
+      "family:ca_related_rates"
     ],
-    "answer_verification": "val=162"
+    "answer_verification": "val=-16/15"
   }
 ]

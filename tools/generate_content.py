@@ -72,7 +72,7 @@ def load_families() -> dict:
         table = getattr(mod, "FAMILIES", None)
         tables.append(table if table else _legacy_table(mod, legacy))
     for name in ("math_act", "rw_act", "science_gen", "gaps_gen", "calc_gen", "calc_bc", "calc_topics", "precalc_topics",
-                 "precalc_gen", "physics_gen", "chem_gen", "apush_gen", "stats_gen", "psych_gen", "hug_gen", "gov_gen", "world_gen", "bio_gen", "lang_gen"):
+                 "precalc_gen", "physics_gen", "chem_gen", "apush_gen", "stats_gen", "psych_gen", "hug_gen", "gov_gen", "world_gen", "bio_gen", "lang_gen", "env_gen", "macro_gen", "micro_gen", "csp_gen", "euro_gen", "lit_gen"):
         try:
             mod = __import__(f"content_gen.{name}", fromlist=["FAMILIES"])
         except ImportError:
@@ -130,6 +130,9 @@ class Builder:
         # each skill's lessons take an even spread of its difficulty band; the
         # rest of the band becomes that tier's practice bank (see split_reading)
         self.reading_bank = {}
+        if self.plan.reading_ceiling < 1:          # hardest first: drop the densest passages
+            for key, items in self.reading.items():
+                self.reading[key] = items[len(items) - round(len(items) * self.plan.reading_ceiling):]
         for spec in self.plan.skills:
             if spec.kind == "reading":
                 self.reading[spec.source], self.reading_bank[spec.skill] = passages.split_reading(
@@ -213,7 +216,8 @@ class Builder:
 
     def body_for(self, spec: SkillSpec, diff: str, domain: str, index: int):
         if spec.kind == "family":
-            body = self._draw(self.family_fns(spec, diff, domain), diff, domain, index, tries=600,
+            level = self.plan.level(diff, index)
+            body = self._draw(self.family_fns(spec, level, domain), level, domain, index, tries=600,
                               spec=spec)
             if body is None:
                 raise RuntimeError(f"could not produce a unique {spec.skill}/{diff} item")
@@ -292,13 +296,14 @@ class Builder:
                 continue
             for diff, _n in spec.tiers:
                 lid = self.lesson_id(spec, diff)
-                fns = self.family_fns(spec, diff, domain)
                 qs = []
                 idx = 1
                 fails = 0
                 while len(qs) < target and fails < 40:
+                    level = self.plan.level(diff, idx)
+                    fns = self.family_fns(spec, level, domain)
                     start = self.rng_for(spec).randrange(len(fns))
-                    body = self._draw(fns, diff, domain, start, tries=12, spec=spec)
+                    body = self._draw(fns, level, domain, start, tries=12, spec=spec)
                     if body is None:
                         fails += 1
                         continue

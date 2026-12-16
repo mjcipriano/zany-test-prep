@@ -25,22 +25,54 @@ CONCEPT_COURSES = [
      ("human_geography", "Human Geography"), "hug", [("Section I · Multiple choice", 60, 60)],
      "This mirrors the multiple-choice section of the exam: 60 questions in 60 minutes. Questions ask you to define "
      "concepts and apply them to places and situations; the real exam also uses maps, graphs and images. The "
-     "free-response section is not included.\\n", {}),
+     "free-response section is not included.\n", {}),
     ("gov_gen", "apgov", "AP Gov", "AP U.S. Government & Politics", "Constitution, institutions & participation", 20261217,
      ("us_government", "U.S. Government"), "gov", [("Section I · Multiple choice", 55, 80)],
      "This mirrors the multiple-choice section of the exam: 55 questions in 80 minutes. Questions ask you to define "
      "concepts, recognize them in situations and recall landmark cases and documents; the real exam also uses "
-     "charts, maps and text excerpts. The free-response section is not included.\\n", {}),
+     "charts, maps and text excerpts. The free-response section is not included.\n", {}),
     ("world_gen", "apworld", "AP World", "AP World History: Modern", "1200 to the present", 20261218,
      ("world_history", "World History"), "wh", [("Section I, Part A · Multiple choice", 55, 55)],
      "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Questions test "
      "causes, effects, chronology and short source passages; the real exam ties every question to a source. The "
-     "short-answer and essay parts are not included.\\n", {}),
+     "short-answer and essay parts are not included.\n", {}),
+    ("euro_gen", "apeuro", "AP Euro", "AP European History", "1450 to the present", 20261225,
+     ("european_history", "European History"), "eu", [("Section I, Part A · Multiple choice", 55, 55)],
+     "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Questions test "
+     "causes, effects, chronology and short source passages; the real exam ties every question to a source. The "
+     "short-answer and essay parts are not included.\n", {}),
     ("bio_gen", "apbio", "AP Bio", "AP Biology", "Cells, genes, evolution & ecology", 20261219,
      ("biology", "Biology"), "bio", [("Section I · Multiple choice", 60, 90)],
      "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes. Questions ask you to define "
      "concepts, apply them to situations and do the course's standard calculations; the real exam leans more on "
-     "data and experiments. The free-response section is not included.\\n", {}),
+     "data and experiments. The free-response section is not included.\n", {}),
+    ("env_gen", "apes", "AP Enviro", "AP Environmental Science", "Ecosystems, resources & pollution", 20261221,
+     ("environmental_science", "Environmental Science"), "env", [("Section I · Multiple choice", 80, 90)],
+     "This mirrors the multiple-choice section of the exam: 80 questions in 90 minutes. Questions ask you to define "
+     "concepts, recognize them in situations, do the course's standard calculations and read data tables and "
+     "graphs. The real exam also uses maps and diagrams, which are not drawn here. The free-response section is "
+     "not included.\n", {}),
+    ("macro_gen", "apmacro", "AP Macro", "AP Macroeconomics", "Output, prices, money & trade", 20261222,
+     ("macroeconomics", "Macroeconomics"), "mac", [("Section I · Multiple choice", 60, 70)],
+     "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
+     "concepts, recognize them in situations, do the course's standard calculations and read its graphs: "
+     "production possibilities, aggregate demand and supply, the money market, loanable funds and foreign "
+     "exchange. The Phillips curve is not drawn. The free-response section is not included.\n", {}),
+    ("micro_gen", "apmicro", "AP Micro", "AP Microeconomics", "Markets, firms & market failure", 20261223,
+     ("microeconomics", "Microeconomics"), "mic", [("Section I · Multiple choice", 60, 70)],
+     "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
+     "concepts, recognize them in situations, do the course's standard calculations and read its graphs: supply "
+     "and demand, price controls, surplus areas, a monopoly's curves and production possibilities. Cost-curve "
+     "graphs of a competitive firm are not drawn. The free-response section is not included.\n", {}),
+    ("csp_gen", "apcsp", "AP CSP", "AP Computer Science Principles", "Programs, data & the Internet", 20261224,
+     ("computer_science", "Computer Science"), "csp",
+     [("End-of-course exam · Multiple choice", 70, 120,
+       {"sets": [{"tag": "reading", "count": 1, "size": 5}], "quotas": [{"tag": "select-two", "count": 8}]})],
+     "This mirrors the end-of-course exam: 70 questions in 120 minutes, four choices each. As on the exam, one set "
+     "of five questions follows a passage about a computing innovation, 57 single questions cover the five big "
+     "ideas (programs in the exam's pseudocode and robot programs among them), and the last eight ask for two "
+     "correct answers. On the exam you tick two options; here the four statements are numbered and you choose "
+     "the pair. The Create performance task is not included.\n", {}),
 ]
 
 
@@ -51,9 +83,11 @@ def courses(Course):
     built = []
     for (module, cid, name, display, tagline, seed, domain, slug, test, intro, extra) in CONCEPT_COURSES:
         mod = importlib.import_module(f"{__package__}.{module}")
+        authored = getattr(mod, "TIERS", {})          # topics written by hand come in fixed numbers
         built.append(Course(cid, name, display, tagline, seed, domain, slug, list(mod.UNITS), test, intro,
-                            bank_per_tier=12, stems=True, numeric=False,
-                            titles={**concept_gen.TITLES, **getattr(mod, "TITLES", {}), **extra}))
+                            bank_per_tier=0 if authored else 12, stems=True, numeric=False,
+                            titles={**concept_gen.TITLES, **getattr(mod, "TITLES", {}), **extra},
+                            tiers=dict(authored), bank=dict(getattr(mod, "BANK", {})) if authored else {}))
     titles = {**STATS_TITLES, **concept_gen.TITLES}
     stats = [
         Course("apstats", "AP Stats", "AP Statistics", "Data, probability & inference", 20261214,
@@ -72,7 +106,29 @@ def courses(Course):
                "free-response section is not included.\n",
                bank_per_tier=12, stems=True, numeric=False, titles=titles),
     ]
-    return stats + built + [_lang(Course)]
+    return stats + built + [_lang(Course), _lit(Course)]
+
+
+def _lit(Course):
+    # AP English Literature: four concept topics plus reading questions on
+    # public-domain poems and prose, written by hand in fixed numbers per tier.
+    from . import concept_gen, lit_gen
+    return Course(
+        "aplit", "AP Lit", "AP English Literature & Composition", "Poetry, fiction & drama", 20261228,
+        ("english_literature", "English Literature"), "lit", list(lit_gen.UNITS),
+        [("Section I · Multiple choice", 55, 60, {"sets": [
+            {"tag": "poetry", "count": 1, "size": 11}, {"tag": "prose", "count": 1, "size": 11},
+            {"tag": "poetry", "count": 1, "size": 11}, {"tag": "prose", "count": 1, "size": 11},
+            {"count": 1, "size": 11}]})],
+        "This mirrors the multiple-choice section: 55 questions in 60 minutes, in five sets of eleven, each on one "
+        "poem or one passage of fiction or drama. At least two sets are poetry and two are prose, as on the exam, "
+        "whose sets run from 8 to 13 questions. The reading questions cover 42 public-domain texts, 21 poems and "
+        "21 passages of fiction or drama, from Shakespeare and Herbert to Hughes, Woolf, Hemingway and Faulkner. "
+        "Every one was first published in 1930 or earlier, because later writing is still in copyright in the "
+        "United States; the exam also draws on recent work. The three essays of the free-response section are "
+        "not included.\n",
+        bank_per_tier=0, stems=True, numeric=False,
+        titles={**concept_gen.TITLES, **lit_gen.TITLES}, tiers=dict(lit_gen.TIERS), bank=dict(lit_gen.BANK))
 
 
 def _lang(Course):
@@ -82,10 +138,11 @@ def _lang(Course):
     return Course(
         "aplang", "AP Lang", "AP English Language & Composition", "Rhetoric, argument & revision", 20261220,
         ("english_language", "English Language"), "lang", list(lang_gen.UNITS),
-        [("Section I · Multiple choice", 45, 60)],
-        "This mirrors the timing of the multiple-choice section: 45 questions in 60 minutes. You get three sets of "
-        "twelve questions, each on one nonfiction passage or one student's draft, then nine questions on the terms "
-        "of rhetoric. The real exam has five shorter sets and no separate questions on terms. The three essays of "
-        "the free-response section are not included.\n",
+        [("Section I · Multiple choice", 45, 60, {"sets": [
+            {"tag": "reading", "count": 2, "size": 12}, {"tag": "writing", "count": 3, "size": 7}]})],
+        "This mirrors the multiple-choice section: 45 questions in 60 minutes. Two nonfiction passages come first, "
+        "with twelve reading questions each, then three student drafts with seven writing questions each. The exam "
+        "has the same split: 23 to 25 reading questions and 20 to 22 writing questions. The three essays of the "
+        "free-response section are not included.\n",
         bank_per_tier=0, stems=True, numeric=False,
         titles={**concept_gen.TITLES, **lang_gen.TITLES}, tiers=dict(lang_gen.TIERS), bank=dict(lang_gen.BANK))

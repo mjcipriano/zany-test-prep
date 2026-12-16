@@ -1,0 +1,46 @@
+# Top-level descriptor for an exam. Exam-agnostic shape: ACT/AP files mirror this.
+exam_id: psat89
+exam_name: "PSAT 8/9"
+display_name: "PSAT 8/9"
+tagline: "Reading, Writing & Math"
+enabled: true
+content_version: "1.0.0"   # bump whenever content changes (tools/build_bundle.py enforces it)
+description: >
+  Original practice for the digital PSAT 8/9, covering the Reading and Writing
+  section and the Math section. The sections, timing and question types are the
+  SAT's; the score scale tops out at 1440. All content is original and contains
+  no copyrighted College Board material.
+domains:
+  - reading_writing
+  - math
+# Difficulty ladder used across the app (ordered easy -> hard).
+difficulties: [easy, medium, hard]
+question_types:
+  - multiple_choice
+  - student_produced
+  - passage_reading
+  - grammar_editing
+  - data_interpretation
+  - multi_step_math
+# Full-length practice test layout (the app's Practice Test mode). Mirrors the
+# digital PSAT 8/9, which has the SAT's layout: two Reading & Writing modules,
+# then two Math modules.
+timed_test:
+  # Multistage: module 2 of each section is harder when at least this share
+  # of module 1 was correct, easier otherwise (lib/domain/services/timed_test.dart).
+  adaptive:
+    route_threshold: 0.6
+  intro: >
+    This mirrors the digital PSAT 8/9: two Reading & Writing modules, then two
+    Math modules, each timed. The questions are the same kinds as on the
+    PSAT/NMSQT, pitched a step lower: the hardest PSAT material is left out.
+  modules:
+    - { name: "Reading & Writing — Module 1", domain: reading_writing, count: 27, minutes: 32 }
+    - { name: "Reading & Writing — Module 2", domain: reading_writing, count: 27, minutes: 32 }
+    - { name: "Math — Module 1", domain: math, count: 22, minutes: 35 }
+    - { name: "Math — Module 2", domain: math, count: 22, minutes: 35 }
+# How raw accuracy maps to the reported scale: each section 120-720, total =
+# sum of the two sections (240-1440).
+scoring:
+  type: psat_1440
+  composite_label: "Estimated total score"
