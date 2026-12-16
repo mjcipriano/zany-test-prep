@@ -49,18 +49,21 @@ CONCEPT_COURSES = [
     ("env_gen", "apes", "AP Enviro", "AP Environmental Science", "Ecosystems, resources & pollution", 20261221,
      ("environmental_science", "Environmental Science"), "env", [("Section I · Multiple choice", 80, 90)],
      "This mirrors the multiple-choice section of the exam: 80 questions in 90 minutes. Questions ask you to define "
-     "concepts, recognize them in situations and do the course's standard calculations; the real exam also uses "
-     "graphs, maps, data tables and short readings. The free-response section is not included.\n", {}),
+     "concepts, recognize them in situations, do the course's standard calculations and read data tables and "
+     "graphs. The real exam also uses maps and diagrams, which are not drawn here. The free-response section is "
+     "not included.\n", {}),
     ("macro_gen", "apmacro", "AP Macro", "AP Macroeconomics", "Output, prices, money & trade", 20261222,
      ("macroeconomics", "Macroeconomics"), "mac", [("Section I · Multiple choice", 60, 70)],
      "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
-     "concepts, recognize them in situations and do the course's standard calculations; the real exam also asks you "
-     "to read and reason from graphs such as aggregate demand and supply. The free-response section is not included.\n", {}),
+     "concepts, recognize them in situations, do the course's standard calculations and read its graphs: "
+     "production possibilities, aggregate demand and supply, the money market, loanable funds and foreign "
+     "exchange. The Phillips curve is not drawn. The free-response section is not included.\n", {}),
     ("micro_gen", "apmicro", "AP Micro", "AP Microeconomics", "Markets, firms & market failure", 20261223,
      ("microeconomics", "Microeconomics"), "mic", [("Section I · Multiple choice", 60, 70)],
      "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
-     "concepts, recognize them in situations and do the course's standard calculations; the real exam also asks you "
-     "to read and reason from graphs of markets and firms. The free-response section is not included.\n", {}),
+     "concepts, recognize them in situations, do the course's standard calculations and read its graphs: supply "
+     "and demand, price controls, surplus areas, a monopoly's curves and production possibilities. Cost-curve "
+     "graphs of a competitive firm are not drawn. The free-response section is not included.\n", {}),
     ("csp_gen", "apcsp", "AP CSP", "AP Computer Science Principles", "Programs, data & the Internet", 20261224,
      ("computer_science", "Computer Science"), "csp",
      [("End-of-course exam · Multiple choice", 70, 120,

@@ -193,40 +193,101 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "A species with few offspring, heavy parental care and a population that stays near what its environment can support. Which term does this describe?",
+    "subskill": "population_data",
+    "prompt": "According to the graph, what is the carrying capacity of this environment for the population?",
     "choices": [
       {
         "id": "A",
-        "text": "K-selected species",
-        "rationale": "Correct."
+        "text": "390",
+        "rationale": "The population is still growing at that point."
       },
       {
         "id": "B",
-        "text": "Replacement-level fertility",
-        "rationale": "That term has a different meaning."
+        "text": "30",
+        "rationale": "That is the population at the first count."
       },
       {
         "id": "C",
-        "text": "Overshoot",
-        "rationale": "That term has a different meaning."
+        "text": "700",
+        "rationale": "That is the top of the axis; read where the curve levels off."
       },
       {
         "id": "D",
-        "text": "Age structure diagram",
-        "rationale": "That term has a different meaning."
+        "text": "600",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "K-selected species: a species with few offspring, heavy parental care and a population that stays near what its environment can support.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "The curve levels off at about 600: the number the environment can support.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "ev_popula",
       "environmental_science",
-      "definition",
-      "family:ev_popula_define"
+      "data",
+      "family:ed_population"
     ],
-    "answer_verification": "K-selected species"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Number of wolves in a national park",
+        "x_label": "Years since the first count",
+        "y_label": "Population",
+        "x_max": 12,
+        "y_max": 700,
+        "x_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "y_ticks": [
+          0,
+          200,
+          400,
+          600
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                30
+              ],
+              [
+                2,
+                70
+              ],
+              [
+                4,
+                180
+              ],
+              [
+                6,
+                390
+              ],
+              [
+                8,
+                530
+              ],
+              [
+                10,
+                580
+              ],
+              [
+                12,
+                600
+              ]
+            ]
+          }
+        ],
+        "alt": " runs from (0, 30) to (12, 600). Horizontal axis: Years since the first count, 0 to 12. Vertical axis: Population, 0 to 700."
+      }
+    },
+    "answer_verification": "600"
   },
   {
     "question_id": "apes-env-env-populations-easy-q06",
@@ -239,32 +300,161 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "Which statement best defines “replacement-level fertility”?",
+    "subskill": "age_structure",
+    "prompt": "Which country's population is likely to grow fastest over the next few decades?",
     "choices": [
       {
         "id": "A",
-        "text": "The number of children per couple needed to keep a population the same size, about 2.1",
+        "text": "Country Y",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "A graph showing the share of a population in each age group, by sex",
-        "rationale": "That defines a different concept."
+        "text": "Country X",
+        "rationale": "Rapid growth follows a large share of young people, who have yet to have children."
       },
       {
         "id": "C",
-        "text": "The birth rate at which a population doubles in one generation",
-        "rationale": "That changes a key part of the definition."
+        "text": "Country Z",
+        "rationale": "Rapid growth follows a large share of young people, who have yet to have children."
       },
       {
         "id": "D",
-        "text": "The average number of children that a woman in a given country actually has in her lifetime",
-        "rationale": "That changes a key part of the definition."
+        "text": "Country W",
+        "rationale": "Rapid growth follows a large share of young people, who have yet to have children."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Replacement-level fertility: the number of children per couple needed to keep a population the same size, about 2.1.",
+    "explanation": "Country Y has the largest share under 15 (38%), so many people are about to reach childbearing age.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "environmental_science",
+      "data",
+      "family:ed_age"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Share of each country's population by age group",
+        "headers": [
+          "Country",
+          "Under 15 (%)",
+          "15 to 64 (%)",
+          "65 and over (%)"
+        ],
+        "rows": [
+          [
+            "Country W",
+            "27",
+            "57",
+            "16"
+          ],
+          [
+            "Country X",
+            "33",
+            "57",
+            "10"
+          ],
+          [
+            "Country Y",
+            "38",
+            "55",
+            "7"
+          ],
+          [
+            "Country Z",
+            "22",
+            "59",
+            "19"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Country Y"
+  },
+  {
+    "question_id": "apes-env-env-populations-easy-q07",
+    "exam_id": "apes",
+    "exam_name": "AP Enviro",
+    "domain": "environmental_science",
+    "section": "env_u3",
+    "skill": "env_populations",
+    "lesson_id": "apes-env-env-populations-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "definitions",
+    "prompt": "A graph showing the share of a population in each age group, by sex. Which term does this describe?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "R-selected species",
+        "rationale": "That term has a different meaning."
+      },
+      {
+        "id": "B",
+        "text": "Generalist species",
+        "rationale": "That term has a different meaning."
+      },
+      {
+        "id": "C",
+        "text": "Age structure diagram",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Overshoot",
+        "rationale": "That term has a different meaning."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Age structure diagram: a graph showing the share of a population in each age group, by sex.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "ev_popula",
+      "environmental_science",
+      "definition",
+      "family:ev_popula_define"
+    ],
+    "answer_verification": "Age structure diagram"
+  },
+  {
+    "question_id": "apes-env-env-populations-easy-q08",
+    "exam_id": "apes",
+    "exam_name": "AP Enviro",
+    "domain": "environmental_science",
+    "section": "env_u3",
+    "skill": "env_populations",
+    "lesson_id": "apes-env-env-populations-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "definitions",
+    "prompt": "Which statement best defines “survivorship curve”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "A graph of the average number of offspring that females of a population have at each age",
+        "rationale": "That changes a key part of the definition."
+      },
+      {
+        "id": "B",
+        "text": "A graph of the size of a population over time",
+        "rationale": "That changes a key part of the definition."
+      },
+      {
+        "id": "C",
+        "text": "A graph of the share of a group born at the same time that is still alive at each age",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The largest population that an environment can support over the long term",
+        "rationale": "That defines a different concept."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Survivorship curve: a graph of the share of a group born at the same time that is still alive at each age.",
     "estimated_time_seconds": 80,
     "tags": [
       "ev_popula",
@@ -272,10 +462,10 @@
       "meaning",
       "family:ev_popula_meaning"
     ],
-    "answer_verification": "The number of children per couple needed to keep a population the same size, about 2.1"
+    "answer_verification": "A graph of the share of a group born at the same time that is still alive at each age"
   },
   {
-    "question_id": "apes-env-env-populations-easy-q07",
+    "question_id": "apes-env-env-populations-easy-q09",
     "exam_id": "apes",
     "exam_name": "AP Enviro",
     "domain": "environmental_science",
@@ -290,7 +480,7 @@
     "choices": [
       {
         "id": "A",
-        "text": "R-selected species",
+        "text": "K-selected species",
         "rationale": "The situation does not show that."
       },
       {
@@ -300,12 +490,12 @@
       },
       {
         "id": "C",
-        "text": "Replacement-level fertility",
+        "text": "Generalist species",
         "rationale": "The situation does not show that."
       },
       {
         "id": "D",
-        "text": "Generalist species",
+        "text": "Demographic transition",
         "rationale": "The situation does not show that."
       }
     ],
@@ -321,97 +511,6 @@
     "answer_verification": "Overshoot"
   },
   {
-    "question_id": "apes-env-env-populations-easy-q08",
-    "exam_id": "apes",
-    "exam_name": "AP Enviro",
-    "domain": "environmental_science",
-    "section": "env_u3",
-    "skill": "env_populations",
-    "lesson_id": "apes-env-env-populations-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "population_math",
-    "prompt": "A town's energy use grows at a steady 0.5% per year. Using the rule of 70, about how long will it take to double?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "140 years",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "200 years",
-        "rationale": "Divide 70, not 100, by the percent growth rate."
-      },
-      {
-        "id": "C",
-        "text": "280 years",
-        "rationale": "That is the time to grow fourfold."
-      },
-      {
-        "id": "D",
-        "text": "1,400 years",
-        "rationale": "That is ten times too large: check the decimal point."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Doubling time ≈ 70 ÷ 0.5 = 140 years.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "environmental_science",
-      "rule_of_70",
-      "family:ev_growth"
-    ],
-    "answer_verification": "140 years"
-  },
-  {
-    "question_id": "apes-env-env-populations-easy-q09",
-    "exam_id": "apes",
-    "exam_name": "AP Enviro",
-    "domain": "environmental_science",
-    "section": "env_u3",
-    "skill": "env_populations",
-    "lesson_id": "apes-env-env-populations-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "The shift of a country from high birth and death rates to low ones as it develops. Which term does this describe?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Demographic transition",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "R-selected species",
-        "rationale": "That term has a different meaning."
-      },
-      {
-        "id": "C",
-        "text": "Survivorship curve",
-        "rationale": "That term has a different meaning."
-      },
-      {
-        "id": "D",
-        "text": "Carrying capacity",
-        "rationale": "That term has a different meaning."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Demographic transition: the shift of a country from high birth and death rates to low ones as it develops.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "ev_popula",
-      "environmental_science",
-      "definition",
-      "family:ev_popula_define"
-    ],
-    "answer_verification": "Demographic transition"
-  },
-  {
     "question_id": "apes-env-env-populations-easy-q10",
     "exam_id": "apes",
     "exam_name": "AP Enviro",
@@ -422,40 +521,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "Which statement best defines “overshoot”?",
+    "subskill": "population_math",
+    "prompt": "A town's energy use grows at a steady 10% per year. Using the rule of 70, about how long will it take to double?",
     "choices": [
       {
         "id": "A",
-        "text": "A graph of the share of a group born at the same time that is still alive at each age",
-        "rationale": "That defines a different concept."
+        "text": "7 years",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "The rapid growth of a small population with plentiful resources",
-        "rationale": "That changes a key part of the definition."
+        "text": "14 years",
+        "rationale": "That is the time to grow fourfold."
       },
       {
         "id": "C",
-        "text": "The leveling off of a population's growth as it approaches the largest size its environment can support",
-        "rationale": "That changes a key part of the definition."
+        "text": "10 years",
+        "rationale": "Divide 70, not 100, by the percent growth rate."
       },
       {
         "id": "D",
-        "text": "The growth of a population beyond what its environment can support, usually followed by a dieback",
-        "rationale": "Correct."
+        "text": "3.5 years",
+        "rationale": "Divide 70 by the growth rate."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Overshoot: the growth of a population beyond what its environment can support, usually followed by a dieback.",
+    "correct_choice": "A",
+    "explanation": "Doubling time ≈ 70 ÷ 10 = 7 years.",
     "estimated_time_seconds": 80,
     "tags": [
-      "ev_popula",
       "environmental_science",
-      "meaning",
-      "family:ev_popula_meaning"
+      "rule_of_70",
+      "family:ev_growth"
     ],
-    "answer_verification": "The growth of a population beyond what its environment can support, usually followed by a dieback"
+    "answer_verification": "7 years"
   },
   {
     "question_id": "apes-env-env-populations-easy-q11",
@@ -468,40 +566,103 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "A country's figure falls from 6.1 to 2.3 children per woman as girls' schooling expands. Which of the following does this best illustrate?",
+    "subskill": "population_data",
+    "prompt": "According to the graph, what is the carrying capacity of this environment for the population?",
     "choices": [
       {
         "id": "A",
-        "text": "Total fertility rate",
-        "rationale": "Correct."
+        "text": "800",
+        "rationale": "That is double the answer: check each step of the calculation."
       },
       {
         "id": "B",
-        "text": "Survivorship curve",
-        "rationale": "The situation does not show that."
+        "text": "20",
+        "rationale": "That is the population at the first count."
       },
       {
         "id": "C",
-        "text": "Generalist species",
-        "rationale": "The situation does not show that."
+        "text": "400",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Density-independent factor",
-        "rationale": "The situation does not show that."
+        "text": "500",
+        "rationale": "That is the top of the axis; read where the curve levels off."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The situation shows total fertility rate: the average number of children a woman has in her lifetime.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "The curve levels off at about 400: the number the environment can support.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "ev_popula",
       "environmental_science",
-      "application",
-      "family:ev_popula_apply"
+      "data",
+      "family:ed_population"
     ],
-    "answer_verification": "Total fertility rate"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Number of rabbits in a fenced reserve",
+        "x_label": "Years since the first count",
+        "y_label": "Population",
+        "x_max": 12,
+        "y_max": 500,
+        "x_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "y_ticks": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                20
+              ],
+              [
+                2,
+                40
+              ],
+              [
+                4,
+                100
+              ],
+              [
+                6,
+                200
+              ],
+              [
+                8,
+                320
+              ],
+              [
+                10,
+                380
+              ],
+              [
+                12,
+                400
+              ]
+            ]
+          }
+        ],
+        "alt": " runs from (0, 20) to (12, 400). Horizontal axis: Years since the first count, 0 to 12. Vertical axis: Population, 0 to 500."
+      }
+    },
+    "answer_verification": "400"
   },
   {
     "question_id": "apes-env-env-populations-easy-q12",
@@ -514,38 +675,76 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "population_math",
-    "prompt": "A population grows at a steady 2% per year. Using the rule of 70, about how long will it take to double?",
+    "subskill": "age_structure",
+    "prompt": "Which country's population is likely to grow fastest over the next few decades?",
     "choices": [
       {
         "id": "A",
-        "text": "70 years",
-        "rationale": "That is the time to grow fourfold."
+        "text": "Country W",
+        "rationale": "Rapid growth follows a large share of young people, who have yet to have children."
       },
       {
         "id": "B",
-        "text": "140 years",
-        "rationale": "Divide 70 by the rate; do not multiply."
+        "text": "Country X",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "50 years",
-        "rationale": "Divide 70, not 100, by the percent growth rate."
+        "text": "Country Y",
+        "rationale": "Rapid growth follows a large share of young people, who have yet to have children."
       },
       {
         "id": "D",
-        "text": "35 years",
-        "rationale": "Correct."
+        "text": "Country Z",
+        "rationale": "Rapid growth follows a large share of young people, who have yet to have children."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Doubling time ≈ 70 ÷ 2 = 35 years.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Country X has the largest share under 15 (38%), so many people are about to reach childbearing age.",
+    "estimated_time_seconds": 95,
     "tags": [
       "environmental_science",
-      "rule_of_70",
-      "family:ev_growth"
+      "data",
+      "family:ed_age"
     ],
-    "answer_verification": "35 years"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Share of each country's population by age group",
+        "headers": [
+          "Country",
+          "Under 15 (%)",
+          "15 to 64 (%)",
+          "65 and over (%)"
+        ],
+        "rows": [
+          [
+            "Country W",
+            "18",
+            "65",
+            "17"
+          ],
+          [
+            "Country X",
+            "38",
+            "55",
+            "7"
+          ],
+          [
+            "Country Y",
+            "33",
+            "55",
+            "12"
+          ],
+          [
+            "Country Z",
+            "27",
+            "59",
+            "14"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Country X"
   }
 ]

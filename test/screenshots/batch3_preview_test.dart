@@ -18,6 +18,7 @@ import 'package:zany_test_prep/data/repositories/content_repository.dart';
 import 'package:zany_test_prep/design/theme.dart';
 import 'package:zany_test_prep/domain/models/content_bundle.dart';
 import 'package:zany_test_prep/domain/models/profile.dart';
+import 'package:zany_test_prep/domain/models/question.dart';
 import 'package:zany_test_prep/features/lessons/question_view.dart';
 
 import '../helpers/fonts.dart';
@@ -117,27 +118,61 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('AP CSP program previews', skip: !kRealFontsAvailable, (
+  testWidgets('program, graph and table previews', skip: !kRealFontsAvailable, (
     tester,
   ) async {
     tester.view.physicalSize = const Size(360, 780);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
-    final bundle = ContentBundle.fromJson(
-      jsonDecode(File('assets/content/apcsp.bundle.json').readAsStringSync())
+    ContentBundle load(String exam) => ContentBundle.fromJson(
+      jsonDecode(File('assets/content/$exam.bundle.json').readAsStringSync())
           as Map<String, dynamic>,
     );
-    final programs = [
-      for (final q in bundle.questions)
-        if (q.stimulus?.isCode ?? false) q,
-    ]..sort((a, b) => b.stimulus!.text!.length - a.stimulus!.text!.length);
-    // the longest listing, one from the middle and a short one
-    final picks = [
-      programs.first,
-      programs[programs.length ~/ 2],
-      programs.last,
-    ];
-    for (final (i, q) in picks.indexed) {
+    final csp = load('apcsp');
+    final micro = load('apmicro');
+    final macro = load('apmacro');
+    final enviro = load('apes');
+    bool lines(Question q, int n) =>
+        (q.stimulus?.figure?['lines'] as List?)?.length == n;
+    final picks = <String, Question>{
+      // a robot program, the longest listing, and a two-answer question
+      'apcsp_robot': csp.questions.firstWhere(
+        (q) => q.stimulus?.title == 'Grid and program' && q.id.contains('hard'),
+      ),
+      'apcsp_program':
+          (csp.questions.where((q) => q.stimulus?.isCode ?? false).toList()
+                ..sort(
+                  (a, b) => b.stimulus!.text!.length - a.stimulus!.text!.length,
+                ))
+              .first,
+      'apcsp_two_answers': csp.questions.firstWhere(
+        (q) => q.tags.contains('select-two'),
+      ),
+      // graphs: four lines, a monopoly, AD-AS with LRAS, a growth curve
+      'apmicro_shift': micro.questions.firstWhere((q) => lines(q, 4)),
+      'apmicro_monopoly': micro.questions.firstWhere(
+        (q) =>
+            q.stimulus?.figure?['caption'].toString().contains('monopolist') ??
+            false,
+      ),
+      'apmicro_ppc': micro.questions.firstWhere(
+        (q) => q.stimulus?.figure?['points'] != null,
+      ),
+      'apmacro_adas': macro.questions.firstWhere(
+        (q) => q.stimulus?.figure?['vlines'] != null,
+      ),
+      'apmacro_money': macro.questions.firstWhere(
+        (q) =>
+            q.stimulus?.figure?['caption'] == 'The money market' && lines(q, 3),
+      ),
+      'apes_population': enviro.questions.firstWhere(
+        (q) => q.stimulus?.figure?['x_label'] == 'Years since the first count',
+      ),
+      'apes_table': enviro.questions.firstWhere(
+        (q) => q.stimulus?.isTable ?? false,
+      ),
+    };
+    for (final entry in picks.entries) {
       await tester.pumpWidget(
         RepaintBoundary(
           key: _boundaryKey,
@@ -147,7 +182,7 @@ void main() {
             home: Scaffold(
               body: SafeArea(
                 child: QuestionView(
-                  question: q,
+                  question: entry.value,
                   answered: false,
                   selectedChoiceId: null,
                   textController: TextEditingController(),
@@ -158,8 +193,8 @@ void main() {
           ),
         ),
       );
-      await _shoot(tester, 'apcsp_program_${i + 1}');
+      await _shoot(tester, entry.key);
+      expect(tester.takeException(), isNull, reason: entry.key);
     }
-    expect(tester.takeException(), isNull);
   });
 }

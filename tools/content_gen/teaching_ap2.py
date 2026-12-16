@@ -7,7 +7,7 @@ written out here are for the topics whose questions are generated.
 from __future__ import annotations
 
 from . import concept_gen
-from . import bio_gen, csp_gen, euro_gen, gov_gen, hug_gen, lang_gen, lit_gen, psych_gen, stats_gen, world_gen  # noqa: F401  (importing a generator registers its concept-table cards)
+from . import bio_gen, csp_gen, env_gen, euro_gen, gov_gen, hug_gen, lang_gen, lit_gen, macro_gen, micro_gen, psych_gen, stats_gen, world_gen  # noqa: F401  (importing a generator registers its concept-table cards)
 from .teaching_ap import card
 
 TEACHING_AP2 = {
@@ -147,6 +147,7 @@ TEACHING_AP2 = {
 for _skill, _card in (list(concept_gen.CARDS.items()) + list(world_gen.CARDS.items())
                       + list(euro_gen.CARDS.items())
                       + list(lang_gen.CARDS.items()) + list(lit_gen.CARDS.items())
-                      + list(csp_gen.CARDS.items())):
+                      + list(csp_gen.CARDS.items()) + list(macro_gen.CARDS.items())
+                      + list(micro_gen.CARDS.items()) + list(env_gen.CARDS.items())):
     assert _skill not in TEACHING_AP2, _skill
     TEACHING_AP2[_skill] = _card

@@ -5,6 +5,8 @@ Unit 1 (basic economic concepts) is the same table as AP Macroeconomics uses.
 from __future__ import annotations
 
 from .ap_core import dec, retrying, table_of
+from .econ_graphs import mg_equilibrium, mg_monopoly, mg_ppc, mg_shift
+from .teaching_ap import card
 from .concept_gen import topic
 from .macro_gen import BASICS, BASICS_INTRO, BASICS_OVERLAP, ec_advantage, money, n, nq
 
@@ -393,7 +395,7 @@ def mi_mrp(rng, d):
 
 
 TOPICS = [
-    _t("mic_basics", "Basic Economic Concepts", BASICS_INTRO, BASICS, extra=[mi_advantage]),
+    _t("mic_basics", "Basic Economic Concepts", BASICS_INTRO, BASICS, extra=[mi_advantage, mg_ppc]),
     _t("mic_markets", "Supply, Demand & Market Outcomes",
        "A market price balances what buyers want with what sellers offer. Keep a shift of a curve apart from a movement "
        "along it, and measure what a market gains or loses in surplus.", """
@@ -409,7 +411,7 @@ deadweight loss | the reduction in total surplus that occurs when a market trade
 price ceiling | a legal maximum price | A city forbids landlords to charge more than $1,000 a month, and apartments become hard to find. | During a fuel crisis a law caps what stations may charge per gallon, and long lines form. | policy
 price floor | a legal minimum price | A law forbids paying workers less than $15 an hour. | The government guarantees that wheat will not sell for less than $6 a bushel, and unsold grain piles up. | policy
 tax incidence | the division of the burden of a tax between buyers and sellers | A $1 tax on a pack of gum raises the price buyers pay by 70 cents and lowers what sellers keep by 30 cents. | Economists find that workers bear most of a payroll tax even though employers send in the money. | policy
-""", extra=[mi_surplus]),
+""", extra=[mi_surplus, mg_equilibrium, mg_shift]),
     _t("mic_elasticity", "Elasticity & Consumer Choice",
        "Elasticity measures how strongly buyers or sellers respond to a change. Consumer choice explains the demand "
        "curve itself: people spend where the next dollar buys the most satisfaction.", """
@@ -489,7 +491,7 @@ cartel | a group of producers that agree to restrict output and raise prices | O
 game theory | the study of how people or firms choose strategies when the outcome depends on what others choose | Economists use a payoff matrix to analyze whether two firms will advertise. | A firm considers how its rival will respond before cutting its price. | strategy
 dominant strategy | a choice that gives a player the best outcome whatever the other player does | Whether or not its rival advertises, a firm earns more by advertising. | A prisoner does better by confessing no matter what his partner chooses. | strategy
 Nash equilibrium | an outcome in which no player can do better by changing strategy alone, given what the others are doing | Both firms charge a low price, and neither would gain by raising its price by itself. | Each of two rivals is making its best response to the other's choice. | strategy
-"""),
+""", extra=[mg_monopoly]),
     _t("mic_factors", "Factor Markets",
        "Firms are buyers in the markets for labor, land and capital. They hire an input as long as it adds more to "
        "revenue than to cost, so the demand for workers depends on the demand for what they make.", """
@@ -540,11 +542,27 @@ fair-return price | a regulated price set equal to average total cost | A regula
 """),
 ]
 
-FAMILIES = table_of(*TOPICS)
+# A topic that is all graphs, as much of the exam is: read the figure, then answer.
+FAMILIES = {**table_of(*TOPICS),
+            "mic_graphs": {d: [mg_equilibrium, mg_shift, mg_monopoly, mg_ppc] for d in ("easy", "medium", "hard")}}
+
+TITLES = {"mic_graphs": "Reading Graphs: Markets & Monopoly"}
+CARDS = {
+    "mic_graphs": card(
+        TITLES["mic_graphs"],
+        "Most of the exam's graphs are two or three straight lines. Find where they cross, read across to the price "
+        "axis and down to the quantity axis, and you have the answer to half the questions asked about them.",
+        ["Equilibrium is where supply meets demand. A price set above it leaves a surplus; one set below it, a shortage.",
+         "A shift moves the whole curve. The new equilibrium is where the new curve meets the curve that did not move.",
+         "Consumer surplus is the triangle under demand and above the price; producer surplus is above supply and below the price.",
+         "A monopolist produces where MR = MC, then charges the price on the demand curve above that quantity."],
+        "Demand runs from $14 at 0 units to $4 at 100; supply from $6 at 0 to $16 at 100. They cross at $10 and 40 "
+        "units. With a price ceiling of $8, buyers want 60 units and sellers offer 20: a shortage of 40."),
+}
 
 UNITS = [
     ("mic_u1", "Unit 1 · Basic Economic Concepts", ["mic_basics"]),
-    ("mic_u2", "Unit 2 · Supply & Demand", ["mic_markets", "mic_elasticity"]),
+    ("mic_u2", "Unit 2 · Supply & Demand", ["mic_markets", "mic_graphs", "mic_elasticity"]),
     ("mic_u3", "Unit 3 · Production, Cost & Perfect Competition", ["mic_production", "mic_costs", "mic_competition"]),
     ("mic_u4", "Unit 4 · Imperfect Competition", ["mic_imperfect"]),
     ("mic_u5", "Unit 5 · Factor Markets", ["mic_factors"]),

@@ -11,7 +11,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from content_gen import (concept_gen, csp_code, csp_extra, csp_gen, env_gen, euro_gen, exam_plans, lit_gen, macro_gen,  # noqa: E402
+from content_gen import (concept_gen, csp_code, csp_extra, csp_gen, econ_graphs, env_data, env_gen, euro_gen,  # noqa: E402
+                         exam_plans, lit_gen, macro_gen,
                          micro_gen, wrong_concepts, wrong_euro)
 from content_gen.ap_exams import COURSES  # noqa: E402
 from content_gen.lit_reading import KEYS, SETS  # noqa: E402
@@ -152,6 +153,54 @@ class CodeQuestionTests(unittest.TestCase):
         self.assertIn("DISPLAY", seen)
         for word in ("def ", "print(", "elif", "for i in", "=="):       # not Python
             self.assertFalse(word in seen, word)
+
+
+class GraphAndDataTests(unittest.TestCase):
+    GRAPHS = (econ_graphs.mg_equilibrium, econ_graphs.mg_shift, econ_graphs.mg_monopoly, econ_graphs.mg_ppc,
+              econ_graphs.ag_adas, econ_graphs.ag_money, econ_graphs.ag_loanable, econ_graphs.ag_forex)
+
+    def test_every_graph_question_draws_lines_that_fit_the_axes(self):
+        rng = random.Random(11)
+        for fn in self.GRAPHS + (env_data.ed_population, env_data.ed_trend):
+            for d in helpers.DIFFICULTIES:
+                for _ in range(120):
+                    body = fn(rng, d)
+                    fig = body["stimulus"]["figure"]
+                    self.assertEqual(fig["kind"], "graph", fn.__name__)
+                    self.assertEqual(len({c["text"] for c in body["choices"]}), 4, fn.__name__)
+                    self.assertTrue(fig["alt"].strip() and fig["x_label"] and fig["y_label"])
+                    low = fig.get("y_min", 0)
+                    for line in fig["lines"]:
+                        self.assertGreaterEqual(len(line["points"]), 2)
+                        for x, y in line["points"]:
+                            self.assertTrue(-1e-6 <= x <= fig["x_max"] + 1e-6, (fn.__name__, line))
+                            self.assertTrue(low - 1e-6 <= y <= fig["y_max"] + 1e-6, (fn.__name__, line))
+
+    def test_a_market_s_equilibrium_is_where_its_lines_cross(self):
+        rng = random.Random(12)
+        for _ in range(200):
+            m = econ_graphs.Market(rng)
+            self.assertAlmostEqual(m.d(m.q), m.s(m.q))
+            self.assertAlmostEqual(m.qd(m.p), m.qs(m.p))
+            for ds, ss in ((40, 0), (0, -40), (40, 40)):
+                q, p = m.meet(ds, ss)
+                self.assertAlmostEqual(m.d(q, ds), m.s(q, ss))
+                self.assertAlmostEqual(m.d(q, ds), p)
+
+    def test_data_questions_show_a_table_or_a_graph(self):
+        rng = random.Random(13)
+        for fn in env_data.FAMILIES:
+            for d in helpers.DIFFICULTIES:
+                for _ in range(80):
+                    body = fn(rng, d)
+                    self.assertIn(body["stimulus"]["type"], ("table", "figure"), fn.__name__)
+                    self.assertEqual(len({c["text"] for c in body["choices"]}), 4, fn.__name__)
+
+    def test_graphs_and_tables_make_up_a_real_share_of_each_course(self):
+        for exam, floor in (("apmacro", 0.15), ("apmicro", 0.13), ("apes", 0.14)):
+            bundle = _bundle(exam)
+            shown = sum((q.get("stimulus") or {}).get("type") in ("figure", "table") for q in bundle)
+            self.assertGreater(shown / len(bundle), floor, exam)
 
 
 class RobotTests(unittest.TestCase):

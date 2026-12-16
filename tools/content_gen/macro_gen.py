@@ -8,6 +8,8 @@ from __future__ import annotations
 from fractions import Fraction
 
 from .ap_core import Degenerate, by_rank, dec, retrying, table_of, text
+from .econ_graphs import ag_adas, ag_forex, ag_loanable, ag_money, mg_ppc
+from .teaching_ap import card
 from .concept_gen import topic
 
 TAGS = ["macroeconomics"]
@@ -553,7 +555,7 @@ def ma_advantage(rng, d):
 
 
 TOPICS = [
-    _t("mac_basics", "Basic Economic Concepts", BASICS_INTRO, BASICS, extra=[ma_advantage]),
+    _t("mac_basics", "Basic Economic Concepts", BASICS_INTRO, BASICS, extra=[ma_advantage, mg_ppc]),
     _t("mac_gdp", "Counting Output",
        "Gross domestic product counts what a country produces in a year, once and only once. Learn what is counted, "
        "what is left out, and the two ways of adding it up.", """
@@ -601,7 +603,7 @@ stagflation | a combination of rising prices and falling output | In the 1970s t
 sticky wages | pay that is slow to adjust to changes in economic conditions | Union contracts fix pay for three years, so it does not fall when demand drops. | In a slump firms lay workers off instead of cutting everyone's pay. | adjust
 wealth effect | the change in consumer spending that results when a change in the price level alters the purchasing power of savings | When the price level falls, people's savings buy more, and they spend more. | A higher price level erodes the real value of cash holdings, so households cut back. | adjust
 long-run self-adjustment | the return of an economy to full-employment output as wages and input prices change | During a long slump wages eventually fall, costs drop, and short-run supply shifts right until output recovers. | With no policy action, an overheated economy cools as rising wages shift short-run supply left. | adjust
-"""),
+""", extra=[ag_adas]),
     _t("mac_fiscal", "Fiscal Policy & Multipliers",
        "Governments can change total spending by spending more or taxing less. Each dollar has a larger final effect "
        "than its face value, because one person's spending is another's income.", """
@@ -633,7 +635,7 @@ money multiplier | the maximum amount of money the banking system can create fro
 bond | a certificate of debt that pays its holder interest and returns the principal at maturity | An investor lends a corporation $1,000 for ten years and receives interest payments each year. | When interest rates rise, the market price of a previously issued fixed-interest security falls. | assets
 nominal interest rate | the stated rate of interest on a loan, not adjusted for inflation | A savings account advertises 5% a year. | A loan contract specifies that the borrower will pay 7% a year. | assets
 real interest rate | the rate of interest adjusted for inflation | A saver earning 5% finds her purchasing power grew only 2% because prices rose 3%. | Borrowers gain when prices rise faster than expected, since they repay less purchasing power than they borrowed. | assets
-""", extra=[ma_banking, ma_fisher]),
+""", extra=[ma_banking, ma_fisher, ag_money]),
     _t("mac_assets", "Financial Assets & Saving",
        "Savers choose among assets by how safe, how liquid and how rewarding they are, and banks stand between savers "
        "and borrowers. A country's saving is what it has available to invest.", """
@@ -649,7 +651,7 @@ M2 | a measure of the money supply that adds savings deposits, small time deposi
 private saving | the income households have left after paying taxes and consuming | A family earns $60,000, pays $10,000 in taxes, spends $45,000 and keeps $5,000. | Households together set aside part of their after-tax income. | saving
 public saving | the amount by which government tax revenue exceeds government spending | A government collects $3 trillion and spends $2.8 trillion, leaving $200 billion. | A budget surplus adds to the funds available for lending. | saving
 national saving | the total saving of households and government in an economy | Economists add what families set aside to the government's budget balance. | Economists subtract a country's consumption and government purchases from its income. | saving
-"""),
+""", extra=[ag_loanable]),
     _t("mac_monetary", "Monetary Policy",
        "The central bank influences spending by changing the supply of money and the level of interest rates. Trace each "
        "action through bank reserves to interest rates, then to investment and total spending.", """
@@ -697,16 +699,32 @@ appreciation | an increase in the value of a currency relative to another | A do
 depreciation | a decrease in the value of a currency relative to another | A peso that bought 6 cents last year buys 5 cents now. | A country's exports become cheaper for foreigners as its currency buys less abroad. | currency
 tariff | a tax on imported goods | A government adds 25% to the price of foreign steel at the border. | Domestic producers gain and consumers pay more after a duty is placed on imported cars. | barriers
 quota | a limit on the quantity of a good that may be imported | A country allows in no more than one million tons of foreign sugar a year. | Once a set number of foreign cars has entered, no more may be brought in that year. | barriers
-""", extra=[ma_exchange]),
+""", extra=[ma_exchange, ag_forex]),
 ]
 
-FAMILIES = table_of(*TOPICS)
+# A topic that is all graphs, as much of the exam is: read the figure, then answer.
+FAMILIES = {**table_of(*TOPICS),
+            "mac_graphs": {d: [ag_adas, ag_money, ag_loanable, ag_forex] for d in ("easy", "medium", "hard")}}
+
+TITLES = {"mac_graphs": "Reading Graphs: AD-AS, Money & Exchange"}
+CARDS = {
+    "mac_graphs": card(
+        TITLES["mac_graphs"],
+        "Macroeconomics uses four graphs again and again: AD-AS, the money market, loanable funds and foreign "
+        "exchange. Each is a crossing of two lines, and each question asks what a crossing shows or how it moves.",
+        ["AD-AS: where AD meets SRAS is today's output. LRAS marks full employment; the distance between them is the gap.",
+         "Money market: the supply is a vertical line set by the central bank. More money, lower nominal interest rate.",
+         "Loanable funds: government borrowing shifts demand right and raises the real interest rate, crowding out private borrowers.",
+         "Foreign exchange: more demand for a currency raises its price, and it appreciates."],
+        "AD and SRAS cross at real GDP of $400 billion, and LRAS stands at $500 billion. Output is $100 billion below "
+        "full employment: a recessionary gap. Higher government spending would shift AD right and close it."),
+}
 
 UNITS = [
     ("mac_u1", "Unit 1 · Basic Economic Concepts", ["mac_basics"]),
     ("mac_u2", "Unit 2 · Economic Indicators & the Business Cycle", ["mac_gdp", "mac_indicators"]),
     ("mac_u3", "Unit 3 · National Income & Price Determination", ["mac_adas", "mac_fiscal"]),
-    ("mac_u4", "Unit 4 · Financial Sector", ["mac_money", "mac_assets", "mac_monetary"]),
+    ("mac_u4", "Unit 4 · Financial Sector", ["mac_money", "mac_assets", "mac_monetary", "mac_graphs"]),
     ("mac_u5", "Unit 5 · Long-Run Consequences of Stabilization Policies", ["mac_longrun"]),
     ("mac_u6", "Unit 6 · Open Economy: Trade & Finance", ["mac_trade"]),
 ]
