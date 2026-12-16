@@ -761,3 +761,192 @@ coral bleaching :: the breaking of reefs by storms and boat anchors | the dissol
 invasive species :: a native species whose numbers have grown quickly after a predator was removed | a species that people have moved to a new area where it causes no harm
 endangered species :: a species that no longer exists anywhere | a species found in only one place on Earth
 """)
+
+WRONG["mac"] = concepts("""
+scarcity :: the condition in which a good's price is too high for most buyers to afford | a temporary situation in which sellers run out of a product at the current price
+opportunity cost :: the total amount of money spent in order to obtain a good or service | the value of all the alternatives given up when a choice is made, added together
+marginal analysis :: the comparison of the total benefit of an activity with its total cost over its whole life | the study of how an entire economy grows and changes over time
+production possibilities curve :: a graph of the quantities of one good that buyers are willing to purchase and sellers are willing to offer at each price | a graph of the output a firm can produce as it hires additional workers
+absolute advantage :: the ability to produce a good using resources that no other producer has any access to | the ability to sell a good at a lower price than any competitor
+comparative advantage :: the ability to produce more of a good than another producer with the same resources | the ability to produce every good more cheaply than a trading partner can
+specialization :: the production by one person or country of everything it consumes | the division of a market among a few large producers
+terms of trade :: the taxes and limits that a government places on imported goods | the difference between the value of a country's exports and its imports
+law of demand :: the principle that a higher price increases the quantity buyers want | the principle that, other things equal, buyers want more of a good when their incomes rise
+law of supply :: the principle that a higher price reduces the quantity sellers offer | the principle that, other things equal, sellers offer more of a good when their costs of production rise
+shortage :: a situation in which a good's price has risen so high that most buyers can no longer afford it | a situation in which a resource is limited relative to people's wants
+surplus :: a situation in which buyers pay less for a good than the most they would have been willing to pay | the amount by which a firm's revenue exceeds its total costs
+gross domestic product :: the market value of all goods and services produced by a country's citizens, wherever they live | the total income that a country's households have left after paying taxes
+nominal GDP :: the value of a country's final output after subtracting the value of the capital worn out in producing it | the value of a country's output per person in a given year
+real GDP :: the value of a country's final output measured in the prices of the current year | the value of a country's output after subtracting worn-out capital
+business cycle :: the steady long-run rise in an economy's capacity to produce | the seasonal rise and fall of sales in industries such as retailing and farming
+GDP deflator :: a price index for a fixed basket of goods and services bought by a typical urban household, found by dividing its current cost by its base-year cost | the amount by which output at current prices exceeds output at base-year prices
+consumer price index :: a measure of the prices of all final goods and services produced in an economy | a measure of the average income of a typical household after it has been adjusted for changes in the cost of living
+inflation :: a rise in the price of one good relative to the prices of other goods | a sustained rise in the quantity of goods and services an economy produces
+labor force :: all people aged 16 and over, whether or not they are working or looking for work | all people who currently hold a full-time or part-time job
+unemployment rate :: the percentage of the adult population that does not have a job | the percentage of the labor force that has been out of work for more than six months
+frictional unemployment :: joblessness caused by a recession that reduces spending throughout the economy | joblessness of workers whose skills are no longer wanted by any employer
+structural unemployment :: joblessness of workers who are briefly between jobs while they search for a position that suits them | joblessness that rises and falls with the seasons of the year
+cyclical unemployment :: joblessness that remains even when the economy is producing at its full potential | joblessness caused by new technology that makes certain skills obsolete
+aggregate demand :: the quantity of a single good that buyers want at each price | the total quantity of output that firms are willing to produce and sell at each price level
+short-run aggregate supply :: the total quantity of goods and services that buyers want at each price level | the level of output an economy produces once every wage and price has fully adjusted to a change in total spending
+long-run aggregate supply :: the total output firms produce at each price level while wages are fixed by contract, shown as an upward-sloping curve | the largest output an economy has ever produced
+full-employment output :: the level of real GDP at which every adult in the country has a job | the largest output an economy can produce for a short time by overworking its resources
+recessionary gap :: the amount by which an economy's output this year is below what it produced in the year before | the amount by which government spending exceeds tax revenue in a downturn
+inflationary gap :: the amount by which this year's rate of inflation is above the rate the central bank aims for | the difference between the nominal and the real rate of interest
+demand-pull inflation :: a rise in the price level caused by higher costs of production | a fall in the price level caused by a sharp drop in total spending across the economy
+cost-push inflation :: a rise in the price level that people expect and build into their wage contracts | a rise in the price level caused by a larger money supply
+stagflation :: a combination of falling prices and falling output | a combination of rising prices and rapidly rising output
+sticky wages :: pay that rises automatically each year with the cost of living | pay that is set by the government and cannot fall below a legal minimum
+wealth effect :: the change in exports that results when a change in the price level alters the prices foreigners pay | the rise in total income that follows an initial increase in spending as each dollar is spent again and again by others
+long-run self-adjustment :: the return of an economy to full employment as the government changes its taxes and spending | the tendency of prices to stay fixed when demand changes
+fiscal policy :: the use of the money supply and interest rates to influence the economy | the rules that govern how much banks may lend
+expansionary fiscal policy :: a purchase of government bonds by the central bank meant to lower interest rates and raise spending | a law requiring the government to spend no more than it collects in taxes each year
+contractionary fiscal policy :: a sale of government bonds by the central bank meant to raise interest rates and slow spending | a limit set by law on the total amount that the government is allowed to borrow
+automatic stabilizers :: spending increases and tax cuts that Congress debates and passes after a recession has begun | limits on the size of the deficit that a government may run
+policy lag :: the time it takes an economy to return to full employment by itself when no policy is used | the period for which a tax cut or spending program remains in effect
+marginal propensity to consume :: the fraction of total income that households spend | the fraction of an additional dollar of income that is saved
+marginal propensity to save :: the fraction of total income that households save | the fraction of an additional dollar of income that is spent on imports
+spending multiplier :: the ratio of the change in tax revenue to the change in real GDP that caused it | the fraction of each additional dollar of income that households choose to spend instead of saving it
+tax multiplier :: the ratio of the total change in real GDP to the change in government purchases that caused it | the share of an additional dollar of income that is paid in taxes
+budget deficit :: the amount by which a country's spending on imports exceeds its earnings from exports in one year | the interest that a government must pay each year on what it has borrowed
+national debt :: the total amount that a country's residents owe to lenders in other countries | the total amount that a country's households and firms owe to banks
+crowding out :: the reduction in household consumption caused by an increase in income taxes that lowers take-home pay | the fall in exports caused by government limits on trade
+medium of exchange :: the function of money as a reserve that banks must hold against their customers' deposits | the function of money as a common measure for stating prices
+store of value :: the function of money as something accepted in payment for goods | the function of money as a standard for stating prices and recording debts
+unit of account :: the function of money as a record of how much each customer has deposited in a bank | the function of money as a way to save purchasing power
+M1 :: a measure of the money supply made up of savings accounts, certificates of deposit and money market funds | a measure of the reserves that banks hold at the central bank
+demand deposit :: a bank account from which funds can be withdrawn only after a fixed term | the amount of money that the public wants to hold at each interest rate
+fractional reserve banking :: a system in which banks must keep every dollar of their deposits on hand | a system in which only the central bank is allowed to accept deposits and make loans to firms
+required reserves :: the funds a bank holds above the legal minimum and is therefore free to lend out | the total deposits that customers have placed in a bank
+excess reserves :: the deposits that a bank has accepted beyond the amount for which it is insured | the loans that a bank has made beyond what regulators allow
+money multiplier :: the total change in real GDP that results from each dollar of new government spending, equal to one divided by the marginal propensity to save | the number of times a dollar is spent in a year
+bond :: a share of ownership in a corporation that entitles its holder to a part of the firm's profits | a deposit in a bank that can be withdrawn at any time
+nominal interest rate :: the rate of interest after the rate of inflation has been subtracted | the rate that banks charge one another for overnight loans
+real interest rate :: the stated rate of interest on a loan, before any adjustment | the rate of interest that the central bank charges on its loans to banks
+central bank :: the largest commercial bank in a country, which holds most of its deposits | the government department that collects taxes and pays the government's bills
+open market operations :: the lending of reserves by the central bank directly to commercial banks that are short of funds | the buying and selling of foreign currencies by the Treasury
+discount rate :: the interest rate that banks charge their most creditworthy business borrowers for short-term loans | the amount by which a bond's price is below its face value
+reserve requirement :: the fraction of deposits that banks choose to hold beyond the legal minimum | the interest rate that the central bank pays on balances banks keep with it
+federal funds rate :: the interest rate the central bank charges on loans it makes to banks | the interest rate that the Treasury pays on the bonds it sells to the public
+interest on reserves :: the rate banks pay the central bank when they borrow from it | the rate banks pay depositors on their savings accounts
+expansionary monetary policy :: action by the central bank that shrinks the supply of money in order to push interest rates up and slow spending | a tax cut or spending increase meant to raise total spending
+contractionary monetary policy :: action by the central bank that adds to the supply of money in order to bring interest rates down and lift spending | a tax increase or spending cut meant to reduce total spending
+money demand :: the amount of new loans that households and firms want to take out from banks at each interest rate | the amount of money that the central bank chooses to supply
+loanable funds market :: the market in which the central bank buys and sells government bonds, setting the nominal interest rate | the market in which currencies are exchanged
+quantity theory of money :: the theory that a change in the money supply permanently changes real output and leaves the price level unchanged | the theory that money has no effect on prices
+velocity of money :: the rate at which a country's supply of currency and deposits grows from one year to the next | the number of times banks can lend each dollar of reserves
+short-run Phillips curve :: a curve showing that inflation and unemployment rise and fall together | a curve showing the output firms supply at each price level
+long-run Phillips curve :: a downward-sloping line showing that lower unemployment can be bought permanently with higher inflation | a vertical line at the level of full-employment output
+natural rate of unemployment :: the share of the labor force that is without work at the bottom of a typical recession | the lowest rate of joblessness that an economy has ever reached
+expected inflation :: the rate at which prices actually rose over the past year | the rate of price increase that the central bank has set as its target
+supply shock :: a sudden change in consumer or government spending | a gradual increase in the stock of capital and the skills of workers
+deflation :: a fall in the rate at which the general level of prices is rising | a sustained fall in the quantity of goods and services produced
+economic growth :: a rise in an economy's nominal output caused by higher prices | a recovery of output to its earlier level after a recession ends
+productivity :: the total amount of output that an economy produces in a year | the number of hours that an average employee works in a typical week of the year
+human capital :: the money that workers have saved and invested for retirement | the total number of people who are working or looking for work
+physical capital :: the stocks, bonds and bank deposits that households and firms own | the land and natural resources used in producing goods
+technological progress :: an increase in the number of machines available to each worker | an increase in the share of the population that has a job
+supply-side policy :: government action meant to increase total spending by raising its own purchases or cutting taxes during a recession | central bank action that lowers interest rates
+balance of payments :: the difference between what a government spends and what it collects in taxes in a single year | the record of a country's exports and imports of goods only
+current account :: the part of a country's international accounts that records purchases and sales of stocks, bonds and real estate | the checking accounts held in a country's banks
+capital and financial account :: the part of a country's international accounts that records trade in goods and services | the record of a government's spending on roads and buildings
+trade deficit :: the amount by which a government's spending exceeds its tax revenue | the amount by which a country's exports exceed its imports
+net exports :: the total value of the goods and services a country sells abroad | the value of a country's imports minus the value of its exports
+capital inflow :: the movement of a country's savings abroad to buy foreign assets | the payment that a country receives for the goods it exports
+exchange rate :: the interest rate that banks in one country charge banks in another | the ratio of one country's price level to another country's
+foreign exchange market :: the market in which countries trade goods and services | the market in which savers lend to borrowers in other countries
+appreciation :: a rise in the prices of goods and services within a country over a year | an increase in the quantity of a currency that a central bank issues
+depreciation :: a fall in the prices of goods and services within a country over a year | a decrease in the quantity of a currency that a central bank issues
+tariff :: a payment from the government to domestic producers for each unit they sell abroad | a rule that imported goods must meet the same safety standards as domestic ones
+quota :: a tax that is collected on each unit of a good that is imported | a complete ban on trade with another country
+""")
+
+WRONG["mic"] = concepts("""
+normal good :: a good for which demand rises when its own price falls | a good that most households buy in about the same amount whatever their incomes
+inferior good :: a good of lower quality than others sold in the same market | a good for which demand falls when its own price rises, other things equal
+substitute goods :: two goods that are usually bought and used together | two goods whose prices tend to rise and fall together because they share inputs
+complementary goods :: two goods that satisfy the same want, so that buyers choose one or the other | two goods that are produced together from the same raw material
+change in quantity demanded :: a shift of the whole demand curve when buyers' incomes or tastes change | a change in the amount of a good that sellers bring to market
+change in demand :: a movement from one point to another along a demand curve when the price of the good itself changes | a change in the price buyers must pay after a tax is imposed
+consumer surplus :: the amount by which the quantity buyers want exceeds the quantity sellers offer at the current price | the total amount of money that buyers spend on a good in a market
+producer surplus :: the amount by which the quantity sellers offer exceeds the quantity buyers want at the current price | the profit that remains after a firm pays all of its costs
+deadweight loss :: the revenue that a government collects from a tax on a good | the money that sellers lose when a price ceiling forces them to accept less than the market price for their goods
+price ceiling :: a legal minimum price, set above the market price | a tax that rises as the price of a good rises
+price floor :: a legal maximum price, set below the market price | the lowest price at which a firm can cover its costs
+tax incidence :: the total revenue that a government collects from a tax | the fall in the quantity sold that a tax causes
+price elasticity of demand :: a measure of how strongly the price of a good responds to a change in the quantity sold | the slope of the demand curve
+elastic demand :: demand for which the quantity bought stays almost the same when the price of the good rises or falls sharply | demand that increases when consumers' incomes rise
+inelastic demand :: demand for which the percentage change in quantity is larger than the percentage change in income | demand that never changes over time
+perfectly inelastic demand :: demand for which any rise in price, however small, reduces the quantity demanded to zero | demand shown as a horizontal line
+total revenue test :: a method of finding a firm's profit by subtracting its total cost from its total revenue at each possible level of output | a comparison of this year's sales with last year's
+income elasticity of demand :: a measure of how strongly consumers' incomes respond to a change in the prices that they must pay | the share of income spent on a good
+cross-price elasticity of demand :: a measure of how strongly the quantity demanded of a good responds to a change in that good's own price over time | the ratio of two goods' prices
+price elasticity of supply :: a measure of how strongly the quantity demanded responds to a change in the costs of production | the slope of the supply curve
+utility :: the usefulness of a good as measured by the price buyers pay for it | the money a consumer has left after buying a good
+marginal utility :: the total satisfaction from all the units of a good that a person consumes | the satisfaction from a good divided by its price
+law of diminishing marginal utility :: the principle that a person's total satisfaction falls with each additional unit of a good that is consumed | the principle that people buy less of a good as its price rises
+utility-maximizing rule :: the principle that a consumer does best by buying the good that gives the highest total satisfaction, whatever its price may be | the principle that all income should be spent
+marginal product :: the total output of a firm divided by the number of workers it employs | the extra money a firm takes in when it sells one more unit of what it makes
+law of diminishing marginal returns :: the principle that, with other inputs fixed, a firm's total output eventually falls to zero as it goes on hiring more and more workers | the principle that long-run average cost rises as a firm grows larger
+fixed cost :: a cost that rises in step with the quantity of output produced | the total cost of production divided by the number of units made
+variable cost :: a cost that stays the same whatever quantity of output is produced | a cost that the firm has already paid and cannot get back
+marginal cost :: the total cost of production divided by the quantity of output | the cost of the inputs that do not change with output
+average total cost :: the cost of the most expensive unit that the firm produces | variable cost divided by the quantity of output
+explicit cost :: the value of the owner's own time and resources, for which no payment is made | a cost that cannot be recovered once it is paid
+implicit cost :: a cost for which the firm writes a check to someone outside it, such as wages, rent or interest | a cost that is hidden from the firm's customers
+accounting profit :: total revenue minus all opportunity costs, including those for which no money is paid | total revenue divided by total cost
+economic profit :: total revenue minus only the costs that are paid in money | the profit a firm reports on its tax return
+economies of scale :: the fall in average fixed cost in the short run as a firm spreads its overhead over more units | the savings from producing several different products together
+diseconomies of scale :: the rise in marginal cost in the short run as more workers share a fixed amount of equipment | the fall in long-run average cost as a firm grows
+perfect competition :: a market with many sellers of slightly different products | a market in which a few large firms compete fiercely with one another on price
+price taker :: a firm that can set its own price because it has no close rivals in the market it serves | a buyer who pays whatever price a seller asks
+short-run supply curve :: the portion of a competitive firm's average total cost curve that lies above marginal cost | the firm's demand curve
+marginal revenue :: total revenue divided by the number of units sold | the additional profit from selling one more unit of output
+profit-maximizing rule :: the principle that a firm should produce the quantity at which total revenue is as large as possible | the principle that price should equal average total cost
+shutdown rule :: the principle that a firm should stop producing in the short run whenever price is below average total cost | the principle that a firm should leave an industry in the long run when it has losses
+sunk cost :: a cost that changes with the quantity of output | the opportunity cost of resources that the firm owns
+normal profit :: the profit that the average firm in an industry reports to its shareholders in a typical year of business | the largest profit a firm can earn
+long-run equilibrium :: the state of a competitive market in which every firm earns the largest economic profit that it has ever made | the point at which a firm's revenue first covers its variable cost
+free entry and exit :: the right of consumers to buy from any seller they choose | the ability of a firm to change its price without losing customers
+allocative efficiency :: the production of each unit of output with the fewest possible workers | the equal division of goods among all consumers
+productive efficiency :: the production of the mix of goods that consumers value most highly | the use of the newest technology available
+monopoly :: a market with a single buyer of a product or resource | a market with a few large sellers who watch one another closely
+barrier to entry :: a cost that a firm must pay in order to leave a market | a tax on goods brought in from another country
+natural monopoly :: an industry in which one firm owns the entire supply of a natural resource, such as a mineral deposit or a spring | a monopoly created by a government license
+price discrimination :: the practice of charging a price below cost for a time in order to drive rival firms out of the market altogether | the practice of charging more for higher quality
+monopolistic competition :: a market with a few large sellers of identical products and high barriers | a market with one seller and many buyers
+product differentiation :: the practice of charging different groups of customers different prices for a product that is identical | the production of several unrelated products by one firm
+excess capacity :: the production of more output than consumers are willing to buy at the current price | the ownership of more factories than a firm's rivals have
+oligopoly :: a market with many small sellers of differentiated products | a market with a single seller
+cartel :: a single firm that controls the entire supply of a product | a group of buyers who agree to purchase from only one seller
+game theory :: the study of how consumers divide their budgets among goods | the study of how firms choose the cheapest combination of labor and capital to produce a given output
+dominant strategy :: the strategy chosen by the largest firm in a market, which its rivals then copy | a choice that is best only if the rival cooperates
+Nash equilibrium :: an outcome in which the players together receive the highest total payoff that the game makes available to them | an outcome in which every player chooses the same strategy
+derived demand :: the demand for a good that rises when the price of one of its substitutes goes up | the demand for a product that comes from advertising
+marginal revenue product :: the additional output a firm gains by employing one more unit of an input | the total revenue a firm earns divided by the number of workers
+marginal factor cost :: the total amount a firm spends on an input divided by the number of units it employs | the average wage a firm pays its workers
+profit-maximizing hiring rule :: the principle that a firm should go on employing workers up to the point where the output added by the last one hired falls to zero | the principle that wages should equal average product
+least-cost rule :: the principle that a firm should use only the input with the lowest price | the principle that a firm should hire each input until the marginal product of that input has fallen to zero
+wage taker :: a firm that sets the rate of pay in its labor market because it is the only employer of that kind of worker there | a worker who accepts the first job offered
+monopsony :: a market with a single seller of a product | a market in which a union represents all the workers
+human capital :: the machines and buildings that workers use in production | the money a firm sets aside to pay its workers
+compensating differential :: extra pay that rewards workers who have more education and training | the gap in pay between union and non-union workers
+economic rent :: the price paid for the use of land or a building for a period of time | the return that just keeps a resource in its current use
+labor union :: an association of employers that jointly sets wages for everyone working in an industry | a government agency that enforces workplace safety rules
+minimum wage :: a legal ceiling on the hourly pay employers may offer | the lowest pay a worker is willing to accept for a job
+negative externality :: a cost of an activity that is paid by the buyer through a higher price | a loss that a firm suffers when demand for its product falls and its revenue drops
+positive externality :: a benefit of an activity that goes to the person who paid for it | a gain that a firm receives when the costs of its inputs fall and its profit rises
+marginal social cost :: the cost that the production of one more unit imposes on bystanders alone | the total cost of producing a good
+marginal social benefit :: the benefit that one more unit gives to the person who buys it | the total benefit of a good to all of society
+Pigouvian tax :: a tax on income that takes a larger share from those who earn more | a payment to firms that reduce their pollution
+subsidy :: a tax collected on each unit of a good that is sold | a legal limit on the quantity of a good that may be produced
+public good :: a good that is provided by the government, whatever its characteristics | a good that is both rival and excludable
+free rider :: a person who pays for a good but receives no benefit from it | a firm that enters a market without paying a license fee
+nonrival :: describing a good for which there is only one producer | describing a good that people cannot be prevented from using, whether or not they have paid for it
+nonexcludable :: describing a good that one person can use without leaving less for others | describing a good that everyone is required by law to buy
+Lorenz curve :: a graph showing the trade-off between the rate of inflation and the rate of unemployment in an economy | a graph showing the tax revenue collected at each tax rate
+Gini coefficient :: the share of a country's income received by the richest tenth of households | a number that measures the average income of a country
+""")
+WRONG["mic"].update({term: WRONG["mac"][term] for term in (
+    "scarcity", "opportunity cost", "marginal analysis", "production possibilities curve", "absolute advantage",
+    "comparative advantage", "specialization", "terms of trade", "law of demand", "law of supply", "shortage", "surplus")})

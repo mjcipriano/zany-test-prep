@@ -46,6 +46,16 @@ CONCEPT_COURSES = [
      "This mirrors the multiple-choice section of the exam: 80 questions in 90 minutes. Questions ask you to define "
      "concepts, recognize them in situations and do the course's standard calculations; the real exam also uses "
      "graphs, maps, data tables and short readings. The free-response section is not included.\n", {}),
+    ("macro_gen", "apmacro", "AP Macro", "AP Macroeconomics", "Output, prices, money & trade", 20261222,
+     ("macroeconomics", "Macroeconomics"), "mac", [("Section I · Multiple choice", 60, 70)],
+     "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
+     "concepts, recognize them in situations and do the course's standard calculations; the real exam also asks you "
+     "to read and reason from graphs such as aggregate demand and supply. The free-response section is not included.\n", {}),
+    ("micro_gen", "apmicro", "AP Micro", "AP Microeconomics", "Markets, firms & market failure", 20261223,
+     ("microeconomics", "Microeconomics"), "mic", [("Section I · Multiple choice", 60, 70)],
+     "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
+     "concepts, recognize them in situations and do the course's standard calculations; the real exam also asks you "
+     "to read and reason from graphs of markets and firms. The free-response section is not included.\n", {}),
 ]
 
 
