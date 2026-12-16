@@ -36,20 +36,46 @@ way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
   `code` stimulus and `CodeCard`), AP European History (`apeuro`; `euro_gen.py` on the World
   History pattern, 90 developments, each with three wrong descriptions, causes and effects in
   `wrong_euro.py`, and ten source passages) and AP English Literature (`aplit`; `lit_gen.py`,
-  `lit_reading.py`, and `lit_texts.py`, twelve public-domain texts extracted by script from
-  Project Gutenberg editions, 144 hand-written questions, four term tables). 11,259 new
-  questions; 90,333 in all. Practice sections follow the College Board pages read in December
+  `lit_reading.py`, and `lit_texts.py`, eighteen public-domain texts extracted by script from
+  Project Gutenberg editions, 216 hand-written questions, four term tables). 11,653 new
+  questions; 90,727 in all. Practice sections follow the College Board pages read in December
   2026: APES 80 in 90 minutes, Macro and Micro 60 in 70, CSP 70 in 120, Euro 55 in 55,
   Lit 55 in 60.
 - **The rules are written down (3.5.0).** `docs/question-rules.md` lists every rule from the
   content reviews, with the commands that check them; `CLAUDE.md` at the repo root points to
   it. `tools/tests/test_batch3.py` guards the new tables and sets.
-- **Measured on the new exams.** Right answer longest / shortest (chance 0.25): APES 0.18 /
-  0.19, Macro 0.20 / 0.22, Micro 0.20 / 0.23, CSP 0.17 / 0.20, Euro 0.26 / 0.20, Lit 0.21 /
-  0.17. Sentence-length wrong answers that are another question's right answer: Euro 0.07,
-  APES 0.38, Macro 0.33, Micro 0.35, CSP 0.38, Lit 0.49 (the concept courses' "which
-  situation" questions still borrow; in Lit the term tables are two thirds of the exam).
-  `automated_checks.py`: 55,935 questions, 0 failures.
+- **After the owner's review of the limits (3.5.0).** Each limit first reported for this
+  batch was worked on:
+  - *Borrowed wrong answers.* `wrong_more.py` adds a third wrong definition and three
+    near-miss situations for each of the 540 terms of the five new concept courses, so
+    definition and situation questions borrow nothing. Sentence-length wrong answers
+    that are another question's right answer fell from 0.33–0.49 to 0.01–0.03 (what is
+    left is the "name both situations" form, whose choices are pairs of term names).
+  - *Economics graphs.* A `graph` figure (labelled straight lines on numbered axes, with
+    an `alt` description) and eight graph families in `econ_graphs.py`; 135 Macro and 126
+    Micro questions show one.
+  - *Environmental Science data.* Six table and graph families in `env_data.py`; 133
+    questions show one. Maps and diagrams are still not drawn.
+  - *AP CSP.* Robot-grid programs, Boolean and FOR EACH programs, six reading sets and
+    two-answer questions (`csp_extra.py`); 14 topics, 966 questions, 277 with a program.
+    The practice test holds one reading set, 57 single questions and 8 two-answer ones.
+  - *AP Lit.* Six more texts (Whitman, Dunbar, Yeats; Mansfield, Glaspell, Joyce): 18 in
+    all, 216 reading questions. The practice test deals five texts, at least two of each
+    kind; AP Lang's deals two passages and three drafts.
+  - *PSAT 8/9.* Tiers blended a step down and the densest third of reading passages
+    left out (`tier_levels`, `reading_ceiling` on the plan); 7,015 questions.
+  - *Section lengths.* AP European History (55 questions, 55 minutes) and AP Literature
+    (55 questions, one hour, five sets) confirmed on AP Central.
+  - *Checks.* The 90 European History dates and descriptions re-read; six passage
+    claims checked on the web, two reworded (the date real wages began to rise, and what
+    the chiefs of staff and the dominions said in 1938). 72 of the 216 Lit keys and 36
+    regenerated Precalculus, Calculus and Chemistry questions worked again by hand, all
+    correct. New screens looked at as screenshots and run on an Android emulator.
+- **Measured on the new exams.** Right answer longest / shortest (chance 0.25): APES 0.23 /
+  0.18, Macro 0.23 / 0.18, Micro 0.23 / 0.17, CSP 0.25 / 0.16, Euro 0.26 / 0.20, Lit 0.24 /
+  0.14, Lang 0.23 / 0.15. `automated_checks.py`: 0 families with failures of 658. The PSAT
+  8/9 shares the SAT families' known cues (concision, pronoun and agreement answers tend
+  to be the shortest; a few math skills lean to one end of the number range).
 - **Numeric answers spread by rank (3.5.0).** `ap_core.by_rank` picks three of a family's
   wrong answers so the right answer is not usually the smallest or largest, adding a plain
   slip (double, half, a decimal place; off by one for program output) only where a family

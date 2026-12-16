@@ -4,7 +4,7 @@ Two kinds of topic:
 
 * concept tables (poetic form and sound, figurative language, narration and
   structure, drama), built by concept_gen like the other concept courses;
-* reading questions on six poems and six passages of prose fiction or drama,
+* reading questions on nine poems and nine passages of prose fiction or drama,
   all in the public domain (lit_texts, lit_reading).
 
 Reading questions are written by hand, one function per question, so a lesson

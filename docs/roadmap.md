@@ -2,10 +2,10 @@
 
 ## Known limitations
 
-- **AP is multiple choice only.** The thirteen AP courses cover each course's units with
+- **AP is multiple choice only.** The nineteen AP courses cover each course's units with
   original multiple-choice questions and estimate a 1–5 score from them. Free-response
   questions (about half of each exam, more for U.S. History) are not offered, because
-  the app cannot grade written work. There is no function-plot figure yet, so the
+  the app cannot grade written work. The graph figure draws straight segments only, so the
   graph-reading questions common on the Calculus, Precalculus and Physics exams are
   replaced by tables and descriptions. AP U.S. History questions are mostly direct
   questions on causes, effects and chronology with one short secondary-source set per
@@ -19,25 +19,37 @@
   question still takes its wrong options from situations written for other terms.
 - **AP English Language is small.** Nine reading passages and six drafts give 396
   questions, all written by hand; the real section has five passages and 45 questions,
-  so a practice test repeats material after a few sittings. A practice test is three
-  sets of twelve questions (any mix of passages and drafts) and nine questions on
-  terms, where the real exam has five shorter sets, two or three of each kind, and no
-  questions on terms alone. The three essays are not offered.
-- **AP English Literature is small.** Six poems and six prose passages (Wordsworth,
-  Shelley, Hardy, Keats, Shakespeare, Donne; Dickens, Chopin, Austen, Wilde, Eliot,
-  Conrad), all published before 1929, give 144 reading questions and 288 on terms. A
-  practice test is four texts of twelve questions and seven questions on terms; which
-  four is random, so it may not hold the real exam's two poems and two prose passages.
-  The real exam has five sets, uses twentieth-century and contemporary writing too, and
-  has no questions on terms alone. More texts are the first thing to add.
-- **The new concept courses lean on definitions.** Environmental Science, Macroeconomics,
-  Microeconomics and Computer Science Principles ask you to define ideas, recognize them
-  in situations and calculate. The real economics exams are built around graphs, which
-  the app does not draw; Environmental Science uses data sets, maps and diagrams. AP CSP
-  has no questions with two correct answers, no reading-passage set and no robot-grid
-  programs. European History has one source passage per topic, as World History does.
-- **The PSAT 8/9 shares the PSAT's question types** and tiers, with its own questions.
-  The real test is easier than the PSAT/NMSQT; the app's hard tier is not.
+  so a practice test repeats material after a few sittings. A practice test deals two
+  reading passages and three drafts, 45 questions, as the real section does. The three
+  essays are not offered.
+- **AP English Literature uses older texts only.** Nine poems and nine prose passages
+  (Wordsworth, Shelley, Hardy, Keats, Shakespeare, Donne, Whitman, Dunbar, Yeats; Dickens,
+  Chopin, Austen, Wilde, Eliot, Conrad, Mansfield, Glaspell, Joyce), all published before
+  1929, give 216 reading questions and 288 on terms. A practice test deals five texts of
+  eleven questions, at least two poems and two prose passages, as the real section does.
+  The real exam also sets twentieth-century and contemporary writing, which is in
+  copyright and cannot be reprinted here; that part of the exam is not represented.
+  With eighteen texts, a text comes round again after three or four practice tests.
+- **What the newer AP courses draw, and what they do not.** Macroeconomics and
+  Microeconomics include graphs to read (supply and demand with shifts and price
+  controls, a monopolist's demand, marginal revenue and marginal cost, production
+  possibilities, AD–AS, the money market, loanable funds, foreign exchange): about one
+  question in six. The graph figure draws straight segments, so a competitive firm's
+  cost curves and the Phillips curve are described in words, not drawn. Environmental
+  Science includes data tables and line graphs, about one question in seven; maps and
+  diagrams are not drawn. AP CSP has robot-grid programs (the grid is drawn in text
+  characters), a reading set and two-answer questions; a two-answer question is
+  answered by choosing the right pair of statements from four pairs, because a question
+  in the app takes one choice. European History has one source passage per topic, as
+  World History does.
+- **The PSAT 8/9 is pitched lower by construction, not by calibration.** Its medium and
+  hard tiers draw partly on the tier below, and the densest third of the reading
+  passages is left out. It has not been compared with difficulty data from the real
+  test, which the College Board does not publish.
+- **Checked on an emulator, not on a phone.** The graph, table, program and two-answer
+  screens are run on an Android emulator by the "Device smoke test" workflow
+  (`integration_test/new_screens_test.dart`) and looked at as rendered screenshots. No
+  one has used this version on a physical device.
 - **Reading passages are still the thinnest content.** Each SAT/PSAT reading skill has 84
   passages (14 per lesson, 14 more per tier in the bank). The first 32 were rewritten in
   3.3.0; the 37 longer ones of sets 2 and 3 keep their original wording because their

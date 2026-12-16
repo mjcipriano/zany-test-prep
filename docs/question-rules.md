@@ -31,6 +31,17 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   same period and, above the easy tier, from close by in time.
 - Concept tables: two wrong definitions per term (`wrong_concepts.py`). At most one of
   the three wrong definitions shown may be a related term's real definition.
+- New concept courses go further (`wrong_more.py`, one `wrong_more_<course>.py` each): a
+  third wrong definition and three near-miss situations for every term, so a question
+  answered by a definition or a situation borrows nothing. A near miss shares the
+  setting or the surface of the idea and lacks what defines it. It must not be a fair
+  example of the term: a scene that shows the term's opposite in passing, or a special
+  case of it, is a fair example. Written at the same length as the real situations,
+  with one near miss longer than both of them for most terms; the first draft is
+  always too short (right answer longest in 55 to 72% of cases across five courses).
+- A third wrong definition written without looking at the first two repeats one of them
+  about one time in six. Compare before keeping it (`nstat.py` in the session notes;
+  the tests require three distinct ones).
 - A written wrong definition never copies or paraphrases the real definition of another
   term in the same course. The engine already offers that real definition as the third
   wrong choice, so a copy gives two near-identical choices, and the question can fail to
@@ -38,8 +49,9 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - A wrong cause must not be something that did contribute, even indirectly. If a
   historian could defend it, replace it.
 - No always-wrong catch-all ("Cannot be determined", "None of the above").
-- Known gap: "which situation illustrates X" questions in concept courses still use
-  situations written for other terms.
+- Known gap: in the four courses released before `wrong_more.py` (Psychology, Human
+  Geography, U.S. Government, Biology), "which situation illustrates X" questions still
+  use situations written for other terms.
 
 ## 3. Nothing but knowledge points to the answer
 
@@ -97,6 +109,15 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 
 ## 7. Concept tables
 
+- A family whose right answer is the same in every draw ("Site 5", "$100 billion") is a
+  tell. Sample 200 draws per tier and count the distinct right answers.
+- A family used by two skills (a topic and a graphs-only skill) needs enough distinct
+  items for both, or the validator finds the same question twice. Cosmetic variety (a
+  product name in the caption) hides duplicates from the check and not from the
+  student: remove it.
+- A question that could be asking for a cause or for an effect is rewritten until it
+  can only be one.
+
 - A term never appears in its own definition or situation.
 - Every pair of terms that one situation could illustrate is listed in the module's
   `OVERLAPS`, so the two are never offered against each other.
@@ -116,6 +137,16 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - Question count, minutes, number of choices and units follow the real exam.
 - The practice-test intro and `docs/roadmap.md` say what is different or missing
   (free-response sections, listening, essays, small pools).
+- A practice test deals what the real section holds: sets by kind and size, and a fixed
+  number of special questions (`sets` and `quotas` on the course's module; AP Lit, AP
+  Lang and AP CSP use them).
+- Every figure carries an `alt` description, and text drawn inside a figure uses the
+  app's font. A new kind of screen is looked at as a rendered screenshot before it is
+  called done: the graph labels were black boxes in the first render, and a program
+  line cut off at the card's edge looked complete until a scroll bar was added.
+- A fact stated in a passage written for the app is checked against a source when it
+  carries a number or a date. Where historians disagree, the passage says so or takes
+  the better-supported figure.
 
 ## 10. The build is reproducible
 

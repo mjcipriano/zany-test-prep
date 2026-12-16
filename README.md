@@ -29,8 +29,9 @@ no network.
     15 ACT-length passage sets, 1,500 Science), with 5-choice Math and NO CHANGE-style English.
   - PSAT: 126 lessons, 7,155 questions, with the SAT's question types and test
     layout and a 320–1520 score estimate.
-  - PSAT 8/9: 126 lessons, 7,155 questions of its own, the same layout and a
-    240–1440 estimate. Its hard questions run harder than the real test's.
+  - PSAT 8/9: 126 lessons, 7,015 questions of its own, the same layout and a
+    240–1440 estimate, pitched a step below the PSAT/NMSQT (its medium and hard
+    tiers draw on easier forms, and the densest reading passages are left out).
   - AP (topics / lessons / questions): Precalculus 15 / 45 / 1,614; Calculus AB
     20 / 60 / 1,920; Calculus BC 26 / 78 / 2,496; Statistics 16 / 48 / 1,136
     (the five-unit course examined from May 2027); Physics 1 17 / 51 / 1,419;
@@ -38,11 +39,15 @@ no network.
     World History 15 / 45 / 1,048; U.S. Government 10 / 30 / 720; Psychology
     13 / 39 / 936; Human Geography 11 / 33 / 792; English Language 10 / 30 / 396
     (nine nonfiction passages and six student drafts, every question written by
-    hand); Environmental Science 11 / 33 / 792; Macroeconomics 10 / 30 / 720;
-    Microeconomics 10 / 30 / 720; Computer Science Principles 10 / 30 / 720 (with
-    programs to read in the exam's pseudocode); European History 10 / 30 / 720;
-    English Literature 10 / 30 / 432 (six poems and six passages of fiction and
-    drama, all in the public domain, every question written by hand).
+    hand); Environmental Science 12 / 36 / 864 (with data tables and graphs to
+    read); Macroeconomics 11 / 33 / 792 and Microeconomics 11 / 33 / 792 (with
+    graphs to read: supply and demand, monopoly, production possibilities,
+    AD–AS, the money market, loanable funds, foreign exchange); Computer Science
+    Principles 14 / 42 / 966 (programs in the exam's pseudocode, robot-grid
+    programs, reading sets and two-answer questions); European History
+    10 / 30 / 720; English Literature 10 / 30 / 504 (nine poems and nine passages
+    of fiction and drama, all in the public domain, every question written by
+    hand).
     Free-response questions are not covered.
   - No copyrighted College Board or ACT, Inc. material.
 - **Learning:** an optional placement check at onboarding, "Recommended for you"
