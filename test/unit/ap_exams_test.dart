@@ -237,8 +237,14 @@ void main() {
         if (q.stimulus?.isCode ?? false) q,
     ];
     expect(programs.length, greaterThan(50));
-    for (final q in programs.take(40)) {
-      expect(q.stimulus!.text, contains('←'));
+    expect(
+      programs.where((q) => q.stimulus!.text!.contains('←')).length,
+      greaterThan(40),
+    );
+    for (final q in programs) {
+      // the exam's pseudocode, not a real language
+      expect(q.stimulus!.text, anyOf(contains('DISPLAY'), contains('RETURN')));
+      expect(q.stimulus!.text, isNot(contains('==')));
     }
   });
 

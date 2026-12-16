@@ -142,6 +142,7 @@ void main() {
         RepaintBoundary(
           key: _boundaryKey,
           child: MaterialApp(
+            debugShowCheckedModeBanner: false,
             theme: AppTheme.light(),
             home: Scaffold(
               body: SafeArea(
