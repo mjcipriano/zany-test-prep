@@ -22,11 +22,11 @@ question_types:
 - multi_step_math
 - passage_reading
 timed_test:
-  intro: 'This mirrors the timing of the multiple-choice section: 55 questions in 60 minutes. You get
-    four sets of twelve questions, each on one poem or one passage of fiction or drama, then seven questions
-    on literary terms. The real exam has five sets of 8 to 13 questions, at least two on poetry and two
-    on prose, and no separate questions on terms. The three essays of the free-response section are not
-    included.
+  intro: 'This mirrors the multiple-choice section: 55 questions in 60 minutes, in five sets of eleven,
+    each on one poem or one passage of fiction or drama. At least two sets are poetry and two are prose,
+    as on the exam, whose sets run from 8 to 13 questions. Every text was published before 1929, because
+    later writing is still in copyright; the exam also draws on recent work. The three essays of the free-response
+    section are not included.
 
     '
   modules:
@@ -34,11 +34,26 @@ timed_test:
     domain: english_literature
     count: 55
     minutes: 60
+    sets:
+    - tag: poetry
+      count: 1
+      size: 11
+    - tag: prose
+      count: 1
+      size: 11
+    - tag: poetry
+      count: 1
+      size: 11
+    - tag: prose
+      count: 1
+      size: 11
+    - count: 1
+      size: 11
 validation:
   min_lessons: 30
-  min_questions: 288
+  min_questions: 360
   min_per_domain:
-    english_literature: 288
+    english_literature: 360
 scoring:
   type: ap_5
   composite_label: Estimated AP score

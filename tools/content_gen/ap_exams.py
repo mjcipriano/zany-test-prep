@@ -91,7 +91,7 @@ class Course:
     domain: Tuple[str, str]                       # (id, name)
     slug: str                                     # short domain slug for file names
     units: List[Tuple[str, str, List[str]]]       # (section id, name, skill ids)
-    modules: List[Tuple[str, int, int]]           # (name, questions, minutes)
+    modules: List[tuple]                          # (name, questions, minutes[, {"sets": [...], "quotas": [...]}])
     intro: str
     bank_per_tier: int = 40
     owner: str = "College Board"
@@ -132,8 +132,8 @@ class Course:
             "difficulties": ["easy", "medium", "hard"],
             "question_types": ["multiple_choice", "data_interpretation", "multi_step_math", "passage_reading"],
             "timed_test": {"intro": self.intro,
-                           "modules": [{"name": n, "domain": d, "count": c, "minutes": mins}
-                                       for n, c, mins in self.modules]},
+                           "modules": [{"name": m[0], "domain": d, "count": m[1], "minutes": m[2],
+                                        **(m[3] if len(m) > 3 else {})} for m in self.modules]},
             "validation": {"min_lessons": 3 * len(self.skills), "min_questions": questions,
                            "min_per_domain": {d: questions},
                            **({"numeric_domains": [d]} if self.numeric else {})},

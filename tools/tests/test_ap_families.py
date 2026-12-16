@@ -223,7 +223,7 @@ class CatalogTests(unittest.TestCase):
                 self.assertIn(skill, families, f"{course.id}: no families for {skill}")
                 self.assertIn(skill, plan.skill_titles)
                 self.assertIn(skill, teaching, f"{course.id}: no teaching card for {skill}")
-            total = sum(n for _, n, _ in course.modules)
+            total = sum(m[1] for m in course.modules)
             self.assertGreaterEqual(36 * len(course.skills), total, f"{course.id}: practice test too long")
 
     def test_exam_yaml_matches_the_catalog(self):

@@ -152,12 +152,46 @@ class ExamInfo {
 }
 
 /// One timed section/module of a full-length practice test.
+/// How passage sets are dealt into a module: [count] sets whose questions
+/// carry [tag] (any set when null), each cut to [size] questions (whole when
+/// null). AP English Literature asks for five texts of eleven questions, at
+/// least two of them poems and two prose.
+class SetRule {
+  const SetRule({this.tag, this.count = 1, this.size});
+
+  final String? tag;
+  final int count;
+  final int? size;
+
+  factory SetRule.fromJson(Map<String, dynamic> json) => SetRule(
+    tag: json['tag'] as String?,
+    count: (json['count'] as num?)?.toInt() ?? 1,
+    size: (json['size'] as num?)?.toInt(),
+  );
+}
+
+/// A fixed number of single questions carrying [tag], placed at the end of a
+/// module (AP Computer Science Principles ends with eight two-answer items).
+class TagQuota {
+  const TagQuota({required this.tag, required this.count});
+
+  final String tag;
+  final int count;
+
+  factory TagQuota.fromJson(Map<String, dynamic> json) => TagQuota(
+    tag: json['tag'].toString(),
+    count: (json['count'] as num?)?.toInt() ?? 0,
+  );
+}
+
 class TestModule {
   const TestModule({
     required this.name,
     required this.domain,
     required this.count,
     required this.minutes,
+    this.sets = const [],
+    this.quotas = const [],
   });
 
   final String name;
@@ -165,11 +199,26 @@ class TestModule {
   final int count;
   final int minutes;
 
+  /// Rules for the passage sets of this module, in the order they are dealt.
+  /// Empty: whole sets are dealt while they fit.
+  final List<SetRule> sets;
+
+  /// Tagged single questions this module must hold.
+  final List<TagQuota> quotas;
+
   factory TestModule.fromJson(Map<String, dynamic> json) => TestModule(
     name: json['name'] as String? ?? json['domain'].toString(),
     domain: json['domain'].toString(),
     count: (json['count'] as num?)?.toInt() ?? 20,
     minutes: (json['minutes'] as num?)?.toInt() ?? 25,
+    sets: [
+      for (final s in (json['sets'] as List?) ?? const [])
+        SetRule.fromJson((s as Map).cast<String, dynamic>()),
+    ],
+    quotas: [
+      for (final q in (json['quotas'] as List?) ?? const [])
+        TagQuota.fromJson((q as Map).cast<String, dynamic>()),
+    ],
   );
 }
 

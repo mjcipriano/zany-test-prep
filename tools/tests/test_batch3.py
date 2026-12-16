@@ -60,7 +60,7 @@ class CatalogTests(unittest.TestCase):
                 helpers.check_family_table(self, mod.FAMILIES, samples=20, min_families=3)
 
     def test_multiple_choice_layouts(self):
-        layout = {c.id: [(n, m) for _, n, m in c.modules] for c in COURSES}
+        layout = {c.id: [(m[1], m[2]) for m in c.modules] for c in COURSES}
         self.assertEqual(layout["apes"], [(80, 90)])
         self.assertEqual(layout["apmacro"], [(60, 70)])
         self.assertEqual(layout["apmicro"], [(60, 70)])
@@ -201,14 +201,14 @@ class EuropeanHistoryTests(unittest.TestCase):
 
 
 class LiteratureTests(unittest.TestCase):
-    def test_two_poems_and_two_prose_passages_in_each_tier(self):
+    def test_three_poems_and_three_prose_passages_in_each_tier(self):
         count = collections.Counter((tier, kind) for tier, kind, _, _ in SETS)
-        self.assertEqual(set(count.values()), {2})
+        self.assertEqual(set(count.values()), {3})
         self.assertEqual(len(count), 6)
 
     def test_every_text_is_old_enough_to_be_in_the_public_domain(self):
         # United States: published before 1929. The titles carry the year.
-        self.assertEqual(len(TEXTS), 12)
+        self.assertEqual(len(TEXTS), 18)
         for _, _, stim, _ in SETS:
             year = int(re.search(r"(\d{4})$", stim["title"]).group(1))
             self.assertLess(year, 1929, stim["title"])
@@ -246,7 +246,7 @@ class LiteratureTests(unittest.TestCase):
             tags = [t for t in q["tags"] if t.startswith(lit_gen.SET_TAG)]
             self.assertEqual(len(tags), 1, q["question_id"])
             sets.update(tags)
-        self.assertEqual(len(sets), 12)
+        self.assertEqual(len(sets), 18)
         self.assertEqual(set(sets.values()), {12})
         prompts = collections.Counter((q["stimulus"]["title"], q["prompt"]) for q in reading)
         written = [(stim["title"], q[1]) for _, _, stim, qs in SETS for q in qs]
@@ -260,8 +260,23 @@ class LiteratureTests(unittest.TestCase):
             questions.sort(key=lambda q: q["question_id"])
             titles = [q["stimulus"]["title"] for q in questions]
             runs = [t for i, t in enumerate(titles) if i == 0 or titles[i - 1] != t]
-            self.assertEqual(len(runs), 2, lesson)
-            self.assertEqual(len(questions), 8, lesson)
+            self.assertEqual(len(runs), 3, lesson)
+            self.assertEqual(len(questions), 12, lesson)
+
+    def test_the_practice_test_asks_for_the_exam_s_mix_of_texts(self):
+        import yaml
+        for exam, want in (("aplit", [("poetry", 1, 11), ("prose", 1, 11), ("poetry", 1, 11), ("prose", 1, 11),
+                                      (None, 1, 11)]),
+                           ("aplang", [("reading", 2, 12), ("writing", 3, 7)])):
+            spec = yaml.safe_load((ROOT / "content" / "exams" / exam / "exam.yaml").read_text())
+            (module,) = spec["timed_test"]["modules"]
+            rules = [(r.get("tag"), r["count"], r["size"]) for r in module["sets"]]
+            self.assertEqual(rules, want, exam)
+            self.assertEqual(sum(c * s for _, c, s in rules), module["count"], exam)
+            tags = collections.Counter(t for q in _bundle(exam) for t in set(q["tags"]))
+            for tag, count, size in rules:
+                if tag:
+                    self.assertGreaterEqual(tags[tag], 3 * count * size, (exam, tag))
 
 
 class BundleTests(unittest.TestCase):

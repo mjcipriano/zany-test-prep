@@ -111,7 +111,7 @@ class CatalogTests(unittest.TestCase):
                 self.assertGreaterEqual(len(card["key_points"]), 2, skill)
 
     def test_multiple_choice_layouts(self):
-        layout = {c.id: [(n, m) for _, n, m in c.modules] for c in COURSES}
+        layout = {c.id: [(m[1], m[2]) for m in c.modules] for c in COURSES}
         self.assertEqual(layout["apstats"], [(42, 90)])
         self.assertEqual(layout["appsych"], [(75, 90)])
         self.assertEqual(layout["aphug"], [(60, 60)])

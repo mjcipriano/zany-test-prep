@@ -97,7 +97,8 @@ SectionRoute routeFor(int correct, int total, AdaptiveSpec spec) {
 /// question is used twice in one test; a module is simply shorter when its
 /// domain runs out.
 class TestAssembler {
-  TestAssembler(Iterable<Question> questions, TimedTestPlan plan, Random rng) {
+  TestAssembler(Iterable<Question> questions, TimedTestPlan plan, Random rng)
+    : _rng = rng {
     final sets = <String, Map<String, List<Question>>>{};
     for (final q in questions) {
       final setId = q.passageSetId;
@@ -125,6 +126,7 @@ class TestAssembler {
     ]);
   }
 
+  final Random _rng;
   final Map<String, List<Question>> _pool = {};
   final Map<String, List<List<Question>>> _sets = {};
   final Set<String> _used = {};
@@ -167,14 +169,43 @@ class TestAssembler {
 
     if (mix == null) {
       final queue = _sets[m.domain] ?? <List<Question>>[];
-      for (var i = 0; i < queue.length && picked.length < m.count;) {
-        if (queue[i].length <= m.count - picked.length) {
-          final set = queue.removeAt(i);
-          _used.addAll(set.map((q) => q.id));
-          picked.addAll(set);
-        } else {
-          i++;
+      if (m.sets.isEmpty) {
+        for (var i = 0; i < queue.length && picked.length < m.count;) {
+          if (queue[i].length <= m.count - picked.length) {
+            final set = queue.removeAt(i);
+            _used.addAll(set.map((q) => q.id));
+            picked.addAll(set);
+          } else {
+            i++;
+          }
         }
+      } else {
+        for (final rule in m.sets) {
+          var left = rule.count;
+          for (var i = 0; i < queue.length && left > 0;) {
+            final set = queue[i];
+            final size = min(rule.size ?? set.length, set.length);
+            final fits = rule.tag == null || set.first.tags.contains(rule.tag);
+            if (fits && size <= m.count - picked.length) {
+              queue.removeAt(i);
+              // a trimmed set is still spent: its text is not shown twice
+              _used.addAll(set.map((q) => q.id));
+              picked.addAll(_trim(set, size));
+              left--;
+            } else {
+              i++;
+            }
+          }
+        }
+      }
+      final reserved = m.quotas.fold<int>(0, (sum, q) => sum + q.count);
+      final quotaTags = {for (final q in m.quotas) q.tag};
+      take(
+        src.where((q) => !q.tags.any(quotaTags.contains)),
+        m.count - picked.length - reserved,
+      );
+      for (final quota in m.quotas) {
+        take(src.where((q) => q.tags.contains(quota.tag)), quota.count);
       }
       take(src, m.count - picked.length);
       return picked;
@@ -192,6 +223,15 @@ class TestAssembler {
       for (final d in Difficulty.values)
         ...picked.where((q) => q.difficulty == d),
     ];
+  }
+
+  /// [size] questions of a set, in their authored order; which ones are left
+  /// out changes from test to test.
+  List<Question> _trim(List<Question> set, int size) {
+    if (size >= set.length) return set;
+    final order = [for (var i = 0; i < set.length; i++) i]..shuffle(_rng);
+    final keep = order.take(size).toList()..sort();
+    return [for (final i in keep) set[i]];
   }
 }
 

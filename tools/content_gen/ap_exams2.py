@@ -108,11 +108,15 @@ def _lit(Course):
     return Course(
         "aplit", "AP Lit", "AP English Literature & Composition", "Poetry, fiction & drama", 20261228,
         ("english_literature", "English Literature"), "lit", list(lit_gen.UNITS),
-        [("Section I · Multiple choice", 55, 60)],
-        "This mirrors the timing of the multiple-choice section: 55 questions in 60 minutes. You get four sets of "
-        "twelve questions, each on one poem or one passage of fiction or drama, then seven questions on literary "
-        "terms. The real exam has five sets of 8 to 13 questions, at least two on poetry and two on prose, and no "
-        "separate questions on terms. The three essays of the free-response section are not included.\n",
+        [("Section I · Multiple choice", 55, 60, {"sets": [
+            {"tag": "poetry", "count": 1, "size": 11}, {"tag": "prose", "count": 1, "size": 11},
+            {"tag": "poetry", "count": 1, "size": 11}, {"tag": "prose", "count": 1, "size": 11},
+            {"count": 1, "size": 11}]})],
+        "This mirrors the multiple-choice section: 55 questions in 60 minutes, in five sets of eleven, each on one "
+        "poem or one passage of fiction or drama. At least two sets are poetry and two are prose, as on the exam, "
+        "whose sets run from 8 to 13 questions. Every text was published before 1929, because later writing is "
+        "still in copyright; the exam also draws on recent work. The three essays of the free-response section "
+        "are not included.\n",
         bank_per_tier=0, stems=True, numeric=False,
         titles={**concept_gen.TITLES, **lit_gen.TITLES}, tiers=dict(lit_gen.TIERS), bank=dict(lit_gen.BANK))
 
@@ -124,10 +128,11 @@ def _lang(Course):
     return Course(
         "aplang", "AP Lang", "AP English Language & Composition", "Rhetoric, argument & revision", 20261220,
         ("english_language", "English Language"), "lang", list(lang_gen.UNITS),
-        [("Section I · Multiple choice", 45, 60)],
-        "This mirrors the timing of the multiple-choice section: 45 questions in 60 minutes. You get three sets of "
-        "twelve questions, each on one nonfiction passage or one student's draft, then nine questions on the terms "
-        "of rhetoric. The real exam has five shorter sets and no separate questions on terms. The three essays of "
-        "the free-response section are not included.\n",
+        [("Section I · Multiple choice", 45, 60, {"sets": [
+            {"tag": "reading", "count": 2, "size": 12}, {"tag": "writing", "count": 3, "size": 7}]})],
+        "This mirrors the multiple-choice section: 45 questions in 60 minutes. Two nonfiction passages come first, "
+        "with twelve reading questions each, then three student drafts with seven writing questions each. The exam "
+        "has the same split: 23 to 25 reading questions and 20 to 22 writing questions. The three essays of the "
+        "free-response section are not included.\n",
         bank_per_tier=0, stems=True, numeric=False,
         titles={**concept_gen.TITLES, **lang_gen.TITLES}, tiers=dict(lang_gen.TIERS), bank=dict(lang_gen.BANK))

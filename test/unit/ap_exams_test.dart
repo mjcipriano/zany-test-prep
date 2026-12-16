@@ -210,23 +210,28 @@ void main() {
     expect(younger.questions.first.id, startsWith('psat89-'));
   });
 
-  test('the AP Lit practice test is four whole texts, then terms', () {
+  test('the AP Lit practice test is five texts, two or more of each kind', () {
     final bundle = realBundle('aplit');
-    for (final seed in [1, 2, 3]) {
+    for (final seed in [1, 2, 3, 4]) {
       final module = TestAssembler(
         bundle.questions,
         bundle.exam.timedTest,
         Random(seed),
       ).buildModule(0);
       expect(module, hasLength(55));
-      final sets = [for (final q in module) q.passageSetId];
-      expect(sets.take(48).toSet(), hasLength(4));
-      expect(sets.skip(48).every((id) => id == null), isTrue);
-      for (var i = 0; i < 48; i += 12) {
-        final run = module.sublist(i, i + 12);
+      expect(module.every((q) => q.passageSetId != null), isTrue);
+      expect(module.map((q) => q.passageSetId).toSet(), hasLength(5));
+      var poems = 0;
+      for (var i = 0; i < 55; i += 11) {
+        final run = module.sublist(i, i + 11);
         expect(run.map((q) => q.passageSetId).toSet(), hasLength(1));
         expect(run.map((q) => q.stimulus?.title).toSet(), hasLength(1));
+        // a text's questions stay in their written order
+        final ids = [for (final q in run) q.id];
+        expect(ids, [...ids]..sort());
+        if (run.first.tags.contains('poetry')) poems++;
       }
+      expect(poems, inInclusiveRange(2, 3));
     }
   });
 
@@ -248,7 +253,7 @@ void main() {
     }
   });
 
-  test('the AP Lang practice test is three whole passages, then terms', () {
+  test('the AP Lang practice test is two passages, then three drafts', () {
     final bundle = realBundle('aplang');
     for (final seed in [1, 2, 3]) {
       final module = TestAssembler(
@@ -257,15 +262,20 @@ void main() {
         Random(seed),
       ).buildModule(0);
       expect(module, hasLength(45));
-      final sets = [for (final q in module) q.passageSetId];
-      expect(sets.take(36).toSet(), hasLength(3));
-      expect(sets.skip(36).every((id) => id == null), isTrue);
-      for (var i = 0; i < 36; i += 12) {
-        final run = module.sublist(i, i + 12);
+      expect(module.every((q) => q.passageSetId != null), isTrue);
+      final reading = module.sublist(0, 24);
+      final writing = module.sublist(24);
+      expect(reading.every((q) => q.tags.contains('reading')), isTrue);
+      expect(writing.every((q) => q.tags.contains('writing')), isTrue);
+      for (var i = 0; i < 24; i += 12) {
+        final run = reading.sublist(i, i + 12);
         expect(run.map((q) => q.passageSetId).toSet(), hasLength(1));
-        expect(run.first.passageSetId, isNotNull);
-        expect(run.map((q) => q.stimulus?.title).toSet(), hasLength(1));
       }
+      for (var i = 0; i < 21; i += 7) {
+        final run = writing.sublist(i, i + 7);
+        expect(run.map((q) => q.passageSetId).toSet(), hasLength(1));
+      }
+      expect(module.map((q) => q.passageSetId).toSet(), hasLength(5));
     }
   });
 
