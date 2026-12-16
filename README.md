@@ -7,10 +7,10 @@ system — all working **completely offline after install**. No backend, no logi
 no network.
 
 - **Platform:** Android-first, architected cross-platform (iOS/web/desktop ready).
-- **Exams:** pick the **SAT**, the **PSAT/NMSQT**, the **ACT** or one of twelve
+- **Exams:** pick the **SAT**, the **PSAT/NMSQT**, the **ACT** or one of thirteen
   **AP courses** (Precalculus, Calculus AB, Calculus BC, Statistics, Physics 1,
   Chemistry, Biology, U.S. History, World History, U.S. Government, Psychology,
-  Human Geography) at onboarding and
+  Human Geography, English Language) at onboarding and
   switch any time by tapping the exam name in the Home title, or in Settings
   (XP, streaks and rewards carry across; each exam
   keeps its own path). AP practice is multiple choice only, laid out by course
@@ -32,8 +32,9 @@ no network.
     (the five-unit course examined from May 2027); Physics 1 17 / 51 / 1,419;
     Chemistry 19 / 57 / 1,587; Biology 12 / 36 / 864; U.S. History 16 / 48 / 1,056;
     World History 15 / 45 / 1,048; U.S. Government 10 / 30 / 720; Psychology
-    13 / 39 / 936; Human Geography 11 / 33 / 792. Free-response questions are
-    not covered.
+    13 / 39 / 936; Human Geography 11 / 33 / 792; English Language 10 / 30 / 396
+    (nine nonfiction passages and six student drafts, every question written by
+    hand). Free-response questions are not covered.
   - No copyrighted College Board or ACT, Inc. material.
 - **Learning:** an optional placement check at onboarding, "Recommended for you"
   picks and Smart practice that adapts difficulty, per-question lesson resume, an

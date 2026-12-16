@@ -1,5 +1,5 @@
 """The second group of exams: PSAT, AP Statistics, World History, U.S. Government,
-Psychology, Human Geography and Biology."""
+Psychology, Human Geography, Biology and English Language."""
 import random
 import sys
 import unittest
@@ -8,13 +8,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from content_gen import (apush_gen, bio_gen, calc_topics, chem_gen, concept_gen, exam_plans, gov_gen, hug_gen,  # noqa: E402
-                         physics_gen, precalc_topics, psych_gen, stats_gen, world_gen)
+                         lang_gen, physics_gen, precalc_topics, psych_gen, stats_gen, world_gen)
 from content_gen.ap_exams import COURSES  # noqa: E402
 from content_gen.teaching_ap2 import TEACHING_AP2  # noqa: E402
 from tests import helpers  # noqa: E402
 
-NEW = [stats_gen, psych_gen, hug_gen, gov_gen, world_gen, bio_gen]
-NEW_IDS = {"apstats", "appsych", "aphug", "apgov", "apworld", "apbio"}
+NEW = [stats_gen, psych_gen, hug_gen, gov_gen, world_gen, bio_gen, lang_gen]
+NEW_IDS = {"apstats", "appsych", "aphug", "apgov", "apworld", "apbio", "aplang"}
 
 
 class FamilyTests(unittest.TestCase):
@@ -118,6 +118,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(layout["apgov"], [(55, 80)])
         self.assertEqual(layout["apworld"], [(55, 55)])
         self.assertEqual(layout["apbio"], [(60, 90)])
+        self.assertEqual(layout["aplang"], [(45, 60)])
 
     def test_the_psat_is_the_sat_plan_with_its_own_seed(self):
         sat, psat = exam_plans.PLANS["sat"], exam_plans.PLANS["psat"]

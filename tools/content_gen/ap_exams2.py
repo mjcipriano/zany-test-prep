@@ -72,4 +72,19 @@ def courses(Course):
                "free-response section is not included.\n",
                bank_per_tier=12, stems=True, numeric=False, titles=titles),
     ]
-    return stats + built
+    return stats + built + [_lang(Course)]
+
+
+def _lang(Course):
+    # AP English Language: three concept topics plus reading and revision
+    # questions written by hand, which come in fixed numbers per tier.
+    from . import concept_gen, lang_gen
+    return Course(
+        "aplang", "AP Lang", "AP English Language & Composition", "Rhetoric, argument & revision", 20261220,
+        ("english_language", "English Language"), "lang", list(lang_gen.UNITS),
+        [("Section I · Multiple choice", 45, 60)],
+        "This mirrors the multiple-choice section of the exam: 45 questions in 60 minutes. About half ask you to read "
+        "nonfiction passages rhetorically and half to revise a student's draft, as on the exam, with questions on "
+        "the terms of rhetoric mixed in. The three essays of the free-response section are not included.\n",
+        bank_per_tier=0, stems=True, numeric=False,
+        titles={**concept_gen.TITLES, **lang_gen.TITLES}, tiers=dict(lang_gen.TIERS), bank=dict(lang_gen.BANK))

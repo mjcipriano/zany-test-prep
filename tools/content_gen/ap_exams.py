@@ -98,6 +98,10 @@ class Course:
     stems: bool = False      # de-duplicate on the question stem (table-driven families)
     numeric: bool = True     # answers are mostly numbers/expressions (skip the length-tell check)
     titles: Dict[str, str] = field(default_factory=dict)
+    # Per-skill overrides, for topics whose questions are written by hand and so
+    # come in a fixed number: lesson sizes by tier, and practice-bank size.
+    tiers: Dict[str, tuple] = field(default_factory=dict)
+    bank: Dict[str, int] = field(default_factory=dict)
 
     @property
     def skills(self) -> List[str]:
@@ -106,7 +110,8 @@ class Course:
     def plan(self) -> ExamPlan:
         return ExamPlan(
             exam_id=self.id, exam_name=self.name, seed=self.seed,
-            skills=[SkillSpec(s, tiers=AP3) for s in self.skills],
+            skills=[SkillSpec(s, tiers=self.tiers.get(s, AP3), bank_per_tier=self.bank.get(s))
+                    for s in self.skills],
             domain_slug={self.domain[0]: self.slug},
             skill_titles={**SKILL_TITLES, **AP_TITLES, **self.titles},
             bank_per_kind={self.domain[0]: self.bank_per_tier},
@@ -116,6 +121,7 @@ class Course:
 
     def exam_yaml(self) -> dict:
         d = self.domain[0]
+        questions = sum(n for s in self.skills for _, n in self.tiers.get(s, AP3))
         return {
             "exam_id": self.id, "exam_name": self.name, "display_name": self.display,
             "tagline": self.tagline, "enabled": True, "content_version": "1.0.0", "unit_headings": True,
@@ -128,8 +134,8 @@ class Course:
             "timed_test": {"intro": self.intro,
                            "modules": [{"name": n, "domain": d, "count": c, "minutes": mins}
                                        for n, c, mins in self.modules]},
-            "validation": {"min_lessons": 3 * len(self.skills), "min_questions": 36 * len(self.skills),
-                           "min_per_domain": {d: 36 * len(self.skills)},
+            "validation": {"min_lessons": 3 * len(self.skills), "min_questions": questions,
+                           "min_per_domain": {d: questions},
                            **({"numeric_domains": [d]} if self.numeric else {})},
             "scoring": {"type": "ap_5", "composite_label": "Estimated AP score"},
         }

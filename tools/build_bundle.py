@@ -44,13 +44,15 @@ ASSETS = ROOT / "assets" / "content"
 # not named here follows alphabetically.
 EXAM_ORDER = ["sat", "psat", "act",
               "apprecalc", "apcalcab", "apcalcbc", "apstats", "apphysics1", "apchem", "apbio",
-              "apush", "apworld", "apgov", "appsych", "aphug"]
+              "apush", "apworld", "apgov", "appsych", "aphug",
+              "aplang"]
 
 # Headings for the app's exam picker; exams are listed group by group.
 EXAM_GROUPS = {
     "College admission": ["sat", "psat", "act"],
     "AP Math & Science": ["apprecalc", "apcalcab", "apcalcbc", "apstats", "apphysics1", "apchem", "apbio"],
     "AP History & Social Science": ["apush", "apworld", "apgov", "appsych", "aphug"],
+    "AP English": ["aplang"],
 }
 GROUP_OF = {exam: group for group, exams in EXAM_GROUPS.items() for exam in exams}
 

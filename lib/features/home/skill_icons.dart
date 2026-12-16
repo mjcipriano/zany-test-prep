@@ -33,6 +33,13 @@ const List<(List<String>, IconData)> _bySkill = [
   (['gov_'], Icons.gavel_rounded),
   (['bio_'], Icons.biotech_rounded),
   (['wh_', 'apush'], Icons.history_edu_rounded),
+  // AP English Language: reading, revising, then the terms of rhetoric
+  (
+    ['lang_situation', 'lang_claims', 'lang_reasoning', 'lang_style'],
+    Icons.menu_book_rounded,
+  ),
+  (['lang_evidence', 'lang_organization', 'lang_revision'], Icons.edit_rounded),
+  (['lang_'], Icons.record_voice_over_rounded),
   // statistics and data
   (
     [

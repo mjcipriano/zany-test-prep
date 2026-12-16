@@ -21,6 +21,7 @@ const _apExams = [
   'apgov',
   'appsych',
   'aphug',
+  'aplang',
 ];
 
 void main() {
@@ -149,7 +150,7 @@ void main() {
     expect(psat.questions.first.id, startsWith('psat-'));
   });
 
-  test('the exam list offers the SAT, PSAT, ACT and twelve AP courses', () {
+  test('the exam list offers the SAT, PSAT, ACT and thirteen AP courses', () {
     final index =
         jsonDecode(File('assets/content/exams.json').readAsStringSync())
             as Map<String, dynamic>;
@@ -157,7 +158,7 @@ void main() {
     final names = [for (final e in index['exams'] as List) (e as Map)['name']];
     expect(
       names,
-      containsAll(['PSAT', 'AP Physics 1', 'APUSH', 'AP Stats', 'AP Bio']),
+      containsAll(['PSAT', 'AP Physics 1', 'APUSH', 'AP Stats', 'AP Lang']),
     );
     // The picker prints these headings, one per run of exams.
     final infos = [
@@ -166,9 +167,14 @@ void main() {
     final groups = ExamInfo.grouped(infos);
     expect(
       [for (final g in groups) g.$1],
-      ['College admission', 'AP Math & Science', 'AP History & Social Science'],
+      [
+        'College admission',
+        'AP Math & Science',
+        'AP History & Social Science',
+        'AP English',
+      ],
     );
-    expect([for (final g in groups) g.$2.length], [3, 7, 5]);
+    expect([for (final g in groups) g.$2.length], [3, 7, 5, 1]);
     expect(groups.first.$2.map((e) => e.id), ['sat', 'psat', 'act']);
   });
 

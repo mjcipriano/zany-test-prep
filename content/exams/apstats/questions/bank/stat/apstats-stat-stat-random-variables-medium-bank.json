@@ -10,87 +10,62 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "X has mean 27 and standard deviation 4. What is the standard deviation of Y = 4X + 20?",
+    "subskill": "expected_value",
+    "prompt": "X is the prize, in dollars, in a game that costs $3 to play. What is the expected net gain per play?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "−$11.20",
+        "rationale": "Net gain is winnings minus cost."
       },
       {
         "id": "B",
-        "text": "16",
-        "rationale": "Correct."
+        "text": "$14.20",
+        "rationale": "Subtract the cost of playing."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Multiplying rescales the spread."
+        "text": "$17.20",
+        "rationale": "Subtract the cost."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "$11.20",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "SD(Y) = 4·SD(X) = 16; the constant 20 only shifts.",
+    "correct_choice": "D",
+    "explanation": "E(X) = 14.2, so the net gain is 14.2 − 3 = 11.2 dollars.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "linear_transformation",
-      "family:rv_linear"
+      "random_variable",
+      "family:rv_expected"
     ],
-    "answer_verification": "16"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X",
+        "headers": [
+          "x",
+          "2",
+          "10",
+          "20"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.1",
+            "0.4",
+            "0.5"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "$11.20"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-medium-b0002",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "The weight of one apple has mean 215 g. What is the mean total weight of 3 randomly chosen apples?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "645 g",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "322.5 g",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "C",
-        "text": "372.39 g",
-        "rationale": "The square root applies to standard deviations."
-      },
-      {
-        "id": "D",
-        "text": "215 g",
-        "rationale": "Add the mean once for each apple."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "3 × 215 = 645 g.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "sum",
-      "family:rv_combine"
-    ],
-    "answer_verification": "645 g"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-medium-b0003",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -105,27 +80,137 @@
     "choices": [
       {
         "id": "A",
-        "text": "$4.60",
+        "text": "$6.50",
         "rationale": "Subtract the cost."
       },
       {
         "id": "B",
-        "text": "$1.40",
-        "rationale": "Net gain is winnings minus cost."
+        "text": "$0.50",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−$1.40",
+        "text": "$3.50",
+        "rationale": "Subtract the cost of playing."
+      },
+      {
+        "id": "D",
+        "text": "−$0.50",
+        "rationale": "Net gain is winnings minus cost."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "E(X) = 3.5, so the net gain is 3.5 − 3 = 0.5 dollars.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "random_variable",
+      "family:rv_expected"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X",
+        "headers": [
+          "x",
+          "0",
+          "5",
+          "10"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.5",
+            "0.3",
+            "0.2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "$0.50"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-medium-b0003",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "combining",
+    "prompt": "The weight of one apple has mean 235 g. What is the mean total weight of 3 randomly chosen apples?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1410 g",
+        "rationale": "Recheck the set-up and the arithmetic."
+      },
+      {
+        "id": "B",
+        "text": "407.03 g",
+        "rationale": "The square root applies to standard deviations."
+      },
+      {
+        "id": "C",
+        "text": "705 g",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "$1.60",
-        "rationale": "Subtract the cost of playing."
+        "text": "235 g",
+        "rationale": "Add the mean once for each apple."
       }
     ],
     "correct_choice": "C",
-    "explanation": "E(X) = 1.6, so the net gain is 1.6 − 3 = -1.4 dollars.",
+    "explanation": "3 × 235 = 705 g.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "sum",
+      "family:rv_combine"
+    ],
+    "answer_verification": "705 g"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-medium-b0004",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "expected_value",
+    "prompt": "X is the prize, in dollars, in a game that costs $3 to play. What is the expected net gain per play?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "$3.30",
+        "rationale": "Subtract the cost of playing."
+      },
+      {
+        "id": "B",
+        "text": "−$0.30",
+        "rationale": "Net gain is winnings minus cost."
+      },
+      {
+        "id": "C",
+        "text": "$6.30",
+        "rationale": "Subtract the cost."
+      },
+      {
+        "id": "D",
+        "text": "$0.30",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "E(X) = 3.3, so the net gain is 3.3 − 3 = 0.3 dollars.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -145,59 +230,14 @@
         "rows": [
           [
             "P(X = x)",
-            "0.5",
-            "0.3",
-            "0.2"
+            "0.1",
+            "0.4",
+            "0.5"
           ]
         ]
       }
     },
-    "answer_verification": "−$1.40"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-medium-b0004",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "X has mean 40 and standard deviation 6. What is the standard deviation of Y = 3X + 10?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "13.5",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "B",
-        "text": "18",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "Multiplying rescales the spread."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "SD(Y) = 3·SD(X) = 18; the constant 10 only shifts.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "linear_transformation",
-      "family:rv_linear"
-    ],
-    "answer_verification": "18"
+    "answer_verification": "$0.30"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-medium-b0005",
@@ -211,38 +251,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "combining",
-    "prompt": "The weight of one apple has mean 200 g. What is the mean total weight of 3 randomly chosen apples?",
+    "prompt": "X has mean 33 and standard deviation 6. What is the standard deviation of Y = 5X + 20?",
     "choices": [
       {
         "id": "A",
-        "text": "200 g",
-        "rationale": "Add the mean once for each apple."
+        "text": "6",
+        "rationale": "Multiplying rescales the spread."
       },
       {
         "id": "B",
-        "text": "346.41 g",
-        "rationale": "The square root applies to standard deviations."
+        "text": "150",
+        "rationale": "The variance, not the SD, is multiplied by the square."
       },
       {
         "id": "C",
-        "text": "600 g",
+        "text": "30",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1200 g",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "50",
+        "rationale": "Adding a constant does not change spread."
       }
     ],
     "correct_choice": "C",
-    "explanation": "3 × 200 = 600 g.",
+    "explanation": "SD(Y) = 5·SD(X) = 30; the constant 20 only shifts.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "sum",
-      "family:rv_combine"
+      "linear_transformation",
+      "family:rv_linear"
     ],
-    "answer_verification": "600 g"
+    "answer_verification": "30"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-medium-b0006",
@@ -256,38 +296,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "combining",
-    "prompt": "The weight of one apple has mean 115 g. What is the mean total weight of 3 randomly chosen apples?",
+    "prompt": "The weight of one apple has mean 170 g. What is the mean total weight of 3 randomly chosen apples?",
     "choices": [
       {
         "id": "A",
-        "text": "345 g",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "690 g",
+        "text": "1020 g",
         "rationale": "Recheck the set-up and the arithmetic."
       },
       {
-        "id": "C",
-        "text": "199.19 g",
+        "id": "B",
+        "text": "294.45 g",
         "rationale": "The square root applies to standard deviations."
       },
       {
-        "id": "D",
-        "text": "115 g",
+        "id": "C",
+        "text": "170 g",
         "rationale": "Add the mean once for each apple."
+      },
+      {
+        "id": "D",
+        "text": "510 g",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "3 × 115 = 345 g.",
+    "correct_choice": "D",
+    "explanation": "3 × 170 = 510 g.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "sum",
       "family:rv_combine"
     ],
-    "answer_verification": "345 g"
+    "answer_verification": "510 g"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-medium-b0007",
@@ -300,59 +340,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "expected_value",
-    "prompt": "X is the prize, in dollars, in a game that costs $2 to play. What is the expected net gain per play?",
+    "subskill": "combining",
+    "prompt": "The weight of one apple has mean 110 g. What is the mean total weight of 5 randomly chosen apples?",
     "choices": [
       {
         "id": "A",
-        "text": "$0.70",
+        "text": "550 g",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "$4.70",
-        "rationale": "Subtract the cost."
+        "text": "1100 g",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "C",
-        "text": "$2.70",
-        "rationale": "Subtract the cost of playing."
+        "text": "245.97 g",
+        "rationale": "The square root applies to standard deviations."
       },
       {
         "id": "D",
-        "text": "−$0.70",
-        "rationale": "Net gain is winnings minus cost."
+        "text": "110 g",
+        "rationale": "Add the mean once for each apple."
       }
     ],
     "correct_choice": "A",
-    "explanation": "E(X) = 2.7, so the net gain is 2.7 − 2 = 0.7 dollars.",
+    "explanation": "5 × 110 = 550 g.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "random_variable",
-      "family:rv_expected"
+      "sum",
+      "family:rv_combine"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Probability distribution of X",
-        "headers": [
-          "x",
-          "1",
-          "2",
-          "5"
-        ],
-        "rows": [
-          [
-            "P(X = x)",
-            "0.2",
-            "0.5",
-            "0.3"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "$0.70"
+    "answer_verification": "550 g"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-medium-b0008",
@@ -366,38 +386,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "combining",
-    "prompt": "X has mean 16 and standard deviation 2. What is the standard deviation of Y = 4X + 20?",
+    "prompt": "X has mean 13 and standard deviation 6. What is the standard deviation of Y = 2X + 20?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
+        "text": "9",
         "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "B",
-        "text": "8",
+        "text": "12",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "6",
+        "rationale": "Multiplying rescales the spread."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "Multiplying rescales the spread."
+        "text": "11",
+        "rationale": "Recheck the set-up and the arithmetic."
       }
     ],
     "correct_choice": "B",
-    "explanation": "SD(Y) = 4·SD(X) = 8; the constant 20 only shifts.",
+    "explanation": "SD(Y) = 2·SD(X) = 12; the constant 20 only shifts.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "linear_transformation",
       "family:rv_linear"
     ],
-    "answer_verification": "8"
+    "answer_verification": "12"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-medium-b0009",
@@ -411,38 +431,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "combining",
-    "prompt": "X has mean 10 and standard deviation 8. What is the standard deviation of Y = 2X + 10?",
+    "prompt": "The weight of one apple has mean 240 g. What is the mean total weight of 4 randomly chosen apples?",
     "choices": [
       {
         "id": "A",
-        "text": "16",
-        "rationale": "Correct."
+        "text": "1920 g",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "B",
-        "text": "32",
-        "rationale": "The variance, not the SD, is multiplied by the square."
+        "text": "960 g",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "26",
-        "rationale": "Adding a constant does not change spread."
+        "text": "240 g",
+        "rationale": "Add the mean once for each apple."
       },
       {
         "id": "D",
-        "text": "24",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "480 g",
+        "rationale": "The square root applies to standard deviations."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "SD(Y) = 2·SD(X) = 16; the constant 10 only shifts.",
+    "correct_choice": "B",
+    "explanation": "4 × 240 = 960 g.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "linear_transformation",
-      "family:rv_linear"
+      "sum",
+      "family:rv_combine"
     ],
-    "answer_verification": "16"
+    "answer_verification": "960 g"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-medium-b0010",
@@ -455,59 +475,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "expected_value",
-    "prompt": "X is the prize, in dollars, in a game that costs $2 to play. What is the expected net gain per play?",
+    "subskill": "combining",
+    "prompt": "X has mean 29 and standard deviation 7. What is the standard deviation of Y = 2X + 5?",
     "choices": [
       {
         "id": "A",
-        "text": "$10.90",
-        "rationale": "Subtract the cost of playing."
+        "text": "7",
+        "rationale": "Multiplying rescales the spread."
       },
       {
         "id": "B",
-        "text": "$8.90",
+        "text": "14",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−$8.90",
-        "rationale": "Net gain is winnings minus cost."
+        "text": "28",
+        "rationale": "The variance, not the SD, is multiplied by the square."
       },
       {
         "id": "D",
-        "text": "$12.90",
-        "rationale": "Subtract the cost."
+        "text": "19",
+        "rationale": "Adding a constant does not change spread."
       }
     ],
     "correct_choice": "B",
-    "explanation": "E(X) = 10.9, so the net gain is 10.9 − 2 = 8.9 dollars.",
+    "explanation": "SD(Y) = 2·SD(X) = 14; the constant 5 only shifts.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "random_variable",
-      "family:rv_expected"
+      "linear_transformation",
+      "family:rv_linear"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Probability distribution of X",
-        "headers": [
-          "x",
-          "1",
-          "2",
-          "20"
-        ],
-        "rows": [
-          [
-            "P(X = x)",
-            "0.1",
-            "0.4",
-            "0.5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "$8.90"
+    "answer_verification": "14"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-medium-b0011",
@@ -521,38 +521,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "combining",
-    "prompt": "The weight of one apple has mean 280 g. What is the mean total weight of 5 randomly chosen apples?",
+    "prompt": "The weight of one apple has mean 185 g. What is the mean total weight of 3 randomly chosen apples?",
     "choices": [
       {
         "id": "A",
-        "text": "2800 g",
+        "text": "1665 g",
         "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "B",
-        "text": "4200 g",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "555 g",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "2100 g",
+        "text": "1110 g",
         "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "D",
-        "text": "1400 g",
-        "rationale": "Correct."
+        "text": "832.5 g",
+        "rationale": "Recheck the set-up and the arithmetic."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "5 × 280 = 1400 g.",
+    "correct_choice": "B",
+    "explanation": "3 × 185 = 555 g.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "sum",
       "family:rv_combine"
     ],
-    "answer_verification": "1400 g"
+    "answer_verification": "555 g"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-medium-b0012",
@@ -565,58 +565,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "expected_value",
-    "prompt": "X is the prize, in dollars, in a game that costs $3 to play. What is the expected net gain per play?",
+    "subskill": "combining",
+    "prompt": "X has mean 23 and standard deviation 8. What is the standard deviation of Y = 5X + 5?",
     "choices": [
       {
         "id": "A",
-        "text": "−$2.50",
-        "rationale": "Net gain is winnings minus cost."
+        "text": "8",
+        "rationale": "Multiplying rescales the spread."
       },
       {
         "id": "B",
-        "text": "$2.50",
-        "rationale": "Correct."
+        "text": "200",
+        "rationale": "The variance, not the SD, is multiplied by the square."
       },
       {
         "id": "C",
-        "text": "$8.50",
-        "rationale": "Subtract the cost."
+        "text": "40",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "$5.50",
-        "rationale": "Subtract the cost of playing."
+        "text": "45",
+        "rationale": "Adding a constant does not change spread."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "E(X) = 5.5, so the net gain is 5.5 − 3 = 2.5 dollars.",
+    "correct_choice": "C",
+    "explanation": "SD(Y) = 5·SD(X) = 40; the constant 5 only shifts.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "random_variable",
-      "family:rv_expected"
+      "linear_transformation",
+      "family:rv_linear"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Probability distribution of X",
-        "headers": [
-          "x",
-          "2",
-          "5",
-          "10"
-        ],
-        "rows": [
-          [
-            "P(X = x)",
-            "0.25",
-            "0.5",
-            "0.25"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "$2.50"
+    "answer_verification": "40"
   }
 ]

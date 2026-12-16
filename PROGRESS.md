@@ -26,7 +26,42 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.3.1)
+## Latest state (v3.4.0)
+
+- **AP English Language (3.4.0).** A sixteenth exam, `aplang`, in a new picker group "AP English":
+  four units, ten topics, 396 questions, and a 45-question, 60-minute practice section. Three
+  topics are concept tables (`lang_gen.py`: rhetorical situation and appeals, reasoning and
+  fallacies, style and devices, 12 terms each). Four are reading topics on nine nonfiction
+  passages written for the app (`lang_reading.py`, 108 questions) and three are revision topics
+  on six student drafts with numbered sentences (`lang_writing.py`, 72 questions). Every reading
+  and writing question is written by hand with its own three wrong answers; each is its own
+  family function, so a lesson serves a passage's questions together, in order, and never
+  repeats one. A reading lesson is 9 questions on 3 passages, a writing lesson 8 on 2 drafts;
+  `Course` takes per-skill `tiers` and `bank` for this. These topics have no practice bank
+  beyond their lessons. Essays are not included.
+- **Wrong answers written for their own question (3.4.0).** History and concept courses used
+  to fill wrong options with the right answers to other questions, so a wrong "effect" was
+  often the effect of an unrelated event. Now:
+  - *APUSH and AP World* (`wrong_apush.py`, `wrong_world.py`): three wrong descriptions, three
+    wrong causes and three wrong effects for each of the 155 and 148 developments (a changed
+    detail, a reversed outcome or a common mix-up). When a question's choices are names, they
+    come from the same period or unit and, above the easy tier, from close by in time.
+  - *Psychology, Human Geography, U.S. Government, Biology, Statistics, English Language*
+    (`wrong_concepts.py`): two wrong definitions for each of 590 terms. A definition question
+    shows those two and the real definition of the closest related term.
+  - Share of sentence-length wrong options that are another question's right answer, before →
+    after: APUSH 0.71 → 0.05, World 0.70 → 0.08, Psychology 0.76 → 0.40, Human Geography
+    0.72 → 0.41, U.S. Government 0.70 → 0.39, Biology 0.76 → 0.43, Statistics 0.39 → 0.27.
+    `tools/tests/test_wrong_answers.py` keeps the tables complete, distinct from every real
+    answer and balanced in length, and caps the share.
+  - *Not changed:* chronology questions; choices that are names or terms; "which situation
+    illustrates X" questions in the concept courses, whose wrong options are still situations
+    written for other terms (this is most of the remaining 0.40); the related term's real
+    definition as the third wrong choice.
+  - Content versions: apush 1.3.0, apworld 1.2.0, appsych 1.1.0, aphug 1.2.0, apgov 1.1.0,
+    apbio 1.2.0, apstats 1.1.0, aplang 1.0.0.
+
+## Earlier: v3.3.1
 
 - **Exam switcher in the Home title (3.3.1).** With more than one exam shipped, the Home title is
   a button (`home/exam_switcher.dart`): tapping it drops down the grouped exam list with the
@@ -72,7 +107,7 @@ way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
 ## Earlier: v3.2.0
 
-- **Question review (all 15 exams).** Measured with `tools/audit/quality_report.py`
+- **Question review (the 15 exams of 3.2.0).** Measured with `tools/audit/quality_report.py`
   (`--detail` per skill, `--tells` for cues) and guarded by `tools/tests/test_quality.py`.
   - *Tiers.* Concept courses (Psychology, Human Geography, U.S. Government, Biology, the two
     Statistics concept topics) now ask different kinds of question per tier: recall at easy,

@@ -587,3 +587,42 @@ double-blind experiment :: an experiment in which the subjects do not know which
 matched pairs design :: a design that assigns every unit to one of two treatments completely at random | a design that divides units into several blocks and compares many treatments within each
 replication :: repeating the measurement on a single experimental unit many times to reduce errors in measurement | using chance to decide which treatment each unit receives so that groups are alike at the start
 """)
+
+WRONG["lang"] = concepts("""
+exigence :: the group of readers or listeners that a writer most hopes to persuade | the result that a writer hopes a piece of writing will bring about
+audience :: the people whom a text is about | the person or group who produces a text and stands behind it
+purpose :: the event or problem that first moved a writer to take up the subject | the main claim that the writer states and then supports with evidence
+context :: the attitude that a writer takes toward the subject and the audience | the reasons and evidence that a writer offers in support of a claim
+ethos :: an appeal based on the values and beliefs the audience already holds | an appeal that rests on facts, figures and the testimony of experts
+pathos :: an appeal to the speaker's good name | an appeal to what the audience can be shown by reasoning to be true
+logos :: an appeal to loyalty, fear or pride | an appeal based on the reputation and experience of the speaker
+concession :: a statement that the writer's own claim was wrong | an argument showing that an opposing point is mistaken or unsupported
+refutation :: an admission that part of an opposing argument is correct | a restatement of the writer's own claim in stronger and plainer terms
+counterargument :: evidence that the writer offers in support of the main claim | a second claim by the writer that goes further than the first one did
+qualifier :: a word that makes a claim more sweeping | a reason given to show that a claim applies in every possible case
+thesis :: the piece of evidence on which an argument most heavily depends | the opening sentence of an essay, whatever that sentence happens to say
+inductive reasoning :: reasoning from a general rule to one case | reasoning that compares two cases alike in some important respect
+deductive reasoning :: reasoning from a number of observed cases to a general rule | reasoning that assumes the truth of the conclusion it is meant to reach
+analogy :: a conclusion about a whole group that is drawn from a few of its members | a contrast showing that two things which seem alike are in fact different
+hasty generalization :: a conclusion that restates one of the argument's own premises | a claim that a single cause explains an event that in fact had many causes
+ad hominem :: an appeal to the authority of a well-known person in place of evidence | a weakened version of an opponent's argument that is easy to defeat
+straw man :: an attack on an opponent's character instead of the opponent's argument | an irrelevant point introduced to lead the audience away from the issue
+false dilemma :: a choice between two identical options | a claim that a first step must lead to a series of worse ones
+slippery slope :: a presentation of only two extreme outcomes as the available choices | a claim that an event was caused by whatever happened just before it
+circular reasoning :: an argument that returns at its end to an image used at its beginning | an argument whose conclusion contradicts one of its own premises
+false cause :: a claim that two events are unrelated because they happened at different times | a conclusion about a whole group drawn from a few cases
+bandwagon appeal :: an argument that something is true because an expert has said so | an argument that something is good because it is new and untried
+red herring :: a misleading version of an opponent's position that is easy to attack | a personal attack on an opponent used in place of a reply to the argument
+anaphora :: the repetition of a word or phrase at the end of successive clauses or sentences | the repetition of the same consonant sound at the start of nearby words
+parallelism :: the repetition of the same opening word in a series of sentences | the placement of two contrasting images next to each other in a passage
+antithesis :: similar ideas set in a balanced structure | a statement that seems to contradict itself but proves to be true
+juxtaposition :: the comparison of two things by speaking of one as if it were the other | the placement of similar things side by side so that they blur together
+rhetorical question :: a question that a writer answers at once | a question addressed to an opponent who is expected to reply
+understatement :: a statement that means the opposite of what its words appear to say | the deliberate presentation of something as larger than it is
+hyperbole :: a description of something as less than it is | a comparison of two unlike things that uses the word "like" or "as"
+verbal irony :: a statement that describes something as much greater than it is | an outcome that is the reverse of what the audience was led to expect
+metaphor :: a comparison of two unlike things that uses the word "like" or "as" | a brief reference to a person or event that the reader is expected to know
+allusion :: a direct quotation with its source named | a comparison that speaks of one thing as though it were another
+periodic sentence :: a sentence that states its main clause first | a sentence that repeats its opening phrase at the start of each clause
+imagery :: abstract and general language | language that compares two things without using "like" or "as"
+""")
