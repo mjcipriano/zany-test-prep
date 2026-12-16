@@ -74,6 +74,24 @@ class CatalogTests(unittest.TestCase):
         self.assertNotEqual(younger.seed, psat.seed)
         self.assertEqual(younger.exam_id, "psat89")
 
+    def test_the_psat_8_9_is_pitched_below_the_psat(self):
+        psat, younger = exam_plans.PLANS["psat"], exam_plans.PLANS["psat89"]
+        self.assertEqual([psat.level("hard", i) for i in range(3)], ["hard"] * 3)
+        self.assertEqual([younger.level("easy", i) for i in range(3)], ["easy"] * 3)
+        self.assertEqual(sorted(younger.level("medium", i) for i in range(4)), ["easy", "easy", "medium", "medium"])
+        hard = [younger.level("hard", i) for i in range(6)]
+        self.assertEqual((hard.count("medium"), hard.count("hard")), (4, 2))
+        self.assertLess(younger.reading_ceiling, 1)
+        # no reading passage of the PSAT 8/9 comes from the densest third of the pool
+        from content_gen import passages
+        dense = sorted(passages.PASSAGES, key=passages._passage_complexity, reverse=True)
+        dense = {p["text"] for p in dense[:len(dense) // 3]}
+        shown = {q["stimulus"]["text"] for q in _bundle("psat89")
+                 if q.get("stimulus", {}).get("type") == "passage" and q["skill"] in
+                 ("main_idea", "inference", "evidence", "structure", "words_in_context")}
+        self.assertTrue(shown)
+        self.assertFalse(shown & dense)
+
     def test_no_practice_test_intro_carries_a_stray_backslash(self):
         for path in sorted((ROOT / "content" / "exams").glob("*/exam.yaml")):
             self.assertNotIn("\\n", path.read_text(), path.parent.name)

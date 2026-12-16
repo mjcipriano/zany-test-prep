@@ -74,6 +74,11 @@ class ExamPlan:
     accept_body: Callable[[dict, str], bool] = lambda body, domain: True
     # minimum items per lesson (schema requires 8)
     min_lesson_items: int = 8
+    # A test pitched below the SAT (PSAT 8/9) builds each tier from easier
+    # material: tier -> the family levels its questions cycle through.
+    tier_levels: Dict[str, tuple] = field(default_factory=dict)
+    # ...and reads only the easier part of the passage pool (1.0 = all of it).
+    reading_ceiling: float = 1.0
     # emit the long passage sets (passages_long) into the practice bank, one
     # file per set, each item filed under the reading skill it trains
     long_passage_sets: bool = False
@@ -83,6 +88,11 @@ class ExamPlan:
     # De-duplicate on the question stem (prompt + right answer + data), so a
     # table-driven family cannot repeat a question with new distractors.
     stem_signatures: bool = False
+
+    def level(self, tier: str, index: int) -> str:
+        """The level at which question ``index`` of a ``tier`` lesson is generated."""
+        levels = self.tier_levels.get(tier)
+        return levels[index % len(levels)] if levels else tier
 
     def option_count_for(self, domain: str) -> int:
         return self.option_count.get(domain, self.default_option_count)
@@ -338,8 +348,12 @@ PSAT_PLAN = replace(SAT_PLAN, exam_id="psat", exam_name="PSAT", seed=20261213,
                     bank_per_kind={"math": 40, "reading_writing": 70})
 
 # The PSAT 8/9 has the same sections, question types and skill list, pitched
-# at grades 8 and 9 and reported on a 240-1440 scale. Same plan, own seed.
-PSAT89_PLAN = replace(PSAT_PLAN, exam_id="psat89", exam_name="PSAT 8/9", seed=20261216)
+# at grades 8 and 9 and reported on a 240-1440 scale. Its tiers sit a step
+# below the PSAT's: medium is half easy material, hard is two thirds medium,
+# and the densest third of the reading passages is left out.
+PSAT89_PLAN = replace(PSAT_PLAN, exam_id="psat89", exam_name="PSAT 8/9", seed=20261216,
+                      tier_levels={"medium": ("easy", "medium"), "hard": ("medium", "hard", "medium")},
+                      reading_ceiling=2 / 3)
 
 PLANS = {"sat": SAT_PLAN, "psat": PSAT_PLAN, "psat89": PSAT89_PLAN, "act": ACT_PLAN}
 
