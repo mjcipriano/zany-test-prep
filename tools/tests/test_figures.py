@@ -148,6 +148,10 @@ class GraphBuilderTests(unittest.TestCase):
         self.assertIn("open circle, not included", fig["alt"])
         self.assertIn("filled dot, included", fig["alt"])
         self.assertIn("3 parts", fig["alt"])
+        self.assertEqual([bool(ln.get("curve")) for ln in fig["lines"]], [False, True, False])
+        vee = F.piecewise("", "x", "y", (-2, 2, 1), (0, 2, 1), [([(-2, 2), (0, 0), (2, 2)], "closed", "closed")])
+        self.assertNotIn("curve", vee["lines"][0])
+        self.assertIn("(straight lines through (0, 0))", vee["alt"])
         self.assertIn("(a curve going down to a low point at (0, \u22121), then up to (2, 3))", fig["alt"])
 
     def test_turning_points_are_exact_and_named_the_right_way_up(self):

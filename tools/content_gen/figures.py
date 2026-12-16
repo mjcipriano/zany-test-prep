@@ -175,11 +175,16 @@ def line(label, points, *, dashed=False, style=None, curve=False, arrows=None, m
                   "label_at": list(label_at) if isinstance(label_at, tuple) else label_at, "color": color})
 
 
-def fn(label, f, x0, x1, *, n=48, **style):
+def fn(label, f, x0, x1, *, n=32, **style):
     """A line that follows ``f(x)`` from ``x0`` to ``x1``. Where the function
     leaves the axes or is undefined (``f`` returns None or raises), the line
     is cut there and resumes when it comes back, so 1/x or tan x can be
-    drawn. Takes the same styling as :func:`line`."""
+    drawn. Takes the same styling as :func:`line`.
+
+    The function is sampled at ``n + 1`` points, with one moved onto each
+    peak and trough, and the app draws a smooth curve through the samples.
+    Raise ``n`` for a function that wiggles a lot; lower it to keep a large
+    question bank small."""
     return {"label": label, "_fn": f, "_x": (x0, x1), "_n": n, **_tidy(style)}
 
 
@@ -394,7 +399,7 @@ def graph(caption, x_label, y_label, x, y, *, lines=(), points=(), regions=(), h
             if not segs:
                 raise ValueError(f"line {ln.get('label')!r} never enters the axes")
             label = ln.pop("label")
-            ln = {"label": label, **({"points": segs[0]} if len(segs) == 1 else {"segments": segs}), **ln}
+            ln = {"label": label, **({"points": segs[0]} if len(segs) == 1 else {"segments": segs}), "curve": True, **ln}
         drawn.append(ln)
     fig = {"kind": "graph"}
     if caption:
@@ -497,7 +502,7 @@ def piecewise(caption, x_label, y_label, x, y, pieces, *, name="f", dots=(), **k
         turns = None
         if callable(what[0]):
             f, x0, x1 = what
-            segs, found = _sample(f, x0, x1, 40, ya["lo"], ya["hi"], px, py)
+            segs, found = _sample(f, x0, x1, 24, ya["lo"], ya["hi"], px, py)
             if len(segs) != 1:
                 raise ValueError("a piece must stay inside the axes; split it")
             pts, turns = segs[0], found[0]
@@ -505,15 +510,18 @@ def piecewise(caption, x_label, y_label, x, y, pieces, *, name="f", dots=(), **k
             pts = [list(p) for p in what]
         arrows = ("both" if start == "arrow" and end == "arrow" else "start" if start == "arrow"
                   else "end" if end == "arrow" else None)
-        lines.append(_tidy({"label": "", "points": pts, "color": "accent", "arrows": arrows}))
+        curved = callable(what[0]) and len(pts) > 2          # points given by hand are joined by straight lines
+        lines.append(_tidy({"label": "", "points": pts, "color": "accent", "arrows": arrows, "curve": curved}))
         ends = []
         for p, how in ((pts[0], start), (pts[-1], end)):
             if how in ("open", "closed"):
                 marks.append(point(p[0], p[1], open=how == "open", color="accent"))
             ends.append(_xy(p) + (f" ({notes[how]})" if how in notes else ""))
         words = f"from {ends[0]} to {ends[1]}"
-        if len(pts) > 2:
+        if curved:
             words += " (a curve going " + ", ".join(_path_parts(pts, True, turns)[1:]) + ")"
+        elif len(pts) > 2:
+            words += " (straight lines through " + ", ".join(_xy(p) for p in pts[1:-1]) + ")"
         said.append(words)
     for dx, dy, how in dots:
         marks.append(point(dx, dy, open=how == "open", color="accent"))
