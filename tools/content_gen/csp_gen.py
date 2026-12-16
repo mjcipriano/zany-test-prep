@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from .ap_core import table_of
 from .concept_gen import topic
+from . import csp_extra
 from .csp_code import cp_assign, cp_binary, cp_cond, cp_list, cp_loop, cp_proc, cp_search
+from .csp_extra import cp_bool, cp_each, two_of
 
 TAGS = ["computer_science"]
 
@@ -43,8 +45,10 @@ OVERLAPS = {
 
 
 def _t(skill, title, intro, block, extra=()):
-    return topic(skill, title, intro, block, prefix="cs_" + skill.split("_", 1)[1][:6], tags=TAGS, extra=extra,
-                 overlap=OVERLAPS.get(skill, ""))
+    prefix = "cs_" + skill.split("_", 1)[1][:6]
+    # every concept topic also asks two-answer questions, as the exam's last eight do
+    return topic(skill, title, intro, block, prefix=prefix, tags=TAGS,
+                 extra=[*extra, two_of(skill, prefix, OVERLAPS.get(skill, ""))], overlap=OVERLAPS.get(skill, ""))
 
 
 TOPICS = [
@@ -210,12 +214,30 @@ rogue access point | a wireless connection point that gives unauthorized access 
 """),
 ]
 
-FAMILIES = table_of(*TOPICS)
+# Topics that are all programs: every question shows a listing to trace.
+_PROGRAMS = {
+    "csp_tracing": [cp_assign, cp_cond, cp_loop, cp_bool],
+    "csp_procedures": [cp_list, cp_proc, cp_each],
+    **csp_extra.CODE_FAMILIES,
+}
+
+FAMILIES = {
+    **table_of(*TOPICS),
+    **{skill: {d: list(fns) for d in ("easy", "medium", "hard")} for skill, fns in _PROGRAMS.items()},
+    "csp_reading": csp_extra.reading_families(),
+}
 
 UNITS = [
     ("csp_u1", "Big Idea 1 · Creative Development", ["csp_development"]),
     ("csp_u2", "Big Idea 2 · Data", ["csp_binary", "csp_data"]),
-    ("csp_u3", "Big Idea 3 · Algorithms & Programming", ["csp_programming", "csp_control", "csp_lists", "csp_algorithms"]),
+    ("csp_u3", "Big Idea 3 · Algorithms & Programming",
+     ["csp_programming", "csp_tracing", "csp_control", "csp_lists", "csp_procedures", "csp_algorithms", "csp_robot"]),
     ("csp_u4", "Big Idea 4 · Computer Systems & Networks", ["csp_internet"]),
-    ("csp_u5", "Big Idea 5 · Impact of Computing", ["csp_impact", "csp_safety"]),
+    ("csp_u5", "Big Idea 5 · Impact of Computing", ["csp_impact", "csp_safety", "csp_reading"]),
 ]
+
+TITLES = dict(csp_extra.TITLES)
+CARDS = dict(csp_extra.CARDS)
+# the reading sets are written by hand: ten questions a lesson, and no bank beyond them
+TIERS = {"csp_reading": tuple((d, len(fns)) for d, fns in FAMILIES["csp_reading"].items())}
+BANK = {skill: 12 for skill in FAMILIES if skill != "csp_reading"}

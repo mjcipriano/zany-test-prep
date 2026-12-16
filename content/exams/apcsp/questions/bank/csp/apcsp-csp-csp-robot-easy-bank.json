@@ -1,0 +1,618 @@
+[
+  {
+    "question_id": "apcsp-csp-csp-robot-easy-b0001",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_robot",
+    "lesson_id": "apcsp-csp-csp-robot-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "robot",
+    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. The gray square is marked ░. The program is meant to leave the robot on the gray square, but it does not. Which single change makes it work?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Change the first loop to REPEAT 5 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+      },
+      {
+        "id": "B",
+        "text": "Replace the ROTATE_LEFT() with ROTATE_RIGHT()",
+        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+      },
+      {
+        "id": "C",
+        "text": "Change the first loop to REPEAT 3 TIMES",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Change the second loop to REPEAT 4 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The gray square is in row 4, column 4. To reach it the robot must go 3 squares forward, turn left, 3 squares forward.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "computer_science",
+      "code",
+      "robot",
+      "debugging",
+      "family:cp_robot_fix"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Grid and program",
+      "text": "▼ · · · ·\n· · · · ·\n· · · · ·\n· · · ░ ·\n· · · · ·\n\nREPEAT 4 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_LEFT()\nREPEAT 3 TIMES\n{\n   MOVE_FORWARD()\n}"
+    },
+    "answer_verification": "Change the first loop to REPEAT 3 TIMES"
+  },
+  {
+    "question_id": "apcsp-csp-csp-robot-easy-b0002",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_robot",
+    "lesson_id": "apcsp-csp-csp-robot-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "robot",
+    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. How many times does the robot move forward one square while the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "Count the moves, not the squares the robot stands on."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "A MOVE_FORWARD inside a loop runs once for each pass of the loop."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "Count every forward move, not the distance between the first and last squares."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Following the program from row 4, column 3, the robot makes 4 forward moves and stops in row 2, column 5.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "robot",
+      "family:cp_robot_count"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Grid and program",
+      "text": "· · · ■ ·\n· · · · ·\n· · · · ·\n· · ◀ · ■\n\nROTATE_RIGHT()\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n   MOVE_FORWARD()\n   ROTATE_RIGHT()\n}"
+    },
+    "answer_verification": "4"
+  },
+  {
+    "question_id": "apcsp-csp-csp-robot-easy-b0003",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_robot",
+    "lesson_id": "apcsp-csp-csp-robot-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "robot",
+    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. Where is the robot, and which way does it face, after the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Row 1, column 2, facing up",
+        "rationale": "ROTATE_LEFT turns the robot counterclockwise and ROTATE_RIGHT clockwise."
+      },
+      {
+        "id": "B",
+        "text": "Row 3, column 1, facing right",
+        "rationale": "Each ROTATE changes the way the robot faces."
+      },
+      {
+        "id": "C",
+        "text": "Row 3, column 1, facing left",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Row 3, column 2, facing left",
+        "rationale": "Run every line, including the last."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Starting in row 1, column 1, facing right, the robot makes 4 forward moves and ends in row 3, column 1, facing left.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "robot",
+      "family:cp_robot"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Grid and program",
+      "text": "▶ · · · ·\n· · · · ·\n· · · · ·\n· · · · ·\n\nMOVE_FORWARD()\nROTATE_RIGHT()\nMOVE_FORWARD()\nMOVE_FORWARD()\nROTATE_RIGHT()\nMOVE_FORWARD()"
+    },
+    "answer_verification": "Row 3, column 1, facing left"
+  },
+  {
+    "question_id": "apcsp-csp-csp-robot-easy-b0004",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_robot",
+    "lesson_id": "apcsp-csp-csp-robot-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "robot",
+    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. The gray square is marked ░. The program is meant to leave the robot on the gray square, but it does not. Which single change makes it work?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Change the second loop to REPEAT 4 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+      },
+      {
+        "id": "B",
+        "text": "Change the second loop to REPEAT 2 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+      },
+      {
+        "id": "C",
+        "text": "Change the first loop to REPEAT 4 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+      },
+      {
+        "id": "D",
+        "text": "Change the first loop to REPEAT 2 TIMES",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The gray square is in row 4, column 3. To reach it the robot must go 2 squares forward, turn right, 3 squares forward.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "computer_science",
+      "code",
+      "robot",
+      "debugging",
+      "family:cp_robot_fix"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Grid and program",
+      "text": "▶ · · · ·\n· · · · ·\n· · · · ·\n· · ░ · ·\n· · · · ·\n\nREPEAT 3 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nREPEAT 3 TIMES\n{\n   MOVE_FORWARD()\n}"
+    },
+    "answer_verification": "Change the first loop to REPEAT 2 TIMES"
+  },
+  {
+    "question_id": "apcsp-csp-csp-robot-easy-b0005",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_robot",
+    "lesson_id": "apcsp-csp-csp-robot-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "robot",
+    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. How many times does the robot move forward one square while the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Count every forward move, not the distance between the first and last squares."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "A MOVE_FORWARD inside a loop runs once for each pass of the loop."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "A ROTATE turns the robot in place; it does not move it forward."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Following the program from row 3, column 5, the robot makes 4 forward moves and stops in row 3, column 3.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "robot",
+      "family:cp_robot_count"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Grid and program",
+      "text": "■ ■ · · ·\n· · · · ·\n· · · · ▲\n· · · · ·\n\nMOVE_FORWARD()\nROTATE_LEFT()\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_LEFT()\nMOVE_FORWARD()"
+    },
+    "answer_verification": "4"
+  },
+  {
+    "question_id": "apcsp-csp-csp-robot-easy-b0006",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_robot",
+    "lesson_id": "apcsp-csp-csp-robot-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "robot",
+    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. How many times does the robot move forward one square while the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "Follow the program one line at a time: this is off by one."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "Follow the program one line at a time: this is off by two."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "A MOVE_FORWARD inside a loop runs once for each pass of the loop."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Following the program from row 1, column 1, the robot makes 5 forward moves and stops in row 4, column 3.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "robot",
+      "family:cp_robot_count"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Grid and program",
+      "text": "▼ · · · ·\n· · · · ·\n· · ■ ■ ·\n· · · · ·\n\nREPEAT 3 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_LEFT()\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n}"
+    },
+    "answer_verification": "5"
+  },
+  {
+    "question_id": "apcsp-csp-csp-robot-easy-b0007",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_robot",
+    "lesson_id": "apcsp-csp-csp-robot-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "robot",
+    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. Where is the robot, and which way does it face, after the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Row 2, column 1, facing up",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Row 4, column 1, facing down",
+        "rationale": "ROTATE_LEFT turns the robot counterclockwise and ROTATE_RIGHT clockwise."
+      },
+      {
+        "id": "C",
+        "text": "Row 2, column 1, facing left",
+        "rationale": "Each ROTATE changes the way the robot faces."
+      },
+      {
+        "id": "D",
+        "text": "Row 3, column 1, facing up",
+        "rationale": "Run every line, including the last."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Starting in row 3, column 5, facing left, the robot makes 5 forward moves and ends in row 2, column 1, facing up.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "robot",
+      "family:cp_robot"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Grid and program",
+      "text": "· · · · ·\n· · · · ·\n· · · · ◀\n· · · · ·\n\nMOVE_FORWARD()\nMOVE_FORWARD()\nMOVE_FORWARD()\nMOVE_FORWARD()\nROTATE_RIGHT()\nMOVE_FORWARD()"
+    },
+    "answer_verification": "Row 2, column 1, facing up"
+  },
+  {
+    "question_id": "apcsp-csp-csp-robot-easy-b0008",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_robot",
+    "lesson_id": "apcsp-csp-csp-robot-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "robot",
+    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. Where is the robot, and which way does it face, after the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Row 4, column 1, facing right",
+        "rationale": "Each ROTATE changes the way the robot faces."
+      },
+      {
+        "id": "B",
+        "text": "Row 4, column 1, facing left",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Row 4, column 2, facing left",
+        "rationale": "Run every line, including the last."
+      },
+      {
+        "id": "D",
+        "text": "Row 2, column 1, facing left",
+        "rationale": "ROTATE_LEFT turns the robot counterclockwise and ROTATE_RIGHT clockwise."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Starting in row 3, column 4, facing right, the robot makes 4 forward moves and ends in row 4, column 1, facing left.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "robot",
+      "family:cp_robot"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Grid and program",
+      "text": "· · · · ·\n· · · · ·\n· · · ▶ ·\n· · · · ·\n\nROTATE_RIGHT()\nMOVE_FORWARD()\nROTATE_RIGHT()\nMOVE_FORWARD()\nMOVE_FORWARD()\nMOVE_FORWARD()"
+    },
+    "answer_verification": "Row 4, column 1, facing left"
+  },
+  {
+    "question_id": "apcsp-csp-csp-robot-easy-b0009",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_robot",
+    "lesson_id": "apcsp-csp-csp-robot-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "robot",
+    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. How many times does the robot move forward one square while the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "Count every forward move, not the distance between the first and last squares."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "A MOVE_FORWARD inside a loop runs once for each pass of the loop."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "Count the moves, not the squares the robot stands on."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Following the program from row 4, column 4, the robot makes 5 forward moves and stops in row 2, column 1.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "robot",
+      "family:cp_robot_count"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Grid and program",
+      "text": "· · · · ·\n· · · · ·\n· · · · ·\n■ ■ · ▲ ·\n\nMOVE_FORWARD()\nROTATE_LEFT()\nREPEAT 3 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nMOVE_FORWARD()"
+    },
+    "answer_verification": "5"
+  },
+  {
+    "question_id": "apcsp-csp-csp-robot-easy-b0010",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_robot",
+    "lesson_id": "apcsp-csp-csp-robot-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "robot",
+    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. The gray square is marked ░. The program is meant to leave the robot on the gray square, but it does not. Which single change makes it work?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Change the first loop to REPEAT 2 TIMES",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Change the second loop to REPEAT 1 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+      },
+      {
+        "id": "C",
+        "text": "Replace the ROTATE_LEFT() with ROTATE_RIGHT()",
+        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+      },
+      {
+        "id": "D",
+        "text": "Change the first loop to REPEAT 4 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The gray square is in row 3, column 3. To reach it the robot must go 2 squares forward, turn left, 2 squares forward.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "computer_science",
+      "code",
+      "robot",
+      "debugging",
+      "family:cp_robot_fix"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Grid and program",
+      "text": "· · · · ·\n· · · · ·\n· · ░ · ·\n· · · · ·\n▶ · · · ·\n\nREPEAT 3 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_LEFT()\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n}"
+    },
+    "answer_verification": "Change the first loop to REPEAT 2 TIMES"
+  },
+  {
+    "question_id": "apcsp-csp-csp-robot-easy-b0011",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_robot",
+    "lesson_id": "apcsp-csp-csp-robot-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "robot",
+    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. The gray square is marked ░. The program is meant to leave the robot on the gray square, but it does not. Which single change makes it work?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Change the first loop to REPEAT 4 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+      },
+      {
+        "id": "B",
+        "text": "Change the first loop to REPEAT 2 TIMES",
+        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+      },
+      {
+        "id": "C",
+        "text": "Replace the ROTATE_RIGHT() with ROTATE_LEFT()",
+        "rationale": "Trace the program with that change: the robot does not end on the gray square."
+      },
+      {
+        "id": "D",
+        "text": "Change the second loop to REPEAT 2 TIMES",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The gray square is in row 3, column 1. To reach it the robot must go 3 squares forward, turn right, 2 squares forward.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "computer_science",
+      "code",
+      "robot",
+      "debugging",
+      "family:cp_robot_fix"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Grid and program",
+      "text": "· · · · ·\n· · · · ·\n░ · · · ·\n· · · · ·\n· · · ◀ ·\n\nREPEAT 3 TIMES\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nREPEAT 1 TIMES\n{\n   MOVE_FORWARD()\n}"
+    },
+    "answer_verification": "Change the second loop to REPEAT 2 TIMES"
+  },
+  {
+    "question_id": "apcsp-csp-csp-robot-easy-b0012",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_robot",
+    "lesson_id": "apcsp-csp-csp-robot-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "robot",
+    "prompt": "The triangle is the robot and points the way it faces. Squares marked ■ are blocked. Rows are numbered from the top and columns from the left. How many times does the robot move forward one square while the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "A MOVE_FORWARD inside a loop runs once for each pass of the loop."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "Count every forward move, not the distance between the first and last squares."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "Count the moves, not the squares the robot stands on."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Following the program from row 1, column 3, the robot makes 4 forward moves and stops in row 3, column 1.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "robot",
+      "family:cp_robot_count"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Grid and program",
+      "text": "· · ▼ · ·\n· · · · ■\n· · · ■ ·\n· · · · ·\n\nROTATE_RIGHT()\nREPEAT 2 TIMES\n{\n   MOVE_FORWARD()\n   MOVE_FORWARD()\n   ROTATE_LEFT()\n}"
+    },
+    "answer_verification": "4"
+  }
+]

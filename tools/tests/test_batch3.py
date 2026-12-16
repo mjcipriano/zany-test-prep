@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from content_gen import (concept_gen, csp_code, csp_gen, env_gen, euro_gen, exam_plans, lit_gen, macro_gen,  # noqa: E402
+from content_gen import (concept_gen, csp_code, csp_extra, csp_gen, env_gen, euro_gen, exam_plans, lit_gen, macro_gen,  # noqa: E402
                          micro_gen, wrong_concepts, wrong_euro)
 from content_gen.ap_exams import COURSES  # noqa: E402
 from content_gen.lit_reading import KEYS, SETS  # noqa: E402
@@ -126,7 +126,8 @@ class ConceptWrongAnswerTests(unittest.TestCase):
 
 class CodeQuestionTests(unittest.TestCase):
     FAMILIES = (csp_code.cp_assign, csp_code.cp_cond, csp_code.cp_loop, csp_code.cp_list, csp_code.cp_proc,
-                csp_code.cp_search, csp_code.cp_binary)
+                csp_code.cp_search, csp_code.cp_binary, csp_extra.cp_bool, csp_extra.cp_each, csp_extra.cp_robot,
+                csp_extra.cp_robot_count, csp_extra.cp_robot_fix)
 
     def test_program_questions_have_four_distinct_answers_at_every_tier(self):
         rng = random.Random(7)
@@ -151,6 +152,80 @@ class CodeQuestionTests(unittest.TestCase):
         self.assertIn("DISPLAY", seen)
         for word in ("def ", "print(", "elif", "for i in", "=="):       # not Python
             self.assertFalse(word in seen, word)
+
+
+class RobotTests(unittest.TestCase):
+    def test_the_robot_follows_the_reference_sheet(self):
+        run = csp_extra._run
+        # facing right at (1, 0): forward twice, turn left (now up), forward once
+        self.assertEqual(run(["F", "F", "L", "F"], 3, 4, set(), (1, 0), 1), ((0, 2), 0, 3, False))
+        # a move off the grid, or into a blocked square, ends the program where the robot stands
+        self.assertEqual(run(["F", "F", "F"], 3, 2, set(), (0, 0), 1), ((0, 1), 1, 1, True))
+        self.assertEqual(run(["F", "R", "F"], 3, 3, {(0, 1)}, (0, 0), 1), ((0, 0), 1, 0, True))
+        # REPEAT UNTIL (NOT CAN_MOVE(forward)) stops at the wall
+        self.assertEqual(run([("UNTIL", ["F"])], 2, 5, set(), (0, 0), 1), ((0, 4), 1, 4, False))
+        # IF (CAN_MOVE(left)) looks to the robot's own left
+        self.assertEqual(run([("IFCAN", "left", ["L", "F"], ["R"])], 3, 3, set(), (1, 1), 1), ((0, 1), 0, 1, False))
+
+    def test_every_robot_question_has_exactly_one_right_answer(self):
+        rng = random.Random(21)
+        for d in helpers.DIFFICULTIES:
+            for _ in range(150):
+                body = csp_extra.cp_robot_fix(rng, d)
+                self.assertEqual(len({c["text"] for c in body["choices"]}), 4)
+                grid = body["stimulus"]["text"].split("\n\n")[0]
+                self.assertEqual(grid.count("░"), 1)
+                self.assertEqual(sum(grid.count(a) for a in "▲▶▼◀"), 1)
+
+
+class TwoAnswerAndReadingTests(unittest.TestCase):
+    def test_two_answer_questions_name_a_pair_and_only_one_pair_is_right(self):
+        rng = random.Random(5)
+        for skill in ("csp_data", "csp_internet", "csp_safety"):
+            fn = next(f for f in csp_gen.FAMILIES[skill]["easy"] if f.__name__.endswith("_two"))
+            rows = {concept_gen.cap(r[0]): r for r in concept_gen.ROWS[skill]}
+            for d in helpers.DIFFICULTIES:
+                for _ in range(40):
+                    body = fn(rng, d)
+                    self.assertIn(csp_extra.SELECT_TWO, body["tags"])
+                    lines = body["prompt"].split("\n")[1:]
+                    self.assertEqual(len(lines), 4)
+                    true = []
+                    for line in lines:
+                        numeral, rest = line.split(". ", 1)
+                        term, shown = rest.split(": ", 1)
+                        row = rows[term]
+                        if shown.rstrip(".") in {row[1].rstrip("."), row[2].rstrip("."), row[3].rstrip(".")}:
+                            true.append(numeral)
+                    right = next(c["text"] for c in body["choices"] if c["id"] == body["correct_choice"])
+                    self.assertEqual(right, " and ".join(true), body["prompt"])
+
+    def test_reading_sets_are_complete_and_balanced(self):
+        self.assertEqual([t for t, _, _ in csp_extra.READ], ["easy"] * 2 + ["medium"] * 2 + ["hard"] * 2)
+        questions = [q for _, _, qs in csp_extra.READ for q in qs]
+        for tier, stim, qs in csp_extra.READ:
+            self.assertEqual(len(qs), 5)
+            self.assertTrue(90 <= len(stim["text"].split()) <= 160, stim["title"])
+            for prompt, right, wrong, why in qs:
+                self.assertEqual(len({right, *wrong}), 4, prompt)
+                for quoted in re.findall(r"“([^”]+)”", prompt + " " + why):
+                    if len(quoted.split()) >= 3:
+                        self.assertIn(quoted.rstrip(",.").lower(), stim["text"].lower(), stim["title"])
+        longest = sum(len(q[1]) > max(map(len, q[2])) for q in questions) / len(questions)
+        self.assertLess(longest, 0.33)
+
+    def test_the_practice_test_has_the_exam_s_parts(self):
+        import yaml
+        spec = yaml.safe_load((ROOT / "content" / "exams" / "apcsp" / "exam.yaml").read_text())
+        (module,) = spec["timed_test"]["modules"]
+        self.assertEqual(module["sets"], [{"tag": "reading", "count": 1, "size": 5}])
+        self.assertEqual(module["quotas"], [{"tag": "select-two", "count": 8}])
+        bundle = _bundle("apcsp")
+        self.assertGreater(sum("select-two" in q["tags"] for q in bundle), 60)
+        sets = collections.Counter(t for q in bundle for t in q["tags"] if t.startswith("passage-set:"))
+        self.assertEqual(sorted(sets.values()), [5] * 6)
+        programs = sum((q.get("stimulus") or {}).get("type") == "code" for q in bundle)
+        self.assertGreater(programs / len(bundle), 0.25)
 
 
 class EuropeanHistoryTests(unittest.TestCase):

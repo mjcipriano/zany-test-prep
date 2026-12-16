@@ -10,45 +10,45 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "procedures",
+    "subskill": "lists",
     "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "70",
-        "rationale": "Match the arguments to the parameters in order."
-      },
-      {
-        "id": "B",
-        "text": "-5",
+        "text": "35",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "32",
+        "rationale": "Follow best through the whole list."
+      },
+      {
         "id": "C",
-        "text": "52",
-        "rationale": "Multiplication is done before subtraction."
+        "text": "14",
+        "rationale": "best changes only when a larger element is found."
       },
       {
         "id": "D",
-        "text": "13",
-        "rationale": "b is multiplied by 4 first."
+        "text": "8",
+        "rationale": "best is replaced only by a larger element."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "a receives 19 and b receives 6. 19 − 6 × 4 = -5.",
+    "correct_choice": "A",
+    "explanation": "best always holds the largest element seen so far, so it ends as 35.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "parameters",
-      "family:cp_proc"
+      "traversal",
+      "family:cp_list"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE gap(a, b)\n{\n   RETURN(a − b * 4)\n}\nx ← 6\ny ← 19\nDISPLAY(gap(y, x))"
+      "text": "nums ← [8, 35, 34, 32, 14]\nbest ← nums[1]\nFOR EACH n IN nums\n{\n   IF (n > best)\n   {\n      best ← n\n   }\n}\nDISPLAY(best)"
     },
-    "answer_verification": "-5"
+    "answer_verification": "35"
   },
   {
     "question_id": "apcsp-csp-csp-lists-hard-b0002",
@@ -61,40 +61,45 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "The values [3, 8, 5] are kept in order and referred to by a single name. Which statement describes the idea this situation illustrates?",
+    "subskill": "lists",
+    "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "A named group of instructions that can be run when it is called",
-        "rationale": "That changes a key part of the definition."
+        "text": "9",
+        "rationale": "Follow the program one line at a time."
       },
       {
         "id": "B",
-        "text": "An ordered collection of values under one name",
-        "rationale": "Correct."
+        "text": "7",
+        "rationale": "Follow the program one line at a time."
       },
       {
         "id": "C",
-        "text": "The adding of a value to the end of an ordered collection",
-        "rationale": "That defines a different concept."
+        "text": "2",
+        "rationale": "The loop does not stop at the first match; later matches replace it."
       },
       {
         "id": "D",
-        "text": "A single value stored under a name",
-        "rationale": "That changes a key part of the definition."
+        "text": "8",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The situation shows list: an ordered collection of values under one name.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "found is replaced by every element below 13; the last such element in the list is 8.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "cs_lists",
       "computer_science",
-      "principle",
-      "family:cs_lists_principle"
+      "code",
+      "traversal",
+      "family:cp_list"
     ],
-    "answer_verification": "An ordered collection of values under one name"
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "nums ← [34, 22, 13, 2, 8]\nfound ← 0\nFOR EACH n IN nums\n{\n   IF (n < 13)\n   {\n      found ← n\n   }\n}\nDISPLAY(found)"
+    },
+    "answer_verification": "8"
   },
   {
     "question_id": "apcsp-csp-csp-lists-hard-b0003",
@@ -107,22 +112,256 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "comparisons",
-    "prompt": "Situation 1: A programmer imports ready-made math functions instead of writing them. Situation 2: A program calls greet(\"Ada\"), handing the text \"Ada\" to the procedure. Which choice correctly names what each situation illustrates?",
+    "subskill": "procedures",
+    "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "Situation 1: return value; Situation 2: argument",
+        "text": "46",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "47",
+        "rationale": "Follow the program one line at a time: this is off by one."
+      },
+      {
+        "id": "C",
+        "text": "48",
+        "rationale": "Subtract inside both calls."
+      },
+      {
+        "id": "D",
+        "text": "52",
+        "rationale": "The subtraction happens inside each call, before the next multiplication."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "step(6) = 6 × 3 − 2 = 16. step(16) = 16 × 3 − 2 = 46.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "composition",
+      "family:cp_proc"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "PROCEDURE step(n)\n{\n   RETURN(n * 3 − 2)\n}\nx ← 6\nDISPLAY(step(step(x)))"
+    },
+    "answer_verification": "46"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-hard-b0004",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "comparisons",
+    "prompt": "Situation 1: temps[3] refers to the third stored temperature. Situation 2: After an operation at position 2, [3, 8, 5] becomes [3, 9, 8, 5]. Which choice correctly names what each situation illustrates?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Situation 1: insert; Situation 2: index",
         "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
       },
       {
         "id": "B",
-        "text": "Situation 1: argument; Situation 2: library",
+        "text": "Situation 1: index; Situation 2: traversal",
         "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
       },
       {
         "id": "C",
+        "text": "Situation 1: index; Situation 2: insert",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Situation 1: traversal; Situation 2: insert",
+        "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Situation 1 shows index: a number that gives the position of a value in an ordered collection. Situation 2 shows insert: the adding of a value at a chosen position in an ordered collection, shifting later values to the right.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_lists",
+      "computer_science",
+      "comparison",
+      "family:cs_lists_pair"
+    ],
+    "answer_verification": "Situation 1: index; Situation 2: insert"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-hard-b0005",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "applications",
+    "prompt": "Which of the following best illustrates “procedure”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "In the call area(4, 7), the numbers 4 and 7 are passed in.",
+        "rationale": "That situation shows a different concept."
+      },
+      {
+        "id": "B",
+        "text": "In PROCEDURE area(width, height), the names width and height stand for whatever values are supplied later.",
+        "rationale": "That situation shows a different concept."
+      },
+      {
+        "id": "C",
+        "text": "A block of code named average takes scores and gives back their mean.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "A program calls greet(\"Ada\"), handing the text \"Ada\" to the procedure.",
+        "rationale": "That situation shows a different concept."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Procedure: a named group of instructions that can be run whenever it is called.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_lists",
+      "computer_science",
+      "example",
+      "family:cs_lists_example"
+    ],
+    "answer_verification": "A block of code named average takes scores and gives back their mean."
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-hard-b0006",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_answers",
+    "prompt": "Each line pairs a term with a definition or a situation. Which two pairings are correct?\nI. Traversal: the process of visiting each value of an ordered collection in turn.\nII. Procedure: The values [3, 8, 5] are kept in order and referred to by a single name.\nIII. Insert: the adding of a value at a chosen position in an ordered collection, shifting later values to the right.\nIV. Procedural abstraction: A new name is placed third on a roster, and every later name moves down one place.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "II and IV",
+        "rationale": "At least one of those two pairings is wrong."
+      },
+      {
+        "id": "B",
+        "text": "III and IV",
+        "rationale": "At least one of those two pairings is wrong."
+      },
+      {
+        "id": "C",
+        "text": "I and IV",
+        "rationale": "At least one of those two pairings is wrong."
+      },
+      {
+        "id": "D",
+        "text": "I and III",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "I and III are correct. II: that situation shows list. IV: that situation shows insert.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "computer_science",
+      "select-two",
+      "family:cs_lists_two"
+    ],
+    "answer_verification": "I and III"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-hard-b0007",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "applications",
+    "prompt": "A new score is placed after all the existing scores. Which statement describes the idea this situation illustrates?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "An individual value in an ordered collection",
+        "rationale": "That defines a different concept."
+      },
+      {
+        "id": "B",
+        "text": "The joining of two collections into one",
+        "rationale": "That changes a key part of the definition."
+      },
+      {
+        "id": "C",
+        "text": "The adding of a value at the beginning of an ordered collection",
+        "rationale": "That changes a key part of the definition."
+      },
+      {
+        "id": "D",
+        "text": "The adding of a value to the end of an ordered collection",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The situation shows append: the adding of a value to the end of an ordered collection.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_lists",
+      "computer_science",
+      "principle",
+      "family:cs_lists_principle"
+    ],
+    "answer_verification": "The adding of a value to the end of an ordered collection"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-hard-b0008",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "comparisons",
+    "prompt": "Situation 1: An app uses an existing package to draw charts. Situation 2: In the call area(4, 7), the numbers 4 and 7 are passed in. Which choice correctly names what each situation illustrates?",
+    "choices": [
+      {
+        "id": "A",
         "text": "Situation 1: library; Situation 2: return value",
+        "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
+      },
+      {
+        "id": "B",
+        "text": "Situation 1: return value; Situation 2: argument",
+        "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
+      },
+      {
+        "id": "C",
+        "text": "Situation 1: argument; Situation 2: library",
         "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
       },
       {
@@ -143,201 +382,7 @@
     "answer_verification": "Situation 1: library; Situation 2: argument"
   },
   {
-    "question_id": "apcsp-csp-csp-lists-hard-b0004",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_lists",
-    "lesson_id": "apcsp-csp-csp-lists-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lists",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "best is replaced only by a larger element."
-      },
-      {
-        "id": "B",
-        "text": "33",
-        "rationale": "Follow the program one line at a time: this is off by two."
-      },
-      {
-        "id": "C",
-        "text": "32",
-        "rationale": "Follow the program one line at a time: this is off by one."
-      },
-      {
-        "id": "D",
-        "text": "31",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "best always holds the largest element seen so far, so it ends as 31.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "traversal",
-      "family:cp_list"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "nums ← [14, 5, 12, 24, 31]\nbest ← nums[1]\nFOR EACH n IN nums\n{\n   IF (n > best)\n   {\n      best ← n\n   }\n}\nDISPLAY(best)"
-    },
-    "answer_verification": "31"
-  },
-  {
-    "question_id": "apcsp-csp-csp-lists-hard-b0005",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_lists",
-    "lesson_id": "apcsp-csp-csp-lists-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "The definition of greet(name) uses name to stand for whatever the caller supplies. Which statement describes the idea this situation illustrates?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "A value that the calling code supplies to a procedure at the moment the procedure is called",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "B",
-        "text": "A named group of instructions that can be run whenever it is called",
-        "rationale": "That defines a different concept."
-      },
-      {
-        "id": "C",
-        "text": "A name in a procedure's definition that receives a value when the procedure is called",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "The result that a procedure sends back",
-        "rationale": "That changes a key part of the definition."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The situation shows parameter: a name in a procedure's definition that receives a value when the procedure is called.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_lists",
-      "computer_science",
-      "principle",
-      "family:cs_lists_principle"
-    ],
-    "answer_verification": "A name in a procedure's definition that receives a value when the procedure is called"
-  },
-  {
-    "question_id": "apcsp-csp-csp-lists-hard-b0006",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_lists",
-    "lesson_id": "apcsp-csp-csp-lists-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "Which of the following best illustrates “index”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "A program uses the number 1 to reach the first name on a roster.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "After an operation at position 2, [3, 8, 5] becomes [3, 9, 8, 5].",
-        "rationale": "That situation shows a different concept."
-      },
-      {
-        "id": "C",
-        "text": "After an operation, [3, 8, 5] becomes [3, 8, 5, 9].",
-        "rationale": "That situation shows a different concept."
-      },
-      {
-        "id": "D",
-        "text": "A new name is placed third on a roster, and every later name moves down one place.",
-        "rationale": "That situation shows a different concept."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Index: a number that gives the position of a value in an ordered collection.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_lists",
-      "computer_science",
-      "example",
-      "family:cs_lists_example"
-    ],
-    "answer_verification": "A program uses the number 1 to reach the first name on a roster."
-  },
-  {
-    "question_id": "apcsp-csp-csp-lists-hard-b0007",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_lists",
-    "lesson_id": "apcsp-csp-csp-lists-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lists",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "5",
-        "rationale": "9 itself is not greater than 9."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "Count the elements greater than the limit, not those below it."
-      },
-      {
-        "id": "D",
-        "text": "102",
-        "rationale": "count rises by 1 for each such element; the elements are not added."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The elements greater than 9 are 16, 32, 33, 21: 4 of them.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "traversal",
-      "family:cp_list"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "nums ← [16, 32, 33, 21, 9]\ncount ← 0\nFOR EACH n IN nums\n{\n   IF (n > 9)\n   {\n      count ← count + 1\n   }\n}\nDISPLAY(count)"
-    },
-    "answer_verification": "4"
-  },
-  {
-    "question_id": "apcsp-csp-csp-lists-hard-b0008",
+    "question_id": "apcsp-csp-csp-lists-hard-b0009",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
     "domain": "computer_science",
@@ -348,31 +393,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "comparisons",
-    "prompt": "Situation 1: A procedure's body is rewritten to run faster, and the programs that call it need no changes. Situation 2: The definition of greet(name) uses name to stand for whatever the caller supplies. Which choice correctly names what each situation illustrates?",
+    "prompt": "Situation 1: After an operation, [3, 8, 5] becomes [3, 8, 5, 9]. Situation 2: In [3, 8, 5], the number 8 is one of three stored values. Which choice correctly names what each situation illustrates?",
     "choices": [
       {
         "id": "A",
-        "text": "Situation 1: procedural abstraction; Situation 2: parameter",
+        "text": "Situation 1: append; Situation 2: element",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "Situation 1: parameter; Situation 2: procedural abstraction",
+        "text": "Situation 1: append; Situation 2: traversal",
         "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
       },
       {
         "id": "C",
-        "text": "Situation 1: return value; Situation 2: parameter",
+        "text": "Situation 1: element; Situation 2: append",
         "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
       },
       {
         "id": "D",
-        "text": "Situation 1: procedural abstraction; Situation 2: return value",
+        "text": "Situation 1: traversal; Situation 2: element",
         "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Situation 1 shows procedural abstraction: the use of a procedure by its name and purpose, without needing to know how it works inside. Situation 2 shows parameter: a name in a procedure's definition that receives a value when the procedure is called.",
+    "explanation": "Situation 1 shows append: the adding of a value to the end of an ordered collection. Situation 2 shows element: an individual value in an ordered collection.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_lists",
@@ -380,10 +425,61 @@
       "comparison",
       "family:cs_lists_pair"
     ],
-    "answer_verification": "Situation 1: procedural abstraction; Situation 2: parameter"
+    "answer_verification": "Situation 1: append; Situation 2: element"
   },
   {
-    "question_id": "apcsp-csp-csp-lists-hard-b0009",
+    "question_id": "apcsp-csp-csp-lists-hard-b0010",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lists",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "7",
+        "rationale": "Follow the program one line at a time."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "found stores an element, not a count."
+      },
+      {
+        "id": "D",
+        "text": "20",
+        "rationale": "The loop does not stop at the first match; later matches replace it."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "found is replaced by every element below 21; the last such element in the list is 6.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "traversal",
+      "family:cp_list"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "nums ← [35, 20, 25, 21, 6]\nfound ← 0\nFOR EACH n IN nums\n{\n   IF (n < 21)\n   {\n      found ← n\n   }\n}\nDISPLAY(found)"
+    },
+    "answer_verification": "6"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-hard-b0011",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
     "domain": "computer_science",
@@ -398,26 +494,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "A collection of data files, such as images and sounds, that a program reads while it runs",
-        "rationale": "That changes a key part of the definition."
+        "text": "A value supplied to a procedure when it is called",
+        "rationale": "That defines a different concept."
       },
       {
         "id": "B",
-        "text": "A collection of procedures written by others that can be used in new programs",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "A document that explains how a program works",
         "rationale": "That changes a key part of the definition."
       },
       {
+        "id": "C",
+        "text": "A collection of procedures written by others that can be used in new programs",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "A name in a procedure's definition that receives a value when the procedure is called",
-        "rationale": "That defines a different concept."
+        "text": "A collection of data files, such as images and sounds, that a program reads while it runs",
+        "rationale": "That changes a key part of the definition."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "C",
     "explanation": "The situation shows library: a collection of procedures written by others that can be used in new programs.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -427,98 +523,6 @@
       "family:cs_lists_principle"
     ],
     "answer_verification": "A collection of procedures written by others that can be used in new programs"
-  },
-  {
-    "question_id": "apcsp-csp-csp-lists-hard-b0010",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_lists",
-    "lesson_id": "apcsp-csp-csp-lists-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "Which of the following best illustrates “parameter”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "An app uses an existing package to draw charts.",
-        "rationale": "That situation shows a different concept."
-      },
-      {
-        "id": "B",
-        "text": "The call max(3, 9) gives back 9, which is then displayed.",
-        "rationale": "That situation shows a different concept."
-      },
-      {
-        "id": "C",
-        "text": "The definition of greet(name) uses name to stand for whatever the caller supplies.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "A programmer imports ready-made math functions instead of writing them.",
-        "rationale": "That situation shows a different concept."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Parameter: a name in a procedure's definition that receives a value when the procedure is called.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_lists",
-      "computer_science",
-      "example",
-      "family:cs_lists_example"
-    ],
-    "answer_verification": "The definition of greet(name) uses name to stand for whatever the caller supplies."
-  },
-  {
-    "question_id": "apcsp-csp-csp-lists-hard-b0011",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_lists",
-    "lesson_id": "apcsp-csp-csp-lists-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "A program checks the names on a roster one by one, from first to last. Which statement describes the idea this situation illustrates?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The sorting of a collection into order",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "B",
-        "text": "The process of removing every value from an ordered collection",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "C",
-        "text": "The process of visiting each value of an ordered collection in turn",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "The adding of a value at a chosen position in an ordered collection, shifting later values to the right",
-        "rationale": "That defines a different concept."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The situation shows traversal: the process of visiting each value of an ordered collection in turn.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_lists",
-      "computer_science",
-      "principle",
-      "family:cs_lists_principle"
-    ],
-    "answer_verification": "The process of visiting each value of an ordered collection in turn"
   },
   {
     "question_id": "apcsp-csp-csp-lists-hard-b0012",
@@ -531,44 +535,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "procedures",
-    "prompt": "What is displayed when the program runs?",
+    "subskill": "comparisons",
+    "prompt": "Situation 1: A program uses the number 1 to reach the first name on a roster. Situation 2: After an operation at position 2, [3, 8, 5] becomes [3, 9, 8, 5]. Which choice correctly names what each situation illustrates?",
     "choices": [
       {
         "id": "A",
-        "text": "40",
-        "rationale": "Multiplication is done before subtraction."
+        "text": "Situation 1: index; Situation 2: traversal",
+        "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
       },
       {
         "id": "B",
-        "text": "-8",
+        "text": "Situation 1: index; Situation 2: insert",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "10",
-        "rationale": "b is multiplied by 4 first."
+        "text": "Situation 1: traversal; Situation 2: insert",
+        "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
       },
       {
         "id": "D",
-        "text": "-58",
-        "rationale": "Arguments are matched to parameters by position: a receives y and b receives x."
+        "text": "Situation 1: insert; Situation 2: index",
+        "rationale": "Check each situation against the definitions; these two concepts are easy to mix up."
       }
     ],
     "correct_choice": "B",
-    "explanation": "a receives 16 and b receives 6. 16 − 6 × 4 = -8.",
-    "estimated_time_seconds": 90,
+    "explanation": "Situation 1 shows index: a number that gives the position of a value in an ordered collection. Situation 2 shows insert: the adding of a value at a chosen position in an ordered collection, shifting later values to the right.",
+    "estimated_time_seconds": 80,
     "tags": [
+      "cs_lists",
       "computer_science",
-      "code",
-      "parameters",
-      "family:cp_proc"
+      "comparison",
+      "family:cs_lists_pair"
     ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "PROCEDURE gap(a, b)\n{\n   RETURN(a − b * 4)\n}\nx ← 6\ny ← 16\nDISPLAY(gap(y, x))"
-    },
-    "answer_verification": "-8"
+    "answer_verification": "Situation 1: index; Situation 2: insert"
   }
 ]

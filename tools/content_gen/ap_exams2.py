@@ -62,11 +62,14 @@ CONCEPT_COURSES = [
      "concepts, recognize them in situations and do the course's standard calculations; the real exam also asks you "
      "to read and reason from graphs of markets and firms. The free-response section is not included.\n", {}),
     ("csp_gen", "apcsp", "AP CSP", "AP Computer Science Principles", "Programs, data & the Internet", 20261224,
-     ("computer_science", "Computer Science"), "csp", [("End-of-course exam · Multiple choice", 70, 120)],
-     "This mirrors the end-of-course exam: 70 questions in 120 minutes, four choices each. Questions ask you to "
-     "define concepts, recognize them in situations and read programs written in the exam's pseudocode. The real "
-     "exam also has eight questions with two correct answers, a set on a reading passage, and programs that move a "
-     "robot on a grid. The Create performance task is not included.\n", {}),
+     ("computer_science", "Computer Science"), "csp",
+     [("End-of-course exam · Multiple choice", 70, 120,
+       {"sets": [{"tag": "reading", "count": 1, "size": 5}], "quotas": [{"tag": "select-two", "count": 8}]})],
+     "This mirrors the end-of-course exam: 70 questions in 120 minutes, four choices each. As on the exam, one set "
+     "of five questions follows a passage about a computing innovation, 57 single questions cover the five big "
+     "ideas (programs in the exam's pseudocode and robot programs among them), and the last eight ask for two "
+     "correct answers. On the exam you tick two options; here the four statements are numbered and you choose "
+     "the pair. The Create performance task is not included.\n", {}),
 ]
 
 
@@ -77,9 +80,11 @@ def courses(Course):
     built = []
     for (module, cid, name, display, tagline, seed, domain, slug, test, intro, extra) in CONCEPT_COURSES:
         mod = importlib.import_module(f"{__package__}.{module}")
+        authored = getattr(mod, "TIERS", {})          # topics written by hand come in fixed numbers
         built.append(Course(cid, name, display, tagline, seed, domain, slug, list(mod.UNITS), test, intro,
-                            bank_per_tier=12, stems=True, numeric=False,
-                            titles={**concept_gen.TITLES, **getattr(mod, "TITLES", {}), **extra}))
+                            bank_per_tier=0 if authored else 12, stems=True, numeric=False,
+                            titles={**concept_gen.TITLES, **getattr(mod, "TITLES", {}), **extra},
+                            tiers=dict(authored), bank=dict(getattr(mod, "BANK", {})) if authored else {}))
     titles = {**STATS_TITLES, **concept_gen.TITLES}
     stats = [
         Course("apstats", "AP Stats", "AP Statistics", "Data, probability & inference", 20261214,

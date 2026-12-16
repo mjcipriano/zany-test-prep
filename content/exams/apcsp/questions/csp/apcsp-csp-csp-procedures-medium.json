@@ -1,0 +1,618 @@
+[
+  {
+    "question_id": "apcsp-csp-csp-procedures-medium-q01",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_procedures",
+    "lesson_id": "apcsp-csp-csp-procedures-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lists",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[50, 54, 7, 8, 20]",
+        "rationale": "APPEND adds at the end of the list."
+      },
+      {
+        "id": "B",
+        "text": "[29, 54, 20, 50]",
+        "rationale": "INSERT shifts the later elements; it does not replace one."
+      },
+      {
+        "id": "C",
+        "text": "[29, 54, 8, 20, 50]",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "[29, 7, 54, 20, 50]",
+        "rationale": "Indexes start at 1, not 0."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "APPEND gives [29, 7, 8, 20, 50]. INSERT at index 3 shifts later elements right. REMOVE deletes the element at index 2, leaving [29, 54, 8, 20, 50].",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "list_operations",
+      "family:cp_list"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "items ← [29, 7, 8, 20]\nAPPEND(items, 50)\nINSERT(items, 3, 54)\nREMOVE(items, 2)\nDISPLAY(items)"
+    },
+    "answer_verification": "[29, 54, 8, 20, 50]"
+  },
+  {
+    "question_id": "apcsp-csp-csp-procedures-medium-q02",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_procedures",
+    "lesson_id": "apcsp-csp-csp-procedures-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "procedures",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "46",
+        "rationale": "A procedure stops at the first RETURN it reaches."
+      },
+      {
+        "id": "B",
+        "text": "35",
+        "rationale": "16 is not greater than 20, so that call skips the IF block."
+      },
+      {
+        "id": "C",
+        "text": "42",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "49",
+        "rationale": "25 is greater than 20, so that call returns inside the IF block."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "settle(25) returns 25 − 3 = 22. settle(16) skips the IF and returns 16 + 4 = 20. Sum: 42.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "return",
+      "family:cp_proc"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "PROCEDURE settle(n)\n{\n   IF (n > 20)\n   {\n      RETURN(n − 3)\n   }\n   RETURN(n + 4)\n}\nDISPLAY(settle(25) + settle(16))"
+    },
+    "answer_verification": "42"
+  },
+  {
+    "question_id": "apcsp-csp-csp-procedures-medium-q03",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_procedures",
+    "lesson_id": "apcsp-csp-csp-procedures-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "procedures",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "The test is n > limit, not n < limit."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "Follow the program one line at a time: this is off by two."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Follow the program one line at a time: this is off by one."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The elements greater than 12 are 18, 15, 22, 24: 4 of them.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "procedures",
+      "lists",
+      "family:cp_each"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "PROCEDURE above(list, limit)\n{\n   count ← 0\n   FOR EACH n IN list\n   {\n      IF (n > limit)\n      {\n         count ← count + 1\n      }\n   }\n   RETURN(count)\n}\nDISPLAY(above([11, 18, 15, 12, 22, 24], 12))"
+    },
+    "answer_verification": "4"
+  },
+  {
+    "question_id": "apcsp-csp-csp-procedures-medium-q04",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_procedures",
+    "lesson_id": "apcsp-csp-csp-procedures-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lists",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[28, 41, 35, 48]",
+        "rationale": "INSERT shifts the later elements; it does not replace one."
+      },
+      {
+        "id": "B",
+        "text": "[28, 2, 41, 35, 48]",
+        "rationale": "Indexes start at 1, not 0."
+      },
+      {
+        "id": "C",
+        "text": "[48, 41, 2, 24, 35]",
+        "rationale": "APPEND adds at the end of the list."
+      },
+      {
+        "id": "D",
+        "text": "[28, 41, 24, 35, 48]",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "APPEND gives [28, 2, 24, 35, 48]. INSERT at index 3 shifts later elements right. REMOVE deletes the element at index 2, leaving [28, 41, 24, 35, 48].",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "list_operations",
+      "family:cp_list"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "items ← [28, 2, 24, 35]\nAPPEND(items, 48)\nINSERT(items, 3, 41)\nREMOVE(items, 2)\nDISPLAY(items)"
+    },
+    "answer_verification": "[28, 41, 24, 35, 48]"
+  },
+  {
+    "question_id": "apcsp-csp-csp-procedures-medium-q05",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_procedures",
+    "lesson_id": "apcsp-csp-csp-procedures-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "procedures",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "22",
+        "rationale": "Follow the program one line at a time: this is off by one."
+      },
+      {
+        "id": "B",
+        "text": "16",
+        "rationale": "9 is not greater than 12, so that call skips the IF block."
+      },
+      {
+        "id": "C",
+        "text": "21",
+        "rationale": "Follow the program one line at a time: this is off by two."
+      },
+      {
+        "id": "D",
+        "text": "23",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "settle(15) returns 15 − 4 = 11. settle(9) skips the IF and returns 9 + 3 = 12. Sum: 23.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "return",
+      "family:cp_proc"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "PROCEDURE settle(n)\n{\n   IF (n > 12)\n   {\n      RETURN(n − 4)\n   }\n   RETURN(n + 3)\n}\nDISPLAY(settle(15) + settle(9))"
+    },
+    "answer_verification": "23"
+  },
+  {
+    "question_id": "apcsp-csp-csp-procedures-medium-q06",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_procedures",
+    "lesson_id": "apcsp-csp-csp-procedures-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "procedures",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "Follow the program one line at a time: this is off by one."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "14 itself is not greater than 14."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "Only elements that pass the test are counted."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The elements greater than 14 are 20, 21: 2 of them.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "procedures",
+      "lists",
+      "family:cp_each"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "PROCEDURE above(list, limit)\n{\n   count ← 0\n   FOR EACH n IN list\n   {\n      IF (n > limit)\n      {\n         count ← count + 1\n      }\n   }\n   RETURN(count)\n}\nDISPLAY(above([20, 13, 21, 7, 14], 14))"
+    },
+    "answer_verification": "2"
+  },
+  {
+    "question_id": "apcsp-csp-csp-procedures-medium-q07",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_procedures",
+    "lesson_id": "apcsp-csp-csp-procedures-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lists",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[43, 30, 16, 55]",
+        "rationale": "INSERT shifts the later elements; it does not replace one."
+      },
+      {
+        "id": "B",
+        "text": "[43, 55, 17, 16, 18]",
+        "rationale": "APPEND adds at the end of the list."
+      },
+      {
+        "id": "C",
+        "text": "[17, 43, 30, 16, 55]",
+        "rationale": "Indexes start at 1, not 0."
+      },
+      {
+        "id": "D",
+        "text": "[43, 17, 30, 18, 55]",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "APPEND gives [17, 30, 16, 18, 55]. INSERT at index 1 shifts later elements right. REMOVE deletes the element at index 4, leaving [43, 17, 30, 18, 55].",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "list_operations",
+      "family:cp_list"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "items ← [17, 30, 16, 18]\nAPPEND(items, 55)\nINSERT(items, 1, 43)\nREMOVE(items, 4)\nDISPLAY(items)"
+    },
+    "answer_verification": "[43, 17, 30, 18, 55]"
+  },
+  {
+    "question_id": "apcsp-csp-csp-procedures-medium-q08",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_procedures",
+    "lesson_id": "apcsp-csp-csp-procedures-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "procedures",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "20",
+        "rationale": "12 is not greater than 15, so that call skips the IF block."
+      },
+      {
+        "id": "B",
+        "text": "29",
+        "rationale": "Follow the program one line at a time: this is off by one."
+      },
+      {
+        "id": "C",
+        "text": "28",
+        "rationale": "Follow the program one line at a time: this is off by two."
+      },
+      {
+        "id": "D",
+        "text": "30",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "settle(18) returns 18 − 5 = 13. settle(12) skips the IF and returns 12 + 5 = 17. Sum: 30.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "return",
+      "family:cp_proc"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "PROCEDURE settle(n)\n{\n   IF (n > 15)\n   {\n      RETURN(n − 5)\n   }\n   RETURN(n + 5)\n}\nDISPLAY(settle(18) + settle(12))"
+    },
+    "answer_verification": "30"
+  },
+  {
+    "question_id": "apcsp-csp-csp-procedures-medium-q09",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_procedures",
+    "lesson_id": "apcsp-csp-csp-procedures-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "procedures",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "The test is n > limit, not n < limit."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "Only elements that pass the test are counted."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "18 itself is not greater than 18."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The elements greater than 18 are 27, 24, 21: 3 of them.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "procedures",
+      "lists",
+      "family:cp_each"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "PROCEDURE above(list, limit)\n{\n   count ← 0\n   FOR EACH n IN list\n   {\n      IF (n > limit)\n      {\n         count ← count + 1\n      }\n   }\n   RETURN(count)\n}\nDISPLAY(above([27, 11, 24, 21, 10, 18], 18))"
+    },
+    "answer_verification": "3"
+  },
+  {
+    "question_id": "apcsp-csp-csp-procedures-medium-q10",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_procedures",
+    "lesson_id": "apcsp-csp-csp-procedures-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lists",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[55, 36, 5, 27]",
+        "rationale": "INSERT shifts the later elements; it does not replace one."
+      },
+      {
+        "id": "B",
+        "text": "[55, 42, 14, 36, 27]",
+        "rationale": "APPEND adds at the end of the list."
+      },
+      {
+        "id": "C",
+        "text": "[55, 14, 36, 5, 42]",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "[14, 55, 36, 5, 27]",
+        "rationale": "Indexes start at 1, not 0."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "APPEND gives [14, 36, 5, 27, 42]. INSERT at index 1 shifts later elements right. REMOVE deletes the element at index 5, leaving [55, 14, 36, 5, 42].",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "list_operations",
+      "family:cp_list"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "items ← [14, 36, 5, 27]\nAPPEND(items, 42)\nINSERT(items, 1, 55)\nREMOVE(items, 5)\nDISPLAY(items)"
+    },
+    "answer_verification": "[55, 14, 36, 5, 42]"
+  },
+  {
+    "question_id": "apcsp-csp-csp-procedures-medium-q11",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_procedures",
+    "lesson_id": "apcsp-csp-csp-procedures-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "procedures",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "44",
+        "rationale": "Each call changes its argument before returning."
+      },
+      {
+        "id": "B",
+        "text": "34",
+        "rationale": "16 is not greater than 20, so that call skips the IF block."
+      },
+      {
+        "id": "C",
+        "text": "50",
+        "rationale": "28 is greater than 20, so that call returns inside the IF block."
+      },
+      {
+        "id": "D",
+        "text": "42",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "settle(28) returns 28 − 5 = 23. settle(16) skips the IF and returns 16 + 3 = 19. Sum: 42.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "return",
+      "family:cp_proc"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "PROCEDURE settle(n)\n{\n   IF (n > 20)\n   {\n      RETURN(n − 5)\n   }\n   RETURN(n + 3)\n}\nDISPLAY(settle(28) + settle(16))"
+    },
+    "answer_verification": "42"
+  },
+  {
+    "question_id": "apcsp-csp-csp-procedures-medium-q12",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_procedures",
+    "lesson_id": "apcsp-csp-csp-procedures-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "procedures",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "70",
+        "rationale": "The procedure counts the elements; it does not add them."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "3 itself is not greater than 3."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "The test is n > limit, not n < limit."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The elements greater than 3 are 19, 15, 16, 11, 9: 5 of them.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "procedures",
+      "lists",
+      "family:cp_each"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "PROCEDURE above(list, limit)\n{\n   count ← 0\n   FOR EACH n IN list\n   {\n      IF (n > limit)\n      {\n         count ← count + 1\n      }\n   }\n   RETURN(count)\n}\nDISPLAY(above([19, 15, 16, 11, 9, 3], 3))"
+    },
+    "answer_verification": "5"
+  }
+]

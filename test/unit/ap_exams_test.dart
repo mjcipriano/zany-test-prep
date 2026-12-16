@@ -235,20 +235,54 @@ void main() {
     }
   });
 
+  test(
+    'the AP CSP practice test has a reading set and ends with two-answer questions',
+    () {
+      final bundle = realBundle('apcsp');
+      for (final seed in [1, 2, 3]) {
+        final module = TestAssembler(
+          bundle.questions,
+          bundle.exam.timedTest,
+          Random(seed),
+        ).buildModule(0);
+        expect(module, hasLength(70));
+        final set = module.sublist(0, 5);
+        expect(set.map((q) => q.passageSetId).toSet(), hasLength(1));
+        expect(set.first.passageSetId, isNotNull);
+        final singles = module.sublist(5, 62);
+        expect(singles.every((q) => q.passageSetId == null), isTrue);
+        expect(singles.any((q) => q.tags.contains('select-two')), isFalse);
+        expect(singles.where((q) => q.stimulus?.isCode ?? false), isNotEmpty);
+        final pairs = module.sublist(62);
+        expect(pairs.every((q) => q.tags.contains('select-two')), isTrue);
+        for (final q in pairs) {
+          expect(q.choices.map((c) => c.text), everyElement(contains(' and ')));
+        }
+      }
+    },
+  );
+
   test('AP Computer Science Principles shows programs as code', () {
     final bundle = realBundle('apcsp');
     final programs = [
       for (final q in bundle.questions)
         if (q.stimulus?.isCode ?? false) q,
     ];
-    expect(programs.length, greaterThan(50));
+    expect(programs.length, greaterThan(240));
     expect(
       programs.where((q) => q.stimulus!.text!.contains('←')).length,
       greaterThan(40),
     );
     for (final q in programs) {
       // the exam's pseudocode, not a real language
-      expect(q.stimulus!.text, anyOf(contains('DISPLAY'), contains('RETURN')));
+      expect(
+        q.stimulus!.text,
+        anyOf(
+          contains('DISPLAY'),
+          contains('RETURN'),
+          contains('MOVE_FORWARD'),
+        ),
+      );
       expect(q.stimulus!.text, isNot(contains('==')));
     }
   });

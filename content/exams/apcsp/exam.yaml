@@ -22,10 +22,11 @@ question_types:
 - multi_step_math
 - passage_reading
 timed_test:
-  intro: 'This mirrors the end-of-course exam: 70 questions in 120 minutes, four choices each. Questions
-    ask you to define concepts, recognize them in situations and read programs written in the exam''s
-    pseudocode. The real exam also has eight questions with two correct answers, a set on a reading passage,
-    and programs that move a robot on a grid. The Create performance task is not included.
+  intro: 'This mirrors the end-of-course exam: 70 questions in 120 minutes, four choices each. As on the
+    exam, one set of five questions follows a passage about a computing innovation, 57 single questions
+    cover the five big ideas (programs in the exam''s pseudocode and robot programs among them), and the
+    last eight ask for two correct answers. On the exam you tick two options; here the four statements
+    are numbered and you choose the pair. The Create performance task is not included.
 
     '
   modules:
@@ -33,11 +34,18 @@ timed_test:
     domain: computer_science
     count: 70
     minutes: 120
+    sets:
+    - tag: reading
+      count: 1
+      size: 5
+    quotas:
+    - tag: select-two
+      count: 8
 validation:
-  min_lessons: 30
-  min_questions: 360
+  min_lessons: 42
+  min_questions: 498
   min_per_domain:
-    computer_science: 360
+    computer_science: 498
 scoring:
   type: ap_5
   composite_label: Estimated AP score

@@ -78,13 +78,13 @@ def measure(exam):
         by_skill[q["skill"]][q["difficulty"]].append(q)
     tier_rows, repeat_rows = [], []
     for skill, tiers in by_skill.items():
-        temps = {d: collections.Counter(template(q["prompt"]) for q in v) for d, v in tiers.items()}
+        temps = {d: collections.Counter(form(q) for q in v) for d, v in tiers.items()}
         own = {}
         for d, cnt in temps.items():
             others = set().union(*(set(c) for e, c in temps.items() if e != d)) if len(temps) > 1 else set()
             own[d] = sum(v for t, v in cnt.items() if t not in others) / max(1, sum(cnt.values()))
         allq = [q for v in tiers.values() for q in v]
-        tcount = collections.Counter(template(q["prompt"]) for q in allq)
+        tcount = collections.Counter(form(q) for q in allq)
         answers = len({right_of(q) for q in allq})
         tier_rows.append((skill, own))
         repeat_rows.append((skill, len(allq), len(tcount), tcount.most_common(1)[0][1], answers))
@@ -95,6 +95,24 @@ def measure(exam):
         "abs_right": round(abs_right / n, 3), "abs_wrong": round(abs_wrong / max(1, n_wrong), 3),
         "tiers": tier_rows, "repeats": repeat_rows,
     }
+
+
+_CODE_WORDS = ("IF", "ELSE", "REPEAT UNTIL", "TIMES", "FOR EACH", "PROCEDURE", "MOD", " AND ", " OR ", "NOT ",
+               "APPEND", "INSERT", "REMOVE", "LENGTH", "CAN_MOVE", "ROTATE", "[")
+
+
+def form(q):
+    """The form of a question: its prompt with the particulars removed. Program
+    questions nearly all share one prompt ("What is displayed when the program
+    runs?"), so for them the form is the shape of the program as well: which
+    constructs it uses and how deeply they nest."""
+    t = template(q["prompt"])
+    stim = q.get("stimulus") or {}
+    if stim.get("type") == "code":
+        body = stim.get("text", "")
+        depth = max((len(line) - len(line.lstrip(" "))) // 3 for line in body.split("\n"))
+        t += " |code:" + ",".join(w.strip() for w in _CODE_WORDS if w in body) + f"|depth{depth}"
+    return t
 
 
 CATCH_ALL = re.compile(r"^(none|all) of the|^in none of|cannot be determined|not enough information|^no change$|"

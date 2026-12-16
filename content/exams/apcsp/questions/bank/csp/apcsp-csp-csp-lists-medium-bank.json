@@ -10,45 +10,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "lists",
-    "prompt": "What is displayed when the program runs?",
+    "subskill": "applications",
+    "prompt": "Which of the following best illustrates “parameter”?",
     "choices": [
       {
         "id": "A",
-        "text": "[49, 39, 3, 53]",
-        "rationale": "INSERT shifts the later elements; it does not replace one."
-      },
-      {
-        "id": "B",
-        "text": "[49, 53, 39, 7, 3]",
-        "rationale": "APPEND adds at the end of the list."
-      },
-      {
-        "id": "C",
-        "text": "[49, 10, 7, 3, 53]",
+        "text": "In PROCEDURE area(width, height), the names width and height stand for whatever values are supplied later.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "A program checks the names on a roster one by one, from first to last.",
+        "rationale": "That situation shows a different concept."
+      },
+      {
+        "id": "C",
+        "text": "A program uses the number 1 to reach the first name on a roster.",
+        "rationale": "That situation shows a different concept."
+      },
+      {
         "id": "D",
-        "text": "[10, 49, 39, 3, 53]",
-        "rationale": "Indexes start at 1, not 0."
+        "text": "After an operation, [3, 8, 5] becomes [3, 8, 5, 9].",
+        "rationale": "That situation shows a different concept."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "APPEND gives [10, 39, 7, 3, 53]. INSERT at index 1 shifts later elements right. REMOVE deletes the element at index 3, leaving [49, 10, 7, 3, 53].",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Parameter: a name in a procedure's definition that receives a value when the procedure is called.",
+    "estimated_time_seconds": 80,
     "tags": [
+      "cs_lists",
       "computer_science",
-      "code",
-      "list_operations",
-      "family:cp_list"
+      "example",
+      "family:cs_lists_example"
     ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "items ← [10, 39, 7, 3]\nAPPEND(items, 53)\nINSERT(items, 1, 49)\nREMOVE(items, 3)\nDISPLAY(items)"
-    },
-    "answer_verification": "[49, 10, 7, 3, 53]"
+    "answer_verification": "In PROCEDURE area(width, height), the names width and height stand for whatever values are supplied later."
   },
   {
     "question_id": "apcsp-csp-csp-lists-medium-b0002",
@@ -66,27 +61,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "38",
+        "text": "31",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "44",
-        "rationale": "21 is greater than 20, so that call returns inside the IF block."
+        "text": "36",
+        "rationale": "22 is greater than 15, so that call returns inside the IF block."
       },
       {
         "id": "C",
         "text": "32",
-        "rationale": "17 is not greater than 20, so that call skips the IF block."
+        "rationale": "Each call changes its argument before returning."
       },
       {
         "id": "D",
-        "text": "37",
-        "rationale": "Follow the program one line at a time: this is off by one."
+        "text": "26",
+        "rationale": "10 is not greater than 15, so that call skips the IF block."
       }
     ],
     "correct_choice": "A",
-    "explanation": "settle(21) returns 21 − 3 = 18. settle(17) skips the IF and returns 17 + 3 = 20. Sum: 38.",
+    "explanation": "settle(22) returns 22 − 3 = 19. settle(10) skips the IF and returns 10 + 2 = 12. Sum: 31.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -97,12 +92,58 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE settle(n)\n{\n   IF (n > 20)\n   {\n      RETURN(n − 3)\n   }\n   RETURN(n + 3)\n}\nDISPLAY(settle(21) + settle(17))"
+      "text": "PROCEDURE settle(n)\n{\n   IF (n > 15)\n   {\n      RETURN(n − 3)\n   }\n   RETURN(n + 2)\n}\nDISPLAY(settle(22) + settle(10))"
     },
-    "answer_verification": "38"
+    "answer_verification": "31"
   },
   {
     "question_id": "apcsp-csp-csp-lists-medium-b0003",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "applications",
+    "prompt": "A programmer calls sort(names) without ever reading the sorting code. Which statement describes the idea this situation illustrates?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "A name in a procedure's definition that receives a value when the procedure is called",
+        "rationale": "That defines a different concept."
+      },
+      {
+        "id": "B",
+        "text": "The removal of unused procedures",
+        "rationale": "That changes a key part of the definition."
+      },
+      {
+        "id": "C",
+        "text": "The use of a procedure by its name and purpose, without needing to know how it works inside",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The rewriting of a procedure's instructions in full at every place in a program where they are needed",
+        "rationale": "That changes a key part of the definition."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The situation shows procedural abstraction: the use of a procedure by its name and purpose, without needing to know how it works inside.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_lists",
+      "computer_science",
+      "principle",
+      "family:cs_lists_principle"
+    ],
+    "answer_verification": "The use of a procedure by its name and purpose, without needing to know how it works inside"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-medium-b0004",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
     "domain": "computer_science",
@@ -117,27 +158,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "[46, 57, 14, 26, 31]",
-        "rationale": "APPEND adds at the end of the list."
+        "text": "[57, 5, 13, 55]",
+        "rationale": "INSERT shifts the later elements; it does not replace one."
       },
       {
         "id": "B",
-        "text": "[19, 57, 26, 31, 46]",
-        "rationale": "Correct."
+        "text": "[57, 37, 27, 5, 13]",
+        "rationale": "APPEND adds at the end of the list."
       },
       {
         "id": "C",
-        "text": "[19, 14, 57, 31, 46]",
-        "rationale": "Indexes start at 1, not 0."
+        "text": "[57, 27, 5, 13, 55]",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "[19, 57, 31, 46]",
-        "rationale": "INSERT shifts the later elements; it does not replace one."
+        "text": "[37, 57, 5, 13, 55]",
+        "rationale": "Indexes start at 1, not 0."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "APPEND gives [19, 14, 26, 31, 46]. INSERT at index 3 shifts later elements right. REMOVE deletes the element at index 2, leaving [19, 57, 26, 31, 46].",
+    "correct_choice": "C",
+    "explanation": "APPEND gives [37, 27, 5, 13, 55]. INSERT at index 1 shifts later elements right. REMOVE deletes the element at index 2, leaving [57, 27, 5, 13, 55].",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -148,55 +189,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "items ← [19, 14, 26, 31]\nAPPEND(items, 46)\nINSERT(items, 3, 57)\nREMOVE(items, 2)\nDISPLAY(items)"
+      "text": "items ← [37, 27, 5, 13]\nAPPEND(items, 55)\nINSERT(items, 1, 57)\nREMOVE(items, 2)\nDISPLAY(items)"
     },
-    "answer_verification": "[19, 57, 26, 31, 46]"
-  },
-  {
-    "question_id": "apcsp-csp-csp-lists-medium-b0004",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_lists",
-    "lesson_id": "apcsp-csp-csp-lists-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "In [3, 8, 5], the number 8 is one of three stored values. Which statement describes the idea this situation illustrates?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The name under which a collection is stored",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "B",
-        "text": "An individual value in an ordered collection",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "The adding of a value at a chosen position in an ordered collection, shifting later values to the right",
-        "rationale": "That defines a different concept."
-      },
-      {
-        "id": "D",
-        "text": "The number that gives a value's position in an ordered collection",
-        "rationale": "That changes a key part of the definition."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The situation shows element: an individual value in an ordered collection.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_lists",
-      "computer_science",
-      "principle",
-      "family:cs_lists_principle"
-    ],
-    "answer_verification": "An individual value in an ordered collection"
+    "answer_verification": "[57, 27, 5, 13, 55]"
   },
   {
     "question_id": "apcsp-csp-csp-lists-medium-b0005",
@@ -209,45 +204,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "procedures",
-    "prompt": "What is displayed when the program runs?",
+    "subskill": "applications",
+    "prompt": "A program changes the second value of a roster without touching the others. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "26",
-        "rationale": "Follow the program one line at a time: this is off by one."
-      },
-      {
-        "id": "B",
-        "text": "29",
-        "rationale": "A procedure stops at the first RETURN it reaches."
-      },
-      {
-        "id": "C",
-        "text": "25",
+        "text": "Element",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Library",
+        "rationale": "The situation does not show that."
+      },
+      {
+        "id": "C",
+        "text": "Traversal",
+        "rationale": "The situation does not show that."
+      },
+      {
         "id": "D",
-        "text": "32",
-        "rationale": "15 is greater than 10, so that call returns inside the IF block."
+        "text": "Parameter",
+        "rationale": "The situation does not show that."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "settle(15) returns 15 − 3 = 12. settle(9) skips the IF and returns 9 + 4 = 13. Sum: 25.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "The situation shows element: an individual value in an ordered collection.",
+    "estimated_time_seconds": 80,
     "tags": [
+      "cs_lists",
       "computer_science",
-      "code",
-      "return",
-      "family:cp_proc"
+      "application",
+      "family:cs_lists_apply"
     ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "PROCEDURE settle(n)\n{\n   IF (n > 10)\n   {\n      RETURN(n − 3)\n   }\n   RETURN(n + 4)\n}\nDISPLAY(settle(15) + settle(9))"
-    },
-    "answer_verification": "25"
+    "answer_verification": "Element"
   },
   {
     "question_id": "apcsp-csp-csp-lists-medium-b0006",
@@ -261,39 +251,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "A procedure's body is rewritten to run faster, and the programs that call it need no changes. Which of the following does this best illustrate?",
+    "prompt": "In PROCEDURE area(width, height), the names width and height stand for whatever values are supplied later. Which statement describes the idea this situation illustrates?",
     "choices": [
       {
         "id": "A",
-        "text": "List",
-        "rationale": "The situation does not show that."
+        "text": "The result a procedure sends back to the code that called it",
+        "rationale": "That defines a different concept."
       },
       {
         "id": "B",
-        "text": "Procedural abstraction",
-        "rationale": "Correct."
+        "text": "A value that the calling code supplies to a procedure at the moment the procedure is called",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "C",
-        "text": "Insert",
-        "rationale": "The situation does not show that."
+        "text": "The result that a procedure sends back",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "D",
-        "text": "Element",
-        "rationale": "The situation does not show that."
+        "text": "A name in a procedure's definition that receives a value when the procedure is called",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The situation shows procedural abstraction: the use of a procedure by its name and purpose, without needing to know how it works inside.",
+    "correct_choice": "D",
+    "explanation": "The situation shows parameter: a name in a procedure's definition that receives a value when the procedure is called.",
     "estimated_time_seconds": 80,
     "tags": [
       "cs_lists",
       "computer_science",
-      "application",
-      "family:cs_lists_apply"
+      "principle",
+      "family:cs_lists_principle"
     ],
-    "answer_verification": "Procedural abstraction"
+    "answer_verification": "A name in a procedure's definition that receives a value when the procedure is called"
   },
   {
     "question_id": "apcsp-csp-csp-lists-medium-b0007",
@@ -311,27 +301,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "[32, 52, 36, 41]",
+        "text": "[39, 46, 29, 59]",
         "rationale": "INSERT shifts the later elements; it does not replace one."
       },
       {
         "id": "B",
-        "text": "[41, 52, 32, 36, 9]",
-        "rationale": "APPEND adds at the end of the list."
+        "text": "[39, 46, 13, 22, 59]",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "[32, 19, 52, 36, 41]",
+        "text": "[39, 13, 46, 29, 59]",
         "rationale": "Indexes start at 1, not 0."
       },
       {
         "id": "D",
-        "text": "[32, 52, 19, 9, 41]",
-        "rationale": "Correct."
+        "text": "[59, 46, 39, 29, 22]",
+        "rationale": "APPEND adds at the end of the list."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "APPEND gives [32, 19, 36, 9, 41]. INSERT at index 2 shifts later elements right. REMOVE deletes the element at index 4, leaving [32, 52, 19, 9, 41].",
+    "correct_choice": "B",
+    "explanation": "APPEND gives [39, 13, 29, 22, 59]. INSERT at index 2 shifts later elements right. REMOVE deletes the element at index 4, leaving [39, 46, 13, 22, 59].",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -342,9 +332,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "items ← [32, 19, 36, 9]\nAPPEND(items, 41)\nINSERT(items, 2, 52)\nREMOVE(items, 4)\nDISPLAY(items)"
+      "text": "items ← [39, 13, 29, 22]\nAPPEND(items, 59)\nINSERT(items, 2, 46)\nREMOVE(items, 4)\nDISPLAY(items)"
     },
-    "answer_verification": "[32, 52, 19, 9, 41]"
+    "answer_verification": "[39, 46, 13, 22, 59]"
   },
   {
     "question_id": "apcsp-csp-csp-lists-medium-b0008",
@@ -357,40 +347,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "Which of the following best illustrates “traversal”?",
+    "subskill": "two_answers",
+    "prompt": "Each line pairs a term with a situation. In which two does the situation illustrate the term?\nI. Procedure: A block of code named average takes scores and gives back their mean.\nII. Element: A programmer writes drawSquare once and uses it in ten places.\nIII. Insert: A new name is placed third on a roster, and every later name moves down one place.\nIV. Procedural abstraction: A program uses the number 1 to reach the first name on a roster.",
     "choices": [
       {
         "id": "A",
-        "text": "A programmer imports ready-made math functions instead of writing them.",
-        "rationale": "That situation shows a different concept."
-      },
-      {
-        "id": "B",
-        "text": "A program uses the number 1 to reach the first name on a roster.",
-        "rationale": "That situation shows a different concept."
-      },
-      {
-        "id": "C",
-        "text": "A FOR EACH loop adds every score to a running total.",
+        "text": "I and III",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "I and IV",
+        "rationale": "At least one of those two pairings is wrong."
+      },
+      {
+        "id": "C",
+        "text": "I and II",
+        "rationale": "At least one of those two pairings is wrong."
+      },
+      {
         "id": "D",
-        "text": "A new name is placed third on a roster, and every later name moves down one place.",
-        "rationale": "That situation shows a different concept."
+        "text": "II and IV",
+        "rationale": "At least one of those two pairings is wrong."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Traversal: the process of visiting each value of an ordered collection in turn.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "I and III are correct. II: that situation shows procedure. IV: that situation shows index.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "cs_lists",
       "computer_science",
-      "example",
-      "family:cs_lists_example"
+      "select-two",
+      "family:cs_lists_two"
     ],
-    "answer_verification": "A FOR EACH loop adds every score to a running total."
+    "answer_verification": "I and III"
   },
   {
     "question_id": "apcsp-csp-csp-lists-medium-b0009",
@@ -403,45 +392,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "lists",
-    "prompt": "What is displayed when the program runs?",
+    "subskill": "two_answers",
+    "prompt": "Each line pairs a term with a situation. In which two does the situation illustrate the term?\nI. Traversal: A FOR EACH loop adds every score to a running total.\nII. Parameter: temps[3] refers to the third stored temperature.\nIII. Index: In the call area(4, 7), the numbers 4 and 7 are passed in.\nIV. Element: A program changes the second value of a roster without touching the others.",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "REMOVE takes one element out."
+        "text": "II and III",
+        "rationale": "At least one of those two pairings is wrong."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "INSERT adds an element; it does not replace one."
+        "text": "I and IV",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "7",
-        "rationale": "Follow the program one line at a time."
+        "text": "I and III",
+        "rationale": "At least one of those two pairings is wrong."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "Correct."
+        "text": "I and II",
+        "rationale": "At least one of those two pairings is wrong."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "APPEND gives [11, 39, 5, 15, 54]. INSERT at index 2 shifts later elements right. REMOVE deletes the element at index 3, leaving [11, 59, 5, 15, 54]. That list has 5 elements.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "I and IV are correct. II: that situation shows index. III: that situation shows argument.",
+    "estimated_time_seconds": 100,
     "tags": [
       "computer_science",
-      "code",
-      "list_operations",
-      "family:cp_list"
+      "select-two",
+      "family:cs_lists_two"
     ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "items ← [11, 39, 5, 15]\nAPPEND(items, 54)\nINSERT(items, 2, 59)\nREMOVE(items, 3)\nDISPLAY(LENGTH(items))"
-    },
-    "answer_verification": "5"
+    "answer_verification": "I and IV"
   },
   {
     "question_id": "apcsp-csp-csp-lists-medium-b0010",
@@ -454,45 +437,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "lists",
-    "prompt": "What is displayed when the program runs?",
+    "subskill": "applications",
+    "prompt": "A program checks the names on a roster one by one, from first to last. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "[34, 33, 48, 35, 3]",
-        "rationale": "Indexes start at 1, not 0."
+        "text": "Index",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "B",
-        "text": "[54, 48, 34, 33, 3]",
-        "rationale": "APPEND adds at the end of the list."
+        "text": "Procedure",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "C",
-        "text": "[34, 48, 35, 3]",
-        "rationale": "INSERT shifts the later elements; it does not replace one."
+        "text": "Insert",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "D",
-        "text": "[34, 48, 33, 35, 54]",
+        "text": "Traversal",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "APPEND gives [34, 33, 35, 3, 54]. INSERT at index 2 shifts later elements right. REMOVE deletes the element at index 5, leaving [34, 48, 33, 35, 54].",
-    "estimated_time_seconds": 90,
+    "explanation": "The situation shows traversal: the process of visiting each value of an ordered collection in turn.",
+    "estimated_time_seconds": 80,
     "tags": [
+      "cs_lists",
       "computer_science",
-      "code",
-      "list_operations",
-      "family:cp_list"
+      "application",
+      "family:cs_lists_apply"
     ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "items ← [34, 33, 35, 3]\nAPPEND(items, 54)\nINSERT(items, 2, 48)\nREMOVE(items, 5)\nDISPLAY(items)"
-    },
-    "answer_verification": "[34, 48, 33, 35, 54]"
+    "answer_verification": "Traversal"
   },
   {
     "question_id": "apcsp-csp-csp-lists-medium-b0011",
@@ -510,27 +488,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "26",
-        "rationale": "A procedure stops at the first RETURN it reaches."
+        "text": "37",
+        "rationale": "19 is greater than 15, so that call returns inside the IF block."
       },
       {
         "id": "B",
-        "text": "21",
-        "rationale": "Follow the program one line at a time: this is off by one."
+        "text": "23",
+        "rationale": "12 is not greater than 15, so that call skips the IF block."
       },
       {
         "id": "C",
-        "text": "29",
-        "rationale": "11 is greater than 10, so that call returns inside the IF block."
+        "text": "31",
+        "rationale": "Each call changes its argument before returning."
       },
       {
         "id": "D",
-        "text": "20",
+        "text": "30",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "settle(11) returns 11 − 3 = 8. settle(6) skips the IF and returns 6 + 6 = 12. Sum: 20.",
+    "explanation": "settle(19) returns 19 − 4 = 15. settle(12) skips the IF and returns 12 + 3 = 15. Sum: 30.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -541,9 +519,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE settle(n)\n{\n   IF (n > 10)\n   {\n      RETURN(n − 3)\n   }\n   RETURN(n + 6)\n}\nDISPLAY(settle(11) + settle(6))"
+      "text": "PROCEDURE settle(n)\n{\n   IF (n > 15)\n   {\n      RETURN(n − 4)\n   }\n   RETURN(n + 3)\n}\nDISPLAY(settle(19) + settle(12))"
     },
-    "answer_verification": "20"
+    "answer_verification": "30"
   },
   {
     "question_id": "apcsp-csp-csp-lists-medium-b0012",
@@ -556,39 +534,44 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "After an operation, [3, 8, 5] becomes [3, 8, 5, 9]. Which statement describes the idea this situation illustrates?",
+    "subskill": "lists",
+    "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "The adding of a value at the beginning of an ordered collection",
-        "rationale": "That changes a key part of the definition."
+        "text": "[57, 48, 19, 30, 39]",
+        "rationale": "APPEND adds at the end of the list."
       },
       {
         "id": "B",
-        "text": "The joining of two collections into one",
-        "rationale": "That changes a key part of the definition."
+        "text": "[5, 19, 48, 39, 57]",
+        "rationale": "Indexes start at 1, not 0."
       },
       {
         "id": "C",
-        "text": "An individual value in an ordered collection",
-        "rationale": "That defines a different concept."
+        "text": "[5, 48, 30, 39, 57]",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The adding of a value to the end of an ordered collection",
-        "rationale": "Correct."
+        "text": "[5, 48, 39, 57]",
+        "rationale": "INSERT shifts the later elements; it does not replace one."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The situation shows append: the adding of a value to the end of an ordered collection.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "APPEND gives [5, 19, 30, 39, 57]. INSERT at index 3 shifts later elements right. REMOVE deletes the element at index 2, leaving [5, 48, 30, 39, 57].",
+    "estimated_time_seconds": 90,
     "tags": [
-      "cs_lists",
       "computer_science",
-      "principle",
-      "family:cs_lists_principle"
+      "code",
+      "list_operations",
+      "family:cp_list"
     ],
-    "answer_verification": "The adding of a value to the end of an ordered collection"
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "items ← [5, 19, 30, 39]\nAPPEND(items, 57)\nINSERT(items, 3, 48)\nREMOVE(items, 2)\nDISPLAY(items)"
+    },
+    "answer_verification": "[5, 48, 30, 39, 57]"
   }
 ]

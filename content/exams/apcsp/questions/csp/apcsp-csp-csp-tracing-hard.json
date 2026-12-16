@@ -1,0 +1,614 @@
+[
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-q01",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "modulus",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "-2",
+        "rationale": "MOD gives the remainder, not the quotient; keep r and q the right way round."
+      },
+      {
+        "id": "C",
+        "text": "1",
+        "rationale": "Follow the program one line at a time: this is off by one."
+      },
+      {
+        "id": "D",
+        "text": "28",
+        "rationale": "The last line displays a value computed from q and r, not n."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "28 MOD 5 is the remainder, 3. Then q = (28 − 3) / 5 = 5. 5 − 3 = 2.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "mod",
+      "family:cp_assign"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "n ← 28\nr ← n MOD 5\nq ← (n − r) / 5\nDISPLAY(q − r)"
+    },
+    "answer_verification": "2"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-q02",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conditionals",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "35",
+        "rationale": "Follow the program one line at a time: this is off by one."
+      },
+      {
+        "id": "B",
+        "text": "34",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "56",
+        "rationale": "An OR condition is true when either part is true."
+      },
+      {
+        "id": "D",
+        "text": "90",
+        "rationale": "Only one of the IF and ELSE blocks runs."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "First, 28 MOD 3 is not 0, so x stays 28; then the OR condition is true, so x becomes 34.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "logic",
+      "family:cp_cond"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "x ← 28\nIF (x MOD 3 = 0)\n{\n   x ← x / 3\n}\nIF ((x > 10) OR (x MOD 2 = 1))\n{\n   x ← x + 6\n}\nELSE\n{\n   x ← x * 2\n}\nDISPLAY(x)"
+    },
+    "answer_verification": "34"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-q03",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "loops",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "Count every pass, including the last."
+      },
+      {
+        "id": "C",
+        "text": "1",
+        "rationale": "That is the final value of n, not of count."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "Follow the program one line at a time: this is off by two."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "n takes the values 16, 8, 4, 2, 1. That is 4 halvings, so count is 4.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "repeat_until",
+      "family:cp_loop"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "n ← 16\ncount ← 0\nREPEAT UNTIL (n ≤ 1)\n{\n   n ← n / 2\n   count ← count + 1\n}\nDISPLAY(count)"
+    },
+    "answer_verification": "4"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-q04",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "boolean_logic",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "true false",
+        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+      },
+      {
+        "id": "B",
+        "text": "false true",
+        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+      },
+      {
+        "id": "C",
+        "text": "true true",
+        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+      },
+      {
+        "id": "D",
+        "text": "false false",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "y ≥ z is true and y = x is false, so the OR is true and p is false. y > x is true; x MOD 2 = 0 is true; so q is false AND true, which is false.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "boolean",
+      "family:cp_bool"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "x ← 12\ny ← 17\nz ← 7\np ← NOT ((y ≥ z) OR (y = x))\nq ← (NOT (y > x)) AND ((x MOD 2 = 0) OR (y ≥ z))\nDISPLAY(p)\nDISPLAY(q)"
+    },
+    "answer_verification": "false false"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-q05",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "modulus",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8",
+        "rationale": "Follow the program one line at a time: this is off by two."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "That is r alone."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "9",
+        "rationale": "That is q alone."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "28 MOD 3 is the remainder, 1. Then q = (28 − 1) / 3 = 9. 9 + 1 = 10.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "mod",
+      "family:cp_assign"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "n ← 28\nr ← n MOD 3\nq ← (n − r) / 3\nDISPLAY(q + r)"
+    },
+    "answer_verification": "10"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-q06",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conditionals",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "19",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "18",
+        "rationale": "Follow the program one line at a time: this is off by one."
+      },
+      {
+        "id": "C",
+        "text": "17",
+        "rationale": "Follow the program one line at a time: this is off by two."
+      },
+      {
+        "id": "D",
+        "text": "13",
+        "rationale": "The second IF always changes x, in one branch or the other."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "First, 13 MOD 3 is not 0, so x stays 13; then the OR condition is true, so x becomes 19.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "logic",
+      "family:cp_cond"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "x ← 13\nIF (x MOD 3 = 0)\n{\n   x ← x / 3\n}\nIF ((x > 8) OR (x MOD 2 = 1))\n{\n   x ← x + 6\n}\nELSE\n{\n   x ← x * 2\n}\nDISPLAY(x)"
+    },
+    "answer_verification": "19"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-q07",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "loops",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "26",
+        "rationale": "Follow the program one line at a time: this is off by two."
+      },
+      {
+        "id": "B",
+        "text": "25",
+        "rationale": "Follow the program one line at a time: this is off by one."
+      },
+      {
+        "id": "C",
+        "text": "32",
+        "rationale": "Add the extra line's effect once per outer pass."
+      },
+      {
+        "id": "D",
+        "text": "24",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Each outer pass adds 4 + 2 to count, and there are 4 passes: 24.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "nested_loops",
+      "family:cp_loop"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "count ← 0\nREPEAT 4 TIMES\n{\n   REPEAT 4 TIMES\n   {\n      count ← count + 1\n   }\n   count ← count + 2\n}\nDISPLAY(count)"
+    },
+    "answer_verification": "24"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-q08",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "boolean_logic",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "true true",
+        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+      },
+      {
+        "id": "B",
+        "text": "false true",
+        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+      },
+      {
+        "id": "C",
+        "text": "false false",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "true false",
+        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "y ≤ x is true and x = z is false, so the OR is true and p is false. z < x is true; x MOD 2 = 0 is false; so q is false AND true, which is false.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "boolean",
+      "family:cp_bool"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "x ← 13\ny ← 3\nz ← 3\np ← NOT ((y ≤ x) OR (x = z))\nq ← (NOT (z < x)) AND ((x MOD 2 = 0) OR (y ≤ x))\nDISPLAY(p)\nDISPLAY(q)"
+    },
+    "answer_verification": "false false"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-q09",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "modulus",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "9",
+        "rationale": "MOD gives the remainder, not the quotient; keep r and q the right way round."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "That is q alone."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "That is r alone."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "23 MOD 4 is the remainder, 3. Then q = (23 − 3) / 4 = 5. 5 + 3 = 8.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "mod",
+      "family:cp_assign"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "n ← 23\nr ← n MOD 4\nq ← (n − r) / 4\nDISPLAY(q + r)"
+    },
+    "answer_verification": "8"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-q10",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conditionals",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "The second IF always changes x, in one branch or the other."
+      },
+      {
+        "id": "B",
+        "text": "13",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "23",
+        "rationale": "Apply the first IF before testing the second."
+      },
+      {
+        "id": "D",
+        "text": "20",
+        "rationale": "An OR condition is true when either part is true."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "First, 20 MOD 2 = 0, so x becomes 10; then the OR condition is true, so x becomes 13.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "logic",
+      "family:cp_cond"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "x ← 20\nIF (x MOD 2 = 0)\n{\n   x ← x / 2\n}\nIF ((x > 5) OR (x MOD 2 = 1))\n{\n   x ← x + 3\n}\nELSE\n{\n   x ← x * 2\n}\nDISPLAY(x)"
+    },
+    "answer_verification": "13"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-q11",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "loops",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "13",
+        "rationale": "Follow the program one line at a time: this is off by one."
+      },
+      {
+        "id": "B",
+        "text": "7",
+        "rationale": "The inner loop runs in full on every pass of the outer loop; multiply."
+      },
+      {
+        "id": "C",
+        "text": "12",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "14",
+        "rationale": "Follow the program one line at a time: this is off by two."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Each outer pass adds 2 + 2 to count, and there are 3 passes: 12.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "nested_loops",
+      "family:cp_loop"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "count ← 0\nREPEAT 3 TIMES\n{\n   REPEAT 2 TIMES\n   {\n      count ← count + 1\n   }\n   count ← count + 2\n}\nDISPLAY(count)"
+    },
+    "answer_verification": "12"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-q12",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "boolean_logic",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "false true",
+        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+      },
+      {
+        "id": "B",
+        "text": "true false",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "false false",
+        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+      },
+      {
+        "id": "D",
+        "text": "true true",
+        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "x > y is false and z = x is false, so the OR is false and p is true. x ≤ z is true; x MOD 2 = 0 is false; so q is false AND false, which is false.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "boolean",
+      "family:cp_bool"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "x ← 5\ny ← 14\nz ← 14\np ← NOT ((x > y) OR (z = x))\nq ← (NOT (x ≤ z)) AND ((x MOD 2 = 0) OR (x > y))\nDISPLAY(p)\nDISPLAY(q)"
+    },
+    "answer_verification": "true false"
+  }
+]
