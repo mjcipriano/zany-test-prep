@@ -42,14 +42,14 @@ ASSETS = ROOT / "assets" / "content"
 
 # Order exams are listed in (the picker shows them in this order); any exam
 # not named here follows alphabetically.
-EXAM_ORDER = ["sat", "psat", "act",
+EXAM_ORDER = ["sat", "psat", "psat89", "act",
               "apprecalc", "apcalcab", "apcalcbc", "apstats", "apphysics1", "apchem", "apbio",
               "apush", "apworld", "apgov", "appsych", "aphug",
               "aplang"]
 
 # Headings for the app's exam picker; exams are listed group by group.
 EXAM_GROUPS = {
-    "College admission": ["sat", "psat", "act"],
+    "College admission": ["sat", "psat", "psat89", "act"],
     "AP Math & Science": ["apprecalc", "apcalcab", "apcalcbc", "apstats", "apphysics1", "apchem", "apbio"],
     "AP History & Social Science": ["apush", "apworld", "apgov", "appsych", "aphug"],
     "AP English": ["aplang"],

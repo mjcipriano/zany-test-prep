@@ -3,6 +3,32 @@ import 'package:zany_test_prep/domain/models/exam.dart';
 import 'package:zany_test_prep/domain/services/scoring.dart';
 
 void main() {
+  group('PSAT 8/9 scoring', () {
+    const p89 = ExamScoring(ScoringSpec(scale: ScoreScale.psat1440));
+    const sat = ExamScoring(ScoringSpec(scale: ScoreScale.sat1600));
+
+    test('sections span 120-720 and the total 240-1440', () {
+      expect(p89.sectionMin, 120);
+      expect(p89.sectionMax, 720);
+      expect(p89.sectionScore(0, 54), 120);
+      expect(p89.sectionScore(54, 54), 720);
+      expect(p89.composite({'reading_writing': 720, 'math': 720}), 1440);
+      expect(p89.compositeCaption(['reading_writing', 'math']), 'Out of 1440');
+      expect(ScoreScale.parse('psat_1440'), ScoreScale.psat1440);
+    });
+
+    test('every score is the SAT estimate less 80, on each route', () {
+      for (final route in SectionRoute.values) {
+        for (var raw = 0; raw <= 27; raw++) {
+          final s = sat.sectionScore(raw, 27, route: route);
+          final p = p89.sectionScore(raw, 27, route: route);
+          expect(p, (s - 80).clamp(120, 720), reason: '$route raw $raw');
+        }
+      }
+      expect(p89.sectionCeiling(SectionRoute.easier), 560);
+    });
+  });
+
   group('PSAT scoring', () {
     const psat = ExamScoring(ScoringSpec(scale: ScoreScale.psat1520));
     const sat = ExamScoring(ScoringSpec(scale: ScoreScale.sat1600));

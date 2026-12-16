@@ -310,6 +310,10 @@ enum ScoreScale {
   /// section 160–760, total = sum of the sections (320–1520).
   psat1520,
 
+  /// PSAT 8/9: the SAT's scale shifted down 80 points, each section 120–720,
+  /// total = sum of the sections (240–1440).
+  psat1440,
+
   /// ACT: each section 1–36, composite = rounded mean of the composite domains.
   act36,
 
@@ -325,6 +329,8 @@ enum ScoreScale {
         return ScoreScale.sat1600;
       case 'psat_1520':
         return ScoreScale.psat1520;
+      case 'psat_1440':
+        return ScoreScale.psat1440;
       case 'act_36':
         return ScoreScale.act36;
       case 'ap_5':
@@ -361,7 +367,9 @@ class ScoringSpec {
     compositeLabel:
         json['composite_label'] as String? ??
         switch (ScoreScale.parse(json['type']?.toString())) {
-          ScoreScale.sat1600 || ScoreScale.psat1520 => 'Estimated total score',
+          ScoreScale.sat1600 ||
+          ScoreScale.psat1520 ||
+          ScoreScale.psat1440 => 'Estimated total score',
           ScoreScale.act36 => 'Estimated composite score',
           ScoreScale.ap5 => 'Estimated AP score',
           ScoreScale.percent => 'Overall accuracy',

@@ -337,7 +337,11 @@ PSAT_PLAN = replace(SAT_PLAN, exam_id="psat", exam_name="PSAT", seed=20261213,
                     skills=[replace(s, bank_per_tier=None) for s in SAT_PLAN.skills],
                     bank_per_kind={"math": 40, "reading_writing": 70})
 
-PLANS = {"sat": SAT_PLAN, "psat": PSAT_PLAN, "act": ACT_PLAN}
+# The PSAT 8/9 has the same sections, question types and skill list, pitched
+# at grades 8 and 9 and reported on a 240-1440 scale. Same plan, own seed.
+PSAT89_PLAN = replace(PSAT_PLAN, exam_id="psat89", exam_name="PSAT 8/9", seed=20261216)
+
+PLANS = {"sat": SAT_PLAN, "psat": PSAT_PLAN, "psat89": PSAT89_PLAN, "act": ACT_PLAN}
 
 # AP courses are described in ap_exams.py (imported last: it needs the classes above).
 from .ap_exams import AP_PLANS  # noqa: E402
