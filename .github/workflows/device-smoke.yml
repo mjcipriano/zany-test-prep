@@ -1,10 +1,15 @@
-# Runs the on-device integration tests on an Android emulator. Started by hand
-# (Actions > Device smoke test > Run workflow): it takes about fifteen minutes,
-# so it is not part of every push. It publishes nothing.
+# Runs the on-device integration tests on an Android emulator. It takes about
+# fifteen minutes, so it is not part of every push: it runs when the device
+# tests or this file change, or by hand (Actions > Device smoke test > Run
+# workflow). It publishes nothing.
 name: Device smoke test
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "integration_test/**"
+      - ".github/workflows/device-smoke.yml"
 
 jobs:
   emulator:
