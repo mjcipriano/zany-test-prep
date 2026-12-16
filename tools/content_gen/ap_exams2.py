@@ -36,6 +36,11 @@ CONCEPT_COURSES = [
      "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Questions test "
      "causes, effects, chronology and short source passages; the real exam ties every question to a source. The "
      "short-answer and essay parts are not included.\n", {}),
+    ("euro_gen", "apeuro", "AP Euro", "AP European History", "1450 to the present", 20261225,
+     ("european_history", "European History"), "eu", [("Section I, Part A · Multiple choice", 55, 55)],
+     "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Questions test "
+     "causes, effects, chronology and short source passages; the real exam ties every question to a source. The "
+     "short-answer and essay parts are not included.\n", {}),
     ("bio_gen", "apbio", "AP Bio", "AP Biology", "Cells, genes, evolution & ecology", 20261219,
      ("biology", "Biology"), "bio", [("Section I · Multiple choice", 60, 90)],
      "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes. Questions ask you to define "
