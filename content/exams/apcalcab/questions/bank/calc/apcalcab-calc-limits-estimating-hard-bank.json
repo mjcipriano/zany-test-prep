@@ -10,38 +10,259 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "A function f satisfies: the limit of f(x) as x approaches 4 from the left is −17, the limit from the right is −19, and f(4) = −13. Which statement is true?",
+    "subskill": "estimate_limits",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. What is f(2) minus the limit of f(x) as x approaches 0 from the left?",
     "choices": [
       {
         "id": "A",
-        "text": "f is not defined at the point.",
-        "rationale": "The function value is given."
+        "text": "−3",
+        "rationale": "Use the branch on the left of x = 0."
       },
       {
         "id": "B",
-        "text": "f is continuous at the point.",
-        "rationale": "Continuity needs the limit to exist and equal the function value."
+        "text": "−1",
+        "rationale": "Read each height from the grid."
       },
       {
         "id": "C",
-        "text": "The limit exists, but f is not continuous at the point.",
-        "rationale": "The one-sided limits differ, so the limit does not exist."
+        "text": "0",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The limit of f(x) as x approaches the point does not exist.",
-        "rationale": "Correct."
+        "text": "−2",
+        "rationale": "Read each height from the grid."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The one-sided limits differ, so the two-sided limit does not exist.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "The filled dot gives f(2) = −3. From the left at x = 0 the graph heads for −3. The difference is 0.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "continuity",
-      "family:lim_piecewise"
+      "graph",
+      "limits",
+      "one-sided",
+      "removable",
+      "family:gl_limits"
     ],
-    "answer_verification": "The limit of f(x) as x approaches the point does not exist."
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5,
+                1
+              ],
+              [
+                -2,
+                -1
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -2.0,
+                -1.0
+              ],
+              [
+                -1.75,
+                -1.177
+              ],
+              [
+                -1.5,
+                -1.375
+              ],
+              [
+                -1.25,
+                -1.594
+              ],
+              [
+                -1.0,
+                -1.833
+              ],
+              [
+                -0.75,
+                -2.094
+              ],
+              [
+                -0.5,
+                -2.375
+              ],
+              [
+                -0.25,
+                -2.677
+              ],
+              [
+                0.0,
+                -3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.25,
+                0.234
+              ],
+              [
+                0.5,
+                0.438
+              ],
+              [
+                0.75,
+                0.609
+              ],
+              [
+                1.0,
+                0.75
+              ],
+              [
+                1.25,
+                0.859
+              ],
+              [
+                1.5,
+                0.938
+              ],
+              [
+                1.75,
+                0.984
+              ],
+              [
+                2.0,
+                1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                2.0,
+                1.0
+              ],
+              [
+                2.375,
+                0.969
+              ],
+              [
+                2.75,
+                0.875
+              ],
+              [
+                3.125,
+                0.719
+              ],
+              [
+                3.5,
+                0.5
+              ],
+              [
+                3.875,
+                0.219
+              ],
+              [
+                4.25,
+                -0.125
+              ],
+              [
+                4.625,
+                -0.531
+              ],
+              [
+                5.0,
+                -1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": -2,
+            "y": -1,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": -2,
+            "y": 2,
+            "color": "accent"
+          },
+          {
+            "x": 0,
+            "y": -3,
+            "color": "accent"
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": 1,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": -3,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights 1 and -1; x = -2: open circle at height -1, dot at 2; x = 0: break from height -3 to 0 (dot at -3); x = 2: open circle at height 1, dot at -3. Its pieces run (-5, 1) to (-2, -1); (-2, -1) to (0, -3); (0, 0) to (2, 1); (2, 1) to (5, -1). At x = -2 the curve passes through an open circle at (-2, -1), and a separate filled dot is at (-2, 2). At x = 0 the graph breaks: the part on the left ends at (0, -3) with a filled dot and the part on the right starts at (0, 0) with an open circle. At x = 2 the curve passes through an open circle at (2, 1), and a separate filled dot is at (2, -3). Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "0"
   },
   {
     "question_id": "apcalcab-calc-limits-estimating-hard-b0002",
@@ -54,38 +275,248 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "A function f satisfies: the limit of f(x) as x approaches 1 from the left is 9, the limit from the right is 9, and f(1) = 11. Which statement is true?",
+    "subskill": "estimate_limits",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. What is the sum of the limit of f(x) as x approaches 2 from the left and the limit of f(x) as x approaches −3?",
     "choices": [
       {
         "id": "A",
-        "text": "f is continuous at the point.",
-        "rationale": "Continuity needs the limit to exist and equal the function value."
+        "text": "4",
+        "rationale": "Read each height from the grid."
       },
       {
         "id": "B",
-        "text": "The limit exists, but f is not continuous at the point.",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "Read each height from the grid."
       },
       {
         "id": "C",
-        "text": "The limit of f(x) as x approaches the point does not exist.",
-        "rationale": "The one-sided limits agree, so the limit exists."
+        "text": "2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "f is not defined at the point.",
-        "rationale": "The function value is given."
+        "text": "−2",
+        "rationale": "The limit at x = −3 is where the curve heads, 1, not the filled dot."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Both one-sided limits equal 9, so the limit exists; it differs from f(1) = 11, so f is not continuous there.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "From the left at x = 2 the graph heads for 1. At x = −3 both sides head for the open circle at height 1. The sum is 2.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "continuity",
-      "family:lim_piecewise"
+      "graph",
+      "limits",
+      "one-sided",
+      "removable",
+      "family:gl_limits"
     ],
-    "answer_verification": "The limit exists, but f is not continuous at the point."
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5.0,
+                -3.0
+              ],
+              [
+                -4.75,
+                -2.062
+              ],
+              [
+                -4.5,
+                -1.25
+              ],
+              [
+                -4.25,
+                -0.562
+              ],
+              [
+                -4.0,
+                0.0
+              ],
+              [
+                -3.75,
+                0.438
+              ],
+              [
+                -3.5,
+                0.75
+              ],
+              [
+                -3.25,
+                0.938
+              ],
+              [
+                -3.0,
+                1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                1.0
+              ],
+              [
+                -2.75,
+                0.883
+              ],
+              [
+                -2.5,
+                0.562
+              ],
+              [
+                -2.25,
+                0.086
+              ],
+              [
+                -2.0,
+                -0.5
+              ],
+              [
+                -1.75,
+                -1.148
+              ],
+              [
+                -1.5,
+                -1.812
+              ],
+              [
+                -1.25,
+                -2.445
+              ],
+              [
+                -1.0,
+                -3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -1,
+                -3
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                2.0,
+                -2.0
+              ],
+              [
+                2.375,
+                -2.191
+              ],
+              [
+                2.75,
+                -2.363
+              ],
+              [
+                3.125,
+                -2.516
+              ],
+              [
+                3.5,
+                -2.65
+              ],
+              [
+                3.875,
+                -2.766
+              ],
+              [
+                4.25,
+                -2.863
+              ],
+              [
+                4.625,
+                -2.941
+              ],
+              [
+                5.0,
+                -3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": -3,
+            "y": 1,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": -3,
+            "y": -3,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": 1,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": -2,
+            "open": true,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights -3 and -3; x = -3: open circle at height 1, dot at -3; x = -1: sharp corner at height -3; x = 2: break from height 1 to -2 (dot at 1). Its pieces run (-5, -3) to (-3, 1); (-3, 1) to (-1, -3); (-1, -3) to (2, 1); (2, -2) to (5, -3). At x = -3 the curve passes through an open circle at (-3, 1), and a separate filled dot is at (-3, -3). At (-1, -3) the unbroken graph has a sharp corner. At x = 2 the graph breaks: the part on the left ends at (2, 1) with a filled dot and the part on the right starts at (2, -2) with an open circle. Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "2"
   },
   {
     "question_id": "apcalcab-calc-limits-estimating-hard-b0003",
@@ -98,40 +529,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_sided_limits",
-    "prompt": "What is the limit of (x² − 25) / |x − 5| as x approaches 5 from the right?",
+    "subskill": "continuity",
+    "prompt": "A function f satisfies: the limit of f(x) as x approaches −2 from the left is −8, the limit from the right is −8, and f(−2) = −6. Which statement is true?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "Factor the numerator before substituting."
+        "text": "f is continuous at the point.",
+        "rationale": "Continuity needs the limit to exist and equal the function value."
       },
       {
         "id": "B",
-        "text": "10",
-        "rationale": "Correct."
+        "text": "The limit of f(x) as x approaches the point does not exist.",
+        "rationale": "The one-sided limits agree, so the limit exists."
       },
       {
         "id": "C",
-        "text": "-10",
-        "rationale": "Check the sign of x − 5 on that side."
+        "text": "f is not defined at the point.",
+        "rationale": "The function value is given."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "x² − a² = (x − a)(x + a), and x + a tends to 2a."
+        "text": "The limit exists, but f is not continuous at the point.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x² − 25 = (x − 5)(x + 5). From the right, (x − 5)/|x − 5| = 1, so the limit is (5 + 5) = 10.",
+    "correct_choice": "D",
+    "explanation": "Both one-sided limits equal −8, so the limit exists; it differs from f(−2) = −6, so f is not continuous there.",
     "estimated_time_seconds": 80,
     "tags": [
-      "limits",
-      "one-sided",
-      "absolute-value",
-      "family:lim_one_sided"
+      "continuity",
+      "family:lim_piecewise"
     ],
-    "answer_verification": "val=10"
+    "answer_verification": "The limit exists, but f is not continuous at the point."
   },
   {
     "question_id": "apcalcab-calc-limits-estimating-hard-b0004",
@@ -144,40 +573,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_sided_limits",
-    "prompt": "What is the limit of (x² − 1) / |x − 1| as x approaches 1 from the left?",
+    "subskill": "continuity",
+    "prompt": "A function f satisfies: the limit of f(x) as x approaches 4 from the left is −3, the limit from the right is −3, and f(4) = −1. Which statement is true?",
     "choices": [
       {
         "id": "A",
-        "text": "-2",
-        "rationale": "Correct."
+        "text": "The limit of f(x) as x approaches the point does not exist.",
+        "rationale": "The one-sided limits agree, so the limit exists."
       },
       {
         "id": "B",
-        "text": "-1",
-        "rationale": "x² − a² = (x − a)(x + a), and x + a tends to 2a."
+        "text": "The limit exists, but f is not continuous at the point.",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "Factor the numerator before substituting."
+        "text": "f is continuous at the point.",
+        "rationale": "Continuity needs the limit to exist and equal the function value."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "Check the sign of x − 1 on that side."
+        "text": "f is not defined at the point.",
+        "rationale": "The function value is given."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "x² − 1 = (x − 1)(x + 1). From the left, (x − 1)/|x − 1| = −1, so the limit is −(1 + 1) = −2.",
+    "correct_choice": "B",
+    "explanation": "Both one-sided limits equal −3, so the limit exists; it differs from f(4) = −1, so f is not continuous there.",
     "estimated_time_seconds": 80,
     "tags": [
-      "limits",
-      "one-sided",
-      "absolute-value",
-      "family:lim_one_sided"
+      "continuity",
+      "family:lim_piecewise"
     ],
-    "answer_verification": "val=-2"
+    "answer_verification": "The limit exists, but f is not continuous at the point."
   },
   {
     "question_id": "apcalcab-calc-limits-estimating-hard-b0005",
@@ -190,38 +617,259 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "A function f satisfies: the limit of f(x) as x approaches 0 from the left is 4, the limit from the right is 4, and f(0) = 5. Which statement is true?",
+    "subskill": "estimate_limits",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. What is the sum of the limit of f(x) as x approaches 2 from the right and the limit of f(x) as x approaches −1?",
     "choices": [
       {
         "id": "A",
-        "text": "The limit of f(x) as x approaches the point does not exist.",
-        "rationale": "The one-sided limits agree, so the limit exists."
+        "text": "−5",
+        "rationale": "The limit at x = −1 is where the curve heads, 2, not the filled dot."
       },
       {
         "id": "B",
-        "text": "f is not defined at the point.",
-        "rationale": "The function value is given."
+        "text": "5",
+        "rationale": "Use the branch on the right of x = 2."
       },
       {
         "id": "C",
-        "text": "f is continuous at the point.",
-        "rationale": "Continuity needs the limit to exist and equal the function value."
+        "text": "0",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The limit exists, but f is not continuous at the point.",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "Read each height from the grid."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Both one-sided limits equal 4, so the limit exists; it differs from f(0) = 5, so f is not continuous there.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "From the right at x = 2 the graph heads for −2. At x = −1 both sides head for the open circle at height 2. The sum is 0.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "continuity",
-      "family:lim_piecewise"
+      "graph",
+      "limits",
+      "one-sided",
+      "removable",
+      "family:gl_limits"
     ],
-    "answer_verification": "The limit exists, but f is not continuous at the point."
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5.0,
+                3.0
+              ],
+              [
+                -4.75,
+                2.941
+              ],
+              [
+                -4.5,
+                2.863
+              ],
+              [
+                -4.25,
+                2.766
+              ],
+              [
+                -4.0,
+                2.65
+              ],
+              [
+                -3.75,
+                2.516
+              ],
+              [
+                -3.5,
+                2.363
+              ],
+              [
+                -3.25,
+                2.191
+              ],
+              [
+                -3.0,
+                2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                -2.0
+              ],
+              [
+                -2.75,
+                -1.135
+              ],
+              [
+                -2.5,
+                -0.375
+              ],
+              [
+                -2.25,
+                0.281
+              ],
+              [
+                -2.0,
+                0.833
+              ],
+              [
+                -1.75,
+                1.281
+              ],
+              [
+                -1.5,
+                1.625
+              ],
+              [
+                -1.25,
+                1.865
+              ],
+              [
+                -1.0,
+                2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                2.0,
+                -2.0
+              ],
+              [
+                2.375,
+                -2.381
+              ],
+              [
+                2.75,
+                -2.725
+              ],
+              [
+                3.125,
+                -3.031
+              ],
+              [
+                3.5,
+                -3.3
+              ],
+              [
+                3.875,
+                -3.531
+              ],
+              [
+                4.25,
+                -3.725
+              ],
+              [
+                4.625,
+                -3.881
+              ],
+              [
+                5.0,
+                -4.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": -3,
+            "y": 2,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": -3,
+            "y": -2,
+            "color": "accent"
+          },
+          {
+            "x": -1,
+            "y": 2,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": -1,
+            "y": -3,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": 3,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": -2,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights 3 and -4; x = -3: break from height 2 to -2 (dot at -2); x = -1: open circle at height 2, dot at -3; x = 2: break from height 3 to -2 (dot at -2). Its pieces run (-5, 3) to (-3, 2); (-3, -2) to (-1, 2); (-1, 2) to (2, 3); (2, -2) to (5, -4). At x = -3 the graph breaks: the part on the left ends at (-3, 2) with an open circle and the part on the right starts at (-3, -2) with a filled dot. At x = -1 the curve passes through an open circle at (-1, 2), and a separate filled dot is at (-1, -3). At x = 2 the graph breaks: the part on the left ends at (2, 3) with an open circle and the part on the right starts at (2, -2) with a filled dot. Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "0"
   },
   {
     "question_id": "apcalcab-calc-limits-estimating-hard-b0006",
@@ -234,40 +882,288 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_sided_limits",
-    "prompt": "What is the limit of (x² − 4) / |x − 2| as x approaches 2 from the right?",
+    "subskill": "estimate_limits",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. What is f(−1) minus the limit of f(x) as x approaches 1 from the right?",
     "choices": [
       {
         "id": "A",
-        "text": "-4",
-        "rationale": "Check the sign of x − 2 on that side."
+        "text": "3",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "x² − a² = (x − a)(x + a), and x + a tends to 2a."
+        "text": "4",
+        "rationale": "Read each height from the grid."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "Factor the numerator before substituting."
+        "text": "5",
+        "rationale": "Read each height from the grid."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "f(−1) is the filled dot, 0; the open circle marks the limit."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "x² − 4 = (x − 2)(x + 2). From the right, (x − 2)/|x − 2| = 1, so the limit is (2 + 2) = 4.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The filled dot gives f(−1) = 0. From the right at x = 1 the graph heads for −3. The difference is 3.",
+    "estimated_time_seconds": 90,
     "tags": [
+      "graph",
       "limits",
       "one-sided",
-      "absolute-value",
-      "family:lim_one_sided"
+      "removable",
+      "family:gl_limits"
     ],
-    "answer_verification": "val=4"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5.0,
+                4.0
+              ],
+              [
+                -4.5,
+                2.594
+              ],
+              [
+                -4.0,
+                1.375
+              ],
+              [
+                -3.5,
+                0.344
+              ],
+              [
+                -3.0,
+                -0.5
+              ],
+              [
+                -2.5,
+                -1.156
+              ],
+              [
+                -2.0,
+                -1.625
+              ],
+              [
+                -1.5,
+                -1.906
+              ],
+              [
+                -1.0,
+                -2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -1.0,
+                -2.0
+              ],
+              [
+                -0.75,
+                -1.969
+              ],
+              [
+                -0.5,
+                -1.875
+              ],
+              [
+                -0.25,
+                -1.719
+              ],
+              [
+                0.0,
+                -1.5
+              ],
+              [
+                0.25,
+                -1.219
+              ],
+              [
+                0.5,
+                -0.875
+              ],
+              [
+                0.75,
+                -0.469
+              ],
+              [
+                1.0,
+                0.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                1.0,
+                -3.0
+              ],
+              [
+                1.25,
+                -2.941
+              ],
+              [
+                1.5,
+                -2.863
+              ],
+              [
+                1.75,
+                -2.766
+              ],
+              [
+                2.0,
+                -2.65
+              ],
+              [
+                2.25,
+                -2.516
+              ],
+              [
+                2.5,
+                -2.363
+              ],
+              [
+                2.75,
+                -2.191
+              ],
+              [
+                3.0,
+                -2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                3.0,
+                0.0
+              ],
+              [
+                3.25,
+                -0.191
+              ],
+              [
+                3.5,
+                -0.362
+              ],
+              [
+                3.75,
+                -0.516
+              ],
+              [
+                4.0,
+                -0.65
+              ],
+              [
+                4.25,
+                -0.766
+              ],
+              [
+                4.5,
+                -0.862
+              ],
+              [
+                4.75,
+                -0.941
+              ],
+              [
+                5.0,
+                -1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": -1,
+            "y": -2,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": -1,
+            "y": 0,
+            "color": "accent"
+          },
+          {
+            "x": 1,
+            "y": 0,
+            "color": "accent"
+          },
+          {
+            "x": 1,
+            "y": -3,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": -2,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": 0,
+            "open": true,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights 4 and -1; x = -1: open circle at height -2, dot at 0; x = 1: break from height 0 to -3 (dot at 0); x = 3: break from height -2 to 0 (dot at -2). Its pieces run (-5, 4) to (-1, -2); (-1, -2) to (1, 0); (1, -3) to (3, -2); (3, 0) to (5, -1). At x = -1 the curve passes through an open circle at (-1, -2), and a separate filled dot is at (-1, 0). At x = 1 the graph breaks: the part on the left ends at (1, 0) with a filled dot and the part on the right starts at (1, -3) with an open circle. At x = 3 the graph breaks: the part on the left ends at (3, -2) with a filled dot and the part on the right starts at (3, 0) with an open circle. Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "3"
   },
   {
     "question_id": "apcalcab-calc-limits-estimating-hard-b0007",
@@ -281,37 +1177,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "continuity",
-    "prompt": "A function f satisfies: the limit of f(x) as x approaches 0 from the left is −5, the limit from the right is −5, and f(0) = −4. Which statement is true?",
+    "prompt": "A function f satisfies: the limit of f(x) as x approaches 0 from the left is −4, the limit from the right is −1, and f(0) = −1. Which statement is true?",
     "choices": [
       {
         "id": "A",
-        "text": "The limit exists, but f is not continuous at the point.",
+        "text": "The limit of f(x) as x approaches the point does not exist.",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "f is continuous at the point.",
-        "rationale": "Continuity needs the limit to exist and equal the function value."
+        "text": "f is not defined at the point.",
+        "rationale": "The function value is given."
       },
       {
         "id": "C",
-        "text": "The limit of f(x) as x approaches the point does not exist.",
-        "rationale": "The one-sided limits agree, so the limit exists."
+        "text": "The limit exists, but f is not continuous at the point.",
+        "rationale": "The one-sided limits differ, so the limit does not exist."
       },
       {
         "id": "D",
-        "text": "f is not defined at the point.",
-        "rationale": "The function value is given."
+        "text": "f is continuous at the point.",
+        "rationale": "Continuity needs the limit to exist and equal the function value."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Both one-sided limits equal −5, so the limit exists; it differs from f(0) = −4, so f is not continuous there.",
+    "explanation": "The one-sided limits differ, so the two-sided limit does not exist.",
     "estimated_time_seconds": 80,
     "tags": [
       "continuity",
       "family:lim_piecewise"
     ],
-    "answer_verification": "The limit exists, but f is not continuous at the point."
+    "answer_verification": "The limit of f(x) as x approaches the point does not exist."
   },
   {
     "question_id": "apcalcab-calc-limits-estimating-hard-b0008",
@@ -325,31 +1221,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "estimate_limits",
-    "prompt": "The table gives values of a function f near x = -1. It is also known that f(-1) = 0. What is the best estimate of the limit of f(x) as x approaches -1?",
+    "prompt": "The table gives values of a function f near x = -1. It is also known that f(-1) = -1. What is the best estimate of the limit of f(x) as x approaches -1?",
     "choices": [
       {
         "id": "A",
-        "text": "-1",
-        "rationale": "That is the x-value being approached, not the limit of f(x)."
-      },
-      {
-        "id": "B",
-        "text": "-6.1",
+        "text": "-3.2",
         "rationale": "Use the values closest to the point, which are heading toward a single number."
       },
       {
-        "id": "C",
-        "text": "0",
+        "id": "B",
+        "text": "-1",
         "rationale": "The limit describes nearby values, not the value at the point."
       },
       {
+        "id": "C",
+        "text": "-5",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
         "id": "D",
-        "text": "-6",
+        "text": "-3",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "From both sides the values of f(x) get arbitrarily close to -6, so the limit is -6 (even though f(-1) = 0).",
+    "explanation": "From both sides the values of f(x) get arbitrarily close to -3, so the limit is -3 (even though f(-1) = -1).",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -372,17 +1268,17 @@
         "rows": [
           [
             "f(x)",
-            "-6.1",
-            "-6.01",
-            "-6.001",
-            "-5.999",
-            "-5.99",
-            "-5.9"
+            "-3.2",
+            "-3.02",
+            "-3.002",
+            "-2.998",
+            "-2.98",
+            "-2.8"
           ]
         ]
       }
     },
-    "answer_verification": "val=-6"
+    "answer_verification": "val=-3"
   },
   {
     "question_id": "apcalcab-calc-limits-estimating-hard-b0009",
@@ -395,32 +1291,122 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "estimate_limits",
-    "prompt": "The table gives values of a function f near x = 2. It is also known that f(2) = 1. What is the best estimate of the limit of f(x) as x approaches 2?",
+    "subskill": "one_sided_limits",
+    "prompt": "What is the limit of (x² − 4) / |x − 2| as x approaches 2 from the left?",
     "choices": [
       {
         "id": "A",
-        "text": "-3.8",
-        "rationale": "Use the values closest to the point, which are heading toward a single number."
+        "text": "4",
+        "rationale": "Check the sign of x − 2 on that side."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "That is the x-value being approached, not the limit of f(x)."
+        "text": "-4",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "1",
+        "text": "-2",
+        "rationale": "x² − a² = (x − a)(x + a), and x + a tends to 2a."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "Factor the numerator before substituting."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "x² − 4 = (x − 2)(x + 2). From the left, (x − 2)/|x − 2| = −1, so the limit is −(2 + 2) = −4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "one-sided",
+      "absolute-value",
+      "family:lim_one_sided"
+    ],
+    "answer_verification": "val=-4"
+  },
+  {
+    "question_id": "apcalcab-calc-limits-estimating-hard-b0010",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcab-calc-limits-estimating-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "continuity",
+    "prompt": "A function f satisfies: the limit of f(x) as x approaches 0 from the left is 2, the limit from the right is −1, and f(0) = 6. Which statement is true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The limit of f(x) as x approaches the point does not exist.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "The limit exists, but f is not continuous at the point.",
+        "rationale": "The one-sided limits differ, so the limit does not exist."
+      },
+      {
+        "id": "C",
+        "text": "f is not defined at the point.",
+        "rationale": "The function value is given."
+      },
+      {
+        "id": "D",
+        "text": "f is continuous at the point.",
+        "rationale": "Continuity needs the limit to exist and equal the function value."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The one-sided limits differ, so the two-sided limit does not exist.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "continuity",
+      "family:lim_piecewise"
+    ],
+    "answer_verification": "The limit of f(x) as x approaches the point does not exist."
+  },
+  {
+    "question_id": "apcalcab-calc-limits-estimating-hard-b0011",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcab-calc-limits-estimating-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "estimate_limits",
+    "prompt": "The table gives values of a function f near x = 2. It is also known that f(2) = 2. What is the best estimate of the limit of f(x) as x approaches 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "-3.2",
+        "rationale": "Use the values closest to the point, which are heading toward a single number."
+      },
+      {
+        "id": "C",
+        "text": "2",
         "rationale": "The limit describes nearby values, not the value at the point."
       },
       {
         "id": "D",
-        "text": "-4",
-        "rationale": "Correct."
+        "text": "-13",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "From both sides the values of f(x) get arbitrarily close to -4, so the limit is -4 (even though f(2) = 1).",
+    "correct_choice": "A",
+    "explanation": "From both sides the values of f(x) get arbitrarily close to -3, so the limit is -3 (even though f(2) = 2).",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -443,159 +1429,17 @@
         "rows": [
           [
             "f(x)",
-            "-3.8",
-            "-3.98",
-            "-3.998",
-            "-4.002",
-            "-4.02",
-            "-4.2"
+            "-3.2",
+            "-3.02",
+            "-3.002",
+            "-2.998",
+            "-2.98",
+            "-2.8"
           ]
         ]
       }
     },
-    "answer_verification": "val=-4"
-  },
-  {
-    "question_id": "apcalcab-calc-limits-estimating-hard-b0010",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcab-calc-limits-estimating-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "estimate_limits",
-    "prompt": "The table gives values of a function f near x = 4. It is also known that f(4) = 5. What is the best estimate of the limit of f(x) as x approaches 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.1",
-        "rationale": "Use the values closest to the point, which are heading toward a single number."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "The limit describes nearby values, not the value at the point."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "That is the x-value being approached, not the limit of f(x)."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "From both sides the values of f(x) get arbitrarily close to 0, so the limit is 0 (even though f(4) = 5).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "table",
-      "family:lim_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "3.9",
-          "3.99",
-          "3.999",
-          "4.001",
-          "4.01",
-          "4.1"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "0.1",
-            "0.01",
-            "0.001",
-            "-0.001",
-            "-0.01",
-            "-0.1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=0"
-  },
-  {
-    "question_id": "apcalcab-calc-limits-estimating-hard-b0011",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcab-calc-limits-estimating-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "estimate_limits",
-    "prompt": "The table gives values of a function f near x = -2. It is also known that f(-2) = 3. What is the best estimate of the limit of f(x) as x approaches -2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-2.1",
-        "rationale": "Use the values closest to the point, which are heading toward a single number."
-      },
-      {
-        "id": "B",
-        "text": "-4",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "The limit describes nearby values, not the value at the point."
-      },
-      {
-        "id": "D",
-        "text": "-2",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "From both sides the values of f(x) get arbitrarily close to -2, so the limit is -2 (even though f(-2) = 3).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "table",
-      "family:lim_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "-2.1",
-          "-2.01",
-          "-2.001",
-          "-1.999",
-          "-1.99",
-          "-1.9"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "-2.1",
-            "-2.01",
-            "-2.001",
-            "-1.999",
-            "-1.99",
-            "-1.9"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=-2"
+    "answer_verification": "val=-3"
   },
   {
     "question_id": "apcalcab-calc-limits-estimating-hard-b0012",
@@ -608,8 +1452,507 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
+    "subskill": "one_sided_limits",
+    "prompt": "What is the limit of (x² − 1) / |x − 1| as x approaches 1 from the right?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "x² − a² = (x − a)(x + a), and x + a tends to 2a."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "Factor the numerator before substituting."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-2",
+        "rationale": "Check the sign of x − 1 on that side."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "x² − 1 = (x − 1)(x + 1). From the right, (x − 1)/|x − 1| = 1, so the limit is (1 + 1) = 2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "one-sided",
+      "absolute-value",
+      "family:lim_one_sided"
+    ],
+    "answer_verification": "val=2"
+  },
+  {
+    "question_id": "apcalcab-calc-limits-estimating-hard-b0013",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcab-calc-limits-estimating-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "estimate_limits",
+    "prompt": "The table gives values of a function f near x = -1. It is also known that f(-1) = -2. What is the best estimate of the limit of f(x) as x approaches -1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "-3.9",
+        "rationale": "Use the values closest to the point, which are heading toward a single number."
+      },
+      {
+        "id": "C",
+        "text": "-1",
+        "rationale": "That is the x-value being approached, not the limit of f(x)."
+      },
+      {
+        "id": "D",
+        "text": "-2",
+        "rationale": "The limit describes nearby values, not the value at the point."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "From both sides the values of f(x) get arbitrarily close to -4, so the limit is -4 (even though f(-1) = -2).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "table",
+      "family:lim_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "-1.1",
+          "-1.01",
+          "-1.001",
+          "-0.999",
+          "-0.99",
+          "-0.9"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "-3.9",
+            "-3.99",
+            "-3.999",
+            "-4.001",
+            "-4.01",
+            "-4.1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=-4"
+  },
+  {
+    "question_id": "apcalcab-calc-limits-estimating-hard-b0014",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcab-calc-limits-estimating-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_sided_limits",
+    "prompt": "What is the limit of (x² − 16) / |x − 4| as x approaches 4 from the left?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "Check the sign of x − 4 on that side."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "Factor the numerator before substituting."
+      },
+      {
+        "id": "D",
+        "text": "-4",
+        "rationale": "x² − a² = (x − a)(x + a), and x + a tends to 2a."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "x² − 16 = (x − 4)(x + 4). From the left, (x − 4)/|x − 4| = −1, so the limit is −(4 + 4) = −8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "one-sided",
+      "absolute-value",
+      "family:lim_one_sided"
+    ],
+    "answer_verification": "val=-8"
+  },
+  {
+    "question_id": "apcalcab-calc-limits-estimating-hard-b0015",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcab-calc-limits-estimating-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "estimate_limits",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. What is f(2) minus the limit of f(x) as x approaches 0 from the left?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−7",
+        "rationale": "Read each height from the grid."
+      },
+      {
+        "id": "B",
+        "text": "−4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−6",
+        "rationale": "Read each height from the grid."
+      },
+      {
+        "id": "D",
+        "text": "−5",
+        "rationale": "Read each height from the grid."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The filled dot gives f(2) = −2. From the left at x = 0 the graph heads for 2. The difference is −4.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "limits",
+      "one-sided",
+      "removable",
+      "family:gl_limits"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5.0,
+                1.0
+              ],
+              [
+                -4.75,
+                0.297
+              ],
+              [
+                -4.5,
+                -0.312
+              ],
+              [
+                -4.25,
+                -0.828
+              ],
+              [
+                -4.0,
+                -1.25
+              ],
+              [
+                -3.75,
+                -1.578
+              ],
+              [
+                -3.5,
+                -1.812
+              ],
+              [
+                -3.25,
+                -1.953
+              ],
+              [
+                -3.0,
+                -2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                -2.0
+              ],
+              [
+                -2.625,
+                -1.938
+              ],
+              [
+                -2.25,
+                -1.75
+              ],
+              [
+                -1.875,
+                -1.438
+              ],
+              [
+                -1.5,
+                -1.0
+              ],
+              [
+                -1.125,
+                -0.438
+              ],
+              [
+                -0.75,
+                0.25
+              ],
+              [
+                -0.375,
+                1.062
+              ],
+              [
+                0.0,
+                2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                0.0,
+                -2.0
+              ],
+              [
+                0.25,
+                -1.208
+              ],
+              [
+                0.5,
+                -0.5
+              ],
+              [
+                0.75,
+                0.125
+              ],
+              [
+                1.0,
+                0.667
+              ],
+              [
+                1.25,
+                1.125
+              ],
+              [
+                1.5,
+                1.5
+              ],
+              [
+                1.75,
+                1.792
+              ],
+              [
+                2.0,
+                2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                2,
+                2
+              ],
+              [
+                5,
+                4
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": -3,
+            "y": -2,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": -3,
+            "y": 0,
+            "color": "accent"
+          },
+          {
+            "x": 0,
+            "y": 2,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 0,
+            "y": -2,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": -2,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights 1 and 4; x = -3: open circle at height -2, dot at 0; x = 0: break from height 2 to -2 (dot at -2); x = 2: open circle at height 2, dot at -2. Its pieces run (-5, 1) to (-3, -2); (-3, -2) to (0, 2); (0, -2) to (2, 2); (2, 2) to (5, 4). At x = -3 the curve passes through an open circle at (-3, -2), and a separate filled dot is at (-3, 0). At x = 0 the graph breaks: the part on the left ends at (0, 2) with an open circle and the part on the right starts at (0, -2) with a filled dot. At x = 2 the curve passes through an open circle at (2, 2), and a separate filled dot is at (2, -2). Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "−4"
+  },
+  {
+    "question_id": "apcalcab-calc-limits-estimating-hard-b0016",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcab-calc-limits-estimating-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "estimate_limits",
+    "prompt": "The table gives values of a function f near x = 0. It is also known that f(0) = -1. What is the best estimate of the limit of f(x) as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "-2.9",
+        "rationale": "Use the values closest to the point, which are heading toward a single number."
+      },
+      {
+        "id": "C",
+        "text": "-1",
+        "rationale": "The limit describes nearby values, not the value at the point."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "That is the x-value being approached, not the limit of f(x)."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "From both sides the values of f(x) get arbitrarily close to -3, so the limit is -3 (even though f(0) = -1).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "table",
+      "family:lim_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "-0.1",
+          "-0.01",
+          "-0.001",
+          "0.001",
+          "0.01",
+          "0.1"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "-2.9",
+            "-2.99",
+            "-2.999",
+            "-3.001",
+            "-3.01",
+            "-3.1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=-3"
+  },
+  {
+    "question_id": "apcalcab-calc-limits-estimating-hard-b0017",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcab-calc-limits-estimating-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
     "subskill": "continuity",
-    "prompt": "A function f satisfies: the limit of f(x) as x approaches 3 from the left is 15, the limit from the right is 15, and f(3) = 19. Which statement is true?",
+    "prompt": "A function f satisfies: the limit of f(x) as x approaches −3 from the left is −7, the limit from the right is −7, and f(−3) = −2. Which statement is true?",
     "choices": [
       {
         "id": "A",
@@ -633,289 +1976,13 @@
       }
     ],
     "correct_choice": "B",
-    "explanation": "Both one-sided limits equal 15, so the limit exists; it differs from f(3) = 19, so f is not continuous there.",
+    "explanation": "Both one-sided limits equal −7, so the limit exists; it differs from f(−3) = −2, so f is not continuous there.",
     "estimated_time_seconds": 80,
     "tags": [
       "continuity",
       "family:lim_piecewise"
     ],
     "answer_verification": "The limit exists, but f is not continuous at the point."
-  },
-  {
-    "question_id": "apcalcab-calc-limits-estimating-hard-b0013",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcab-calc-limits-estimating-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "estimate_limits",
-    "prompt": "The table gives values of a function f near x = 4. It is also known that f(4) = 5. What is the best estimate of the limit of f(x) as x approaches 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "That is the x-value being approached, not the limit of f(x)."
-      },
-      {
-        "id": "B",
-        "text": "-1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "The limit describes nearby values, not the value at the point."
-      },
-      {
-        "id": "D",
-        "text": "-0.8",
-        "rationale": "Use the values closest to the point, which are heading toward a single number."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "From both sides the values of f(x) get arbitrarily close to -1, so the limit is -1 (even though f(4) = 5).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "table",
-      "family:lim_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "3.9",
-          "3.99",
-          "3.999",
-          "4.001",
-          "4.01",
-          "4.1"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "-0.8",
-            "-0.98",
-            "-0.998",
-            "-1.002",
-            "-1.02",
-            "-1.2"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=-1"
-  },
-  {
-    "question_id": "apcalcab-calc-limits-estimating-hard-b0014",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcab-calc-limits-estimating-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "estimate_limits",
-    "prompt": "The table gives values of a function f near x = -1. It is also known that f(-1) = 1. What is the best estimate of the limit of f(x) as x approaches -1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "The limit describes nearby values, not the value at the point."
-      },
-      {
-        "id": "B",
-        "text": "-3.8",
-        "rationale": "Use the values closest to the point, which are heading toward a single number."
-      },
-      {
-        "id": "C",
-        "text": "-1",
-        "rationale": "That is the x-value being approached, not the limit of f(x)."
-      },
-      {
-        "id": "D",
-        "text": "-4",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "From both sides the values of f(x) get arbitrarily close to -4, so the limit is -4 (even though f(-1) = 1).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "table",
-      "family:lim_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "-1.1",
-          "-1.01",
-          "-1.001",
-          "-0.999",
-          "-0.99",
-          "-0.9"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "-3.8",
-            "-3.98",
-            "-3.998",
-            "-4.002",
-            "-4.02",
-            "-4.2"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=-4"
-  },
-  {
-    "question_id": "apcalcab-calc-limits-estimating-hard-b0015",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcab-calc-limits-estimating-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_sided_limits",
-    "prompt": "What is the limit of (x² − 9) / |x − 3| as x approaches 3 from the left?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-24",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "-6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-27",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "-12",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "x² − 9 = (x − 3)(x + 3). From the left, (x − 3)/|x − 3| = −1, so the limit is −(3 + 3) = −6.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "one-sided",
-      "absolute-value",
-      "family:lim_one_sided"
-    ],
-    "answer_verification": "val=-6"
-  },
-  {
-    "question_id": "apcalcab-calc-limits-estimating-hard-b0016",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcab-calc-limits-estimating-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "A function f satisfies: the limit of f(x) as x approaches 1 from the left is 4, the limit from the right is 1, and f(1) = 6. Which statement is true?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "f is continuous at the point.",
-        "rationale": "Continuity needs the limit to exist and equal the function value."
-      },
-      {
-        "id": "B",
-        "text": "The limit of f(x) as x approaches the point does not exist.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "f is not defined at the point.",
-        "rationale": "The function value is given."
-      },
-      {
-        "id": "D",
-        "text": "The limit exists, but f is not continuous at the point.",
-        "rationale": "The one-sided limits differ, so the limit does not exist."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The one-sided limits differ, so the two-sided limit does not exist.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "continuity",
-      "family:lim_piecewise"
-    ],
-    "answer_verification": "The limit of f(x) as x approaches the point does not exist."
-  },
-  {
-    "question_id": "apcalcab-calc-limits-estimating-hard-b0017",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcab-calc-limits-estimating-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "A function f satisfies: the limit of f(x) as x approaches 4 from the left is 11, the limit from the right is 12, and f(4) = 14. Which statement is true?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The limit exists, but f is not continuous at the point.",
-        "rationale": "The one-sided limits differ, so the limit does not exist."
-      },
-      {
-        "id": "B",
-        "text": "f is not defined at the point.",
-        "rationale": "The function value is given."
-      },
-      {
-        "id": "C",
-        "text": "f is continuous at the point.",
-        "rationale": "Continuity needs the limit to exist and equal the function value."
-      },
-      {
-        "id": "D",
-        "text": "The limit of f(x) as x approaches the point does not exist.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The one-sided limits differ, so the two-sided limit does not exist.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "continuity",
-      "family:lim_piecewise"
-    ],
-    "answer_verification": "The limit of f(x) as x approaches the point does not exist."
   },
   {
     "question_id": "apcalcab-calc-limits-estimating-hard-b0018",
@@ -929,31 +1996,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "estimate_limits",
-    "prompt": "The table gives values of a function f near x = 1. It is also known that f(1) = 0. What is the best estimate of the limit of f(x) as x approaches 1?",
+    "prompt": "The table gives values of a function f near x = -2. It is also known that f(-2) = 6. What is the best estimate of the limit of f(x) as x approaches -2?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "That is the x-value being approached, not the limit of f(x)."
+        "text": "0.9",
+        "rationale": "Use the values closest to the point, which are heading toward a single number."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "The limit describes nearby values, not the value at the point."
-      },
-      {
-        "id": "C",
-        "text": "-3",
+        "text": "1",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "6",
+        "rationale": "The limit describes nearby values, not the value at the point."
+      },
+      {
         "id": "D",
-        "text": "-3.3",
-        "rationale": "Use the values closest to the point, which are heading toward a single number."
+        "text": "-2",
+        "rationale": "That is the x-value being approached, not the limit of f(x)."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "From both sides the values of f(x) get arbitrarily close to -3, so the limit is -3 (even though f(1) = 0).",
+    "correct_choice": "B",
+    "explanation": "From both sides the values of f(x) get arbitrarily close to 1, so the limit is 1 (even though f(-2) = 6).",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -966,27 +2033,27 @@
         "caption": "Selected values of f",
         "headers": [
           "x",
-          "0.9",
-          "0.99",
-          "0.999",
-          "1.001",
-          "1.01",
-          "1.1"
+          "-2.1",
+          "-2.01",
+          "-2.001",
+          "-1.999",
+          "-1.99",
+          "-1.9"
         ],
         "rows": [
           [
             "f(x)",
-            "-3.3",
-            "-3.03",
-            "-3.003",
-            "-2.997",
-            "-2.97",
-            "-2.7"
+            "0.9",
+            "0.99",
+            "0.999",
+            "1.001",
+            "1.01",
+            "1.1"
           ]
         ]
       }
     },
-    "answer_verification": "val=-3"
+    "answer_verification": "val=1"
   },
   {
     "question_id": "apcalcab-calc-limits-estimating-hard-b0019",
@@ -999,78 +2066,32 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_sided_limits",
-    "prompt": "What is the limit of (x² − 9) / |x − 3| as x approaches 3 from the right?",
+    "subskill": "estimate_limits",
+    "prompt": "The table gives values of a function f near x = -2. It is also known that f(-2) = 10. What is the best estimate of the limit of f(x) as x approaches -2?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "Correct."
+        "text": "7.2",
+        "rationale": "Use the values closest to the point, which are heading toward a single number."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "Factor the numerator before substituting."
-      },
-      {
-        "id": "C",
-        "text": "-6",
-        "rationale": "Check the sign of x − 3 on that side."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "x² − a² = (x − a)(x + a), and x + a tends to 2a."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "x² − 9 = (x − 3)(x + 3). From the right, (x − 3)/|x − 3| = 1, so the limit is (3 + 3) = 6.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "one-sided",
-      "absolute-value",
-      "family:lim_one_sided"
-    ],
-    "answer_verification": "val=6"
-  },
-  {
-    "question_id": "apcalcab-calc-limits-estimating-hard-b0020",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcab-calc-limits-estimating-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "estimate_limits",
-    "prompt": "The table gives values of a function f near x = 4. It is also known that f(4) = 5. What is the best estimate of the limit of f(x) as x approaches 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
+        "text": "10",
         "rationale": "The limit describes nearby values, not the value at the point."
       },
       {
-        "id": "B",
-        "text": "0",
+        "id": "C",
+        "text": "7",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "4",
-        "rationale": "That is the x-value being approached, not the limit of f(x)."
-      },
-      {
         "id": "D",
-        "text": "-0.1",
-        "rationale": "Use the values closest to the point, which are heading toward a single number."
+        "text": "-2",
+        "rationale": "That is the x-value being approached, not the limit of f(x)."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "From both sides the values of f(x) get arbitrarily close to 0, so the limit is 0 (even though f(4) = 5).",
+    "correct_choice": "C",
+    "explanation": "From both sides the values of f(x) get arbitrarily close to 7, so the limit is 7 (even though f(-2) = 10).",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -1083,26 +2104,70 @@
         "caption": "Selected values of f",
         "headers": [
           "x",
-          "3.9",
-          "3.99",
-          "3.999",
-          "4.001",
-          "4.01",
-          "4.1"
+          "-2.1",
+          "-2.01",
+          "-2.001",
+          "-1.999",
+          "-1.99",
+          "-1.9"
         ],
         "rows": [
           [
             "f(x)",
-            "-0.1",
-            "-0.01",
-            "-0.001",
-            "0.001",
-            "0.01",
-            "0.1"
+            "7.2",
+            "7.02",
+            "7.002",
+            "6.998",
+            "6.98",
+            "6.8"
           ]
         ]
       }
     },
-    "answer_verification": "val=0"
+    "answer_verification": "val=7"
+  },
+  {
+    "question_id": "apcalcab-calc-limits-estimating-hard-b0020",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcab-calc-limits-estimating-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "continuity",
+    "prompt": "A function f satisfies: the limit of f(x) as x approaches 3 from the left is −1, the limit from the right is −1, and f(3) = 3. Which statement is true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "f is not defined at the point.",
+        "rationale": "The function value is given."
+      },
+      {
+        "id": "B",
+        "text": "The limit of f(x) as x approaches the point does not exist.",
+        "rationale": "The one-sided limits agree, so the limit exists."
+      },
+      {
+        "id": "C",
+        "text": "f is continuous at the point.",
+        "rationale": "Continuity needs the limit to exist and equal the function value."
+      },
+      {
+        "id": "D",
+        "text": "The limit exists, but f is not continuous at the point.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Both one-sided limits equal −1, so the limit exists; it differs from f(3) = 3, so f is not continuous there.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "continuity",
+      "family:lim_piecewise"
+    ],
+    "answer_verification": "The limit exists, but f is not continuous at the point."
   }
 ]

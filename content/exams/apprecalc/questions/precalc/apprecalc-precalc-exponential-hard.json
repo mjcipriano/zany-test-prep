@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The number of subscribers to a newsletter is 5000 and increases by 20% each month. How many subscribers to a newsletter will there be after 3 months? (Round to the nearest whole number if necessary.)",
+    "prompt": "The number of subscribers to a newsletter is 500 and increases by 10% each month. How many subscribers to a newsletter will there be after 3 months? (Round to the nearest whole number if necessary.)",
     "choices": [
       {
         "id": "A",
-        "text": "6000",
-        "rationale": "That is after only one month."
+        "text": "650",
+        "rationale": "Percent change compounds; it doesn't add up linearly."
       },
       {
         "id": "B",
-        "text": "10368",
-        "rationale": "That is one month too many."
+        "text": "550",
+        "rationale": "That is after only one month."
       },
       {
         "id": "C",
-        "text": "8640",
-        "rationale": "Correct."
+        "text": "732",
+        "rationale": "That is one month too many."
       },
       {
         "id": "D",
-        "text": "8000",
-        "rationale": "Percent change compounds; it doesn't add up linearly."
+        "text": "666",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Each month multiplies by 6/5: 5000 × (6/5)^3 ≈ 8640.",
+    "correct_choice": "D",
+    "explanation": "Each month multiplies by 11/10: 500 × (11/10)^3 ≈ 666.",
     "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
@@ -43,7 +43,7 @@
       "percent",
       "family:ex_value"
     ],
-    "answer_verification": "5000*(6/5)^3=8640.00"
+    "answer_verification": "500*(11/10)^3=665.50"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-q02",
@@ -57,31 +57,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 3000 users of an app quadruples every 3 days. Which function gives the population P after t days?",
+    "prompt": "A population of 500 views of a video doubles every 8 minutes. Which function gives the population P after t minutes?",
     "choices": [
       {
         "id": "A",
-        "text": "P(t) = 3000·4^(t/3)",
-        "rationale": "Correct."
+        "text": "P(t) = 500·8^(t/2)",
+        "rationale": "The growth factor is 2; the period is 8."
       },
       {
         "id": "B",
-        "text": "P(t) = 3000·4^(3t)",
-        "rationale": "The population multiplies once every 3 days, so the exponent is t/3."
+        "text": "P(t) = 500·2^(8t)",
+        "rationale": "The population multiplies once every 8 minutes, so the exponent is t/8."
       },
       {
         "id": "C",
-        "text": "P(t) = 3000·3^(t/4)",
-        "rationale": "The growth factor is 4; the period is 3."
+        "text": "P(t) = 500·2^t",
+        "rationale": "That would be doubles every minute, not every 8 minutes."
       },
       {
         "id": "D",
-        "text": "P(t) = 3000·4^t",
-        "rationale": "That would be quadruples every day, not every 3 days."
+        "text": "P(t) = 500·2^(t/8)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "In t days there are t/3 periods, each multiplying by 4: P(t) = 3000·4^(t/3).",
+    "correct_choice": "D",
+    "explanation": "In t minutes there are t/8 periods, each multiplying by 2: P(t) = 500·2^(t/8).",
     "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
@@ -89,7 +89,7 @@
       "model",
       "family:ex_model"
     ],
-    "answer_verification": "model P(t) = 3000·4^(t/3)"
+    "answer_verification": "model P(t) = 500·2^(t/8)"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-q03",
@@ -103,31 +103,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 200(0.96)^t models the number of fish in a lake t years after it was first measured. Which statement best interprets the number 0.96 in this model?",
+    "prompt": "The function f(t) = 600(0.7)^t models the value, in dollars, of a collectible t years after it was first measured. Which statement best interprets the number 0.7 in this model?",
     "choices": [
       {
         "id": "A",
-        "text": "The quantity was 0.96 fish at the moment it was first measured, when t = 0.",
-        "rationale": "The initial value is 200, the coefficient."
-      },
-      {
-        "id": "B",
-        "text": "Each year, the quantity is 0.96 times what it was the previous year.",
+        "text": "Each year, the quantity is 0.7 times what it was the previous year.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Each year, the quantity decreases by 0.7 dollars compared with the previous year.",
+        "rationale": "The base is a multiplier, not an amount added or removed."
+      },
+      {
         "id": "C",
-        "text": "After 0.96 years have passed, the quantity is twice what it was at the start.",
+        "text": "After 0.7 years have passed, the quantity is twice what it was at the start.",
         "rationale": "The base says nothing about doubling time directly."
       },
       {
         "id": "D",
-        "text": "Each year, the quantity decreases by 0.96 fish compared with the previous year.",
-        "rationale": "The base is a multiplier, not an amount added or removed."
+        "text": "The quantity was 0.7 dollars at the moment it was first measured, when t = 0.",
+        "rationale": "The initial value is 600, the coefficient."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "In f(t) = a·b^t, the base b = 0.96 is the factor applied each year: a 4% decrease.",
+    "correct_choice": "A",
+    "explanation": "In f(t) = a·b^t, the base b = 0.7 is the factor applied each year: a 30% decrease.",
     "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
@@ -135,7 +135,7 @@
       "interpret",
       "family:ex_interpret"
     ],
-    "answer_verification": "base=0.96"
+    "answer_verification": "base=0.7"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-q04",
@@ -149,31 +149,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 6 and f(3) = 54. Which statement about f is supported by the table?",
+    "prompt": "The table gives values of a function f with f(0) = 2 and f(3) = 23. Which statement about f is supported by the table?",
     "choices": [
       {
         "id": "A",
+        "text": "f is linear, because each output is 7 times the previous output.",
+        "rationale": "Linear growth is a constant difference, not a constant ratio."
+      },
+      {
+        "id": "B",
         "text": "f is exponential, because the outputs increase as x increases.",
         "rationale": "Increasing outputs alone don't make a function exponential; check the ratios."
       },
       {
-        "id": "B",
-        "text": "f is linear, because each output is 16 more than the previous output.",
+        "id": "C",
+        "text": "f is linear, because each output is 7 more than the previous output.",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "f is linear, because each output is 16 times the previous output.",
-        "rationale": "Linear growth is a constant difference, not a constant ratio."
-      },
-      {
         "id": "D",
-        "text": "f is exponential, because each output is 11/3 times the previous output.",
-        "rationale": "The ratios 11/3 and 19/11 differ, so the ratio isn't constant."
+        "text": "f is exponential, because each output is 9/2 times the previous output.",
+        "rationale": "The ratios 9/2 and 16/9 differ, so the ratio isn't constant."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Differences of consecutive outputs: 16, 16, 16, a constant 16, so f is linear.",
+    "correct_choice": "C",
+    "explanation": "Differences of consecutive outputs: 7, 7, 7, a constant 7, so f is linear.",
     "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
@@ -192,24 +192,24 @@
         "rows": [
           [
             "0",
-            "6"
+            "2"
           ],
           [
             "1",
-            "22"
+            "9"
           ],
           [
             "2",
-            "38"
+            "16"
           ],
           [
             "3",
-            "54"
+            "23"
           ]
         ]
       }
     },
-    "answer_verification": "lin [6, 22, 38, 54]"
+    "answer_verification": "lin [2, 9, 16, 23]"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-q05",
@@ -223,31 +223,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "$8000 is invested at an annual rate of 8%, compounded quarterly. Which expression gives the value, in dollars, after 3 years?",
+    "prompt": "$800 is invested at an annual rate of 6%, compounded semiannually. Which expression gives the value, in dollars, after 1 years?",
     "choices": [
       {
         "id": "A",
-        "text": "8000(1 + 0.08/4)^3",
-        "rationale": "The exponent counts compounding periods: 4·3."
-      },
-      {
-        "id": "B",
-        "text": "8000(1 + 0.08·4)^(4·3)",
+        "text": "800(1 + 0.06·2)^2",
         "rationale": "Divide the annual rate by the number of periods; don't multiply."
       },
       {
-        "id": "C",
-        "text": "8000(1 + 0.08/4)^(4·3)",
+        "id": "B",
+        "text": "800(1 + 0.06/2)^2",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "800(1 + 0.06/2)^1",
+        "rationale": "The exponent counts compounding periods: 2·1."
+      },
+      {
         "id": "D",
-        "text": "8000(1 + 0.08)^3",
-        "rationale": "That compounds once a year; divide the rate by 4 and multiply the exponent by 4."
+        "text": "800(1 + 0.06)^1",
+        "rationale": "That compounds once a year; divide the rate by 2 and multiply the exponent by 2."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "A = P(1 + r/n)^(nt) with r = 0.08, n = 4, t = 3: 8000(1 + 0.08/4)^(4·3).",
+    "correct_choice": "B",
+    "explanation": "A = P(1 + r/n)^(nt) with r = 0.06, n = 2, t = 1: 800(1 + 0.06/2)^2.",
     "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
@@ -255,7 +255,7 @@
       "compound",
       "family:ex_compound"
     ],
-    "answer_verification": "8000(1 + 0.08/4)^(4·3)"
+    "answer_verification": "800(1 + 0.06/2)^2"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-q06",
@@ -269,31 +269,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A quantity is measured at times t = 0, 1, 2, 3 and takes the values 96, 48, 24, 12. Which function best models the quantity Q(t)?",
+    "prompt": "A quantity is measured at times t = 0, 1, 2, 3 and takes the values 8, 16, 32, 64. Which function best models the quantity Q(t)?",
     "choices": [
       {
         "id": "A",
-        "text": "Q(t) = 96 + -48t",
-        "rationale": "The differences are not constant, so the model is not linear."
-      },
-      {
-        "id": "B",
-        "text": "Q(t) = 96(1/2)t",
+        "text": "Q(t) = 8(2)t",
         "rationale": "t belongs in the exponent."
       },
       {
+        "id": "B",
+        "text": "Q(t) = 8 + 8t",
+        "rationale": "The differences are not constant, so the model is not linear."
+      },
+      {
         "id": "C",
-        "text": "Q(t) = 48(1/2)^t",
-        "rationale": "Q(0) = 96, so the coefficient is 96."
+        "text": "Q(t) = 8(2)^t",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Q(t) = 96(1/2)^t",
-        "rationale": "Correct."
+        "text": "Q(t) = 16(2)^t",
+        "rationale": "Q(0) = 8, so the coefficient is 8."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Consecutive values have constant ratio 1/2, so Q(t) = 96·(1/2)^t.",
+    "correct_choice": "C",
+    "explanation": "Consecutive values have constant ratio 2, so Q(t) = 8·(2)^t.",
     "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
@@ -301,7 +301,7 @@
       "identify",
       "family:ex_identify_type"
     ],
-    "answer_verification": "Q(t) = 96(1/2)^t"
+    "answer_verification": "Q(t) = 8(2)^t"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-q07",
@@ -315,31 +315,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The number of cells in a sample is 2500 and decreases by 5% each hour. How many cells in a sample will there be after 2 hours? (Round to the nearest whole number if necessary.)",
+    "prompt": "The number of views of a video is 400 and increases by 5% each day. How many views of a video will there be after 3 days? (Round to the nearest whole number if necessary.)",
     "choices": [
       {
         "id": "A",
-        "text": "2256",
+        "text": "463",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "2250",
-        "rationale": "Percent change compounds; it doesn't add up linearly."
+        "text": "420",
+        "rationale": "That is after only one day."
       },
       {
         "id": "C",
-        "text": "2375",
-        "rationale": "That is after only one hour."
+        "text": "486",
+        "rationale": "That is one day too many."
       },
       {
         "id": "D",
-        "text": "2143",
-        "rationale": "That is one hour too many."
+        "text": "460",
+        "rationale": "Percent change compounds; it doesn't add up linearly."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Each hour multiplies by 19/20: 2500 × (19/20)^2 ≈ 2256.",
+    "explanation": "Each day multiplies by 21/20: 400 × (21/20)^3 ≈ 463.",
     "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
@@ -347,7 +347,7 @@
       "percent",
       "family:ex_value"
     ],
-    "answer_verification": "2500*(19/20)^2=2256.25"
+    "answer_verification": "400*(21/20)^3=463.05"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-q08",
@@ -361,31 +361,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 100 users of an app triples every 5 years. Which function gives the population P after t years?",
+    "prompt": "A population of 3000 bacteria in a culture doubles every 4 years. Which function gives the population P after t years?",
     "choices": [
       {
         "id": "A",
-        "text": "P(t) = 100·3^(t/5)",
-        "rationale": "Correct."
+        "text": "P(t) = 3000·2^(4t)",
+        "rationale": "The population multiplies once every 4 years, so the exponent is t/4."
       },
       {
         "id": "B",
-        "text": "P(t) = 100·5^(t/3)",
-        "rationale": "The growth factor is 3; the period is 5."
+        "text": "P(t) = 3000·2^t",
+        "rationale": "That would be doubles every year, not every 4 years."
       },
       {
         "id": "C",
-        "text": "P(t) = 100·3^(5t)",
-        "rationale": "The population multiplies once every 5 years, so the exponent is t/5."
+        "text": "P(t) = 3000·2^(t/4)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "P(t) = 100·3^t",
-        "rationale": "That would be triples every year, not every 5 years."
+        "text": "P(t) = 3000·4^(t/2)",
+        "rationale": "The growth factor is 2; the period is 4."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "In t years there are t/5 periods, each multiplying by 3: P(t) = 100·3^(t/5).",
+    "correct_choice": "C",
+    "explanation": "In t years there are t/4 periods, each multiplying by 2: P(t) = 3000·2^(t/4).",
     "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
@@ -393,7 +393,7 @@
       "model",
       "family:ex_model"
     ],
-    "answer_verification": "model P(t) = 100·3^(t/5)"
+    "answer_verification": "model P(t) = 3000·2^(t/4)"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-q09",
@@ -407,31 +407,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 600(1.15)^t models the value, in dollars, of a collectible t years after it was first measured. Which statement best interprets the number 1.15 in this model?",
+    "prompt": "The function f(t) = 750(1.02)^t models the number of fish in a lake t years after it was first measured. Which statement best interprets the number 1.02 in this model?",
     "choices": [
       {
         "id": "A",
-        "text": "Each year, the quantity increases by 1.15 dollars compared with the previous year.",
-        "rationale": "The base is a multiplier, not an amount added or removed."
+        "text": "Each year, the quantity is 1.02 times what it was the previous year.",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "The quantity was 1.15 dollars at the moment it was first measured, when t = 0.",
-        "rationale": "The initial value is 600, the coefficient."
+        "text": "Each year, the quantity increases by 1.02 fish compared with the previous year.",
+        "rationale": "The base is a multiplier, not an amount added or removed."
       },
       {
         "id": "C",
-        "text": "After 1.15 years have passed, the quantity is twice what it was at the start.",
+        "text": "After 1.02 years have passed, the quantity is twice what it was at the start.",
         "rationale": "The base says nothing about doubling time directly."
       },
       {
         "id": "D",
-        "text": "Each year, the quantity is 1.15 times what it was the previous year.",
-        "rationale": "Correct."
+        "text": "The quantity was 1.02 fish at the moment it was first measured, when t = 0.",
+        "rationale": "The initial value is 750, the coefficient."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "In f(t) = a·b^t, the base b = 1.15 is the factor applied each year: a 15% increase.",
+    "correct_choice": "A",
+    "explanation": "In f(t) = a·b^t, the base b = 1.02 is the factor applied each year: a 2% increase.",
     "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
@@ -439,7 +439,7 @@
       "interpret",
       "family:ex_interpret"
     ],
-    "answer_verification": "base=1.15"
+    "answer_verification": "base=1.02"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-q10",
@@ -453,31 +453,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 10 and f(3) = 1250. Which statement about f is supported by the table?",
+    "prompt": "The table gives values of a function f with f(0) = 15 and f(3) = 30. Which statement about f is supported by the table?",
     "choices": [
       {
         "id": "A",
-        "text": "f is exponential, because each output is 40 more than the previous output.",
-        "rationale": "Exponential growth is a constant ratio, not a constant difference."
+        "text": "f is linear, because each output is 5 more than the previous output.",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "f is linear, because the outputs increase as x increases.",
-        "rationale": "Increasing outputs alone don't make a function linear; check the differences."
+        "text": "f is exponential, because each output is 4/3 times the previous output.",
+        "rationale": "The ratios 4/3 and 5/4 differ, so the ratio isn't constant."
       },
       {
         "id": "C",
-        "text": "f is linear, because each output increases by 40.",
-        "rationale": "The differences 40, 200, 1000 are not constant."
+        "text": "f is linear, because each output is 5 times the previous output.",
+        "rationale": "Linear growth is a constant difference, not a constant ratio."
       },
       {
         "id": "D",
-        "text": "f is exponential, because each output is 5 times the previous output.",
-        "rationale": "Correct."
+        "text": "f is exponential, because the outputs increase as x increases.",
+        "rationale": "Increasing outputs alone don't make a function exponential; check the ratios."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Ratios of consecutive outputs: 50/10 = 250/50 = 1250/250 = 5, a constant ratio, so f is exponential.",
+    "correct_choice": "A",
+    "explanation": "Differences of consecutive outputs: 5, 5, 5, a constant 5, so f is linear.",
     "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
@@ -496,24 +496,24 @@
         "rows": [
           [
             "0",
-            "10"
+            "15"
           ],
           [
             "1",
-            "50"
+            "20"
           ],
           [
             "2",
-            "250"
+            "25"
           ],
           [
             "3",
-            "1250"
+            "30"
           ]
         ]
       }
     },
-    "answer_verification": "exp [10, 50, 250, 1250]"
+    "answer_verification": "lin [15, 20, 25, 30]"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-q11",
@@ -527,31 +527,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "$1200 is invested at an annual rate of 8%, compounded monthly. Which expression gives the value, in dollars, after 2 years?",
+    "prompt": "$5000 is invested at an annual rate of 4%, compounded monthly. Which expression gives the value, in dollars, after 3 years?",
     "choices": [
       {
         "id": "A",
-        "text": "1200(1 + 0.08/12)^(12·2)",
+        "text": "5000(1 + 0.04/12)^(12·3)",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1200(1 + 0.08/12)^2",
-        "rationale": "The exponent counts compounding periods: 12·2."
+        "text": "5000(1 + 0.04)^3",
+        "rationale": "That compounds once a year; divide the rate by 12 and multiply the exponent by 12."
       },
       {
         "id": "C",
-        "text": "1200(1 + 0.08·12)^(12·2)",
+        "text": "5000(1 + 0.04·12)^(12·3)",
         "rationale": "Divide the annual rate by the number of periods; don't multiply."
       },
       {
         "id": "D",
-        "text": "1200(1 + 0.08)^2",
-        "rationale": "That compounds once a year; divide the rate by 12 and multiply the exponent by 12."
+        "text": "5000(1 + 0.04/12)^3",
+        "rationale": "The exponent counts compounding periods: 12·3."
       }
     ],
     "correct_choice": "A",
-    "explanation": "A = P(1 + r/n)^(nt) with r = 0.08, n = 12, t = 2: 1200(1 + 0.08/12)^(12·2).",
+    "explanation": "A = P(1 + r/n)^(nt) with r = 0.04, n = 12, t = 3: 5000(1 + 0.04/12)^(12·3).",
     "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
@@ -559,7 +559,7 @@
       "compound",
       "family:ex_compound"
     ],
-    "answer_verification": "1200(1 + 0.08/12)^(12·2)"
+    "answer_verification": "5000(1 + 0.04/12)^(12·3)"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-q12",
@@ -573,31 +573,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A quantity is measured at times t = 0, 1, 2, 3 and takes the values 64, 192, 576, 1728. Which function best models the quantity Q(t)?",
+    "prompt": "A quantity is measured at times t = 0, 1, 2, 3 and takes the values 4, 8, 16, 32. Which function best models the quantity Q(t)?",
     "choices": [
       {
         "id": "A",
-        "text": "Q(t) = 64(3)^t",
-        "rationale": "Correct."
+        "text": "Q(t) = 4 + 4t",
+        "rationale": "The differences are not constant, so the model is not linear."
       },
       {
         "id": "B",
-        "text": "Q(t) = 64(3)t",
-        "rationale": "t belongs in the exponent."
+        "text": "Q(t) = 4(2)^t",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Q(t) = 192(3)^t",
-        "rationale": "Q(0) = 64, so the coefficient is 64."
+        "text": "Q(t) = 8(2)^t",
+        "rationale": "Q(0) = 4, so the coefficient is 4."
       },
       {
         "id": "D",
-        "text": "Q(t) = 64 + 128t",
-        "rationale": "The differences are not constant, so the model is not linear."
+        "text": "Q(t) = 4(2)t",
+        "rationale": "t belongs in the exponent."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Consecutive values have constant ratio 3, so Q(t) = 64·(3)^t.",
+    "correct_choice": "B",
+    "explanation": "Consecutive values have constant ratio 2, so Q(t) = 4·(2)^t.",
     "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
@@ -605,6 +605,6 @@
       "identify",
       "family:ex_identify_type"
     ],
-    "answer_verification": "Q(t) = 64(3)^t"
+    "answer_verification": "Q(t) = 4(2)^t"
   }
 ]

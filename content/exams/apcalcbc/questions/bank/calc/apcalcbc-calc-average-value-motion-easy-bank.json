@@ -10,38 +10,104 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "average_value",
-    "prompt": "What is the average value of f(x) = 2x − 2 on the interval [2, 6]?",
+    "subskill": "motion",
+    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. What is the displacement of the particle, in meters, from t = 0 to t = 8?",
     "choices": [
       {
         "id": "A",
-        "text": "24",
-        "rationale": "Divide the integral by the length of the interval."
-      },
-      {
-        "id": "B",
-        "text": "7",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "6",
+        "text": "3",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "−3",
+        "rationale": "Keep the sign of each region."
+      },
+      {
+        "id": "C",
+        "text": "9",
+        "rationale": "That is the total distance. Displacement counts motion in the negative direction as negative."
+      },
+      {
         "id": "D",
-        "text": "2",
-        "rationale": "That is the average rate of change."
+        "text": "−2",
+        "rationale": "That is a change in velocity. Displacement is the area under the graph."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "(1/(4))·(integral from 2 to 6) = 24/4 = 6.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Displacement is the signed area between the graph and the t-axis: −1.5 on [0, 3], 6 on [3, 7], −1.5 on [7, 8]. The total is 3.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "average-value",
-      "family:ia_average"
+      "graph",
+      "motion",
+      "displacement",
+      "family:gm_velocity_distance"
     ],
-    "answer_verification": "val=6"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Velocity of a particle",
+        "x_label": "t (seconds)",
+        "y_label": "v (m/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                -1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                -3
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (0,-1) (3,0) (6,3) (7,0) (8,-3). It is the graph of v: line segments joining (0, -1), (3, 0), (6, 3), (7, 0), (8, -3). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "3"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0002",
@@ -54,38 +120,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "accumulation",
-    "prompt": "Water flows into a tank at a rate of r(t) = 4t + 5 liters per hour. How many liters are added from t = 0 to t = 4 hours?",
+    "subskill": "motion",
+    "prompt": "A particle moves along a line with velocity v(t) = 2t − 8. What is its displacement from t = 0 to t = 6?",
     "choices": [
       {
         "id": "A",
-        "text": "21",
-        "rationale": "That is the rate at the end."
+        "text": "12",
+        "rationale": "Integrate the velocity; do not subtract velocities."
       },
       {
         "id": "B",
-        "text": "16",
-        "rationale": "Integrate the rate."
+        "text": "20",
+        "rationale": "That is the total distance traveled."
       },
       {
         "id": "C",
-        "text": "52",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "That is the velocity at the end."
       },
       {
         "id": "D",
-        "text": "84",
-        "rationale": "The rate is not constant; integrate it."
+        "text": "-12",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The integral of r from 0 to 4 is 52.",
+    "correct_choice": "D",
+    "explanation": "Displacement is the integral of v from 0 to 6: −12.",
     "estimated_time_seconds": 80,
     "tags": [
-      "net-change",
-      "family:ia_accumulation"
+      "motion",
+      "displacement",
+      "family:ia_motion"
     ],
-    "answer_verification": "val=52"
+    "answer_verification": "val=-12"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0003",
@@ -99,38 +166,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "motion",
-    "prompt": "A particle moves along a line with velocity v(t) = 2t − 4. What is its displacement from t = 0 to t = 3?",
+    "prompt": "A particle moves along a line with velocity v(t) = 6t − 6. What is its displacement from t = 0 to t = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "That is the total distance traveled."
-      },
-      {
-        "id": "B",
-        "text": "-3",
+        "text": "0",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "-42",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
         "id": "C",
-        "text": "6",
-        "rationale": "Integrate the velocity; do not subtract velocities."
+        "text": "-6",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "That is the velocity at the end."
+        "text": "-18",
+        "rationale": "This is not what the calculation gives; work through each step again."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Displacement is the integral of v from 0 to 3: −3.",
+    "correct_choice": "A",
+    "explanation": "Displacement is the integral of v from 0 to 2: 0.",
     "estimated_time_seconds": 80,
     "tags": [
       "motion",
       "displacement",
       "family:ia_motion"
     ],
-    "answer_verification": "val=-3"
+    "answer_verification": "val=0"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0004",
@@ -144,38 +211,105 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "motion",
-    "prompt": "A particle moves along a line with velocity v(t) = 2t − 4. What is its displacement from t = 0 to t = 4?",
+    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. What is the displacement of the particle, in meters, from t = 0 to t = 8?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
+        "text": "−1",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "That is the total distance traveled."
+        "text": "0",
+        "rationale": "Find each area from the grid."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "That is the velocity at the end."
+        "text": "5",
+        "rationale": "That is the total distance. Displacement counts motion in the negative direction as negative."
       },
       {
         "id": "D",
-        "text": "-1/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "1",
+        "rationale": "Keep the sign of each region."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Displacement is the integral of v from 0 to 4: 0.",
-    "estimated_time_seconds": 80,
+    "explanation": "Displacement is the signed area between the graph and the t-axis: −1.5 on [0, 3], −1.5 on [3, 6], 2 on [6, 8]. The total is −1.",
+    "estimated_time_seconds": 110,
     "tags": [
+      "graph",
       "motion",
       "displacement",
-      "family:ia_motion"
+      "family:gm_velocity_distance"
     ],
-    "answer_verification": "val=0"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Velocity of a particle",
+        "x_label": "t (seconds)",
+        "y_label": "v (m/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -3,
+        "y_max": 3,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                -1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                -1
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (0,-1) (3,0) (4,-1) (6,0) (7,2) (8,0). It is the graph of v: line segments joining (0, -1), (3, 0), (4, -1), (6, 0), (7, 2), (8, 0). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), -3 to 3. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "−1"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0005",
@@ -188,38 +322,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "accumulation",
-    "prompt": "Water flows into a tank at a rate of r(t) = 2t + 8 liters per hour. How many liters are added from t = 0 to t = 4 hours?",
+    "subskill": "motion",
+    "prompt": "A particle moves along a line with velocity v(t) = 6t − 12. What is its displacement from t = 0 to t = 5?",
     "choices": [
       {
         "id": "A",
-        "text": "48",
-        "rationale": "Correct."
+        "text": "30",
+        "rationale": "Integrate the velocity; do not subtract velocities."
       },
       {
         "id": "B",
-        "text": "16",
-        "rationale": "That is the rate at the end."
+        "text": "15",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "Integrate the rate."
+        "text": "18",
+        "rationale": "That is the velocity at the end."
       },
       {
         "id": "D",
-        "text": "64",
-        "rationale": "The rate is not constant; integrate it."
+        "text": "39",
+        "rationale": "That is the total distance traveled."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The integral of r from 0 to 4 is 48.",
+    "correct_choice": "B",
+    "explanation": "Displacement is the integral of v from 0 to 5: 15.",
     "estimated_time_seconds": 80,
     "tags": [
-      "net-change",
-      "family:ia_accumulation"
+      "motion",
+      "displacement",
+      "family:ia_motion"
     ],
-    "answer_verification": "val=48"
+    "answer_verification": "val=15"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0006",
@@ -232,39 +367,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along a line with velocity v(t) = 2t − 6. What is its displacement from t = 0 to t = 5?",
+    "subskill": "accumulation",
+    "prompt": "Customers enter a store at a rate of r(t) = 8t + 3 people per hour. How many people are added from t = 0 to t = 2 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "-5",
-        "rationale": "Correct."
+        "text": "16",
+        "rationale": "Integrate the rate."
       },
       {
         "id": "B",
-        "text": "10",
-        "rationale": "Integrate the velocity; do not subtract velocities."
+        "text": "22",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "13",
-        "rationale": "That is the total distance traveled."
+        "text": "38",
+        "rationale": "The rate is not constant; integrate it."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "That is the velocity at the end."
+        "text": "19",
+        "rationale": "That is the rate at the end."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Displacement is the integral of v from 0 to 5: −5.",
+    "correct_choice": "B",
+    "explanation": "The integral of r from 0 to 2 is 22.",
     "estimated_time_seconds": 80,
     "tags": [
-      "motion",
-      "displacement",
-      "family:ia_motion"
+      "net-change",
+      "family:ia_accumulation"
     ],
-    "answer_verification": "val=-5"
+    "answer_verification": "val=22"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0007",
@@ -278,37 +412,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "average_value",
-    "prompt": "What is the average value of f(x) = −4x − 4 on the interval [0, 2]?",
+    "prompt": "What is the average value of f(x) = 6x + 1 on the interval [2, 4]?",
     "choices": [
       {
         "id": "A",
-        "text": "-8",
-        "rationale": "Correct."
+        "text": "39/2",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
-        "text": "-16",
-        "rationale": "Divide the integral by the length of the interval."
+        "text": "19",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-4",
-        "rationale": "That is the average rate of change."
+        "text": "38",
+        "rationale": "Divide the integral by the length of the interval."
       },
       {
         "id": "D",
-        "text": "-25/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "6",
+        "rationale": "That is the average rate of change."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "(1/(2))·(integral from 0 to 2) = −16/2 = −8.",
+    "correct_choice": "B",
+    "explanation": "(1/(2))·(integral from 2 to 4) = 38/2 = 19.",
     "estimated_time_seconds": 80,
     "tags": [
       "average-value",
       "family:ia_average"
     ],
-    "answer_verification": "val=-8"
+    "answer_verification": "val=19"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0008",
@@ -321,38 +455,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "accumulation",
-    "prompt": "Customers enter a store at a rate of r(t) = 2t + 4 people per hour. How many people are added from t = 0 to t = 3 hours?",
+    "subskill": "motion",
+    "prompt": "A particle moves along a line with velocity v(t) = 6t − 18. What is its displacement from t = 0 to t = 6?",
     "choices": [
       {
         "id": "A",
-        "text": "21",
+        "text": "0",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "30",
-        "rationale": "The rate is not constant; integrate it."
+        "text": "18",
+        "rationale": "That is the velocity at the end."
       },
       {
         "id": "C",
-        "text": "10",
-        "rationale": "That is the rate at the end."
+        "text": "54",
+        "rationale": "That is the total distance traveled."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "Integrate the rate."
+        "text": "36",
+        "rationale": "Integrate the velocity; do not subtract velocities."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The integral of r from 0 to 3 is 21.",
+    "explanation": "Displacement is the integral of v from 0 to 6: 0.",
     "estimated_time_seconds": 80,
     "tags": [
-      "net-change",
-      "family:ia_accumulation"
+      "motion",
+      "displacement",
+      "family:ia_motion"
     ],
-    "answer_verification": "val=21"
+    "answer_verification": "val=0"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0009",
@@ -365,38 +500,108 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "accumulation",
-    "prompt": "Water flows into a tank at a rate of r(t) = 8t + 8 liters per hour. How many liters are added from t = 0 to t = 3 hours?",
+    "subskill": "motion",
+    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. What is the displacement of the particle, in meters, from t = 0 to t = 4?",
     "choices": [
       {
         "id": "A",
-        "text": "60",
-        "rationale": "Correct."
+        "text": "−3",
+        "rationale": "Find each area from the grid."
       },
       {
         "id": "B",
-        "text": "96",
-        "rationale": "The rate is not constant; integrate it."
+        "text": "−2",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "24",
-        "rationale": "Integrate the rate."
+        "text": "−4",
+        "rationale": "Regions above the t-axis count as positive."
       },
       {
         "id": "D",
-        "text": "32",
-        "rationale": "That is the rate at the end."
+        "text": "−5",
+        "rationale": "Find each area from the grid."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The integral of r from 0 to 3 is 60.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Displacement is the signed area between the graph and the t-axis: −3 on [0, 2], 1 on [2, 4]. The total is −2.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "net-change",
-      "family:ia_accumulation"
+      "graph",
+      "motion",
+      "displacement",
+      "family:gm_velocity_distance"
     ],
-    "answer_verification": "val=60"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Velocity of a particle",
+        "x_label": "t (seconds)",
+        "y_label": "v (m/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                -3
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (0,-3) (2,0) (3,1) (4,0) (6,3) (8,0). It is the graph of v: line segments joining (0, -3), (2, 0), (3, 1), (4, 0), (6, 3), (8, 0). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "−2"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0010",
@@ -410,38 +615,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "motion",
-    "prompt": "A particle moves along a line with velocity v(t) = 2t − 2. What is its displacement from t = 0 to t = 2?",
+    "prompt": "A particle moves along a line with velocity v(t) = 6t − 18. What is its displacement from t = 0 to t = 4?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "4",
+        "text": "24",
         "rationale": "Integrate the velocity; do not subtract velocities."
       },
       {
-        "id": "C",
-        "text": "0",
+        "id": "B",
+        "text": "-24",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "2",
+        "id": "C",
+        "text": "30",
         "rationale": "That is the total distance traveled."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "That is the velocity at the end."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Displacement is the integral of v from 0 to 2: 0.",
+    "correct_choice": "B",
+    "explanation": "Displacement is the integral of v from 0 to 4: −24.",
     "estimated_time_seconds": 80,
     "tags": [
       "motion",
       "displacement",
       "family:ia_motion"
     ],
-    "answer_verification": "val=0"
+    "answer_verification": "val=-24"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0011",
@@ -455,37 +660,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "accumulation",
-    "prompt": "Customers enter a store at a rate of r(t) = 8t + 2 people per hour. How many people are added from t = 0 to t = 3 hours?",
+    "prompt": "Water flows into a tank at a rate of r(t) = 6t + 8 liters per hour. How many liters are added from t = 0 to t = 3 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "42",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "24",
+        "text": "18",
         "rationale": "Integrate the rate."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "26",
         "rationale": "That is the rate at the end."
       },
       {
+        "id": "C",
+        "text": "78",
+        "rationale": "The rate is not constant; integrate it."
+      },
+      {
         "id": "D",
-        "text": "10",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "51",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The integral of r from 0 to 3 is 42.",
+    "correct_choice": "D",
+    "explanation": "The integral of r from 0 to 3 is 51.",
     "estimated_time_seconds": 80,
     "tags": [
       "net-change",
       "family:ia_accumulation"
     ],
-    "answer_verification": "val=42"
+    "answer_verification": "val=51"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0012",
@@ -499,37 +704,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "accumulation",
-    "prompt": "Sand is added to a pile at a rate of r(t) = 8t + 5 kilograms per hour. How many kilograms are added from t = 0 to t = 3 hours?",
+    "prompt": "Sand is added to a pile at a rate of r(t) = 2t + 3 kilograms per hour. How many kilograms are added from t = 0 to t = 3 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "29",
-        "rationale": "That is the rate at the end."
-      },
-      {
-        "id": "B",
-        "text": "87",
+        "text": "27",
         "rationale": "The rate is not constant; integrate it."
       },
       {
+        "id": "B",
+        "text": "9",
+        "rationale": "That is the rate at the end."
+      },
+      {
         "id": "C",
-        "text": "51",
-        "rationale": "Correct."
+        "text": "6",
+        "rationale": "Integrate the rate."
       },
       {
         "id": "D",
-        "text": "24",
-        "rationale": "Integrate the rate."
+        "text": "18",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The integral of r from 0 to 3 is 51.",
+    "correct_choice": "D",
+    "explanation": "The integral of r from 0 to 3 is 18.",
     "estimated_time_seconds": 80,
     "tags": [
       "net-change",
       "family:ia_accumulation"
     ],
-    "answer_verification": "val=51"
+    "answer_verification": "val=18"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0013",
@@ -542,41 +747,237 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "average_value",
-    "prompt": "What is the average value of f(x) = 4x + 5 on the interval [−1, 2]?",
+    "subskill": "motion",
+    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. What is the displacement of the particle, in meters, from t = 0 to t = 4?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
+        "text": "2.5",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "21",
-        "rationale": "Divide the integral by the length of the interval."
+        "text": "−3",
+        "rationale": "That is a change in velocity. Displacement is the area under the graph."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "That is the average rate of change."
+        "text": "3.5",
+        "rationale": "That is the total distance. Displacement counts motion in the negative direction as negative."
       },
       {
         "id": "D",
-        "text": "11/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "−2.5",
+        "rationale": "Keep the sign of each region."
       }
     ],
     "correct_choice": "A",
-    "explanation": "(1/(3))·(integral from −1 to 2) = 21/3 = 7.",
-    "estimated_time_seconds": 80,
+    "explanation": "Displacement is the signed area between the graph and the t-axis: 3 on [0, 3], −0.5 on [3, 4]. The total is 2.5.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "average-value",
-      "family:ia_average"
+      "graph",
+      "motion",
+      "displacement",
+      "family:gm_velocity_distance"
     ],
-    "answer_verification": "val=7"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Velocity of a particle",
+        "x_label": "t (seconds)",
+        "y_label": "v (m/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                -1
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                7,
+                3
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (0,2) (3,0) (4,-1) (5,0) (6,3) (7,3) (8,0). It is the graph of v: line segments joining (0, 2), (3, 0), (4, -1), (5, 0), (6, 3), (7, 3), (8, 0). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "2.5"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0014",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcbc-calc-average-value-motion-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "motion",
+    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. What is the displacement of the particle, in meters, from t = 0 to t = 8?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "The area of a triangle is half its base times its height."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "Find each area from the grid."
+      },
+      {
+        "id": "C",
+        "text": "11",
+        "rationale": "That is the total distance. Displacement counts motion in the negative direction as negative."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Displacement is the signed area between the graph and the t-axis: 3 on [0, 2], 4 on [2, 5], −3 on [5, 7], 1 on [7, 8]. The total is 5.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "graph",
+      "motion",
+      "displacement",
+      "family:gm_velocity_distance"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Velocity of a particle",
+        "x_label": "t (seconds)",
+        "y_label": "v (m/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                -3
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (0,3) (2,0) (3,2) (4,2) (5,0) (6,-3) (7,0) (8,2). It is the graph of v: line segments joining (0, 3), (2, 0), (3, 2), (4, 2), (5, 0), (6, -3), (7, 0), (8, 2). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "5"
+  },
+  {
+    "question_id": "apcalcbc-calc-average-value-motion-easy-b0015",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -591,26 +992,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "16",
-        "rationale": "Integrate the velocity; do not subtract velocities."
+        "text": "-116",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "That is the velocity at the end."
+        "text": "-16",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "20",
-        "rationale": "That is the total distance traveled."
+        "text": "-156",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "D",
-        "text": "-16",
-        "rationale": "Correct."
+        "text": "-136",
+        "rationale": "This is not what the calculation gives; work through each step again."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "B",
     "explanation": "Displacement is the integral of v from 0 to 4: −16.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -619,51 +1020,6 @@
       "family:ia_motion"
     ],
     "answer_verification": "val=-16"
-  },
-  {
-    "question_id": "apcalcbc-calc-average-value-motion-easy-b0015",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcbc-calc-average-value-motion-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along a line with velocity v(t) = 6t − 24. What is its displacement from t = 0 to t = 6?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "36",
-        "rationale": "Integrate the velocity; do not subtract velocities."
-      },
-      {
-        "id": "B",
-        "text": "-36",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "12",
-        "rationale": "That is the velocity at the end."
-      },
-      {
-        "id": "D",
-        "text": "60",
-        "rationale": "That is the total distance traveled."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Displacement is the integral of v from 0 to 6: −36.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "motion",
-      "displacement",
-      "family:ia_motion"
-    ],
-    "answer_verification": "val=-36"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0016",
@@ -676,39 +1032,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along a line with velocity v(t) = 6t − 12. What is its displacement from t = 0 to t = 4?",
+    "subskill": "accumulation",
+    "prompt": "Water flows into a tank at a rate of r(t) = 4t + 7 liters per hour. How many liters are added from t = 0 to t = 2 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "-3/2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "12",
-        "rationale": "That is the velocity at the end."
-      },
-      {
-        "id": "C",
-        "text": "0",
+        "text": "22",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "15",
+        "rationale": "That is the rate at the end."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "Integrate the rate."
+      },
+      {
         "id": "D",
-        "text": "24",
-        "rationale": "That is the total distance traveled."
+        "text": "30",
+        "rationale": "The rate is not constant; integrate it."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Displacement is the integral of v from 0 to 4: 0.",
+    "correct_choice": "A",
+    "explanation": "The integral of r from 0 to 2 is 22.",
     "estimated_time_seconds": 80,
     "tags": [
-      "motion",
-      "displacement",
-      "family:ia_motion"
+      "net-change",
+      "family:ia_accumulation"
     ],
-    "answer_verification": "val=0"
+    "answer_verification": "val=22"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0017",
@@ -721,38 +1076,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "average_value",
-    "prompt": "What is the average value of f(x) = 6x − 2 on the interval [0, 2]?",
+    "subskill": "motion",
+    "prompt": "A particle moves along a line with velocity v(t) = 4t − 8. What is its displacement from t = 0 to t = 4?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "That is the average rate of change."
+        "text": "0",
+        "rationale": "Correct."
       },
       {
         "id": "B",
         "text": "8",
-        "rationale": "Divide the integral by the length of the interval."
+        "rationale": "That is the velocity at the end."
       },
       {
         "id": "C",
-        "text": "13/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "16",
+        "rationale": "That is the total distance traveled."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "5/3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "(1/(2))·(integral from 0 to 2) = 8/2 = 4.",
+    "correct_choice": "A",
+    "explanation": "Displacement is the integral of v from 0 to 4: 0.",
     "estimated_time_seconds": 80,
     "tags": [
-      "average-value",
-      "family:ia_average"
+      "motion",
+      "displacement",
+      "family:ia_motion"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "val=0"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0018",
@@ -765,39 +1121,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along a line with velocity v(t) = 6t − 18. What is its displacement from t = 0 to t = 5?",
+    "subskill": "average_value",
+    "prompt": "What is the average value of f(x) = −2x − 4 on the interval [2, 5]?",
     "choices": [
       {
         "id": "A",
-        "text": "-204",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "-9",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
-        "text": "-123",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "-2",
+        "rationale": "That is the average rate of change."
       },
       {
         "id": "C",
-        "text": "-15",
+        "text": "-11",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-150",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "-33",
+        "rationale": "Divide the integral by the length of the interval."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Displacement is the integral of v from 0 to 5: −15.",
+    "explanation": "(1/(3))·(integral from 2 to 5) = −33/3 = −11.",
     "estimated_time_seconds": 80,
     "tags": [
-      "motion",
-      "displacement",
-      "family:ia_motion"
+      "average-value",
+      "family:ia_average"
     ],
-    "answer_verification": "val=-15"
+    "answer_verification": "val=-11"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0019",
@@ -810,38 +1165,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "average_value",
-    "prompt": "What is the average value of f(x) = −6x + 1 on the interval [2, 5]?",
+    "subskill": "accumulation",
+    "prompt": "Water flows into a tank at a rate of r(t) = 6t + 6 liters per hour. How many liters are added from t = 0 to t = 3 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "-6",
-        "rationale": "That is the average rate of change."
+        "text": "45",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "-58/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "18",
+        "rationale": "Integrate the rate."
       },
       {
         "id": "C",
-        "text": "-60",
-        "rationale": "Divide the integral by the length of the interval."
+        "text": "24",
+        "rationale": "That is the rate at the end."
       },
       {
         "id": "D",
-        "text": "-20",
-        "rationale": "Correct."
+        "text": "72",
+        "rationale": "The rate is not constant; integrate it."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "(1/(3))·(integral from 2 to 5) = −60/3 = −20.",
+    "correct_choice": "A",
+    "explanation": "The integral of r from 0 to 3 is 45.",
     "estimated_time_seconds": 80,
     "tags": [
-      "average-value",
-      "family:ia_average"
+      "net-change",
+      "family:ia_accumulation"
     ],
-    "answer_verification": "val=-20"
+    "answer_verification": "val=45"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-easy-b0020",
@@ -854,38 +1209,37 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along a line with velocity v(t) = 2t − 8. What is its displacement from t = 0 to t = 5?",
+    "subskill": "average_value",
+    "prompt": "What is the average value of f(x) = 6x − 5 on the interval [1, 3]?",
     "choices": [
       {
         "id": "A",
-        "text": "17",
-        "rationale": "That is the total distance traveled."
+        "text": "6",
+        "rationale": "That is the average rate of change."
       },
       {
         "id": "B",
-        "text": "-15",
+        "text": "7",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "10",
-        "rationale": "Integrate the velocity; do not subtract velocities."
+        "text": "14",
+        "rationale": "Divide the integral by the length of the interval."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "That is the velocity at the end."
+        "text": "9",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Displacement is the integral of v from 0 to 5: −15.",
+    "explanation": "(1/(2))·(integral from 1 to 3) = 14/2 = 7.",
     "estimated_time_seconds": 80,
     "tags": [
-      "motion",
-      "displacement",
-      "family:ia_motion"
+      "average-value",
+      "family:ia_average"
     ],
-    "answer_verification": "val=-15"
+    "answer_verification": "val=7"
   }
 ]

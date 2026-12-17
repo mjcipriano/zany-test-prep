@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "exponential_log_inverses",
-    "prompt": "If f(x) = 3^(x − 4) − 3, which is f⁻¹(x)?",
+    "prompt": "If f(x) = 5^(x + 5) − 5, which is f⁻¹(x)?",
     "choices": [
       {
         "id": "A",
-        "text": "log₃(x − 4) − 3",
-        "rationale": "The roles of the two shifts swap in the inverse."
+        "text": "log₅(x + 5) − 5",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "log₃(x) + 7",
+        "text": "log₅(x) + 0",
         "rationale": "Subtract k inside the logarithm."
       },
       {
         "id": "C",
-        "text": "log₃(x + 3) + 4",
-        "rationale": "Correct."
+        "text": "log₅(x − 5) + 5",
+        "rationale": "Undo each shift with the opposite operation."
       },
       {
         "id": "D",
-        "text": "log₃(x − 3) − 4",
-        "rationale": "Undo each shift with the opposite operation."
+        "text": "5^(x + 5) − 5",
+        "rationale": "The inverse of an exponential is a logarithm."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Solve y = 3^(x − 4) − 3: y + 3 = 3^(x − 4), so x = log₃(y + 3) + 4.",
+    "correct_choice": "A",
+    "explanation": "Solve y = 5^(x + 5) − 5: y + 5 = 5^(x + 5), so x = log₅(y + 5) − 5.",
     "estimated_time_seconds": 80,
     "tags": [
       "inverse",
       "logarithm",
       "family:fc_exp_log"
     ],
-    "answer_verification": "log₃(x + 3) + 4"
+    "answer_verification": "log₅(x + 5) − 5"
   },
   {
     "question_id": "apprecalc-precalc-exp-log-models-medium-q02",
@@ -56,12 +56,12 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "logarithmic_equations",
-    "prompt": "What value of x satisfies log₂(x + 3) = 2?",
+    "prompt": "What value of x satisfies log₃(x + 2) = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
-        "rationale": "Subtract the constant after converting."
+        "text": "-1",
+        "rationale": "The base of the logarithm is the base of the power."
       },
       {
         "id": "B",
@@ -70,17 +70,17 @@
       },
       {
         "id": "C",
-        "text": "4",
+        "text": "-4",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "-2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "5",
+        "rationale": "Subtract the constant after converting."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Rewrite in exponential form: x + 3 = 2² = 4, so x = 1.",
+    "explanation": "Rewrite in exponential form: x + 2 = 3¹ = 3, so x = 1.",
     "estimated_time_seconds": 80,
     "tags": [
       "logarithms",
@@ -101,31 +101,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "exponential_models",
-    "prompt": "The value of an investment after t years is modeled by V(t) = 1500(1.06)ᵗ. Which statement describes how the value changes?",
+    "prompt": "The value of an investment after t years is modeled by V(t) = 800(1.02)ᵗ. Which statement describes how the value changes?",
     "choices": [
       {
         "id": "A",
-        "text": "It increases by 1500 each year",
+        "text": "It increases by 800 each year",
         "rationale": "That is the initial value; an exponential model changes by a constant percentage."
       },
       {
         "id": "B",
-        "text": "It decreases by 6% each year",
-        "rationale": "A base above 1 means growth; a base below 1 means decay."
+        "text": "It increases by 2% each year",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "It increases by 1.06% each year",
+        "text": "It increases by 1.02% each year",
         "rationale": "Compare the base with 1: the difference is the rate."
       },
       {
         "id": "D",
-        "text": "It increases by 6% each year",
-        "rationale": "Correct."
+        "text": "It decreases by 2% each year",
+        "rationale": "A base above 1 means growth; a base below 1 means decay."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The base 1.06 is 1 + 0.06, so the value changes by 6% per year.",
+    "correct_choice": "B",
+    "explanation": "The base 1.02 is 1 + 0.02, so the value changes by 2% per year.",
     "estimated_time_seconds": 80,
     "tags": [
       "exponential",
@@ -133,10 +133,319 @@
       "percent",
       "family:xm_growth"
     ],
-    "answer_verification": "It increases by 6% each year"
+    "answer_verification": "It increases by 2% each year"
   },
   {
     "question_id": "apprecalc-precalc-exp-log-models-medium-q04",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exp_log_models",
+    "lesson_id": "apprecalc-precalc-exp-log-models-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "semi_log",
+    "prompt": "Data on a semi-log plot follow the line log₁₀ y = 2 + 0.25x. What is the value of y when x = 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1000",
+        "rationale": "At x = 0 the slope term contributes nothing."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "That is log₁₀ y; convert back to y."
+      },
+      {
+        "id": "C",
+        "text": "100",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "10000",
+        "rationale": "y = 10 raised to the power 2."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "At x = 0, log₁₀ y = 2, so y = 10² = 100.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "exponential",
+      "semi-log",
+      "family:xm_semilog"
+    ],
+    "answer_verification": "val=100"
+  },
+  {
+    "question_id": "apprecalc-precalc-exp-log-models-medium-q05",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exp_log_models",
+    "lesson_id": "apprecalc-precalc-exp-log-models-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_validation",
+    "prompt": "A linear model was fitted to a set of data, and the residuals are plotted against x. Is a linear model appropriate for these data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Yes: the residuals are scattered above and below 0 with no clear pattern",
+        "rationale": "Look again: the residuals are positive at both ends and negative in the middle (or the reverse), a clear pattern."
+      },
+      {
+        "id": "B",
+        "text": "No: the residuals follow a curved pattern, so the relationship is not linear",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "No: some of the residuals are negative, so the line sits too high",
+        "rationale": "Any line of fit has points above it and below it, so some residuals are always negative."
+      },
+      {
+        "id": "D",
+        "text": "Yes: the residuals add up to about 0, which is all that a good linear model needs",
+        "rationale": "Residuals of a least-squares line always add up to about 0; what matters is whether they show a pattern."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The residuals are positive at both ends and negative in the middle: a curved pattern, which means the data bend away from the line and a linear model is not appropriate.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "graph",
+      "models",
+      "residuals",
+      "family:pg_model_fit"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Residuals of a linear model",
+        "x_label": "x",
+        "y_label": "Residual",
+        "x_min": 0,
+        "x_max": 9,
+        "y_min": -3,
+        "y_max": 3,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "y_ticks": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 1.0,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": 0.0,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": -0.5,
+            "color": "accent"
+          },
+          {
+            "x": 4,
+            "y": -1.0,
+            "color": "accent"
+          },
+          {
+            "x": 5,
+            "y": -1.0,
+            "color": "accent"
+          },
+          {
+            "x": 6,
+            "y": -0.5,
+            "color": "accent"
+          },
+          {
+            "x": 7,
+            "y": -0.5,
+            "color": "accent"
+          },
+          {
+            "x": 8,
+            "y": 1.5,
+            "color": "accent"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 0
+          }
+        ],
+        "alt": "Residual plot with points (1, 1), (2, 0), (3, -0.5), (4, -1), (5, -1), (6, -0.5), (7, -0.5), (8, 1.5) and a dashed line at residual 0. Horizontal axis: x, 0 to 9. Vertical axis: residual, -3 to 3. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "No: the residuals follow a curved pattern, so the relationship is not linear"
+  },
+  {
+    "question_id": "apprecalc-precalc-exp-log-models-medium-q06",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exp_log_models",
+    "lesson_id": "apprecalc-precalc-exp-log-models-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "exponential_log_inverses",
+    "prompt": "If f(x) = 3^(x − 1) + 2, which is f⁻¹(x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "log₃(x) − 1",
+        "rationale": "Subtract k inside the logarithm."
+      },
+      {
+        "id": "B",
+        "text": "log₃(x − 2) + 1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "log₃(x − 1) + 2",
+        "rationale": "The roles of the two shifts swap in the inverse."
+      },
+      {
+        "id": "D",
+        "text": "log₃(x + 2) − 1",
+        "rationale": "Undo each shift with the opposite operation."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Solve y = 3^(x − 1) + 2: y − 2 = 3^(x − 1), so x = log₃(y − 2) + 1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inverse",
+      "logarithm",
+      "family:fc_exp_log"
+    ],
+    "answer_verification": "log₃(x − 2) + 1"
+  },
+  {
+    "question_id": "apprecalc-precalc-exp-log-models-medium-q07",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exp_log_models",
+    "lesson_id": "apprecalc-precalc-exp-log-models-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "logarithmic_equations",
+    "prompt": "What value of x satisfies log₂(x + 3) = 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "Subtract the constant after converting."
+      },
+      {
+        "id": "D",
+        "text": "-2",
+        "rationale": "The base of the logarithm is the base of the power."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Rewrite in exponential form: x + 3 = 2¹ = 2, so x = −1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "logarithms",
+      "equations",
+      "family:xm_equations"
+    ],
+    "answer_verification": "val=-1"
+  },
+  {
+    "question_id": "apprecalc-precalc-exp-log-models-medium-q08",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exp_log_models",
+    "lesson_id": "apprecalc-precalc-exp-log-models-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "exponential_models",
+    "prompt": "The value of an investment after t years is modeled by V(t) = 250(0.97)ᵗ. Which statement describes how the value changes?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It decreases by 250 each year",
+        "rationale": "That is the initial value; an exponential model changes by a constant percentage."
+      },
+      {
+        "id": "B",
+        "text": "It decreases by 3% each year",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "It decreases by 0.97% each year",
+        "rationale": "Compare the base with 1: the difference is the rate."
+      },
+      {
+        "id": "D",
+        "text": "It increases by 3% each year",
+        "rationale": "A base above 1 means growth; a base below 1 means decay."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The base 0.97 is 1 − 0.03, so the value changes by 3% per year.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "exponential",
+      "models",
+      "percent",
+      "family:xm_growth"
+    ],
+    "answer_verification": "It decreases by 3% each year"
+  },
+  {
+    "question_id": "apprecalc-precalc-exp-log-models-medium-q09",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -151,13 +460,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "100",
+        "rationale": "y = 10 raised to the power 0."
       },
       {
         "id": "B",
-        "text": "100",
-        "rationale": "y = 10 raised to the power 0."
+        "text": "10",
+        "rationale": "At x = 0 the slope term contributes nothing."
       },
       {
         "id": "C",
@@ -166,11 +475,11 @@
       },
       {
         "id": "D",
-        "text": "10",
-        "rationale": "At x = 0 the slope term contributes nothing."
+        "text": "1",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "D",
     "explanation": "At x = 0, log₁₀ y = 0, so y = 10⁰ = 1.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -179,232 +488,6 @@
       "family:xm_semilog"
     ],
     "answer_verification": "val=1"
-  },
-  {
-    "question_id": "apprecalc-precalc-exp-log-models-medium-q05",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exp_log_models",
-    "lesson_id": "apprecalc-precalc-exp-log-models-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "exponential_log_inverses",
-    "prompt": "If f(x) = 5^(x + 1) − 5, which is f⁻¹(x)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "log₅(x + 1) − 5",
-        "rationale": "The roles of the two shifts swap in the inverse."
-      },
-      {
-        "id": "B",
-        "text": "log₅(x) + 4",
-        "rationale": "Subtract k inside the logarithm."
-      },
-      {
-        "id": "C",
-        "text": "log₅(x + 5) − 1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "log₅(x − 5) + 1",
-        "rationale": "Undo each shift with the opposite operation."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Solve y = 5^(x + 1) − 5: y + 5 = 5^(x + 1), so x = log₅(y + 5) − 1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "logarithm",
-      "family:fc_exp_log"
-    ],
-    "answer_verification": "log₅(x + 5) − 1"
-  },
-  {
-    "question_id": "apprecalc-precalc-exp-log-models-medium-q06",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exp_log_models",
-    "lesson_id": "apprecalc-precalc-exp-log-models-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "logarithmic_equations",
-    "prompt": "What value of x satisfies log₂(x + 6) = 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-7",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "10",
-        "rationale": "Subtract the constant after converting."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Rewrite in exponential form: x + 6 = 2² = 4, so x = −2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "logarithms",
-      "equations",
-      "family:xm_equations"
-    ],
-    "answer_verification": "val=-2"
-  },
-  {
-    "question_id": "apprecalc-precalc-exp-log-models-medium-q07",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exp_log_models",
-    "lesson_id": "apprecalc-precalc-exp-log-models-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "exponential_models",
-    "prompt": "The value of an investment after t years is modeled by V(t) = 1500(0.92)ᵗ. Which statement describes how the value changes?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It increases by 8% each year",
-        "rationale": "A base above 1 means growth; a base below 1 means decay."
-      },
-      {
-        "id": "B",
-        "text": "It decreases by 0.92% each year",
-        "rationale": "Compare the base with 1: the difference is the rate."
-      },
-      {
-        "id": "C",
-        "text": "It decreases by 1500 each year",
-        "rationale": "That is the initial value; an exponential model changes by a constant percentage."
-      },
-      {
-        "id": "D",
-        "text": "It decreases by 8% each year",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The base 0.92 is 1 − 0.08, so the value changes by 8% per year.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "exponential",
-      "models",
-      "percent",
-      "family:xm_growth"
-    ],
-    "answer_verification": "It decreases by 8% each year"
-  },
-  {
-    "question_id": "apprecalc-precalc-exp-log-models-medium-q08",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exp_log_models",
-    "lesson_id": "apprecalc-precalc-exp-log-models-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "semi_log",
-    "prompt": "Data on a semi-log plot follow the line log₁₀ y = 2 + 2x. What is the value of y when x = 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10000",
-        "rationale": "y = 10 raised to the power 2."
-      },
-      {
-        "id": "B",
-        "text": "100",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "That is log₁₀ y; convert back to y."
-      },
-      {
-        "id": "D",
-        "text": "1000",
-        "rationale": "At x = 0 the slope term contributes nothing."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "At x = 0, log₁₀ y = 2, so y = 10² = 100.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "exponential",
-      "semi-log",
-      "family:xm_semilog"
-    ],
-    "answer_verification": "val=100"
-  },
-  {
-    "question_id": "apprecalc-precalc-exp-log-models-medium-q09",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exp_log_models",
-    "lesson_id": "apprecalc-precalc-exp-log-models-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "exponential_log_inverses",
-    "prompt": "If f(x) = 5^(x − 5) − 2, which is f⁻¹(x)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "log₅(x − 5) − 2",
-        "rationale": "The roles of the two shifts swap in the inverse."
-      },
-      {
-        "id": "B",
-        "text": "log₅(x − 2) − 5",
-        "rationale": "Undo each shift with the opposite operation."
-      },
-      {
-        "id": "C",
-        "text": "log₅(x + 2) + 5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "log₅(x) + 7",
-        "rationale": "Subtract k inside the logarithm."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Solve y = 5^(x − 5) − 2: y + 2 = 5^(x − 5), so x = log₅(y + 2) + 5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "logarithm",
-      "family:fc_exp_log"
-    ],
-    "answer_verification": "log₅(x + 2) + 5"
   },
   {
     "question_id": "apprecalc-precalc-exp-log-models-medium-q10",
@@ -417,39 +500,122 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "logarithmic_equations",
-    "prompt": "What value of x satisfies log₅(x − 6) = 2?",
+    "subskill": "model_validation",
+    "prompt": "A linear model was fitted to a set of data, and the residuals are plotted against x. Is a linear model appropriate for these data?",
     "choices": [
       {
         "id": "A",
-        "text": "38",
-        "rationale": "The base of the logarithm is the base of the power."
-      },
-      {
-        "id": "B",
-        "text": "19",
-        "rationale": "Subtract the constant after converting."
-      },
-      {
-        "id": "C",
-        "text": "31",
+        "text": "Yes: the residuals are scattered above and below 0 with no clear pattern",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "No: some of the residuals are negative, so the line sits too high",
+        "rationale": "Any line of fit has points above it and below it, so some residuals are always negative."
+      },
+      {
+        "id": "C",
+        "text": "Yes: the residuals add up to about 0, which is all that a good linear model needs",
+        "rationale": "Residuals of a least-squares line always add up to about 0; what matters is whether they show a pattern."
+      },
+      {
         "id": "D",
-        "text": "16",
-        "rationale": "A logarithm equation converts to a power, not a product."
+        "text": "No: the residuals follow a curved pattern, so the relationship is not linear",
+        "rationale": "The residuals jump above and below 0 with no curve or trend to them."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Rewrite in exponential form: x − 6 = 5² = 25, so x = 31.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The residuals fall above and below 0 with no pattern, which is what a suitable model leaves behind.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "logarithms",
-      "equations",
-      "family:xm_equations"
+      "graph",
+      "models",
+      "residuals",
+      "family:pg_model_fit"
     ],
-    "answer_verification": "val=31"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Residuals of a linear model",
+        "x_label": "x",
+        "y_label": "Residual",
+        "x_min": 0,
+        "x_max": 9,
+        "y_min": -3,
+        "y_max": 3,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "y_ticks": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 0.5,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": -0.5,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": -1,
+            "color": "accent"
+          },
+          {
+            "x": 4,
+            "y": 2,
+            "color": "accent"
+          },
+          {
+            "x": 5,
+            "y": -2,
+            "color": "accent"
+          },
+          {
+            "x": 6,
+            "y": 1.5,
+            "color": "accent"
+          },
+          {
+            "x": 7,
+            "y": 1,
+            "color": "accent"
+          },
+          {
+            "x": 8,
+            "y": -1.5,
+            "color": "accent"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 0
+          }
+        ],
+        "alt": "Residual plot with points (1, 0.5), (2, -0.5), (3, -1), (4, 2), (5, -2), (6, 1.5), (7, 1), (8, -1.5) and a dashed line at residual 0. Horizontal axis: x, 0 to 9. Vertical axis: residual, -3 to 3. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "Yes: the residuals are scattered above and below 0 with no clear pattern"
   },
   {
     "question_id": "apprecalc-precalc-exp-log-models-medium-q11",
@@ -462,40 +628,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "exponential_models",
-    "prompt": "The value of an investment after t years is modeled by V(t) = 40(1.02)ᵗ. Which statement describes how the value changes?",
+    "subskill": "exponential_log_inverses",
+    "prompt": "If f(x) = 3^(x + 5) + 2, which is f⁻¹(x)?",
     "choices": [
       {
         "id": "A",
-        "text": "It increases by 1.02% each year",
-        "rationale": "Compare the base with 1: the difference is the rate."
-      },
-      {
-        "id": "B",
-        "text": "It decreases by 2% each year",
-        "rationale": "A base above 1 means growth; a base below 1 means decay."
-      },
-      {
-        "id": "C",
-        "text": "It increases by 2% each year",
+        "text": "log₃(x − 2) − 5",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "log₃(x + 2) + 5",
+        "rationale": "Undo each shift with the opposite operation."
+      },
+      {
+        "id": "C",
+        "text": "log₃(x) − 7",
+        "rationale": "Subtract k inside the logarithm."
+      },
+      {
         "id": "D",
-        "text": "It increases by 40 each year",
-        "rationale": "That is the initial value; an exponential model changes by a constant percentage."
+        "text": "log₃(x + 5) + 2",
+        "rationale": "The roles of the two shifts swap in the inverse."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The base 1.02 is 1 + 0.02, so the value changes by 2% per year.",
+    "correct_choice": "A",
+    "explanation": "Solve y = 3^(x + 5) + 2: y − 2 = 3^(x + 5), so x = log₃(y − 2) − 5.",
     "estimated_time_seconds": 80,
     "tags": [
-      "exponential",
-      "models",
-      "percent",
-      "family:xm_growth"
+      "inverse",
+      "logarithm",
+      "family:fc_exp_log"
     ],
-    "answer_verification": "It increases by 2% each year"
+    "answer_verification": "log₃(x − 2) − 5"
   },
   {
     "question_id": "apprecalc-precalc-exp-log-models-medium-q12",
@@ -508,38 +673,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "semi_log",
-    "prompt": "Data on a semi-log plot follow the line log₁₀ y = 1 + 0.5x. What is the value of y when x = 0?",
+    "subskill": "logarithmic_equations",
+    "prompt": "What value of x satisfies log₅(x + 3) = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "Correct."
+        "text": "-2",
+        "rationale": "The base of the logarithm is the base of the power."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "y = 10 raised to the power 1."
+        "text": "8",
+        "rationale": "Subtract the constant after converting."
       },
       {
         "id": "C",
-        "text": "1000",
-        "rationale": "y = 10 raised to the power 1."
+        "text": "2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "100",
-        "rationale": "At x = 0 the slope term contributes nothing."
+        "text": "-1",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "At x = 0, log₁₀ y = 1, so y = 10¹ = 10.",
+    "correct_choice": "C",
+    "explanation": "Rewrite in exponential form: x + 3 = 5¹ = 5, so x = 2.",
     "estimated_time_seconds": 80,
     "tags": [
-      "exponential",
-      "semi-log",
-      "family:xm_semilog"
+      "logarithms",
+      "equations",
+      "family:xm_equations"
     ],
-    "answer_verification": "val=10"
+    "answer_verification": "val=2"
   }
 ]

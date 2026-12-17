@@ -4,11 +4,12 @@ Unit 1 (basic economic concepts) is the same table as AP Macroeconomics uses.
 """
 from __future__ import annotations
 
-from .ap_core import dec, retrying, table_of
-from .econ_graphs import mg_equilibrium, mg_monopoly, mg_ppc, mg_shift
+from .ap_core import Degenerate, dec, retrying, table_of, text
+from .econ_graphs import (mg_equilibrium, mg_externality, mg_firm, mg_labor, mg_lorenz, mg_moncomp, mg_monopoly,
+                          mg_monopoly_cost, mg_ppc, mg_shift, mg_tax)
 from .teaching_ap import card
 from .concept_gen import topic
-from .macro_gen import BASICS, BASICS_INTRO, BASICS_OVERLAP, ec_advantage, money, n, nq
+from .macro_gen import BASICS, BASICS_INTRO, BASICS_OVERLAP, ec_advantage, money, n, nq, spread
 
 TAGS = ["microeconomics"]
 
@@ -17,13 +18,15 @@ OVERLAPS = {
     "mic_markets": ("change in demand ~ normal good, inferior good, substitute goods, complementary goods, "
                     "change in quantity demanded; deadweight loss ~ price ceiling, price floor, tax incidence; "
                     "consumer surplus ~ producer surplus; normal good ~ inferior good; "
-                    "substitute goods ~ complementary goods"),
+                    "substitute goods ~ complementary goods; total surplus ~ consumer surplus, producer surplus, deadweight loss"),
     "mic_elasticity": ("price elasticity of demand ~ elastic demand, inelastic demand, total revenue test, "
                        "perfectly inelastic demand; elastic demand ~ total revenue test; "
                        "inelastic demand ~ total revenue test, perfectly inelastic demand; "
                        "income elasticity of demand ~ cross-price elasticity of demand; "
                        "utility ~ marginal utility, law of diminishing marginal utility; "
-                       "marginal utility ~ law of diminishing marginal utility, utility-maximizing rule"),
+                       "marginal utility ~ law of diminishing marginal utility, utility-maximizing rule; "
+                       "perfectly elastic demand ~ elastic demand, price elasticity of demand; "
+                       "unit elastic demand ~ price elasticity of demand, total revenue test"),
     "mic_costs": ("marginal product ~ law of diminishing marginal returns; explicit cost ~ fixed cost, variable cost, "
                   "accounting profit; implicit cost ~ economic profit; accounting profit ~ economic profit; "
                   "average total cost ~ economies of scale, diseconomies of scale, marginal cost; "
@@ -33,7 +36,7 @@ OVERLAPS = {
                        "total cost ~ average fixed cost, average variable cost"),
     "mic_policy": ("progressive tax ~ marginal tax rate, income redistribution; tariff ~ import quota, excise tax, world price; "
                    "socially optimal price ~ fair-return price; regressive tax ~ excise tax; world price ~ import quota; "
-                   "proportional tax ~ marginal tax rate"),
+                   "proportional tax ~ marginal tax rate; lump-sum tax ~ regressive tax, excise tax"),
     "mic_competition": ("perfect competition ~ price taker, free entry and exit; price taker ~ marginal revenue; "
                         "profit-maximizing rule ~ marginal revenue, allocative efficiency, short-run supply curve; "
                         "shutdown rule ~ short-run supply curve, sunk cost; normal profit ~ long-run equilibrium; "
@@ -43,7 +46,8 @@ OVERLAPS = {
                       "natural monopoly ~ barrier to entry; "
                       "monopolistic competition ~ product differentiation, excess capacity; "
                       "oligopoly ~ cartel, game theory; game theory ~ dominant strategy, Nash equilibrium; "
-                      "dominant strategy ~ Nash equilibrium; cartel ~ Nash equilibrium"),
+                      "dominant strategy ~ Nash equilibrium; cartel ~ Nash equilibrium; "
+                      "perfect price discrimination ~ price discrimination, monopoly"),
     "mic_factors": ("marginal revenue product ~ profit-maximizing hiring rule, derived demand; "
                     "marginal factor cost ~ profit-maximizing hiring rule, monopsony; "
                     "least-cost rule ~ profit-maximizing hiring rule; minimum wage ~ labor union; "
@@ -51,7 +55,10 @@ OVERLAPS = {
     "mic_failure": ("negative externality ~ marginal social cost, Pigouvian tax; "
                     "positive externality ~ marginal social benefit, subsidy; "
                     "public good ~ nonrival, nonexcludable, free rider; free rider ~ nonexcludable; "
-                    "nonrival ~ nonexcludable; Lorenz curve ~ Gini coefficient"),
+                    "nonrival ~ nonexcludable; Lorenz curve ~ Gini coefficient; "
+                    "socially optimal quantity ~ marginal social cost, marginal social benefit, negative externality, "
+                    "positive externality, Pigouvian tax; private good ~ public good; "
+                    "common resource ~ nonexcludable, negative externality, public good, free rider"),
 }
 
 
@@ -168,6 +175,8 @@ def mi_utility(rng, d):
         if rng.random() < 0.5:          # either good may be named first
             a, b = b, a
         mua, mub = pa * ra, pb * rb     # a: cheaper, more utils per dollar; b: dearer, more utils per unit
+        if mub <= mua:
+            raise Degenerate("the dearer good must give more utils a unit, or 'buy the one with more utils' is no trap")
         first, second = (a, pa, mua), (b, pb, mub)
         if rng.random() < 0.5:
             first, second = second, first
@@ -354,21 +363,21 @@ def mi_mrp(rng, d):
                    (f"{money(mp + price)} a day", "Multiply; do not add.")],
                   sub="factor_markets", tags=TAGS + ["mrp"], why=f"MRP = marginal product × price = {mp} × ${price} = {money(mp * price)}.")
     if d == "medium":
-        mps = sorted(rng.sample([2, 4, 5, 6, 8, 10, 12, 14, 16], 5), reverse=True)
-        cut = rng.choice([1, 2, 3, 4])
+        mps = sorted(rng.sample([2, 4, 5, 6, 8, 10, 12, 14, 16, 18], 6), reverse=True)
+        cut = rng.choice([2, 3, 4])                       # the wage falls between two workers, never on one
         wage = price * (mps[cut - 1] + mps[cut]) / 2
         hire = sum(1 for m in mps if m * price >= wage)
-        ordinals = "first, second, third, fourth and fifth"
-        return nq(rng, f"A firm sells {thing} for ${price} each. Its {ordinals} workers would add {mps[0]}, {mps[1]}, {mps[2]}, "
-                       f"{mps[3]} and {mps[4]} {thing} a day. If the wage is {cash(wage)} a day, how many workers should it hire?",
-                  f"{hire}",
-                  [(f"{hire + 1}", "That worker's marginal revenue product is below the wage."),
-                   (f"{hire - 1}" if hire > 1 else "0", "The next worker still adds more revenue than the wage."),
-                   ("5", "Hire only while a worker's marginal revenue product is at least the wage."),
-                   (f"{hire + 2}" if hire + 2 < 5 else "0", "Compare each worker's marginal revenue product with the wage.")],
-                  sub="factor_markets", tags=TAGS + ["hiring"],
-                  why="MRP = marginal product × price: " + ", ".join(money(m * price) for m in mps) +
-                      f". Workers whose MRP is at least {cash(wage)}: {hire}.")
+        few = "The next worker would still add more to revenue than the wage."
+        many = f"Worker {hire + 1} would add {money(mps[hire] * price)} to revenue, less than the wage."
+        picks = spread(rng, hire, f"{hire}", [(v, f"{v}", few if v < hire else many)
+                                              for v in (hire - 1, hire + 1, hire - 2, hire + 2, hire - 3, hire + 3, hire + 4, hire - 4)
+                                              if 0 <= v <= 6])
+        return text(rng, f"A firm sells {thing} for ${price} each. Its first six workers would add {mps[0]}, {mps[1]}, {mps[2]}, "
+                         f"{mps[3]}, {mps[4]} and {mps[5]} {thing} a day, in that order. If the wage is {cash(wage)} a day, how "
+                         f"many workers should it hire?", f"{hire}", picks,
+                    sub="factor_markets", tags=TAGS + ["hiring"],
+                    why="MRP = marginal product × price: " + ", ".join(money(m * price) for m in mps) +
+                        f". Workers whose MRP is at least {cash(wage)}: {hire}.")
     pl, pk = rng.choice([10, 20, 25, 40]), rng.choice([50, 80, 100, 120])
     per = rng.choice([2, 3, 4, 5, 6])
     mpl, mpk = per * pl, per * pk
@@ -408,10 +417,11 @@ change in demand | a shift of the whole demand curve caused by something other t
 consumer surplus | the difference between what buyers are willing to pay for a good and what they actually pay | A fan who would have paid $100 for a ticket buys it for $60 and counts a $40 gain. | The area below the demand curve and above the market price measures the gain to buyers. | welfare
 producer surplus | the difference between the price sellers receive for a good and the lowest price they would have accepted | A farmer willing to sell corn for $3 a bushel receives $5. | The area above the supply curve and below the market price measures the gain to sellers. | welfare
 deadweight loss | the reduction in total surplus that occurs when a market trades more or less than the efficient quantity | A tax on rides stops some trips that both driver and passenger valued at more than their cost. | A triangle on a graph shows the gains from trade that vanish when the quantity sold is cut. | welfare
+total surplus | the sum of the gains that buyers and sellers together receive from trading in a market | Buyers come out $300 ahead and sellers $200 ahead from a day's trading in a market, $500 in all. | The area between the demand and supply curves, out to the quantity traded, measures the whole gain from trade. | welfare
 price ceiling | a legal maximum price | A city forbids landlords to charge more than $1,000 a month, and apartments become hard to find. | During a fuel crisis a law caps what stations may charge per gallon, and long lines form. | policy
 price floor | a legal minimum price | A law forbids paying workers less than $15 an hour. | The government guarantees that wheat will not sell for less than $6 a bushel, and unsold grain piles up. | policy
 tax incidence | the division of the burden of a tax between buyers and sellers | A $1 tax on a pack of gum raises the price buyers pay by 70 cents and lowers what sellers keep by 30 cents. | Economists find that workers bear most of a payroll tax even though employers send in the money. | policy
-""", extra=[mi_surplus, mg_equilibrium, mg_shift]),
+""", extra=[mi_surplus, mg_equilibrium, mg_shift, mg_tax]),
     _t("mic_elasticity", "Elasticity & Consumer Choice",
        "Elasticity measures how strongly buyers or sellers respond to a change. Consumer choice explains the demand "
        "curve itself: people spend where the next dollar buys the most satisfaction.", """
@@ -419,6 +429,8 @@ price elasticity of demand | a measure of how strongly the quantity demanded res
 elastic demand | demand for which the percentage change in quantity is larger than the percentage change in price | A café raises its coffee price 5% and sells 20% fewer cups. | A small discount on a brand of cereal with many close substitutes produces a large jump in sales. | elasticity
 inelastic demand | demand for which the percentage change in quantity is smaller than the percentage change in price | The price of insulin rises by half, and patients buy almost the same amount. | Gasoline prices rise 30% and drivers cut their purchases by only 5%. | elasticity
 perfectly inelastic demand | demand for which the quantity demanded does not change at all when the price changes | A patient buys the same dose of a life-saving drug whatever it costs. | A graph shows a vertical demand curve. | elasticity
+perfectly elastic demand | demand for which buyers will purchase any quantity at one price and nothing at any higher price | A wheat farmer who asks a cent more than the market price sells nothing at all. | A graph shows a horizontal demand curve. | elasticity
+unit elastic demand | demand for which the percentage change in quantity equals the percentage change in price | A shop raises its price 5%, sells 5% fewer units, and takes in almost exactly what it did before. | A 2% price cut raises the quantity sold by 2%, and total revenue barely moves. | elasticity
 total revenue test | a method of judging elasticity by whether a price change moves total revenue in the same or the opposite direction | A theater cuts prices, takes in more money overall, and concludes that its customers are sensitive to price. | A firm raises its price, sees its receipts rise, and infers that buyers respond weakly to price. | elasticity
 income elasticity of demand | a measure of how strongly the quantity demanded responds to a change in consumers' incomes | Researchers find that a 10% rise in income raises spending on air travel by 15%. | A negative value of a measure shows that people buy less of a good as they grow richer. | elasticity
 cross-price elasticity of demand | a measure of how strongly the quantity demanded of one good responds to a change in the price of another | A 10% rise in the price of coffee raises tea sales by 4%. | A negative value of a measure shows that two goods are used together. | elasticity
@@ -475,7 +487,7 @@ long-run equilibrium | the state of a competitive market in which firms earn zer
 free entry and exit | the ability of firms to join or leave a market without barriers | Profits in food trucks attract new trucks until the profits are competed away. | Losses in a crowded market lead some firms to close, which raises the price for those that remain. | longrun
 allocative efficiency | the production of the quantity at which price equals marginal cost | A market produces every unit that buyers value at least as much as it costs to make. | Resources go to the goods people want most, with price equal to the cost of the last unit. | efficiency
 productive efficiency | the production of output at the lowest possible average total cost | In the long run competitive firms operate at the bottom of their cost-per-unit curves. | A plant produces each unit as cheaply as technology allows. | efficiency
-"""),
+""", extra=[mg_firm]),
     _t("mic_imperfect", "Imperfect Competition",
        "Most firms have some power over price. Compare the market structures by the number of sellers, how different "
        "their products are, and how hard it is for a new firm to enter.", """
@@ -483,6 +495,7 @@ monopoly | a market with a single seller of a product that has no close substitu
 barrier to entry | an obstacle that keeps new firms from joining a market | A patent prevents rivals from making a product for twenty years. | Building a rival railroad would cost so much that no competitor tries. | structures
 natural monopoly | an industry in which one firm can supply the whole market at a lower average cost than two or more firms could | Laying a second set of power lines through a city would double the cost with no gain. | Average cost keeps falling over the entire range of market demand. | structures
 price discrimination | the practice of charging different customers different prices for the same good when costs do not differ | A cinema charges seniors and students less than other adults for the same seat. | An airline sells neighboring seats on one flight at very different fares. | structures
+perfect price discrimination | the practice of charging each buyer the highest price that buyer is willing to pay | A seller who knows every customer's limit charges each one exactly that amount, leaving buyers no surplus at all. | A monopolist sells every unit worth more than its marginal cost, each at its own price, so no deadweight loss remains. | structures
 monopolistic competition | a market with many sellers of differentiated products and easy entry | Dozens of restaurants in a city each offer a slightly different menu and atmosphere. | Hair salons compete on style and location, and new ones open freely. | structures
 product differentiation | the effort to make a product seem different from competitors' through features, quality or branding | A cereal maker advertises a new shape and mascot to stand out on the shelf. | Two sneakers made in the same factory sell at different prices because of their logos. | structures
 excess capacity | the production of less output than the quantity that would minimize average total cost | A café could serve more customers at a lower cost per cup but lacks the demand to do so. | In the long run each of a town's many pizza shops operates on the downward-sloping part of its cost curve. | structures
@@ -491,7 +504,7 @@ cartel | a group of producers that agree to restrict output and raise prices | O
 game theory | the study of how people or firms choose strategies when the outcome depends on what others choose | Economists use a payoff matrix to analyze whether two firms will advertise. | A firm considers how its rival will respond before cutting its price. | strategy
 dominant strategy | a choice that gives a player the best outcome whatever the other player does | Whether or not its rival advertises, a firm earns more by advertising. | A prisoner does better by confessing no matter what his partner chooses. | strategy
 Nash equilibrium | an outcome in which no player can do better by changing strategy alone, given what the others are doing | Both firms charge a low price, and neither would gain by raising its price by itself. | Each of two rivals is making its best response to the other's choice. | strategy
-""", extra=[mg_monopoly]),
+""", extra=[mg_monopoly, mg_monopoly_cost, mg_moncomp]),
     _t("mic_factors", "Factor Markets",
        "Firms are buyers in the markets for labor, land and capital. They hire an input as long as it adds more to "
        "revenue than to cost, so the demand for workers depends on the demand for what they make.", """
@@ -507,7 +520,7 @@ compensating differential | extra pay that makes up for unpleasant or risky work
 economic rent | the payment to a resource above the minimum needed to keep it in its current use | A star athlete who would play for $1 million earns $30 million. | The owner of scarce downtown land earns far more than the land would bring in any other use. | supply
 labor union | an organization of workers that bargains with employers over pay and conditions | Auto workers negotiate a contract together instead of one by one. | Teachers in a district vote to strike for higher salaries. | supply
 minimum wage | a legal floor on the hourly pay employers may offer | A law bars employers from paying less than $15 an hour. | A government sets the lowest hourly rate, and some low-skill jobs are no longer offered. | supply
-""", extra=[mi_mrp]),
+""", extra=[mi_mrp, mg_labor]),
     _t("mic_failure", "Market Failure & Government",
        "Markets fail when prices leave out costs or benefits that fall on others, or when no one can be charged for a "
        "good. Government can correct the price, supply the good itself, or change who gets what.", """
@@ -515,15 +528,18 @@ negative externality | a cost of an activity that falls on people who are not pa
 positive externality | a benefit of an activity that goes to people who are not part of the transaction | A vaccinated person lowers the risk of disease for those around her. | A homeowner's restored house raises the value of neighboring homes. | externalities
 marginal social cost | the cost to the producer of one more unit plus any cost imposed on others | An analyst adds pollution damage to a steel mill's own cost of producing another ton. | A curve lies above the supply curve by the amount of harm each unit does to bystanders. | externalities
 marginal social benefit | the benefit to the buyer of one more unit plus any benefit received by others | An analyst adds the gain to neighbors to a household's own benefit from planting a tree. | A curve lies above the demand curve by the value each unit gives to bystanders. | externalities
+socially optimal quantity | the quantity at which the benefit of the last unit to all of society equals its cost to all of society | An analyst finds the output at which one more unit would cost everyone affected exactly what it is worth to them. | A market makes 900 tons of steel, but once the harm from its smoke is counted the best output is 700 tons. | externalities
 Pigouvian tax | a tax on each unit of a good equal to the external cost it creates | A government charges polluters $50 for each ton of carbon they emit. | A city taxes plastic bags to make shoppers bear the cost of litter. | policy
 subsidy | a government payment that encourages the production or purchase of a good | A state pays part of the cost of each home solar panel. | The government gives farmers a payment for every bushel they grow. | policy
 public good | a good that is both nonrival and nonexcludable | National defense protects every resident, whether or not each has paid taxes. | A lighthouse guides all ships at once and cannot be kept from any of them. | goods
 free rider | a person who benefits from a good without paying for it | A resident enjoys a neighborhood fireworks show but declines to contribute to its cost. | A listener tunes in to public radio every day and never donates. | goods
 nonrival | describing a good that one person can use without reducing the amount available to others | One more listener to a radio broadcast takes nothing away from other listeners. | Many people can use the same mathematical formula at once. | goods
 nonexcludable | describing a good that people cannot be prevented from using, even if they do not pay | Clean air cannot be withheld from residents who refuse to pay for it. | Fish in the open ocean can be caught by anyone with a boat. | goods
+private good | a good that only one person can consume and that people who do not pay can be kept from using | A slice of pizza can be eaten by only one person, and the shop hands it only to those who pay. | A pair of jeans is worn by one person at a time and is sold only to paying customers. | goods
+common resource | a resource that anyone may use but that is used up as people use it | Anyone may fish a lake, and every fish caught is one fewer for the others. | Ranchers graze as many cattle as they like on open land until the grass is gone. | goods
 Lorenz curve | a graph showing the cumulative share of income received by each cumulative share of households | A diagram shows that the poorest 40% of households receive 12% of all income. | The farther a line on a graph bows away from the diagonal, the more unequal incomes are. | inequality
 Gini coefficient | a number from 0 to 1 that measures the inequality of an income distribution | One country scores 0.25 and another 0.60, showing that incomes are far less equal in the second. | A statistic equals 0 when every household has the same income. | inequality
-"""),
+""", extra=[mg_externality, mg_lorenz]),
     _t("mic_policy", "Taxes, Trade & Regulation",
        "Governments tax, limit trade and regulate prices. Each policy changes who pays and who gains, and most reduce "
        "the quantity traded.", """
@@ -532,6 +548,7 @@ progressive tax | a tax that takes a larger share of income as income rises | A 
 regressive tax | a tax that takes a smaller share of income as income rises | A sales tax on groceries takes 4% of a poor family's income and 1% of a rich family's. | A flat $500 fee is a heavier burden for a low earner than for a high earner. | tax
 proportional tax | a tax that takes the same share of income at every income level | Every resident pays 10% of income, whether rich or poor. | A flat-rate levy with no deductions applies one percentage to everyone. | tax
 marginal tax rate | the rate paid on an additional dollar of income | A worker in the 22% bracket keeps 78 cents of the next dollar earned. | A raise pushes part of a person's income into a bracket taxed at 32%. | tax
+lump-sum tax | a tax of a fixed amount that does not change with the quantity a firm produces or sells | A city charges every restaurant $2,000 a year for a license, whether it serves ten meals or ten thousand. | A fixed yearly fee raises a monopolist's average total cost but leaves its marginal cost and its output unchanged. | tax
 income redistribution | government action that shifts income from some households to others through taxes and benefits | Taxes on high earners fund food assistance for poor families. | After taxes and benefits are counted, incomes are more equal than before. | tax
 tariff | a tax on imported goods | A government adds 25% to the price of foreign steel at the border. | Domestic producers gain and consumers pay more after a duty is placed on imported cars. | trade
 import quota | a limit on the quantity of a good that may be brought into a country | No more than one million tons of foreign sugar may enter each year. | Once a set number of foreign cars has entered, no more are allowed in that year. | trade
@@ -544,7 +561,8 @@ fair-return price | a regulated price set equal to average total cost | A regula
 
 # A topic that is all graphs, as much of the exam is: read the figure, then answer.
 FAMILIES = {**table_of(*TOPICS),
-            "mic_graphs": {d: [mg_equilibrium, mg_shift, mg_monopoly, mg_ppc] for d in ("easy", "medium", "hard")}}
+            "mic_graphs": {d: [mg_equilibrium, mg_shift, mg_monopoly, mg_ppc, mg_externality, mg_tax, mg_labor, mg_firm,
+                               mg_monopoly_cost, mg_lorenz, mg_moncomp] for d in ("easy", "medium", "hard")}}
 
 TITLES = {"mic_graphs": "Reading Graphs: Markets & Monopoly"}
 CARDS = {
@@ -557,7 +575,17 @@ CARDS = {
          "Consumer surplus is the triangle under demand and above the price; producer surplus is above supply and below the price.",
          "A monopolist produces where MR = MC, then charges the price on the demand curve above that quantity."],
         "Demand runs from $14 at 0 units to $4 at 100; supply from $6 at 0 to $16 at 100. They cross at $10 and 40 "
-        "units. With a price ceiling of $8, buyers want 60 units and sellers offer 20: a shortage of 40."),
+        "units. With a price ceiling of $8, buyers want 60 units and sellers offer 20: a shortage of 40.",
+        ("Firms, workers and bystanders",
+         "The later units add curves to the same picture. In each, first find the quantity from a crossing of marginal "
+         "curves, then read a price or a cost above that quantity.",
+         ["A competitive firm produces where MC meets the price line. Profit per unit is price minus ATC at that quantity; "
+          "the firm shuts down only if the price is below the lowest point of AVC.",
+          "A monopolist or a firm in monopolistic competition produces where MR = MC and charges the price on D above it. "
+          "In the long run of monopolistic competition D just touches ATC: zero profit, with output short of the lowest ATC.",
+          "A single employer hires where MFC = MRP and pays the wage on the supply curve at that quantity.",
+          "With an externality the market stops where the private curves cross; the best quantity is where MSB meets MSC. "
+          "The gap between the private and the social curve is the tax or subsidy that corrects it."])),
 }
 
 UNITS = [

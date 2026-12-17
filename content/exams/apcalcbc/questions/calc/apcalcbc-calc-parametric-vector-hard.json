@@ -11,17 +11,17 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "parametric_derivatives",
-    "prompt": "A curve is defined by x(t) = t² − 2t and y(t) = t³ − 27t. For which values of t does the curve have a horizontal tangent line?",
+    "prompt": "A curve is defined by x(t) = t² + 4t and y(t) = t³ − 48t. For which values of t does the curve have a horizontal tangent line?",
     "choices": [
       {
         "id": "A",
-        "text": "t = 1",
-        "rationale": "There the tangent is vertical."
+        "text": "t = −4 and t = 4",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "t = −3 and t = 3",
-        "rationale": "Correct."
+        "text": "t = −2",
+        "rationale": "There the tangent is vertical."
       },
       {
         "id": "C",
@@ -30,21 +30,1775 @@
       },
       {
         "id": "D",
-        "text": "t = 3 only",
+        "text": "t = 4 only",
         "rationale": "The quadratic 3t² − 3c² has two zeros."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "dx/dt = 2t − 2 and dy/dt = 3t² − 27. A horizontal tangent needs dy/dt = 0 (t = ±3); a vertical tangent needs dx/dt = 0 (t = 1).",
+    "correct_choice": "A",
+    "explanation": "dx/dt = 2t + 4 and dy/dt = 3t² − 48. A horizontal tangent needs dy/dt = 0 (t = ±4); a vertical tangent needs dx/dt = 0 (t = −2).",
     "estimated_time_seconds": 80,
     "tags": [
       "parametric",
       "family:pp_slope"
     ],
-    "answer_verification": "t = −3 and t = 3"
+    "answer_verification": "t = −4 and t = 4"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-hard-q02",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vector_motion",
+    "prompt": "A particle has velocity vector ⟨12t, 16t⟩ for t ≥ 0. What is the total distance it travels from t = 0 to t = 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "80",
+        "rationale": "That is the speed at the end; integrate the speed."
+      },
+      {
+        "id": "B",
+        "text": "160",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "224",
+        "rationale": "Integrate the magnitude, not the sum of components."
+      },
+      {
+        "id": "D",
+        "text": "320",
+        "rationale": "Integrating t gives t²/2."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Speed = 20t. Integrating from 0 to 4 gives 20·16/2 = 160.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "vectors",
+      "distance",
+      "family:pp_speed"
+    ],
+    "answer_verification": "val=160"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-hard-q03",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vector_motion",
+    "prompt": "A particle moves in the plane with acceleration ⟨2t, 5⟩ and velocity ⟨−3, 5⟩ at t = 0. What is the x-component of its velocity at t = 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-4",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "Add the initial velocity."
+      },
+      {
+        "id": "C",
+        "text": "15",
+        "rationale": "That is the y-component."
+      },
+      {
+        "id": "D",
+        "text": "1",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "vₓ(2) = −3 + ∫2t dt from 0 to 2 = 1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "vectors",
+      "velocity",
+      "family:pp_position"
+    ],
+    "answer_verification": "val=1"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-hard-q04",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parametric_derivatives",
+    "prompt": "A particle moves once around the curve shown, in the direction of the arrowheads, starting at the point labelled t = 0. Which parametric equations, for 0 ≤ t ≤ 2π, describe its motion?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x = 5cos t, y = −2sin t",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "x = 5cos t, y = 2sin t",
+        "rationale": "Check where that curve starts at t = 0 and which way it first moves."
+      },
+      {
+        "id": "C",
+        "text": "x = 5sin t, y = 2cos t",
+        "rationale": "Check where that curve starts at t = 0 and which way it first moves."
+      },
+      {
+        "id": "D",
+        "text": "x = 2cos t, y = −5sin t",
+        "rationale": "The curve reaches 5 units left and right and 2 units up and down, not the reverse."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "At t = 0 the equations must give (5, 0), and just after t = 0 the particle must move clockwise. The curve reaches x = ±5 and y = ±2. Only x = 5cos t, y = −2sin t does all of this.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "graph",
+      "parametric",
+      "equations",
+      "family:gp_parametric"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "caption": "A curve traced by a moving particle",
+        "width": 300,
+        "height": 300,
+        "elements": [
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              276.0
+            ],
+            "to": [
+              24.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              276.0
+            ],
+            "to": [
+              276.0,
+              276.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              45.0,
+              276.0
+            ],
+            "to": [
+              45.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              255.0
+            ],
+            "to": [
+              276.0,
+              255.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              66.0,
+              276.0
+            ],
+            "to": [
+              66.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              234.0
+            ],
+            "to": [
+              276.0,
+              234.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              87.0,
+              276.0
+            ],
+            "to": [
+              87.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              213.0
+            ],
+            "to": [
+              276.0,
+              213.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              108.0,
+              276.0
+            ],
+            "to": [
+              108.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              192.0
+            ],
+            "to": [
+              276.0,
+              192.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              129.0,
+              276.0
+            ],
+            "to": [
+              129.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              171.0
+            ],
+            "to": [
+              276.0,
+              171.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              171.0,
+              276.0
+            ],
+            "to": [
+              171.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              129.0
+            ],
+            "to": [
+              276.0,
+              129.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              192.0,
+              276.0
+            ],
+            "to": [
+              192.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              108.0
+            ],
+            "to": [
+              276.0,
+              108.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              213.0,
+              276.0
+            ],
+            "to": [
+              213.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              87.0
+            ],
+            "to": [
+              276.0,
+              87.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              234.0,
+              276.0
+            ],
+            "to": [
+              234.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              66.0
+            ],
+            "to": [
+              276.0,
+              66.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              255.0,
+              276.0
+            ],
+            "to": [
+              255.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              45.0
+            ],
+            "to": [
+              276.0,
+              45.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              276.0,
+              276.0
+            ],
+            "to": [
+              276.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              24.0
+            ],
+            "to": [
+              276.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "arrow",
+            "from": [
+              15.6,
+              150.0
+            ],
+            "to": [
+              286.5,
+              150.0
+            ],
+            "stroke": "ink",
+            "line_width": 1.2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              150.0,
+              284.4
+            ],
+            "to": [
+              150.0,
+              13.5
+            ],
+            "stroke": "ink",
+            "line_width": 1.2
+          },
+          {
+            "type": "text",
+            "x": 282.5,
+            "y": 161.0,
+            "text": "x",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 160.0,
+            "y": 18.5,
+            "text": "y",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 24.0,
+            "y": 160.0,
+            "text": "−6",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 276.0,
+            "text": "−6",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 66.0,
+            "y": 160.0,
+            "text": "−4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 234.0,
+            "text": "−4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 108.0,
+            "y": 160.0,
+            "text": "−2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 192.0,
+            "text": "−2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 192.0,
+            "y": 160.0,
+            "text": "2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 108.0,
+            "text": "2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 234.0,
+            "y": 160.0,
+            "text": "4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 66.0,
+            "text": "4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 276.0,
+            "y": 160.0,
+            "text": "6",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 24.0,
+            "text": "6",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                255.0,
+                150.0
+              ],
+              [
+                253.4,
+                142.7
+              ],
+              [
+                248.7,
+                135.6
+              ],
+              [
+                240.9,
+                129.0
+              ],
+              [
+                230.4,
+                123.0
+              ],
+              [
+                217.5,
+                117.8
+              ],
+              [
+                202.5,
+                113.6
+              ],
+              [
+                185.9,
+                110.5
+              ],
+              [
+                168.2,
+                108.6
+              ],
+              [
+                150.0,
+                108.0
+              ],
+              [
+                131.8,
+                108.6
+              ],
+              [
+                114.1,
+                110.5
+              ],
+              [
+                97.5,
+                113.6
+              ],
+              [
+                82.5,
+                117.8
+              ],
+              [
+                69.6,
+                123.0
+              ],
+              [
+                59.1,
+                129.0
+              ],
+              [
+                51.3,
+                135.6
+              ],
+              [
+                46.6,
+                142.7
+              ],
+              [
+                45.0,
+                150.0
+              ],
+              [
+                46.6,
+                157.3
+              ],
+              [
+                51.3,
+                164.4
+              ],
+              [
+                59.1,
+                171.0
+              ],
+              [
+                69.6,
+                177.0
+              ],
+              [
+                82.5,
+                182.2
+              ],
+              [
+                97.5,
+                186.4
+              ],
+              [
+                114.1,
+                189.5
+              ],
+              [
+                131.8,
+                191.4
+              ],
+              [
+                150.0,
+                192.0
+              ],
+              [
+                168.2,
+                191.4
+              ],
+              [
+                185.9,
+                189.5
+              ],
+              [
+                202.5,
+                186.4
+              ],
+              [
+                217.5,
+                182.2
+              ],
+              [
+                230.4,
+                177.0
+              ],
+              [
+                240.9,
+                171.0
+              ],
+              [
+                248.7,
+                164.4
+              ],
+              [
+                253.4,
+                157.3
+              ],
+              [
+                255.0,
+                150.0
+              ]
+            ],
+            "smooth": true,
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              248.7,
+              135.6
+            ],
+            "to": [
+              253.1,
+              142.0
+            ],
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              114.1,
+              110.5
+            ],
+            "to": [
+              130.0,
+              108.8
+            ],
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              51.3,
+              164.4
+            ],
+            "to": [
+              46.9,
+              158.0
+            ],
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              185.9,
+              189.5
+            ],
+            "to": [
+              170.0,
+              191.2
+            ],
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "circle",
+            "cx": 255.0,
+            "cy": 150.0,
+            "r": 3.2,
+            "fill": "ink",
+            "stroke": "ink",
+            "solid": true
+          },
+          {
+            "type": "text",
+            "x": 281.0,
+            "y": 138.0,
+            "text": "t = 0",
+            "halo": true,
+            "size": "m"
+          }
+        ],
+        "alt": "Oval through (5, 0) and (0, 2), arrowheads clockwise, start at (5, 0). Oval curve centred at the origin through (5, 0), (0, 2), (-5, 0) and (0, -2), with arrowheads pointing clockwise around it. The point labelled t = 0 is at (5, 0). Grid lines every 1 unit, from -6 to 6 on both axes."
+      }
+    },
+    "answer_verification": "x = 5cos t, y = −2sin t"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-hard-q05",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parametric_derivatives",
+    "prompt": "A curve is defined by x(t) = t² + 0t and y(t) = t³ − 12t. For which values of t does the curve have a horizontal tangent line?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "t = 2 only",
+        "rationale": "The quadratic 3t² − 3c² has two zeros."
+      },
+      {
+        "id": "B",
+        "text": "t = 0",
+        "rationale": "There the tangent is vertical."
+      },
+      {
+        "id": "C",
+        "text": "t = −2 and t = 2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "t = −3 and t = 2",
+        "rationale": "Recheck the arithmetic step by step."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "dx/dt = 2t + 0 and dy/dt = 3t² − 12. A horizontal tangent needs dy/dt = 0 (t = ±2); a vertical tangent needs dx/dt = 0 (t = 0).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "parametric",
+      "family:pp_slope"
+    ],
+    "answer_verification": "t = −2 and t = 2"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-hard-q06",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vector_motion",
+    "prompt": "A particle has velocity vector ⟨8t, 6t⟩ for t ≥ 0. What is the total distance it travels from t = 0 to t = 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "45",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "90",
+        "rationale": "Integrating t gives t²/2."
+      },
+      {
+        "id": "C",
+        "text": "63",
+        "rationale": "Integrate the magnitude, not the sum of components."
+      },
+      {
+        "id": "D",
+        "text": "30",
+        "rationale": "That is the speed at the end; integrate the speed."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Speed = 10t. Integrating from 0 to 3 gives 10·9/2 = 45.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "vectors",
+      "distance",
+      "family:pp_speed"
+    ],
+    "answer_verification": "val=45"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-hard-q07",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vector_motion",
+    "prompt": "A particle moves in the plane with acceleration ⟨−4t, −2⟩ and velocity ⟨−4, −4⟩ at t = 0. What is the x-component of its velocity at t = 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-8",
+        "rationale": "Integrate the acceleration: the integral of at is at²/2."
+      },
+      {
+        "id": "B",
+        "text": "-1",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "-6",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-2",
+        "rationale": "Add the initial velocity."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "vₓ(1) = −4 + ∫−4t dt from 0 to 1 = −6.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "vectors",
+      "velocity",
+      "family:pp_position"
+    ],
+    "answer_verification": "val=-6"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-hard-q08",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parametric_derivatives",
+    "prompt": "A particle moves once around the curve shown, in the direction of the arrowheads, starting at the point labelled t = 0. Which parametric equations, for 0 ≤ t ≤ 2π, describe its motion?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x = −3sin t, y = 5cos t",
+        "rationale": "Check where that curve starts at t = 0 and which way it first moves."
+      },
+      {
+        "id": "B",
+        "text": "x = 3sin t, y = 5cos t",
+        "rationale": "Check where that curve starts at t = 0 and which way it first moves."
+      },
+      {
+        "id": "C",
+        "text": "x = 5cos t, y = 3sin t",
+        "rationale": "The curve reaches 3 units left and right and 5 units up and down, not the reverse."
+      },
+      {
+        "id": "D",
+        "text": "x = 3cos t, y = 5sin t",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "At t = 0 the equations must give (3, 0), and just after t = 0 the particle must move counter-clockwise. The curve reaches x = ±3 and y = ±5. Only x = 3cos t, y = 5sin t does all of this.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "graph",
+      "parametric",
+      "equations",
+      "family:gp_parametric"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "caption": "A curve traced by a moving particle",
+        "width": 300,
+        "height": 300,
+        "elements": [
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              276.0
+            ],
+            "to": [
+              24.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              276.0
+            ],
+            "to": [
+              276.0,
+              276.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              45.0,
+              276.0
+            ],
+            "to": [
+              45.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              255.0
+            ],
+            "to": [
+              276.0,
+              255.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              66.0,
+              276.0
+            ],
+            "to": [
+              66.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              234.0
+            ],
+            "to": [
+              276.0,
+              234.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              87.0,
+              276.0
+            ],
+            "to": [
+              87.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              213.0
+            ],
+            "to": [
+              276.0,
+              213.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              108.0,
+              276.0
+            ],
+            "to": [
+              108.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              192.0
+            ],
+            "to": [
+              276.0,
+              192.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              129.0,
+              276.0
+            ],
+            "to": [
+              129.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              171.0
+            ],
+            "to": [
+              276.0,
+              171.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              171.0,
+              276.0
+            ],
+            "to": [
+              171.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              129.0
+            ],
+            "to": [
+              276.0,
+              129.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              192.0,
+              276.0
+            ],
+            "to": [
+              192.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              108.0
+            ],
+            "to": [
+              276.0,
+              108.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              213.0,
+              276.0
+            ],
+            "to": [
+              213.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              87.0
+            ],
+            "to": [
+              276.0,
+              87.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              234.0,
+              276.0
+            ],
+            "to": [
+              234.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              66.0
+            ],
+            "to": [
+              276.0,
+              66.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              255.0,
+              276.0
+            ],
+            "to": [
+              255.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              45.0
+            ],
+            "to": [
+              276.0,
+              45.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              276.0,
+              276.0
+            ],
+            "to": [
+              276.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              24.0
+            ],
+            "to": [
+              276.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "arrow",
+            "from": [
+              15.6,
+              150.0
+            ],
+            "to": [
+              286.5,
+              150.0
+            ],
+            "stroke": "ink",
+            "line_width": 1.2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              150.0,
+              284.4
+            ],
+            "to": [
+              150.0,
+              13.5
+            ],
+            "stroke": "ink",
+            "line_width": 1.2
+          },
+          {
+            "type": "text",
+            "x": 282.5,
+            "y": 161.0,
+            "text": "x",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 160.0,
+            "y": 18.5,
+            "text": "y",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 24.0,
+            "y": 160.0,
+            "text": "−6",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 276.0,
+            "text": "−6",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 66.0,
+            "y": 160.0,
+            "text": "−4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 234.0,
+            "text": "−4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 108.0,
+            "y": 160.0,
+            "text": "−2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 192.0,
+            "text": "−2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 192.0,
+            "y": 160.0,
+            "text": "2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 108.0,
+            "text": "2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 234.0,
+            "y": 160.0,
+            "text": "4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 66.0,
+            "text": "4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 276.0,
+            "y": 160.0,
+            "text": "6",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 24.0,
+            "text": "6",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                213.0,
+                150.0
+              ],
+              [
+                212.0,
+                131.8
+              ],
+              [
+                209.2,
+                114.1
+              ],
+              [
+                204.6,
+                97.5
+              ],
+              [
+                198.3,
+                82.5
+              ],
+              [
+                190.5,
+                69.6
+              ],
+              [
+                181.5,
+                59.1
+              ],
+              [
+                171.5,
+                51.3
+              ],
+              [
+                160.9,
+                46.6
+              ],
+              [
+                150.0,
+                45.0
+              ],
+              [
+                139.1,
+                46.6
+              ],
+              [
+                128.5,
+                51.3
+              ],
+              [
+                118.5,
+                59.1
+              ],
+              [
+                109.5,
+                69.6
+              ],
+              [
+                101.7,
+                82.5
+              ],
+              [
+                95.4,
+                97.5
+              ],
+              [
+                90.8,
+                114.1
+              ],
+              [
+                88.0,
+                131.8
+              ],
+              [
+                87.0,
+                150.0
+              ],
+              [
+                88.0,
+                168.2
+              ],
+              [
+                90.8,
+                185.9
+              ],
+              [
+                95.4,
+                202.5
+              ],
+              [
+                101.7,
+                217.5
+              ],
+              [
+                109.5,
+                230.4
+              ],
+              [
+                118.5,
+                240.9
+              ],
+              [
+                128.5,
+                248.7
+              ],
+              [
+                139.1,
+                253.4
+              ],
+              [
+                150.0,
+                255.0
+              ],
+              [
+                160.9,
+                253.4
+              ],
+              [
+                171.5,
+                248.7
+              ],
+              [
+                181.5,
+                240.9
+              ],
+              [
+                190.5,
+                230.4
+              ],
+              [
+                198.3,
+                217.5
+              ],
+              [
+                204.6,
+                202.5
+              ],
+              [
+                209.2,
+                185.9
+              ],
+              [
+                212.0,
+                168.2
+              ],
+              [
+                213.0,
+                150.0
+              ]
+            ],
+            "smooth": true,
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              209.2,
+              114.1
+            ],
+            "to": [
+              205.1,
+              99.1
+            ],
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              128.5,
+              51.3
+            ],
+            "to": [
+              119.5,
+              58.2
+            ],
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              90.8,
+              185.9
+            ],
+            "to": [
+              94.9,
+              200.9
+            ],
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              171.5,
+              248.7
+            ],
+            "to": [
+              180.5,
+              241.8
+            ],
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "circle",
+            "cx": 213.0,
+            "cy": 150.0,
+            "r": 3.2,
+            "fill": "ink",
+            "stroke": "ink",
+            "solid": true
+          },
+          {
+            "type": "text",
+            "x": 239.0,
+            "y": 138.0,
+            "text": "t = 0",
+            "halo": true,
+            "size": "m"
+          }
+        ],
+        "alt": "Oval through (3, 0) and (0, 5), arrowheads counter-clockwise, start at (3, 0). Oval curve centred at the origin through (3, 0), (0, 5), (-3, 0) and (0, -5), with arrowheads pointing counter-clockwise around it. The point labelled t = 0 is at (3, 0). Grid lines every 1 unit, from -6 to 6 on both axes."
+      }
+    },
+    "answer_verification": "x = 3cos t, y = 5sin t"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-hard-q09",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parametric_derivatives",
+    "prompt": "A curve is defined by x(t) = t² + 2t and y(t) = t³ − 27t. For which values of t does the curve have a vertical tangent line?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "t = 0",
+        "rationale": "Solve dy/dt = 0 or dx/dt = 0, as required."
+      },
+      {
+        "id": "B",
+        "text": "t = −1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "t = 3 only",
+        "rationale": "The quadratic 3t² − 3c² has two zeros."
+      },
+      {
+        "id": "D",
+        "text": "t = −3 and t = 3",
+        "rationale": "There the tangent is horizontal."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "dx/dt = 2t + 2 and dy/dt = 3t² − 27. A horizontal tangent needs dy/dt = 0 (t = ±3); a vertical tangent needs dx/dt = 0 (t = −1).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "parametric",
+      "family:pp_slope"
+    ],
+    "answer_verification": "t = −1"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-hard-q10",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -59,26 +1813,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "60",
-        "rationale": "Integrating t gives t²/2."
+        "text": "42",
+        "rationale": "Integrate the magnitude, not the sum of components."
       },
       {
         "id": "B",
-        "text": "94/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
         "text": "30",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "60",
+        "rationale": "Integrating t gives t²/2."
+      },
+      {
         "id": "D",
-        "text": "42",
-        "rationale": "Integrate the magnitude, not the sum of components."
+        "text": "31",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "B",
     "explanation": "Speed = 15t. Integrating from 0 to 2 gives 15·4/2 = 30.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -87,363 +1841,6 @@
       "family:pp_speed"
     ],
     "answer_verification": "val=30"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-hard-q03",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vector_motion",
-    "prompt": "A particle moves in the plane with acceleration ⟨6t, −1⟩ and velocity ⟨−4, −4⟩ at t = 0. What is the x-component of its velocity at t = 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-5",
-        "rationale": "That is the y-component."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "Add the initial velocity."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "Integrate the acceleration: the integral of at is at²/2."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "vₓ(1) = −4 + ∫6t dt from 0 to 1 = −1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "vectors",
-      "velocity",
-      "family:pp_position"
-    ],
-    "answer_verification": "val=-1"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-hard-q04",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parametric_derivatives",
-    "prompt": "A curve is defined by x(t) = t² + 8t and y(t) = t³ − 3t. For which values of t does the curve have a horizontal tangent line?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "t = −1 and t = 1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "t = 1 only",
-        "rationale": "The quadratic 3t² − 3c² has two zeros."
-      },
-      {
-        "id": "C",
-        "text": "t = −4",
-        "rationale": "There the tangent is vertical."
-      },
-      {
-        "id": "D",
-        "text": "t = 0",
-        "rationale": "Solve dy/dt = 0 or dx/dt = 0, as required."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "dx/dt = 2t + 8 and dy/dt = 3t² − 3. A horizontal tangent needs dy/dt = 0 (t = ±1); a vertical tangent needs dx/dt = 0 (t = −4).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "parametric",
-      "family:pp_slope"
-    ],
-    "answer_verification": "t = −1 and t = 1"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-hard-q05",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vector_motion",
-    "prompt": "A particle has velocity vector ⟨6t, 8t⟩ for t ≥ 0. What is the total distance it travels from t = 0 to t = 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7",
-        "rationale": "Integrate the magnitude, not the sum of components."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "That is the speed at the end; integrate the speed."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "5",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Speed = 10t. Integrating from 0 to 1 gives 10·1/2 = 5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "vectors",
-      "distance",
-      "family:pp_speed"
-    ],
-    "answer_verification": "val=5"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-hard-q06",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vector_motion",
-    "prompt": "A particle moves in the plane with acceleration ⟨−6t, −2⟩ and velocity ⟨3, 6⟩ at t = 0. What is the x-component of its velocity at t = 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-15",
-        "rationale": "Integrate the acceleration: the integral of at is at²/2."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "That is the y-component."
-      },
-      {
-        "id": "C",
-        "text": "-24",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "-27",
-        "rationale": "Add the initial velocity."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "vₓ(3) = 3 + ∫−6t dt from 0 to 3 = −24.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "vectors",
-      "velocity",
-      "family:pp_position"
-    ],
-    "answer_verification": "val=-24"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-hard-q07",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parametric_derivatives",
-    "prompt": "A curve is defined by x(t) = t² − 6t and y(t) = t³ − 3t. For which values of t does the curve have a vertical tangent line?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "t = 3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "t = 0",
-        "rationale": "Solve dy/dt = 0 or dx/dt = 0, as required."
-      },
-      {
-        "id": "C",
-        "text": "t = −1 and t = 1",
-        "rationale": "There the tangent is horizontal."
-      },
-      {
-        "id": "D",
-        "text": "t = 1 only",
-        "rationale": "The quadratic 3t² − 3c² has two zeros."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "dx/dt = 2t − 6 and dy/dt = 3t² − 3. A horizontal tangent needs dy/dt = 0 (t = ±1); a vertical tangent needs dx/dt = 0 (t = 3).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "parametric",
-      "family:pp_slope"
-    ],
-    "answer_verification": "t = 3"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-hard-q08",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vector_motion",
-    "prompt": "A particle has velocity vector ⟨36t, 15t⟩ for t ≥ 0. What is the total distance it travels from t = 0 to t = 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "78",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "102",
-        "rationale": "Integrate the magnitude, not the sum of components."
-      },
-      {
-        "id": "C",
-        "text": "156",
-        "rationale": "Integrating t gives t²/2."
-      },
-      {
-        "id": "D",
-        "text": "88",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Speed = 39t. Integrating from 0 to 2 gives 39·4/2 = 78.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "vectors",
-      "distance",
-      "family:pp_speed"
-    ],
-    "answer_verification": "val=78"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-hard-q09",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vector_motion",
-    "prompt": "A particle moves in the plane with acceleration ⟨8t, −5⟩ and velocity ⟨2, −4⟩ at t = 0. What is the x-component of its velocity at t = 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-9",
-        "rationale": "That is the y-component."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Add the initial velocity."
-      },
-      {
-        "id": "C",
-        "text": "-6",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "vₓ(1) = 2 + ∫8t dt from 0 to 1 = 6.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "vectors",
-      "velocity",
-      "family:pp_position"
-    ],
-    "answer_verification": "val=6"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-hard-q10",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parametric_derivatives",
-    "prompt": "A curve is defined by x(t) = t² − 6t and y(t) = t³ − 48t. For which values of t does the curve have a horizontal tangent line?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "t = 4 only",
-        "rationale": "The quadratic 3t² − 3c² has two zeros."
-      },
-      {
-        "id": "B",
-        "text": "t = 3",
-        "rationale": "There the tangent is vertical."
-      },
-      {
-        "id": "C",
-        "text": "t = 0",
-        "rationale": "Solve dy/dt = 0 or dx/dt = 0, as required."
-      },
-      {
-        "id": "D",
-        "text": "t = −4 and t = 4",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "dx/dt = 2t − 6 and dy/dt = 3t² − 48. A horizontal tangent needs dy/dt = 0 (t = ±4); a vertical tangent needs dx/dt = 0 (t = 3).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "parametric",
-      "family:pp_slope"
-    ],
-    "answer_verification": "t = −4 and t = 4"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-hard-q11",
@@ -457,38 +1854,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "vector_motion",
-    "prompt": "A particle has velocity vector ⟨8t, 6t⟩ for t ≥ 0. What is the total distance it travels from t = 0 to t = 4?",
+    "prompt": "A particle moves in the plane with acceleration ⟨6t, 3⟩ and velocity ⟨2, 3⟩ at t = 0. What is the x-component of its velocity at t = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "112",
-        "rationale": "Integrate the magnitude, not the sum of components."
+        "text": "12",
+        "rationale": "That is the y-component."
       },
       {
         "id": "B",
-        "text": "80",
-        "rationale": "Correct."
+        "text": "27",
+        "rationale": "Add the initial velocity."
       },
       {
         "id": "C",
-        "text": "160",
-        "rationale": "Integrating t gives t²/2."
+        "text": "20",
+        "rationale": "Integrate the acceleration: the integral of at is at²/2."
       },
       {
         "id": "D",
-        "text": "40",
-        "rationale": "That is the speed at the end; integrate the speed."
+        "text": "29",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Speed = 10t. Integrating from 0 to 4 gives 10·16/2 = 80.",
+    "correct_choice": "D",
+    "explanation": "vₓ(3) = 2 + ∫6t dt from 0 to 3 = 29.",
     "estimated_time_seconds": 80,
     "tags": [
       "vectors",
-      "distance",
-      "family:pp_speed"
+      "velocity",
+      "family:pp_position"
     ],
-    "answer_verification": "val=80"
+    "answer_verification": "val=29"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-hard-q12",
@@ -501,38 +1898,736 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "vector_motion",
-    "prompt": "A particle moves in the plane with acceleration ⟨−4t, −4⟩ and velocity ⟨−1, 5⟩ at t = 0. What is the x-component of its velocity at t = 1?",
+    "subskill": "parametric_derivatives",
+    "prompt": "A particle moves once around the curve shown, in the direction of the arrowheads, starting at the point labelled t = 0. Which parametric equations, for 0 ≤ t ≤ 2π, describe its motion?",
     "choices": [
       {
         "id": "A",
-        "text": "-2",
-        "rationale": "Add the initial velocity."
+        "text": "x = 5cos t, y = −2sin t",
+        "rationale": "Check where that curve starts at t = 0 and which way it first moves."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "That is the y-component."
+        "text": "x = −5sin t, y = 2cos t",
+        "rationale": "Check where that curve starts at t = 0 and which way it first moves."
       },
       {
         "id": "C",
-        "text": "-3",
+        "text": "x = 5sin t, y = 2cos t",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-5",
-        "rationale": "Integrate the acceleration: the integral of at is at²/2."
+        "text": "x = 5cos t, y = 2sin t",
+        "rationale": "Check where that curve starts at t = 0 and which way it first moves."
       }
     ],
     "correct_choice": "C",
-    "explanation": "vₓ(1) = −1 + ∫−4t dt from 0 to 1 = −3.",
-    "estimated_time_seconds": 80,
+    "explanation": "At t = 0 the equations must give (0, 2), and just after t = 0 the particle must move clockwise. The curve reaches x = ±5 and y = ±2. Only x = 5sin t, y = 2cos t does all of this.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "vectors",
-      "velocity",
-      "family:pp_position"
+      "graph",
+      "parametric",
+      "equations",
+      "family:gp_parametric"
     ],
-    "answer_verification": "val=-3"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "caption": "A curve traced by a moving particle",
+        "width": 300,
+        "height": 300,
+        "elements": [
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              276.0
+            ],
+            "to": [
+              24.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              276.0
+            ],
+            "to": [
+              276.0,
+              276.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              45.0,
+              276.0
+            ],
+            "to": [
+              45.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              255.0
+            ],
+            "to": [
+              276.0,
+              255.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              66.0,
+              276.0
+            ],
+            "to": [
+              66.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              234.0
+            ],
+            "to": [
+              276.0,
+              234.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              87.0,
+              276.0
+            ],
+            "to": [
+              87.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              213.0
+            ],
+            "to": [
+              276.0,
+              213.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              108.0,
+              276.0
+            ],
+            "to": [
+              108.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              192.0
+            ],
+            "to": [
+              276.0,
+              192.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              129.0,
+              276.0
+            ],
+            "to": [
+              129.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              171.0
+            ],
+            "to": [
+              276.0,
+              171.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              171.0,
+              276.0
+            ],
+            "to": [
+              171.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              129.0
+            ],
+            "to": [
+              276.0,
+              129.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              192.0,
+              276.0
+            ],
+            "to": [
+              192.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              108.0
+            ],
+            "to": [
+              276.0,
+              108.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              213.0,
+              276.0
+            ],
+            "to": [
+              213.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              87.0
+            ],
+            "to": [
+              276.0,
+              87.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              234.0,
+              276.0
+            ],
+            "to": [
+              234.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              66.0
+            ],
+            "to": [
+              276.0,
+              66.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              255.0,
+              276.0
+            ],
+            "to": [
+              255.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              45.0
+            ],
+            "to": [
+              276.0,
+              45.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              276.0,
+              276.0
+            ],
+            "to": [
+              276.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              24.0
+            ],
+            "to": [
+              276.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "arrow",
+            "from": [
+              15.6,
+              150.0
+            ],
+            "to": [
+              286.5,
+              150.0
+            ],
+            "stroke": "ink",
+            "line_width": 1.2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              150.0,
+              284.4
+            ],
+            "to": [
+              150.0,
+              13.5
+            ],
+            "stroke": "ink",
+            "line_width": 1.2
+          },
+          {
+            "type": "text",
+            "x": 282.5,
+            "y": 161.0,
+            "text": "x",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 160.0,
+            "y": 18.5,
+            "text": "y",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 24.0,
+            "y": 160.0,
+            "text": "−6",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 276.0,
+            "text": "−6",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 66.0,
+            "y": 160.0,
+            "text": "−4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 234.0,
+            "text": "−4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 108.0,
+            "y": 160.0,
+            "text": "−2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 192.0,
+            "text": "−2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 192.0,
+            "y": 160.0,
+            "text": "2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 108.0,
+            "text": "2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 234.0,
+            "y": 160.0,
+            "text": "4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 66.0,
+            "text": "4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 276.0,
+            "y": 160.0,
+            "text": "6",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 24.0,
+            "text": "6",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                255.0,
+                150.0
+              ],
+              [
+                253.4,
+                142.7
+              ],
+              [
+                248.7,
+                135.6
+              ],
+              [
+                240.9,
+                129.0
+              ],
+              [
+                230.4,
+                123.0
+              ],
+              [
+                217.5,
+                117.8
+              ],
+              [
+                202.5,
+                113.6
+              ],
+              [
+                185.9,
+                110.5
+              ],
+              [
+                168.2,
+                108.6
+              ],
+              [
+                150.0,
+                108.0
+              ],
+              [
+                131.8,
+                108.6
+              ],
+              [
+                114.1,
+                110.5
+              ],
+              [
+                97.5,
+                113.6
+              ],
+              [
+                82.5,
+                117.8
+              ],
+              [
+                69.6,
+                123.0
+              ],
+              [
+                59.1,
+                129.0
+              ],
+              [
+                51.3,
+                135.6
+              ],
+              [
+                46.6,
+                142.7
+              ],
+              [
+                45.0,
+                150.0
+              ],
+              [
+                46.6,
+                157.3
+              ],
+              [
+                51.3,
+                164.4
+              ],
+              [
+                59.1,
+                171.0
+              ],
+              [
+                69.6,
+                177.0
+              ],
+              [
+                82.5,
+                182.2
+              ],
+              [
+                97.5,
+                186.4
+              ],
+              [
+                114.1,
+                189.5
+              ],
+              [
+                131.8,
+                191.4
+              ],
+              [
+                150.0,
+                192.0
+              ],
+              [
+                168.2,
+                191.4
+              ],
+              [
+                185.9,
+                189.5
+              ],
+              [
+                202.5,
+                186.4
+              ],
+              [
+                217.5,
+                182.2
+              ],
+              [
+                230.4,
+                177.0
+              ],
+              [
+                240.9,
+                171.0
+              ],
+              [
+                248.7,
+                164.4
+              ],
+              [
+                253.4,
+                157.3
+              ],
+              [
+                255.0,
+                150.0
+              ]
+            ],
+            "smooth": true,
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              248.7,
+              135.6
+            ],
+            "to": [
+              253.1,
+              142.0
+            ],
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              114.1,
+              110.5
+            ],
+            "to": [
+              130.0,
+              108.8
+            ],
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              51.3,
+              164.4
+            ],
+            "to": [
+              46.9,
+              158.0
+            ],
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              185.9,
+              189.5
+            ],
+            "to": [
+              170.0,
+              191.2
+            ],
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "circle",
+            "cx": 150.0,
+            "cy": 108.0,
+            "r": 3.2,
+            "fill": "ink",
+            "stroke": "ink",
+            "solid": true
+          },
+          {
+            "type": "text",
+            "x": 176.0,
+            "y": 96.0,
+            "text": "t = 0",
+            "halo": true,
+            "size": "m"
+          }
+        ],
+        "alt": "Oval through (5, 0) and (0, 2), arrowheads clockwise, start at (0, 2). Oval curve centred at the origin through (5, 0), (0, 2), (-5, 0) and (0, -2), with arrowheads pointing clockwise around it. The point labelled t = 0 is at (0, 2). Grid lines every 1 unit, from -6 to 6 on both axes."
+      }
+    },
+    "answer_verification": "x = 5sin t, y = 2cos t"
   }
 ]

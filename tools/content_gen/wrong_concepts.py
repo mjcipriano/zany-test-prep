@@ -798,7 +798,7 @@ terms of trade :: the taxes and limits that a government places on imported good
 law of demand :: the principle that a higher price increases the quantity buyers want | the principle that, other things equal, buyers want more of a good when their incomes rise
 law of supply :: the principle that a higher price reduces the quantity sellers offer | the principle that, other things equal, sellers offer more of a good when their costs of production rise
 shortage :: a situation in which a good's price has risen so high that most buyers can no longer afford it | a situation in which a resource is limited relative to people's wants
-surplus :: a situation in which buyers pay less for a good than the most they would have been willing to pay | the amount by which a firm's revenue exceeds its total costs
+surplus :: a situation in which sellers have sold every unit they brought to market at the current price | the amount by which a firm's revenue exceeds its total costs
 gross domestic product :: the market value of all goods and services produced by a country's citizens, wherever they live | the total income that a country's households have left after paying taxes
 nominal GDP :: the value of a country's final output after subtracting the value of the capital worn out in producing it | the value of a country's output per person in a given year
 real GDP :: the value of a country's final output measured in the prices of the current year | the value of a country's output after subtracting worn-out capital
@@ -907,6 +907,14 @@ M2 :: a measure of the money supply that counts only the currency held by the pu
 private saving :: the amount by which a government's tax revenue exceeds its spending | the profits that firms pay out to their owners
 public saving :: the income that households have left after paying taxes and buying goods | the money that citizens deposit in government-owned banks
 national saving :: the total amount that a country's residents have deposited in its banks | the gold and foreign currency held by a central bank
+labor force participation rate :: the percentage of the labor force that currently holds a job | the percentage of the adult population that has a full-time job
+discouraged worker :: a person who has a part-time job but wants to work full time | a person who is out of work and has applied for jobs within the past four weeks
+disinflation :: a drop in average prices from one year to the next | a fall in the price of one good relative to the prices of other goods
+interest rate effect :: the change in total spending that results when the central bank moves its target for overnight loans | the extra interest that lenders charge to make up for the inflation they expect
+exchange rate effect :: the change in the price level that results when a currency loses value against others | the change in investment that results when a central bank moves its target for interest rates
+policy rate :: the interest rate that commercial banks charge their most reliable business borrowers | the interest rate that the Treasury pays on newly issued ten-year bonds
+ample reserves :: a banking system in which banks must hold every dollar of their deposits and may lend none of it | a banking system in which reserves are so scarce that small changes in their quantity move interest rates
+limited reserves :: a banking system in which banks are allowed to hold no reserves at all | a banking system in which reserves are so plentiful that overnight rates simply follow the interest paid on them
 """)
 
 WRONG["mic"] = concepts("""
@@ -947,7 +955,7 @@ economic profit :: total revenue minus only the costs that are paid in money | t
 economies of scale :: the fall in average fixed cost in the short run as a firm spreads its overhead over more units | the savings from producing several different products together
 diseconomies of scale :: the rise in marginal cost in the short run as more workers share a fixed amount of equipment | the fall in long-run average cost as a firm grows
 perfect competition :: a market with many sellers of slightly different products | a market in which a few large firms compete fiercely with one another on price
-price taker :: a firm that can set its own price because it has no close rivals in the market it serves | a buyer who pays whatever price a seller asks
+price taker :: a firm that can set its own price because it has no close rivals in the market it serves | a firm that sells each unit to the highest bidder
 short-run supply curve :: the portion of a competitive firm's average total cost curve that lies above marginal cost | the firm's demand curve
 marginal revenue :: total revenue divided by the number of units sold | the additional profit from selling one more unit of output
 profit-maximizing rule :: the principle that a firm should produce the quantity at which total revenue is as large as possible | the principle that price should equal average total cost
@@ -1018,6 +1026,14 @@ world price :: the price of a good inside a country that does not trade | the av
 antitrust law :: legislation that protects inventors from having their ideas copied | legislation that sets the lowest wage an employer may pay
 socially optimal price :: a regulated price set at the level that gives the firm the largest profit | the price that an unregulated monopoly would choose
 fair-return price :: a regulated price set equal to what the firm paid for its plant and equipment | the price at which a monopoly's profit is greatest
+total surplus :: the amount by which the quantity supplied exceeds the quantity demanded at a price above equilibrium | the total revenue that sellers collect in a market
+perfectly elastic demand :: demand for which buyers purchase the same quantity whatever the price | demand for which a price cut leaves total revenue exactly unchanged
+unit elastic demand :: demand for which a one-dollar rise in price cuts the quantity sold by one unit | demand for which the quantity bought is the same at every price
+perfect price discrimination :: the practice of charging every buyer the same price, equal to marginal cost | the practice of charging two groups of customers two different prices
+socially optimal quantity :: the quantity at which the benefit of the last unit to its buyer equals its cost to its seller | the quantity at which a firm's profit is greatest
+private good :: a good that is produced by a business, not by the government | a good that one person can use without leaving less for others
+common resource :: a good that everyone can use at once without leaving less for anyone | a resource that is owned and managed by a single firm
+lump-sum tax :: a tax collected on each unit of a good that a firm sells | a tax that takes the same percentage of every firm's revenue
 """)
 WRONG["mic"].update({term: WRONG["mac"][term] for term in (
     "scarcity", "opportunity cost", "marginal analysis", "production possibilities curve", "absolute advantage",

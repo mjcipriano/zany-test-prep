@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(2) = −1. What is the approximation for f(5/2) from Euler's method with 2 steps of size 1/4?",
+    "prompt": "Let y = f(x) be the solution of dy/dx = y − x with f(1) = −1. What is the approximation for f(3/2) from Euler's method with 2 steps of size 1/4?",
     "choices": [
       {
         "id": "A",
-        "text": "1/4",
+        "text": "-3/2",
         "rationale": "Use the stated number of steps."
       },
       {
         "id": "B",
-        "text": "3/2",
-        "rationale": "Recompute the slope at each new point."
-      },
-      {
-        "id": "C",
-        "text": "21/16",
+        "text": "-35/16",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "-2",
+        "rationale": "Recompute the slope at each new point."
+      },
+      {
         "id": "D",
-        "text": "4",
+        "text": "-3",
         "rationale": "Multiply each slope by the step size."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Step by step: slope 5 gives y ≈ 1/4 at x = 9/4; slope 17/4 gives y ≈ 21/16 at x = 5/2.",
+    "correct_choice": "B",
+    "explanation": "Step by step: slope −2 gives y ≈ −3/2 at x = 5/4; slope −11/4 gives y ≈ −35/16 at x = 3/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "euler",
       "family:bi_euler"
     ],
-    "answer_verification": "val=21/16"
+    "answer_verification": "val=-35/16"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-hard-q02",
@@ -55,11 +55,11 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "logistic",
-    "prompt": "A population P, in thousands, satisfies dP/dt = P(40 − 8P)/100. What is the carrying capacity, in thousands?",
+    "prompt": "A population P, in thousands, satisfies dP/dt = P(80 − 4P)/100. What is the carrying capacity, in thousands?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
+        "text": "20",
         "rationale": "Correct."
       },
       {
@@ -69,23 +69,23 @@
       },
       {
         "id": "C",
-        "text": "40",
+        "text": "80",
         "rationale": "Solve a − bP = 0 for P."
       },
       {
         "id": "D",
-        "text": "5/2",
+        "text": "10",
         "rationale": "That is where growth is fastest."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Growth stops when 40 − 8P = 0, so the carrying capacity is 5.",
+    "explanation": "Growth stops when 80 − 4P = 0, so the carrying capacity is 20.",
     "estimated_time_seconds": 80,
     "tags": [
       "logistic",
       "family:bi_logistic"
     ],
-    "answer_verification": "val=5"
+    "answer_verification": "val=20"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-hard-q03",
@@ -99,38 +99,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arc_length",
-    "prompt": "A curve is given by x = 6 cos t and y = 6 sin t for 0 ≤ t ≤ 2π/3. What is its length?",
+    "prompt": "A particle's position is x = 3t², y = 4t² for 0 ≤ t ≤ 3. What is the length of its path?",
     "choices": [
       {
         "id": "A",
-        "text": "2π/3",
-        "rationale": "The speed is 6, not 1."
-      },
-      {
-        "id": "B",
-        "text": "8π",
-        "rationale": "Integrate the speed, 6, over the interval."
-      },
-      {
-        "id": "C",
-        "text": "4π",
+        "text": "45",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "30",
+        "rationale": "That is the speed at the final time; integrate the speed."
+      },
+      {
+        "id": "C",
+        "text": "63",
+        "rationale": "Combine the components with the Pythagorean theorem."
+      },
+      {
         "id": "D",
-        "text": "24π",
-        "rationale": "The speed is √(a² sin²t + a² cos²t) = a."
+        "text": "15",
+        "rationale": "The speed is 10t; integrate it from 0 to 3."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "√((dx/dt)² + (dy/dt)²) = √(36sin²t + 36cos²t) = 6, so the length is 6·2π/3 = 4π.",
+    "correct_choice": "A",
+    "explanation": "Speed = √((6t)² + (8t)²) = 10t. Length = ∫ 10t dt from 0 to 3 = 5(3)² = 45.",
     "estimated_time_seconds": 80,
     "tags": [
       "parametric",
       "arc-length",
       "family:bi_arc_length"
     ],
-    "answer_verification": "4π"
+    "answer_verification": "val=45"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-hard-q04",
@@ -143,38 +143,219 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = x·y with f(2) = −2. What is the approximation for f(5/2) from Euler's method with 2 steps of size 1/4?",
+    "subskill": "logistic",
+    "prompt": "The graph shows the population P of rabbits on an island, t years after counting began. The population grows logistically. It satisfies a differential equation in which k is a positive constant. Which could be that equation?",
     "choices": [
       {
         "id": "A",
-        "text": "-6",
-        "rationale": "Multiply each slope by the step size."
+        "text": "dP/dt = k(60 − P)",
+        "rationale": "That solution would be concave down from the start; the graph bends upward first."
       },
       {
         "id": "B",
-        "text": "-3",
-        "rationale": "Use the stated number of steps."
+        "text": "dP/dt = kP(120 − P)",
+        "rationale": "That population would level off at 120, not 60."
       },
       {
         "id": "C",
-        "text": "-4",
-        "rationale": "Recompute the slope at each new point."
+        "text": "dP/dt = kP(60 + P)",
+        "rationale": "With that equation the population would grow faster and faster and never level off."
       },
       {
         "id": "D",
-        "text": "-75/16",
+        "text": "dP/dt = kP(60 − P)",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Step by step: slope −4 gives y ≈ −3 at x = 9/4; slope −27/4 gives y ≈ −75/16 at x = 5/2.",
-    "estimated_time_seconds": 80,
+    "explanation": "The curve is S-shaped and levels off at 60: logistic growth with carrying capacity 60, for which dP/dt is proportional to P(60 − P).",
+    "estimated_time_seconds": 90,
     "tags": [
-      "euler",
-      "family:bi_euler"
+      "graph",
+      "logistic",
+      "differential-equations",
+      "family:gb_logistic"
     ],
-    "answer_verification": "val=-75/16"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Population of rabbits on an island",
+        "x_label": "t (years)",
+        "y_label": "P",
+        "x_min": 0,
+        "x_max": 7,
+        "y_min": 0,
+        "y_max": 75,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "y_ticks": [
+          0,
+          15,
+          30,
+          45,
+          60,
+          75
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                15
+              ],
+              [
+                0.219,
+                16.39
+              ],
+              [
+                0.438,
+                17.86
+              ],
+              [
+                0.656,
+                19.4
+              ],
+              [
+                0.875,
+                21.01
+              ],
+              [
+                1.094,
+                22.68
+              ],
+              [
+                1.312,
+                24.4
+              ],
+              [
+                1.531,
+                26.16
+              ],
+              [
+                1.75,
+                27.94
+              ],
+              [
+                1.969,
+                29.74
+              ],
+              [
+                2.188,
+                31.54
+              ],
+              [
+                2.406,
+                33.33
+              ],
+              [
+                2.625,
+                35.1
+              ],
+              [
+                2.844,
+                36.83
+              ],
+              [
+                3.062,
+                38.51
+              ],
+              [
+                3.281,
+                40.14
+              ],
+              [
+                3.5,
+                41.7
+              ],
+              [
+                3.719,
+                43.2
+              ],
+              [
+                3.938,
+                44.61
+              ],
+              [
+                4.156,
+                45.94
+              ],
+              [
+                4.375,
+                47.2
+              ],
+              [
+                4.594,
+                48.37
+              ],
+              [
+                4.812,
+                49.45
+              ],
+              [
+                5.031,
+                50.46
+              ],
+              [
+                5.25,
+                51.38
+              ],
+              [
+                5.469,
+                52.23
+              ],
+              [
+                5.688,
+                53.01
+              ],
+              [
+                5.906,
+                53.72
+              ],
+              [
+                6.125,
+                54.36
+              ],
+              [
+                6.344,
+                54.95
+              ],
+              [
+                6.562,
+                55.47
+              ],
+              [
+                6.781,
+                55.95
+              ],
+              [
+                7,
+                56.38
+              ]
+            ],
+            "curve": true,
+            "color": "accent",
+            "label_at": "none"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 60
+          }
+        ],
+        "alt": "S-shaped curve from (0, 15) through (2, 30), levelling off just below a dashed horizontal line at 60. It bends upward until (2, 30), where it is steepest, and bends downward after that. Horizontal axis: t (years), 0 to 7. Vertical axis: P, 0 to 75. Grid lines every 1 and 15."
+      }
+    },
+    "answer_verification": "dP/dt = kP(60 − P)"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-hard-q05",
@@ -187,38 +368,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "logistic",
-    "prompt": "A population P, in thousands, satisfies dP/dt = P(80 − 2P)/100. What is the carrying capacity, in thousands?",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(0) = 1. What is the approximation for f(1) from Euler's method with 2 steps of size 1/2?",
     "choices": [
       {
         "id": "A",
-        "text": "40",
-        "rationale": "Correct."
+        "text": "1/2",
+        "rationale": "Use the stated number of steps."
       },
       {
         "id": "B",
-        "text": "8/5",
-        "rationale": "Set the growth rate equal to 0."
+        "text": "3/4",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "20",
-        "rationale": "That is where growth is fastest."
+        "text": "0",
+        "rationale": "Multiply each slope by the step size."
       },
       {
         "id": "D",
-        "text": "80",
-        "rationale": "Solve a − bP = 0 for P."
+        "text": "27/4",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Growth stops when 80 − 2P = 0, so the carrying capacity is 40.",
+    "correct_choice": "B",
+    "explanation": "Step by step: slope −1 gives y ≈ 1/2 at x = 1/2; slope 1/2 gives y ≈ 3/4 at x = 1.",
     "estimated_time_seconds": 80,
     "tags": [
-      "logistic",
-      "family:bi_logistic"
+      "euler",
+      "family:bi_euler"
     ],
-    "answer_verification": "val=40"
+    "answer_verification": "val=3/4"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-hard-q06",
@@ -231,39 +412,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "A curve is given by x = 6 cos t and y = 6 sin t for 0 ≤ t ≤ π/3. What is its length?",
+    "subskill": "logistic",
+    "prompt": "A population P, in thousands, satisfies dP/dt = P(60 − 5P)/100. What is the carrying capacity, in thousands?",
     "choices": [
       {
         "id": "A",
-        "text": "12π",
-        "rationale": "The speed is √(a² sin²t + a² cos²t) = a."
+        "text": "60",
+        "rationale": "Solve a − bP = 0 for P."
       },
       {
         "id": "B",
-        "text": "2π",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "Set the growth rate equal to 0."
       },
       {
         "id": "C",
-        "text": "π/3",
-        "rationale": "The speed is 6, not 1."
+        "text": "6",
+        "rationale": "That is where growth is fastest."
       },
       {
         "id": "D",
-        "text": "4π",
-        "rationale": "Integrate the speed, 6, over the interval."
+        "text": "12",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "√((dx/dt)² + (dy/dt)²) = √(36sin²t + 36cos²t) = 6, so the length is 6·π/3 = 2π.",
+    "correct_choice": "D",
+    "explanation": "Growth stops when 60 − 5P = 0, so the carrying capacity is 12.",
     "estimated_time_seconds": 80,
     "tags": [
-      "parametric",
-      "arc-length",
-      "family:bi_arc_length"
+      "logistic",
+      "family:bi_logistic"
     ],
-    "answer_verification": "2π"
+    "answer_verification": "val=12"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-hard-q07",
@@ -276,38 +456,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(1) = −1. What is the approximation for f(2) from Euler's method with 2 steps of size 1/2?",
+    "subskill": "arc_length",
+    "prompt": "A particle's position is x = 3t², y = 4t² for 0 ≤ t ≤ 7. What is the length of its path?",
     "choices": [
       {
         "id": "A",
-        "text": "1/2",
-        "rationale": "Use the stated number of steps."
-      },
-      {
-        "id": "B",
-        "text": "-5/4",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "7/4",
+        "text": "245",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "35",
+        "rationale": "The speed is 10t; integrate it from 0 to 7."
+      },
+      {
+        "id": "C",
+        "text": "70",
+        "rationale": "That is the speed at the final time; integrate the speed."
+      },
+      {
         "id": "D",
-        "text": "2",
-        "rationale": "Multiply each slope by the step size."
+        "text": "343",
+        "rationale": "Combine the components with the Pythagorean theorem."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Step by step: slope 3 gives y ≈ 1/2 at x = 3/2; slope 5/2 gives y ≈ 7/4 at x = 2.",
+    "correct_choice": "A",
+    "explanation": "Speed = √((6t)² + (8t)²) = 10t. Length = ∫ 10t dt from 0 to 7 = 5(7)² = 245.",
     "estimated_time_seconds": 80,
     "tags": [
-      "euler",
-      "family:bi_euler"
+      "parametric",
+      "arc-length",
+      "family:bi_arc_length"
     ],
-    "answer_verification": "val=7/4"
+    "answer_verification": "val=245"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-hard-q08",
@@ -321,37 +502,218 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "logistic",
-    "prompt": "A population P, in thousands, satisfies dP/dt = P(60 − 8P)/100. What is the carrying capacity, in thousands?",
+    "prompt": "The graph shows the population P of fish in a lake, t years after counting began. The population grows logistically. It satisfies a differential equation in which k is a positive constant. Which could be that equation?",
     "choices": [
       {
         "id": "A",
-        "text": "60",
-        "rationale": "Solve a − bP = 0 for P."
+        "text": "dP/dt = kP(60 + P)",
+        "rationale": "With that equation the population would grow faster and faster and never level off."
       },
       {
         "id": "B",
-        "text": "24/5",
-        "rationale": "Set the growth rate equal to 0."
+        "text": "dP/dt = kP(60 − P)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "15/4",
-        "rationale": "That is where growth is fastest."
+        "text": "dP/dt = k(60 − P)",
+        "rationale": "That solution would be concave down from the start; the graph bends upward first."
       },
       {
         "id": "D",
-        "text": "15/2",
-        "rationale": "Correct."
+        "text": "dP/dt = kP(P − 60)",
+        "rationale": "With that equation a population below 60 would decrease."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Growth stops when 60 − 8P = 0, so the carrying capacity is 15/2.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "The curve is S-shaped and levels off at 60: logistic growth with carrying capacity 60, for which dP/dt is proportional to P(60 − P).",
+    "estimated_time_seconds": 90,
     "tags": [
+      "graph",
       "logistic",
-      "family:bi_logistic"
+      "differential-equations",
+      "family:gb_logistic"
     ],
-    "answer_verification": "val=15/2"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Population of fish in a lake",
+        "x_label": "t (years)",
+        "y_label": "P",
+        "x_min": 0,
+        "x_max": 7,
+        "y_min": 0,
+        "y_max": 75,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "y_ticks": [
+          0,
+          15,
+          30,
+          45,
+          60,
+          75
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                15
+              ],
+              [
+                0.219,
+                16.39
+              ],
+              [
+                0.438,
+                17.86
+              ],
+              [
+                0.656,
+                19.4
+              ],
+              [
+                0.875,
+                21.01
+              ],
+              [
+                1.094,
+                22.68
+              ],
+              [
+                1.312,
+                24.4
+              ],
+              [
+                1.531,
+                26.16
+              ],
+              [
+                1.75,
+                27.94
+              ],
+              [
+                1.969,
+                29.74
+              ],
+              [
+                2.188,
+                31.54
+              ],
+              [
+                2.406,
+                33.33
+              ],
+              [
+                2.625,
+                35.1
+              ],
+              [
+                2.844,
+                36.83
+              ],
+              [
+                3.062,
+                38.51
+              ],
+              [
+                3.281,
+                40.14
+              ],
+              [
+                3.5,
+                41.7
+              ],
+              [
+                3.719,
+                43.2
+              ],
+              [
+                3.938,
+                44.61
+              ],
+              [
+                4.156,
+                45.94
+              ],
+              [
+                4.375,
+                47.2
+              ],
+              [
+                4.594,
+                48.37
+              ],
+              [
+                4.812,
+                49.45
+              ],
+              [
+                5.031,
+                50.46
+              ],
+              [
+                5.25,
+                51.38
+              ],
+              [
+                5.469,
+                52.23
+              ],
+              [
+                5.688,
+                53.01
+              ],
+              [
+                5.906,
+                53.72
+              ],
+              [
+                6.125,
+                54.36
+              ],
+              [
+                6.344,
+                54.95
+              ],
+              [
+                6.562,
+                55.47
+              ],
+              [
+                6.781,
+                55.95
+              ],
+              [
+                7,
+                56.38
+              ]
+            ],
+            "curve": true,
+            "color": "accent",
+            "label_at": "none"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 60
+          }
+        ],
+        "alt": "S-shaped curve from (0, 15) through (2, 30), levelling off just below a dashed horizontal line at 60. It bends upward until (2, 30), where it is steepest, and bends downward after that. Horizontal axis: t (years), 0 to 7. Vertical axis: P, 0 to 75. Grid lines every 1 and 15."
+      }
+    },
+    "answer_verification": "dP/dt = kP(60 − P)"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-hard-q09",
@@ -364,39 +726,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "A particle's position is x = 3t², y = 4t² for 0 ≤ t ≤ 5. What is the length of its path?",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = x·y with f(1) = 4. What is the approximation for f(3/2) from Euler's method with 2 steps of size 1/4?",
     "choices": [
       {
         "id": "A",
-        "text": "25",
-        "rationale": "The speed is 10t; integrate it from 0 to 5."
+        "text": "5",
+        "rationale": "Use the stated number of steps."
       },
       {
         "id": "B",
-        "text": "125",
+        "text": "105/16",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "50",
-        "rationale": "That is the speed at the final time; integrate the speed."
+        "text": "8",
+        "rationale": "Multiply each slope by the step size."
       },
       {
         "id": "D",
-        "text": "175",
-        "rationale": "Combine the components with the Pythagorean theorem."
+        "text": "6",
+        "rationale": "Recompute the slope at each new point."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Speed = √((6t)² + (8t)²) = 10t. Length = ∫ 10t dt from 0 to 5 = 5(5)² = 125.",
+    "explanation": "Step by step: slope 4 gives y ≈ 5 at x = 5/4; slope 25/4 gives y ≈ 105/16 at x = 3/2.",
     "estimated_time_seconds": 80,
     "tags": [
-      "parametric",
-      "arc-length",
-      "family:bi_arc_length"
+      "euler",
+      "family:bi_euler"
     ],
-    "answer_verification": "val=125"
+    "answer_verification": "val=105/16"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-hard-q10",
@@ -409,38 +770,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = x·y with f(2) = −2. What is the approximation for f(3) from Euler's method with 2 steps of size 1/2?",
+    "subskill": "logistic",
+    "prompt": "A population P, in thousands, satisfies dP/dt = P(20 − 4P)/100. What is the carrying capacity, in thousands?",
     "choices": [
       {
         "id": "A",
-        "text": "-4",
-        "rationale": "Use the stated number of steps."
+        "text": "4/5",
+        "rationale": "Set the growth rate equal to 0."
       },
       {
         "id": "B",
-        "text": "-6",
-        "rationale": "Multiply each slope by the step size."
+        "text": "5/2",
+        "rationale": "That is where growth is fastest."
       },
       {
         "id": "C",
-        "text": "-10",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "5",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-9",
-        "rationale": "Correct."
+        "text": "20",
+        "rationale": "Solve a − bP = 0 for P."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Step by step: slope −4 gives y ≈ −4 at x = 5/2; slope −10 gives y ≈ −9 at x = 3.",
+    "correct_choice": "C",
+    "explanation": "Growth stops when 20 − 4P = 0, so the carrying capacity is 5.",
     "estimated_time_seconds": 80,
     "tags": [
-      "euler",
-      "family:bi_euler"
+      "logistic",
+      "family:bi_logistic"
     ],
-    "answer_verification": "val=-9"
+    "answer_verification": "val=5"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-hard-q11",
@@ -453,38 +814,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "logistic",
-    "prompt": "A population P, in thousands, satisfies dP/dt = P(120 − 4P)/100. What is the carrying capacity, in thousands?",
+    "subskill": "arc_length",
+    "prompt": "A curve is given by x = 7 cos t and y = 7 sin t for 0 ≤ t ≤ π/3. What is its length?",
     "choices": [
       {
         "id": "A",
-        "text": "30",
-        "rationale": "Correct."
+        "text": "49π/3",
+        "rationale": "The speed is √(a² sin²t + a² cos²t) = a."
       },
       {
         "id": "B",
-        "text": "24/5",
-        "rationale": "Set the growth rate equal to 0."
+        "text": "14π/3",
+        "rationale": "Integrate the speed, 7, over the interval."
       },
       {
         "id": "C",
-        "text": "120",
-        "rationale": "Solve a − bP = 0 for P."
+        "text": "7π/3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "15",
-        "rationale": "That is where growth is fastest."
+        "text": "π/3",
+        "rationale": "The speed is 7, not 1."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Growth stops when 120 − 4P = 0, so the carrying capacity is 30.",
+    "correct_choice": "C",
+    "explanation": "√((dx/dt)² + (dy/dt)²) = √(49sin²t + 49cos²t) = 7, so the length is 7·π/3 = 7π/3.",
     "estimated_time_seconds": 80,
     "tags": [
-      "logistic",
-      "family:bi_logistic"
+      "parametric",
+      "arc-length",
+      "family:bi_arc_length"
     ],
-    "answer_verification": "val=30"
+    "answer_verification": "7π/3"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-hard-q12",
@@ -497,38 +859,218 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "A particle's position is x = 3t², y = 4t² for 0 ≤ t ≤ 6. What is the length of its path?",
+    "subskill": "logistic",
+    "prompt": "The graph shows the population P of deer in a forest, t years after counting began. The population grows logistically. It satisfies a differential equation in which k is a positive constant. Which could be that equation?",
     "choices": [
       {
         "id": "A",
-        "text": "252",
-        "rationale": "Combine the components with the Pythagorean theorem."
+        "text": "dP/dt = k(40 − P)",
+        "rationale": "That solution would be concave down from the start; the graph bends upward first."
       },
       {
         "id": "B",
-        "text": "30",
-        "rationale": "The speed is 10t; integrate it from 0 to 6."
+        "text": "dP/dt = kP(20 − P)",
+        "rationale": "That population would level off at 20, not 40."
       },
       {
         "id": "C",
-        "text": "60",
-        "rationale": "That is the speed at the final time; integrate the speed."
+        "text": "dP/dt = kP(40 − P)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "180",
-        "rationale": "Correct."
+        "text": "dP/dt = kP(P − 40)",
+        "rationale": "With that equation a population below 40 would decrease."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Speed = √((6t)² + (8t)²) = 10t. Length = ∫ 10t dt from 0 to 6 = 5(6)² = 180.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "The curve is S-shaped and levels off at 40: logistic growth with carrying capacity 40, for which dP/dt is proportional to P(40 − P).",
+    "estimated_time_seconds": 90,
     "tags": [
-      "parametric",
-      "arc-length",
-      "family:bi_arc_length"
+      "graph",
+      "logistic",
+      "differential-equations",
+      "family:gb_logistic"
     ],
-    "answer_verification": "val=180"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Population of deer in a forest",
+        "x_label": "t (years)",
+        "y_label": "P",
+        "x_min": 0,
+        "x_max": 7,
+        "y_min": 0,
+        "y_max": 50,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "y_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                10
+              ],
+              [
+                0.219,
+                10.93
+              ],
+              [
+                0.438,
+                11.91
+              ],
+              [
+                0.656,
+                12.94
+              ],
+              [
+                0.875,
+                14.01
+              ],
+              [
+                1.094,
+                15.12
+              ],
+              [
+                1.312,
+                16.27
+              ],
+              [
+                1.531,
+                17.44
+              ],
+              [
+                1.75,
+                18.63
+              ],
+              [
+                1.969,
+                19.83
+              ],
+              [
+                2.188,
+                21.03
+              ],
+              [
+                2.406,
+                22.22
+              ],
+              [
+                2.625,
+                23.4
+              ],
+              [
+                2.844,
+                24.55
+              ],
+              [
+                3.062,
+                25.68
+              ],
+              [
+                3.281,
+                26.76
+              ],
+              [
+                3.5,
+                27.8
+              ],
+              [
+                3.719,
+                28.8
+              ],
+              [
+                3.938,
+                29.74
+              ],
+              [
+                4.156,
+                30.63
+              ],
+              [
+                4.375,
+                31.46
+              ],
+              [
+                4.594,
+                32.24
+              ],
+              [
+                4.812,
+                32.97
+              ],
+              [
+                5.031,
+                33.64
+              ],
+              [
+                5.25,
+                34.25
+              ],
+              [
+                5.469,
+                34.82
+              ],
+              [
+                5.688,
+                35.34
+              ],
+              [
+                5.906,
+                35.81
+              ],
+              [
+                6.125,
+                36.24
+              ],
+              [
+                6.344,
+                36.63
+              ],
+              [
+                6.562,
+                36.98
+              ],
+              [
+                6.781,
+                37.3
+              ],
+              [
+                7,
+                37.59
+              ]
+            ],
+            "curve": true,
+            "color": "accent",
+            "label_at": "none"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 40
+          }
+        ],
+        "alt": "S-shaped curve from (0, 10) through (2, 20), levelling off just below a dashed horizontal line at 40. It bends upward until (2, 20), where it is steepest, and bends downward after that. Horizontal axis: t (years), 0 to 7. Vertical axis: P, 0 to 50. Grid lines every 1 and 10."
+      }
+    },
+    "answer_verification": "dP/dt = kP(40 − P)"
   }
 ]

@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "de_modeling",
-    "prompt": "Consider a population P, which varies with time t. Suppose P increases at a constant rate r while also decreasing at a rate proportional to P. Which differential equation, with k a constant, models this situation?",
+    "prompt": "Consider a population P, which varies with time t. Suppose the rate of change of P is proportional to both P and the time t. Which differential equation, with k a constant, models this situation?",
     "choices": [
       {
         "id": "A",
-        "text": "dP/dt = (r − k)P",
+        "text": "dP/dt = kP",
         "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "B",
-        "text": "dP/dt = r·kP",
+        "text": "dP/dt = kP/t",
         "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "C",
-        "text": "dP/dt = r − kP",
+        "text": "dP/dt = kPt",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "dP/dt = kP − r",
+        "text": "dP/dt = k(P + t)",
         "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       }
     ],
     "correct_choice": "C",
-    "explanation": "'Rate of change of P' is dP/dt, and the description gives its right-hand side: dP/dt = r − kP.",
+    "explanation": "'Rate of change of P' is dP/dt, and the description gives its right-hand side: dP/dt = kPt.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "modeling",
       "family:de_model"
     ],
-    "answer_verification": "dP/dt = r − kP"
+    "answer_verification": "dP/dt = kPt"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0002",
@@ -55,38 +55,841 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "solutions",
-    "prompt": "For which value of the constant r is y = e^(rx) a solution of dy/dx − 10y = 0?",
+    "subskill": "slope_fields",
+    "prompt": "The slope field of a differential equation is shown; its slopes depend only on y. A solution of the equation passes through the point (0, 2). As x increases, what happens to y along that solution?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "Correct."
+        "text": "y decreases without bound",
+        "rationale": "Follow the segments from the starting point: a solution cannot cross a row of level segments, and it moves up where the slopes are positive and down where they are negative."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
+        "text": "y approaches −1",
+        "rationale": "Follow the segments from the starting point: a solution cannot cross a row of level segments, and it moves up where the slopes are positive and down where they are negative."
       },
       {
         "id": "C",
-        "text": "7",
-        "rationale": "Substitute y and dy/dx and factor out e^(rx)."
+        "text": "y increases without bound",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-10",
-        "rationale": "Substitute y = e^(rx) and solve for r, keeping the sign."
+        "text": "y approaches 1",
+        "rationale": "Follow the segments from the starting point: a solution cannot cross a row of level segments, and it moves up where the slopes are positive and down where they are negative."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (10))y = 0 and r = 10.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "The segments are level along y = −1 and y = 1, which are constant solutions. At (0, 2) the slope is positive, and it keeps that sign until the solution nears a level row or leaves the field: y increases without bound.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "differential-equations",
-      "family:de_verify"
+      "graph",
+      "slope-field",
+      "equilibrium",
+      "family:gs_slope_field"
     ],
-    "answer_verification": "10"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "caption": "Slope field",
+        "width": 300,
+        "height": 280,
+        "elements": [
+          {
+            "type": "line",
+            "from": [
+              28,
+              130
+            ],
+            "to": [
+              282,
+              130
+            ],
+            "stroke": "muted",
+            "line_width": 1
+          },
+          {
+            "type": "line",
+            "from": [
+              154,
+              6
+            ],
+            "to": [
+              154,
+              254
+            ],
+            "stroke": "muted",
+            "line_width": 1
+          },
+          {
+            "type": "text",
+            "x": 291,
+            "y": 121,
+            "text": "x",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 165,
+            "y": 6,
+            "text": "y",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 46,
+            "y": 268,
+            "text": "−3",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 238,
+            "text": "−3",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 82,
+            "y": 268,
+            "text": "−2",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 202,
+            "text": "−2",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 118,
+            "y": 268,
+            "text": "−1",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 166,
+            "text": "−1",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 154,
+            "y": 268,
+            "text": "0",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 130,
+            "text": "0",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 190,
+            "y": 268,
+            "text": "1",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 94,
+            "text": "1",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 226,
+            "y": 268,
+            "text": "2",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 58,
+            "text": "2",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 262,
+            "y": 268,
+            "text": "3",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 22,
+            "text": "3",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "line",
+            "from": [
+              43.1,
+              33.6
+            ],
+            "to": [
+              48.9,
+              10.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              79.1,
+              33.6
+            ],
+            "to": [
+              84.9,
+              10.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              115.1,
+              33.6
+            ],
+            "to": [
+              120.9,
+              10.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              151.1,
+              33.6
+            ],
+            "to": [
+              156.9,
+              10.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              187.1,
+              33.6
+            ],
+            "to": [
+              192.9,
+              10.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              223.1,
+              33.6
+            ],
+            "to": [
+              228.9,
+              10.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              259.1,
+              33.6
+            ],
+            "to": [
+              264.9,
+              10.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              39.3,
+              68.0
+            ],
+            "to": [
+              52.7,
+              48.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              75.3,
+              68.0
+            ],
+            "to": [
+              88.7,
+              48.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              111.3,
+              68.0
+            ],
+            "to": [
+              124.7,
+              48.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              147.3,
+              68.0
+            ],
+            "to": [
+              160.7,
+              48.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              183.3,
+              68.0
+            ],
+            "to": [
+              196.7,
+              48.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              219.3,
+              68.0
+            ],
+            "to": [
+              232.7,
+              48.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              255.3,
+              68.0
+            ],
+            "to": [
+              268.7,
+              48.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              34.0,
+              94.0
+            ],
+            "to": [
+              58.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              70.0,
+              94.0
+            ],
+            "to": [
+              94.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              106.0,
+              94.0
+            ],
+            "to": [
+              130.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              142.0,
+              94.0
+            ],
+            "to": [
+              166.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              178.0,
+              94.0
+            ],
+            "to": [
+              202.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              214.0,
+              94.0
+            ],
+            "to": [
+              238.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              250.0,
+              94.0
+            ],
+            "to": [
+              274.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              35.3,
+              124.6
+            ],
+            "to": [
+              56.7,
+              135.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              71.3,
+              124.6
+            ],
+            "to": [
+              92.7,
+              135.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              107.3,
+              124.6
+            ],
+            "to": [
+              128.7,
+              135.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              143.3,
+              124.6
+            ],
+            "to": [
+              164.7,
+              135.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              179.3,
+              124.6
+            ],
+            "to": [
+              200.7,
+              135.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              215.3,
+              124.6
+            ],
+            "to": [
+              236.7,
+              135.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              251.3,
+              124.6
+            ],
+            "to": [
+              272.7,
+              135.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              34.0,
+              166.0
+            ],
+            "to": [
+              58.0,
+              166.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              70.0,
+              166.0
+            ],
+            "to": [
+              94.0,
+              166.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              106.0,
+              166.0
+            ],
+            "to": [
+              130.0,
+              166.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              142.0,
+              166.0
+            ],
+            "to": [
+              166.0,
+              166.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              178.0,
+              166.0
+            ],
+            "to": [
+              202.0,
+              166.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              214.0,
+              166.0
+            ],
+            "to": [
+              238.0,
+              166.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              250.0,
+              166.0
+            ],
+            "to": [
+              274.0,
+              166.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              39.3,
+              212.0
+            ],
+            "to": [
+              52.7,
+              192.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              75.3,
+              212.0
+            ],
+            "to": [
+              88.7,
+              192.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              111.3,
+              212.0
+            ],
+            "to": [
+              124.7,
+              192.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              147.3,
+              212.0
+            ],
+            "to": [
+              160.7,
+              192.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              183.3,
+              212.0
+            ],
+            "to": [
+              196.7,
+              192.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              219.3,
+              212.0
+            ],
+            "to": [
+              232.7,
+              192.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              255.3,
+              212.0
+            ],
+            "to": [
+              268.7,
+              192.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              43.1,
+              249.6
+            ],
+            "to": [
+              48.9,
+              226.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              79.1,
+              249.6
+            ],
+            "to": [
+              84.9,
+              226.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              115.1,
+              249.6
+            ],
+            "to": [
+              120.9,
+              226.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              151.1,
+              249.6
+            ],
+            "to": [
+              156.9,
+              226.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              187.1,
+              249.6
+            ],
+            "to": [
+              192.9,
+              226.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              223.1,
+              249.6
+            ],
+            "to": [
+              228.9,
+              226.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              259.1,
+              249.6
+            ],
+            "to": [
+              264.9,
+              226.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          }
+        ],
+        "alt": "y = 3: 4, 4, 4, 4, 4, 4, 4; y = 2: 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5; y = 1: 0, 0, 0, 0, 0, 0, 0; y = 0: -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5; y = -1: 0, 0, 0, 0, 0, 0, 0; y = -2: 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5; y = -3: 4, 4, 4, 4, 4, 4, 4. These are the slopes of the short segments of a slope field, row by row, each row listed for x = -3, -2, -1, 0, 1, 2, 3."
+      }
+    },
+    "answer_verification": "y increases without bound"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0003",
@@ -99,41 +902,131 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = x/y. What is the slope of the segment at the point (2, 3)?",
+    "subskill": "solutions",
+    "prompt": "For which value of the constant r is y = e^(rx) a solution of dy/dx + 10y = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "3/2",
-        "rationale": "The slope comes from the equation, not from y/x."
+        "text": "-10",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "-2/3",
-        "rationale": "Substitute both coordinates with their signs."
+        "text": "0",
+        "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "Use the given expression for dy/dx."
+        "text": "3",
+        "rationale": "Substitute y and dy/dx and factor out e^(rx)."
       },
       {
         "id": "D",
-        "text": "2/3",
-        "rationale": "Correct."
+        "text": "10",
+        "rationale": "Substitute y = e^(rx) and solve for r, keeping the sign."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Substitute x = 2 and y = 3 into x/y: the slope is 2/3.",
+    "correct_choice": "A",
+    "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (−10))y = 0 and r = −10.",
     "estimated_time_seconds": 80,
     "tags": [
-      "slope-field",
-      "family:de_slope"
+      "differential-equations",
+      "family:de_verify"
     ],
-    "answer_verification": "val=2/3"
+    "answer_verification": "-10"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0004",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcbc-calc-slope-fields-modeling-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "de_modeling",
+    "prompt": "Consider the number N of people who have heard a rumor, which varies with time t. Suppose the rate of change of N is proportional to both N and the time t. Which differential equation, with k a constant, models this situation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dN/dt = kN/t",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "B",
+        "text": "dN/dt = kNt",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "dN/dt = k(N + t)",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "D",
+        "text": "dN/dt = kN",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "'Rate of change of N' is dN/dt, and the description gives its right-hand side: dN/dt = kNt.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "differential-equations",
+      "modeling",
+      "family:de_model"
+    ],
+    "answer_verification": "dN/dt = kNt"
+  },
+  {
+    "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0005",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "slope_fields_modeling",
+    "lesson_id": "apcalcbc-calc-slope-fields-modeling-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "de_modeling",
+    "prompt": "Consider the amount A of a drug in the body, which varies with time t. Suppose the rate of change of A is proportional to both A and the time t. Which differential equation, with k a constant, models this situation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "dA/dt = k(A + t)",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "B",
+        "text": "dA/dt = kA/t",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
+        "id": "C",
+        "text": "dA/dt = kAt",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "dA/dt = kA",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "'Rate of change of A' is dA/dt, and the description gives its right-hand side: dA/dt = kAt.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "differential-equations",
+      "modeling",
+      "family:de_model"
+    ],
+    "answer_verification": "dA/dt = kAt"
+  },
+  {
+    "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0006",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -148,8 +1041,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "-5",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "Substitute y and dy/dx and factor out e^(rx)."
       },
       {
         "id": "B",
@@ -158,16 +1051,16 @@
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Substitute y and dy/dx and factor out e^(rx)."
+        "text": "0",
+        "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
+        "text": "-5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "D",
     "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (−5))y = 0 and r = −5.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -175,95 +1068,6 @@
       "family:de_verify"
     ],
     "answer_verification": "-5"
-  },
-  {
-    "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0005",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcbc-calc-slope-fields-modeling-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = y²/x. What is the slope of the segment at the point (−1, −1)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-2/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "Substitute both coordinates with their signs."
-      },
-      {
-        "id": "D",
-        "text": "-2",
-        "rationale": "Use the given expression for dy/dx."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Substitute x = −1 and y = −1 into y²/x: the slope is −1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "slope-field",
-      "family:de_slope"
-    ],
-    "answer_verification": "val=-1"
-  },
-  {
-    "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0006",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "slope_fields_modeling",
-    "lesson_id": "apcalcbc-calc-slope-fields-modeling-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "de_modeling",
-    "prompt": "Consider the amount A of a drug in the body, which varies with time t. Suppose A increases at a constant rate r while also decreasing at a rate proportional to A. Which differential equation, with k a constant, models this situation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "dA/dt = (r − k)A",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "B",
-        "text": "dA/dt = r − kA",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "dA/dt = r·kA",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "D",
-        "text": "dA/dt = kA − r",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "'Rate of change of A' is dA/dt, and the description gives its right-hand side: dA/dt = r − kA.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "differential-equations",
-      "modeling",
-      "family:de_model"
-    ],
-    "answer_verification": "dA/dt = r − kA"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0007",
@@ -277,37 +1081,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = (x + y)/y. What is the slope of the segment at the point (2, −2)?",
+    "prompt": "A slope field has horizontal segments exactly at the points on the line x = 2. Which differential equation could it represent?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "Correct."
+        "text": "dy/dx = x + y",
+        "rationale": "Its slopes are zero on a different set of points."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "Use the given expression for dy/dx."
+        "text": "dy/dx = x − 2",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-1",
-        "rationale": "The slope comes from the equation, not from y/x."
+        "text": "dy/dx = x − y",
+        "rationale": "Its slopes are zero on a different set of points."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Substitute both coordinates with their signs."
+        "text": "dy/dx = y − 1",
+        "rationale": "Its slopes are zero on a different set of points."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Substitute x = 2 and y = −2 into (x + y)/y: the slope is 0.",
+    "correct_choice": "B",
+    "explanation": "Horizontal segments mean dy/dx = 0; for dy/dx = x − 2 that happens on the line x = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "slope-field",
       "family:de_slope"
     ],
-    "answer_verification": "val=0"
+    "answer_verification": "dy/dx = x − 2"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0008",
@@ -321,37 +1125,840 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = y²/x. What is the slope of the segment at the point (−1, −2)?",
+    "prompt": "The slope field of a differential equation is shown; its slopes depend only on y. A solution of the equation passes through the point (0, −1). As x increases, what happens to y along that solution?",
     "choices": [
       {
         "id": "A",
-        "text": "-4",
-        "rationale": "Correct."
+        "text": "y increases without bound",
+        "rationale": "Follow the segments from the starting point: a solution cannot cross a row of level segments, and it moves up where the slopes are positive and down where they are negative."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "Substitute both coordinates with their signs."
+        "text": "y approaches −2",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "The slope comes from the equation, not from y/x."
+        "text": "y decreases without bound",
+        "rationale": "Follow the segments from the starting point: a solution cannot cross a row of level segments, and it moves up where the slopes are positive and down where they are negative."
       },
       {
         "id": "D",
-        "text": "-3",
-        "rationale": "Use the given expression for dy/dx."
+        "text": "y approaches 0",
+        "rationale": "Follow the segments from the starting point: a solution cannot cross a row of level segments, and it moves up where the slopes are positive and down where they are negative."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Substitute x = −1 and y = −2 into y²/x: the slope is −4.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "The segments are level along y = −2 and y = 0, which are constant solutions. At (0, −1) the slope is negative, and it keeps that sign until the solution nears a level row or leaves the field: y approaches −2.",
+    "estimated_time_seconds": 110,
     "tags": [
+      "graph",
       "slope-field",
-      "family:de_slope"
+      "equilibrium",
+      "family:gs_slope_field"
     ],
-    "answer_verification": "val=-4"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "caption": "Slope field",
+        "width": 300,
+        "height": 280,
+        "elements": [
+          {
+            "type": "line",
+            "from": [
+              28,
+              130
+            ],
+            "to": [
+              282,
+              130
+            ],
+            "stroke": "muted",
+            "line_width": 1
+          },
+          {
+            "type": "line",
+            "from": [
+              154,
+              6
+            ],
+            "to": [
+              154,
+              254
+            ],
+            "stroke": "muted",
+            "line_width": 1
+          },
+          {
+            "type": "text",
+            "x": 291,
+            "y": 121,
+            "text": "x",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 165,
+            "y": 6,
+            "text": "y",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 46,
+            "y": 268,
+            "text": "−3",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 238,
+            "text": "−3",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 82,
+            "y": 268,
+            "text": "−2",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 202,
+            "text": "−2",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 118,
+            "y": 268,
+            "text": "−1",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 166,
+            "text": "−1",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 154,
+            "y": 268,
+            "text": "0",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 130,
+            "text": "0",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 190,
+            "y": 268,
+            "text": "1",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 94,
+            "text": "1",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 226,
+            "y": 268,
+            "text": "2",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 58,
+            "text": "2",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 262,
+            "y": 268,
+            "text": "3",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 22,
+            "text": "3",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "line",
+            "from": [
+              44.4,
+              33.9
+            ],
+            "to": [
+              47.6,
+              10.1
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              80.4,
+              33.9
+            ],
+            "to": [
+              83.6,
+              10.1
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              116.4,
+              33.9
+            ],
+            "to": [
+              119.6,
+              10.1
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              152.4,
+              33.9
+            ],
+            "to": [
+              155.6,
+              10.1
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              188.4,
+              33.9
+            ],
+            "to": [
+              191.6,
+              10.1
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              224.4,
+              33.9
+            ],
+            "to": [
+              227.6,
+              10.1
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              260.4,
+              33.9
+            ],
+            "to": [
+              263.6,
+              10.1
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              43.1,
+              69.6
+            ],
+            "to": [
+              48.9,
+              46.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              79.1,
+              69.6
+            ],
+            "to": [
+              84.9,
+              46.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              115.1,
+              69.6
+            ],
+            "to": [
+              120.9,
+              46.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              151.1,
+              69.6
+            ],
+            "to": [
+              156.9,
+              46.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              187.1,
+              69.6
+            ],
+            "to": [
+              192.9,
+              46.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              223.1,
+              69.6
+            ],
+            "to": [
+              228.9,
+              46.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              259.1,
+              69.6
+            ],
+            "to": [
+              264.9,
+              46.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              39.3,
+              104.0
+            ],
+            "to": [
+              52.7,
+              84.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              75.3,
+              104.0
+            ],
+            "to": [
+              88.7,
+              84.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              111.3,
+              104.0
+            ],
+            "to": [
+              124.7,
+              84.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              147.3,
+              104.0
+            ],
+            "to": [
+              160.7,
+              84.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              183.3,
+              104.0
+            ],
+            "to": [
+              196.7,
+              84.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              219.3,
+              104.0
+            ],
+            "to": [
+              232.7,
+              84.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              255.3,
+              104.0
+            ],
+            "to": [
+              268.7,
+              84.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              34.0,
+              130.0
+            ],
+            "to": [
+              58.0,
+              130.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              70.0,
+              130.0
+            ],
+            "to": [
+              94.0,
+              130.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              106.0,
+              130.0
+            ],
+            "to": [
+              130.0,
+              130.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              142.0,
+              130.0
+            ],
+            "to": [
+              166.0,
+              130.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              178.0,
+              130.0
+            ],
+            "to": [
+              202.0,
+              130.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              214.0,
+              130.0
+            ],
+            "to": [
+              238.0,
+              130.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              250.0,
+              130.0
+            ],
+            "to": [
+              274.0,
+              130.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              35.3,
+              160.6
+            ],
+            "to": [
+              56.7,
+              171.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              71.3,
+              160.6
+            ],
+            "to": [
+              92.7,
+              171.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              107.3,
+              160.6
+            ],
+            "to": [
+              128.7,
+              171.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              143.3,
+              160.6
+            ],
+            "to": [
+              164.7,
+              171.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              179.3,
+              160.6
+            ],
+            "to": [
+              200.7,
+              171.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              215.3,
+              160.6
+            ],
+            "to": [
+              236.7,
+              171.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              251.3,
+              160.6
+            ],
+            "to": [
+              272.7,
+              171.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              34.0,
+              202.0
+            ],
+            "to": [
+              58.0,
+              202.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              70.0,
+              202.0
+            ],
+            "to": [
+              94.0,
+              202.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              106.0,
+              202.0
+            ],
+            "to": [
+              130.0,
+              202.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              142.0,
+              202.0
+            ],
+            "to": [
+              166.0,
+              202.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              178.0,
+              202.0
+            ],
+            "to": [
+              202.0,
+              202.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              214.0,
+              202.0
+            ],
+            "to": [
+              238.0,
+              202.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              250.0,
+              202.0
+            ],
+            "to": [
+              274.0,
+              202.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              39.3,
+              248.0
+            ],
+            "to": [
+              52.7,
+              228.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              75.3,
+              248.0
+            ],
+            "to": [
+              88.7,
+              228.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              111.3,
+              248.0
+            ],
+            "to": [
+              124.7,
+              228.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              147.3,
+              248.0
+            ],
+            "to": [
+              160.7,
+              228.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              183.3,
+              248.0
+            ],
+            "to": [
+              196.7,
+              228.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              219.3,
+              248.0
+            ],
+            "to": [
+              232.7,
+              228.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              255.3,
+              248.0
+            ],
+            "to": [
+              268.7,
+              228.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          }
+        ],
+        "alt": "y = 3: 7.5, 7.5, 7.5, 7.5, 7.5, 7.5, 7.5; y = 2: 4, 4, 4, 4, 4, 4, 4; y = 1: 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5; y = 0: 0, 0, 0, 0, 0, 0, 0; y = -1: -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5; y = -2: 0, 0, 0, 0, 0, 0, 0; y = -3: 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5. These are the slopes of the short segments of a slope field, row by row, each row listed for x = -3, -2, -1, 0, 1, 2, 3."
+      }
+    },
+    "answer_verification": "y approaches −2"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0009",
@@ -364,38 +1971,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = y²/x. What is the slope of the segment at the point (−1, 1)?",
+    "subskill": "de_modeling",
+    "prompt": "Consider the temperature H of an object, which varies with time t. Suppose H increases at a constant rate r while also decreasing at a rate proportional to H. Which differential equation, with k a constant, models this situation?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "Use the given expression for dy/dx."
+        "text": "dH/dt = kH − r",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "B",
-        "text": "-1/2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "-1",
+        "text": "dH/dt = r − kH",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "dH/dt = r·kH",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
         "id": "D",
-        "text": "1",
-        "rationale": "Substitute both coordinates with their signs."
+        "text": "dH/dt = (r − k)H",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Substitute x = −1 and y = 1 into y²/x: the slope is −1.",
+    "correct_choice": "B",
+    "explanation": "'Rate of change of H' is dH/dt, and the description gives its right-hand side: dH/dt = r − kH.",
     "estimated_time_seconds": 80,
     "tags": [
-      "slope-field",
-      "family:de_slope"
+      "differential-equations",
+      "modeling",
+      "family:de_model"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "dH/dt = r − kH"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0010",
@@ -408,39 +2016,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "de_modeling",
-    "prompt": "Consider the temperature H of an object, which varies with time t. Suppose the rate of change of H is proportional to both H and the time t. Which differential equation, with k a constant, models this situation?",
+    "subskill": "solutions",
+    "prompt": "For which value of the constant r is y = e^(rx) a solution of dy/dx + 15y = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "dH/dt = kH/t",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+        "text": "15",
+        "rationale": "Substitute y = e^(rx) and solve for r, keeping the sign."
       },
       {
         "id": "B",
-        "text": "dH/dt = k(H + t)",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "C",
-        "text": "dH/dt = kHt",
+        "text": "-15",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "0",
+        "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
+      },
+      {
         "id": "D",
-        "text": "dH/dt = kH",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+        "text": "2",
+        "rationale": "Substitute y and dy/dx and factor out e^(rx)."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "'Rate of change of H' is dH/dt, and the description gives its right-hand side: dH/dt = kHt.",
+    "correct_choice": "B",
+    "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (−15))y = 0 and r = −15.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
-      "modeling",
-      "family:de_model"
+      "family:de_verify"
     ],
-    "answer_verification": "dH/dt = kHt"
+    "answer_verification": "-15"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0011",
@@ -453,38 +2060,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "solutions",
-    "prompt": "For which value of the constant r is y = e^(rx) a solution of dy/dx + 6y = 0?",
+    "subskill": "de_modeling",
+    "prompt": "Consider the mass M of a substance, which varies with time t. Suppose the rate of change of M is proportional to the product of M and the amount by which a limit L exceeds it. Which differential equation, with k a constant, models this situation?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "Substitute y = e^(rx) and solve for r, keeping the sign."
+        "text": "dM/dt = k(L − M)",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "B",
-        "text": "-6",
-        "rationale": "Correct."
+        "text": "dM/dt = kML",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
+        "text": "dM/dt = kM(L − M)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Substitute y and dy/dx and factor out e^(rx)."
+        "text": "dM/dt = kM − L",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (−6))y = 0 and r = −6.",
+    "correct_choice": "C",
+    "explanation": "'Rate of change of M' is dM/dt, and the description gives its right-hand side: dM/dt = kM(L − M).",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
-      "family:de_verify"
+      "modeling",
+      "family:de_model"
     ],
-    "answer_verification": "-6"
+    "answer_verification": "dM/dt = kM(L − M)"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0012",
@@ -502,26 +2110,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-9",
-        "rationale": "Substitute y = e^(rx) and solve for r, keeping the sign."
-      },
-      {
-        "id": "C",
         "text": "0",
         "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
         "text": "6",
         "rationale": "Substitute y and dy/dx and factor out e^(rx)."
+      },
+      {
+        "id": "D",
+        "text": "-9",
+        "rationale": "Substitute y = e^(rx) and solve for r, keeping the sign."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "B",
     "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (9))y = 0 and r = 9.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -541,38 +2149,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = y²/x. What is the slope of the segment at the point (1, 1)?",
+    "subskill": "solutions",
+    "prompt": "For which value of the constant r is y = e^(rx) a solution of dy/dx + 6y = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Use the given expression for dy/dx."
+        "text": "1",
+        "rationale": "Substitute y and dy/dx and factor out e^(rx)."
       },
       {
         "id": "B",
-        "text": "1",
+        "text": "-6",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-1",
-        "rationale": "Substitute both coordinates with their signs."
+        "text": "0",
+        "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
       },
       {
         "id": "D",
-        "text": "-7/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "6",
+        "rationale": "Substitute y = e^(rx) and solve for r, keeping the sign."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Substitute x = 1 and y = 1 into y²/x: the slope is 1.",
+    "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (−6))y = 0 and r = −6.",
     "estimated_time_seconds": 80,
     "tags": [
-      "slope-field",
-      "family:de_slope"
+      "differential-equations",
+      "family:de_verify"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "-6"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0014",
@@ -585,38 +2193,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = (x + y)/y. What is the slope of the segment at the point (2, −3)?",
+    "subskill": "de_modeling",
+    "prompt": "Consider a quantity y, which varies with time t. Suppose y increases at a constant rate r while also decreasing at a rate proportional to y. Which differential equation, with k a constant, models this situation?",
     "choices": [
       {
         "id": "A",
-        "text": "-1/3",
-        "rationale": "Substitute both coordinates with their signs."
-      },
-      {
-        "id": "B",
-        "text": "1/3",
+        "text": "dy/dt = r − ky",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "dy/dt = ky − r",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+      },
+      {
         "id": "C",
-        "text": "-1",
-        "rationale": "Use the given expression for dy/dx."
+        "text": "dy/dt = r·ky",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "D",
-        "text": "-3/2",
-        "rationale": "The slope comes from the equation, not from y/x."
+        "text": "dy/dt = (r − k)y",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Substitute x = 2 and y = −3 into (x + y)/y: the slope is 1/3.",
+    "correct_choice": "A",
+    "explanation": "'Rate of change of y' is dy/dt, and the description gives its right-hand side: dy/dt = r − ky.",
     "estimated_time_seconds": 80,
     "tags": [
-      "slope-field",
-      "family:de_slope"
+      "differential-equations",
+      "modeling",
+      "family:de_model"
     ],
-    "answer_verification": "val=1/3"
+    "answer_verification": "dy/dt = r − ky"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0015",
@@ -630,37 +2239,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = y²/x. What is the slope of the segment at the point (3, −1)?",
+    "prompt": "A slope field is drawn for the differential equation dy/dx = (x + y)/y. What is the slope of the segment at the point (−2, −2)?",
     "choices": [
       {
         "id": "A",
-        "text": "4/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "1/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "2",
+        "text": "-4",
         "rationale": "Use the given expression for dy/dx."
       },
       {
-        "id": "D",
-        "text": "-1/3",
+        "id": "B",
+        "text": "1",
+        "rationale": "The slope comes from the equation, not from y/x."
+      },
+      {
+        "id": "C",
+        "text": "-2",
         "rationale": "Substitute both coordinates with their signs."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Substitute x = 3 and y = −1 into y²/x: the slope is 1/3.",
+    "correct_choice": "D",
+    "explanation": "Substitute x = −2 and y = −2 into (x + y)/y: the slope is 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "slope-field",
       "family:de_slope"
     ],
-    "answer_verification": "val=1/3"
+    "answer_verification": "val=2"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0016",
@@ -673,38 +2282,841 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "solutions",
-    "prompt": "For which value of the constant r is y = e^(rx) a solution of dy/dx − 6y = 0?",
+    "subskill": "slope_fields",
+    "prompt": "The slope field of a differential equation is shown; its slopes depend only on y. A solution of the equation passes through the point (0, 2). As x increases, what happens to y along that solution?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "Correct."
+        "text": "y approaches 1",
+        "rationale": "Follow the segments from the starting point: a solution cannot cross a row of level segments, and it moves up where the slopes are positive and down where they are negative."
       },
       {
         "id": "B",
-        "text": "-6",
-        "rationale": "Substitute y = e^(rx) and solve for r, keeping the sign."
+        "text": "y increases without bound",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
+        "text": "y decreases without bound",
+        "rationale": "Follow the segments from the starting point: a solution cannot cross a row of level segments, and it moves up where the slopes are positive and down where they are negative."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "Substitute y and dy/dx and factor out e^(rx)."
+        "text": "y approaches −2",
+        "rationale": "Follow the segments from the starting point: a solution cannot cross a row of level segments, and it moves up where the slopes are positive and down where they are negative."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (6))y = 0 and r = 6.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "The segments are level along y = −2 and y = 1, which are constant solutions. At (0, 2) the slope is positive, and it keeps that sign until the solution nears a level row or leaves the field: y increases without bound.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "differential-equations",
-      "family:de_verify"
+      "graph",
+      "slope-field",
+      "equilibrium",
+      "family:gs_slope_field"
     ],
-    "answer_verification": "6"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "caption": "Slope field",
+        "width": 300,
+        "height": 280,
+        "elements": [
+          {
+            "type": "line",
+            "from": [
+              28,
+              130
+            ],
+            "to": [
+              282,
+              130
+            ],
+            "stroke": "muted",
+            "line_width": 1
+          },
+          {
+            "type": "line",
+            "from": [
+              154,
+              6
+            ],
+            "to": [
+              154,
+              254
+            ],
+            "stroke": "muted",
+            "line_width": 1
+          },
+          {
+            "type": "text",
+            "x": 291,
+            "y": 121,
+            "text": "x",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 165,
+            "y": 6,
+            "text": "y",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 46,
+            "y": 268,
+            "text": "−3",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 238,
+            "text": "−3",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 82,
+            "y": 268,
+            "text": "−2",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 202,
+            "text": "−2",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 118,
+            "y": 268,
+            "text": "−1",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 166,
+            "text": "−1",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 154,
+            "y": 268,
+            "text": "0",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 130,
+            "text": "0",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 190,
+            "y": 268,
+            "text": "1",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 94,
+            "text": "1",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 226,
+            "y": 268,
+            "text": "2",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 58,
+            "text": "2",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 262,
+            "y": 268,
+            "text": "3",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 22,
+            "text": "3",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "line",
+            "from": [
+              43.6,
+              33.8
+            ],
+            "to": [
+              48.4,
+              10.2
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              79.6,
+              33.8
+            ],
+            "to": [
+              84.4,
+              10.2
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              115.6,
+              33.8
+            ],
+            "to": [
+              120.4,
+              10.2
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              151.6,
+              33.8
+            ],
+            "to": [
+              156.4,
+              10.2
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              187.6,
+              33.8
+            ],
+            "to": [
+              192.4,
+              10.2
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              223.6,
+              33.8
+            ],
+            "to": [
+              228.4,
+              10.2
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              259.6,
+              33.8
+            ],
+            "to": [
+              264.4,
+              10.2
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              40.6,
+              68.7
+            ],
+            "to": [
+              51.4,
+              47.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              76.6,
+              68.7
+            ],
+            "to": [
+              87.4,
+              47.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              112.6,
+              68.7
+            ],
+            "to": [
+              123.4,
+              47.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              148.6,
+              68.7
+            ],
+            "to": [
+              159.4,
+              47.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              184.6,
+              68.7
+            ],
+            "to": [
+              195.4,
+              47.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              220.6,
+              68.7
+            ],
+            "to": [
+              231.4,
+              47.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              256.6,
+              68.7
+            ],
+            "to": [
+              267.4,
+              47.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              34.0,
+              94.0
+            ],
+            "to": [
+              58.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              70.0,
+              94.0
+            ],
+            "to": [
+              94.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              106.0,
+              94.0
+            ],
+            "to": [
+              130.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              142.0,
+              94.0
+            ],
+            "to": [
+              166.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              178.0,
+              94.0
+            ],
+            "to": [
+              202.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              214.0,
+              94.0
+            ],
+            "to": [
+              238.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              250.0,
+              94.0
+            ],
+            "to": [
+              274.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              37.5,
+              121.5
+            ],
+            "to": [
+              54.5,
+              138.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              73.5,
+              121.5
+            ],
+            "to": [
+              90.5,
+              138.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              109.5,
+              121.5
+            ],
+            "to": [
+              126.5,
+              138.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              145.5,
+              121.5
+            ],
+            "to": [
+              162.5,
+              138.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              181.5,
+              121.5
+            ],
+            "to": [
+              198.5,
+              138.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              217.5,
+              121.5
+            ],
+            "to": [
+              234.5,
+              138.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              253.5,
+              121.5
+            ],
+            "to": [
+              270.5,
+              138.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              37.5,
+              157.5
+            ],
+            "to": [
+              54.5,
+              174.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              73.5,
+              157.5
+            ],
+            "to": [
+              90.5,
+              174.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              109.5,
+              157.5
+            ],
+            "to": [
+              126.5,
+              174.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              145.5,
+              157.5
+            ],
+            "to": [
+              162.5,
+              174.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              181.5,
+              157.5
+            ],
+            "to": [
+              198.5,
+              174.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              217.5,
+              157.5
+            ],
+            "to": [
+              234.5,
+              174.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              253.5,
+              157.5
+            ],
+            "to": [
+              270.5,
+              174.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              34.0,
+              202.0
+            ],
+            "to": [
+              58.0,
+              202.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              70.0,
+              202.0
+            ],
+            "to": [
+              94.0,
+              202.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              106.0,
+              202.0
+            ],
+            "to": [
+              130.0,
+              202.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              142.0,
+              202.0
+            ],
+            "to": [
+              166.0,
+              202.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              178.0,
+              202.0
+            ],
+            "to": [
+              202.0,
+              202.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              214.0,
+              202.0
+            ],
+            "to": [
+              238.0,
+              202.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              250.0,
+              202.0
+            ],
+            "to": [
+              274.0,
+              202.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              40.6,
+              248.7
+            ],
+            "to": [
+              51.4,
+              227.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              76.6,
+              248.7
+            ],
+            "to": [
+              87.4,
+              227.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              112.6,
+              248.7
+            ],
+            "to": [
+              123.4,
+              227.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              148.6,
+              248.7
+            ],
+            "to": [
+              159.4,
+              227.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              184.6,
+              248.7
+            ],
+            "to": [
+              195.4,
+              227.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              220.6,
+              248.7
+            ],
+            "to": [
+              231.4,
+              227.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              256.6,
+              248.7
+            ],
+            "to": [
+              267.4,
+              227.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          }
+        ],
+        "alt": "y = 3: 5, 5, 5, 5, 5, 5, 5; y = 2: 2, 2, 2, 2, 2, 2, 2; y = 1: 0, 0, 0, 0, 0, 0, 0; y = 0: -1, -1, -1, -1, -1, -1, -1; y = -1: -1, -1, -1, -1, -1, -1, -1; y = -2: 0, 0, 0, 0, 0, 0, 0; y = -3: 2, 2, 2, 2, 2, 2, 2. These are the slopes of the short segments of a slope field, row by row, each row listed for x = -3, -2, -1, 0, 1, 2, 3."
+      }
+    },
+    "answer_verification": "y increases without bound"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0017",
@@ -717,39 +3129,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "de_modeling",
-    "prompt": "Consider the mass M of a substance, which varies with time t. Suppose the rate of change of M is proportional to both M and the time t. Which differential equation, with k a constant, models this situation?",
+    "subskill": "solutions",
+    "prompt": "For which value of the constant r is y = e^(rx) a solution of dy/dx − 8y = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "dM/dt = kM",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+        "text": "8",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "dM/dt = k(M + t)",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+        "text": "-8",
+        "rationale": "Substitute y = e^(rx) and solve for r, keeping the sign."
       },
       {
         "id": "C",
-        "text": "dM/dt = kM/t",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+        "text": "6",
+        "rationale": "Substitute y and dy/dx and factor out e^(rx)."
       },
       {
         "id": "D",
-        "text": "dM/dt = kMt",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "'Rate of change of M' is dM/dt, and the description gives its right-hand side: dM/dt = kMt.",
+    "correct_choice": "A",
+    "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (8))y = 0 and r = 8.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
-      "modeling",
-      "family:de_model"
+      "family:de_verify"
     ],
-    "answer_verification": "dM/dt = kMt"
+    "answer_verification": "8"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0018",
@@ -763,38 +3174,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "de_modeling",
-    "prompt": "Consider the temperature H of an object, which varies with time t. Suppose the rate of change of H is proportional to the product of H and the amount by which a limit L exceeds it. Which differential equation, with k a constant, models this situation?",
+    "prompt": "Consider a population P, which varies with time t. Suppose P increases at a constant rate r while also decreasing at a rate proportional to P. Which differential equation, with k a constant, models this situation?",
     "choices": [
       {
         "id": "A",
-        "text": "dH/dt = kHL",
+        "text": "dP/dt = (r − k)P",
         "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "B",
-        "text": "dH/dt = kH − L",
+        "text": "dP/dt = kP − r",
         "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "C",
-        "text": "dH/dt = kH(L − H)",
-        "rationale": "Correct."
+        "text": "dP/dt = r·kP",
+        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
       },
       {
         "id": "D",
-        "text": "dH/dt = k(L − H)",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+        "text": "dP/dt = r − kP",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "'Rate of change of H' is dH/dt, and the description gives its right-hand side: dH/dt = kH(L − H).",
+    "correct_choice": "D",
+    "explanation": "'Rate of change of P' is dP/dt, and the description gives its right-hand side: dP/dt = r − kP.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "modeling",
       "family:de_model"
     ],
-    "answer_verification": "dH/dt = kH(L − H)"
+    "answer_verification": "dP/dt = r − kP"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0019",
@@ -808,37 +3219,840 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = x/y. What is the slope of the segment at the point (3, 1)?",
+    "prompt": "The slope field of a differential equation is shown; its slopes depend only on y. A solution of the equation passes through the point (0, 2). As x increases, what happens to y along that solution?",
     "choices": [
       {
         "id": "A",
-        "text": "1/3",
-        "rationale": "The slope comes from the equation, not from y/x."
+        "text": "y decreases without bound",
+        "rationale": "Follow the segments from the starting point: a solution cannot cross a row of level segments, and it moves up where the slopes are positive and down where they are negative."
       },
       {
         "id": "B",
-        "text": "-3",
-        "rationale": "Substitute both coordinates with their signs."
+        "text": "y increases without bound",
+        "rationale": "Follow the segments from the starting point: a solution cannot cross a row of level segments, and it moves up where the slopes are positive and down where they are negative."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Use the given expression for dy/dx."
+        "text": "y approaches 1",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "y approaches −1",
+        "rationale": "Follow the segments from the starting point: a solution cannot cross a row of level segments, and it moves up where the slopes are positive and down where they are negative."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Substitute x = 3 and y = 1 into x/y: the slope is 3.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "The segments are level along y = −1 and y = 1, which are constant solutions. At (0, 2) the slope is negative, and it keeps that sign until the solution nears a level row or leaves the field: y approaches 1.",
+    "estimated_time_seconds": 110,
     "tags": [
+      "graph",
       "slope-field",
-      "family:de_slope"
+      "equilibrium",
+      "family:gs_slope_field"
     ],
-    "answer_verification": "val=3"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "caption": "Slope field",
+        "width": 300,
+        "height": 280,
+        "elements": [
+          {
+            "type": "line",
+            "from": [
+              28,
+              130
+            ],
+            "to": [
+              282,
+              130
+            ],
+            "stroke": "muted",
+            "line_width": 1
+          },
+          {
+            "type": "line",
+            "from": [
+              154,
+              6
+            ],
+            "to": [
+              154,
+              254
+            ],
+            "stroke": "muted",
+            "line_width": 1
+          },
+          {
+            "type": "text",
+            "x": 291,
+            "y": 121,
+            "text": "x",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 165,
+            "y": 6,
+            "text": "y",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 46,
+            "y": 268,
+            "text": "−3",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 238,
+            "text": "−3",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 82,
+            "y": 268,
+            "text": "−2",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 202,
+            "text": "−2",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 118,
+            "y": 268,
+            "text": "−1",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 166,
+            "text": "−1",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 154,
+            "y": 268,
+            "text": "0",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 130,
+            "text": "0",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 190,
+            "y": 268,
+            "text": "1",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 94,
+            "text": "1",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 226,
+            "y": 268,
+            "text": "2",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 58,
+            "text": "2",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 262,
+            "y": 268,
+            "text": "3",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 12,
+            "y": 22,
+            "text": "3",
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "line",
+            "from": [
+              43.1,
+              10.4
+            ],
+            "to": [
+              48.9,
+              33.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              79.1,
+              10.4
+            ],
+            "to": [
+              84.9,
+              33.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              115.1,
+              10.4
+            ],
+            "to": [
+              120.9,
+              33.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              151.1,
+              10.4
+            ],
+            "to": [
+              156.9,
+              33.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              187.1,
+              10.4
+            ],
+            "to": [
+              192.9,
+              33.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              223.1,
+              10.4
+            ],
+            "to": [
+              228.9,
+              33.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              259.1,
+              10.4
+            ],
+            "to": [
+              264.9,
+              33.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              39.3,
+              48.0
+            ],
+            "to": [
+              52.7,
+              68.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              75.3,
+              48.0
+            ],
+            "to": [
+              88.7,
+              68.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              111.3,
+              48.0
+            ],
+            "to": [
+              124.7,
+              68.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              147.3,
+              48.0
+            ],
+            "to": [
+              160.7,
+              68.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              183.3,
+              48.0
+            ],
+            "to": [
+              196.7,
+              68.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              219.3,
+              48.0
+            ],
+            "to": [
+              232.7,
+              68.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              255.3,
+              48.0
+            ],
+            "to": [
+              268.7,
+              68.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              34.0,
+              94.0
+            ],
+            "to": [
+              58.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              70.0,
+              94.0
+            ],
+            "to": [
+              94.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              106.0,
+              94.0
+            ],
+            "to": [
+              130.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              142.0,
+              94.0
+            ],
+            "to": [
+              166.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              178.0,
+              94.0
+            ],
+            "to": [
+              202.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              214.0,
+              94.0
+            ],
+            "to": [
+              238.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              250.0,
+              94.0
+            ],
+            "to": [
+              274.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              35.3,
+              135.4
+            ],
+            "to": [
+              56.7,
+              124.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              71.3,
+              135.4
+            ],
+            "to": [
+              92.7,
+              124.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              107.3,
+              135.4
+            ],
+            "to": [
+              128.7,
+              124.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              143.3,
+              135.4
+            ],
+            "to": [
+              164.7,
+              124.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              179.3,
+              135.4
+            ],
+            "to": [
+              200.7,
+              124.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              215.3,
+              135.4
+            ],
+            "to": [
+              236.7,
+              124.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              251.3,
+              135.4
+            ],
+            "to": [
+              272.7,
+              124.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              34.0,
+              166.0
+            ],
+            "to": [
+              58.0,
+              166.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              70.0,
+              166.0
+            ],
+            "to": [
+              94.0,
+              166.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              106.0,
+              166.0
+            ],
+            "to": [
+              130.0,
+              166.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              142.0,
+              166.0
+            ],
+            "to": [
+              166.0,
+              166.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              178.0,
+              166.0
+            ],
+            "to": [
+              202.0,
+              166.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              214.0,
+              166.0
+            ],
+            "to": [
+              238.0,
+              166.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              250.0,
+              166.0
+            ],
+            "to": [
+              274.0,
+              166.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              39.3,
+              192.0
+            ],
+            "to": [
+              52.7,
+              212.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              75.3,
+              192.0
+            ],
+            "to": [
+              88.7,
+              212.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              111.3,
+              192.0
+            ],
+            "to": [
+              124.7,
+              212.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              147.3,
+              192.0
+            ],
+            "to": [
+              160.7,
+              212.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              183.3,
+              192.0
+            ],
+            "to": [
+              196.7,
+              212.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              219.3,
+              192.0
+            ],
+            "to": [
+              232.7,
+              212.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              255.3,
+              192.0
+            ],
+            "to": [
+              268.7,
+              212.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              43.1,
+              226.4
+            ],
+            "to": [
+              48.9,
+              249.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              79.1,
+              226.4
+            ],
+            "to": [
+              84.9,
+              249.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              115.1,
+              226.4
+            ],
+            "to": [
+              120.9,
+              249.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              151.1,
+              226.4
+            ],
+            "to": [
+              156.9,
+              249.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              187.1,
+              226.4
+            ],
+            "to": [
+              192.9,
+              249.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              223.1,
+              226.4
+            ],
+            "to": [
+              228.9,
+              249.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              259.1,
+              226.4
+            ],
+            "to": [
+              264.9,
+              249.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          }
+        ],
+        "alt": "y = 3: -4, -4, -4, -4, -4, -4, -4; y = 2: -1.5, -1.5, -1.5, -1.5, -1.5, -1.5, -1.5; y = 1: 0, 0, 0, 0, 0, 0, 0; y = 0: 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5; y = -1: 0, 0, 0, 0, 0, 0, 0; y = -2: -1.5, -1.5, -1.5, -1.5, -1.5, -1.5, -1.5; y = -3: -4, -4, -4, -4, -4, -4, -4. These are the slopes of the short segments of a slope field, row by row, each row listed for x = -3, -2, -1, 0, 1, 2, 3."
+      }
+    },
+    "answer_verification": "y approaches 1"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-hard-b0020",
@@ -851,38 +4065,37 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "de_modeling",
-    "prompt": "Consider the volume V of water in a tank, which varies with time t. Suppose V increases at a constant rate r while also decreasing at a rate proportional to V. Which differential equation, with k a constant, models this situation?",
+    "subskill": "solutions",
+    "prompt": "For which value of the constant r is y = e^(rx) a solution of dy/dx − 15y = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "dV/dt = kV − r",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+        "text": "-15",
+        "rationale": "Substitute y = e^(rx) and solve for r, keeping the sign."
       },
       {
         "id": "B",
-        "text": "dV/dt = r − kV",
+        "text": "15",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "dV/dt = r·kV",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+        "text": "0",
+        "rationale": "r = 0 gives a constant, which fails unless the coefficient is 0."
       },
       {
         "id": "D",
-        "text": "dV/dt = (r − k)V",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+        "text": "8",
+        "rationale": "Substitute y and dy/dx and factor out e^(rx)."
       }
     ],
     "correct_choice": "B",
-    "explanation": "'Rate of change of V' is dV/dt, and the description gives its right-hand side: dV/dt = r − kV.",
+    "explanation": "With y = e^(rx), dy/dx = r·y, so (r − (15))y = 0 and r = 15.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
-      "modeling",
-      "family:de_model"
+      "family:de_verify"
     ],
-    "answer_verification": "dV/dt = r − kV"
+    "answer_verification": "15"
   }
 ]

@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "definite_integrals",
-    "prompt": "What is the value of the integral of 8x³ + 2x − 1 from x = 0 to x = 1?",
+    "prompt": "What is the value of the integral of 4x³ + 2x − 1 from x = −1 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
+        "text": "12",
         "rationale": "Evaluate an antiderivative, not the integrand, at the limits."
       },
       {
         "id": "B",
         "text": "2",
-        "rationale": "Correct."
+        "rationale": "Subtract the value at the lower limit from the value at the upper limit."
       },
       {
         "id": "C",
-        "text": "-8",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "-2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-2",
-        "rationale": "Subtract the value at the lower limit from the value at the upper limit."
+        "text": "1",
+        "rationale": "Subtract the antiderivative's value at the lower limit."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "An antiderivative evaluated from 0 to 1 gives 2.",
+    "correct_choice": "C",
+    "explanation": "An antiderivative evaluated from −1 to 1 gives −2.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
       "family:in_definite"
     ],
-    "answer_verification": "val=2"
+    "answer_verification": "val=-2"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-hard-q02",
@@ -54,39 +54,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "accumulation",
-    "prompt": "The graph of f lies above the x-axis on (0, 2), below it on (2, 5) and above it on (5, 7). The regions between the graph and the x-axis on those intervals have areas 4, 8 and 9. If g(x) is the integral of f from 0 to x, what is g(7)?",
+    "subskill": "antiderivatives",
+    "prompt": "If f′(x) = 6x² + 2x + 1 and f(0) = −6, what is f(1)? (Use the Fundamental Theorem: f(b) = f(a) + the integral of f′ from a to b.)",
     "choices": [
       {
         "id": "A",
-        "text": "-5",
-        "rationale": "Keep the sign of each region."
+        "text": "-2",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "9",
-        "rationale": "Accumulate from 0, including the earlier regions."
+        "text": "4",
+        "rationale": "Add the starting value f(a)."
       },
       {
         "id": "C",
-        "text": "21",
-        "rationale": "Regions below the x-axis count as negative."
+        "text": "-10",
+        "rationale": "The net change is added to the starting value."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "Integrate f′; do not just evaluate it."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Add signed areas from 0: + 4 − 8 + 9 = 5.",
+    "correct_choice": "A",
+    "explanation": "f(1) = f(0) + the integral of f′ from 0 to 1 = −6 + (4) = −2.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "accumulation",
-      "family:in_ftc"
+      "initial-condition",
+      "family:in_initial"
     ],
-    "answer_verification": "val=5"
+    "answer_verification": "val=-2"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-hard-q03",
@@ -99,39 +99,198 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "antiderivatives",
-    "prompt": "If f′(x) = −6x² − 2x − 1 and f(0) = 3, what is f(1)? (Use the Fundamental Theorem: f(b) = f(a) + the integral of f′ from a to b.)",
+    "subskill": "definite_integrals",
+    "prompt": "The graph of the function f consists of line segments and a semicircle, as shown. What is the value of the integral of (f(x) + 1) from x = 1 to x = 8?",
     "choices": [
       {
         "id": "A",
-        "text": "-1",
-        "rationale": "Correct."
+        "text": "1 − π/2",
+        "rationale": "Add the integral of the constant: 1 times the length of the interval."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "The net change is added to the starting value."
+        "text": "2 − π/2",
+        "rationale": "The constant is integrated over an interval of length 7."
       },
       {
         "id": "C",
-        "text": "-4",
-        "rationale": "Add the starting value f(a)."
+        "text": "10 + π/2",
+        "rationale": "Area below the x-axis counts as negative."
       },
       {
         "id": "D",
-        "text": "-6",
-        "rationale": "Integrate f′; do not just evaluate it."
+        "text": "8 − π/2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f(1) = f(0) + the integral of f′ from 0 to 1 = 3 + (−4) = −1.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "Split the integral. The integral of f is the signed area: 2 on [1, 4], −π/2 on [4, 6], −1 on [6, 8], total 1 − π/2. The constant adds 1·7 = 7. Together: 8 − π/2.",
+    "estimated_time_seconds": 130,
     "tags": [
-      "ftc",
-      "initial-condition",
-      "family:in_initial"
+      "graph",
+      "integration",
+      "area",
+      "properties",
+      "family:gi_ftc_area"
     ],
-    "answer_verification": "val=-1"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                -3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                4.0,
+                -0.0
+              ],
+              [
+                4.0192,
+                -0.1951
+              ],
+              [
+                4.0761,
+                -0.3827
+              ],
+              [
+                4.1685,
+                -0.5556
+              ],
+              [
+                4.2929,
+                -0.7071
+              ],
+              [
+                4.4444,
+                -0.8315
+              ],
+              [
+                4.6173,
+                -0.9239
+              ],
+              [
+                4.8049,
+                -0.9808
+              ],
+              [
+                5.0,
+                -1.0
+              ],
+              [
+                5.1951,
+                -0.9808
+              ],
+              [
+                5.3827,
+                -0.9239
+              ],
+              [
+                5.5556,
+                -0.8315
+              ],
+              [
+                5.7071,
+                -0.7071
+              ],
+              [
+                5.8315,
+                -0.5556
+              ],
+              [
+                5.9239,
+                -0.3827
+              ],
+              [
+                5.9808,
+                -0.1951
+              ],
+              [
+                6.0,
+                -0.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                -1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (0,-3) (1,0) (2,1) (3,1) (4,0) semicircle (4,0) (5,-1) (6,0) (7,-1) (8,0). It is the graph of f: line segments joining (0, -3), (1, 0), (2, 1), (3, 1), (4, 0); then a semicircle below the axis from (4, 0) to (6, 0), lowest at (5, -1); then line segments joining (6, 0), (7, -1), (8, 0). Horizontal axis: x, 0 to 8. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "8 − π/2"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-hard-q04",
@@ -145,37 +304,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "definite_integrals",
-    "prompt": "What is the value of the integral of −4x³ − 6x from x = 1 to x = 3?",
+    "prompt": "What is the value of the integral of 4x³ + 6x + 2 from x = 1 to x = 4?",
     "choices": [
       {
         "id": "A",
-        "text": "-108",
+        "text": "312",
         "rationale": "Subtract the antiderivative's value at the lower limit."
       },
       {
         "id": "B",
-        "text": "-104",
+        "text": "306",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "104",
+        "text": "-306",
         "rationale": "Subtract the value at the lower limit from the value at the upper limit."
       },
       {
         "id": "D",
-        "text": "-116",
+        "text": "270",
         "rationale": "Evaluate an antiderivative, not the integrand, at the limits."
       }
     ],
     "correct_choice": "B",
-    "explanation": "An antiderivative evaluated from 1 to 3 gives −104.",
+    "explanation": "An antiderivative evaluated from 1 to 4 gives 306.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
       "family:in_definite"
     ],
-    "answer_verification": "val=-104"
+    "answer_verification": "val=306"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-hard-q05",
@@ -188,39 +347,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "accumulation",
-    "prompt": "The graph of f lies above the x-axis on (0, 2), below it on (2, 5) and above it on (5, 7). The regions between the graph and the x-axis on those intervals have areas 2, 6 and 3. If g(x) is the integral of f from 0 to x, what is g(7)?",
+    "subskill": "antiderivatives",
+    "prompt": "If f′(x) = −3x² − 6x + 4 and f(1) = −6, what is f(3)? (Use the Fundamental Theorem: f(b) = f(a) + the integral of f′ from a to b.)",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Accumulate from 0, including the earlier regions."
+        "text": "-54",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "B",
-        "text": "11",
-        "rationale": "Regions below the x-axis count as negative."
+        "text": "-56",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "C",
-        "text": "-1",
+        "text": "-48",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Keep the sign of each region."
+        "text": "-55",
+        "rationale": "This is not what the calculation gives; work through each step again."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Add signed areas from 0: + 2 − 6 + 3 = −1.",
+    "explanation": "f(3) = f(1) + the integral of f′ from 1 to 3 = −6 + (−42) = −48.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "accumulation",
-      "family:in_ftc"
+      "initial-condition",
+      "family:in_initial"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "val=-48"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-hard-q06",
@@ -233,39 +392,184 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "antiderivatives",
-    "prompt": "If f′(x) = −6x² − 4x − 3 and f(1) = −5, what is f(4)? (Use the Fundamental Theorem: f(b) = f(a) + the integral of f′ from a to b.)",
+    "subskill": "definite_integrals",
+    "prompt": "The graph of the function f consists of line segments and a semicircle, as shown. What is the value of the integral of (f(x) + 2) from x = −4 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "160",
-        "rationale": "The net change is added to the starting value."
+        "text": "14 − π/2",
+        "rationale": "Find each straight-sided area from the grid."
       },
       {
         "id": "B",
-        "text": "-165",
-        "rationale": "Add the starting value f(a)."
+        "text": "13 + π/2",
+        "rationale": "Area below the x-axis counts as negative."
       },
       {
         "id": "C",
-        "text": "-170",
+        "text": "13 − π/2",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-120",
-        "rationale": "Integrate f′; do not just evaluate it."
+        "text": "3 − π/2",
+        "rationale": "Add the integral of the constant: 2 times the length of the interval."
       }
     ],
     "correct_choice": "C",
-    "explanation": "f(4) = f(1) + the integral of f′ from 1 to 4 = −5 + (−165) = −170.",
-    "estimated_time_seconds": 80,
+    "explanation": "Split the integral. The integral of f is the signed area: 2 on [−4, −2], −π/2 on [−2, 0], 1 on [0, 1], total 3 − π/2. The constant adds 2·5 = 10. Together: 13 − π/2.",
+    "estimated_time_seconds": 130,
     "tags": [
-      "ftc",
-      "initial-condition",
-      "family:in_initial"
+      "graph",
+      "integration",
+      "area",
+      "properties",
+      "family:gi_ftc_area"
     ],
-    "answer_verification": "val=-170"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -4,
+        "x_max": 4,
+        "y_min": -3,
+        "y_max": 3,
+        "x_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "y_ticks": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -4,
+                2
+              ],
+              [
+                -2,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -2.0,
+                -0.0
+              ],
+              [
+                -1.9808,
+                -0.1951
+              ],
+              [
+                -1.9239,
+                -0.3827
+              ],
+              [
+                -1.8315,
+                -0.5556
+              ],
+              [
+                -1.7071,
+                -0.7071
+              ],
+              [
+                -1.5556,
+                -0.8315
+              ],
+              [
+                -1.3827,
+                -0.9239
+              ],
+              [
+                -1.1951,
+                -0.9808
+              ],
+              [
+                -1.0,
+                -1.0
+              ],
+              [
+                -0.8049,
+                -0.9808
+              ],
+              [
+                -0.6173,
+                -0.9239
+              ],
+              [
+                -0.4444,
+                -0.8315
+              ],
+              [
+                -0.2929,
+                -0.7071
+              ],
+              [
+                -0.1685,
+                -0.5556
+              ],
+              [
+                -0.0761,
+                -0.3827
+              ],
+              [
+                -0.0192,
+                -0.1951
+              ],
+              [
+                0.0,
+                -0.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (-4,2) (-2,0) semicircle (-2,0) (-1,-1) (0,0) (1,2) (4,0). It is the graph of f: line segments joining (-4, 2), (-2, 0); then a semicircle below the axis from (-2, 0) to (0, 0), lowest at (-1, -1); then line segments joining (0, 0), (1, 2), (4, 0). Horizontal axis: x, -4 to 4. Vertical axis: y, -3 to 3. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "13 − π/2"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-hard-q07",
@@ -279,37 +583,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "definite_integrals",
-    "prompt": "What is the value of the integral of 8x³ + 2x − 1 from x = −1 to x = 1?",
+    "prompt": "What is the value of the integral of −4x³ + 2x − 4 from x = −1 to x = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "-3/2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "-16",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "B",
-        "text": "20",
-        "rationale": "Evaluate an antiderivative, not the integrand, at the limits."
-      },
-      {
-        "id": "C",
-        "text": "-2",
+        "text": "-4",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "-12",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
         "id": "D",
-        "text": "2",
-        "rationale": "Subtract the value at the lower limit from the value at the upper limit."
+        "text": "-8",
+        "rationale": "This is not what the calculation gives; work through each step again."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "An antiderivative evaluated from −1 to 1 gives −2.",
+    "correct_choice": "B",
+    "explanation": "An antiderivative evaluated from −1 to 0 gives −4.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
       "family:in_definite"
     ],
-    "answer_verification": "val=-2"
+    "answer_verification": "val=-4"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-hard-q08",
@@ -322,39 +626,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "accumulation",
-    "prompt": "The graph of f lies above the x-axis on (0, 2), below it on (2, 5) and above it on (5, 7). The regions between the graph and the x-axis on those intervals have areas 6, 8 and 6. If g(x) is the integral of f from 0 to x, what is g(5)?",
+    "subskill": "antiderivatives",
+    "prompt": "If f′(x) = 3x² − 2x − 3 and f(2) = −6, what is f(3)? (Use the Fundamental Theorem: f(b) = f(a) + the integral of f′ from a to b.)",
     "choices": [
       {
         "id": "A",
-        "text": "14",
-        "rationale": "Regions below the x-axis count as negative."
+        "text": "12",
+        "rationale": "Integrate f′; do not just evaluate it."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "Keep the sign of each region."
+        "text": "11",
+        "rationale": "Add the starting value f(a)."
       },
       {
         "id": "C",
-        "text": "-2",
-        "rationale": "Correct."
+        "text": "-17",
+        "rationale": "The net change is added to the starting value."
       },
       {
         "id": "D",
-        "text": "-8",
-        "rationale": "Accumulate from 0, including the earlier regions."
+        "text": "5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Add signed areas from 0: + 6 − 8 = −2.",
+    "correct_choice": "D",
+    "explanation": "f(3) = f(2) + the integral of f′ from 2 to 3 = −6 + (11) = 5.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "accumulation",
-      "family:in_ftc"
+      "initial-condition",
+      "family:in_initial"
     ],
-    "answer_verification": "val=-2"
+    "answer_verification": "val=5"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-hard-q09",
@@ -367,39 +671,180 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "antiderivatives",
-    "prompt": "If f′(x) = −6x² − 4x and f(2) = 9, what is f(3)? (Use the Fundamental Theorem: f(b) = f(a) + the integral of f′ from a to b.)",
+    "subskill": "definite_integrals",
+    "prompt": "The graph of the function f consists of line segments and a semicircle, as shown. What is the value of the integral of (f(x) + 3) from x = −4 to x = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "-48",
-        "rationale": "Add the starting value f(a)."
+        "text": "23 − 2π",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "-57",
-        "rationale": "Integrate f′; do not just evaluate it."
+        "text": "24 − 2π",
+        "rationale": "Find each straight-sided area from the grid."
       },
       {
         "id": "C",
-        "text": "57",
-        "rationale": "The net change is added to the starting value."
+        "text": "23 + 2π",
+        "rationale": "Area below the x-axis counts as negative."
       },
       {
         "id": "D",
-        "text": "-39",
-        "rationale": "Correct."
+        "text": "2 − 2π",
+        "rationale": "Add the integral of the constant: 3 times the length of the interval."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "f(3) = f(2) + the integral of f′ from 2 to 3 = 9 + (−48) = −39.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Split the integral. The integral of f is the signed area: −2π on [−4, 0], 2 on [0, 3], total 2 − 2π. The constant adds 3·7 = 21. Together: 23 − 2π.",
+    "estimated_time_seconds": 130,
     "tags": [
-      "ftc",
-      "initial-condition",
-      "family:in_initial"
+      "graph",
+      "integration",
+      "area",
+      "properties",
+      "family:gi_ftc_area"
     ],
-    "answer_verification": "val=-39"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -4,
+        "x_max": 4,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -4.0,
+                -0.0
+              ],
+              [
+                -3.9616,
+                -0.3902
+              ],
+              [
+                -3.8478,
+                -0.7654
+              ],
+              [
+                -3.6629,
+                -1.1111
+              ],
+              [
+                -3.4142,
+                -1.4142
+              ],
+              [
+                -3.1111,
+                -1.6629
+              ],
+              [
+                -2.7654,
+                -1.8478
+              ],
+              [
+                -2.3902,
+                -1.9616
+              ],
+              [
+                -2.0,
+                -2.0
+              ],
+              [
+                -1.6098,
+                -1.9616
+              ],
+              [
+                -1.2346,
+                -1.8478
+              ],
+              [
+                -0.8889,
+                -1.6629
+              ],
+              [
+                -0.5858,
+                -1.4142
+              ],
+              [
+                -0.3371,
+                -1.1111
+              ],
+              [
+                -0.1522,
+                -0.7654
+              ],
+              [
+                -0.0384,
+                -0.3902
+              ],
+              [
+                0.0,
+                -0.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                -3
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through semicircle (-4,0) (-2,-2) (0,0) (1,1) (2,1) (3,0) (4,-3). It is the graph of f: a semicircle below the axis from (-4, 0) to (0, 0), lowest at (-2, -2); then line segments joining (0, 0), (1, 1), (2, 1), (3, 0), (4, -3). Horizontal axis: x, -4 to 4. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "23 − 2π"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-hard-q10",
@@ -413,37 +858,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "definite_integrals",
-    "prompt": "What is the value of the integral of 4x³ + 2x − 3 from x = 0 to x = 3?",
+    "prompt": "What is the value of the integral of −4x³ + 6x + 2 from x = −2 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "242/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "12",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "114",
-        "rationale": "Evaluate an antiderivative, not the integrand, at the limits."
+        "text": "4",
+        "rationale": "Subtract the antiderivative's value at the lower limit."
       },
       {
         "id": "C",
-        "text": "-81",
-        "rationale": "Subtract the value at the lower limit from the value at the upper limit."
+        "text": "-18",
+        "rationale": "Evaluate an antiderivative, not the integrand, at the limits."
       },
       {
         "id": "D",
-        "text": "81",
-        "rationale": "Correct."
+        "text": "-12",
+        "rationale": "Subtract the value at the lower limit from the value at the upper limit."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "An antiderivative evaluated from 0 to 3 gives 81.",
+    "correct_choice": "A",
+    "explanation": "An antiderivative evaluated from −2 to 1 gives 12.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
       "family:in_definite"
     ],
-    "answer_verification": "val=81"
+    "answer_verification": "val=12"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-hard-q11",
@@ -456,39 +901,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "accumulation",
-    "prompt": "The graph of f lies above the x-axis on (0, 2), below it on (2, 5) and above it on (5, 7). The regions between the graph and the x-axis on those intervals have areas 9, 9 and 4. If g(x) is the integral of f from 0 to x, what is g(7)?",
+    "subskill": "antiderivatives",
+    "prompt": "If f′(x) = 6x² + 2x − 3 and f(1) = 0, what is f(3)? (Use the Fundamental Theorem: f(b) = f(a) + the integral of f′ from a to b.)",
     "choices": [
       {
         "id": "A",
-        "text": "22",
-        "rationale": "Regions below the x-axis count as negative."
-      },
-      {
-        "id": "B",
-        "text": "-4",
-        "rationale": "Keep the sign of each region."
-      },
-      {
-        "id": "C",
-        "text": "5",
+        "text": "160/3",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
-        "id": "D",
-        "text": "4",
+        "id": "B",
+        "text": "-54",
+        "rationale": "The net change is added to the starting value."
+      },
+      {
+        "id": "C",
+        "text": "54",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "57",
+        "rationale": "Integrate f′; do not just evaluate it."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Add signed areas from 0: + 9 − 9 + 4 = 4.",
+    "correct_choice": "C",
+    "explanation": "f(3) = f(1) + the integral of f′ from 1 to 3 = 0 + (54) = 54.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "accumulation",
-      "family:in_ftc"
+      "initial-condition",
+      "family:in_initial"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "val=54"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-hard-q12",
@@ -501,38 +946,177 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "antiderivatives",
-    "prompt": "If f′(x) = −3x² − 4x − 1 and f(0) = −6, what is f(1)? (Use the Fundamental Theorem: f(b) = f(a) + the integral of f′ from a to b.)",
+    "subskill": "definite_integrals",
+    "prompt": "The graph of the function f consists of line segments and a semicircle, as shown. What is the value of the integral of (f(x) − 2) from x = 3 to x = 8?",
     "choices": [
       {
         "id": "A",
-        "text": "-10",
-        "rationale": "Correct."
+        "text": "2 − π/2",
+        "rationale": "The constant is integrated over an interval of length 5."
       },
       {
         "id": "B",
-        "text": "-4",
-        "rationale": "Add the starting value f(a)."
+        "text": "−6 − π",
+        "rationale": "A semicircle of radius r has area πr²/2."
       },
       {
         "id": "C",
-        "text": "-2",
-        "rationale": "The net change is added to the starting value."
+        "text": "4 − π/2",
+        "rationale": "Add the integral of the constant: −2 times the length of the interval."
       },
       {
         "id": "D",
-        "text": "-14",
-        "rationale": "Integrate f′; do not just evaluate it."
+        "text": "−6 − π/2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f(1) = f(0) + the integral of f′ from 0 to 1 = −6 + (−4) = −10.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "Split the integral. The integral of f is the signed area: 4 on [3, 6], −π/2 on [6, 8], total 4 − π/2. The constant adds −2·5 = −10. Together: −6 − π/2.",
+    "estimated_time_seconds": 130,
     "tags": [
-      "ftc",
-      "initial-condition",
-      "family:in_initial"
+      "graph",
+      "integration",
+      "area",
+      "properties",
+      "family:gi_ftc_area"
     ],
-    "answer_verification": "val=-10"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -3,
+        "y_max": 3,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                6.0,
+                -0.0
+              ],
+              [
+                6.0192,
+                -0.1951
+              ],
+              [
+                6.0761,
+                -0.3827
+              ],
+              [
+                6.1685,
+                -0.5556
+              ],
+              [
+                6.2929,
+                -0.7071
+              ],
+              [
+                6.4444,
+                -0.8315
+              ],
+              [
+                6.6173,
+                -0.9239
+              ],
+              [
+                6.8049,
+                -0.9808
+              ],
+              [
+                7.0,
+                -1.0
+              ],
+              [
+                7.1951,
+                -0.9808
+              ],
+              [
+                7.3827,
+                -0.9239
+              ],
+              [
+                7.5556,
+                -0.8315
+              ],
+              [
+                7.7071,
+                -0.7071
+              ],
+              [
+                7.8315,
+                -0.5556
+              ],
+              [
+                7.9239,
+                -0.3827
+              ],
+              [
+                7.9808,
+                -0.1951
+              ],
+              [
+                8.0,
+                -0.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (0,2) (3,0) (4,2) (5,2) (6,0) semicircle (6,0) (7,-1) (8,0). It is the graph of f: line segments joining (0, 2), (3, 0), (4, 2), (5, 2), (6, 0); then a semicircle below the axis from (6, 0) to (8, 0), lowest at (7, -1). Horizontal axis: x, 0 to 8. Vertical axis: y, -3 to 3. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "−6 − π/2"
   }
 ]

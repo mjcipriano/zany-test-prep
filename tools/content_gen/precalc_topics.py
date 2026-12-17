@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from .ap_core import F, m, nz, num, pi, poly, sg, sup, table, table_of, text
-from . import precalc_gen as _p
+from . import precalc_gen as _p, precalc_graphs as _pg
 from .calc_topics import lim_vertical
 
 
@@ -277,14 +277,16 @@ def te_count(rng, d):
                why=f"Set each factor to zero: {w1}, and {w2}. Together that is {total}.")
 
 
+# The pg_ families (precalc_graphs) show a graph to read; they come last in
+# each list, so a lesson deals them after the families that were there before.
 FAMILIES = table_of(
-    ("function_models", [_p.fc_transform, pm_model_select, pm_end_behavior]),
-    ("rational_asymptotes", [_p.rf_asymptote, _p.rf_end_behavior, _p.rf_domain_intercept]),
-    ("rational_zeros", [_p.rf_zeros, _p.rf_inequality, lim_vertical]),
-    ("function_composition_inverses", [_p.fc_compose, _p.fc_inverse, _p.fc_inverse_table]),
-    ("exp_log_models", [_p.fc_exp_log, xm_equations, xm_growth, xm_semilog]),
+    ("function_models", [_p.fc_transform, pm_model_select, pm_end_behavior, _pg.pg_transform, _pg.pg_poly_zeros]),
+    ("rational_asymptotes", [_p.rf_asymptote, _p.rf_end_behavior, _p.rf_domain_intercept, _pg.pg_rational_asym]),
+    ("rational_zeros", [_p.rf_zeros, _p.rf_inequality, lim_vertical, _pg.pg_rational_holes]),
+    ("function_composition_inverses", [_p.fc_compose, _p.fc_inverse, _p.fc_inverse_table, _pg.pg_exp_log]),
+    ("exp_log_models", [_p.fc_exp_log, xm_equations, xm_growth, xm_semilog, _pg.pg_model_fit]),
     ("unit_circle_trig", [_p.tf_unit_circle, _p.tf_radians, _p.tf_triangle_laws]),
-    ("sinusoidal_functions", [_p.tf_sinusoid, _p.tf_model, ts_tangent]),
+    ("sinusoidal_functions", [_p.tf_sinusoid, _p.tf_model, ts_tangent, _pg.pg_sinusoid]),
     ("inverse_trig_equations", [_p.te_solve, _p.te_inverse, te_count]),
     ("trig_identities", [_p.te_pythagorean, _p.te_identities, _p.te_sum]),
 )
