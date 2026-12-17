@@ -33,7 +33,8 @@ no network.
     240–1440 estimate, pitched a step below the PSAT/NMSQT (its medium and hard
     tiers draw on easier forms, and the densest reading passages are left out).
   - AP (topics / lessons / questions): Precalculus 15 / 45 / 1,614; Calculus AB
-    20 / 60 / 1,920; Calculus BC 26 / 78 / 2,496; Statistics 16 / 48 / 1,136
+    20 / 60 / 1,920; Calculus BC 26 / 78 / 2,496 (all three with graphs to
+    read); Statistics 16 / 48 / 1,136
     (the five-unit course examined from May 2027); Physics 1 17 / 51 / 1,419;
     Chemistry 19 / 57 / 1,587; Biology 12 / 36 / 864; U.S. History 16 / 48 / 1,056;
     World History 15 / 45 / 1,048; U.S. Government 10 / 30 / 720; Psychology

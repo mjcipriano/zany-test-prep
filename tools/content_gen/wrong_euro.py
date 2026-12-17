@@ -12,12 +12,12 @@ c: A papal decree requiring every parish to own a printed Bible | The arrival of
 e: The Catholic Church gained tighter control over what Europeans could read | Latin replaced the vernacular languages in books meant for ordinary readers | The cost of books rose as printers formed guilds to limit production
 
 # the fall of Constantinople
-d: Crusaders from western Europe captured the Byzantine capital and set up a Latin empire there | Ottoman forces captured Vienna and ended the Holy Roman Empire | Mongol armies sacked the Byzantine capital and then withdrew to the steppe
+d: Ottoman forces captured the Byzantine capital, which a crusade from Hungary and Venice won back ten years later | Ottoman forces captured Vienna and ended the Holy Roman Empire | Mongol armies sacked the Byzantine capital and then withdrew to the steppe
 c: A Venetian blockade that starved the city into surrender | The conversion of the Byzantine emperor to Islam | A revolt of the city's Greek population against its Latin rulers
 e: The Ottoman Empire collapsed into rival states within a generation | Trade between Europe and Asia through the eastern Mediterranean became cheaper and safer | The Orthodox and Catholic churches were reunited under the pope
 
 # the voyage of Columbus
-d: A Portuguese captain sailing for Portugal rounded Africa and reached the coast of India | A Genoese captain sailing for England crossed the Atlantic and reached Newfoundland | A Spanish expedition sailed around South America and completed the first voyage around the world
+d: A Genoese captain sailing for Portugal crossed the Atlantic and reached the coast of Brazil | A Genoese captain sailing for England crossed the Atlantic and reached Newfoundland | A Spanish expedition sailed around South America and completed the first voyage around the world
 c: Portugal's wish to find the Christian kingdom of Prester John in Africa | The pope's call for a crusade against the peoples of the Americas | Spain's need for new farmland after the conquest of Granada
 e: Spain gained control of the spice trade of the Indian Ocean | Portugal abandoned its exploration of the African coast | The Ottoman Empire lost its hold on the eastern Mediterranean
 
@@ -34,21 +34,21 @@ e: Portugal conquered and ruled most of the Indian subcontinent | Venice strengt
 # the publication of The Prince
 d: Machiavelli's treatise advised rulers to govern strictly by the teachings of the church and the example of the saints | Castiglione's handbook described the manners and learning expected of an ideal courtier | Thomas More's book described an imaginary island with no private property
 c: The long peace among the Italian city-states that followed the Treaty of Lodi and its balance of power | The pope's request for a guide to the duties of a Christian prince | The success of the Florentine republic in driving out foreign armies
-e: Italian rulers united to expel the French and Spanish from the peninsula | The church adopted the book as a guide for the education of princes | Political writers returned to the view that rulers answer first to God
+e: Italian rulers united to expel the French and Spanish from the peninsula | The church adopted the book as a guide for the education of princes | Florence recalled Machiavelli to high office and adopted his plan for a citizen army
 
 # the rise of Italian humanism
 d: Scholars rejected classical Greek and Roman texts in favor of medieval theology and logic | Scholars used experiment and mathematics to overturn ancient ideas about motion, the heavens and the human body | Preachers called on the cities of Italy to give up luxury and return to a simple faith
-c: The founding of new universities by the kings of France and England to train royal officials | The decline of trade in the Italian cities after the Black Death | The church's order that priests study Greek and Hebrew
+c: The founding of new universities by the kings of France and England to train royal officials | The closing of the Italian universities by the popes during the Great Schism | The church's order that priests study Greek and Hebrew
 e: Education narrowed to theology and law, and art turned away from the human figure | Latin and Greek fell out of use among educated Europeans | Scholars came to accept ancient texts on authority, without comparing manuscripts or asking when they were written
 
 # the Columbian Exchange
 d: Spain and Portugal traded their American colonies for trading posts in Asia | Gold and silver moved from Europe to the Americas to pay for colonial goods | European merchants exchanged cloth for spices in the ports of the Indian Ocean
-c: The opening of an overland route between Europe and China | A treaty in which Native American rulers agreed to trade with Spain | The invention of ships that could carry plants and animals safely
+c: The opening of an overland route between Europe and China | A treaty in which Native American rulers agreed to trade with Spain | Spanish laws requiring every returning ship to carry American plants for the royal gardens
 e: European populations fell sharply as American diseases spread through the continent, while Native American numbers grew | Native American populations grew as European livestock improved their diet | European crops such as wheat failed to grow anywhere in the Americas
 
 # the rise of the new monarchies
 d: Rulers in France, England and Spain shared power equally with representative assemblies of nobles and townsmen | Nobles in France, England and Spain overthrew their kings and governed through councils | City-states in northern Italy joined together under a single elected prince
-c: The strengthening of the nobility by the invention of gunpowder weapons | The pope's grant of new lands and taxes to loyal kings | The decline of towns and trade after the Black Death
+c: The strengthening of the nobility by the invention of gunpowder weapons | The popes' success in forcing kings to give up control of church appointments | The decline of towns and trade after the Black Death
 e: Power in western Europe passed from kings to independent towns | The nobility regained the private armies it had lost | Feudal lords again became the main source of law and justice
 
 # the posting of the Ninety-five Theses
@@ -68,7 +68,7 @@ e: Serfdom was abolished across the German lands | Luther broke with the princes
 
 # the English Act of Supremacy
 d: Parliament declared that the pope remained head of the church but could collect no taxes in England | Parliament required all clergy to use a Protestant prayer book in English | Parliament declared Elizabeth I the supreme governor of a church that was Catholic in doctrine
-c: Henry VIII's conversion to Lutheran teaching on salvation | The pope's excommunication of Henry for seizing the monasteries | Parliament's demand that the king reform a corrupt clergy
+c: Henry VIII's conversion to Lutheran teaching on salvation | The pope's excommunication of Henry for seizing the monasteries | Parliament's demand that the king adopt the Protestant worship of the German princes
 e: England adopted Lutheran doctrine and worship at once | England stayed loyal to Rome, and the monasteries were given new lands and privileges | The pope recognized the king's authority over the English church
 
 # the founding of the Jesuits
@@ -83,12 +83,12 @@ e: Catholic worship was translated into the language of each country, and priest
 
 # the Peace of Augsburg
 d: The princes of the Holy Roman Empire agreed that every subject could choose his or her own religion | The emperor required all princes of the Holy Roman Empire to return to Catholicism | The princes of the Holy Roman Empire won the right to choose Calvinism, Lutheranism or Catholicism
-c: The emperor's decisive victory over the Lutheran princes | The pope's decision to recognize the Lutheran church | A joint effort by Catholics and Lutherans to resist the Ottomans
+c: The emperor's decisive victory over the Lutheran princes | The pope's decision to recognize the Lutheran church | The Council of Trent's ruling that Lutheran teaching could be tolerated
 e: Germany was reunited under a single faith | Calvinism was recognized as a legal religion in the empire | The emperor gained the power to choose the religion of every state, and Calvinism became the empire's faith
 
 # the Edict of Nantes
-d: Henry IV declared Calvinism the official religion of France | Louis XIV ended the toleration of Protestants in France | Catherine de' Medici ordered the killing of Protestant leaders gathered in Paris
-c: A papal order that France tolerate its Protestants | The victory of the Catholic League over the French crown | Pressure from Protestant England and the Dutch Republic
+d: Henry IV declared Calvinism the official religion of France | Henry IV ordered French Protestants to convert to Catholicism or leave the kingdom | Catherine de' Medici ordered the killing of Protestant leaders gathered in Paris
+c: A papal order that France tolerate its Protestants | The victory of the Catholic League over the French crown | The Huguenots' capture of Paris and of the king himself
 e: Most French Catholics converted to Protestantism | The Huguenots were expelled from France | Civil war between Catholics and Huguenots resumed at once
 
 # the Peace of Westphalia
@@ -98,7 +98,7 @@ e: The pope regained his authority to settle disputes between states, and the em
 
 # the English Civil War
 d: Armies of England and Scotland fought over the union of the two crowns | Armies of the nobles fought the towns over the taxes voted by Parliament | Armies of Parliament and of King James II fought over the king's Catholic faith
-c: Parliament's attempt to abolish the Church of England | Charles I's refusal to go to war against Catholic Spain | A dispute over which of two rival claimants should inherit the throne after the death of Elizabeth I
+c: Parliament's plan to restore the Catholic Church in England | Charles I's refusal to go to war against Catholic Spain | A dispute over which of two rival claimants should inherit the throne after the death of Elizabeth I
 e: The monarchy was permanently abolished in England | Charles I accepted a bill of rights and kept his throne | The king dissolved Parliament in 1649, and it did not meet again for a century
 
 # the personal rule of Louis XIV
@@ -112,8 +112,8 @@ c: A Huguenot revolt that threatened to overthrow the king | The pope's threat t
 e: France gained many thousands of skilled Protestant craftsmen who fled from neighboring states | The Huguenots rose and won back their fortified towns | Religious toleration spread to other Catholic kingdoms
 
 # the Glorious Revolution
-d: Parliament executed Charles I and declared England a republic | Parliament restored Charles II to the throne after the rule of Cromwell | Parliament invited the Protestant George of Hanover to take the throne
-c: James II's refusal to make war on Catholic France | Parliament's wish to bring back the republic that Cromwell had led | William of Orange's conquest of England against Parliament's wishes
+d: Parliament deposed the Protestant James II and gave the throne to his Catholic son | Parliament restored Charles II to the throne after the rule of Cromwell | Parliament invited the Protestant George of Hanover to take the throne
+c: James II's attempt to make the Presbyterian church the established church of England | Parliament's wish to bring back the republic that Cromwell had led | The death of James II, who left neither a Catholic nor a Protestant heir
 e: The monarch regained the power to suspend laws, and Parliament met only when summoned | Catholics won full civil and political rights in England | England became a republic governed by Parliament alone
 
 # the founding of St. Petersburg
@@ -122,8 +122,8 @@ c: The burning of Moscow by Swedish troops | The Russian nobility's wish to live
 e: Russia cut itself off from European trade and ideas | Russia lost its access to the Baltic Sea to Sweden | The old nobility regained its independence from the tsar
 
 # the Peace of Utrecht
-d: Treaties ended the Thirty Years' War and recognized Dutch independence | Treaties ended the War of the Spanish Succession and united the French and Spanish crowns under one king | A treaty ended the Seven Years' War and gave Canada to Britain
-c: Louis XIV's decisive victory over the allied powers | The death of the last Habsburg emperor in Vienna | Britain's attempt to seize the Spanish throne for its own royal house, which united France and Austria against it
+d: Treaties ended the War of the Spanish Succession and gave the Spanish throne to the Austrian Habsburgs | Treaties ended the War of the Spanish Succession and united the French and Spanish crowns under one king | A treaty ended the War of the Austrian Succession and confirmed Prussia's hold on Silesia
+c: Louis XIV's decisive victory over the allied powers | The death of Louis XIV, which left a child on the French throne | Britain's attempt to seize the Spanish throne for its own royal house, which united France and Austria against it
 e: France became the dominant power in Europe for a century | Spain regained Gibraltar and its lands in Italy | The Dutch Republic replaced Britain as the leading naval power, and France gained Gibraltar
 
 # the Dutch Golden Age
@@ -133,7 +133,7 @@ e: Dutch society came to be dominated by a landed aristocracy | The Dutch Republ
 
 # the rise of Prussia
 d: The Habsburg rulers built a multinational empire along the Danube | The Hohenzollern rulers built a wealthy trading state with a small army and a strong parliament | The Romanov rulers forced their nobles to adopt western dress and customs
-c: The discovery of rich silver mines in Brandenburg | An alliance with France against the Holy Roman Emperor | The emperor's grant of the rich Rhineland provinces to the Hohenzollerns as a reward for loyalty in war
+c: The discovery of rich silver mines in Brandenburg | A royal marriage that united the Hohenzollern and Habsburg lands | The emperor's grant of the rich Rhineland provinces to the Hohenzollerns as a reward for loyalty in war
 e: Prussia became a center of overseas trade and colonial empire | The Junker nobility lost its control over the peasantry | Austria ceased to be a great power in central Europe
 
 # the development of mercantilism
@@ -153,7 +153,7 @@ e: Galileo's works were adopted for teaching in Catholic universities, and the c
 
 # the publication of Newton's Principia
 d: Newton explained that the planets are carried around the sun by whirlpools of invisible matter | Newton described the circulation of the blood through the heart and vessels | Bacon argued that knowledge must be built up from observation and experiment
-c: The church's request for a new calendar | The work of Aristotle, Ptolemy and Descartes showing that the Earth stands at the center of the universe | The invention of the telescope by Newton himself
+c: The church's request for a new calendar | The work of Aristotle, Ptolemy and Descartes showing that the Earth stands at the center of the universe | The Royal Society's demand that Newton defend Descartes's theory of vortices
 e: Natural philosophers concluded that the universe cannot be understood by reason | The church condemned the theory of gravitation as heresy | Mathematics lost its place in the study of nature
 
 # the publication of Locke's Two Treatises of Government
@@ -182,8 +182,8 @@ c: The success of mercantilist policy in enriching Britain | The poverty of work
 e: Governments tightened their control over colonial trade | Britain raised its tariffs to protect its farmers | Economists concluded that wealth consists of gold and silver
 
 # the rule of the enlightened absolutists
-d: Monarchs such as Frederick the Great of Prussia and Joseph of Austria gave up their power to elected assemblies and written constitutions | Monarchs such as Louis XIV and Peter the Great claimed to rule by divine right alone | Philosophes such as Voltaire and Diderot governed as ministers in several kingdoms
-c: The demands of peasants for an end to serfdom, which monarchs feared to refuse after a wave of revolts | The outbreak of revolution in France | The churches' call for religious toleration
+d: Monarchs such as Frederick the Great of Prussia and Joseph II of Austria gave up their power to elected assemblies and written constitutions | Monarchs such as Louis XIV and Peter the Great claimed to rule by divine right alone | Philosophes such as Voltaire and Diderot governed as ministers in several kingdoms
+c: The demands of elected parliaments, which refused to vote taxes until the monarchs reformed | The outbreak of revolution in France | The churches' call for religious toleration
 e: Serfdom was abolished throughout central and eastern Europe, and monarchs agreed to share power with assemblies | Absolute monarchy gave way to constitutional government | The nobility lost its privileges in Prussia and Russia
 
 # the Seven Years' War
@@ -212,8 +212,8 @@ c: The king's success in rallying the country against the Assembly | The end of 
 e: The monarchy was restored under Louis XVIII at once | Robespierre ruled France as dictator for a decade | The Committee of Public Safety was given power for life, and Robespierre ruled France until 1804
 
 # the coup of Brumaire
-d: Napoleon Bonaparte overthrew the monarchy and proclaimed the First Republic | Napoleon Bonaparte crowned himself emperor in the presence of the pope | Robespierre and his allies were arrested and executed by the Convention
-c: The strength and popularity of the Directory | The pope's call for a ruler who would restore the church in France | The demand of the Paris crowds for a return to the Terror and the army's defeat in Italy
+d: Napoleon Bonaparte overthrew the monarchy and proclaimed the First Republic | Napoleon Bonaparte crowned himself emperor in the presence of the pope | Napoleon Bonaparte scattered a royalist rising in Paris with cannon fire
+c: The strength and popularity of the Directory | The pope's call for a ruler who would restore the church in France | The death of the last Director, which left France with no government at all
 e: The Bourbon monarchy returned to the throne with Napoleon as its minister | Power passed to an elected assembly | France made a lasting peace with Britain
 
 # the Napoleonic Code
@@ -227,7 +227,7 @@ c: Russia's invasion of French-held Poland | The tsar's demand that Napoleon res
 e: Russia rejoined the Continental System against Britain | Napoleon's hold on Europe was strengthened for a decade | Britain made peace with France
 
 # the Congress of Vienna
-d: The great powers divided France among themselves after Napoleon's defeat | The great powers agreed to grant constitutions to the peoples of Europe | The victorious Allies imposed reparations on Germany and created a League of Nations
+d: The great powers divided France among themselves after Napoleon's defeat | The great powers agreed to grant constitutions to the peoples of Europe | The great powers agreed to restore the Holy Roman Empire under the Habsburg emperor
 c: The victors' wish to spread the ideals of the French Revolution to the states Napoleon had conquered | The demands of nationalists for a united Germany and Italy | Napoleon's request for a negotiated peace
 e: Nationalist and liberal movements were satisfied, and constitutions were granted across central Europe | France was permanently reduced to a minor power | A general European war broke out again within five years
 
@@ -235,7 +235,7 @@ e: Nationalist and liberal movements were satisfied, and constitutions were gran
 
 WRONG.update(history("""
 # the improvement of the steam engine by James Watt
-d: A steam locomotive running on iron rails pulled passengers between two cities for the first time | A water-powered spinning frame allowed thread to be made in factories instead of cottages | A new blast furnace allowed iron to be smelted with coke instead of charcoal
+d: An atmospheric engine was first set to work pumping water out of a coal mine | A water-powered spinning frame allowed thread to be made in factories instead of cottages | A new blast furnace allowed iron to be smelted with coke instead of charcoal
 c: The need to move passengers quickly between London and the north | A shortage of coal that forced manufacturers to find a new fuel | Parliament's offer of a prize for a machine to replace horses
 e: Coal lost its importance as water power spread | Factories had to be built beside fast-flowing rivers | Textile production moved from factories back into cottages
 
@@ -271,7 +271,7 @@ e: Death rates in cities fell below those in the countryside at once | Governmen
 
 # the rise of the middle class
 d: Skilled craftsmen and factory workers grew in number, formed trade unions and won seats in parliament | Landed aristocrats grew richer as the price of grain rose | Small farmers grew in number as large estates were broken up
-c: The redistribution of noble estates after the French Revolution | The decline of trade and the growth of state employment | The expansion of the landed aristocracy
+c: Laws that reserved government posts and army commissions for men of noble birth | The decline of trade and the growth of state employment | The expansion of the landed aristocracy
 e: The landed aristocracy tightened its hold on culture and politics | Married women of comfortable families entered paid work in large numbers | Workers and employers came to share the same way of life
 
 # the Second Industrial Revolution
@@ -290,7 +290,7 @@ c: Britain's wish to seize the Russian port of St. Petersburg | The Ottoman Empi
 e: Russia gained control of Constantinople and the straits | The great powers renewed the cooperation against revolution that dated from Vienna | The Ottoman Empire was partitioned among the victors
 
 # the publication of On the Origin of Species
-d: Darwin argued that living things inherit the traits their parents acquire in life | Darwin argued that each species was created separately and does not change | Mendel showed that traits are inherited through separate units
+d: Darwin argued that new species appear suddenly after catastrophes destroy the old ones | Darwin argued that each species was created separately and does not change | Mendel showed that traits are inherited through separate units
 c: Darwin's study of human societies in Africa and Asia | The discovery of the structure of DNA | The churches' request for a scientific account of creation, and Darwin's experiments in breeding garden peas
 e: Scientists rejected the idea that the Earth is very old | The churches adopted evolution as official teaching at once, and scientists dropped the idea that the Earth is very old | Belief in fixed and unchanging species was confirmed
 
@@ -306,12 +306,12 @@ e: The pope became the ruler of a united Italy | Austria gained control of north
 
 # the unification of Germany
 d: The German Empire was proclaimed at Frankfurt by an elected parliament | The German Confederation was created under the presidency of Austria | The German Empire was proclaimed at Vienna under the Habsburg emperor
-c: The liberal revolutions of the Frankfurt Parliament | Austria's leadership of the German states against France | A popular vote in each of the German states
+c: The Frankfurt Parliament's success in persuading the German princes to give up their thrones | Austria's leadership of the German states against France | A popular vote in each of the German states
 e: Austria became the leading state within a united Germany | France regained the provinces of Alsace and Lorraine | The balance of power established at Vienna was preserved
 
 # the Berlin Conference
 d: European powers agreed to end the slave trade and to leave Africa to its own rulers | European powers divided the Ottoman Empire's Balkan lands among themselves | African rulers met European envoys and agreed on the borders of their states
-c: African rulers' request for European protection against the Arab slave trade | The discovery of a sea route around Africa | Britain's wish to abolish slavery within Africa
+c: African rulers' request for European protection against the Arab slave trade | The discovery of a sea route around Africa | Britain's offer to hand its African colonies to an international commission
 e: African states kept their independence under European guarantees | European powers withdrew from the African coast | Africa's borders were drawn to follow its ethnic and language groups, as its rulers had asked
 
 # the Dreyfus Affair
@@ -321,7 +321,7 @@ e: The French army and the church gained influence over the Republic, and antise
 
 # the new imperialism
 d: European states gave up their colonies in the Americas after wars of independence | European states set up trading posts on the coasts of Africa and Asia but claimed little land | European states divided China into formal colonies ruled from Europe
-c: The decline of European industry, a shortage of labor at home, and the invitation of rulers in Africa and Asia | The invitation of African and Asian rulers | A fall in national rivalry after the unification of Germany
+c: The decline of European industry, a shortage of labor at home, and the invitation of rulers in Africa and Asia | The invention of the caravel and the astrolabe, which first opened the sea routes to Asia | A fall in national rivalry after the unification of Germany
 e: Tensions among the European powers eased as each gained colonies, and navies were reduced | Colonized peoples gained equal rights with Europeans | European governments lost interest in building navies
 
 # the assassination of Archduke Franz Ferdinand

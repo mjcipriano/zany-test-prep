@@ -56,14 +56,16 @@ CONCEPT_COURSES = [
      ("macroeconomics", "Macroeconomics"), "mac", [("Section I · Multiple choice", 60, 70)],
      "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
      "concepts, recognize them in situations, do the course's standard calculations and read its graphs: "
-     "production possibilities, aggregate demand and supply, the money market, loanable funds and foreign "
-     "exchange. The Phillips curve is not drawn. The free-response section is not included.\n", {}),
+     "production possibilities, aggregate demand and supply, the money market, the market for reserves, loanable "
+     "funds, the Phillips curve and foreign exchange. Bank balance sheets are not drawn. The free-response "
+     "section is not included.\n", {}),
     ("micro_gen", "apmicro", "AP Micro", "AP Microeconomics", "Markets, firms & market failure", 20261223,
      ("microeconomics", "Microeconomics"), "mic", [("Section I · Multiple choice", 60, 70)],
      "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
      "concepts, recognize them in situations, do the course's standard calculations and read its graphs: supply "
-     "and demand, price controls, surplus areas, a monopoly's curves and production possibilities. Cost-curve "
-     "graphs of a competitive firm are not drawn. The free-response section is not included.\n", {}),
+     "and demand, price controls, a tax, a competitive firm's cost curves, monopoly, monopolistic competition, "
+     "a labor market with one employer, externalities and Lorenz curves. Payoff matrices and long-run cost "
+     "curves are not drawn. The free-response section is not included.\n", {}),
     ("csp_gen", "apcsp", "AP CSP", "AP Computer Science Principles", "Programs, data & the Internet", 20261224,
      ("computer_science", "Computer Science"), "csp",
      [("End-of-course exam · Multiple choice", 70, 120,

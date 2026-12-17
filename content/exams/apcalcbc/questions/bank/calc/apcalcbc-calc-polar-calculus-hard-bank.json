@@ -10,38 +10,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "polar_coordinates",
-    "prompt": "Which polar equation is equivalent to the rectangular equation x² + y² = 2y?",
+    "subskill": "polar_area",
+    "prompt": "What is the area enclosed by the cardioid r = 1(1 + cos θ)?",
     "choices": [
       {
         "id": "A",
-        "text": "r = 1sec θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+        "text": "π",
+        "rationale": "The cross term integrates to 0, but cos² contributes π."
       },
       {
         "id": "B",
-        "text": "r = 2cos θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+        "text": "3π",
+        "rationale": "Keep the factor of 1/2 from the area formula."
       },
       {
         "id": "C",
-        "text": "r = 1",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+        "text": "3π/2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "r = 2sin θ",
-        "rationale": "Correct."
+        "text": "2π",
+        "rationale": "Expand (1 + cos θ)² and integrate each term."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Replace x² + y² with r², x with r cos θ and y with r sin θ; simplifying gives r = 2sin θ.",
+    "correct_choice": "C",
+    "explanation": "(1/2)∫1(1 + 2cos θ + cos² θ) dθ from 0 to 2π = (1/2)(1)(2π + 0 + π) = 3π/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
-      "family:pp_convert"
+      "family:pp_polar_area"
     ],
-    "answer_verification": "r = 2sin θ"
+    "answer_verification": "3π/2"
   },
   {
     "question_id": "apcalcbc-calc-polar-calculus-hard-b0002",
@@ -55,262 +55,40 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "polar_area",
-    "prompt": "Which integral gives the area of the region inside the polar curve r = 4 + 3cos θ?",
+    "prompt": "What is the area of one petal of the polar curve r = 6sin(2θ)?",
     "choices": [
       {
         "id": "A",
-        "text": "(1/2)∫ (4 + 3cos θ) dθ from 0 to 2π",
-        "rationale": "Square r."
-      },
-      {
-        "id": "B",
-        "text": "(1/2)∫ (4 + 3cos θ)² dθ from 0 to π",
-        "rationale": "The curve is traced once as θ runs from 0 to 2π."
-      },
-      {
-        "id": "C",
-        "text": "∫ (4 + 3cos θ)² dθ from 0 to 2π",
-        "rationale": "The polar area formula has a factor of 1/2."
-      },
-      {
-        "id": "D",
-        "text": "(1/2)∫ (4 + 3cos θ)² dθ from 0 to 2π",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Polar area = (1/2)∫r² dθ over one full trace of the curve, here 0 ≤ θ ≤ 2π.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "setup",
-      "family:pp_setup"
-    ],
-    "answer_verification": "(1/2)∫ (4 + 3cos θ)² dθ from 0 to 2π"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0003",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_area",
-    "prompt": "What is the area enclosed by the cardioid r = 5(1 + cos θ)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "75π/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "50π",
-        "rationale": "Expand (1 + cos θ)² and integrate each term."
-      },
-      {
-        "id": "C",
-        "text": "25π",
-        "rationale": "The cross term integrates to 0, but cos² contributes π."
-      },
-      {
-        "id": "D",
-        "text": "75π",
-        "rationale": "Keep the factor of 1/2 from the area formula."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "(1/2)∫25(1 + 2cos θ + cos² θ) dθ from 0 to 2π = (1/2)(25)(2π + 0 + π) = 75π/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pp_polar_area"
-    ],
-    "answer_verification": "75π/2"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0004",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_area",
-    "prompt": "What is the area of one petal of the polar curve r = 2sin(2θ)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "π/4",
-        "rationale": "Integrate over the whole petal."
-      },
-      {
-        "id": "B",
-        "text": "2π",
+        "text": "18π",
         "rationale": "That is the area of all four petals."
       },
       {
+        "id": "B",
+        "text": "9π",
+        "rationale": "One petal spans 0 ≤ θ ≤ π/2, and sin² averages 1/2."
+      },
+      {
         "id": "C",
-        "text": "π/2",
+        "text": "9π/2",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "π",
-        "rationale": "One petal spans 0 ≤ θ ≤ π/2, and sin² averages 1/2."
+        "text": "9π/4",
+        "rationale": "Integrate over the whole petal."
       }
     ],
     "correct_choice": "C",
-    "explanation": "(1/2)∫4sin²(2θ) dθ from 0 to π/2 = (1/2)(4)(π/4) = π/2.",
+    "explanation": "(1/2)∫36sin²(2θ) dθ from 0 to π/2 = (1/2)(36)(π/4) = 9π/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
       "family:pp_polar_area"
     ],
-    "answer_verification": "π/2"
+    "answer_verification": "9π/2"
   },
   {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0005",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_coordinates",
-    "prompt": "Which polar equation is equivalent to the rectangular equation x² + y² = 9?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "r = 3sec θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "B",
-        "text": "r = 6sin θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "C",
-        "text": "r = 3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "r = 6cos θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Replace x² + y² with r², x with r cos θ and y with r sin θ; simplifying gives r = 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pp_convert"
-    ],
-    "answer_verification": "r = 3"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0006",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_area",
-    "prompt": "Which integral gives the area of the region inside the polar curve r = 3 + 2cos θ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(1/2)∫ (3 + 2cos θ)² dθ from 0 to 2π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(1/2)∫ (3 + 2cos θ) dθ from 0 to 2π",
-        "rationale": "Square r."
-      },
-      {
-        "id": "C",
-        "text": "∫ (3 + 2cos θ)² dθ from 0 to 2π",
-        "rationale": "The polar area formula has a factor of 1/2."
-      },
-      {
-        "id": "D",
-        "text": "(1/2)∫ (3 + 2cos θ)² dθ from 0 to π",
-        "rationale": "The curve is traced once as θ runs from 0 to 2π."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Polar area = (1/2)∫r² dθ over one full trace of the curve, here 0 ≤ θ ≤ 2π.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "setup",
-      "family:pp_setup"
-    ],
-    "answer_verification": "(1/2)∫ (3 + 2cos θ)² dθ from 0 to 2π"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0007",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_coordinates",
-    "prompt": "Which polar equation is equivalent to the rectangular equation x = 5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "r = 10sin θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "B",
-        "text": "r = 5",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "C",
-        "text": "r = 10cos θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "D",
-        "text": "r = 5sec θ",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Replace x² + y² with r², x with r cos θ and y with r sin θ; simplifying gives r = 5sec θ.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pp_convert"
-    ],
-    "answer_verification": "r = 5sec θ"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0008",
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0003",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -330,17 +108,17 @@
       },
       {
         "id": "B",
-        "text": "r = 4sec θ",
+        "text": "r = 8sin θ",
         "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
       },
       {
         "id": "C",
-        "text": "r = 4",
+        "text": "r = 4sec θ",
         "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
       },
       {
         "id": "D",
-        "text": "r = 8sin θ",
+        "text": "r = 4",
         "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
       }
     ],
@@ -354,491 +132,7 @@
     "answer_verification": "r = 8cos θ"
   },
   {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0009",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_area",
-    "prompt": "What is the area enclosed by the cardioid r = 1(1 + cos θ)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3π/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "3π",
-        "rationale": "Keep the factor of 1/2 from the area formula."
-      },
-      {
-        "id": "C",
-        "text": "2π",
-        "rationale": "Expand (1 + cos θ)² and integrate each term."
-      },
-      {
-        "id": "D",
-        "text": "π",
-        "rationale": "The cross term integrates to 0, but cos² contributes π."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "(1/2)∫1(1 + 2cos θ + cos² θ) dθ from 0 to 2π = (1/2)(1)(2π + 0 + π) = 3π/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pp_polar_area"
-    ],
-    "answer_verification": "3π/2"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0010",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_area",
-    "prompt": "What is the area enclosed by the cardioid r = 2(1 + cos θ)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "8π",
-        "rationale": "Expand (1 + cos θ)² and integrate each term."
-      },
-      {
-        "id": "C",
-        "text": "12π",
-        "rationale": "Keep the factor of 1/2 from the area formula."
-      },
-      {
-        "id": "D",
-        "text": "4π",
-        "rationale": "The cross term integrates to 0, but cos² contributes π."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "(1/2)∫4(1 + 2cos θ + cos² θ) dθ from 0 to 2π = (1/2)(4)(2π + 0 + π) = 6π.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pp_polar_area"
-    ],
-    "answer_verification": "6π"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0011",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_area",
-    "prompt": "What is the area of one petal of the polar curve r = 5sin(2θ)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "25π/2",
-        "rationale": "That is the area of all four petals."
-      },
-      {
-        "id": "B",
-        "text": "25π/8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "25π/16",
-        "rationale": "Integrate over the whole petal."
-      },
-      {
-        "id": "D",
-        "text": "25π/4",
-        "rationale": "One petal spans 0 ≤ θ ≤ π/2, and sin² averages 1/2."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "(1/2)∫25sin²(2θ) dθ from 0 to π/2 = (1/2)(25)(π/4) = 25π/8.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pp_polar_area"
-    ],
-    "answer_verification": "25π/8"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0012",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_coordinates",
-    "prompt": "Which polar equation is equivalent to the rectangular equation y = 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "r = 6sin θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "B",
-        "text": "r = 3csc θ",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "r = 3",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "D",
-        "text": "r = 6cos θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Replace x² + y² with r², x with r cos θ and y with r sin θ; simplifying gives r = 3csc θ.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pp_convert"
-    ],
-    "answer_verification": "r = 3csc θ"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0013",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_coordinates",
-    "prompt": "Which polar equation is equivalent to the rectangular equation y = 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "r = 2",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "B",
-        "text": "r = 2csc θ",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "r = 4cos θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "D",
-        "text": "r = 4sin θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Replace x² + y² with r², x with r cos θ and y with r sin θ; simplifying gives r = 2csc θ.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pp_convert"
-    ],
-    "answer_verification": "r = 2csc θ"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0014",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_coordinates",
-    "prompt": "Which polar equation is equivalent to the rectangular equation y = 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "r = 8cos θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "B",
-        "text": "r = 4",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "C",
-        "text": "r = 8sin θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "D",
-        "text": "r = 4csc θ",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Replace x² + y² with r², x with r cos θ and y with r sin θ; simplifying gives r = 4csc θ.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pp_convert"
-    ],
-    "answer_verification": "r = 4csc θ"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0015",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_coordinates",
-    "prompt": "Which polar equation is equivalent to the rectangular equation x² + y² = 12x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "r = 6",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "B",
-        "text": "r = 6sec θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "C",
-        "text": "r = 12sin θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "D",
-        "text": "r = 12cos θ",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Replace x² + y² with r², x with r cos θ and y with r sin θ; simplifying gives r = 12cos θ.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pp_convert"
-    ],
-    "answer_verification": "r = 12cos θ"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0016",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_area",
-    "prompt": "What is the area of one petal of the polar curve r = 6sin(2θ)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9π/4",
-        "rationale": "Integrate over the whole petal."
-      },
-      {
-        "id": "B",
-        "text": "9π",
-        "rationale": "One petal spans 0 ≤ θ ≤ π/2, and sin² averages 1/2."
-      },
-      {
-        "id": "C",
-        "text": "9π/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "18π",
-        "rationale": "That is the area of all four petals."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "(1/2)∫36sin²(2θ) dθ from 0 to π/2 = (1/2)(36)(π/4) = 9π/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pp_polar_area"
-    ],
-    "answer_verification": "9π/2"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0017",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_coordinates",
-    "prompt": "Which polar equation is equivalent to the rectangular equation x² + y² = 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "r = 2sec θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "B",
-        "text": "r = 4sin θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "C",
-        "text": "r = 4cos θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "D",
-        "text": "r = 2",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Replace x² + y² with r², x with r cos θ and y with r sin θ; simplifying gives r = 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pp_convert"
-    ],
-    "answer_verification": "r = 2"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0018",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_coordinates",
-    "prompt": "Which polar equation is equivalent to the rectangular equation x² + y² = 10y?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "r = 10cos θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "B",
-        "text": "r = 5",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "C",
-        "text": "r = 10sin θ",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "r = 5sec θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Replace x² + y² with r², x with r cos θ and y with r sin θ; simplifying gives r = 10sin θ.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pp_convert"
-    ],
-    "answer_verification": "r = 10sin θ"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0019",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "polar_calculus",
-    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_coordinates",
-    "prompt": "Which polar equation is equivalent to the rectangular equation y = 6?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "r = 12cos θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "B",
-        "text": "r = 6",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "C",
-        "text": "r = 12sin θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "D",
-        "text": "r = 6csc θ",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Replace x² + y² with r², x with r cos θ and y with r sin θ; simplifying gives r = 6csc θ.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pp_convert"
-    ],
-    "answer_verification": "r = 6csc θ"
-  },
-  {
-    "question_id": "apcalcbc-calc-polar-calculus-hard-b0020",
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0004",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -853,18 +147,18 @@
     "choices": [
       {
         "id": "A",
-        "text": "r = 12cos θ",
-        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
-      },
-      {
-        "id": "B",
         "text": "r = 12sin θ",
         "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "r = 6",
         "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "r = 12cos θ",
+        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
       },
       {
         "id": "D",
@@ -872,7 +166,7 @@
         "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "B",
     "explanation": "Replace x² + y² with r², x with r cos θ and y with r sin θ; simplifying gives r = 6.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -880,5 +174,5679 @@
       "family:pp_convert"
     ],
     "answer_verification": "r = 6"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0005",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_coordinates",
+    "prompt": "Which polar equation is equivalent to the rectangular equation x² + y² = 8y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "r = 4sec θ",
+        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+      },
+      {
+        "id": "B",
+        "text": "r = 4",
+        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+      },
+      {
+        "id": "C",
+        "text": "r = 8sin θ",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "r = 8cos θ",
+        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Replace x² + y² with r², x with r cos θ and y with r sin θ; simplifying gives r = 8sin θ.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "family:pp_convert"
+    ],
+    "answer_verification": "r = 8sin θ"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0006",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_coordinates",
+    "prompt": "Which polar equation is equivalent to the rectangular equation y = 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "r = 4sin θ",
+        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+      },
+      {
+        "id": "B",
+        "text": "r = 4cos θ",
+        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+      },
+      {
+        "id": "C",
+        "text": "r = 2csc θ",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "r = 2",
+        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Replace x² + y² with r², x with r cos θ and y with r sin θ; simplifying gives r = 2csc θ.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "family:pp_convert"
+    ],
+    "answer_verification": "r = 2csc θ"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0007",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_area",
+    "prompt": "Which integral gives the area of the region inside the polar curve r = 7 + 6cos θ?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(1/2)∫ (7 + 6cos θ) dθ from 0 to 2π",
+        "rationale": "Square r."
+      },
+      {
+        "id": "B",
+        "text": "(1/2)∫ (7 + 6cos θ)² dθ from 0 to 2π",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(1/2)∫ (7 + 6cos θ)² dθ from 0 to π",
+        "rationale": "The curve is traced once as θ runs from 0 to 2π."
+      },
+      {
+        "id": "D",
+        "text": "∫ (7 + 6cos θ)² dθ from 0 to 2π",
+        "rationale": "The polar area formula has a factor of 1/2."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Polar area = (1/2)∫r² dθ over one full trace of the curve, here 0 ≤ θ ≤ 2π.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "setup",
+      "family:pp_setup"
+    ],
+    "answer_verification": "(1/2)∫ (7 + 6cos θ)² dθ from 0 to 2π"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0008",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_area",
+    "prompt": "Which integral gives the area of the region inside the polar curve r = 8 + 7cos θ?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "∫ (8 + 7cos θ)² dθ from 0 to 2π",
+        "rationale": "The polar area formula has a factor of 1/2."
+      },
+      {
+        "id": "B",
+        "text": "(1/2)∫ (8 + 7cos θ)² dθ from 0 to π",
+        "rationale": "The curve is traced once as θ runs from 0 to 2π."
+      },
+      {
+        "id": "C",
+        "text": "(1/2)∫ (8 + 7cos θ) dθ from 0 to 2π",
+        "rationale": "Square r."
+      },
+      {
+        "id": "D",
+        "text": "(1/2)∫ (8 + 7cos θ)² dθ from 0 to 2π",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Polar area = (1/2)∫r² dθ over one full trace of the curve, here 0 ≤ θ ≤ 2π.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "setup",
+      "family:pp_setup"
+    ],
+    "answer_verification": "(1/2)∫ (8 + 7cos θ)² dθ from 0 to 2π"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0009",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_area",
+    "prompt": "What is the area of one petal of the polar curve r = 1sin(2θ)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "π/2",
+        "rationale": "That is the area of all four petals."
+      },
+      {
+        "id": "B",
+        "text": "π/16",
+        "rationale": "Integrate over the whole petal."
+      },
+      {
+        "id": "C",
+        "text": "π/8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "π/4",
+        "rationale": "One petal spans 0 ≤ θ ≤ π/2, and sin² averages 1/2."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "(1/2)∫1sin²(2θ) dθ from 0 to π/2 = (1/2)(1)(π/4) = π/8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "family:pp_polar_area"
+    ],
+    "answer_verification": "π/8"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0010",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_area",
+    "prompt": "Which integral gives the area of the region inside the polar curve r = 3 + 2cos θ?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(1/2)∫ (3 + 2cos θ) dθ from 0 to 2π",
+        "rationale": "Square r."
+      },
+      {
+        "id": "B",
+        "text": "(1/2)∫ (3 + 2cos θ)² dθ from 0 to 2π",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(1/2)∫ (3 + 2cos θ)² dθ from 0 to π",
+        "rationale": "The curve is traced once as θ runs from 0 to 2π."
+      },
+      {
+        "id": "D",
+        "text": "∫ (3 + 2cos θ)² dθ from 0 to 2π",
+        "rationale": "The polar area formula has a factor of 1/2."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Polar area = (1/2)∫r² dθ over one full trace of the curve, here 0 ≤ θ ≤ 2π.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "setup",
+      "family:pp_setup"
+    ],
+    "answer_verification": "(1/2)∫ (3 + 2cos θ)² dθ from 0 to 2π"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0011",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_area",
+    "prompt": "What is the area enclosed by the cardioid r = 6(1 + cos θ)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "54π",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "108π",
+        "rationale": "Keep the factor of 1/2 from the area formula."
+      },
+      {
+        "id": "C",
+        "text": "36π",
+        "rationale": "The cross term integrates to 0, but cos² contributes π."
+      },
+      {
+        "id": "D",
+        "text": "72π",
+        "rationale": "Expand (1 + cos θ)² and integrate each term."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "(1/2)∫36(1 + 2cos θ + cos² θ) dθ from 0 to 2π = (1/2)(36)(2π + 0 + π) = 54π.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "family:pp_polar_area"
+    ],
+    "answer_verification": "54π"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0012",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_area",
+    "prompt": "The solid curve is r = 4cos(2θ) and the dashed curve is r = 2. The shaded region lies inside the solid curve and outside the dashed curve. Which expression gives its area?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The integral from −π/6 to π/6 of (1/2)[(4cos(2θ))² − (2)²] dθ",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "The integral from −π/6 to π/6 of (1/2)[(4cos(2θ))² + (2)²] dθ",
+        "rationale": "The region is what is left of the outer area after the inner area is taken away: subtract."
+      },
+      {
+        "id": "C",
+        "text": "The integral from −π/6 to π/6 of (1/2)[(4cos(2θ)) − (2)]² dθ",
+        "rationale": "Subtract the squares of the two radii; do not square their difference."
+      },
+      {
+        "id": "D",
+        "text": "The integral from −π/6 to π/6 of [(4cos(2θ))² − (2)²] dθ",
+        "rationale": "Polar area is one half of the integral of the difference of the squares."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The curves cross where 4cos(2θ) = 2, at θ = −π/6 and θ = π/6. Between those rays the area is one half of the integral of (outer r)² − (inner r)².",
+    "estimated_time_seconds": 130,
+    "tags": [
+      "graph",
+      "polar",
+      "area",
+      "family:gp_polar_curve"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "caption": "Two polar curves",
+        "width": 300,
+        "height": 300,
+        "elements": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                198.5,
+                178.0
+              ],
+              [
+                204.2,
+                179.2
+              ],
+              [
+                209.8,
+                180.0
+              ],
+              [
+                215.2,
+                180.4
+              ],
+              [
+                220.6,
+                180.4
+              ],
+              [
+                225.7,
+                180.1
+              ],
+              [
+                230.6,
+                179.3
+              ],
+              [
+                235.3,
+                178.3
+              ],
+              [
+                239.6,
+                176.8
+              ],
+              [
+                243.7,
+                175.1
+              ],
+              [
+                247.4,
+                173.1
+              ],
+              [
+                250.7,
+                170.8
+              ],
+              [
+                253.6,
+                168.3
+              ],
+              [
+                256.2,
+                165.6
+              ],
+              [
+                258.2,
+                162.7
+              ],
+              [
+                259.9,
+                159.6
+              ],
+              [
+                261.1,
+                156.5
+              ],
+              [
+                261.8,
+                153.3
+              ],
+              [
+                262.0,
+                150.0
+              ],
+              [
+                261.8,
+                146.7
+              ],
+              [
+                261.1,
+                143.5
+              ],
+              [
+                259.9,
+                140.4
+              ],
+              [
+                258.2,
+                137.3
+              ],
+              [
+                256.2,
+                134.4
+              ],
+              [
+                253.6,
+                131.7
+              ],
+              [
+                250.7,
+                129.2
+              ],
+              [
+                247.4,
+                126.9
+              ],
+              [
+                243.7,
+                124.9
+              ],
+              [
+                239.6,
+                123.2
+              ],
+              [
+                235.3,
+                121.7
+              ],
+              [
+                230.6,
+                120.7
+              ],
+              [
+                225.7,
+                119.9
+              ],
+              [
+                220.6,
+                119.6
+              ],
+              [
+                215.2,
+                119.6
+              ],
+              [
+                209.8,
+                120.0
+              ],
+              [
+                204.2,
+                120.8
+              ],
+              [
+                198.5,
+                122.0
+              ],
+              [
+                198.5,
+                122.0
+              ],
+              [
+                199.3,
+                123.4
+              ],
+              [
+                200.0,
+                124.9
+              ],
+              [
+                200.8,
+                126.3
+              ],
+              [
+                201.4,
+                127.8
+              ],
+              [
+                202.0,
+                129.3
+              ],
+              [
+                202.6,
+                130.8
+              ],
+              [
+                203.2,
+                132.4
+              ],
+              [
+                203.6,
+                133.9
+              ],
+              [
+                204.1,
+                135.5
+              ],
+              [
+                204.5,
+                137.1
+              ],
+              [
+                204.8,
+                138.7
+              ],
+              [
+                205.1,
+                140.3
+              ],
+              [
+                205.4,
+                141.9
+              ],
+              [
+                205.6,
+                143.5
+              ],
+              [
+                205.8,
+                145.1
+              ],
+              [
+                205.9,
+                146.7
+              ],
+              [
+                206.0,
+                148.4
+              ],
+              [
+                206.0,
+                150.0
+              ],
+              [
+                206.0,
+                151.6
+              ],
+              [
+                205.9,
+                153.3
+              ],
+              [
+                205.8,
+                154.9
+              ],
+              [
+                205.6,
+                156.5
+              ],
+              [
+                205.4,
+                158.1
+              ],
+              [
+                205.1,
+                159.7
+              ],
+              [
+                204.8,
+                161.3
+              ],
+              [
+                204.5,
+                162.9
+              ],
+              [
+                204.1,
+                164.5
+              ],
+              [
+                203.6,
+                166.1
+              ],
+              [
+                203.2,
+                167.6
+              ],
+              [
+                202.6,
+                169.2
+              ],
+              [
+                202.0,
+                170.7
+              ],
+              [
+                201.4,
+                172.2
+              ],
+              [
+                200.8,
+                173.7
+              ],
+              [
+                200.0,
+                175.1
+              ],
+              [
+                199.3,
+                176.6
+              ],
+              [
+                198.5,
+                178.0
+              ]
+            ],
+            "fill": "accent",
+            "stroke": "none"
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 28.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 56.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 84.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 112.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              262.0,
+              150.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              247.0,
+              94.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              206.0,
+              53.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              150.0,
+              38.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              94.0,
+              53.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              53.0,
+              94.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              38.0,
+              150.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              53.0,
+              206.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              94.0,
+              247.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              150.0,
+              262.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              206.0,
+              247.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              247.0,
+              206.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "text",
+            "x": 276.0,
+            "y": 150.0,
+            "text": "0",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 150.0,
+            "y": 27.0,
+            "text": "π/2",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 25.0,
+            "y": 150.0,
+            "text": "π",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 150.0,
+            "y": 274.0,
+            "text": "3π/2",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 178.0,
+            "y": 159,
+            "text": "1",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 206.0,
+            "y": 159,
+            "text": "2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 234.0,
+            "y": 159,
+            "text": "3",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 262.0,
+            "y": 159,
+            "text": "4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                262.0,
+                150.0
+              ],
+              [
+                260.8,
+                142.7
+              ],
+              [
+                257.3,
+                135.9
+              ],
+              [
+                251.5,
+                129.8
+              ],
+              [
+                243.7,
+                124.9
+              ],
+              [
+                234.1,
+                121.4
+              ],
+              [
+                223.2,
+                119.7
+              ],
+              [
+                211.1,
+                119.8
+              ],
+              [
+                198.5,
+                122.0
+              ],
+              [
+                185.6,
+                126.2
+              ],
+              [
+                173.0,
+                132.4
+              ],
+              [
+                161.0,
+                140.4
+              ],
+              [
+                150.0,
+                150.0
+              ],
+              [
+                140.4,
+                161.0
+              ],
+              [
+                132.4,
+                173.0
+              ],
+              [
+                126.2,
+                185.6
+              ],
+              [
+                122.0,
+                198.5
+              ],
+              [
+                119.8,
+                211.1
+              ],
+              [
+                119.7,
+                223.2
+              ],
+              [
+                121.4,
+                234.1
+              ],
+              [
+                124.9,
+                243.7
+              ],
+              [
+                129.8,
+                251.5
+              ],
+              [
+                135.9,
+                257.3
+              ],
+              [
+                142.7,
+                260.8
+              ],
+              [
+                150.0,
+                262.0
+              ],
+              [
+                157.3,
+                260.8
+              ],
+              [
+                164.1,
+                257.3
+              ],
+              [
+                170.2,
+                251.5
+              ],
+              [
+                175.1,
+                243.7
+              ],
+              [
+                178.6,
+                234.1
+              ],
+              [
+                180.3,
+                223.2
+              ],
+              [
+                180.2,
+                211.1
+              ],
+              [
+                178.0,
+                198.5
+              ],
+              [
+                173.8,
+                185.6
+              ],
+              [
+                167.6,
+                173.0
+              ],
+              [
+                159.6,
+                161.0
+              ],
+              [
+                150.0,
+                150.0
+              ],
+              [
+                139.0,
+                140.4
+              ],
+              [
+                127.0,
+                132.4
+              ],
+              [
+                114.4,
+                126.2
+              ],
+              [
+                101.5,
+                122.0
+              ],
+              [
+                88.9,
+                119.8
+              ],
+              [
+                76.8,
+                119.7
+              ],
+              [
+                65.9,
+                121.4
+              ],
+              [
+                56.3,
+                124.9
+              ],
+              [
+                48.5,
+                129.8
+              ],
+              [
+                42.7,
+                135.9
+              ],
+              [
+                39.2,
+                142.7
+              ],
+              [
+                38.0,
+                150.0
+              ],
+              [
+                39.2,
+                157.3
+              ],
+              [
+                42.7,
+                164.1
+              ],
+              [
+                48.5,
+                170.2
+              ],
+              [
+                56.3,
+                175.1
+              ],
+              [
+                65.9,
+                178.6
+              ],
+              [
+                76.8,
+                180.3
+              ],
+              [
+                88.9,
+                180.2
+              ],
+              [
+                101.5,
+                178.0
+              ],
+              [
+                114.4,
+                173.8
+              ],
+              [
+                127.0,
+                167.6
+              ],
+              [
+                139.0,
+                159.6
+              ],
+              [
+                150.0,
+                150.0
+              ],
+              [
+                159.6,
+                139.0
+              ],
+              [
+                167.6,
+                127.0
+              ],
+              [
+                173.8,
+                114.4
+              ],
+              [
+                178.0,
+                101.5
+              ],
+              [
+                180.2,
+                88.9
+              ],
+              [
+                180.3,
+                76.8
+              ],
+              [
+                178.6,
+                65.9
+              ],
+              [
+                175.1,
+                56.3
+              ],
+              [
+                170.2,
+                48.5
+              ],
+              [
+                164.1,
+                42.7
+              ],
+              [
+                157.3,
+                39.2
+              ],
+              [
+                150.0,
+                38.0
+              ],
+              [
+                142.7,
+                39.2
+              ],
+              [
+                135.9,
+                42.7
+              ],
+              [
+                129.8,
+                48.5
+              ],
+              [
+                124.9,
+                56.3
+              ],
+              [
+                121.4,
+                65.9
+              ],
+              [
+                119.7,
+                76.8
+              ],
+              [
+                119.8,
+                88.9
+              ],
+              [
+                122.0,
+                101.5
+              ],
+              [
+                126.2,
+                114.4
+              ],
+              [
+                132.4,
+                127.0
+              ],
+              [
+                140.4,
+                139.0
+              ],
+              [
+                150.0,
+                150.0
+              ],
+              [
+                161.0,
+                159.6
+              ],
+              [
+                173.0,
+                167.6
+              ],
+              [
+                185.6,
+                173.8
+              ],
+              [
+                198.5,
+                178.0
+              ],
+              [
+                211.1,
+                180.2
+              ],
+              [
+                223.2,
+                180.3
+              ],
+              [
+                234.1,
+                178.6
+              ],
+              [
+                243.7,
+                175.1
+              ],
+              [
+                251.5,
+                170.2
+              ],
+              [
+                257.3,
+                164.1
+              ],
+              [
+                260.8,
+                157.3
+              ],
+              [
+                262.0,
+                150.0
+              ]
+            ],
+            "smooth": true,
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                206.0,
+                150.0
+              ],
+              [
+                205.8,
+                145.1
+              ],
+              [
+                205.1,
+                140.3
+              ],
+              [
+                204.1,
+                135.5
+              ],
+              [
+                202.6,
+                130.8
+              ],
+              [
+                200.8,
+                126.3
+              ],
+              [
+                198.5,
+                122.0
+              ],
+              [
+                195.9,
+                117.9
+              ],
+              [
+                192.9,
+                114.0
+              ],
+              [
+                189.6,
+                110.4
+              ],
+              [
+                186.0,
+                107.1
+              ],
+              [
+                182.1,
+                104.1
+              ],
+              [
+                178.0,
+                101.5
+              ],
+              [
+                173.7,
+                99.2
+              ],
+              [
+                169.2,
+                97.4
+              ],
+              [
+                164.5,
+                95.9
+              ],
+              [
+                159.7,
+                94.9
+              ],
+              [
+                154.9,
+                94.2
+              ],
+              [
+                150.0,
+                94.0
+              ],
+              [
+                145.1,
+                94.2
+              ],
+              [
+                140.3,
+                94.9
+              ],
+              [
+                135.5,
+                95.9
+              ],
+              [
+                130.8,
+                97.4
+              ],
+              [
+                126.3,
+                99.2
+              ],
+              [
+                122.0,
+                101.5
+              ],
+              [
+                117.9,
+                104.1
+              ],
+              [
+                114.0,
+                107.1
+              ],
+              [
+                110.4,
+                110.4
+              ],
+              [
+                107.1,
+                114.0
+              ],
+              [
+                104.1,
+                117.9
+              ],
+              [
+                101.5,
+                122.0
+              ],
+              [
+                99.2,
+                126.3
+              ],
+              [
+                97.4,
+                130.8
+              ],
+              [
+                95.9,
+                135.5
+              ],
+              [
+                94.9,
+                140.3
+              ],
+              [
+                94.2,
+                145.1
+              ],
+              [
+                94.0,
+                150.0
+              ],
+              [
+                94.2,
+                154.9
+              ],
+              [
+                94.9,
+                159.7
+              ],
+              [
+                95.9,
+                164.5
+              ],
+              [
+                97.4,
+                169.2
+              ],
+              [
+                99.2,
+                173.7
+              ],
+              [
+                101.5,
+                178.0
+              ],
+              [
+                104.1,
+                182.1
+              ],
+              [
+                107.1,
+                186.0
+              ],
+              [
+                110.4,
+                189.6
+              ],
+              [
+                114.0,
+                192.9
+              ],
+              [
+                117.9,
+                195.9
+              ],
+              [
+                122.0,
+                198.5
+              ],
+              [
+                126.3,
+                200.8
+              ],
+              [
+                130.8,
+                202.6
+              ],
+              [
+                135.5,
+                204.1
+              ],
+              [
+                140.3,
+                205.1
+              ],
+              [
+                145.1,
+                205.8
+              ],
+              [
+                150.0,
+                206.0
+              ],
+              [
+                154.9,
+                205.8
+              ],
+              [
+                159.7,
+                205.1
+              ],
+              [
+                164.5,
+                204.1
+              ],
+              [
+                169.2,
+                202.6
+              ],
+              [
+                173.7,
+                200.8
+              ],
+              [
+                178.0,
+                198.5
+              ],
+              [
+                182.1,
+                195.9
+              ],
+              [
+                186.0,
+                192.9
+              ],
+              [
+                189.6,
+                189.6
+              ],
+              [
+                192.9,
+                186.0
+              ],
+              [
+                195.9,
+                182.1
+              ],
+              [
+                198.5,
+                178.0
+              ],
+              [
+                200.8,
+                173.7
+              ],
+              [
+                202.6,
+                169.2
+              ],
+              [
+                204.1,
+                164.5
+              ],
+              [
+                205.1,
+                159.7
+              ],
+              [
+                205.8,
+                154.9
+              ],
+              [
+                206.0,
+                150.0
+              ]
+            ],
+            "smooth": true,
+            "stroke": "ink",
+            "dashed": true,
+            "line_width": 1.6
+          }
+        ],
+        "alt": "Shaded region inside the solid curve and outside the dashed curve, between the rays θ = -π/6 and θ = π/6, where the two curves cross. Solid curve: Rose curve with 4 petals, each 4 units long, one of them along the ray θ = 0 and the others evenly spaced around the pole. Dashed curve: Circle of radius 2 centred at the pole. The grid has circles at every whole-number distance from the pole up to 4 and rays every π/6; the rays θ = 0, π/2, π and 3π/2 are labelled."
+      }
+    },
+    "answer_verification": "The integral from −π/6 to π/6 of (1/2)[(4cos(2θ))² − (2)²] dθ"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0013",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_area",
+    "prompt": "What is the area enclosed by the cardioid r = 4(1 + cos θ)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "24π",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "48π",
+        "rationale": "Keep the factor of 1/2 from the area formula."
+      },
+      {
+        "id": "C",
+        "text": "32π",
+        "rationale": "Expand (1 + cos θ)² and integrate each term."
+      },
+      {
+        "id": "D",
+        "text": "16π",
+        "rationale": "The cross term integrates to 0, but cos² contributes π."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "(1/2)∫16(1 + 2cos θ + cos² θ) dθ from 0 to 2π = (1/2)(16)(2π + 0 + π) = 24π.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "family:pp_polar_area"
+    ],
+    "answer_verification": "24π"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0014",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_coordinates",
+    "prompt": "Which polar equation is equivalent to the rectangular equation x = 5?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "r = 10cos θ",
+        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+      },
+      {
+        "id": "B",
+        "text": "r = 10sin θ",
+        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+      },
+      {
+        "id": "C",
+        "text": "r = 5",
+        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+      },
+      {
+        "id": "D",
+        "text": "r = 5sec θ",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Replace x² + y² with r², x with r cos θ and y with r sin θ; simplifying gives r = 5sec θ.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "family:pp_convert"
+    ],
+    "answer_verification": "r = 5sec θ"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0015",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_area",
+    "prompt": "The solid curve is r = 3cos θ and the dashed curve is r = 1 + cos θ. The shaded region lies inside the solid curve and outside the dashed curve. Which expression gives its area?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The integral from −2π/3 to 2π/3 of (1/2)[(3cos θ)² − (1 + cos θ)²] dθ",
+        "rationale": "The region lies exactly between the rays where the two curves cross."
+      },
+      {
+        "id": "B",
+        "text": "The integral from −π/3 to π/3 of (1/2)[(3cos θ)² − (1 + cos θ)²] dθ",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "The integral from −π/3 to π/3 of (1/2)[(3cos θ)² + (1 + cos θ)²] dθ",
+        "rationale": "The region is what is left of the outer area after the inner area is taken away: subtract."
+      },
+      {
+        "id": "D",
+        "text": "The integral from −π/3 to π/3 of (1/2)[(1 + cos θ)² − (3cos θ)²] dθ",
+        "rationale": "Subtract the inner curve's r² from the outer curve's."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The curves cross where 3cos θ = 1 + cos θ, at θ = −π/3 and θ = π/3. Between those rays the area is one half of the integral of (outer r)² − (inner r)².",
+    "estimated_time_seconds": 130,
+    "tags": [
+      "graph",
+      "polar",
+      "area",
+      "family:gp_polar_curve"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "caption": "Two polar curves",
+        "width": 300,
+        "height": 300,
+        "elements": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                178.0,
+                198.5
+              ],
+              [
+                183.8,
+                201.4
+              ],
+              [
+                189.9,
+                203.6
+              ],
+              [
+                196.3,
+                205.1
+              ],
+              [
+                202.7,
+                205.9
+              ],
+              [
+                209.3,
+                205.9
+              ],
+              [
+                215.7,
+                205.1
+              ],
+              [
+                222.1,
+                203.6
+              ],
+              [
+                228.2,
+                201.4
+              ],
+              [
+                234.0,
+                198.5
+              ],
+              [
+                239.4,
+                194.9
+              ],
+              [
+                244.4,
+                190.7
+              ],
+              [
+                248.9,
+                186.0
+              ],
+              [
+                252.8,
+                180.8
+              ],
+              [
+                256.0,
+                175.1
+              ],
+              [
+                258.6,
+                169.2
+              ],
+              [
+                260.5,
+                162.9
+              ],
+              [
+                261.6,
+                156.5
+              ],
+              [
+                262.0,
+                150.0
+              ],
+              [
+                261.6,
+                143.5
+              ],
+              [
+                260.5,
+                137.1
+              ],
+              [
+                258.6,
+                130.8
+              ],
+              [
+                256.0,
+                124.9
+              ],
+              [
+                252.8,
+                119.2
+              ],
+              [
+                248.9,
+                114.0
+              ],
+              [
+                244.4,
+                109.3
+              ],
+              [
+                239.4,
+                105.1
+              ],
+              [
+                234.0,
+                101.5
+              ],
+              [
+                228.2,
+                98.6
+              ],
+              [
+                222.1,
+                96.4
+              ],
+              [
+                215.7,
+                94.9
+              ],
+              [
+                209.3,
+                94.1
+              ],
+              [
+                202.7,
+                94.1
+              ],
+              [
+                196.3,
+                94.9
+              ],
+              [
+                189.9,
+                96.4
+              ],
+              [
+                183.8,
+                98.6
+              ],
+              [
+                178.0,
+                101.5
+              ],
+              [
+                178.0,
+                101.5
+              ],
+              [
+                181.8,
+                101.7
+              ],
+              [
+                185.6,
+                102.2
+              ],
+              [
+                189.4,
+                103.0
+              ],
+              [
+                193.2,
+                104.2
+              ],
+              [
+                196.9,
+                105.7
+              ],
+              [
+                200.5,
+                107.6
+              ],
+              [
+                204.0,
+                109.8
+              ],
+              [
+                207.3,
+                112.3
+              ],
+              [
+                210.3,
+                115.2
+              ],
+              [
+                213.2,
+                118.3
+              ],
+              [
+                215.8,
+                121.6
+              ],
+              [
+                218.0,
+                125.2
+              ],
+              [
+                220.0,
+                129.0
+              ],
+              [
+                221.7,
+                133.0
+              ],
+              [
+                223.0,
+                137.1
+              ],
+              [
+                223.9,
+                141.4
+              ],
+              [
+                224.5,
+                145.7
+              ],
+              [
+                224.7,
+                150.0
+              ],
+              [
+                224.5,
+                154.3
+              ],
+              [
+                223.9,
+                158.6
+              ],
+              [
+                223.0,
+                162.9
+              ],
+              [
+                221.7,
+                167.0
+              ],
+              [
+                220.0,
+                171.0
+              ],
+              [
+                218.0,
+                174.8
+              ],
+              [
+                215.8,
+                178.4
+              ],
+              [
+                213.2,
+                181.7
+              ],
+              [
+                210.3,
+                184.8
+              ],
+              [
+                207.3,
+                187.7
+              ],
+              [
+                204.0,
+                190.2
+              ],
+              [
+                200.5,
+                192.4
+              ],
+              [
+                196.9,
+                194.3
+              ],
+              [
+                193.2,
+                195.8
+              ],
+              [
+                189.4,
+                197.0
+              ],
+              [
+                185.6,
+                197.8
+              ],
+              [
+                181.8,
+                198.3
+              ],
+              [
+                178.0,
+                198.5
+              ]
+            ],
+            "fill": "accent",
+            "stroke": "none"
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 37.3,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 74.7,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 112.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              262.0,
+              150.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              247.0,
+              94.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              206.0,
+              53.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              150.0,
+              38.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              94.0,
+              53.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              53.0,
+              94.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              38.0,
+              150.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              53.0,
+              206.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              94.0,
+              247.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              150.0,
+              262.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              206.0,
+              247.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              247.0,
+              206.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "text",
+            "x": 276.0,
+            "y": 150.0,
+            "text": "0",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 150.0,
+            "y": 27.0,
+            "text": "π/2",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 25.0,
+            "y": 150.0,
+            "text": "π",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 150.0,
+            "y": 274.0,
+            "text": "3π/2",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 187.3,
+            "y": 159,
+            "text": "1",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 224.7,
+            "y": 159,
+            "text": "2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 262.0,
+            "y": 159,
+            "text": "3",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                262.0,
+                150.0
+              ],
+              [
+                261.8,
+                145.1
+              ],
+              [
+                261.1,
+                140.3
+              ],
+              [
+                260.1,
+                135.5
+              ],
+              [
+                258.6,
+                130.8
+              ],
+              [
+                256.8,
+                126.3
+              ],
+              [
+                254.5,
+                122.0
+              ],
+              [
+                251.9,
+                117.9
+              ],
+              [
+                248.9,
+                114.0
+              ],
+              [
+                245.6,
+                110.4
+              ],
+              [
+                242.0,
+                107.1
+              ],
+              [
+                238.1,
+                104.1
+              ],
+              [
+                234.0,
+                101.5
+              ],
+              [
+                229.7,
+                99.2
+              ],
+              [
+                225.2,
+                97.4
+              ],
+              [
+                220.5,
+                95.9
+              ],
+              [
+                215.7,
+                94.9
+              ],
+              [
+                210.9,
+                94.2
+              ],
+              [
+                206.0,
+                94.0
+              ],
+              [
+                201.1,
+                94.2
+              ],
+              [
+                196.3,
+                94.9
+              ],
+              [
+                191.5,
+                95.9
+              ],
+              [
+                186.8,
+                97.4
+              ],
+              [
+                182.3,
+                99.2
+              ],
+              [
+                178.0,
+                101.5
+              ],
+              [
+                173.9,
+                104.1
+              ],
+              [
+                170.0,
+                107.1
+              ],
+              [
+                166.4,
+                110.4
+              ],
+              [
+                163.1,
+                114.0
+              ],
+              [
+                160.1,
+                117.9
+              ],
+              [
+                157.5,
+                122.0
+              ],
+              [
+                155.2,
+                126.3
+              ],
+              [
+                153.4,
+                130.8
+              ],
+              [
+                151.9,
+                135.5
+              ],
+              [
+                150.9,
+                140.3
+              ],
+              [
+                150.2,
+                145.1
+              ],
+              [
+                150.0,
+                150.0
+              ],
+              [
+                150.2,
+                154.9
+              ],
+              [
+                150.9,
+                159.7
+              ],
+              [
+                151.9,
+                164.5
+              ],
+              [
+                153.4,
+                169.2
+              ],
+              [
+                155.2,
+                173.7
+              ],
+              [
+                157.5,
+                178.0
+              ],
+              [
+                160.1,
+                182.1
+              ],
+              [
+                163.1,
+                186.0
+              ],
+              [
+                166.4,
+                189.6
+              ],
+              [
+                170.0,
+                192.9
+              ],
+              [
+                173.9,
+                195.9
+              ],
+              [
+                178.0,
+                198.5
+              ],
+              [
+                182.3,
+                200.8
+              ],
+              [
+                186.8,
+                202.6
+              ],
+              [
+                191.5,
+                204.1
+              ],
+              [
+                196.3,
+                205.1
+              ],
+              [
+                201.1,
+                205.8
+              ],
+              [
+                206.0,
+                206.0
+              ],
+              [
+                210.9,
+                205.8
+              ],
+              [
+                215.7,
+                205.1
+              ],
+              [
+                220.5,
+                204.1
+              ],
+              [
+                225.2,
+                202.6
+              ],
+              [
+                229.7,
+                200.8
+              ],
+              [
+                234.0,
+                198.5
+              ],
+              [
+                238.1,
+                195.9
+              ],
+              [
+                242.0,
+                192.9
+              ],
+              [
+                245.6,
+                189.6
+              ],
+              [
+                248.9,
+                186.0
+              ],
+              [
+                251.9,
+                182.1
+              ],
+              [
+                254.5,
+                178.0
+              ],
+              [
+                256.8,
+                173.7
+              ],
+              [
+                258.6,
+                169.2
+              ],
+              [
+                260.1,
+                164.5
+              ],
+              [
+                261.1,
+                159.7
+              ],
+              [
+                261.8,
+                154.9
+              ],
+              [
+                262.0,
+                150.0
+              ]
+            ],
+            "smooth": true,
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                224.7,
+                150.0
+              ],
+              [
+                224.2,
+                143.5
+              ],
+              [
+                223.0,
+                137.1
+              ],
+              [
+                220.9,
+                131.0
+              ],
+              [
+                218.0,
+                125.2
+              ],
+              [
+                214.5,
+                119.9
+              ],
+              [
+                210.3,
+                115.2
+              ],
+              [
+                205.6,
+                111.0
+              ],
+              [
+                200.5,
+                107.6
+              ],
+              [
+                195.1,
+                104.9
+              ],
+              [
+                189.4,
+                103.0
+              ],
+              [
+                183.7,
+                101.9
+              ],
+              [
+                178.0,
+                101.5
+              ],
+              [
+                172.4,
+                101.9
+              ],
+              [
+                167.1,
+                102.9
+              ],
+              [
+                162.2,
+                104.6
+              ],
+              [
+                157.6,
+                106.8
+              ],
+              [
+                153.5,
+                109.6
+              ],
+              [
+                150.0,
+                112.7
+              ],
+              [
+                147.0,
+                116.1
+              ],
+              [
+                144.6,
+                119.6
+              ],
+              [
+                142.8,
+                123.3
+              ],
+              [
+                141.6,
+                126.9
+              ],
+              [
+                140.9,
+                130.5
+              ],
+              [
+                140.7,
+                133.8
+              ],
+              [
+                140.9,
+                137.0
+              ],
+              [
+                141.4,
+                139.8
+              ],
+              [
+                142.3,
+                142.3
+              ],
+              [
+                143.3,
+                144.4
+              ],
+              [
+                144.5,
+                146.1
+              ],
+              [
+                145.7,
+                147.5
+              ],
+              [
+                146.8,
+                148.5
+              ],
+              [
+                147.9,
+                149.2
+              ],
+              [
+                148.8,
+                149.7
+              ],
+              [
+                149.4,
+                149.9
+              ],
+              [
+                149.9,
+                150.0
+              ],
+              [
+                150.0,
+                150.0
+              ],
+              [
+                149.9,
+                150.0
+              ],
+              [
+                149.4,
+                150.1
+              ],
+              [
+                148.8,
+                150.3
+              ],
+              [
+                147.9,
+                150.8
+              ],
+              [
+                146.8,
+                151.5
+              ],
+              [
+                145.7,
+                152.5
+              ],
+              [
+                144.5,
+                153.9
+              ],
+              [
+                143.3,
+                155.6
+              ],
+              [
+                142.3,
+                157.7
+              ],
+              [
+                141.4,
+                160.2
+              ],
+              [
+                140.9,
+                163.0
+              ],
+              [
+                140.7,
+                166.2
+              ],
+              [
+                140.9,
+                169.5
+              ],
+              [
+                141.6,
+                173.1
+              ],
+              [
+                142.8,
+                176.7
+              ],
+              [
+                144.6,
+                180.4
+              ],
+              [
+                147.0,
+                183.9
+              ],
+              [
+                150.0,
+                187.3
+              ],
+              [
+                153.5,
+                190.4
+              ],
+              [
+                157.6,
+                193.2
+              ],
+              [
+                162.2,
+                195.4
+              ],
+              [
+                167.1,
+                197.1
+              ],
+              [
+                172.4,
+                198.1
+              ],
+              [
+                178.0,
+                198.5
+              ],
+              [
+                183.7,
+                198.1
+              ],
+              [
+                189.4,
+                197.0
+              ],
+              [
+                195.1,
+                195.1
+              ],
+              [
+                200.5,
+                192.4
+              ],
+              [
+                205.6,
+                189.0
+              ],
+              [
+                210.3,
+                184.8
+              ],
+              [
+                214.5,
+                180.1
+              ],
+              [
+                218.0,
+                174.8
+              ],
+              [
+                220.9,
+                169.0
+              ],
+              [
+                223.0,
+                162.9
+              ],
+              [
+                224.2,
+                156.5
+              ],
+              [
+                224.7,
+                150.0
+              ]
+            ],
+            "smooth": true,
+            "stroke": "ink",
+            "dashed": true,
+            "line_width": 1.6
+          }
+        ],
+        "alt": "Shaded region inside the solid curve and outside the dashed curve, between the rays θ = -π/3 and θ = π/3, where the two curves cross. Solid curve: Circle of diameter 3 that passes through the pole, with its centre on the ray θ = 0, 1.5 units from the pole. Dashed curve: Closed curve 2 units from the pole along the ray θ = 0 and 1 unit along the two rays at right angles to it; on the opposite side it comes to a point at the pole (a heart shape). The grid has circles at every whole-number distance from the pole up to 3 and rays every π/6; the rays θ = 0, π/2, π and 3π/2 are labelled."
+      }
+    },
+    "answer_verification": "The integral from −π/3 to π/3 of (1/2)[(3cos θ)² − (1 + cos θ)²] dθ"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0016",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_coordinates",
+    "prompt": "Which polar equation is equivalent to the rectangular equation x² + y² = 9?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "r = 6sin θ",
+        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+      },
+      {
+        "id": "B",
+        "text": "r = 3sec θ",
+        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+      },
+      {
+        "id": "C",
+        "text": "r = 6cos θ",
+        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+      },
+      {
+        "id": "D",
+        "text": "r = 3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Replace x² + y² with r², x with r cos θ and y with r sin θ; simplifying gives r = 3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "family:pp_convert"
+    ],
+    "answer_verification": "r = 3"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0017",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_area",
+    "prompt": "The solid curve is r = 4cos(2θ) and the dashed curve is r = 2. The shaded region lies inside the solid curve and outside the dashed curve. Which expression gives its area?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The integral from −π/6 to π/6 of (1/2)[(2)² − (4cos(2θ))²] dθ",
+        "rationale": "Subtract the inner curve's r² from the outer curve's."
+      },
+      {
+        "id": "B",
+        "text": "The integral from −π/6 to π/6 of (1/2)[(4cos(2θ))² + (2)²] dθ",
+        "rationale": "The region is what is left of the outer area after the inner area is taken away: subtract."
+      },
+      {
+        "id": "C",
+        "text": "The integral from −π/6 to π/6 of (1/2)[(4cos(2θ))² − (2)²] dθ",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The integral from −π/3 to π/3 of (1/2)[(4cos(2θ))² − (2)²] dθ",
+        "rationale": "The region lies exactly between the rays where the two curves cross."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The curves cross where 4cos(2θ) = 2, at θ = −π/6 and θ = π/6. Between those rays the area is one half of the integral of (outer r)² − (inner r)².",
+    "estimated_time_seconds": 130,
+    "tags": [
+      "graph",
+      "polar",
+      "area",
+      "family:gp_polar_curve"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "caption": "Two polar curves",
+        "width": 300,
+        "height": 300,
+        "elements": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                198.5,
+                178.0
+              ],
+              [
+                204.2,
+                179.2
+              ],
+              [
+                209.8,
+                180.0
+              ],
+              [
+                215.2,
+                180.4
+              ],
+              [
+                220.6,
+                180.4
+              ],
+              [
+                225.7,
+                180.1
+              ],
+              [
+                230.6,
+                179.3
+              ],
+              [
+                235.3,
+                178.3
+              ],
+              [
+                239.6,
+                176.8
+              ],
+              [
+                243.7,
+                175.1
+              ],
+              [
+                247.4,
+                173.1
+              ],
+              [
+                250.7,
+                170.8
+              ],
+              [
+                253.6,
+                168.3
+              ],
+              [
+                256.2,
+                165.6
+              ],
+              [
+                258.2,
+                162.7
+              ],
+              [
+                259.9,
+                159.6
+              ],
+              [
+                261.1,
+                156.5
+              ],
+              [
+                261.8,
+                153.3
+              ],
+              [
+                262.0,
+                150.0
+              ],
+              [
+                261.8,
+                146.7
+              ],
+              [
+                261.1,
+                143.5
+              ],
+              [
+                259.9,
+                140.4
+              ],
+              [
+                258.2,
+                137.3
+              ],
+              [
+                256.2,
+                134.4
+              ],
+              [
+                253.6,
+                131.7
+              ],
+              [
+                250.7,
+                129.2
+              ],
+              [
+                247.4,
+                126.9
+              ],
+              [
+                243.7,
+                124.9
+              ],
+              [
+                239.6,
+                123.2
+              ],
+              [
+                235.3,
+                121.7
+              ],
+              [
+                230.6,
+                120.7
+              ],
+              [
+                225.7,
+                119.9
+              ],
+              [
+                220.6,
+                119.6
+              ],
+              [
+                215.2,
+                119.6
+              ],
+              [
+                209.8,
+                120.0
+              ],
+              [
+                204.2,
+                120.8
+              ],
+              [
+                198.5,
+                122.0
+              ],
+              [
+                198.5,
+                122.0
+              ],
+              [
+                199.3,
+                123.4
+              ],
+              [
+                200.0,
+                124.9
+              ],
+              [
+                200.8,
+                126.3
+              ],
+              [
+                201.4,
+                127.8
+              ],
+              [
+                202.0,
+                129.3
+              ],
+              [
+                202.6,
+                130.8
+              ],
+              [
+                203.2,
+                132.4
+              ],
+              [
+                203.6,
+                133.9
+              ],
+              [
+                204.1,
+                135.5
+              ],
+              [
+                204.5,
+                137.1
+              ],
+              [
+                204.8,
+                138.7
+              ],
+              [
+                205.1,
+                140.3
+              ],
+              [
+                205.4,
+                141.9
+              ],
+              [
+                205.6,
+                143.5
+              ],
+              [
+                205.8,
+                145.1
+              ],
+              [
+                205.9,
+                146.7
+              ],
+              [
+                206.0,
+                148.4
+              ],
+              [
+                206.0,
+                150.0
+              ],
+              [
+                206.0,
+                151.6
+              ],
+              [
+                205.9,
+                153.3
+              ],
+              [
+                205.8,
+                154.9
+              ],
+              [
+                205.6,
+                156.5
+              ],
+              [
+                205.4,
+                158.1
+              ],
+              [
+                205.1,
+                159.7
+              ],
+              [
+                204.8,
+                161.3
+              ],
+              [
+                204.5,
+                162.9
+              ],
+              [
+                204.1,
+                164.5
+              ],
+              [
+                203.6,
+                166.1
+              ],
+              [
+                203.2,
+                167.6
+              ],
+              [
+                202.6,
+                169.2
+              ],
+              [
+                202.0,
+                170.7
+              ],
+              [
+                201.4,
+                172.2
+              ],
+              [
+                200.8,
+                173.7
+              ],
+              [
+                200.0,
+                175.1
+              ],
+              [
+                199.3,
+                176.6
+              ],
+              [
+                198.5,
+                178.0
+              ]
+            ],
+            "fill": "accent",
+            "stroke": "none"
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 28.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 56.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 84.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 112.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              262.0,
+              150.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              247.0,
+              94.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              206.0,
+              53.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              150.0,
+              38.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              94.0,
+              53.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              53.0,
+              94.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              38.0,
+              150.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              53.0,
+              206.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              94.0,
+              247.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              150.0,
+              262.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              206.0,
+              247.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              247.0,
+              206.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "text",
+            "x": 276.0,
+            "y": 150.0,
+            "text": "0",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 150.0,
+            "y": 27.0,
+            "text": "π/2",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 25.0,
+            "y": 150.0,
+            "text": "π",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 150.0,
+            "y": 274.0,
+            "text": "3π/2",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 178.0,
+            "y": 159,
+            "text": "1",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 206.0,
+            "y": 159,
+            "text": "2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 234.0,
+            "y": 159,
+            "text": "3",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 262.0,
+            "y": 159,
+            "text": "4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                262.0,
+                150.0
+              ],
+              [
+                260.8,
+                142.7
+              ],
+              [
+                257.3,
+                135.9
+              ],
+              [
+                251.5,
+                129.8
+              ],
+              [
+                243.7,
+                124.9
+              ],
+              [
+                234.1,
+                121.4
+              ],
+              [
+                223.2,
+                119.7
+              ],
+              [
+                211.1,
+                119.8
+              ],
+              [
+                198.5,
+                122.0
+              ],
+              [
+                185.6,
+                126.2
+              ],
+              [
+                173.0,
+                132.4
+              ],
+              [
+                161.0,
+                140.4
+              ],
+              [
+                150.0,
+                150.0
+              ],
+              [
+                140.4,
+                161.0
+              ],
+              [
+                132.4,
+                173.0
+              ],
+              [
+                126.2,
+                185.6
+              ],
+              [
+                122.0,
+                198.5
+              ],
+              [
+                119.8,
+                211.1
+              ],
+              [
+                119.7,
+                223.2
+              ],
+              [
+                121.4,
+                234.1
+              ],
+              [
+                124.9,
+                243.7
+              ],
+              [
+                129.8,
+                251.5
+              ],
+              [
+                135.9,
+                257.3
+              ],
+              [
+                142.7,
+                260.8
+              ],
+              [
+                150.0,
+                262.0
+              ],
+              [
+                157.3,
+                260.8
+              ],
+              [
+                164.1,
+                257.3
+              ],
+              [
+                170.2,
+                251.5
+              ],
+              [
+                175.1,
+                243.7
+              ],
+              [
+                178.6,
+                234.1
+              ],
+              [
+                180.3,
+                223.2
+              ],
+              [
+                180.2,
+                211.1
+              ],
+              [
+                178.0,
+                198.5
+              ],
+              [
+                173.8,
+                185.6
+              ],
+              [
+                167.6,
+                173.0
+              ],
+              [
+                159.6,
+                161.0
+              ],
+              [
+                150.0,
+                150.0
+              ],
+              [
+                139.0,
+                140.4
+              ],
+              [
+                127.0,
+                132.4
+              ],
+              [
+                114.4,
+                126.2
+              ],
+              [
+                101.5,
+                122.0
+              ],
+              [
+                88.9,
+                119.8
+              ],
+              [
+                76.8,
+                119.7
+              ],
+              [
+                65.9,
+                121.4
+              ],
+              [
+                56.3,
+                124.9
+              ],
+              [
+                48.5,
+                129.8
+              ],
+              [
+                42.7,
+                135.9
+              ],
+              [
+                39.2,
+                142.7
+              ],
+              [
+                38.0,
+                150.0
+              ],
+              [
+                39.2,
+                157.3
+              ],
+              [
+                42.7,
+                164.1
+              ],
+              [
+                48.5,
+                170.2
+              ],
+              [
+                56.3,
+                175.1
+              ],
+              [
+                65.9,
+                178.6
+              ],
+              [
+                76.8,
+                180.3
+              ],
+              [
+                88.9,
+                180.2
+              ],
+              [
+                101.5,
+                178.0
+              ],
+              [
+                114.4,
+                173.8
+              ],
+              [
+                127.0,
+                167.6
+              ],
+              [
+                139.0,
+                159.6
+              ],
+              [
+                150.0,
+                150.0
+              ],
+              [
+                159.6,
+                139.0
+              ],
+              [
+                167.6,
+                127.0
+              ],
+              [
+                173.8,
+                114.4
+              ],
+              [
+                178.0,
+                101.5
+              ],
+              [
+                180.2,
+                88.9
+              ],
+              [
+                180.3,
+                76.8
+              ],
+              [
+                178.6,
+                65.9
+              ],
+              [
+                175.1,
+                56.3
+              ],
+              [
+                170.2,
+                48.5
+              ],
+              [
+                164.1,
+                42.7
+              ],
+              [
+                157.3,
+                39.2
+              ],
+              [
+                150.0,
+                38.0
+              ],
+              [
+                142.7,
+                39.2
+              ],
+              [
+                135.9,
+                42.7
+              ],
+              [
+                129.8,
+                48.5
+              ],
+              [
+                124.9,
+                56.3
+              ],
+              [
+                121.4,
+                65.9
+              ],
+              [
+                119.7,
+                76.8
+              ],
+              [
+                119.8,
+                88.9
+              ],
+              [
+                122.0,
+                101.5
+              ],
+              [
+                126.2,
+                114.4
+              ],
+              [
+                132.4,
+                127.0
+              ],
+              [
+                140.4,
+                139.0
+              ],
+              [
+                150.0,
+                150.0
+              ],
+              [
+                161.0,
+                159.6
+              ],
+              [
+                173.0,
+                167.6
+              ],
+              [
+                185.6,
+                173.8
+              ],
+              [
+                198.5,
+                178.0
+              ],
+              [
+                211.1,
+                180.2
+              ],
+              [
+                223.2,
+                180.3
+              ],
+              [
+                234.1,
+                178.6
+              ],
+              [
+                243.7,
+                175.1
+              ],
+              [
+                251.5,
+                170.2
+              ],
+              [
+                257.3,
+                164.1
+              ],
+              [
+                260.8,
+                157.3
+              ],
+              [
+                262.0,
+                150.0
+              ]
+            ],
+            "smooth": true,
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                206.0,
+                150.0
+              ],
+              [
+                205.8,
+                145.1
+              ],
+              [
+                205.1,
+                140.3
+              ],
+              [
+                204.1,
+                135.5
+              ],
+              [
+                202.6,
+                130.8
+              ],
+              [
+                200.8,
+                126.3
+              ],
+              [
+                198.5,
+                122.0
+              ],
+              [
+                195.9,
+                117.9
+              ],
+              [
+                192.9,
+                114.0
+              ],
+              [
+                189.6,
+                110.4
+              ],
+              [
+                186.0,
+                107.1
+              ],
+              [
+                182.1,
+                104.1
+              ],
+              [
+                178.0,
+                101.5
+              ],
+              [
+                173.7,
+                99.2
+              ],
+              [
+                169.2,
+                97.4
+              ],
+              [
+                164.5,
+                95.9
+              ],
+              [
+                159.7,
+                94.9
+              ],
+              [
+                154.9,
+                94.2
+              ],
+              [
+                150.0,
+                94.0
+              ],
+              [
+                145.1,
+                94.2
+              ],
+              [
+                140.3,
+                94.9
+              ],
+              [
+                135.5,
+                95.9
+              ],
+              [
+                130.8,
+                97.4
+              ],
+              [
+                126.3,
+                99.2
+              ],
+              [
+                122.0,
+                101.5
+              ],
+              [
+                117.9,
+                104.1
+              ],
+              [
+                114.0,
+                107.1
+              ],
+              [
+                110.4,
+                110.4
+              ],
+              [
+                107.1,
+                114.0
+              ],
+              [
+                104.1,
+                117.9
+              ],
+              [
+                101.5,
+                122.0
+              ],
+              [
+                99.2,
+                126.3
+              ],
+              [
+                97.4,
+                130.8
+              ],
+              [
+                95.9,
+                135.5
+              ],
+              [
+                94.9,
+                140.3
+              ],
+              [
+                94.2,
+                145.1
+              ],
+              [
+                94.0,
+                150.0
+              ],
+              [
+                94.2,
+                154.9
+              ],
+              [
+                94.9,
+                159.7
+              ],
+              [
+                95.9,
+                164.5
+              ],
+              [
+                97.4,
+                169.2
+              ],
+              [
+                99.2,
+                173.7
+              ],
+              [
+                101.5,
+                178.0
+              ],
+              [
+                104.1,
+                182.1
+              ],
+              [
+                107.1,
+                186.0
+              ],
+              [
+                110.4,
+                189.6
+              ],
+              [
+                114.0,
+                192.9
+              ],
+              [
+                117.9,
+                195.9
+              ],
+              [
+                122.0,
+                198.5
+              ],
+              [
+                126.3,
+                200.8
+              ],
+              [
+                130.8,
+                202.6
+              ],
+              [
+                135.5,
+                204.1
+              ],
+              [
+                140.3,
+                205.1
+              ],
+              [
+                145.1,
+                205.8
+              ],
+              [
+                150.0,
+                206.0
+              ],
+              [
+                154.9,
+                205.8
+              ],
+              [
+                159.7,
+                205.1
+              ],
+              [
+                164.5,
+                204.1
+              ],
+              [
+                169.2,
+                202.6
+              ],
+              [
+                173.7,
+                200.8
+              ],
+              [
+                178.0,
+                198.5
+              ],
+              [
+                182.1,
+                195.9
+              ],
+              [
+                186.0,
+                192.9
+              ],
+              [
+                189.6,
+                189.6
+              ],
+              [
+                192.9,
+                186.0
+              ],
+              [
+                195.9,
+                182.1
+              ],
+              [
+                198.5,
+                178.0
+              ],
+              [
+                200.8,
+                173.7
+              ],
+              [
+                202.6,
+                169.2
+              ],
+              [
+                204.1,
+                164.5
+              ],
+              [
+                205.1,
+                159.7
+              ],
+              [
+                205.8,
+                154.9
+              ],
+              [
+                206.0,
+                150.0
+              ]
+            ],
+            "smooth": true,
+            "stroke": "ink",
+            "dashed": true,
+            "line_width": 1.6
+          }
+        ],
+        "alt": "Shaded region inside the solid curve and outside the dashed curve, between the rays θ = -π/6 and θ = π/6, where the two curves cross. Solid curve: Rose curve with 4 petals, each 4 units long, one of them along the ray θ = 0 and the others evenly spaced around the pole. Dashed curve: Circle of radius 2 centred at the pole. The grid has circles at every whole-number distance from the pole up to 4 and rays every π/6; the rays θ = 0, π/2, π and 3π/2 are labelled."
+      }
+    },
+    "answer_verification": "The integral from −π/6 to π/6 of (1/2)[(4cos(2θ))² − (2)²] dθ"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0018",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_area",
+    "prompt": "What is the area enclosed by the cardioid r = 5(1 + cos θ)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "75π/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "75π",
+        "rationale": "Keep the factor of 1/2 from the area formula."
+      },
+      {
+        "id": "C",
+        "text": "25π",
+        "rationale": "The cross term integrates to 0, but cos² contributes π."
+      },
+      {
+        "id": "D",
+        "text": "50π",
+        "rationale": "Expand (1 + cos θ)² and integrate each term."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "(1/2)∫25(1 + 2cos θ + cos² θ) dθ from 0 to 2π = (1/2)(25)(2π + 0 + π) = 75π/2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "family:pp_polar_area"
+    ],
+    "answer_verification": "75π/2"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0019",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_area",
+    "prompt": "The solid curve is r = 4sin(2θ) and the dashed curve is r = 2. The shaded region lies inside the solid curve and outside the dashed curve. Which expression gives its area?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The integral from π/12 to 5π/12 of (1/2)[(4sin(2θ)) − (2)]² dθ",
+        "rationale": "Subtract the squares of the two radii; do not square their difference."
+      },
+      {
+        "id": "B",
+        "text": "The integral from π/12 to 5π/12 of (1/2)[(4sin(2θ))² + (2)²] dθ",
+        "rationale": "The region is what is left of the outer area after the inner area is taken away: subtract."
+      },
+      {
+        "id": "C",
+        "text": "The integral from π/12 to 5π/12 of [(4sin(2θ))² − (2)²] dθ",
+        "rationale": "Polar area is one half of the integral of the difference of the squares."
+      },
+      {
+        "id": "D",
+        "text": "The integral from π/12 to 5π/12 of (1/2)[(4sin(2θ))² − (2)²] dθ",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The curves cross where 4sin(2θ) = 2, at θ = π/12 and θ = 5π/12. Between those rays the area is one half of the integral of (outer r)² − (inner r)².",
+    "estimated_time_seconds": 130,
+    "tags": [
+      "graph",
+      "polar",
+      "area",
+      "family:gp_polar_curve"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "caption": "Two polar curves",
+        "width": 300,
+        "height": 300,
+        "elements": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                204.1,
+                135.5
+              ],
+              [
+                209.0,
+                132.3
+              ],
+              [
+                213.5,
+                129.0
+              ],
+              [
+                217.7,
+                125.4
+              ],
+              [
+                221.4,
+                121.6
+              ],
+              [
+                224.8,
+                117.7
+              ],
+              [
+                227.8,
+                113.7
+              ],
+              [
+                230.3,
+                109.7
+              ],
+              [
+                232.4,
+                105.6
+              ],
+              [
+                234.0,
+                101.5
+              ],
+              [
+                235.2,
+                97.5
+              ],
+              [
+                235.9,
+                93.5
+              ],
+              [
+                236.2,
+                89.6
+              ],
+              [
+                236.1,
+                85.9
+              ],
+              [
+                235.5,
+                82.4
+              ],
+              [
+                234.5,
+                79.1
+              ],
+              [
+                233.1,
+                76.0
+              ],
+              [
+                231.3,
+                73.3
+              ],
+              [
+                229.2,
+                70.8
+              ],
+              [
+                226.7,
+                68.7
+              ],
+              [
+                224.0,
+                66.9
+              ],
+              [
+                220.9,
+                65.5
+              ],
+              [
+                217.6,
+                64.5
+              ],
+              [
+                214.1,
+                63.9
+              ],
+              [
+                210.4,
+                63.8
+              ],
+              [
+                206.5,
+                64.1
+              ],
+              [
+                202.5,
+                64.8
+              ],
+              [
+                198.5,
+                66.0
+              ],
+              [
+                194.4,
+                67.6
+              ],
+              [
+                190.3,
+                69.7
+              ],
+              [
+                186.3,
+                72.2
+              ],
+              [
+                182.3,
+                75.2
+              ],
+              [
+                178.4,
+                78.6
+              ],
+              [
+                174.6,
+                82.3
+              ],
+              [
+                171.0,
+                86.5
+              ],
+              [
+                167.7,
+                91.0
+              ],
+              [
+                164.5,
+                95.9
+              ],
+              [
+                164.5,
+                95.9
+              ],
+              [
+                166.1,
+                96.4
+              ],
+              [
+                167.6,
+                96.8
+              ],
+              [
+                169.2,
+                97.4
+              ],
+              [
+                170.7,
+                98.0
+              ],
+              [
+                172.2,
+                98.6
+              ],
+              [
+                173.7,
+                99.2
+              ],
+              [
+                175.1,
+                100.0
+              ],
+              [
+                176.6,
+                100.7
+              ],
+              [
+                178.0,
+                101.5
+              ],
+              [
+                179.4,
+                102.3
+              ],
+              [
+                180.8,
+                103.2
+              ],
+              [
+                182.1,
+                104.1
+              ],
+              [
+                183.4,
+                105.1
+              ],
+              [
+                184.7,
+                106.1
+              ],
+              [
+                186.0,
+                107.1
+              ],
+              [
+                187.2,
+                108.2
+              ],
+              [
+                188.4,
+                109.3
+              ],
+              [
+                189.6,
+                110.4
+              ],
+              [
+                190.7,
+                111.6
+              ],
+              [
+                191.8,
+                112.8
+              ],
+              [
+                192.9,
+                114.0
+              ],
+              [
+                193.9,
+                115.3
+              ],
+              [
+                194.9,
+                116.6
+              ],
+              [
+                195.9,
+                117.9
+              ],
+              [
+                196.8,
+                119.2
+              ],
+              [
+                197.7,
+                120.6
+              ],
+              [
+                198.5,
+                122.0
+              ],
+              [
+                199.3,
+                123.4
+              ],
+              [
+                200.0,
+                124.9
+              ],
+              [
+                200.8,
+                126.3
+              ],
+              [
+                201.4,
+                127.8
+              ],
+              [
+                202.0,
+                129.3
+              ],
+              [
+                202.6,
+                130.8
+              ],
+              [
+                203.2,
+                132.4
+              ],
+              [
+                203.6,
+                133.9
+              ],
+              [
+                204.1,
+                135.5
+              ]
+            ],
+            "fill": "accent",
+            "stroke": "none"
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 28.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 56.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 84.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 112.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              262.0,
+              150.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              247.0,
+              94.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              206.0,
+              53.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              150.0,
+              38.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              94.0,
+              53.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              53.0,
+              94.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              38.0,
+              150.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              53.0,
+              206.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              94.0,
+              247.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              150.0,
+              262.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              206.0,
+              247.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              247.0,
+              206.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "text",
+            "x": 276.0,
+            "y": 150.0,
+            "text": "0",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 150.0,
+            "y": 27.0,
+            "text": "π/2",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 25.0,
+            "y": 150.0,
+            "text": "π",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 150.0,
+            "y": 274.0,
+            "text": "3π/2",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 178.0,
+            "y": 159,
+            "text": "1",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 206.0,
+            "y": 159,
+            "text": "2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 234.0,
+            "y": 159,
+            "text": "3",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 262.0,
+            "y": 159,
+            "text": "4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                150.0,
+                150.0
+              ],
+              [
+                164.6,
+                149.0
+              ],
+              [
+                178.7,
+                146.2
+              ],
+              [
+                192.0,
+                141.6
+              ],
+              [
+                204.1,
+                135.5
+              ],
+              [
+                214.6,
+                128.1
+              ],
+              [
+                223.2,
+                119.7
+              ],
+              [
+                229.7,
+                110.7
+              ],
+              [
+                234.0,
+                101.5
+              ],
+              [
+                236.0,
+                92.5
+              ],
+              [
+                235.8,
+                84.1
+              ],
+              [
+                233.5,
+                76.8
+              ],
+              [
+                229.2,
+                70.8
+              ],
+              [
+                223.2,
+                66.5
+              ],
+              [
+                215.9,
+                64.2
+              ],
+              [
+                207.5,
+                64.0
+              ],
+              [
+                198.5,
+                66.0
+              ],
+              [
+                189.3,
+                70.3
+              ],
+              [
+                180.3,
+                76.8
+              ],
+              [
+                171.9,
+                85.4
+              ],
+              [
+                164.5,
+                95.9
+              ],
+              [
+                158.4,
+                108.0
+              ],
+              [
+                153.8,
+                121.3
+              ],
+              [
+                151.0,
+                135.4
+              ],
+              [
+                150.0,
+                150.0
+              ],
+              [
+                151.0,
+                164.6
+              ],
+              [
+                153.8,
+                178.7
+              ],
+              [
+                158.4,
+                192.0
+              ],
+              [
+                164.5,
+                204.1
+              ],
+              [
+                171.9,
+                214.6
+              ],
+              [
+                180.3,
+                223.2
+              ],
+              [
+                189.3,
+                229.7
+              ],
+              [
+                198.5,
+                234.0
+              ],
+              [
+                207.5,
+                236.0
+              ],
+              [
+                215.9,
+                235.8
+              ],
+              [
+                223.2,
+                233.5
+              ],
+              [
+                229.2,
+                229.2
+              ],
+              [
+                233.5,
+                223.2
+              ],
+              [
+                235.8,
+                215.9
+              ],
+              [
+                236.0,
+                207.5
+              ],
+              [
+                234.0,
+                198.5
+              ],
+              [
+                229.7,
+                189.3
+              ],
+              [
+                223.2,
+                180.3
+              ],
+              [
+                214.6,
+                171.9
+              ],
+              [
+                204.1,
+                164.5
+              ],
+              [
+                192.0,
+                158.4
+              ],
+              [
+                178.7,
+                153.8
+              ],
+              [
+                164.6,
+                151.0
+              ],
+              [
+                150.0,
+                150.0
+              ],
+              [
+                135.4,
+                151.0
+              ],
+              [
+                121.3,
+                153.8
+              ],
+              [
+                108.0,
+                158.4
+              ],
+              [
+                95.9,
+                164.5
+              ],
+              [
+                85.4,
+                171.9
+              ],
+              [
+                76.8,
+                180.3
+              ],
+              [
+                70.3,
+                189.3
+              ],
+              [
+                66.0,
+                198.5
+              ],
+              [
+                64.0,
+                207.5
+              ],
+              [
+                64.2,
+                215.9
+              ],
+              [
+                66.5,
+                223.2
+              ],
+              [
+                70.8,
+                229.2
+              ],
+              [
+                76.8,
+                233.5
+              ],
+              [
+                84.1,
+                235.8
+              ],
+              [
+                92.5,
+                236.0
+              ],
+              [
+                101.5,
+                234.0
+              ],
+              [
+                110.7,
+                229.7
+              ],
+              [
+                119.7,
+                223.2
+              ],
+              [
+                128.1,
+                214.6
+              ],
+              [
+                135.5,
+                204.1
+              ],
+              [
+                141.6,
+                192.0
+              ],
+              [
+                146.2,
+                178.7
+              ],
+              [
+                149.0,
+                164.6
+              ],
+              [
+                150.0,
+                150.0
+              ],
+              [
+                149.0,
+                135.4
+              ],
+              [
+                146.2,
+                121.3
+              ],
+              [
+                141.6,
+                108.0
+              ],
+              [
+                135.5,
+                95.9
+              ],
+              [
+                128.1,
+                85.4
+              ],
+              [
+                119.7,
+                76.8
+              ],
+              [
+                110.7,
+                70.3
+              ],
+              [
+                101.5,
+                66.0
+              ],
+              [
+                92.5,
+                64.0
+              ],
+              [
+                84.1,
+                64.2
+              ],
+              [
+                76.8,
+                66.5
+              ],
+              [
+                70.8,
+                70.8
+              ],
+              [
+                66.5,
+                76.8
+              ],
+              [
+                64.2,
+                84.1
+              ],
+              [
+                64.0,
+                92.5
+              ],
+              [
+                66.0,
+                101.5
+              ],
+              [
+                70.3,
+                110.7
+              ],
+              [
+                76.8,
+                119.7
+              ],
+              [
+                85.4,
+                128.1
+              ],
+              [
+                95.9,
+                135.5
+              ],
+              [
+                108.0,
+                141.6
+              ],
+              [
+                121.3,
+                146.2
+              ],
+              [
+                135.4,
+                149.0
+              ],
+              [
+                150.0,
+                150.0
+              ]
+            ],
+            "smooth": true,
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                206.0,
+                150.0
+              ],
+              [
+                205.8,
+                145.1
+              ],
+              [
+                205.1,
+                140.3
+              ],
+              [
+                204.1,
+                135.5
+              ],
+              [
+                202.6,
+                130.8
+              ],
+              [
+                200.8,
+                126.3
+              ],
+              [
+                198.5,
+                122.0
+              ],
+              [
+                195.9,
+                117.9
+              ],
+              [
+                192.9,
+                114.0
+              ],
+              [
+                189.6,
+                110.4
+              ],
+              [
+                186.0,
+                107.1
+              ],
+              [
+                182.1,
+                104.1
+              ],
+              [
+                178.0,
+                101.5
+              ],
+              [
+                173.7,
+                99.2
+              ],
+              [
+                169.2,
+                97.4
+              ],
+              [
+                164.5,
+                95.9
+              ],
+              [
+                159.7,
+                94.9
+              ],
+              [
+                154.9,
+                94.2
+              ],
+              [
+                150.0,
+                94.0
+              ],
+              [
+                145.1,
+                94.2
+              ],
+              [
+                140.3,
+                94.9
+              ],
+              [
+                135.5,
+                95.9
+              ],
+              [
+                130.8,
+                97.4
+              ],
+              [
+                126.3,
+                99.2
+              ],
+              [
+                122.0,
+                101.5
+              ],
+              [
+                117.9,
+                104.1
+              ],
+              [
+                114.0,
+                107.1
+              ],
+              [
+                110.4,
+                110.4
+              ],
+              [
+                107.1,
+                114.0
+              ],
+              [
+                104.1,
+                117.9
+              ],
+              [
+                101.5,
+                122.0
+              ],
+              [
+                99.2,
+                126.3
+              ],
+              [
+                97.4,
+                130.8
+              ],
+              [
+                95.9,
+                135.5
+              ],
+              [
+                94.9,
+                140.3
+              ],
+              [
+                94.2,
+                145.1
+              ],
+              [
+                94.0,
+                150.0
+              ],
+              [
+                94.2,
+                154.9
+              ],
+              [
+                94.9,
+                159.7
+              ],
+              [
+                95.9,
+                164.5
+              ],
+              [
+                97.4,
+                169.2
+              ],
+              [
+                99.2,
+                173.7
+              ],
+              [
+                101.5,
+                178.0
+              ],
+              [
+                104.1,
+                182.1
+              ],
+              [
+                107.1,
+                186.0
+              ],
+              [
+                110.4,
+                189.6
+              ],
+              [
+                114.0,
+                192.9
+              ],
+              [
+                117.9,
+                195.9
+              ],
+              [
+                122.0,
+                198.5
+              ],
+              [
+                126.3,
+                200.8
+              ],
+              [
+                130.8,
+                202.6
+              ],
+              [
+                135.5,
+                204.1
+              ],
+              [
+                140.3,
+                205.1
+              ],
+              [
+                145.1,
+                205.8
+              ],
+              [
+                150.0,
+                206.0
+              ],
+              [
+                154.9,
+                205.8
+              ],
+              [
+                159.7,
+                205.1
+              ],
+              [
+                164.5,
+                204.1
+              ],
+              [
+                169.2,
+                202.6
+              ],
+              [
+                173.7,
+                200.8
+              ],
+              [
+                178.0,
+                198.5
+              ],
+              [
+                182.1,
+                195.9
+              ],
+              [
+                186.0,
+                192.9
+              ],
+              [
+                189.6,
+                189.6
+              ],
+              [
+                192.9,
+                186.0
+              ],
+              [
+                195.9,
+                182.1
+              ],
+              [
+                198.5,
+                178.0
+              ],
+              [
+                200.8,
+                173.7
+              ],
+              [
+                202.6,
+                169.2
+              ],
+              [
+                204.1,
+                164.5
+              ],
+              [
+                205.1,
+                159.7
+              ],
+              [
+                205.8,
+                154.9
+              ],
+              [
+                206.0,
+                150.0
+              ]
+            ],
+            "smooth": true,
+            "stroke": "ink",
+            "dashed": true,
+            "line_width": 1.6
+          }
+        ],
+        "alt": "Shaded region inside the solid curve and outside the dashed curve, between the rays θ = π/12 and θ = 5π/12, where the two curves cross. Solid curve: Rose curve with 4 petals, each 4 units long, one of them along the ray θ = π/4 and the others evenly spaced around the pole. Dashed curve: Circle of radius 2 centred at the pole. The grid has circles at every whole-number distance from the pole up to 4 and rays every π/6; the rays θ = 0, π/2, π and 3π/2 are labelled."
+      }
+    },
+    "answer_verification": "The integral from π/12 to 5π/12 of (1/2)[(4sin(2θ))² − (2)²] dθ"
+  },
+  {
+    "question_id": "apcalcbc-calc-polar-calculus-hard-b0020",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "polar_calculus",
+    "lesson_id": "apcalcbc-calc-polar-calculus-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_coordinates",
+    "prompt": "Which polar equation is equivalent to the rectangular equation y = 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "r = 3",
+        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+      },
+      {
+        "id": "B",
+        "text": "r = 6cos θ",
+        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+      },
+      {
+        "id": "C",
+        "text": "r = 6sin θ",
+        "rationale": "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify."
+      },
+      {
+        "id": "D",
+        "text": "r = 3csc θ",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Replace x² + y² with r², x with r cos θ and y with r sin θ; simplifying gives r = 3csc θ.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "family:pp_convert"
+    ],
+    "answer_verification": "r = 3csc θ"
   }
 ]

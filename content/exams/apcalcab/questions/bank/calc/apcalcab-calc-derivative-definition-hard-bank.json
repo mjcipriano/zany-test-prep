@@ -10,40 +10,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "differentiability",
-    "prompt": "Let f(x) = x² + 4 for x ≤ 4 and f(x) = ax + b for x > 4. If f is differentiable at x = 4, what is the value of b?",
+    "subskill": "tangent_lines",
+    "prompt": "Which is an equation of the line tangent to the graph of f(x) = x³ + x − 4 at x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Use a = 8 and match the values at the point."
+        "text": "y = −2x + 4",
+        "rationale": "The slope is f′(a), not f(a)."
       },
       {
         "id": "B",
-        "text": "-12",
-        "rationale": "Correct."
+        "text": "y = 4x − 2",
+        "rationale": "y₀ is the point's height, not the y-intercept of the tangent."
       },
       {
         "id": "C",
-        "text": "-28",
-        "rationale": "b = f(c) − ac, with f(c) = c² + p."
+        "text": "y = 4x − 6",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "20",
-        "rationale": "That is the value of f at the point; solve ac + b for b."
+        "text": "y = −4x − 6",
+        "rationale": "Check the sign of the slope."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Matching slopes gives a = 8. Matching values: 8(4) + b = 20, so b = −12.",
+    "correct_choice": "C",
+    "explanation": "f(1) = −2 and f′(1) = 4, so y − (−2) = 4(x − (1)), which simplifies to y = 4x − 6.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "differentiability",
-      "piecewise",
-      "family:dv_differentiable"
+      "tangent",
+      "family:dv_tangent_line"
     ],
-    "answer_verification": "val=-12"
+    "answer_verification": "y = 4x − 6"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0002",
@@ -57,30 +56,30 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "definition",
-    "prompt": "For f(x) = 3x² − 4x + 4, which expression gives the instantaneous rate of change of f at x = 3?",
+    "prompt": "For f(x) = 3x² − 4x + 6, which expression gives the instantaneous rate of change of f at x = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "The limit of (f(3 + h) − f(3)) as h approaches 0",
-        "rationale": "Without dividing by h this limit is 0."
-      },
-      {
-        "id": "B",
-        "text": "f(3) / 3",
+        "text": "f(2) / 2",
         "rationale": "That is the slope of a line through the origin, not a derivative."
       },
       {
+        "id": "B",
+        "text": "The limit of (f(2 + h) − f(2)) / h as h approaches 0",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "(f(3 + 1) − f(3)) / 1",
-        "rationale": "That is an average rate over an interval of length 1."
+        "text": "The limit of (f(2 + h) − f(2)) as h approaches 0",
+        "rationale": "Without dividing by h this limit is 0."
       },
       {
         "id": "D",
-        "text": "The limit of (f(3 + h) − f(3)) / h as h approaches 0",
-        "rationale": "Correct."
+        "text": "(f(2 + 1) − f(2)) / 1",
+        "rationale": "That is an average rate over an interval of length 1."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "B",
     "explanation": "The derivative is the limit of the difference quotient as the interval shrinks to 0.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -88,7 +87,7 @@
       "definition",
       "family:dv_definition"
     ],
-    "answer_verification": "The limit of (f(3 + h) − f(3)) / h as h approaches 0"
+    "answer_verification": "The limit of (f(2 + h) − f(2)) / h as h approaches 0"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0003",
@@ -101,39 +100,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "interpretation",
-    "prompt": "Let W(t) be the cost of producing x items, measured in dollars, where t is measured in items. Which is the best interpretation of W′(8) = 8?",
+    "subskill": "tangent_lines",
+    "prompt": "Which is an equation of the line tangent to the graph of f(x) = x³ + 4x − 4 at x = −3?",
     "choices": [
       {
         "id": "A",
-        "text": "The quantity increases by 8 dollars every 8 units of t.",
-        "rationale": "The rate applies at one instant only."
-      },
-      {
-        "id": "B",
-        "text": "At t = 8, the quantity is increasing at a rate of 8 dollars per unit of t.",
+        "text": "y = 31x + 50",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "y = −31x + 50",
+        "rationale": "Check the sign of the slope."
+      },
+      {
         "id": "C",
-        "text": "Over the first 8 units of t, the quantity increased by 8 dollars.",
-        "rationale": "That would be a total change, not an instantaneous rate."
+        "text": "y = −43x + 31",
+        "rationale": "The slope is f′(a), not f(a)."
       },
       {
         "id": "D",
-        "text": "At t = 8, the quantity equals 8 dollars.",
-        "rationale": "That describes W, not its derivative."
+        "text": "y = 31x − 43",
+        "rationale": "y₀ is the point's height, not the y-intercept of the tangent."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "A derivative is an instantaneous rate: dollars per unit of t, at the instant t = 8.",
+    "correct_choice": "A",
+    "explanation": "f(−3) = −43 and f′(−3) = 31, so y − (−43) = 31(x − (−3)), which simplifies to y = 31x + 50.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "units",
-      "family:dv_estimate"
+      "tangent",
+      "family:dv_tangent_line"
     ],
-    "answer_verification": "At t = 8, the quantity is increasing at a rate of 8 dollars per unit of t."
+    "answer_verification": "y = 31x + 50"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0004",
@@ -146,39 +145,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "interpretation",
-    "prompt": "Let W(t) be the height of a plant, measured in centimeters, where t is measured in weeks. Which is the best interpretation of W′(4) = 4?",
+    "subskill": "tangent_lines",
+    "prompt": "Which is an equation of the line tangent to the graph of f(x) = −x³ − 2x + 1 at x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "At t = 4, the quantity is increasing at a rate of 4 centimeters per unit of t.",
+        "text": "y = −5x + 3",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "Over the first 4 units of t, the quantity increased by 4 centimeters.",
-        "rationale": "That would be a total change, not an instantaneous rate."
+        "text": "y = −2x − 5",
+        "rationale": "The slope is f′(a), not f(a)."
       },
       {
         "id": "C",
-        "text": "The quantity increases by 4 centimeters every 4 units of t.",
-        "rationale": "The rate applies at one instant only."
+        "text": "y = −5x − 2",
+        "rationale": "y₀ is the point's height, not the y-intercept of the tangent."
       },
       {
         "id": "D",
-        "text": "At t = 4, the quantity equals 4 centimeters.",
-        "rationale": "That describes W, not its derivative."
+        "text": "y = 5x + 3",
+        "rationale": "Check the sign of the slope."
       }
     ],
     "correct_choice": "A",
-    "explanation": "A derivative is an instantaneous rate: centimeters per unit of t, at the instant t = 4.",
+    "explanation": "f(1) = −2 and f′(1) = −5, so y − (−2) = −5(x − (1)), which simplifies to y = −5x + 3.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "units",
-      "family:dv_estimate"
+      "tangent",
+      "family:dv_tangent_line"
     ],
-    "answer_verification": "At t = 4, the quantity is increasing at a rate of 4 centimeters per unit of t."
+    "answer_verification": "y = −5x + 3"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0005",
@@ -191,39 +190,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "tangent_lines",
-    "prompt": "Which is an equation of the line tangent to the graph of f(x) = x³ − 5x + 4 at x = 2?",
+    "subskill": "definition",
+    "prompt": "For f(x) = x² + 3x − 5, which expression gives the instantaneous rate of change of f at x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "y = 7x − 12",
-        "rationale": "Correct."
+        "text": "(f(1 + 1) − f(1)) / 1",
+        "rationale": "That is an average rate over an interval of length 1."
       },
       {
         "id": "B",
-        "text": "y = 2x + 7",
-        "rationale": "The slope is f′(a), not f(a)."
+        "text": "The limit of (f(1 + h) − f(1)) / h as h approaches 0",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "y = 7x + 2",
-        "rationale": "y₀ is the point's height, not the y-intercept of the tangent."
+        "text": "f(1) / 1",
+        "rationale": "That is the slope of a line through the origin, not a derivative."
       },
       {
         "id": "D",
-        "text": "y = −7x − 12",
-        "rationale": "Check the sign of the slope."
+        "text": "The limit of (f(1 + h) − f(1)) as h approaches 0",
+        "rationale": "Without dividing by h this limit is 0."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f(2) = 2 and f′(2) = 7, so y − (2) = 7(x − (2)), which simplifies to y = 7x − 12.",
+    "correct_choice": "B",
+    "explanation": "The derivative is the limit of the difference quotient as the interval shrinks to 0.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "tangent",
-      "family:dv_tangent_line"
+      "definition",
+      "family:dv_definition"
     ],
-    "answer_verification": "y = 7x − 12"
+    "answer_verification": "The limit of (f(1 + h) − f(1)) / h as h approaches 0"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0006",
@@ -237,38 +236,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "interpretation",
-    "prompt": "Let W(t) be the cost of producing x items, measured in dollars, where t is measured in items. Which is the best interpretation of W′(5) = 9?",
+    "prompt": "Let W(t) be the height of a plant, measured in centimeters, where t is measured in weeks. Which is the best interpretation of W′(6) = 9?",
     "choices": [
       {
         "id": "A",
-        "text": "At t = 5, the quantity equals 9 dollars.",
+        "text": "At t = 6, the quantity equals 9 centimeters.",
         "rationale": "That describes W, not its derivative."
       },
       {
         "id": "B",
-        "text": "At t = 5, the quantity is increasing at a rate of 9 dollars per unit of t.",
+        "text": "At t = 6, the quantity is increasing at a rate of 9 centimeters per unit of t.",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Over the first 5 units of t, the quantity increased by 9 dollars.",
+        "text": "Over the first 6 units of t, the quantity increased by 9 centimeters.",
         "rationale": "That would be a total change, not an instantaneous rate."
       },
       {
         "id": "D",
-        "text": "The quantity increases by 9 dollars every 5 units of t.",
+        "text": "The quantity increases by 9 centimeters every 6 units of t.",
         "rationale": "The rate applies at one instant only."
       }
     ],
     "correct_choice": "B",
-    "explanation": "A derivative is an instantaneous rate: dollars per unit of t, at the instant t = 5.",
+    "explanation": "A derivative is an instantaneous rate: centimeters per unit of t, at the instant t = 6.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
       "units",
       "family:dv_estimate"
     ],
-    "answer_verification": "At t = 5, the quantity is increasing at a rate of 9 dollars per unit of t."
+    "answer_verification": "At t = 6, the quantity is increasing at a rate of 9 centimeters per unit of t."
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0007",
@@ -281,39 +280,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "tangent_lines",
-    "prompt": "Which is an equation of the line tangent to the graph of f(x) = x³ + 4x − 2 at x = 3?",
+    "subskill": "differentiability",
+    "prompt": "Let f(x) = x² − 3 for x ≤ −4 and f(x) = ax + b for x > −4. If f is differentiable at x = −4, what is the value of b?",
     "choices": [
       {
         "id": "A",
-        "text": "y = 31x + 37",
-        "rationale": "y₀ is the point's height, not the y-intercept of the tangent."
-      },
-      {
-        "id": "B",
-        "text": "y = −31x − 56",
-        "rationale": "Check the sign of the slope."
-      },
-      {
-        "id": "C",
-        "text": "y = 31x − 56",
+        "text": "-19",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "13",
+        "rationale": "That is the value of f at the point; solve ac + b for b."
+      },
+      {
+        "id": "C",
+        "text": "-35",
+        "rationale": "b = f(c) − ac, with f(c) = c² + p."
+      },
+      {
         "id": "D",
-        "text": "y = 37x + 31",
-        "rationale": "The slope is f′(a), not f(a)."
+        "text": "-3",
+        "rationale": "Use a = −8 and match the values at the point."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "f(3) = 37 and f′(3) = 31, so y − (37) = 31(x − (3)), which simplifies to y = 31x − 56.",
+    "correct_choice": "A",
+    "explanation": "Matching slopes gives a = −8. Matching values: −8(−4) + b = 13, so b = −19.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "tangent",
-      "family:dv_tangent_line"
+      "differentiability",
+      "piecewise",
+      "family:dv_differentiable"
     ],
-    "answer_verification": "y = 31x − 56"
+    "answer_verification": "val=-19"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0008",
@@ -326,39 +326,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "interpretation",
-    "prompt": "Let W(t) be the temperature of a liquid, measured in degrees Celsius, where t is measured in minutes. Which is the best interpretation of W′(7) = 5?",
+    "subskill": "tangent_lines",
+    "prompt": "Which is an equation of the line tangent to the graph of f(x) = 2x³ − 6x − 1 at x = −3?",
     "choices": [
       {
         "id": "A",
-        "text": "At t = 7, the quantity is increasing at a rate of 5 degrees Celsius per unit of t.",
-        "rationale": "Correct."
+        "text": "y = −37x + 48",
+        "rationale": "The slope is f′(a), not f(a)."
       },
       {
         "id": "B",
-        "text": "The quantity increases by 5 degrees Celsius every 7 units of t.",
-        "rationale": "The rate applies at one instant only."
+        "text": "y = 48x + 107",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Over the first 7 units of t, the quantity increased by 5 degrees Celsius.",
-        "rationale": "That would be a total change, not an instantaneous rate."
+        "text": "y = 48x − 37",
+        "rationale": "y₀ is the point's height, not the y-intercept of the tangent."
       },
       {
         "id": "D",
-        "text": "At t = 7, the quantity equals 5 degrees Celsius.",
-        "rationale": "That describes W, not its derivative."
+        "text": "y = −48x + 107",
+        "rationale": "Check the sign of the slope."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "A derivative is an instantaneous rate: degrees Celsius per unit of t, at the instant t = 7.",
+    "correct_choice": "B",
+    "explanation": "f(−3) = −37 and f′(−3) = 48, so y − (−37) = 48(x − (−3)), which simplifies to y = 48x + 107.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "units",
-      "family:dv_estimate"
+      "tangent",
+      "family:dv_tangent_line"
     ],
-    "answer_verification": "At t = 7, the quantity is increasing at a rate of 5 degrees Celsius per unit of t."
+    "answer_verification": "y = 48x + 107"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0009",
@@ -371,39 +371,287 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definition",
-    "prompt": "For f(x) = 4x² − 3x + 2, which expression gives the instantaneous rate of change of f at x = 2?",
+    "subskill": "differentiability",
+    "prompt": "The graph of the function f is shown for −6 ≤ x ≤ 6. At how many values of x in the interval −6 < x < 6 is f not differentiable?",
     "choices": [
       {
         "id": "A",
-        "text": "The limit of (f(2 + h) − f(2)) as h approaches 0",
-        "rationale": "Without dividing by h this limit is 0."
+        "text": "1",
+        "rationale": "A function is not differentiable where it is not continuous: count the breaks too."
       },
       {
         "id": "B",
-        "text": "f(2) / 2",
-        "rationale": "That is the slope of a line through the origin, not a derivative."
+        "text": "4",
+        "rationale": "A smooth turning point has a level tangent; f is differentiable there."
       },
       {
         "id": "C",
-        "text": "The limit of (f(2 + h) − f(2)) / h as h approaches 0",
+        "text": "3",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(f(2 + 1) − f(2)) / 1",
-        "rationale": "That is an average rate over an interval of length 1."
+        "text": "2",
+        "rationale": "Count the sharp points and vertical tangents as well as the breaks."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The derivative is the limit of the difference quotient as the interval shrinks to 0.",
-    "estimated_time_seconds": 80,
+    "explanation": "f fails to be differentiable at x = −4, x = 1, x = 3: 3 values. Breaks, sharp points and vertical tangents count; smooth turning points do not.",
+    "estimated_time_seconds": 90,
     "tags": [
+      "graph",
       "derivative",
-      "definition",
-      "family:dv_definition"
+      "differentiability",
+      "family:gd_differentiable"
     ],
-    "answer_verification": "The limit of (f(2 + h) − f(2)) / h as h approaches 0"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -6,
+        "x_max": 6,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -6,
+                -3
+              ],
+              [
+                -4,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -4.0,
+                0.0
+              ],
+              [
+                -3.625,
+                -0.416
+              ],
+              [
+                -3.25,
+                -0.891
+              ],
+              [
+                -2.875,
+                -1.389
+              ],
+              [
+                -2.5,
+                -1.875
+              ],
+              [
+                -2.125,
+                -2.314
+              ],
+              [
+                -1.75,
+                -2.672
+              ],
+              [
+                -1.375,
+                -2.912
+              ],
+              [
+                -1.0,
+                -3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -1.0,
+                -3.0
+              ],
+              [
+                -0.75,
+                -2.842
+              ],
+              [
+                -0.5,
+                -2.422
+              ],
+              [
+                -0.25,
+                -1.822
+              ],
+              [
+                0.0,
+                -1.125
+              ],
+              [
+                0.25,
+                -0.412
+              ],
+              [
+                0.5,
+                0.234
+              ],
+              [
+                0.75,
+                0.732
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                1.0,
+                1.0
+              ],
+              [
+                1.25,
+                1.139
+              ],
+              [
+                1.5,
+                1.297
+              ],
+              [
+                1.75,
+                1.463
+              ],
+              [
+                2.0,
+                1.625
+              ],
+              [
+                2.25,
+                1.771
+              ],
+              [
+                2.5,
+                1.891
+              ],
+              [
+                2.75,
+                1.971
+              ],
+              [
+                3.0,
+                2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                3.0,
+                2.0
+              ],
+              [
+                3.375,
+                1.938
+              ],
+              [
+                3.75,
+                1.75
+              ],
+              [
+                4.125,
+                1.438
+              ],
+              [
+                4.5,
+                1.0
+              ],
+              [
+                4.875,
+                0.438
+              ],
+              [
+                5.25,
+                -0.25
+              ],
+              [
+                5.625,
+                -1.062
+              ],
+              [
+                6.0,
+                -2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 1,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 1,
+            "y": 3,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": 2,
+            "open": true,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights -3 and -2; x = -4: sharp corner at height 0; x = -1: level turn at height -3; x = 1: open circle at height 1, dot at 3; x = 3: open circle at height 2, no dot. Its pieces run (-6, -3) to (-4, 0); (-4, 0) to (-1, -3); (-1, -3) to (1, 1); (1, 1) to (3, 2); (3, 2) to (6, -2). At (-4, 0) the unbroken graph has a sharp corner. At (-1, -3) the unbroken graph has a smooth turning point with a level tangent. At x = 1 the curve passes through an open circle at (1, 1), and a separate filled dot is at (1, 3). At x = 3 the curve passes through an open circle at (3, 2); no dot is drawn at that x-value. Between these x-values the graph is a smooth curve. Horizontal axis: x, -6 to 6. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "3"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0010",
@@ -416,39 +664,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "interpretation",
-    "prompt": "Let W(t) be the cost of producing x items, measured in dollars, where t is measured in items. Which is the best interpretation of W′(8) = 4?",
+    "subskill": "differentiability",
+    "prompt": "Let f(x) = x² − 6 for x ≤ −3 and f(x) = ax + b for x > −3. If f is differentiable at x = −3, what is the value of b?",
     "choices": [
       {
         "id": "A",
-        "text": "At t = 8, the quantity is increasing at a rate of 4 dollars per unit of t.",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "That is the value of f at the point; solve ac + b for b."
       },
       {
         "id": "B",
-        "text": "The quantity increases by 4 dollars every 8 units of t.",
-        "rationale": "The rate applies at one instant only."
+        "text": "-24",
+        "rationale": "b = f(c) − ac, with f(c) = c² + p."
       },
       {
         "id": "C",
-        "text": "Over the first 8 units of t, the quantity increased by 4 dollars.",
-        "rationale": "That would be a total change, not an instantaneous rate."
+        "text": "-15",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "At t = 8, the quantity equals 4 dollars.",
-        "rationale": "That describes W, not its derivative."
+        "text": "-6",
+        "rationale": "Use a = −6 and match the values at the point."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "A derivative is an instantaneous rate: dollars per unit of t, at the instant t = 8.",
+    "correct_choice": "C",
+    "explanation": "Matching slopes gives a = −6. Matching values: −6(−3) + b = 3, so b = −15.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "units",
-      "family:dv_estimate"
+      "differentiability",
+      "piecewise",
+      "family:dv_differentiable"
     ],
-    "answer_verification": "At t = 8, the quantity is increasing at a rate of 4 dollars per unit of t."
+    "answer_verification": "val=-15"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0011",
@@ -462,38 +711,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "interpretation",
-    "prompt": "Let W(t) be the volume of water in a tank, measured in liters, where t is measured in minutes. Which is the best interpretation of W′(6) = 3?",
+    "prompt": "Let W(t) be the cost of producing x items, measured in dollars, where t is measured in items. Which is the best interpretation of W′(8) = 9?",
     "choices": [
       {
         "id": "A",
-        "text": "The quantity increases by 3 liters every 6 units of t.",
+        "text": "The quantity increases by 9 dollars every 8 units of t.",
         "rationale": "The rate applies at one instant only."
       },
       {
         "id": "B",
-        "text": "At t = 6, the quantity is increasing at a rate of 3 liters per unit of t.",
+        "text": "At t = 8, the quantity is increasing at a rate of 9 dollars per unit of t.",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "At t = 6, the quantity equals 3 liters.",
+        "text": "At t = 8, the quantity equals 9 dollars.",
         "rationale": "That describes W, not its derivative."
       },
       {
         "id": "D",
-        "text": "Over the first 6 units of t, the quantity increased by 3 liters.",
+        "text": "Over the first 8 units of t, the quantity increased by 9 dollars.",
         "rationale": "That would be a total change, not an instantaneous rate."
       }
     ],
     "correct_choice": "B",
-    "explanation": "A derivative is an instantaneous rate: liters per unit of t, at the instant t = 6.",
+    "explanation": "A derivative is an instantaneous rate: dollars per unit of t, at the instant t = 8.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
       "units",
       "family:dv_estimate"
     ],
-    "answer_verification": "At t = 6, the quantity is increasing at a rate of 3 liters per unit of t."
+    "answer_verification": "At t = 8, the quantity is increasing at a rate of 9 dollars per unit of t."
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0012",
@@ -506,39 +755,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "tangent_lines",
-    "prompt": "Which is an equation of the line tangent to the graph of f(x) = −2x³ − 3x + 3 at x = 3?",
+    "subskill": "interpretation",
+    "prompt": "Let W(t) be the temperature of a liquid, measured in degrees Celsius, where t is measured in minutes. Which is the best interpretation of W′(2) = 6?",
     "choices": [
       {
         "id": "A",
-        "text": "y = 57x + 111",
-        "rationale": "Check the sign of the slope."
+        "text": "At t = 2, the quantity equals 6 degrees Celsius.",
+        "rationale": "That describes W, not its derivative."
       },
       {
         "id": "B",
-        "text": "y = −57x − 60",
-        "rationale": "y₀ is the point's height, not the y-intercept of the tangent."
+        "text": "The quantity increases by 6 degrees Celsius every 2 units of t.",
+        "rationale": "The rate applies at one instant only."
       },
       {
         "id": "C",
-        "text": "y = −57x + 111",
-        "rationale": "Correct."
+        "text": "Over the first 2 units of t, the quantity increased by 6 degrees Celsius.",
+        "rationale": "That would be a total change, not an instantaneous rate."
       },
       {
         "id": "D",
-        "text": "y = −60x − 57",
-        "rationale": "The slope is f′(a), not f(a)."
+        "text": "At t = 2, the quantity is increasing at a rate of 6 degrees Celsius per unit of t.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "f(3) = −60 and f′(3) = −57, so y − (−60) = −57(x − (3)), which simplifies to y = −57x + 111.",
+    "correct_choice": "D",
+    "explanation": "A derivative is an instantaneous rate: degrees Celsius per unit of t, at the instant t = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "tangent",
-      "family:dv_tangent_line"
+      "units",
+      "family:dv_estimate"
     ],
-    "answer_verification": "y = −57x + 111"
+    "answer_verification": "At t = 2, the quantity is increasing at a rate of 6 degrees Celsius per unit of t."
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0013",
@@ -551,40 +800,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "differentiability",
-    "prompt": "Let f(x) = x² − 2 for x ≤ −3 and f(x) = ax + b for x > −3. If f is differentiable at x = −3, what is the value of b?",
+    "subskill": "tangent_lines",
+    "prompt": "Which is an equation of the line tangent to the graph of f(x) = −2x³ − 4x − 1 at x = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "-2",
-        "rationale": "Use a = −6 and match the values at the point."
+        "text": "y = −67x − 58",
+        "rationale": "The slope is f′(a), not f(a)."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "That is the value of f at the point; solve ac + b for b."
-      },
-      {
-        "id": "C",
-        "text": "-11",
+        "text": "y = −58x + 107",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "y = 58x + 107",
+        "rationale": "Check the sign of the slope."
+      },
+      {
         "id": "D",
-        "text": "-20",
-        "rationale": "b = f(c) − ac, with f(c) = c² + p."
+        "text": "y = −58x − 67",
+        "rationale": "y₀ is the point's height, not the y-intercept of the tangent."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Matching slopes gives a = −6. Matching values: −6(−3) + b = 7, so b = −11.",
+    "correct_choice": "B",
+    "explanation": "f(3) = −67 and f′(3) = −58, so y − (−67) = −58(x − (3)), which simplifies to y = −58x + 107.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "differentiability",
-      "piecewise",
-      "family:dv_differentiable"
+      "tangent",
+      "family:dv_tangent_line"
     ],
-    "answer_verification": "val=-11"
+    "answer_verification": "y = −58x + 107"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0014",
@@ -598,38 +846,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "tangent_lines",
-    "prompt": "Which is an equation of the line tangent to the graph of f(x) = −2x³ − x + 4 at x = −1?",
+    "prompt": "Which is an equation of the line tangent to the graph of f(x) = 2x³ + 4x + 5 at x = −2?",
     "choices": [
       {
         "id": "A",
-        "text": "y = 7x − 7",
-        "rationale": "The slope is f′(a), not f(a)."
-      },
-      {
-        "id": "B",
-        "text": "y = 7x",
-        "rationale": "Check the sign of the slope."
-      },
-      {
-        "id": "C",
-        "text": "y = −7x",
+        "text": "y = 28x + 37",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "y = −7x + 7",
+        "id": "B",
+        "text": "y = 28x − 19",
         "rationale": "y₀ is the point's height, not the y-intercept of the tangent."
+      },
+      {
+        "id": "C",
+        "text": "y = −19x + 28",
+        "rationale": "The slope is f′(a), not f(a)."
+      },
+      {
+        "id": "D",
+        "text": "y = −28x + 37",
+        "rationale": "Check the sign of the slope."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "f(−1) = 7 and f′(−1) = −7, so y − (7) = −7(x − (−1)), which simplifies to y = −7x.",
+    "correct_choice": "A",
+    "explanation": "f(−2) = −19 and f′(−2) = 28, so y − (−19) = 28(x − (−2)), which simplifies to y = 28x + 37.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
       "tangent",
       "family:dv_tangent_line"
     ],
-    "answer_verification": "y = −7x"
+    "answer_verification": "y = 28x + 37"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0015",
@@ -643,31 +891,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "differentiability",
-    "prompt": "Let f(x) = x² − 6 for x ≤ −1 and f(x) = ax + b for x > −1. If f is differentiable at x = −1, what is the value of b?",
+    "prompt": "Let f(x) = x² + 2 for x ≤ 1 and f(x) = ax + b for x > 1. If f is differentiable at x = 1, what is the value of b?",
     "choices": [
       {
         "id": "A",
-        "text": "-8",
-        "rationale": "b = f(c) − ac, with f(c) = c² + p."
+        "text": "2",
+        "rationale": "Use a = 2 and match the values at the point."
       },
       {
         "id": "B",
-        "text": "-10",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "3",
+        "rationale": "That is the value of f at the point; solve ac + b for b."
       },
       {
         "id": "C",
-        "text": "-7",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "b = f(c) − ac, with f(c) = c² + p."
       },
       {
         "id": "D",
-        "text": "-11",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "1",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Matching slopes gives a = −2. Matching values: −2(−1) + b = −5, so b = −7.",
+    "correct_choice": "D",
+    "explanation": "Matching slopes gives a = 2. Matching values: 2(1) + b = 3, so b = 1.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
@@ -675,7 +923,7 @@
       "piecewise",
       "family:dv_differentiable"
     ],
-    "answer_verification": "val=-7"
+    "answer_verification": "val=1"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0016",
@@ -688,39 +936,281 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "interpretation",
-    "prompt": "Let W(t) be the temperature of a liquid, measured in degrees Celsius, where t is measured in minutes. Which is the best interpretation of W′(3) = 4?",
+    "subskill": "differentiability",
+    "prompt": "The graph of the function f is shown for −6 ≤ x ≤ 6. At how many values of x in the interval −6 < x < 6 is f not differentiable?",
     "choices": [
       {
         "id": "A",
-        "text": "Over the first 3 units of t, the quantity increased by 4 degrees Celsius.",
-        "rationale": "That would be a total change, not an instantaneous rate."
+        "text": "4",
+        "rationale": "A smooth turning point has a level tangent; f is differentiable there."
       },
       {
         "id": "B",
-        "text": "The quantity increases by 4 degrees Celsius every 3 units of t.",
-        "rationale": "The rate applies at one instant only."
+        "text": "1",
+        "rationale": "Count the sharp points and vertical tangents as well as the breaks."
       },
       {
         "id": "C",
-        "text": "At t = 3, the quantity equals 4 degrees Celsius.",
-        "rationale": "That describes W, not its derivative."
+        "text": "2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "At t = 3, the quantity is increasing at a rate of 4 degrees Celsius per unit of t.",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "Count each break, sharp point and vertical tangent once."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "A derivative is an instantaneous rate: degrees Celsius per unit of t, at the instant t = 3.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "f fails to be differentiable at x = −4, x = −2: 2 values. Breaks, sharp points and vertical tangents count; smooth turning points do not.",
+    "estimated_time_seconds": 90,
     "tags": [
+      "graph",
       "derivative",
-      "units",
-      "family:dv_estimate"
+      "differentiability",
+      "family:gd_differentiable"
     ],
-    "answer_verification": "At t = 3, the quantity is increasing at a rate of 4 degrees Celsius per unit of t."
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -6,
+        "x_max": 6,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -6.0,
+                2.0
+              ],
+              [
+                -5.75,
+                1.619
+              ],
+              [
+                -5.5,
+                1.275
+              ],
+              [
+                -5.25,
+                0.969
+              ],
+              [
+                -5.0,
+                0.7
+              ],
+              [
+                -4.75,
+                0.469
+              ],
+              [
+                -4.5,
+                0.275
+              ],
+              [
+                -4.25,
+                0.119
+              ],
+              [
+                -4.0,
+                0.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -4,
+                -3
+              ],
+              [
+                -2,
+                3
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -2.0,
+                3.0
+              ],
+              [
+                -1.75,
+                2.584
+              ],
+              [
+                -1.5,
+                2.109
+              ],
+              [
+                -1.25,
+                1.611
+              ],
+              [
+                -1.0,
+                1.125
+              ],
+              [
+                -0.75,
+                0.686
+              ],
+              [
+                -0.5,
+                0.328
+              ],
+              [
+                -0.25,
+                0.088
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.375,
+                0.086
+              ],
+              [
+                0.75,
+                0.312
+              ],
+              [
+                1.125,
+                0.633
+              ],
+              [
+                1.5,
+                1.0
+              ],
+              [
+                1.875,
+                1.367
+              ],
+              [
+                2.25,
+                1.688
+              ],
+              [
+                2.625,
+                1.914
+              ],
+              [
+                3.0,
+                2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                3.0,
+                2.0
+              ],
+              [
+                3.375,
+                1.906
+              ],
+              [
+                3.75,
+                1.625
+              ],
+              [
+                4.125,
+                1.156
+              ],
+              [
+                4.5,
+                0.5
+              ],
+              [
+                4.875,
+                -0.344
+              ],
+              [
+                5.25,
+                -1.375
+              ],
+              [
+                5.625,
+                -2.594
+              ],
+              [
+                6.0,
+                -4.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": -4,
+            "y": 0,
+            "color": "accent"
+          },
+          {
+            "x": -4,
+            "y": -3,
+            "open": true,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights 2 and -4; x = -4: break from height 0 to -3 (dot at 0); x = -2: sharp corner at height 3; x = 0: level turn at height 0; x = 3: level turn at height 2. Its pieces run (-6, 2) to (-4, 0); (-4, -3) to (-2, 3); (-2, 3) to (0, 0); (0, 0) to (3, 2); (3, 2) to (6, -4). At x = -4 the graph breaks: the part on the left ends at (-4, 0) with a filled dot and the part on the right starts at (-4, -3) with an open circle. At (-2, 3) the unbroken graph has a sharp corner. At (0, 0) the unbroken graph has a smooth turning point with a level tangent. At (3, 2) the unbroken graph has a smooth turning point with a level tangent. Between these x-values the graph is a smooth curve. Horizontal axis: x, -6 to 6. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "2"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0017",
@@ -733,39 +1223,292 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definition",
-    "prompt": "For f(x) = 4x² + 2x + 2, which expression gives the instantaneous rate of change of f at x = 2?",
+    "subskill": "differentiability",
+    "prompt": "The graph of the function f is shown for −6 ≤ x ≤ 6. At how many values of x in the interval −6 < x < 6 is f not differentiable?",
     "choices": [
       {
         "id": "A",
-        "text": "f(2) / 2",
-        "rationale": "That is the slope of a line through the origin, not a derivative."
-      },
-      {
-        "id": "B",
-        "text": "The limit of (f(2 + h) − f(2)) / h as h approaches 0",
+        "text": "2",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "3",
+        "rationale": "Count each break, sharp point and vertical tangent once."
+      },
+      {
         "id": "C",
-        "text": "(f(2 + 1) − f(2)) / 1",
-        "rationale": "That is an average rate over an interval of length 1."
+        "text": "4",
+        "rationale": "A smooth turning point has a level tangent; f is differentiable there."
       },
       {
         "id": "D",
-        "text": "The limit of (f(2 + h) − f(2)) as h approaches 0",
-        "rationale": "Without dividing by h this limit is 0."
+        "text": "5",
+        "rationale": "Count each break, sharp point and vertical tangent once."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The derivative is the limit of the difference quotient as the interval shrinks to 0.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "f fails to be differentiable at x = −4, x = −2: 2 values. Breaks, sharp points and vertical tangents count; smooth turning points do not.",
+    "estimated_time_seconds": 90,
     "tags": [
+      "graph",
       "derivative",
-      "definition",
-      "family:dv_definition"
+      "differentiability",
+      "family:gd_differentiable"
     ],
-    "answer_verification": "The limit of (f(2 + h) − f(2)) / h as h approaches 0"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -6,
+        "x_max": 6,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -6.0,
+                3.0
+              ],
+              [
+                -5.75,
+                2.238
+              ],
+              [
+                -5.5,
+                1.55
+              ],
+              [
+                -5.25,
+                0.938
+              ],
+              [
+                -5.0,
+                0.4
+              ],
+              [
+                -4.75,
+                -0.063
+              ],
+              [
+                -4.5,
+                -0.45
+              ],
+              [
+                -4.25,
+                -0.763
+              ],
+              [
+                -4.0,
+                -1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -4,
+                -3
+              ],
+              [
+                -2,
+                -1
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -2.0,
+                -1.0
+              ],
+              [
+                -1.625,
+                -0.584
+              ],
+              [
+                -1.25,
+                -0.109
+              ],
+              [
+                -0.875,
+                0.389
+              ],
+              [
+                -0.5,
+                0.875
+              ],
+              [
+                -0.125,
+                1.314
+              ],
+              [
+                0.25,
+                1.672
+              ],
+              [
+                0.625,
+                1.912
+              ],
+              [
+                1.0,
+                2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                1.0,
+                2.0
+              ],
+              [
+                1.375,
+                1.871
+              ],
+              [
+                1.75,
+                1.531
+              ],
+              [
+                2.125,
+                1.051
+              ],
+              [
+                2.5,
+                0.5
+              ],
+              [
+                2.875,
+                -0.051
+              ],
+              [
+                3.25,
+                -0.531
+              ],
+              [
+                3.625,
+                -0.871
+              ],
+              [
+                4.0,
+                -1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                4.0,
+                -1.0
+              ],
+              [
+                4.25,
+                -0.938
+              ],
+              [
+                4.5,
+                -0.75
+              ],
+              [
+                4.75,
+                -0.438
+              ],
+              [
+                5.0,
+                0.0
+              ],
+              [
+                5.25,
+                0.562
+              ],
+              [
+                5.5,
+                1.25
+              ],
+              [
+                5.75,
+                2.062
+              ],
+              [
+                6.0,
+                3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": -4,
+            "y": -1,
+            "color": "accent"
+          },
+          {
+            "x": -4,
+            "y": -3,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": -2,
+            "y": -1,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": -2,
+            "y": 1,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights 3 and 3; x = -4: break from height -1 to -3 (dot at -1); x = -2: open circle at height -1, dot at 1; x = 1: level turn at height 2; x = 4: level turn at height -1. Its pieces run (-6, 3) to (-4, -1); (-4, -3) to (-2, -1); (-2, -1) to (1, 2); (1, 2) to (4, -1); (4, -1) to (6, 3). At x = -4 the graph breaks: the part on the left ends at (-4, -1) with a filled dot and the part on the right starts at (-4, -3) with an open circle. At x = -2 the curve passes through an open circle at (-2, -1), and a separate filled dot is at (-2, 1). At (1, 2) the unbroken graph has a smooth turning point with a level tangent. At (4, -1) the unbroken graph has a smooth turning point with a level tangent. Between these x-values the graph is a smooth curve. Horizontal axis: x, -6 to 6. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "2"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0018",
@@ -778,39 +1521,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "tangent_lines",
-    "prompt": "Which is an equation of the line tangent to the graph of f(x) = −2x³ − 2x + 5 at x = −3?",
+    "subskill": "definition",
+    "prompt": "For f(x) = 3x² + 3x − 5, which expression gives the instantaneous rate of change of f at x = 4?",
     "choices": [
       {
         "id": "A",
-        "text": "y = 56x − 103",
-        "rationale": "Check the sign of the slope."
+        "text": "The limit of (f(4 + h) − f(4)) as h approaches 0",
+        "rationale": "Without dividing by h this limit is 0."
       },
       {
         "id": "B",
-        "text": "y = −56x − 103",
-        "rationale": "Correct."
+        "text": "(f(4 + 1) − f(4)) / 1",
+        "rationale": "That is an average rate over an interval of length 1."
       },
       {
         "id": "C",
-        "text": "y = 65x − 56",
-        "rationale": "The slope is f′(a), not f(a)."
+        "text": "f(4) / 4",
+        "rationale": "That is the slope of a line through the origin, not a derivative."
       },
       {
         "id": "D",
-        "text": "y = −56x + 65",
-        "rationale": "y₀ is the point's height, not the y-intercept of the tangent."
+        "text": "The limit of (f(4 + h) − f(4)) / h as h approaches 0",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f(−3) = 65 and f′(−3) = −56, so y − (65) = −56(x − (−3)), which simplifies to y = −56x − 103.",
+    "correct_choice": "D",
+    "explanation": "The derivative is the limit of the difference quotient as the interval shrinks to 0.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "tangent",
-      "family:dv_tangent_line"
+      "definition",
+      "family:dv_definition"
     ],
-    "answer_verification": "y = −56x − 103"
+    "answer_verification": "The limit of (f(4 + h) − f(4)) / h as h approaches 0"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0019",
@@ -823,39 +1566,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "tangent_lines",
-    "prompt": "Which is an equation of the line tangent to the graph of f(x) = 2x³ − 4x + 1 at x = −1?",
+    "subskill": "differentiability",
+    "prompt": "Let f(x) = x² − 6 for x ≤ −2 and f(x) = ax + b for x > −2. If f is differentiable at x = −2, what is the value of b?",
     "choices": [
       {
         "id": "A",
-        "text": "y = 2x + 5",
+        "text": "-10",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "y = −2x + 5",
-        "rationale": "Check the sign of the slope."
+        "text": "-2",
+        "rationale": "That is the value of f at the point; solve ac + b for b."
       },
       {
         "id": "C",
-        "text": "y = 2x + 3",
-        "rationale": "y₀ is the point's height, not the y-intercept of the tangent."
+        "text": "-14",
+        "rationale": "b = f(c) − ac, with f(c) = c² + p."
       },
       {
         "id": "D",
-        "text": "y = 3x + 2",
-        "rationale": "The slope is f′(a), not f(a)."
+        "text": "-6",
+        "rationale": "Use a = −4 and match the values at the point."
       }
     ],
     "correct_choice": "A",
-    "explanation": "f(−1) = 3 and f′(−1) = 2, so y − (3) = 2(x − (−1)), which simplifies to y = 2x + 5.",
+    "explanation": "Matching slopes gives a = −4. Matching values: −4(−2) + b = −2, so b = −10.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "tangent",
-      "family:dv_tangent_line"
+      "differentiability",
+      "piecewise",
+      "family:dv_differentiable"
     ],
-    "answer_verification": "y = 2x + 5"
+    "answer_verification": "val=-10"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-hard-b0020",
@@ -868,38 +1612,251 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "tangent_lines",
-    "prompt": "Which is an equation of the line tangent to the graph of f(x) = x³ + 3x − 4 at x = −1?",
+    "subskill": "differentiability",
+    "prompt": "The graph of the function f is shown for −6 ≤ x ≤ 6. At how many values of x in the interval −6 < x < 6 is f not differentiable?",
     "choices": [
       {
         "id": "A",
-        "text": "y = −8x + 6",
-        "rationale": "The slope is f′(a), not f(a)."
+        "text": "2",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "y = 6x − 8",
-        "rationale": "y₀ is the point's height, not the y-intercept of the tangent."
+        "text": "1",
+        "rationale": "Count the sharp points and vertical tangents as well as the breaks."
       },
       {
         "id": "C",
-        "text": "y = −6x − 2",
-        "rationale": "Check the sign of the slope."
+        "text": "0",
+        "rationale": "Count each break, sharp point and vertical tangent once."
       },
       {
         "id": "D",
-        "text": "y = 6x − 2",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "A smooth turning point has a level tangent; f is differentiable there."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "f(−1) = −8 and f′(−1) = 6, so y − (−8) = 6(x − (−1)), which simplifies to y = 6x − 2.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "f fails to be differentiable at x = 2, x = 4: 2 values. Breaks, sharp points and vertical tangents count; smooth turning points do not.",
+    "estimated_time_seconds": 90,
     "tags": [
+      "graph",
       "derivative",
-      "tangent",
-      "family:dv_tangent_line"
+      "differentiability",
+      "family:gd_differentiable"
     ],
-    "answer_verification": "y = 6x − 2"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -6,
+        "x_max": 6,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -6.0,
+                3.0
+              ],
+              [
+                -5.75,
+                1.594
+              ],
+              [
+                -5.5,
+                0.375
+              ],
+              [
+                -5.25,
+                -0.656
+              ],
+              [
+                -5.0,
+                -1.5
+              ],
+              [
+                -4.75,
+                -2.156
+              ],
+              [
+                -4.5,
+                -2.625
+              ],
+              [
+                -4.25,
+                -2.906
+              ],
+              [
+                -4.0,
+                -3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -4.0,
+                -3.0
+              ],
+              [
+                -3.625,
+                -2.957
+              ],
+              [
+                -3.25,
+                -2.844
+              ],
+              [
+                -2.875,
+                -2.684
+              ],
+              [
+                -2.5,
+                -2.5
+              ],
+              [
+                -2.125,
+                -2.316
+              ],
+              [
+                -1.75,
+                -2.156
+              ],
+              [
+                -1.375,
+                -2.043
+              ],
+              [
+                -1.0,
+                -2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -1.0,
+                -2.0
+              ],
+              [
+                -0.625,
+                -2.016
+              ],
+              [
+                -0.25,
+                -2.062
+              ],
+              [
+                0.125,
+                -2.141
+              ],
+              [
+                0.5,
+                -2.25
+              ],
+              [
+                0.875,
+                -2.391
+              ],
+              [
+                1.25,
+                -2.562
+              ],
+              [
+                1.625,
+                -2.766
+              ],
+              [
+                2.0,
+                -3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                2,
+                2
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                4,
+                0
+              ],
+              [
+                6,
+                3
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": 2,
+            "y": -3,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights 3 and 3; x = -4: level turn at height -3; x = -1: level turn at height -2; x = 2: break from height -3 to 2 (dot at 2); x = 4: sharp corner at height 0. Its pieces run (-6, 3) to (-4, -3); (-4, -3) to (-1, -2); (-1, -2) to (2, -3); (2, 2) to (4, 0); (4, 0) to (6, 3). At (-4, -3) the unbroken graph has a smooth turning point with a level tangent. At (-1, -2) the unbroken graph has a smooth turning point with a level tangent. At x = 2 the graph breaks: the part on the left ends at (2, -3) with an open circle and the part on the right starts at (2, 2) with a filled dot. At (4, 0) the unbroken graph has a sharp corner. Between these x-values the graph is a smooth curve. Horizontal axis: x, -6 to 6. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "2"
   }
 ]

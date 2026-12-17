@@ -8,7 +8,7 @@ from __future__ import annotations
 from fractions import Fraction
 
 from .ap_core import Degenerate, by_rank, dec, retrying, table_of, text
-from .econ_graphs import ag_adas, ag_forex, ag_loanable, ag_money, mg_ppc
+from .econ_graphs import ag_adas, ag_forex, ag_loanable, ag_money, ag_phillips, ag_reserves, mg_ppc, spread
 from .teaching_ap import card
 from .concept_gen import topic
 
@@ -24,7 +24,10 @@ OVERLAPS = {
     "mac_indicators": ("nominal GDP ~ real GDP, gross domestic product, GDP deflator; real GDP ~ gross domestic product, "
                        "GDP deflator; consumer price index ~ inflation, GDP deflator; inflation ~ GDP deflator; "
                        "labor force ~ unemployment rate; cyclical unemployment ~ business cycle; "
-                       "frictional unemployment ~ structural unemployment"),
+                       "frictional unemployment ~ structural unemployment; "
+                       "labor force participation rate ~ labor force, unemployment rate; "
+                       "discouraged worker ~ labor force, unemployment rate, cyclical unemployment; "
+                       "disinflation ~ inflation, consumer price index"),
     "mac_gdp": ("value added ~ intermediate good; expenditure approach ~ consumption, investment spending, "
                 "government purchases; income approach ~ circular flow; transfer payment ~ government purchases; "
                 "consumption ~ final good; final good ~ intermediate good"),
@@ -36,7 +39,9 @@ OVERLAPS = {
                  "recessionary gap ~ long-run self-adjustment, full-employment output; "
                  "inflationary gap ~ long-run self-adjustment, full-employment output; "
                  "long-run aggregate supply ~ full-employment output, long-run self-adjustment; "
-                 "sticky wages ~ short-run aggregate supply, long-run self-adjustment; wealth effect ~ aggregate demand"),
+                 "sticky wages ~ short-run aggregate supply, long-run self-adjustment; wealth effect ~ aggregate demand; "
+                 "interest rate effect ~ aggregate demand, wealth effect, exchange rate effect; "
+                 "exchange rate effect ~ aggregate demand, wealth effect"),
     "mac_fiscal": ("fiscal policy ~ expansionary fiscal policy, contractionary fiscal policy, automatic stabilizers; "
                    "marginal propensity to consume ~ marginal propensity to save, spending multiplier, tax multiplier; "
                    "spending multiplier ~ tax multiplier, expansionary fiscal policy; "
@@ -50,11 +55,16 @@ OVERLAPS = {
     "mac_monetary": ("open market operations ~ expansionary monetary policy, contractionary monetary policy; "
                      "discount rate ~ federal funds rate, expansionary monetary policy; "
                      "reserve requirement ~ expansionary monetary policy; "
-                     "interest on reserves ~ contractionary monetary policy, federal funds rate; "
+                     "interest on reserves ~ contractionary monetary policy, expansionary monetary policy, federal funds rate; "
+                     "federal funds rate ~ expansionary monetary policy, contractionary monetary policy; "
                      "quantity theory of money ~ velocity of money; "
                      "central bank ~ open market operations, discount rate, federal funds rate, interest on reserves, "
                      "reserve requirement, expansionary monetary policy, contractionary monetary policy; "
-                     "money demand ~ expansionary monetary policy"),
+                     "money demand ~ expansionary monetary policy; "
+                     "policy rate ~ federal funds rate, central bank, expansionary monetary policy, contractionary monetary policy, "
+                     "interest on reserves; ample reserves ~ interest on reserves, limited reserves, central bank; "
+                     "limited reserves ~ open market operations, central bank, expansionary monetary policy, "
+                     "contractionary monetary policy"),
     "mac_longrun": ("short-run Phillips curve ~ long-run Phillips curve, expected inflation; "
                     "long-run Phillips curve ~ natural rate of unemployment, expected inflation; "
                     "economic growth ~ productivity, technological progress, physical capital, human capital, "
@@ -138,13 +148,21 @@ def ec_advantage(rng, d, tags=("basics",)):
     one2 = _ONE[g2]
     if d == "easy":
         who, cost, other, out1, out2 = rng.choice([(a, ca, cb, a1, a2), (b, cb, ca, b1, b2)])
-        return nq(rng, setup + f"What is {who}'s opportunity cost of producing one {one2}?", _qty(cost, g1),
-                  [(_qty(1 / cost, g1), f"That is the cost of one unit of {g1}, measured in {g2}."),
-                   (_qty(other, g1), "That is the other producer's opportunity cost."),
-                   (f"{out1} {g1}", f"That is everything {who} could make instead in the whole {unit}; divide by the {out2} {g2}."),
-                   (f"{out1 - out2} {g1}" if out1 != out2 else f"{out1 + out2} {g1}", "Divide the output given up by the output gained.")],
-                  sub="opportunity_cost", tags=tags,
-                  why=f"Making {out2} {g2} means giving up {out1} {g1}, so one {one2} costs {out1} ÷ {out2} = {_qty(cost, g1)}.")
+        diff = Fraction(out1 - out2 if out1 > out2 else out1 + out2)
+        divide = f"Divide the {out1} {g1} given up by the {out2} {g2} gained."
+        picks = spread(rng, cost, _qty(cost, g1), [
+            (1 / cost, _qty(1 / cost, g1), f"That is the cost of one unit of {g1}, measured in {g2}."),
+            (other, _qty(other, g1), "That is the other producer's opportunity cost."),
+            (Fraction(out1), _qty(Fraction(out1), g1), f"That is everything {who} could make instead in the whole {unit}; divide by the {out2} {g2}."),
+            (diff, _qty(diff, g1), divide),
+            (1 / other, _qty(1 / other, g1), f"That is the other producer's cost of one unit of {g1}, measured in {g2}."),
+            (cost / 2, _qty(cost / 2, g1), "That is half the cost. " + divide),
+            (cost * 2, _qty(cost * 2, g1), "That is twice the cost. " + divide),
+            (cost / 4, _qty(cost / 4, g1), divide),
+            (Fraction(out2), _qty(Fraction(out2), g1), f"That is the number of {g2} made, not the {g1} given up for each one.")])
+        return text(rng, setup + f"What is {who}'s opportunity cost of producing one {one2}?", _qty(cost, g1), picks,
+                    sub="opportunity_cost", tags=list(tags),
+                    why=f"Making {out2} {g2} means giving up {out1} {g1}, so one {one2} costs {out1} ÷ {out2} = {_qty(cost, g1)}.")
     low, high = (a, b) if ca < cb else (b, a)            # low: comparative advantage in good 2
     if d == "medium":
         return nq(rng, setup + "Which statement about comparative advantage is correct?",
@@ -157,13 +175,13 @@ def ec_advantage(rng, d, tags=("basics",)):
                       f"comparative advantage in {g2}; {high} then has it in {g1}.")
     lo, hi = min(ca, cb), max(ca, cb)
     mid = (lo + hi) / 2
-    return nq(rng, setup + f"If they specialize and trade, which terms of trade would benefit both?",
-              f"1 {one2} for {_qty(mid, g1)}",
-              [(f"1 {one2} for {_qty(hi + (hi - lo) / 2, g1)}", f"That price is above both opportunity costs, so the buyer of {g2} would do better alone."),
-               (f"1 {one2} for {_qty(lo / 2, g1)}", f"That price is below both opportunity costs, so the seller of {g2} would do better alone."),
-               (f"1 {one2} for {_qty(hi + hi - lo, g1)}", f"That price is above both opportunity costs, so the buyer of {g2} would do better alone."),
-               (f"1 {one2} for {_qty(lo / 4, g1)}", f"That price is below both opportunity costs, so the seller of {g2} would do better alone.")],
-              sub="terms_of_trade", tags=tags,
+    offer = lambda x: f"1 {one2} for {_qty(x, g1)}"
+    over = f"That price is above both opportunity costs, so the buyer of {g2} would do better alone."
+    under = f"That price is below both opportunity costs, so the seller of {g2} would do better alone."
+    picks = spread(rng, mid, offer(mid), [(x, offer(x), over if x > hi else under) for x in
+                                          (hi + (hi - lo) / 2, lo / 2, 2 * hi - lo, lo / 4, 2 * hi, lo * 3 / 4)])
+    return text(rng, setup + "If they specialize and trade, which terms of trade would benefit both?", offer(mid), picks,
+              sub="terms_of_trade", tags=list(tags),
               why=f"One {one2} costs {low} {_qty(lo, g1)} and costs {high} {_qty(hi, g1)}. Both gain only at a price between "
                   f"{_frac(lo)} and {_qty(hi, g1)} per {one2}.")
 
@@ -222,7 +240,7 @@ def ma_gdp(rng, d):
                    (f"{n(nom - real)}", "The deflator is a ratio times 100, not a difference in dollars."),
                    (f"{n(defl / 100, 2)}", "Multiply the ratio by 100.")],
                   sub="real_gdp", tags=["deflator"], why=f"Deflator = nominal ÷ real × 100 = {n(nom)} ÷ {n(real)} × 100 = {defl}.")
-    real1, g, defl2 = rng.choice([200, 400, 500, 800]), rng.choice([2, 4, 5, 10]), rng.choice([105, 110, 120, 125])
+    real1, g, defl2 = rng.choice([200, 400, 500, 800]), rng.choice([2, 3, 4, 5, 6, 8, 10]), rng.choice([105, 110, 120, 125])
     real2 = real1 * (100 + g) / 100
     nom2 = real2 * defl2 / 100
     nomg = (nom2 - real1) / real1 * 100
@@ -279,7 +297,8 @@ def ma_labor(rng, d):
 def ma_prices(rng, d):
     """CPI, the inflation rate and real wages."""
     if d == "easy":
-        base, now = rng.choice([(200, 230), (400, 440), (500, 600), (250, 300), (800, 920), (300, 345), (160, 200)])
+        base, now = rng.choice([(b, b * (100 + p) // 100) for b in (160, 200, 250, 300, 400, 500, 800)
+                                for p in (5, 10, 15, 20, 25, 30) if b * p % 100 == 0])
         cpi = now / base * 100
         return nq(rng, f"A market basket cost ${base} in the base year and costs ${now} this year. What is this year's "
                        f"consumer price index?", f"{n(cpi, 1)}",
@@ -289,7 +308,8 @@ def ma_prices(rng, d):
                    (f"{n(now / base, 2)}", "Multiply the ratio by 100.")],
                   sub="price_indices", tags=["cpi"], why=f"CPI = {now} ÷ {base} × 100 = {n(cpi, 1)}.")
     if d == "medium":
-        c1, c2 = rng.choice([(120, 126), (200, 210), (150, 165), (250, 260), (110, 121), (180, 189), (125, 130), (160, 176)])
+        c1, c2 = rng.choice([(c, c * (100 + p) // 100) for c in (110, 120, 125, 150, 160, 180, 200, 250)
+                             for p in (2, 4, 5, 6, 8, 10) if c * p % 100 == 0])
         infl = (c2 - c1) / c1 * 100
         return nq(rng, f"The consumer price index was {c1} last year and is {c2} this year. What was the rate of inflation?",
                   f"{n(infl, 1)}%",
@@ -298,7 +318,8 @@ def ma_prices(rng, d):
                    (f"{c2 - 100}%", "That is the rise since the base year, not since last year."),
                    (f"{n(c2 / c1 * 100, 1)}%", "That is this year's index as a percent of last year's; subtract 100.")],
                   sub="price_indices", tags=["inflation_rate"], why=f"({c2} − {c1}) ÷ {c1} = {n(infl / 100, 3)}, or {n(infl, 1)}%.")
-    wage, cpi = rng.choice([(50000, 125), (60000, 120), (44000, 110), (75000, 150), (36000, 120), (52000, 130)])
+    wage, cpi = rng.choice([(w, c) for w in (33000, 36000, 39000, 44000, 45000, 48000, 52000, 60000, 66000, 75000, 78000, 90000)
+                            for c in (110, 120, 125, 130, 150) if w * 100 % c == 0])
     real = wage * 100 / cpi
     return nq(rng, f"A worker earns ${wage:,} this year, when the consumer price index is {cpi} (base year = 100). What is "
                    f"the worker's income measured in base-year dollars?", f"${n(real)}",
@@ -360,9 +381,11 @@ def ma_multiplier(rng, d):
                   why=f"Tax multiplier = {dec(mpc)} ÷ (1 − {dec(mpc)}) = {n(taxm, 1)}. {amt} × {n(taxm, 1)} = ${n(amt * taxm)} billion.")
     gap = rng.choice([100, 200, 300, 400, 600])
     kind = rng.choice(["spend", "tax", "balanced"])
+    if kind != "balanced" and abs(round(gap / (mult if kind == "spend" else taxm), 1) - gap / (mult if kind == "spend" else taxm)) > 1e-6:
+        raise Degenerate("the answer has no exact value to one decimal place")
     if kind == "spend":
         return nq(rng, f"An economy is ${gap} billion below full-employment output, and the marginal propensity to consume "
-                       f"is {dec(mpc)}. What increase in government purchases would close the gap?", f"${n(gap / mult, 1)} billion",
+                       f"is {dec(mpc)}. What is the smallest increase in government purchases that could close the gap?", f"${n(gap / mult, 1)} billion",
                   [(f"${n(gap / taxm, 1)} billion", "That is the tax cut needed; purchases have a larger multiplier."),
                    (f"${gap} billion", "The multiplier means less than the full gap needs to be spent."),
                    (f"${n(gap * mpc, 1)} billion", "Divide the gap by the multiplier."),
@@ -371,7 +394,7 @@ def ma_multiplier(rng, d):
                   why=f"Multiplier = {n(mult, 1)}. Needed spending = {gap} ÷ {n(mult, 1)} = ${n(gap / mult, 1)} billion.")
     if kind == "tax":
         return nq(rng, f"An economy is ${gap} billion below full-employment output, and the marginal propensity to consume "
-                       f"is {dec(mpc)}. What tax cut would close the gap?", f"${n(gap / taxm, 1)} billion",
+                       f"is {dec(mpc)}. What is the smallest tax cut that could close the gap?", f"${n(gap / taxm, 1)} billion",
                   [(f"${n(gap / mult, 1)} billion", "That is the increase in purchases needed; a tax cut must be larger, since part of it is saved."),
                    (f"${gap} billion", "The multiplier means less than the full gap is needed."),
                    (f"${n(gap * mpc, 1)} billion", "Divide the gap by the tax multiplier."),
@@ -393,11 +416,11 @@ def ma_multiplier(rng, d):
 @retrying
 def ma_banking(rng, d):
     """Reserves, loans and the money multiplier."""
-    rr = rng.choice([0.05, 0.1, 0.2, 0.25])
+    rr = rng.choice([0.02, 0.04, 0.05, 0.08, 0.1, 0.2, 0.25])
     mult = 1 / rr
     pct = dec(rr * 100, 0)
     if d == "easy":
-        return nq(rng, f"If the reserve requirement is {pct}%, what is the money multiplier?", f"{n(mult)}",
+        return nq(rng, f"The reserve requirement is {pct}%, and banks hold no excess reserves. What is the money multiplier?", f"{n(mult)}",
                   [(f"{n(1 / (1 - rr), 2)}", "Divide 1 by the reserve requirement, not by 1 minus it."),
                    (f"{dec(rr)}", "That is the reserve requirement as a decimal; take its reciprocal."),
                    (f"{n(mult - 1)}", "The multiplier is 1 ÷ the reserve requirement."),
@@ -440,13 +463,20 @@ def ma_fisher(rng, d):
     real, infl = rng.choice([1, 2, 3, 4]), rng.choice([1, 2, 3, 5, 6])
     nom = real + infl
     if d == "easy":
-        return nq(rng, f"A bank pays {nom}% interest on savings in a year when prices rise {infl}%. What is the real interest rate?",
-                  f"{real}%",
-                  [(f"{nom + infl}%", "Subtract inflation from the nominal rate; do not add it."),
-                   (f"{nom}%", "That is the nominal rate; adjust it for inflation."),
-                   (f"{infl}%" if infl != real else f"{nom * 2}%", "That is the inflation rate."),
-                   (f"{dec(nom / infl, 1)}%", "Subtract the inflation rate; do not divide by it.")],
-                  sub="interest_rates", tags=["fisher"], why=f"Real rate = nominal − inflation = {nom} − {infl} = {real}%.")
+        real = rng.choice([2, 3, 4, 5, 6, 8])
+        nom = real + infl
+        pc = lambda x: f"{dec(x, 1)}%"
+        picks = spread(rng, real, pc(real), [
+            (nom + infl, pc(nom + infl), "Subtract inflation from the nominal rate; do not add it."),
+            (infl, pc(infl), "That is the inflation rate."),
+            (nom, pc(nom), "That is the nominal rate; adjust it for inflation."),
+            (nom / infl, pc(nom / infl), "Subtract the inflation rate; do not divide by it."),
+            (abs(real - infl), pc(abs(real - infl)), "Subtract the inflation rate once, not twice."),
+            (real / 2, pc(real / 2), "That is half the answer: subtract the inflation rate from the nominal rate."),
+            (nom * 2, pc(nom * 2), "Subtract inflation from the nominal rate.")])
+        return text(rng, f"A bank pays {nom}% interest on savings in a year when prices rise {infl}%. What is the real interest rate?",
+                    pc(real), picks, sub="interest_rates", tags=["fisher"],
+                    why=f"Real rate = nominal − inflation = {nom} − {infl} = {real}%.")
     if d == "medium":
         return nq(rng, f"A lender wants a real return of {real}% and expects prices to rise {infl}% over the year. What "
                        f"nominal interest rate should the lender charge?", f"{nom}%",
@@ -490,7 +520,7 @@ def ma_velocity(rng, d):
                    (f"${m} trillion", "Each dollar is spent more than once in the year."),
                    (f"${gdp * v} trillion", "Multiply by velocity once.")],
                   sub="quantity_theory", tags=["velocity"], why=f"PQ = MV = {m} × {v} = ${gdp} trillion.")
-    mg, qg = rng.choice([(10, 3), (8, 2), (12, 4), (6, 2), (15, 5), (9, 3), (7, 2)])
+    mg, qg = rng.choice([(m_, q_) for m_ in range(5, 16) for q_ in (2, 3, 4, 5) if m_ - q_ >= 2 and m_ - q_ != q_])
     return nq(rng, f"The money supply grows {mg}% in a year, real output grows {qg}%, and velocity does not change. According "
                    f"to the quantity theory of money, about how fast does the price level rise?", f"{mg - qg}%",
               [(f"{mg + qg}%", "Growth in output absorbs part of the new money; subtract it."),
@@ -530,6 +560,8 @@ def ma_exchange(rng, d):
     new = rate * (100 + pct) / 100 if up else rate * (100 - pct) / 100
     if abs(new - 1) < 0.005 or abs(new - rate) < 0.005:     # at $1.00 multiplying and dividing give the same price
         return ma_exchange(rng, d)
+    if abs(round(new, 3) - new) > 1e-9:                     # the prompt shows three decimal places: use no rate that needs more
+        raise Degenerate("the new rate cannot be shown exactly")
     shown = f"{new:.3f}"[:-1] if f"{new:.3f}".endswith("0") else f"{new:.3f}"
     return nq(rng, f"The price of one {cur} moves from ${rate:.2f} to ${shown}. Which statement is correct?",
               (f"The U.S. dollar has depreciated, and a good priced at {price:,} {cur}s now costs Americans ${price * new:,.2f}" if up else
@@ -587,6 +619,9 @@ unemployment rate | the percentage of the labor force that is without a job and 
 frictional unemployment | joblessness of workers who are between jobs or have just entered the labor force | A new graduate spends two months searching for a first job. | An engineer quits and takes six weeks to find a better position in another city. | labor
 structural unemployment | joblessness caused by a mismatch between workers' skills or locations and the jobs available | Coal miners remain jobless after the mines close because the new jobs in town require programming skills. | Automated checkout machines permanently replace cashiers. | labor
 cyclical unemployment | joblessness caused by a downturn in overall economic activity | Factories lay off workers during a recession as orders fall. | Construction workers lose their jobs when spending across the whole economy slumps. | labor
+labor force participation rate | the percentage of the adult population that is either employed or actively looking for work | Of 1,000 adults in a town, 650 are working or searching for jobs, giving 65%. | A measure falls as more people retire, even though job seekers are finding work as easily as before. | labor
+discouraged worker | a person who wants a job but has stopped looking because none seems to be available | After a year of rejections a laid-off welder quits searching and is no longer counted as unemployed. | Official joblessness understates the hardship of a slump because it leaves out people who have given up the search. | labor
+disinflation | a fall in the rate of inflation while prices continue to rise | Prices rose 9% last year and 4% this year. | A central bank's tight policy slows the yearly rise in prices from 6% to 2%. | prices
 """, extra=[ma_gdp, ma_labor, ma_prices]),
     _t("mac_adas", "Aggregate Demand & Aggregate Supply",
        "The aggregate demand and supply model explains short-run swings in output and prices. Ask two questions of any "
@@ -603,6 +638,8 @@ stagflation | a combination of rising prices and falling output | In the 1970s t
 sticky wages | pay that is slow to adjust to changes in economic conditions | Union contracts fix pay for three years, so it does not fall when demand drops. | In a slump firms lay workers off instead of cutting everyone's pay. | adjust
 wealth effect | the change in consumer spending that results when a change in the price level alters the purchasing power of savings | When the price level falls, people's savings buy more, and they spend more. | A higher price level erodes the real value of cash holdings, so households cut back. | adjust
 long-run self-adjustment | the return of an economy to full-employment output as wages and input prices change | During a long slump wages eventually fall, costs drop, and short-run supply shifts right until output recovers. | With no policy action, an overheated economy cools as rising wages shift short-run supply left. | adjust
+interest rate effect | the change in investment and consumer borrowing that results when a change in the price level alters interest rates | A lower price level leaves people holding more money than they need, interest rates fall, and firms borrow to build. | A higher price level raises the demand for money and the cost of loans, so households buy fewer cars on credit. | adjust
+exchange rate effect | the change in net exports that results when a change in the price level alters the value of the currency | A lower price level brings lower interest rates and a weaker currency, so foreigners buy more of the country's goods. | As a country's price level rises, its exports lose buyers abroad and its own people turn to imports. | adjust
 """, extra=[ag_adas]),
     _t("mac_fiscal", "Fiscal Policy & Multipliers",
        "Governments can change total spending by spending more or taxing less. Each dollar has a larger final effect "
@@ -626,7 +663,7 @@ crowding out | the reduction in private investment caused by government borrowin
 medium of exchange | the function of money as something accepted in payment for goods and services | A shopper hands over cash for groceries instead of bartering eggs for bread. | A plumber accepts dollars because she knows the grocer will accept them too. | functions
 store of value | the function of money as a way to hold purchasing power over time | A worker keeps part of this month's pay to spend next year. | Rapidly rising prices make people reluctant to hold cash, because it loses worth. | functions
 unit of account | the function of money as a common measure for stating prices and comparing values | A menu lists every dish's price in dollars, so diners can compare them. | A firm records its costs, revenues and debts in a single currency. | functions
-M1 | a measure of the money supply made up of currency in circulation and checkable deposits | Economists add coins, paper money and checking account balances. | The narrowest common measure of money counts only the most liquid forms. | measures
+M1 | a measure of the money supply made up of currency in circulation, checkable deposits and other highly liquid deposits | Economists add coins, paper money and the balances people can spend straight from their accounts. | The narrowest common measure of money counts only the most liquid forms. | measures
 demand deposit | a bank account from which funds can be withdrawn at any time without notice | A customer pays rent by debit card from her checking account. | Funds in an account can be spent immediately by writing a check. | measures
 fractional reserve banking | a system in which banks keep only part of their deposits on hand and lend out the rest | A bank holding $1 million in deposits keeps $100,000 and lends $900,000. | Not every depositor could withdraw at once, because most of the money has been lent. | banking
 required reserves | the minimum amount of deposits that a bank must hold and may not lend | With a 10% rule, a bank with $500 million in deposits must keep $50 million. | An examiner checks that a bank is holding at least the legal share of its customers' deposits. | banking
@@ -653,21 +690,25 @@ public saving | the amount by which government tax revenue exceeds government sp
 national saving | the total saving of households and government in an economy | Economists add what families set aside to the government's budget balance. | Economists subtract a country's consumption and government purchases from its income. | saving
 """, extra=[ag_loanable]),
     _t("mac_monetary", "Monetary Policy",
-       "The central bank influences spending by changing the supply of money and the level of interest rates. Trace each "
-       "action through bank reserves to interest rates, then to investment and total spending.", """
-central bank | the institution that controls a nation's money supply and regulates its banks | The Federal Reserve sets a target for short-term interest rates. | A national institution acts as a lender of last resort to commercial banks. | tools
-open market operations | the buying and selling of government bonds by the central bank to change bank reserves | The Fed buys $50 billion of Treasury securities from banks, adding to their reserves. | To raise interest rates, the Fed sells bonds and drains reserves from the banking system. | tools
+       "A central bank steers short-term interest rates. Where bank reserves are limited it does so by changing the "
+       "money supply. The Federal Reserve, whose banks hold ample reserves, now does it by changing the interest it "
+       "pays on them. Either way, trace the change in rates to investment and total spending.", """
+central bank | the institution that conducts a nation's monetary policy and acts as banker to its banks | The Federal Reserve sets a target for short-term interest rates. | A national institution acts as a lender of last resort to commercial banks. | tools
+open market operations | the buying and selling of government bonds by the central bank to change bank reserves | The Fed buys $50 billion of Treasury securities from banks, adding to their reserves. | Where bank reserves are limited, a central bank sells bonds to drain reserves and push interest rates up. | tools
 discount rate | the interest rate the central bank charges on loans it makes to commercial banks | A bank short of reserves borrows directly from the Fed and pays 5.5%. | The Fed lowers the rate on its own loans to banks to encourage lending. | tools
-reserve requirement | the fraction of deposits that banks are required by the central bank to hold | The Fed changes a rule from 10% to 8%, freeing banks to lend more of each deposit. | A regulator sets the share of checkable deposits that banks must keep. | tools
+reserve requirement | the fraction of deposits that banks are required by the central bank to hold | A central bank changes a rule from 10% to 8%, freeing banks to lend more of each deposit. | In March 2020 the Federal Reserve cut the share of deposits that banks must keep to zero. | tools
 federal funds rate | the interest rate banks charge one another on overnight loans of reserves | One bank lends its spare reserves to another until tomorrow at 5.3%. | The Fed announces a target range for the rate on overnight interbank loans. | tools
 interest on reserves | the rate the central bank pays banks on the balances they hold with it | The Fed raises what it pays banks on their deposits at the Fed, so banks lend less to others. | Banks will not lend overnight for less than they can earn by leaving funds at the Fed. | tools
-expansionary monetary policy | action by the central bank that increases the money supply and lowers interest rates | During a recession the Fed buys bonds and cuts its target rate. | Policymakers make borrowing cheaper to boost investment and consumer spending. | policy
-contractionary monetary policy | action by the central bank that reduces the money supply and raises interest rates | To fight inflation the Fed sells bonds and lifts its target rate. | Policymakers make borrowing more costly to slow spending. | policy
+expansionary monetary policy | action by the central bank that lowers interest rates in order to raise total spending | During a recession the Fed cuts its target range for overnight rates by half a point. | Policymakers make borrowing cheaper to boost investment and consumer spending. | policy
+contractionary monetary policy | action by the central bank that raises interest rates in order to reduce total spending | To fight inflation the Fed lifts its target range for overnight rates three times in a year. | Policymakers make borrowing more costly to slow spending. | policy
 money demand | the amount of wealth people want to hold as cash and checking balances at each interest rate | When interest rates fall, people keep more of their wealth in cash and checking accounts. | A rise in the price level makes households hold more cash for everyday purchases. | markets
 loanable funds market | the market in which savers supply funds and borrowers demand them, setting the real interest rate | Households' saving and firms' borrowing for investment determine the real interest rate. | When the government borrows more, the demand for savings rises and the real interest rate goes up. | markets
 quantity theory of money | the theory that, in the long run, a change in the money supply causes a proportional change in the price level | A country doubles its money supply, and after some years prices have doubled while output is unchanged. | An economist argues that printing more currency only raises prices in the long run. | markets
 velocity of money | the average number of times a unit of currency is spent on final goods and services in a year | A $20 trillion economy with a $5 trillion money supply turns each dollar over four times. | Nominal GDP divided by the money supply gives 4. | markets
-""", extra=[ma_velocity]),
+policy rate | the short-term interest rate that a central bank targets in order to carry out monetary policy | A central bank's committee votes to move its target for overnight lending between banks up by a quarter point. | Reporters wait to hear whether the Fed will hold its target range at 4.25% to 4.5%. | tools
+ample reserves | a banking system in which banks hold so many reserves that small changes in their quantity do not move interest rates | Banks hold trillions of dollars at the Fed, and a $20 billion change in that total leaves overnight rates where they were. | A central bank steers overnight rates by changing what it pays on banks' balances, not by fine-tuning their quantity. | systems
+limited reserves | a banking system in which reserves are scarce enough that small changes in their quantity move interest rates | Before 2008 the Fed nudged overnight rates up by selling a few billion dollars of bonds. | With banks holding barely more than they need, a small bond purchase by the central bank pushes interbank rates down. | systems
+""", extra=[ma_velocity, ag_reserves]),
     _t("mac_longrun", "Long-Run Consequences & Growth",
        "In the short run policy can trade a little more inflation for a little less unemployment. In the long run it "
        "cannot, and living standards depend on productivity.", """
@@ -683,7 +724,7 @@ human capital | the knowledge and skills that make workers more productive | A c
 physical capital | the machinery, buildings and equipment used to produce goods and services | A firm installs robots and builds a new warehouse. | A country invests in ports, power plants and factories. | growth
 technological progress | the discovery of new and better ways of producing goods and services | An assembly-line method lets the same workers and machines produce twice as many cars. | A new seed variety raises harvests with no extra land or labor. | growth
 supply-side policy | government action meant to increase long-run aggregate supply by improving incentives to work, save and invest | A government cuts taxes on business investment to encourage firms to add equipment. | Lawmakers reduce regulations and marginal tax rates in the hope of raising the economy's capacity. | growth
-"""),
+""", extra=[ag_phillips]),
     _t("mac_trade", "International Trade & Finance",
        "Countries are linked by trade in goods and by flows of money. An exchange rate is a price, set by supply and "
        "demand like any other, and it changes what exports and imports cost.", """
@@ -704,20 +745,31 @@ quota | a limit on the quantity of a good that may be imported | A country allow
 
 # A topic that is all graphs, as much of the exam is: read the figure, then answer.
 FAMILIES = {**table_of(*TOPICS),
-            "mac_graphs": {d: [ag_adas, ag_money, ag_loanable, ag_forex] for d in ("easy", "medium", "hard")}}
+            "mac_graphs": {d: [ag_adas, ag_money, ag_loanable, ag_forex, ag_reserves, ag_phillips] for d in ("easy", "medium", "hard")}}
 
 TITLES = {"mac_graphs": "Reading Graphs: AD-AS, Money & Exchange"}
 CARDS = {
     "mac_graphs": card(
         TITLES["mac_graphs"],
-        "Macroeconomics uses four graphs again and again: AD-AS, the money market, loanable funds and foreign "
-        "exchange. Each is a crossing of two lines, and each question asks what a crossing shows or how it moves.",
+        "Macroeconomics uses six graphs again and again: AD-AS, the money market, the market for reserves, loanable "
+        "funds, the Phillips curve and foreign exchange. Each question asks what a crossing shows or how it moves.",
         ["AD-AS: where AD meets SRAS is today's output. LRAS marks full employment; the distance between them is the gap.",
-         "Money market: the supply is a vertical line set by the central bank. More money, lower nominal interest rate.",
+         "Money market: the supply is a vertical line. Where reserves are limited, more money means a lower nominal interest rate.",
          "Loanable funds: government borrowing shifts demand right and raises the real interest rate, crowding out private borrowers.",
          "Foreign exchange: more demand for a currency raises its price, and it appreciates."],
         "AD and SRAS cross at real GDP of $400 billion, and LRAS stands at $500 billion. Output is $100 billion below "
-        "full employment: a recessionary gap. Higher government spending would shift AD right and close it."),
+        "full employment: a recessionary gap. Higher government spending would shift AD right and close it.",
+        ("Reserves and the Phillips curve",
+         "Two more graphs carry the newer parts of the course: how a central bank sets its policy rate, and the trade-off "
+         "between inflation and unemployment.",
+         ["Reserve market: the demand for reserves is flat at the discount rate, slopes down, then is flat at the interest "
+          "paid on reserves. The policy rate is where the vertical supply crosses it.",
+          "Ample reserves: supply crosses the flat part, so buying or selling bonds does not move the rate. The central bank "
+          "moves the rate by changing the interest it pays on reserves.",
+          "Short-run Phillips curve: a change in aggregate demand moves the economy along it. Left of the long-run curve is "
+          "an inflationary gap; right of it, a recessionary gap.",
+          "A supply shock or a change in expected inflation shifts the short-run curve. The long-run curve is vertical at "
+          "the natural rate of unemployment."])),
 }
 
 UNITS = [

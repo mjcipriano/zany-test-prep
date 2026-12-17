@@ -836,8 +836,10 @@ def pf_points(rng, d):
 
 # The other topic-level skills that use these families are assembled in
 # precalc_topics; trig_functions stays here because the ACT uses it too.
+from . import precalc_graphs as _pg  # noqa: E402  (graph-reading families; they come last in a list)
+
 FAMILIES = table_of(
-    ("rates_of_change", [rc_average, rc_function_type, rc_concavity, rc_compare, rc_context]),
+    ("rates_of_change", [rc_average, rc_function_type, rc_concavity, rc_compare, rc_context, _pg.pg_avg_rate, _pg.pg_piecewise]),
     ("trig_functions", [tf_unit_circle, tf_sinusoid, tf_model, tf_radians, tf_triangle_laws]),
-    ("polar_functions", [pp_convert, pf_rose, pf_value, pf_points]),
+    ("polar_functions", [pp_convert, pf_rose, pf_value, pf_points, _pg.pg_polar]),
 )

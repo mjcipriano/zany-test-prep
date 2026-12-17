@@ -10,39 +10,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_value_theorem",
-    "prompt": "Let f(x) = |x − 8|. Why does the Mean Value Theorem not apply to f on [7, 9]?",
+    "subskill": "extrema",
+    "prompt": "What is the absolute maximum value of f(x) = 2x³ + 6x² + 3 on the closed interval [−3, 2]?",
     "choices": [
       {
         "id": "A",
-        "text": "f(7) and f(9) are equal.",
-        "rationale": "Equal endpoint values do not prevent the theorem from applying."
+        "text": "11",
+        "rationale": "Compare f at every critical point and both endpoints."
       },
       {
         "id": "B",
-        "text": "f is not continuous on the interval.",
-        "rationale": "Absolute-value functions are continuous."
+        "text": "2",
+        "rationale": "The question asks for the maximum value, not where it occurs."
       },
       {
         "id": "C",
-        "text": "The interval is closed.",
-        "rationale": "The theorem is stated for a closed interval."
+        "text": "43",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "f is not differentiable at x = 8.",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "Compare f at every critical point and both endpoints."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The graph has a corner at x = 8, so f is not differentiable on the open interval.",
+    "correct_choice": "C",
+    "explanation": "Candidates: f(−3) = 3, f(−2) = 11, f(0) = 3, f(2) = 43. The largest is 43.",
     "estimated_time_seconds": 80,
     "tags": [
-      "mvt",
-      "hypotheses",
-      "family:aa_mvt"
+      "extrema",
+      "closed-interval",
+      "family:aa_extrema"
     ],
-    "answer_verification": "f is not differentiable at x = 8."
+    "answer_verification": "val=43"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0002",
@@ -55,39 +55,284 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "extrema",
-    "prompt": "What is the absolute maximum value of f(x) = 2x³ + 15x² + 36x + 1 on the closed interval [−4, 0]?",
+    "subskill": "mean_value_theorem",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. On which of these intervals do the hypotheses of the Mean Value Theorem hold for f?",
     "choices": [
       {
         "id": "A",
-        "text": "-27",
-        "rationale": "Compare f at every critical point and both endpoints."
+        "text": "−4 ≤ x ≤ −2",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "-31",
-        "rationale": "Compare f at every critical point and both endpoints."
+        "text": "−5 ≤ x ≤ −1",
+        "rationale": "f is not differentiable at x = −2, inside the interval."
       },
       {
         "id": "C",
-        "text": "-26",
-        "rationale": "Compare f at every critical point and both endpoints."
+        "text": "−4 ≤ x ≤ −1",
+        "rationale": "f is not differentiable at x = −2, inside the interval."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "−3 ≤ x ≤ 2",
+        "rationale": "f is not continuous at x = 0, inside the interval."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Candidates: f(−4) = −31, f(−3) = −26, f(−2) = −27, f(0) = 1. The largest is 1.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The theorem needs f continuous on the closed interval and differentiable inside it. On −4 ≤ x ≤ −2 the graph has no break, and no sharp point strictly inside (a sharp point at an endpoint does no harm).",
+    "estimated_time_seconds": 90,
     "tags": [
-      "extrema",
-      "closed-interval",
-      "family:aa_extrema"
+      "graph",
+      "mvt",
+      "hypotheses",
+      "family:gt_mvt_graph"
     ],
-    "answer_verification": "val=1"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5.0,
+                4.0
+              ],
+              [
+                -4.107,
+                2.7407
+              ],
+              [
+                -3.4115,
+                1.6296
+              ],
+              [
+                -2.8889,
+                0.6667
+              ],
+              [
+                -2.5144,
+                -0.1481
+              ],
+              [
+                -2.2634,
+                -0.8148
+              ],
+              [
+                -2.1111,
+                -1.3333
+              ],
+              [
+                -2.0329,
+                -1.7037
+              ],
+              [
+                -2.0041,
+                -1.9259
+              ],
+              [
+                -2.0,
+                -2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -2.0,
+                -2.0
+              ],
+              [
+                -1.9973,
+                -1.9383
+              ],
+              [
+                -1.9781,
+                -1.7531
+              ],
+              [
+                -1.9259,
+                -1.4444
+              ],
+              [
+                -1.8244,
+                -1.0123
+              ],
+              [
+                -1.6571,
+                -0.4568
+              ],
+              [
+                -1.4074,
+                0.2222
+              ],
+              [
+                -1.059,
+                1.0247
+              ],
+              [
+                -0.5953,
+                1.9506
+              ],
+              [
+                0.0,
+                3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                0.0,
+                3.0
+              ],
+              [
+                0.375,
+                2.906
+              ],
+              [
+                0.75,
+                2.625
+              ],
+              [
+                1.125,
+                2.156
+              ],
+              [
+                1.5,
+                1.5
+              ],
+              [
+                1.875,
+                0.656
+              ],
+              [
+                2.25,
+                -0.375
+              ],
+              [
+                2.625,
+                -1.594
+              ],
+              [
+                3.0,
+                -3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                3.0,
+                2.0
+              ],
+              [
+                3.25,
+                1.428
+              ],
+              [
+                3.5,
+                0.912
+              ],
+              [
+                3.75,
+                0.453
+              ],
+              [
+                4.0,
+                0.05
+              ],
+              [
+                4.25,
+                -0.297
+              ],
+              [
+                4.5,
+                -0.588
+              ],
+              [
+                4.75,
+                -0.822
+              ],
+              [
+                5.0,
+                -1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 3,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 0,
+            "y": 1,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": -3,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": 2,
+            "open": true,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights 4 and -1; x = -2: cusp at height -2; x = 0: open circle at height 3, dot at 1; x = 3: break from height -3 to 2 (dot at -3). Its pieces run (-5, 4) to (-2, -2); (-2, -2) to (0, 3); (0, 3) to (3, -3); (3, 2) to (5, -1). At (-2, -2) the unbroken graph has a sharp point where the curve is vertical on both sides (a cusp). At x = 0 the curve passes through an open circle at (0, 3), and a separate filled dot is at (0, 1). At x = 3 the graph breaks: the part on the left ends at (3, -3) with a filled dot and the part on the right starts at (3, 2) with an open circle. Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "−4 ≤ x ≤ −2"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0003",
@@ -100,40 +345,247 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "critical_points",
-    "prompt": "The derivative of a function f is f′(x) = (x − 4)²(x − 6)³(x + 3)². At how many values of x does f have a local maximum or minimum?",
+    "subskill": "mean_value_theorem",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. On which of these intervals do the hypotheses of the Mean Value Theorem hold for f?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
-        "rationale": "Count sign changes of f′, not the degree."
+        "text": "−5 ≤ x ≤ −3",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "A factor raised to an even power does not change sign, so f has no extremum there."
+        "text": "−4 ≤ x ≤ −2",
+        "rationale": "f is not differentiable at x = −3, inside the interval."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "Count the factors with odd powers."
+        "text": "−5 ≤ x ≤ −2",
+        "rationale": "f is not differentiable at x = −3, inside the interval."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "−3 ≤ x ≤ 2",
+        "rationale": "f is not continuous at x = −1, inside the interval."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "f′ changes sign only at zeros of odd multiplicity. 1 of the three factors has an odd power, so f has 1 local extremum.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The theorem needs f continuous on the closed interval and differentiable inside it. On −5 ≤ x ≤ −3 the graph has no break, and no sharp point strictly inside (a sharp point at an endpoint does no harm).",
+    "estimated_time_seconds": 90,
     "tags": [
-      "derivative",
-      "extrema",
-      "sign-analysis",
-      "family:aa_critical"
+      "graph",
+      "mvt",
+      "hypotheses",
+      "family:gt_mvt_graph"
     ],
-    "answer_verification": "val=1"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5,
+                1
+              ],
+              [
+                -3,
+                -3
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                -3.0
+              ],
+              [
+                -2.75,
+                -2.168
+              ],
+              [
+                -2.5,
+                -1.219
+              ],
+              [
+                -2.25,
+                -0.223
+              ],
+              [
+                -2.0,
+                0.75
+              ],
+              [
+                -1.75,
+                1.629
+              ],
+              [
+                -1.5,
+                2.344
+              ],
+              [
+                -1.25,
+                2.824
+              ],
+              [
+                -1.0,
+                3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -1.0,
+                3.0
+              ],
+              [
+                -0.5,
+                2.969
+              ],
+              [
+                0.0,
+                2.875
+              ],
+              [
+                0.5,
+                2.719
+              ],
+              [
+                1.0,
+                2.5
+              ],
+              [
+                1.5,
+                2.219
+              ],
+              [
+                2.0,
+                1.875
+              ],
+              [
+                2.5,
+                1.469
+              ],
+              [
+                3.0,
+                1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                3.0,
+                -2.0
+              ],
+              [
+                3.25,
+                -1.809
+              ],
+              [
+                3.5,
+                -1.637
+              ],
+              [
+                3.75,
+                -1.484
+              ],
+              [
+                4.0,
+                -1.35
+              ],
+              [
+                4.25,
+                -1.234
+              ],
+              [
+                4.5,
+                -1.137
+              ],
+              [
+                4.75,
+                -1.059
+              ],
+              [
+                5.0,
+                -1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": -1,
+            "y": 3,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": -1,
+            "y": 0,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": 1,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": -2,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights 1 and -1; x = -3: sharp corner at height -3; x = -1: open circle at height 3, dot at 0; x = 3: break from height 1 to -2 (dot at -2). Its pieces run (-5, 1) to (-3, -3); (-3, -3) to (-1, 3); (-1, 3) to (3, 1); (3, -2) to (5, -1). At (-3, -3) the unbroken graph has a sharp corner. At x = -1 the curve passes through an open circle at (-1, 3), and a separate filled dot is at (-1, 0). At x = 3 the graph breaks: the part on the left ends at (3, 1) with an open circle and the part on the right starts at (3, -2) with a filled dot. Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "−5 ≤ x ≤ −3"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0004",
@@ -147,38 +599,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "extrema",
-    "prompt": "What is the absolute maximum value of f(x) = 2x³ − 12x² + 18x − 3 on the closed interval [0, 5]?",
+    "prompt": "What is the absolute maximum value of f(x) = 2x³ − 9x² − 4 on the closed interval [−1, 4]?",
     "choices": [
       {
         "id": "A",
-        "text": "-3",
+        "text": "-20",
         "rationale": "Compare f at every critical point and both endpoints."
       },
       {
         "id": "B",
-        "text": "32",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "-15",
+        "rationale": "Compare f at every critical point and both endpoints."
       },
       {
         "id": "C",
-        "text": "5",
+        "text": "-31",
         "rationale": "Compare f at every critical point and both endpoints."
       },
       {
         "id": "D",
-        "text": "37",
+        "text": "-4",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Candidates: f(0) = −3, f(1) = 5, f(3) = −3, f(5) = 37. The largest is 37.",
+    "explanation": "Candidates: f(−1) = −15, f(0) = −4, f(3) = −31, f(4) = −20. The largest is −4.",
     "estimated_time_seconds": 80,
     "tags": [
       "extrema",
       "closed-interval",
       "family:aa_extrema"
     ],
-    "answer_verification": "val=37"
+    "answer_verification": "val=-4"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0005",
@@ -191,39 +643,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "extrema",
-    "prompt": "What is the absolute maximum value of f(x) = 2x³ − 54x + 1 on the closed interval [−4, 4]?",
+    "subskill": "critical_points",
+    "prompt": "The derivative of a function f is f′(x) = (x − 1)²(x + 1)(x + 5). At how many values of x does f have a local maximum or minimum?",
     "choices": [
       {
         "id": "A",
-        "text": "89",
-        "rationale": "Compare f at every critical point and both endpoints."
+        "text": "3",
+        "rationale": "A factor raised to an even power does not change sign, so f has no extremum there."
       },
       {
         "id": "B",
-        "text": "-87",
-        "rationale": "Compare f at every critical point and both endpoints."
+        "text": "4",
+        "rationale": "Count sign changes of f′, not the degree."
       },
       {
         "id": "C",
-        "text": "-107",
-        "rationale": "Compare f at every critical point and both endpoints."
+        "text": "2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "109",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "Count the factors with odd powers."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Candidates: f(−4) = 89, f(−3) = 109, f(3) = −107, f(4) = −87. The largest is 109.",
+    "correct_choice": "C",
+    "explanation": "f′ changes sign only at zeros of odd multiplicity. 2 of the three factors have an odd power, so f has 2 local extrema.",
     "estimated_time_seconds": 80,
     "tags": [
+      "derivative",
       "extrema",
-      "closed-interval",
-      "family:aa_extrema"
+      "sign-analysis",
+      "family:aa_critical"
     ],
-    "answer_verification": "val=109"
+    "answer_verification": "val=2"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0006",
@@ -236,39 +689,123 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_value_theorem",
-    "prompt": "Let f(x) = |x − 1|. Why does the Mean Value Theorem not apply to f on [0, 2]?",
+    "subskill": "extrema",
+    "prompt": "The graph of f′, the derivative of f, consists of line segments, as shown, for −5 ≤ x ≤ 5. At what value of x does f attain its absolute maximum on that interval?",
     "choices": [
       {
         "id": "A",
-        "text": "f is not differentiable at x = 1.",
-        "rationale": "Correct."
+        "text": "x = −5",
+        "rationale": "f is higher at x = −4: compare the areas between the graph of f′ and the x-axis."
       },
       {
         "id": "B",
-        "text": "f(0) and f(2) are equal.",
-        "rationale": "Equal endpoint values do not prevent the theorem from applying."
+        "text": "x = 1",
+        "rationale": "f is higher at x = −4: compare the areas between the graph of f′ and the x-axis."
       },
       {
         "id": "C",
-        "text": "The interval is closed.",
-        "rationale": "The theorem is stated for a closed interval."
+        "text": "x = −1",
+        "rationale": "f is higher at x = −4: compare the areas between the graph of f′ and the x-axis."
       },
       {
         "id": "D",
-        "text": "f is not continuous on the interval.",
-        "rationale": "Absolute-value functions are continuous."
+        "text": "x = −4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The graph has a corner at x = 1, so f is not differentiable on the open interval.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "Compare f at the endpoints and where f′ changes sign, using areas under f′ as the change in f. Relative to f(−5): x = −5: 0, x = −4: 1, x = −1: −2, x = 1: 0, x = 4: −4.5, x = 5: −4. The maximum is at x = −4.",
+    "estimated_time_seconds": 120,
     "tags": [
-      "mvt",
-      "hypotheses",
-      "family:aa_mvt"
+      "graph",
+      "derivative",
+      "extrema",
+      "candidates-test",
+      "family:ga_fprime_extrema"
     ],
-    "answer_verification": "f is not differentiable at x = 1."
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f′, the derivative of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5,
+                2
+              ],
+              [
+                -4,
+                0
+              ],
+              [
+                -2,
+                -2
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                -3
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Curve through (-5, 2), (-4, 0), (-2, -2), (-1, 0), (0, 2), (1, 0), (2, -3), (4, 0), (5, 1). It is the graph of f′; from (-5, 2): crossing the x-axis at x = -4 going down, then a low point at (-2, -2), then crossing the x-axis at x = -1 going up, then a high point at (0, 2), then crossing the x-axis at x = 1 going down, then a low point at (2, -3), then crossing the x-axis at x = 4 going up, ending at (5, 1). The points are joined by straight line segments. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "x = −4"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0007",
@@ -282,38 +819,212 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_value_theorem",
-    "prompt": "Let f(x) = |x − 3|. Why does the Mean Value Theorem not apply to f on [-1, 7]?",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. On which of these intervals do the hypotheses of the Mean Value Theorem hold for f?",
     "choices": [
       {
         "id": "A",
-        "text": "f is not continuous on the interval.",
-        "rationale": "Absolute-value functions are continuous."
+        "text": "−3 ≤ x ≤ 1",
+        "rationale": "f is not continuous at x = 0, inside the interval."
       },
       {
         "id": "B",
-        "text": "f is not differentiable at x = 3.",
-        "rationale": "Correct."
+        "text": "−5 ≤ x ≤ −1",
+        "rationale": "f is not differentiable at x = −2, inside the interval."
       },
       {
         "id": "C",
-        "text": "f(-1) and f(7) are equal.",
-        "rationale": "Equal endpoint values do not prevent the theorem from applying."
+        "text": "−4 ≤ x ≤ −2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The interval is closed.",
-        "rationale": "The theorem is stated for a closed interval."
+        "text": "−4 ≤ x ≤ −1",
+        "rationale": "f is not differentiable at x = −2, inside the interval."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The graph has a corner at x = 3, so f is not differentiable on the open interval.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "The theorem needs f continuous on the closed interval and differentiable inside it. On −4 ≤ x ≤ −2 the graph has no break, and no sharp point strictly inside (a sharp point at an endpoint does no harm).",
+    "estimated_time_seconds": 90,
     "tags": [
+      "graph",
       "mvt",
       "hypotheses",
-      "family:aa_mvt"
+      "family:gt_mvt_graph"
     ],
-    "answer_verification": "f is not differentiable at x = 3."
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5,
+                -2
+              ],
+              [
+                -2,
+                2
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -2,
+                2
+              ],
+              [
+                0,
+                -1
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                0.0,
+                -3.0
+              ],
+              [
+                0.375,
+                -2.297
+              ],
+              [
+                0.75,
+                -1.688
+              ],
+              [
+                1.125,
+                -1.172
+              ],
+              [
+                1.5,
+                -0.75
+              ],
+              [
+                1.875,
+                -0.422
+              ],
+              [
+                2.25,
+                -0.188
+              ],
+              [
+                2.625,
+                -0.047
+              ],
+              [
+                3.0,
+                0.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                3.0,
+                0.0
+              ],
+              [
+                3.25,
+                -0.062
+              ],
+              [
+                3.5,
+                -0.25
+              ],
+              [
+                3.75,
+                -0.562
+              ],
+              [
+                4.0,
+                -1.0
+              ],
+              [
+                4.25,
+                -1.562
+              ],
+              [
+                4.5,
+                -2.25
+              ],
+              [
+                4.75,
+                -3.062
+              ],
+              [
+                5.0,
+                -4.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": -1,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 0,
+            "y": -3,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": 0,
+            "open": true,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights -2 and -4; x = -2: sharp corner at height 2; x = 0: break from height -1 to -3 (dot at -3); x = 3: open circle at height 0, no dot. Its pieces run (-5, -2) to (-2, 2); (-2, 2) to (0, -1); (0, -3) to (3, 0); (3, 0) to (5, -4). At (-2, 2) the unbroken graph has a sharp corner. At x = 0 the graph breaks: the part on the left ends at (0, -1) with an open circle and the part on the right starts at (0, -3) with a filled dot. At x = 3 the curve passes through an open circle at (3, 0); no dot is drawn at that x-value. Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "−4 ≤ x ≤ −2"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0008",
@@ -327,38 +1038,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "extrema",
-    "prompt": "What is the absolute maximum value of f(x) = 2x³ + 12x² + 18x − 3 on the closed interval [−4, 1]?",
+    "prompt": "What is the absolute maximum value of f(x) = 2x³ − 9x² + 2 on the closed interval [−1, 5]?",
     "choices": [
       {
         "id": "A",
-        "text": "29",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-11",
+        "text": "2",
         "rationale": "Compare f at every critical point and both endpoints."
       },
       {
+        "id": "B",
+        "text": "27",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "-3",
+        "text": "-9",
         "rationale": "Compare f at every critical point and both endpoints."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "The question asks for the maximum value, not where it occurs."
+        "text": "-25",
+        "rationale": "Compare f at every critical point and both endpoints."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Candidates: f(−4) = −11, f(−3) = −3, f(−1) = −11, f(1) = 29. The largest is 29.",
+    "correct_choice": "B",
+    "explanation": "Candidates: f(−1) = −9, f(0) = 2, f(3) = −25, f(5) = 27. The largest is 27.",
     "estimated_time_seconds": 80,
     "tags": [
       "extrema",
       "closed-interval",
       "family:aa_extrema"
     ],
-    "answer_verification": "val=29"
+    "answer_verification": "val=27"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0009",
@@ -371,39 +1082,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "extrema",
-    "prompt": "What is the absolute maximum value of f(x) = 2x³ + 9x² + 4 on the closed interval [−4, 2]?",
+    "subskill": "mean_value_theorem",
+    "prompt": "Let f(x) = |x − 2|. Why does the Mean Value Theorem not apply to f on [0, 4]?",
     "choices": [
       {
         "id": "A",
-        "text": "56",
-        "rationale": "Correct."
+        "text": "f is not continuous on the interval.",
+        "rationale": "Absolute-value functions are continuous."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "Compare f at every critical point and both endpoints."
+        "text": "The interval is closed.",
+        "rationale": "The theorem is stated for a closed interval."
       },
       {
         "id": "C",
-        "text": "31",
-        "rationale": "Compare f at every critical point and both endpoints."
+        "text": "f(0) and f(4) are equal.",
+        "rationale": "Equal endpoint values do not prevent the theorem from applying."
       },
       {
         "id": "D",
-        "text": "20",
-        "rationale": "Compare f at every critical point and both endpoints."
+        "text": "f is not differentiable at x = 2.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Candidates: f(−4) = 20, f(−3) = 31, f(0) = 4, f(2) = 56. The largest is 56.",
+    "correct_choice": "D",
+    "explanation": "The graph has a corner at x = 2, so f is not differentiable on the open interval.",
     "estimated_time_seconds": 80,
     "tags": [
-      "extrema",
-      "closed-interval",
-      "family:aa_extrema"
+      "mvt",
+      "hypotheses",
+      "family:aa_mvt"
     ],
-    "answer_verification": "val=56"
+    "answer_verification": "f is not differentiable at x = 2."
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0010",
@@ -416,39 +1127,115 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_value_theorem",
-    "prompt": "Let f(x) = |x − 1|. Why does the Mean Value Theorem not apply to f on [-3, 5]?",
+    "subskill": "extrema",
+    "prompt": "The graph of f′, the derivative of f, consists of line segments, as shown, for −5 ≤ x ≤ 5. At what value of x does f attain its absolute maximum on that interval?",
     "choices": [
       {
         "id": "A",
-        "text": "f is not differentiable at x = 1.",
-        "rationale": "Correct."
+        "text": "x = −4",
+        "rationale": "f is higher at x = 3: compare the areas between the graph of f′ and the x-axis."
       },
       {
         "id": "B",
-        "text": "The interval is closed.",
-        "rationale": "The theorem is stated for a closed interval."
+        "text": "x = 5",
+        "rationale": "f is higher at x = 3: compare the areas between the graph of f′ and the x-axis."
       },
       {
         "id": "C",
-        "text": "f(-3) and f(5) are equal.",
-        "rationale": "Equal endpoint values do not prevent the theorem from applying."
+        "text": "x = 3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "f is not continuous on the interval.",
-        "rationale": "Absolute-value functions are continuous."
+        "text": "x = −5",
+        "rationale": "f is higher at x = 3: compare the areas between the graph of f′ and the x-axis."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The graph has a corner at x = 1, so f is not differentiable on the open interval.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Compare f at the endpoints and where f′ changes sign, using areas under f′ as the change in f. Relative to f(−5): x = −5: 0, x = −4: 1, x = −1: −2, x = 3: 4, x = 5: 3. The maximum is at x = 3.",
+    "estimated_time_seconds": 120,
     "tags": [
-      "mvt",
-      "hypotheses",
-      "family:aa_mvt"
+      "graph",
+      "derivative",
+      "extrema",
+      "candidates-test",
+      "family:ga_fprime_extrema"
     ],
-    "answer_verification": "f is not differentiable at x = 1."
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f′, the derivative of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5,
+                2
+              ],
+              [
+                -4,
+                0
+              ],
+              [
+                -2,
+                -2
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                5,
+                -1
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Curve through (-5, 2), (-4, 0), (-2, -2), (-1, 0), (2, 3), (3, 0), (5, -1). It is the graph of f′; from (-5, 2): crossing the x-axis at x = -4 going down, then a low point at (-2, -2), then crossing the x-axis at x = -1 going up, then a high point at (2, 3), then crossing the x-axis at x = 3 going down, ending at (5, -1). The points are joined by straight line segments. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "x = 3"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0011",
@@ -461,39 +1248,284 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "extrema",
-    "prompt": "What is the absolute maximum value of f(x) = 2x³ + 6x² − 5 on the closed interval [−3, 1]?",
+    "subskill": "mean_value_theorem",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. On which of these intervals do the hypotheses of the Mean Value Theorem hold for f?",
     "choices": [
       {
         "id": "A",
-        "text": "-2",
-        "rationale": "The question asks for the maximum value, not where it occurs."
+        "text": "−2 ≤ x ≤ 1",
+        "rationale": "f is not differentiable at x = −1, inside the interval."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "−2 ≤ x ≤ 0",
+        "rationale": "f is not differentiable at x = −1, inside the interval."
       },
       {
         "id": "C",
-        "text": "-5",
-        "rationale": "Compare f at every critical point and both endpoints."
+        "text": "2 ≤ x ≤ 5",
+        "rationale": "f is not continuous at x = 3, inside the interval."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "−1 ≤ x ≤ 1",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Candidates: f(−3) = −5, f(−2) = 3, f(0) = −5, f(1) = 3. The largest is 3.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "The theorem needs f continuous on the closed interval and differentiable inside it. On −1 ≤ x ≤ 1 the graph has no break, and no sharp point strictly inside (a sharp point at an endpoint does no harm).",
+    "estimated_time_seconds": 90,
     "tags": [
-      "extrema",
-      "closed-interval",
-      "family:aa_extrema"
+      "graph",
+      "mvt",
+      "hypotheses",
+      "family:gt_mvt_graph"
     ],
-    "answer_verification": "val=3"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5.0,
+                2.0
+              ],
+              [
+                -4.75,
+                1.062
+              ],
+              [
+                -4.5,
+                0.25
+              ],
+              [
+                -4.25,
+                -0.438
+              ],
+              [
+                -4.0,
+                -1.0
+              ],
+              [
+                -3.75,
+                -1.438
+              ],
+              [
+                -3.5,
+                -1.75
+              ],
+              [
+                -3.25,
+                -1.938
+              ],
+              [
+                -3.0,
+                -2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                -2.0
+              ],
+              [
+                -2.4047,
+                -1.1605
+              ],
+              [
+                -1.941,
+                -0.4198
+              ],
+              [
+                -1.5926,
+                0.2222
+              ],
+              [
+                -1.3429,
+                0.7654
+              ],
+              [
+                -1.1756,
+                1.2099
+              ],
+              [
+                -1.0741,
+                1.5556
+              ],
+              [
+                -1.0219,
+                1.8025
+              ],
+              [
+                -1.0027,
+                1.9506
+              ],
+              [
+                -1.0,
+                2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -1.0,
+                2.0
+              ],
+              [
+                -0.9945,
+                1.963
+              ],
+              [
+                -0.9561,
+                1.8519
+              ],
+              [
+                -0.8519,
+                1.6667
+              ],
+              [
+                -0.6488,
+                1.4074
+              ],
+              [
+                -0.3141,
+                1.0741
+              ],
+              [
+                0.1852,
+                0.6667
+              ],
+              [
+                0.882,
+                0.1852
+              ],
+              [
+                1.8093,
+                -0.3704
+              ],
+              [
+                3.0,
+                -1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                3.0,
+                2.0
+              ],
+              [
+                3.25,
+                1.428
+              ],
+              [
+                3.5,
+                0.912
+              ],
+              [
+                3.75,
+                0.453
+              ],
+              [
+                4.0,
+                0.05
+              ],
+              [
+                4.25,
+                -0.297
+              ],
+              [
+                4.5,
+                -0.588
+              ],
+              [
+                4.75,
+                -0.822
+              ],
+              [
+                5.0,
+                -1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": -3,
+            "y": -2,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": -3,
+            "y": 3,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": -1,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": 2,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights 2 and -1; x = -3: open circle at height -2, dot at 3; x = -1: cusp at height 2; x = 3: break from height -1 to 2 (dot at 2). Its pieces run (-5, 2) to (-3, -2); (-3, -2) to (-1, 2); (-1, 2) to (3, -1); (3, 2) to (5, -1). At x = -3 the curve passes through an open circle at (-3, -2), and a separate filled dot is at (-3, 3). At (-1, 2) the unbroken graph has a sharp point where the curve is vertical on both sides (a cusp). At x = 3 the graph breaks: the part on the left ends at (3, -1) with an open circle and the part on the right starts at (3, 2) with a filled dot. Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "−1 ≤ x ≤ 1"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0012",
@@ -506,39 +1538,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_value_theorem",
-    "prompt": "Let f(x) = |x − 5|. Why does the Mean Value Theorem not apply to f on [3, 7]?",
+    "subskill": "extrema",
+    "prompt": "What is the absolute maximum value of f(x) = 2x³ − 18x² + 48x − 1 on the closed interval [1, 5]?",
     "choices": [
       {
         "id": "A",
-        "text": "f(3) and f(7) are equal.",
-        "rationale": "Equal endpoint values do not prevent the theorem from applying."
+        "text": "39",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "The interval is closed.",
-        "rationale": "The theorem is stated for a closed interval."
+        "text": "43",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
-        "text": "f is not continuous on the interval.",
-        "rationale": "Absolute-value functions are continuous."
+        "text": "31",
+        "rationale": "Compare f at every critical point and both endpoints."
       },
       {
         "id": "D",
-        "text": "f is not differentiable at x = 5.",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "The question asks for the maximum value, not where it occurs."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The graph has a corner at x = 5, so f is not differentiable on the open interval.",
+    "correct_choice": "A",
+    "explanation": "Candidates: f(1) = 31, f(2) = 39, f(4) = 31, f(5) = 39. The largest is 39.",
     "estimated_time_seconds": 80,
     "tags": [
-      "mvt",
-      "hypotheses",
-      "family:aa_mvt"
+      "extrema",
+      "closed-interval",
+      "family:aa_extrema"
     ],
-    "answer_verification": "f is not differentiable at x = 5."
+    "answer_verification": "val=39"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0013",
@@ -552,38 +1584,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "extrema",
-    "prompt": "What is the absolute maximum value of f(x) = 2x³ − 12x² − 2 on the closed interval [−1, 5]?",
+    "prompt": "What is the absolute maximum value of f(x) = 2x³ − 3x² − 36x + 2 on the closed interval [−3, 4]?",
     "choices": [
       {
         "id": "A",
-        "text": "-66",
+        "text": "29",
         "rationale": "Compare f at every critical point and both endpoints."
       },
       {
         "id": "B",
-        "text": "-2",
-        "rationale": "Correct."
+        "text": "-79",
+        "rationale": "Compare f at every critical point and both endpoints."
       },
       {
         "id": "C",
-        "text": "-52",
+        "text": "-62",
         "rationale": "Compare f at every critical point and both endpoints."
       },
       {
         "id": "D",
-        "text": "-16",
-        "rationale": "Compare f at every critical point and both endpoints."
+        "text": "46",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Candidates: f(−1) = −16, f(0) = −2, f(4) = −66, f(5) = −52. The largest is −2.",
+    "correct_choice": "D",
+    "explanation": "Candidates: f(−3) = 29, f(−2) = 46, f(3) = −79, f(4) = −62. The largest is 46.",
     "estimated_time_seconds": 80,
     "tags": [
       "extrema",
       "closed-interval",
       "family:aa_extrema"
     ],
-    "answer_verification": "val=-2"
+    "answer_verification": "val=46"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0014",
@@ -596,39 +1628,111 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_value_theorem",
-    "prompt": "Let f(x) = |x − 7|. Why does the Mean Value Theorem not apply to f on [3, 11]?",
+    "subskill": "extrema",
+    "prompt": "The graph of f′, the derivative of f, consists of line segments, as shown, for −5 ≤ x ≤ 5. At what value of x does f attain its absolute maximum on that interval?",
     "choices": [
       {
         "id": "A",
-        "text": "The interval is closed.",
-        "rationale": "The theorem is stated for a closed interval."
+        "text": "x = 1",
+        "rationale": "f is higher at x = 5: compare the areas between the graph of f′ and the x-axis."
       },
       {
         "id": "B",
-        "text": "f(3) and f(11) are equal.",
-        "rationale": "Equal endpoint values do not prevent the theorem from applying."
+        "text": "x = 3",
+        "rationale": "f is higher at x = 5: compare the areas between the graph of f′ and the x-axis."
       },
       {
         "id": "C",
-        "text": "f is not differentiable at x = 7.",
+        "text": "x = 5",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "f is not continuous on the interval.",
-        "rationale": "Absolute-value functions are continuous."
+        "text": "x = −5",
+        "rationale": "f is higher at x = 5: compare the areas between the graph of f′ and the x-axis."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The graph has a corner at x = 7, so f is not differentiable on the open interval.",
-    "estimated_time_seconds": 80,
+    "explanation": "Compare f at the endpoints and where f′ changes sign, using areas under f′ as the change in f. Relative to f(−5): x = −5: 0, x = 1: 10, x = 3: 9, x = 5: 12. The maximum is at x = 5.",
+    "estimated_time_seconds": 120,
     "tags": [
-      "mvt",
-      "hypotheses",
-      "family:aa_mvt"
+      "graph",
+      "derivative",
+      "extrema",
+      "candidates-test",
+      "family:ga_fprime_extrema"
     ],
-    "answer_verification": "f is not differentiable at x = 7."
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f′, the derivative of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5,
+                2
+              ],
+              [
+                -4,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                -1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                5,
+                3
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Curve through (-5, 2), (-4, 3), (1, 0), (2, -1), (3, 0), (5, 3). It is the graph of f′; from (-5, 2): a high point at (-4, 3), then crossing the x-axis at x = 1 going down, then a low point at (2, -1), then crossing the x-axis at x = 3 going up, ending at (5, 3). The points are joined by straight line segments. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "x = 5"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0015",
@@ -641,39 +1745,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_value_theorem",
-    "prompt": "Let f(x) = |x − 1|. Why does the Mean Value Theorem not apply to f on [-2, 4]?",
+    "subskill": "extrema",
+    "prompt": "What is the absolute maximum value of f(x) = 2x³ + 9x² − 5 on the closed interval [−4, 1]?",
     "choices": [
       {
         "id": "A",
-        "text": "f(-2) and f(4) are equal.",
-        "rationale": "Equal endpoint values do not prevent the theorem from applying."
+        "text": "-5",
+        "rationale": "Compare f at every critical point and both endpoints."
       },
       {
         "id": "B",
-        "text": "The interval is closed.",
-        "rationale": "The theorem is stated for a closed interval."
+        "text": "11",
+        "rationale": "Compare f at every critical point and both endpoints."
       },
       {
         "id": "C",
-        "text": "f is not continuous on the interval.",
-        "rationale": "Absolute-value functions are continuous."
+        "text": "6",
+        "rationale": "Compare f at every critical point and both endpoints."
       },
       {
         "id": "D",
-        "text": "f is not differentiable at x = 1.",
+        "text": "22",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The graph has a corner at x = 1, so f is not differentiable on the open interval.",
+    "explanation": "Candidates: f(−4) = 11, f(−3) = 22, f(0) = −5, f(1) = 6. The largest is 22.",
     "estimated_time_seconds": 80,
     "tags": [
-      "mvt",
-      "hypotheses",
-      "family:aa_mvt"
+      "extrema",
+      "closed-interval",
+      "family:aa_extrema"
     ],
-    "answer_verification": "f is not differentiable at x = 1."
+    "answer_verification": "val=22"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0016",
@@ -686,39 +1790,115 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_value_theorem",
-    "prompt": "Let f(x) = |x − 2|. Why does the Mean Value Theorem not apply to f on [-1, 5]?",
+    "subskill": "extrema",
+    "prompt": "The graph of f′, the derivative of f, consists of line segments, as shown, for −5 ≤ x ≤ 5. At what value of x does f attain its absolute minimum on that interval?",
     "choices": [
       {
         "id": "A",
-        "text": "f is not continuous on the interval.",
-        "rationale": "Absolute-value functions are continuous."
+        "text": "x = −5",
+        "rationale": "f is lower at x = 1: compare the areas between the graph of f′ and the x-axis."
       },
       {
         "id": "B",
-        "text": "The interval is closed.",
-        "rationale": "The theorem is stated for a closed interval."
+        "text": "x = 5",
+        "rationale": "f is lower at x = 1: compare the areas between the graph of f′ and the x-axis."
       },
       {
         "id": "C",
-        "text": "f is not differentiable at x = 2.",
+        "text": "x = 1",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "f(-1) and f(5) are equal.",
-        "rationale": "Equal endpoint values do not prevent the theorem from applying."
+        "text": "x = 4",
+        "rationale": "f is lower at x = 1: compare the areas between the graph of f′ and the x-axis."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The graph has a corner at x = 2, so f is not differentiable on the open interval.",
-    "estimated_time_seconds": 80,
+    "explanation": "Compare f at the endpoints and where f′ changes sign, using areas under f′ as the change in f. Relative to f(−5): x = −5: 0, x = 1: −7.5, x = 4: −4.5, x = 5: −5.5. The minimum is at x = 1.",
+    "estimated_time_seconds": 120,
     "tags": [
-      "mvt",
-      "hypotheses",
-      "family:aa_mvt"
+      "graph",
+      "derivative",
+      "extrema",
+      "candidates-test",
+      "family:ga_fprime_extrema"
     ],
-    "answer_verification": "f is not differentiable at x = 2."
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f′, the derivative of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5,
+                -2
+              ],
+              [
+                -4,
+                -1
+              ],
+              [
+                -2,
+                -2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                5,
+                -2
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Curve through (-5, -2), (-4, -1), (-2, -2), (1, 0), (3, 2), (4, 0), (5, -2). It is the graph of f′; from (-5, -2): a high point at (-4, -1), then a low point at (-2, -2), then crossing the x-axis at x = 1 going up, then a high point at (3, 2), then crossing the x-axis at x = 4 going down, ending at (5, -2). The points are joined by straight line segments. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "x = 1"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0017",
@@ -732,38 +1912,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_value_theorem",
-    "prompt": "Let f(x) = |x − 5|. Why does the Mean Value Theorem not apply to f on [4, 6]?",
+    "prompt": "Let f(x) = |x − 2|. Why does the Mean Value Theorem not apply to f on [1, 3]?",
     "choices": [
       {
         "id": "A",
-        "text": "f(4) and f(6) are equal.",
-        "rationale": "Equal endpoint values do not prevent the theorem from applying."
+        "text": "f is not differentiable at x = 2.",
+        "rationale": "Correct."
       },
       {
         "id": "B",
+        "text": "f is not continuous on the interval.",
+        "rationale": "Absolute-value functions are continuous."
+      },
+      {
+        "id": "C",
         "text": "The interval is closed.",
         "rationale": "The theorem is stated for a closed interval."
       },
       {
-        "id": "C",
-        "text": "f is not differentiable at x = 5.",
-        "rationale": "Correct."
-      },
-      {
         "id": "D",
-        "text": "f is not continuous on the interval.",
-        "rationale": "Absolute-value functions are continuous."
+        "text": "f(1) and f(3) are equal.",
+        "rationale": "Equal endpoint values do not prevent the theorem from applying."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The graph has a corner at x = 5, so f is not differentiable on the open interval.",
+    "correct_choice": "A",
+    "explanation": "The graph has a corner at x = 2, so f is not differentiable on the open interval.",
     "estimated_time_seconds": 80,
     "tags": [
       "mvt",
       "hypotheses",
       "family:aa_mvt"
     ],
-    "answer_verification": "f is not differentiable at x = 5."
+    "answer_verification": "f is not differentiable at x = 2."
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0018",
@@ -777,38 +1957,122 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "extrema",
-    "prompt": "What is the absolute maximum value of f(x) = 2x³ + 6x² − 4 on the closed interval [−3, 2]?",
+    "prompt": "The graph of f′, the derivative of f, consists of line segments, as shown, for −5 ≤ x ≤ 5. At what value of x does f attain its absolute minimum on that interval?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "The question asks for the maximum value, not where it occurs."
+        "text": "x = 5",
+        "rationale": "f is lower at x = 4: compare the areas between the graph of f′ and the x-axis."
       },
       {
         "id": "B",
-        "text": "-4",
-        "rationale": "Compare f at every critical point and both endpoints."
+        "text": "x = 0",
+        "rationale": "f is lower at x = 4: compare the areas between the graph of f′ and the x-axis."
       },
       {
         "id": "C",
-        "text": "36",
+        "text": "x = 4",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "Compare f at every critical point and both endpoints."
+        "text": "x = 2",
+        "rationale": "f is lower at x = 4: compare the areas between the graph of f′ and the x-axis."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Candidates: f(−3) = −4, f(−2) = 4, f(0) = −4, f(2) = 36. The largest is 36.",
-    "estimated_time_seconds": 80,
+    "explanation": "Compare f at the endpoints and where f′ changes sign, using areas under f′ as the change in f. Relative to f(−5): x = −5: 0, x = −4: 0.5, x = 0: −3.5, x = 2: −1.5, x = 4: −4.5, x = 5: −3.5. The minimum is at x = 4.",
+    "estimated_time_seconds": 120,
     "tags": [
+      "graph",
+      "derivative",
       "extrema",
-      "closed-interval",
-      "family:aa_extrema"
+      "candidates-test",
+      "family:ga_fprime_extrema"
     ],
-    "answer_verification": "val=36"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f′, the derivative of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5,
+                1
+              ],
+              [
+                -4,
+                0
+              ],
+              [
+                -2,
+                -2
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                -3
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Curve through (-5, 1), (-4, 0), (-2, -2), (0, 0), (1, 2), (2, 0), (3, -3), (4, 0), (5, 2). It is the graph of f′; from (-5, 1): crossing the x-axis at x = -4 going down, then a low point at (-2, -2), then crossing the x-axis at x = 0 going up, then a high point at (1, 2), then crossing the x-axis at x = 2 going down, then a low point at (3, -3), then crossing the x-axis at x = 4 going up, ending at (5, 2). The points are joined by straight line segments. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "x = 4"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0019",
@@ -821,39 +2085,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "extrema",
-    "prompt": "What is the absolute maximum value of f(x) = 2x³ + 6x² − 18x − 5 on the closed interval [−4, 3]?",
+    "subskill": "critical_points",
+    "prompt": "The derivative of a function f is f′(x) = (x − 3)³(x + 6)³(x + 2)³. At how many values of x does f have a local maximum or minimum?",
     "choices": [
       {
         "id": "A",
-        "text": "-15",
-        "rationale": "Compare f at every critical point and both endpoints."
+        "text": "3",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "-3",
-        "rationale": "The question asks for the maximum value, not where it occurs."
+        "text": "8",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
-        "text": "35",
-        "rationale": "Compare f at every critical point and both endpoints."
+        "text": "9",
+        "rationale": "Count sign changes of f′, not the degree."
       },
       {
         "id": "D",
-        "text": "49",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "Count the factors with odd powers."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Candidates: f(−4) = 35, f(−3) = 49, f(1) = −15, f(3) = 49. The largest is 49.",
+    "correct_choice": "A",
+    "explanation": "f′ changes sign only at zeros of odd multiplicity. 3 of the three factors have an odd power, so f has 3 local extrema.",
     "estimated_time_seconds": 80,
     "tags": [
+      "derivative",
       "extrema",
-      "closed-interval",
-      "family:aa_extrema"
+      "sign-analysis",
+      "family:aa_critical"
     ],
-    "answer_verification": "val=49"
+    "answer_verification": "val=3"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-b0020",
@@ -866,39 +2131,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "critical_points",
-    "prompt": "The derivative of a function f is f′(x) = (x − 1)²(x + 2)(x − 2)². At how many values of x does f have a local maximum or minimum?",
+    "subskill": "mean_value_theorem",
+    "prompt": "Let f(x) = |x − 7|. Why does the Mean Value Theorem not apply to f on [5, 9]?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
+        "text": "f is not differentiable at x = 7.",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "Count sign changes of f′, not the degree."
+        "text": "f(5) and f(9) are equal.",
+        "rationale": "Equal endpoint values do not prevent the theorem from applying."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "A factor raised to an even power does not change sign, so f has no extremum there."
+        "text": "f is not continuous on the interval.",
+        "rationale": "Absolute-value functions are continuous."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "Count the factors with odd powers."
+        "text": "The interval is closed.",
+        "rationale": "The theorem is stated for a closed interval."
       }
     ],
     "correct_choice": "A",
-    "explanation": "f′ changes sign only at zeros of odd multiplicity. 1 of the three factors has an odd power, so f has 1 local extremum.",
+    "explanation": "The graph has a corner at x = 7, so f is not differentiable on the open interval.",
     "estimated_time_seconds": 80,
     "tags": [
-      "derivative",
-      "extrema",
-      "sign-analysis",
-      "family:aa_critical"
+      "mvt",
+      "hypotheses",
+      "family:aa_mvt"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "f is not differentiable at x = 7."
   }
 ]

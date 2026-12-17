@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "transformations",
-    "prompt": "The point (3, −4) is on the graph of f. Which point must be on the graph of g(x) = f(x − 1) + 5?",
+    "prompt": "The point (−1, 5) is on the graph of f. Which point must be on the graph of g(x) = f(x − 4) − 4?",
     "choices": [
       {
         "id": "A",
-        "text": "(2, 1)",
+        "text": "(−5, 1)",
         "rationale": "Replacing x with x − h shifts the graph right by h."
       },
       {
         "id": "B",
-        "text": "(4, 1)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "(8, −3)",
+        "text": "(−5, 9)",
         "rationale": "The inside change moves x; the outside change moves y."
       },
       {
+        "id": "C",
+        "text": "(3, 1)",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "(4, −9)",
+        "text": "(3, 9)",
         "rationale": "Adding k outside shifts the graph up by k."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The graph shifts 1 right and 5 up.",
+    "correct_choice": "C",
+    "explanation": "The graph shifts 4 right and 4 down.",
     "estimated_time_seconds": 80,
     "tags": [
       "transformations",
       "family:fc_transform"
     ],
-    "answer_verification": "(4, 1)"
+    "answer_verification": "(3, 1)"
   },
   {
     "question_id": "apprecalc-precalc-function-models-easy-q02",
@@ -64,6 +64,549 @@
       },
       {
         "id": "B",
+        "text": "Linear",
+        "rationale": "Check the first differences, the second differences, and the ratios of successive outputs."
+      },
+      {
+        "id": "C",
+        "text": "Quadratic",
+        "rationale": "Check the first differences, the second differences, and the ratios of successive outputs."
+      },
+      {
+        "id": "D",
+        "text": "Exponential",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Each output is 3 times the one before: a constant ratio marks an exponential function.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "functions",
+      "models",
+      "family:pm_model_select"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of a function f",
+        "headers": [
+          "x",
+          "f(x)"
+        ],
+        "rows": [
+          [
+            "0",
+            "5"
+          ],
+          [
+            "1",
+            "15"
+          ],
+          [
+            "2",
+            "45"
+          ],
+          [
+            "3",
+            "135"
+          ],
+          [
+            "4",
+            "405"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Exponential"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-models-easy-q03",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "function_models",
+    "lesson_id": "apprecalc-precalc-function-models-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "end_behavior",
+    "prompt": "For f(x) = 6x³ − 7x + 4, what does f(x) approach as x approaches −∞?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−∞",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "The leading coefficient is not a limit of the function."
+      },
+      {
+        "id": "C",
+        "text": "∞",
+        "rationale": "The leading term decides: check its sign and whether its degree is even or odd."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "A polynomial of degree 1 or more is unbounded at both ends."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "For large |x| the term 6x³ dominates. Its degree is odd and its coefficient is positive, so f(x) approaches −∞.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "end-behavior",
+      "family:pm_end_behavior"
+    ],
+    "answer_verification": "−∞"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-models-easy-q04",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "function_models",
+    "lesson_id": "apprecalc-precalc-function-models-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "transformations",
+    "prompt": "The graphs of the functions f and g are shown; g is a translation of f. Which equation relates them?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "g(x) = f(x + 1) − 3",
+        "rationale": "Adding k outside the function moves the graph up k units."
+      },
+      {
+        "id": "B",
+        "text": "g(x) = f(x − 1) + 3",
+        "rationale": "Replacing x with x − h moves the graph h units to the right."
+      },
+      {
+        "id": "C",
+        "text": "g(x) = f(x + 1) + 3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "g(x) = f(x − 1) − 3",
+        "rationale": "Check the direction of both shifts."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Each point of f moves 1 unit left and 3 units up to give g, for example (−2, 2) to (−3, 5). That is g(x) = f(x + 1) + 3.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "transformations",
+      "translation",
+      "family:pg_transform"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graphs of f and g",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -6,
+        "x_max": 6,
+        "y_min": -6,
+        "y_max": 6,
+        "x_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "lines": [
+          {
+            "label": "f",
+            "points": [
+              [
+                -2,
+                2
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -2
+              ],
+              [
+                3,
+                -1
+              ]
+            ],
+            "color": "accent"
+          },
+          {
+            "label": "g",
+            "points": [
+              [
+                -3,
+                5
+              ],
+              [
+                -1,
+                3
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "dashed": true,
+            "color": "ink"
+          }
+        ],
+        "alt": "Graph f joins (-2, 2), (0, 0), (1, -2), (3, -1) with straight segments; graph g, dashed, joins (-3, 5), (-1, 3), (0, 1), (2, 2). Horizontal axis: x, -6 to 6. Vertical axis: y, -6 to 6. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "g(x) = f(x + 1) + 3"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-models-easy-q05",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "function_models",
+    "lesson_id": "apprecalc-precalc-function-models-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "end_behavior",
+    "prompt": "The graph of the polynomial function f is shown; the arrowheads show that the graph continues. Which statement describes the end behavior of f?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "f(x) approaches −∞ as x approaches −∞, and f(x) approaches −∞ as x approaches ∞",
+        "rationale": "Follow each arrowhead: up means f(x) increases without bound, down means it decreases without bound."
+      },
+      {
+        "id": "B",
+        "text": "f(x) approaches −∞ as x approaches −∞, and f(x) approaches ∞ as x approaches ∞",
+        "rationale": "Follow each arrowhead: up means f(x) increases without bound, down means it decreases without bound."
+      },
+      {
+        "id": "C",
+        "text": "f(x) approaches ∞ as x approaches −∞, and f(x) approaches ∞ as x approaches ∞",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "f(x) approaches ∞ as x approaches −∞, and f(x) approaches −∞ as x approaches ∞",
+        "rationale": "Follow each arrowhead: up means f(x) increases without bound, down means it decreases without bound."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "On the left the graph heads up; on the right it heads up.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "polynomials",
+      "end-behavior",
+      "family:pg_poly_zeros"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -1,
+        "x_max": 6,
+        "y_min": -6,
+        "y_max": 6,
+        "x_ticks": [
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0.767,
+                6
+              ],
+              [
+                0.859,
+                3.16
+              ],
+              [
+                0.969,
+                0.59
+              ],
+              [
+                1.078,
+                -1.23
+              ],
+              [
+                1.188,
+                -2.41
+              ],
+              [
+                1.297,
+                -3.05
+              ],
+              [
+                1.407,
+                -3.25
+              ],
+              [
+                1.516,
+                -3.08
+              ],
+              [
+                1.625,
+                -2.64
+              ],
+              [
+                1.734,
+                -2
+              ],
+              [
+                1.844,
+                -1.23
+              ],
+              [
+                1.953,
+                -0.37
+              ],
+              [
+                2.062,
+                0.5
+              ],
+              [
+                2.172,
+                1.35
+              ],
+              [
+                2.281,
+                2.13
+              ],
+              [
+                2.391,
+                2.81
+              ],
+              [
+                2.5,
+                3.38
+              ],
+              [
+                2.609,
+                3.79
+              ],
+              [
+                2.719,
+                4.06
+              ],
+              [
+                2.843,
+                4.16
+              ],
+              [
+                2.938,
+                4.1
+              ],
+              [
+                3.047,
+                3.89
+              ],
+              [
+                3.156,
+                3.55
+              ],
+              [
+                3.266,
+                3.09
+              ],
+              [
+                3.375,
+                2.55
+              ],
+              [
+                3.484,
+                1.96
+              ],
+              [
+                3.594,
+                1.36
+              ],
+              [
+                3.703,
+                0.81
+              ],
+              [
+                3.812,
+                0.36
+              ],
+              [
+                3.922,
+                0.07
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4.141,
+                0.27
+              ],
+              [
+                4.25,
+                0.91
+              ],
+              [
+                4.359,
+                2.05
+              ],
+              [
+                4.469,
+                3.76
+              ],
+              [
+                4.572,
+                6
+              ]
+            ],
+            "curve": true,
+            "color": "accent",
+            "arrows": "both",
+            "label_at": "none"
+          }
+        ],
+        "alt": "Curve meeting the x-axis at x = 1 (crosses), x = 2 (crosses), x = 4 (touches the axis and turns back); it enters from the upper left and leaves through the upper right, with arrowheads on both ends. Horizontal axis: x, -1 to 6. Vertical axis: y, -6 to 6. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "f(x) approaches ∞ as x approaches −∞, and f(x) approaches ∞ as x approaches ∞"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-models-easy-q06",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "function_models",
+    "lesson_id": "apprecalc-precalc-function-models-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "transformations",
+    "prompt": "The point (−3, 3) is on the graph of f. Which point must be on the graph of g(x) = f(x + 4) − 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−7, 5)",
+        "rationale": "Adding k outside shifts the graph up by k."
+      },
+      {
+        "id": "B",
+        "text": "(−7, 1)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(−5, −1)",
+        "rationale": "The inside change moves x; the outside change moves y."
+      },
+      {
+        "id": "D",
+        "text": "(1, 1)",
+        "rationale": "Replacing x with x − h shifts the graph right by h."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The graph shifts 4 left and 2 down.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "transformations",
+      "family:fc_transform"
+    ],
+    "answer_verification": "(−7, 1)"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-models-easy-q07",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "function_models",
+    "lesson_id": "apprecalc-precalc-function-models-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "model_selection",
+    "prompt": "Based on the table, which type of function best models the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Quadratic",
+        "rationale": "Check the first differences, the second differences, and the ratios of successive outputs."
+      },
+      {
+        "id": "B",
         "text": "Exponential",
         "rationale": "Correct."
       },
@@ -74,7 +617,7 @@
       },
       {
         "id": "D",
-        "text": "Quadratic",
+        "text": "Logarithmic",
         "rationale": "Check the first differences, the second differences, and the ratios of successive outputs."
       }
     ],
@@ -97,283 +640,28 @@
         "rows": [
           [
             "0",
-            "1"
-          ],
-          [
-            "1",
             "3"
           ],
           [
-            "2",
+            "1",
             "9"
           ],
           [
-            "3",
+            "2",
             "27"
           ],
           [
-            "4",
+            "3",
             "81"
+          ],
+          [
+            "4",
+            "243"
           ]
         ]
       }
     },
     "answer_verification": "Exponential"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-models-easy-q03",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "function_models",
-    "lesson_id": "apprecalc-precalc-function-models-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "end_behavior",
-    "prompt": "For f(x) = 4x² + 2x + 3, what does f(x) approach as x approaches −∞?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−∞",
-        "rationale": "The leading term decides: check its sign and whether its degree is even or odd."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "A polynomial of degree 1 or more is unbounded at both ends."
-      },
-      {
-        "id": "C",
-        "text": "∞",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "The leading coefficient is not a limit of the function."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "For large |x| the term 4x² dominates. Its degree is even and its coefficient is positive, so f(x) approaches ∞.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "end-behavior",
-      "family:pm_end_behavior"
-    ],
-    "answer_verification": "∞"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-models-easy-q04",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "function_models",
-    "lesson_id": "apprecalc-precalc-function-models-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (−2, −4) is on the graph of f. Which point must be on the graph of g(x) = f(x − 1) + 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−1, −2)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(0, −3)",
-        "rationale": "The inside change moves x; the outside change moves y."
-      },
-      {
-        "id": "C",
-        "text": "(−3, −2)",
-        "rationale": "Replacing x with x − h shifts the graph right by h."
-      },
-      {
-        "id": "D",
-        "text": "(−1, −6)",
-        "rationale": "Adding k outside shifts the graph up by k."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The graph shifts 1 right and 2 up.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "transformations",
-      "family:fc_transform"
-    ],
-    "answer_verification": "(−1, −2)"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-models-easy-q05",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "function_models",
-    "lesson_id": "apprecalc-precalc-function-models-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_selection",
-    "prompt": "Based on the table, which type of function best models the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Exponential",
-        "rationale": "Check the first differences, the second differences, and the ratios of successive outputs."
-      },
-      {
-        "id": "B",
-        "text": "Logarithmic",
-        "rationale": "Check the first differences, the second differences, and the ratios of successive outputs."
-      },
-      {
-        "id": "C",
-        "text": "Quadratic",
-        "rationale": "Check the first differences, the second differences, and the ratios of successive outputs."
-      },
-      {
-        "id": "D",
-        "text": "Linear",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The first differences are constant (1), which marks a linear function.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "functions",
-      "models",
-      "family:pm_model_select"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of a function f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "7"
-          ],
-          [
-            "1",
-            "8"
-          ],
-          [
-            "2",
-            "9"
-          ],
-          [
-            "3",
-            "10"
-          ],
-          [
-            "4",
-            "11"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Linear"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-models-easy-q06",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "function_models",
-    "lesson_id": "apprecalc-precalc-function-models-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "end_behavior",
-    "prompt": "For f(x) = −x⁷ + 5x − 2, what does f(x) approach as x approaches ∞?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−1",
-        "rationale": "The leading coefficient is not a limit of the function."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "A polynomial of degree 1 or more is unbounded at both ends."
-      },
-      {
-        "id": "C",
-        "text": "−∞",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "∞",
-        "rationale": "The leading term decides: check its sign and whether its degree is even or odd."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "For large |x| the term −x⁷ dominates. Its degree is odd and its coefficient is negative, so f(x) approaches −∞.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "end-behavior",
-      "family:pm_end_behavior"
-    ],
-    "answer_verification": "−∞"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-models-easy-q07",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "function_models",
-    "lesson_id": "apprecalc-precalc-function-models-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (1, −2) is on the graph of f. Which point must be on the graph of g(x) = f(x + 4) + 5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−3, 3)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(5, 3)",
-        "rationale": "Replacing x with x − h shifts the graph right by h."
-      },
-      {
-        "id": "C",
-        "text": "(6, −6)",
-        "rationale": "The inside change moves x; the outside change moves y."
-      },
-      {
-        "id": "D",
-        "text": "(−3, −7)",
-        "rationale": "Adding k outside shifts the graph up by k."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The graph shifts 4 left and 5 up.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "transformations",
-      "family:fc_transform"
-    ],
-    "answer_verification": "(−3, 3)"
   },
   {
     "question_id": "apprecalc-precalc-function-models-easy-q08",
@@ -385,72 +673,40 @@
     "lesson_id": "apprecalc-precalc-function-models-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_selection",
-    "prompt": "Based on the table, which type of function best models the data?",
+    "question_type": "multiple_choice",
+    "subskill": "end_behavior",
+    "prompt": "For f(x) = −5x⁵ + 1x − 7, what does f(x) approach as x approaches ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "Logarithmic",
-        "rationale": "Check the first differences, the second differences, and the ratios of successive outputs."
+        "text": "0",
+        "rationale": "A polynomial of degree 1 or more is unbounded at both ends."
       },
       {
         "id": "B",
-        "text": "Linear",
-        "rationale": "Correct."
+        "text": "−5",
+        "rationale": "The leading coefficient is not a limit of the function."
       },
       {
         "id": "C",
-        "text": "Exponential",
-        "rationale": "Check the first differences, the second differences, and the ratios of successive outputs."
+        "text": "−∞",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Quadratic",
-        "rationale": "Check the first differences, the second differences, and the ratios of successive outputs."
+        "text": "∞",
+        "rationale": "The leading term decides: check its sign and whether its degree is even or odd."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The first differences are constant (2), which marks a linear function.",
+    "correct_choice": "C",
+    "explanation": "For large |x| the term −5x⁵ dominates. Its degree is odd and its coefficient is negative, so f(x) approaches −∞.",
     "estimated_time_seconds": 80,
     "tags": [
-      "functions",
-      "models",
-      "family:pm_model_select"
+      "polynomials",
+      "end-behavior",
+      "family:pm_end_behavior"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of a function f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "−2"
-          ],
-          [
-            "1",
-            "0"
-          ],
-          [
-            "2",
-            "2"
-          ],
-          [
-            "3",
-            "4"
-          ],
-          [
-            "4",
-            "6"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Linear"
+    "answer_verification": "−∞"
   },
   {
     "question_id": "apprecalc-precalc-function-models-easy-q09",
@@ -463,39 +719,131 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "end_behavior",
-    "prompt": "For f(x) = −6x⁵ + 9x − 5, what does f(x) approach as x approaches ∞?",
+    "subskill": "transformations",
+    "prompt": "The graphs of the functions f and g are shown; g is a translation of f. Which equation relates them?",
     "choices": [
       {
         "id": "A",
-        "text": "∞",
-        "rationale": "The leading term decides: check its sign and whether its degree is even or odd."
-      },
-      {
-        "id": "B",
-        "text": "−∞",
+        "text": "g(x) = f(x − 2) − 2",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "g(x) = f(x + 2) + 2",
+        "rationale": "Check the direction of both shifts."
+      },
+      {
         "id": "C",
-        "text": "0",
-        "rationale": "A polynomial of degree 1 or more is unbounded at both ends."
+        "text": "g(x) = f(x + 2) − 2",
+        "rationale": "Replacing x with x − h moves the graph h units to the right."
       },
       {
         "id": "D",
-        "text": "−6",
-        "rationale": "The leading coefficient is not a limit of the function."
+        "text": "g(x) = f(x − 2) + 2",
+        "rationale": "Adding k outside the function moves the graph up k units."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "For large |x| the term −6x⁵ dominates. Its degree is odd and its coefficient is negative, so f(x) approaches −∞.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Each point of f moves 2 units right and 2 units down to give g, for example (−2, −2) to (0, −4). That is g(x) = f(x − 2) − 2.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "polynomials",
-      "end-behavior",
-      "family:pm_end_behavior"
+      "graph",
+      "transformations",
+      "translation",
+      "family:pg_transform"
     ],
-    "answer_verification": "−∞"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graphs of f and g",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -6,
+        "x_max": 6,
+        "y_min": -6,
+        "y_max": 6,
+        "x_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "lines": [
+          {
+            "label": "f",
+            "points": [
+              [
+                -2,
+                -2
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                -2
+              ]
+            ],
+            "color": "accent"
+          },
+          {
+            "label": "g",
+            "points": [
+              [
+                0,
+                -4
+              ],
+              [
+                2,
+                -3
+              ],
+              [
+                3,
+                -1
+              ],
+              [
+                5,
+                -4
+              ]
+            ],
+            "dashed": true,
+            "color": "ink"
+          }
+        ],
+        "alt": "Graph f joins (-2, -2), (0, -1), (1, 1), (3, -2) with straight segments; graph g, dashed, joins (0, -4), (2, -3), (3, -1), (5, -4). Horizontal axis: x, -6 to 6. Vertical axis: y, -6 to 6. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "g(x) = f(x − 2) − 2"
   },
   {
     "question_id": "apprecalc-precalc-function-models-easy-q10",
@@ -508,41 +856,381 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (−5, −6) is on the graph of f. Which point must be on the graph of g(x) = f(x − 3) − 2?",
+    "subskill": "end_behavior",
+    "prompt": "The graph of the polynomial function f is shown; the arrowheads show that the graph continues. Which statement describes the end behavior of f?",
     "choices": [
       {
         "id": "A",
-        "text": "(−8, −8)",
-        "rationale": "Replacing x with x − h shifts the graph right by h."
+        "text": "f(x) approaches −∞ as x approaches −∞, and f(x) approaches ∞ as x approaches ∞",
+        "rationale": "Follow each arrowhead: up means f(x) increases without bound, down means it decreases without bound."
       },
       {
         "id": "B",
-        "text": "(−2, −8)",
+        "text": "f(x) approaches ∞ as x approaches −∞, and f(x) approaches −∞ as x approaches ∞",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "(−7, −3)",
-        "rationale": "The inside change moves x; the outside change moves y."
+        "text": "f(x) approaches −∞ as x approaches −∞, and f(x) approaches −∞ as x approaches ∞",
+        "rationale": "Follow each arrowhead: up means f(x) increases without bound, down means it decreases without bound."
       },
       {
         "id": "D",
-        "text": "(−2, −4)",
-        "rationale": "Adding k outside shifts the graph up by k."
+        "text": "f(x) approaches ∞ as x approaches −∞, and f(x) approaches ∞ as x approaches ∞",
+        "rationale": "Follow each arrowhead: up means f(x) increases without bound, down means it decreases without bound."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The graph shifts 3 right and 2 down.",
+    "explanation": "On the left the graph heads up; on the right it heads down.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "polynomials",
+      "end-behavior",
+      "family:pg_poly_zeros"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 6,
+        "y_min": -6,
+        "y_max": 6,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -5,
+                3
+              ],
+              [
+                -4.83,
+                2.46
+              ],
+              [
+                -4.66,
+                1.98
+              ],
+              [
+                -4.48,
+                1.56
+              ],
+              [
+                -4.31,
+                1.19
+              ],
+              [
+                -4.14,
+                0.88
+              ],
+              [
+                -3.97,
+                0.62
+              ],
+              [
+                -3.8,
+                0.41
+              ],
+              [
+                -3.62,
+                0.25
+              ],
+              [
+                -3.45,
+                0.13
+              ],
+              [
+                -3.28,
+                0.05
+              ],
+              [
+                -3.11,
+                0.01
+              ],
+              [
+                -3,
+                0
+              ],
+              [
+                -2.77,
+                0.03
+              ],
+              [
+                -2.59,
+                0.09
+              ],
+              [
+                -2.42,
+                0.18
+              ],
+              [
+                -2.25,
+                0.29
+              ],
+              [
+                -2.08,
+                0.43
+              ],
+              [
+                -1.91,
+                0.59
+              ],
+              [
+                -1.73,
+                0.77
+              ],
+              [
+                -1.56,
+                0.96
+              ],
+              [
+                -1.39,
+                1.16
+              ],
+              [
+                -1.22,
+                1.38
+              ],
+              [
+                -1.05,
+                1.6
+              ],
+              [
+                -0.88,
+                1.83
+              ],
+              [
+                -0.7,
+                2.07
+              ],
+              [
+                -0.53,
+                2.3
+              ],
+              [
+                -0.36,
+                2.53
+              ],
+              [
+                -0.19,
+                2.76
+              ],
+              [
+                -0.02,
+                2.98
+              ],
+              [
+                0.16,
+                3.19
+              ],
+              [
+                0.33,
+                3.39
+              ],
+              [
+                0.5,
+                3.57
+              ],
+              [
+                0.67,
+                3.74
+              ],
+              [
+                0.84,
+                3.89
+              ],
+              [
+                1.02,
+                4.01
+              ],
+              [
+                1.19,
+                4.11
+              ],
+              [
+                1.36,
+                4.18
+              ],
+              [
+                1.53,
+                4.22
+              ],
+              [
+                1.67,
+                4.23
+              ],
+              [
+                1.88,
+                4.21
+              ],
+              [
+                2.05,
+                4.15
+              ],
+              [
+                2.22,
+                4.04
+              ],
+              [
+                2.39,
+                3.9
+              ],
+              [
+                2.56,
+                3.71
+              ],
+              [
+                2.73,
+                3.47
+              ],
+              [
+                2.91,
+                3.18
+              ],
+              [
+                3.08,
+                2.84
+              ],
+              [
+                3.25,
+                2.44
+              ],
+              [
+                3.42,
+                1.99
+              ],
+              [
+                3.59,
+                1.47
+              ],
+              [
+                3.77,
+                0.89
+              ],
+              [
+                3.94,
+                0.25
+              ],
+              [
+                4.11,
+                -0.46
+              ],
+              [
+                4.28,
+                -1.24
+              ],
+              [
+                4.45,
+                -2.1
+              ],
+              [
+                4.62,
+                -3.03
+              ],
+              [
+                4.8,
+                -4.04
+              ],
+              [
+                4.97,
+                -5.13
+              ],
+              [
+                5.1,
+                -6
+              ]
+            ],
+            "curve": true,
+            "color": "accent",
+            "arrows": "both",
+            "label_at": "none"
+          }
+        ],
+        "alt": "Curve through (0, 3) meeting the x-axis at x = -3 (touches the axis and turns back), x = 4 (crosses); it enters from the upper left and leaves through the lower right, with arrowheads on both ends. Horizontal axis: x, -5 to 6. Vertical axis: y, -6 to 6. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "f(x) approaches ∞ as x approaches −∞, and f(x) approaches −∞ as x approaches ∞"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-models-easy-q11",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "function_models",
+    "lesson_id": "apprecalc-precalc-function-models-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "transformations",
+    "prompt": "The point (2, 2) is on the graph of f. Which point must be on the graph of g(x) = f(x + 3) + 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(5, 6)",
+        "rationale": "Replacing x with x − h shifts the graph right by h."
+      },
+      {
+        "id": "B",
+        "text": "(−1, 6)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(−1, −2)",
+        "rationale": "Adding k outside shifts the graph up by k."
+      },
+      {
+        "id": "D",
+        "text": "(6, −1)",
+        "rationale": "The inside change moves x; the outside change moves y."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The graph shifts 3 left and 4 up.",
     "estimated_time_seconds": 80,
     "tags": [
       "transformations",
       "family:fc_transform"
     ],
-    "answer_verification": "(−2, −8)"
+    "answer_verification": "(−1, 6)"
   },
   {
-    "question_id": "apprecalc-precalc-function-models-easy-q11",
+    "question_id": "apprecalc-precalc-function-models-easy-q12",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -557,27 +1245,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "Logarithmic",
+        "text": "Exponential",
         "rationale": "Check the first differences, the second differences, and the ratios of successive outputs."
       },
       {
         "id": "B",
-        "text": "Exponential",
-        "rationale": "Correct."
+        "text": "Logarithmic",
+        "rationale": "Check the first differences, the second differences, and the ratios of successive outputs."
       },
       {
         "id": "C",
-        "text": "Quadratic",
-        "rationale": "Check the first differences, the second differences, and the ratios of successive outputs."
+        "text": "Linear",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Linear",
+        "text": "Quadratic",
         "rationale": "Check the first differences, the second differences, and the ratios of successive outputs."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Each output is 2 times the one before: a constant ratio marks an exponential function.",
+    "correct_choice": "C",
+    "explanation": "The first differences are constant (−1), which marks a linear function.",
     "estimated_time_seconds": 80,
     "tags": [
       "functions",
@@ -595,72 +1283,27 @@
         "rows": [
           [
             "0",
-            "1"
+            "9"
           ],
           [
             "1",
-            "2"
-          ],
-          [
-            "2",
-            "4"
-          ],
-          [
-            "3",
             "8"
           ],
           [
+            "2",
+            "7"
+          ],
+          [
+            "3",
+            "6"
+          ],
+          [
             "4",
-            "16"
+            "5"
           ]
         ]
       }
     },
-    "answer_verification": "Exponential"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-models-easy-q12",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "function_models",
-    "lesson_id": "apprecalc-precalc-function-models-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "end_behavior",
-    "prompt": "For f(x) = 2x³ − 2x − 7, what does f(x) approach as x approaches −∞?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−∞",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "∞",
-        "rationale": "The leading term decides: check its sign and whether its degree is even or odd."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "A polynomial of degree 1 or more is unbounded at both ends."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "The leading coefficient is not a limit of the function."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "For large |x| the term 2x³ dominates. Its degree is odd and its coefficient is positive, so f(x) approaches −∞.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "end-behavior",
-      "family:pm_end_behavior"
-    ],
-    "answer_verification": "−∞"
+    "answer_verification": "Linear"
   }
 ]

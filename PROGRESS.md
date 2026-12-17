@@ -26,7 +26,34 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.5.0)
+## Latest state (v3.6.0)
+
+- **Graphs in Calculus AB, Calculus BC and Precalculus.** 28 graph families in
+  `calc_graphs.py` and `precalc_graphs.py`: limits, continuity and differentiability from
+  a graph, graphs of f', accumulation functions with semicircles, area between curves,
+  Riemann and trapezoid sums, velocity graphs, the Mean Value Theorem, slope fields,
+  logistic, parametric and polar curves; polynomial zeros, rational functions, sinusoids
+  with ticks in multiples of pi, transformations, inverses, residuals. 16,800 answers
+  recomputed from the figure data by a second method (`tools/audit/math_graphs.py`). Every
+  question in the three courses was redrawn, because a course draws from one random
+  stream (versions 1.3.0).
+- **Macroeconomics and Microeconomics checked against sources, with nine more graphs.**
+  70 third wrong definitions that repeated an earlier one and 19 near misses that were
+  fair examples replaced; 13,500 calculation questions recomputed from their own text
+  (one exchange-rate family had used an unrounded rate); monetary policy brought into
+  line with the ample-reserves framework the course now teaches; eight terms added per
+  course; new graphs for a competitive firm's cost curves, monopoly with average cost,
+  monopolistic competition, externalities, a tax, a labor market with one employer,
+  Lorenz curves, the Phillips curve and the market for reserves (versions 1.1.0).
+- **European History, first half.** Topics 1 to 5 checked row by row against sources;
+  wrong causes and effects that historians do give were replaced (version 1.1.0). Topics
+  6 to 10, the source passages and the chronology pairs are still to do.
+- **Previews.** `test/screenshots/math_graphs_preview_test.dart` and
+  `econ_graphs_preview_test.dart` render one figure per family with its question and
+  answer; each was looked at and worked from the picture.
+
+## State at v3.5.0
+
 
 - **Seven more exams (3.5.0).** PSAT 8/9 (`psat89`, the PSAT plan with its own seed and a
   240–1440 scale, `ScoreScale.psat1440`), AP Environmental Science (`apes`, `env_gen.py`),

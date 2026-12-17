@@ -10,39 +10,218 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definition",
-    "prompt": "What is the limit of ((1 + h)³ − 1) / h as h approaches 0?",
+    "subskill": "differentiability",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. At which value of x is f continuous but not differentiable?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "x = 1",
+        "rationale": "The graph is smooth there, so f is differentiable."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "That is the function value, not the derivative."
+        "text": "x = −3",
+        "rationale": "f is not continuous there."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; this limit is a derivative."
+        "text": "x = 3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "x = −1",
+        "rationale": "f is not continuous there."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The limit is the derivative of x³ at x = 1: 3·1² = 3.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "At x = 3 the graph is unbroken but comes to a sharp point, so the slopes from the two sides do not agree.",
+    "estimated_time_seconds": 90,
     "tags": [
+      "graph",
       "derivative",
-      "definition",
-      "family:dv_definition"
+      "differentiability",
+      "family:gd_differentiable"
     ],
-    "answer_verification": "val=3"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5.0,
+                -3.0
+              ],
+              [
+                -4.75,
+                -2.762
+              ],
+              [
+                -4.5,
+                -2.45
+              ],
+              [
+                -4.25,
+                -2.062
+              ],
+              [
+                -4.0,
+                -1.6
+              ],
+              [
+                -3.75,
+                -1.062
+              ],
+              [
+                -3.5,
+                -0.45
+              ],
+              [
+                -3.25,
+                0.237
+              ],
+              [
+                -3.0,
+                1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                3.0
+              ],
+              [
+                -2.75,
+                2.428
+              ],
+              [
+                -2.5,
+                1.912
+              ],
+              [
+                -2.25,
+                1.453
+              ],
+              [
+                -2.0,
+                1.05
+              ],
+              [
+                -1.75,
+                0.703
+              ],
+              [
+                -1.5,
+                0.412
+              ],
+              [
+                -1.25,
+                0.178
+              ],
+              [
+                -1.0,
+                0.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -1,
+                2
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                3,
+                0
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": -3,
+            "y": 1,
+            "color": "accent"
+          },
+          {
+            "x": -3,
+            "y": 3,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": -1,
+            "y": 0,
+            "color": "accent"
+          },
+          {
+            "x": -1,
+            "y": 2,
+            "open": true,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights -3 and 2; x = -3: break from height 1 to 3 (dot at 1); x = -1: break from height 0 to 2 (dot at 0); x = 3: sharp corner at height 0. Its pieces run (-5, -3) to (-3, 1); (-3, 3) to (-1, 0); (-1, 2) to (3, 0); (3, 0) to (5, 2). At x = -3 the graph breaks: the part on the left ends at (-3, 1) with a filled dot and the part on the right starts at (-3, 3) with an open circle. At x = -1 the graph breaks: the part on the left ends at (-1, 0) with a filled dot and the part on the right starts at (-1, 2) with an open circle. At (3, 0) the unbroken graph has a sharp corner. Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "x = 3"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-easy-b0002",
@@ -55,61 +234,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rates_of_change",
-    "prompt": "Using the table, what is the best estimate of f′(8)?",
+    "subskill": "definition",
+    "prompt": "What is the limit of ((2 + h)⁴ − 16) / h as h approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "9/7",
-        "rationale": "A derivative is a slope between nearby points, not f(x)/x."
+        "text": "64",
+        "rationale": "The power rule lowers the exponent by 1."
       },
       {
         "id": "B",
-        "text": "-3",
+        "text": "32",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "Subtract in the same order on top and bottom."
+        "text": "0",
+        "rationale": "0/0 is indeterminate; this limit is a derivative."
       },
       {
         "id": "D",
-        "text": "-6",
-        "rationale": "Divide the change in f by the change in x."
+        "text": "16",
+        "rationale": "That is the function value, not the derivative."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Use the two nearest points: (3 − 9)/(9 − 7) = −3.",
+    "explanation": "The limit is the derivative of x⁴ at x = 2: 4·2³ = 32.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "table",
-      "family:dv_estimate"
+      "definition",
+      "family:dv_definition"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "4",
-          "7",
-          "9",
-          "10"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "13",
-            "9",
-            "3",
-            "−3"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=-3"
+    "answer_verification": "val=32"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-easy-b0003",
@@ -122,39 +279,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definition",
-    "prompt": "What is the limit of ((3 + h)⁴ − 81) / h as h approaches 0?",
+    "subskill": "differentiability",
+    "prompt": "At what value of x is f(x) = 4|x + 1| − 2 not differentiable?",
     "choices": [
       {
         "id": "A",
-        "text": "324",
-        "rationale": "The power rule lowers the exponent by 1."
+        "text": "0",
+        "rationale": "The corner has been shifted away from 0."
       },
       {
         "id": "B",
-        "text": "81",
-        "rationale": "That is the function value, not the derivative."
+        "text": "-2",
+        "rationale": "That is the value of f at the corner."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; this limit is a derivative."
+        "text": "1",
+        "rationale": "The corner is where the expression inside the absolute value is zero."
       },
       {
         "id": "D",
-        "text": "108",
+        "text": "-1",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The limit is the derivative of x⁴ at x = 3: 4·3³ = 108.",
+    "explanation": "The graph has a corner where x + 1 = 0, that is at x = −1: the slopes on the two sides are −4 and 4.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "definition",
-      "family:dv_definition"
+      "differentiability",
+      "family:dv_differentiable"
     ],
-    "answer_verification": "val=108"
+    "answer_verification": "val=-1"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-easy-b0004",
@@ -167,39 +324,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "differentiability",
-    "prompt": "At what value of x is f(x) = 5|x + 3| − 1 not differentiable?",
+    "subskill": "tangent_lines",
+    "prompt": "At what value of x does the graph of f(x) = x² + x − 2 have a horizontal tangent?",
     "choices": [
       {
         "id": "A",
         "text": "-1",
-        "rationale": "That is the value of f at the corner."
+        "rationale": "The derivative of ax² is 2ax."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "The corner has been shifted away from 0."
+        "text": "1/2",
+        "rationale": "Solve 2ax + b = 0 carefully; the sign matters."
       },
       {
         "id": "C",
-        "text": "-3",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "The slope is 0 where f′(x) = 0."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "The corner is where the expression inside the absolute value is zero."
+        "text": "-1/2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The graph has a corner where x + 3 = 0, that is at x = −3: the slopes on the two sides are −5 and 5.",
+    "correct_choice": "D",
+    "explanation": "f′(x) = 2x + 1 = 0 gives x = −1/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "differentiability",
-      "family:dv_differentiable"
+      "tangent",
+      "family:dv_tangent_line"
     ],
-    "answer_verification": "val=-3"
+    "answer_verification": "val=-1/2"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-easy-b0005",
@@ -212,42 +369,418 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "differentiability",
-    "prompt": "At what value of x is f(x) = 5|x − 3| + 6 not differentiable?",
+    "subskill": "rates_of_change",
+    "prompt": "Using the table, what is the best estimate of f′(17/2)?",
     "choices": [
       {
         "id": "A",
+        "text": "1/3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "Divide the change in f by the change in x."
+      },
+      {
+        "id": "C",
+        "text": "1/7",
+        "rationale": "A derivative is a slope between nearby points, not f(x)/x."
+      },
+      {
+        "id": "D",
+        "text": "-1/3",
+        "rationale": "Subtract in the same order on top and bottom."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Use the two nearest points: (2 − 1)/(10 − 7) = 1/3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "table",
+      "family:dv_estimate"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "5",
+          "7",
+          "10",
+          "11"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "13",
+            "1",
+            "2",
+            "−7"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=1/3"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-definition-easy-b0006",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_definition",
+    "lesson_id": "apcalcab-calc-derivative-definition-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rates_of_change",
+    "prompt": "Using the table, what is the best estimate of f′(7/2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9",
+        "rationale": "Subtract in the same order on top and bottom."
+      },
+      {
+        "id": "B",
+        "text": "-9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "2/3",
+        "rationale": "A derivative is a slope between nearby points, not f(x)/x."
+      },
+      {
+        "id": "D",
+        "text": "-3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Use the two nearest points: (−7 − 2)/(4 − 3) = −9.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "table",
+      "family:dv_estimate"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "1",
+          "3",
+          "4",
+          "6"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "17",
+            "2",
+            "−7",
+            "−7"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=-9"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-definition-easy-b0007",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_definition",
+    "lesson_id": "apcalcab-calc-derivative-definition-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "differentiability",
+    "prompt": "At what value of x is f(x) = 5|x + 5| + 2 not differentiable?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "The corner is where the expression inside the absolute value is zero."
+      },
+      {
+        "id": "B",
+        "text": "-5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
         "text": "0",
         "rationale": "The corner has been shifted away from 0."
       },
       {
-        "id": "B",
-        "text": "6",
-        "rationale": "That is the value of f at the corner."
-      },
-      {
-        "id": "C",
-        "text": "-3",
-        "rationale": "The corner is where the expression inside the absolute value is zero."
-      },
-      {
         "id": "D",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "That is the value of f at the corner."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The graph has a corner where x − 3 = 0, that is at x = 3: the slopes on the two sides are −5 and 5.",
+    "correct_choice": "B",
+    "explanation": "The graph has a corner where x + 5 = 0, that is at x = −5: the slopes on the two sides are −5 and 5.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
       "differentiability",
       "family:dv_differentiable"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "val=-5"
   },
   {
-    "question_id": "apcalcab-calc-derivative-definition-easy-b0006",
+    "question_id": "apcalcab-calc-derivative-definition-easy-b0008",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_definition",
+    "lesson_id": "apcalcab-calc-derivative-definition-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "differentiability",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. At which value of x is f continuous but not differentiable?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x = 2",
+        "rationale": "f is not continuous there."
+      },
+      {
+        "id": "B",
+        "text": "x = −1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "x = −3",
+        "rationale": "The graph turns smoothly there, with a level tangent: f is differentiable."
+      },
+      {
+        "id": "D",
+        "text": "x = −4",
+        "rationale": "The graph is smooth there, so f is differentiable."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "At x = −1 the graph is unbroken but comes to a sharp point, so the slopes from the two sides do not agree.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "derivative",
+      "differentiability",
+      "family:gd_differentiable"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5.0,
+                1.0
+              ],
+              [
+                -4.75,
+                0.297
+              ],
+              [
+                -4.5,
+                -0.312
+              ],
+              [
+                -4.25,
+                -0.828
+              ],
+              [
+                -4.0,
+                -1.25
+              ],
+              [
+                -3.75,
+                -1.578
+              ],
+              [
+                -3.5,
+                -1.812
+              ],
+              [
+                -3.25,
+                -1.953
+              ],
+              [
+                -3.0,
+                -2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                -2.0
+              ],
+              [
+                -2.75,
+                -1.883
+              ],
+              [
+                -2.5,
+                -1.562
+              ],
+              [
+                -2.25,
+                -1.086
+              ],
+              [
+                -2.0,
+                -0.5
+              ],
+              [
+                -1.75,
+                0.148
+              ],
+              [
+                -1.5,
+                0.812
+              ],
+              [
+                -1.25,
+                1.445
+              ],
+              [
+                -1.0,
+                2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -1.0,
+                2.0
+              ],
+              [
+                -0.625,
+                1.32
+              ],
+              [
+                -0.25,
+                0.562
+              ],
+              [
+                0.125,
+                -0.227
+              ],
+              [
+                0.5,
+                -1.0
+              ],
+              [
+                0.875,
+                -1.711
+              ],
+              [
+                1.25,
+                -2.312
+              ],
+              [
+                1.625,
+                -2.758
+              ],
+              [
+                2.0,
+                -3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                2,
+                -3
+              ],
+              [
+                5,
+                -4
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": 2,
+            "y": -3,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights 1 and -4; x = -3: level turn at height -2; x = -1: sharp corner at height 2; x = 2: open circle at height -3, dot at 2. Its pieces run (-5, 1) to (-3, -2); (-3, -2) to (-1, 2); (-1, 2) to (2, -3); (2, -3) to (5, -4). At (-3, -2) the unbroken graph has a smooth turning point with a level tangent. At (-1, 2) the unbroken graph has a sharp corner. At x = 2 the curve passes through an open circle at (2, -3), and a separate filled dot is at (2, 2). Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "x = −1"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-definition-easy-b0009",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -262,8 +795,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "0/0 is indeterminate; this limit is a derivative."
       },
       {
         "id": "B",
@@ -272,8 +805,8 @@
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; this limit is a derivative."
+        "text": "2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
@@ -281,7 +814,7 @@
         "rationale": "That is the function value, not the derivative."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "C",
     "explanation": "The limit is the derivative of x² at x = 1: 2·1¹ = 2.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -292,7 +825,7 @@
     "answer_verification": "val=2"
   },
   {
-    "question_id": "apcalcab-calc-derivative-definition-easy-b0007",
+    "question_id": "apcalcab-calc-derivative-definition-easy-b0010",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -302,64 +835,42 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rates_of_change",
-    "prompt": "Using the table, what is the best estimate of f′(7/2)?",
+    "subskill": "differentiability",
+    "prompt": "At what value of x is f(x) = 5|x − 5| − 1 not differentiable?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Divide the change in f by the change in x."
+        "text": "0",
+        "rationale": "The corner has been shifted away from 0."
       },
       {
         "id": "B",
-        "text": "2/3",
+        "text": "5",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-2/3",
-        "rationale": "Subtract in the same order on top and bottom."
+        "text": "-1",
+        "rationale": "That is the value of f at the corner."
       },
       {
         "id": "D",
-        "text": "3/2",
-        "rationale": "A derivative is a slope between nearby points, not f(x)/x."
+        "text": "-5",
+        "rationale": "The corner is where the expression inside the absolute value is zero."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Use the two nearest points: (5 − 3)/(5 − 2) = 2/3.",
+    "explanation": "The graph has a corner where x − 5 = 0, that is at x = 5: the slopes on the two sides are −5 and 5.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "table",
-      "family:dv_estimate"
+      "differentiability",
+      "family:dv_differentiable"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "2",
-          "5",
-          "11"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "−7",
-            "3",
-            "5",
-            "−2"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=2/3"
+    "answer_verification": "val=5"
   },
   {
-    "question_id": "apcalcab-calc-derivative-definition-easy-b0008",
+    "question_id": "apcalcab-calc-derivative-definition-easy-b0011",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -369,64 +880,239 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rates_of_change",
-    "prompt": "Using the table, what is the best estimate of f′(7/2)?",
+    "subskill": "differentiability",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. At which value of x is f continuous but not differentiable?",
     "choices": [
       {
         "id": "A",
-        "text": "-8/5",
+        "text": "x = −3",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "A derivative is a slope between nearby points, not f(x)/x."
+        "text": "x = 1",
+        "rationale": "The graph turns smoothly there, with a level tangent: f is differentiable."
       },
       {
         "id": "C",
-        "text": "-8",
-        "rationale": "Divide the change in f by the change in x."
+        "text": "x = 3",
+        "rationale": "f is not continuous there."
       },
       {
         "id": "D",
-        "text": "8/5",
-        "rationale": "Subtract in the same order on top and bottom."
+        "text": "x = −1",
+        "rationale": "The graph is smooth there, so f is differentiable."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Use the two nearest points: (−4 − 4)/(6 − 1) = −8/5.",
-    "estimated_time_seconds": 80,
+    "explanation": "At x = −3 the graph is unbroken but comes to a sharp point, so the slopes from the two sides do not agree.",
+    "estimated_time_seconds": 90,
     "tags": [
+      "graph",
       "derivative",
-      "table",
-      "family:dv_estimate"
+      "differentiability",
+      "family:gd_differentiable"
     ],
     "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "6",
-          "10"
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
         ],
-        "rows": [
-          [
-            "f(x)",
-            "6",
-            "4",
-            "−4",
-            "10"
-          ]
-        ]
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5,
+                1
+              ],
+              [
+                -3,
+                -1
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                -1.0
+              ],
+              [
+                -2.5,
+                -0.584
+              ],
+              [
+                -2.0,
+                -0.109
+              ],
+              [
+                -1.5,
+                0.389
+              ],
+              [
+                -1.0,
+                0.875
+              ],
+              [
+                -0.5,
+                1.314
+              ],
+              [
+                0.0,
+                1.672
+              ],
+              [
+                0.5,
+                1.912
+              ],
+              [
+                1.0,
+                2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                1.0,
+                2.0
+              ],
+              [
+                1.25,
+                1.922
+              ],
+              [
+                1.5,
+                1.688
+              ],
+              [
+                1.75,
+                1.297
+              ],
+              [
+                2.0,
+                0.75
+              ],
+              [
+                2.25,
+                0.047
+              ],
+              [
+                2.5,
+                -0.812
+              ],
+              [
+                2.75,
+                -1.828
+              ],
+              [
+                3.0,
+                -3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                3.25,
+                1.381
+              ],
+              [
+                3.5,
+                1.725
+              ],
+              [
+                3.75,
+                2.031
+              ],
+              [
+                4.0,
+                2.3
+              ],
+              [
+                4.25,
+                2.531
+              ],
+              [
+                4.5,
+                2.725
+              ],
+              [
+                4.75,
+                2.881
+              ],
+              [
+                5.0,
+                3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": 3,
+            "y": -3,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": 1,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights 1 and 3; x = -3: sharp corner at height -1; x = 1: level turn at height 2; x = 3: break from height -3 to 1 (dot at 1). Its pieces run (-5, 1) to (-3, -1); (-3, -1) to (1, 2); (1, 2) to (3, -3); (3, 1) to (5, 3). At (-3, -1) the unbroken graph has a sharp corner. At (1, 2) the unbroken graph has a smooth turning point with a level tangent. At x = 3 the graph breaks: the part on the left ends at (3, -3) with an open circle and the part on the right starts at (3, 1) with a filled dot. Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "val=-8/5"
+    "answer_verification": "x = −3"
   },
   {
-    "question_id": "apcalcab-calc-derivative-definition-easy-b0009",
+    "question_id": "apcalcab-calc-derivative-definition-easy-b0012",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -436,42 +1122,87 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "tangent_lines",
-    "prompt": "At what value of x does the graph of f(x) = 3x² + 2x + 4 have a horizontal tangent?",
+    "subskill": "differentiability",
+    "prompt": "At what value of x is f(x) = 5|x + 1| + 6 not differentiable?",
     "choices": [
       {
         "id": "A",
-        "text": "1/3",
-        "rationale": "Solve 2ax + b = 0 carefully; the sign matters."
+        "text": "6",
+        "rationale": "That is the value of f at the corner."
       },
       {
         "id": "B",
-        "text": "-1/3",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "The corner is where the expression inside the absolute value is zero."
       },
       {
         "id": "C",
         "text": "0",
-        "rationale": "The slope is 0 where f′(x) = 0."
+        "rationale": "The corner has been shifted away from 0."
       },
       {
         "id": "D",
-        "text": "-2/3",
-        "rationale": "The derivative of ax² is 2ax."
+        "text": "-1",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f′(x) = 6x + 2 = 0 gives x = −1/3.",
+    "correct_choice": "D",
+    "explanation": "The graph has a corner where x + 1 = 0, that is at x = −1: the slopes on the two sides are −5 and 5.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "tangent",
-      "family:dv_tangent_line"
+      "differentiability",
+      "family:dv_differentiable"
     ],
-    "answer_verification": "val=-1/3"
+    "answer_verification": "val=-1"
   },
   {
-    "question_id": "apcalcab-calc-derivative-definition-easy-b0010",
+    "question_id": "apcalcab-calc-derivative-definition-easy-b0013",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_basics",
+    "skill": "derivative_definition",
+    "lesson_id": "apcalcab-calc-derivative-definition-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "definition",
+    "prompt": "What is the limit of ((4 + h)³ − 64) / h as h approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "48",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "0/0 is indeterminate; this limit is a derivative."
+      },
+      {
+        "id": "C",
+        "text": "192",
+        "rationale": "The power rule lowers the exponent by 1."
+      },
+      {
+        "id": "D",
+        "text": "64",
+        "rationale": "That is the function value, not the derivative."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The limit is the derivative of x³ at x = 4: 3·4² = 48.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "definition",
+      "family:dv_definition"
+    ],
+    "answer_verification": "val=48"
+  },
+  {
+    "question_id": "apcalcab-calc-derivative-definition-easy-b0014",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -516,186 +1247,6 @@
     "answer_verification": "val=4"
   },
   {
-    "question_id": "apcalcab-calc-derivative-definition-easy-b0011",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_definition",
-    "lesson_id": "apcalcab-calc-derivative-definition-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "definition",
-    "prompt": "What is the limit of ((3 + h)³ − 27) / h as h approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; this limit is a derivative."
-      },
-      {
-        "id": "B",
-        "text": "27",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "22",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "81",
-        "rationale": "The power rule lowers the exponent by 1."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The limit is the derivative of x³ at x = 3: 3·3² = 27.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "definition",
-      "family:dv_definition"
-    ],
-    "answer_verification": "val=27"
-  },
-  {
-    "question_id": "apcalcab-calc-derivative-definition-easy-b0012",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_definition",
-    "lesson_id": "apcalcab-calc-derivative-definition-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "definition",
-    "prompt": "What is the limit of ((4 + h)⁴ − 256) / h as h approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "256",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1024",
-        "rationale": "The power rule lowers the exponent by 1."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; this limit is a derivative."
-      },
-      {
-        "id": "D",
-        "text": "254",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The limit is the derivative of x⁴ at x = 4: 4·4³ = 256.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "definition",
-      "family:dv_definition"
-    ],
-    "answer_verification": "val=256"
-  },
-  {
-    "question_id": "apcalcab-calc-derivative-definition-easy-b0013",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_definition",
-    "lesson_id": "apcalcab-calc-derivative-definition-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "differentiability",
-    "prompt": "At what value of x is f(x) = 3|x + 4| − 2 not differentiable?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "The corner is where the expression inside the absolute value is zero."
-      },
-      {
-        "id": "B",
-        "text": "-4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-2",
-        "rationale": "That is the value of f at the corner."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "The corner has been shifted away from 0."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The graph has a corner where x + 4 = 0, that is at x = −4: the slopes on the two sides are −3 and 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "differentiability",
-      "family:dv_differentiable"
-    ],
-    "answer_verification": "val=-4"
-  },
-  {
-    "question_id": "apcalcab-calc-derivative-definition-easy-b0014",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_basics",
-    "skill": "derivative_definition",
-    "lesson_id": "apcalcab-calc-derivative-definition-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "tangent_lines",
-    "prompt": "At what value of x does the graph of f(x) = −4x² − x + 6 have a horizontal tangent?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/8",
-        "rationale": "Solve 2ax + b = 0 carefully; the sign matters."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "The slope is 0 where f′(x) = 0."
-      },
-      {
-        "id": "C",
-        "text": "-1/4",
-        "rationale": "The derivative of ax² is 2ax."
-      },
-      {
-        "id": "D",
-        "text": "-1/8",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "f′(x) = −8x − 1 = 0 gives x = −1/8.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "tangent",
-      "family:dv_tangent_line"
-    ],
-    "answer_verification": "val=-1/8"
-  },
-  {
     "question_id": "apcalcab-calc-derivative-definition-easy-b0015",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
@@ -707,31 +1258,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "rates_of_change",
-    "prompt": "Using the table, what is the best estimate of f′(17/2)?",
+    "prompt": "Using the table, what is the best estimate of f′(9/2)?",
     "choices": [
       {
         "id": "A",
-        "text": "-1/2",
-        "rationale": "A derivative is a slope between nearby points, not f(x)/x."
+        "text": "-4",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "3",
+        "text": "4",
         "rationale": "Subtract in the same order on top and bottom."
       },
       {
         "id": "C",
-        "text": "-3",
-        "rationale": "Correct."
+        "text": "-1/2",
+        "rationale": "A derivative is a slope between nearby points, not f(x)/x."
       },
       {
         "id": "D",
-        "text": "-7/3",
+        "text": "-5",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Use the two nearest points: (−7 − −4)/(9 − 8) = −3.",
+    "correct_choice": "A",
+    "explanation": "Use the two nearest points: (−6 − −2)/(5 − 4) = −4.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
@@ -744,23 +1295,23 @@
         "caption": "Selected values of f",
         "headers": [
           "x",
+          "3",
+          "4",
           "5",
-          "8",
-          "9",
-          "11"
+          "12"
         ],
         "rows": [
           [
             "f(x)",
-            "9",
-            "−4",
-            "−7",
-            "12"
+            "4",
+            "−2",
+            "−6",
+            "17"
           ]
         ]
       }
     },
-    "answer_verification": "val=-3"
+    "answer_verification": "val=-4"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-easy-b0016",
@@ -774,38 +1325,235 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "differentiability",
-    "prompt": "At what value of x is f(x) = 4|x + 3| + 3 not differentiable?",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. At which value of x is f continuous but not differentiable?",
     "choices": [
       {
         "id": "A",
-        "text": "-2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "-3",
+        "text": "x = 3",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "x = −4",
+        "rationale": "The graph is smooth there, so f is differentiable."
+      },
+      {
         "id": "C",
-        "text": "0",
-        "rationale": "The corner has been shifted away from 0."
+        "text": "x = 1",
+        "rationale": "The graph turns smoothly there, with a level tangent: f is differentiable."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "The corner is where the expression inside the absolute value is zero."
+        "text": "x = −1",
+        "rationale": "f is not continuous there."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The graph has a corner where x + 3 = 0, that is at x = −3: the slopes on the two sides are −4 and 4.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "At x = 3 the graph is unbroken but comes to a sharp point, so the slopes from the two sides do not agree.",
+    "estimated_time_seconds": 90,
     "tags": [
+      "graph",
       "derivative",
       "differentiability",
-      "family:dv_differentiable"
+      "family:gd_differentiable"
     ],
-    "answer_verification": "val=-3"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5.0,
+                -1.0
+              ],
+              [
+                -4.5,
+                -0.763
+              ],
+              [
+                -4.0,
+                -0.45
+              ],
+              [
+                -3.5,
+                -0.062
+              ],
+              [
+                -3.0,
+                0.4
+              ],
+              [
+                -2.5,
+                0.938
+              ],
+              [
+                -2.0,
+                1.55
+              ],
+              [
+                -1.5,
+                2.237
+              ],
+              [
+                -1.0,
+                3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -1.0,
+                -1.0
+              ],
+              [
+                -0.75,
+                -0.531
+              ],
+              [
+                -0.5,
+                -0.125
+              ],
+              [
+                -0.25,
+                0.219
+              ],
+              [
+                0.0,
+                0.5
+              ],
+              [
+                0.25,
+                0.719
+              ],
+              [
+                0.5,
+                0.875
+              ],
+              [
+                0.75,
+                0.969
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                1.0,
+                1.0
+              ],
+              [
+                1.25,
+                0.883
+              ],
+              [
+                1.5,
+                0.562
+              ],
+              [
+                1.75,
+                0.086
+              ],
+              [
+                2.0,
+                -0.5
+              ],
+              [
+                2.25,
+                -1.148
+              ],
+              [
+                2.5,
+                -1.812
+              ],
+              [
+                2.75,
+                -2.445
+              ],
+              [
+                3.0,
+                -3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                3,
+                -3
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": -1,
+            "y": 3,
+            "color": "accent"
+          },
+          {
+            "x": -1,
+            "y": -1,
+            "open": true,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights -1 and 2; x = -1: break from height 3 to -1 (dot at 3); x = 1: level turn at height 1; x = 3: sharp corner at height -3. Its pieces run (-5, -1) to (-1, 3); (-1, -1) to (1, 1); (1, 1) to (3, -3); (3, -3) to (5, 2). At x = -1 the graph breaks: the part on the left ends at (-1, 3) with a filled dot and the part on the right starts at (-1, -1) with an open circle. At (1, 1) the unbroken graph has a smooth turning point with a level tangent. At (3, -3) the unbroken graph has a sharp corner. Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "x = 3"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-easy-b0017",
@@ -818,61 +1566,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rates_of_change",
-    "prompt": "Using the table, what is the best estimate of f′(13/2)?",
+    "subskill": "definition",
+    "prompt": "What is the limit of ((1 + h)³ − 1) / h as h approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "-1",
-        "rationale": "A derivative is a slope between nearby points, not f(x)/x."
+        "text": "0",
+        "rationale": "0/0 is indeterminate; this limit is a derivative."
       },
       {
         "id": "B",
-        "text": "-17/5",
-        "rationale": "Subtract in the same order on top and bottom."
-      },
-      {
-        "id": "C",
-        "text": "17/5",
+        "text": "3",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "1",
+        "rationale": "That is the function value, not the derivative."
+      },
+      {
         "id": "D",
-        "text": "17",
-        "rationale": "Divide the change in f by the change in x."
+        "text": "8",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Use the two nearest points: (13 − −4)/(9 − 4) = 17/5.",
+    "correct_choice": "B",
+    "explanation": "The limit is the derivative of x³ at x = 1: 3·1² = 3.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
-      "table",
-      "family:dv_estimate"
+      "definition",
+      "family:dv_definition"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "1",
-          "4",
-          "9",
-          "11"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "11",
-            "−4",
-            "13",
-            "7"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=17/5"
+    "answer_verification": "val=3"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-easy-b0018",
@@ -886,38 +1612,283 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "differentiability",
-    "prompt": "At what value of x is f(x) = 4|x − 6| − 5 not differentiable?",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. At which value of x is f continuous but not differentiable?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "Correct."
+        "text": "x = 1",
+        "rationale": "f is not continuous there."
       },
       {
         "id": "B",
-        "text": "-5",
-        "rationale": "That is the value of f at the corner."
+        "text": "x = 3",
+        "rationale": "f is not continuous there."
       },
       {
         "id": "C",
-        "text": "-6",
-        "rationale": "The corner is where the expression inside the absolute value is zero."
+        "text": "x = −3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "The corner has been shifted away from 0."
+        "text": "x = −2",
+        "rationale": "The graph is smooth there, so f is differentiable."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The graph has a corner where x − 6 = 0, that is at x = 6: the slopes on the two sides are −4 and 4.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "At x = −3 the graph is unbroken but comes to a sharp point, so the slopes from the two sides do not agree.",
+    "estimated_time_seconds": 90,
     "tags": [
+      "graph",
       "derivative",
       "differentiability",
-      "family:dv_differentiable"
+      "family:gd_differentiable"
     ],
-    "answer_verification": "val=6"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5.0,
+                -3.0
+              ],
+              [
+                -4.4047,
+                -2.1605
+              ],
+              [
+                -3.941,
+                -1.4198
+              ],
+              [
+                -3.5926,
+                -0.7778
+              ],
+              [
+                -3.3429,
+                -0.2346
+              ],
+              [
+                -3.1756,
+                0.2099
+              ],
+              [
+                -3.0741,
+                0.5556
+              ],
+              [
+                -3.0219,
+                0.8025
+              ],
+              [
+                -3.0027,
+                0.9506
+              ],
+              [
+                -3.0,
+                1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                1.0
+              ],
+              [
+                -2.9945,
+                0.9506
+              ],
+              [
+                -2.9561,
+                0.8025
+              ],
+              [
+                -2.8519,
+                0.5556
+              ],
+              [
+                -2.6488,
+                0.2099
+              ],
+              [
+                -2.3141,
+                -0.2346
+              ],
+              [
+                -1.8148,
+                -0.7778
+              ],
+              [
+                -1.118,
+                -1.4198
+              ],
+              [
+                -0.1907,
+                -2.1605
+              ],
+              [
+                1.0,
+                -3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                1.0,
+                -1.0
+              ],
+              [
+                1.25,
+                -0.297
+              ],
+              [
+                1.5,
+                0.312
+              ],
+              [
+                1.75,
+                0.828
+              ],
+              [
+                2.0,
+                1.25
+              ],
+              [
+                2.25,
+                1.578
+              ],
+              [
+                2.5,
+                1.812
+              ],
+              [
+                2.75,
+                1.953
+              ],
+              [
+                3.0,
+                2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                3.0,
+                2.0
+              ],
+              [
+                3.25,
+                1.969
+              ],
+              [
+                3.5,
+                1.875
+              ],
+              [
+                3.75,
+                1.719
+              ],
+              [
+                4.0,
+                1.5
+              ],
+              [
+                4.25,
+                1.219
+              ],
+              [
+                4.5,
+                0.875
+              ],
+              [
+                4.75,
+                0.469
+              ],
+              [
+                5.0,
+                0.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": -3,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 1,
+            "y": -1,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": 2,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": -2,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights -3 and 0; x = -3: cusp at height 1; x = 1: break from height -3 to -1 (dot at -1); x = 3: open circle at height 2, dot at -2. Its pieces run (-5, -3) to (-3, 1); (-3, 1) to (1, -3); (1, -1) to (3, 2); (3, 2) to (5, 0). At (-3, 1) the unbroken graph has a sharp point where the curve is vertical on both sides (a cusp). At x = 1 the graph breaks: the part on the left ends at (1, -3) with an open circle and the part on the right starts at (1, -1) with a filled dot. At x = 3 the curve passes through an open circle at (3, 2), and a separate filled dot is at (3, -2). Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "x = −3"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-easy-b0019",
@@ -931,38 +1902,278 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "differentiability",
-    "prompt": "At what value of x is f(x) = 5|x + 4| + 6 not differentiable?",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. At which value of x is f continuous but not differentiable?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "The corner is where the expression inside the absolute value is zero."
+        "text": "x = 1",
+        "rationale": "f is not continuous there."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "The corner has been shifted away from 0."
+        "text": "x = 0",
+        "rationale": "The graph is smooth there, so f is differentiable."
       },
       {
         "id": "C",
-        "text": "-4",
-        "rationale": "Correct."
+        "text": "x = 3",
+        "rationale": "f is not continuous there."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "That is the value of f at the corner."
+        "text": "x = −2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The graph has a corner where x + 4 = 0, that is at x = −4: the slopes on the two sides are −5 and 5.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "At x = −2 the graph is unbroken but comes to a sharp point, so the slopes from the two sides do not agree.",
+    "estimated_time_seconds": 90,
     "tags": [
+      "graph",
       "derivative",
       "differentiability",
-      "family:dv_differentiable"
+      "family:gd_differentiable"
     ],
-    "answer_verification": "val=-4"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5.0,
+                3.0
+              ],
+              [
+                -4.107,
+                2.1605
+              ],
+              [
+                -3.4115,
+                1.4198
+              ],
+              [
+                -2.8889,
+                0.7778
+              ],
+              [
+                -2.5144,
+                0.2346
+              ],
+              [
+                -2.2634,
+                -0.2099
+              ],
+              [
+                -2.1111,
+                -0.5556
+              ],
+              [
+                -2.0329,
+                -0.8025
+              ],
+              [
+                -2.0041,
+                -0.9506
+              ],
+              [
+                -2.0,
+                -1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -2.0,
+                -1.0
+              ],
+              [
+                -1.9959,
+                -0.9506
+              ],
+              [
+                -1.9671,
+                -0.8025
+              ],
+              [
+                -1.8889,
+                -0.5556
+              ],
+              [
+                -1.7366,
+                -0.2099
+              ],
+              [
+                -1.4856,
+                0.2346
+              ],
+              [
+                -1.1111,
+                0.7778
+              ],
+              [
+                -0.5885,
+                1.4198
+              ],
+              [
+                0.107,
+                2.1605
+              ],
+              [
+                1.0,
+                3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                1.0,
+                3.0
+              ],
+              [
+                1.25,
+                2.785
+              ],
+              [
+                1.5,
+                2.219
+              ],
+              [
+                1.75,
+                1.418
+              ],
+              [
+                2.0,
+                0.5
+              ],
+              [
+                2.25,
+                -0.418
+              ],
+              [
+                2.5,
+                -1.219
+              ],
+              [
+                2.75,
+                -1.785
+              ],
+              [
+                3.0,
+                -2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                3.0,
+                -2.0
+              ],
+              [
+                3.25,
+                -1.953
+              ],
+              [
+                3.5,
+                -1.812
+              ],
+              [
+                3.75,
+                -1.578
+              ],
+              [
+                4.0,
+                -1.25
+              ],
+              [
+                4.25,
+                -0.828
+              ],
+              [
+                4.5,
+                -0.312
+              ],
+              [
+                4.75,
+                0.297
+              ],
+              [
+                5.0,
+                1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 3,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 1,
+            "y": 1,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": -2,
+            "open": true,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights 3 and 1; x = -2: cusp at height -1; x = 1: open circle at height 3, dot at 1; x = 3: open circle at height -2, no dot. Its pieces run (-5, 3) to (-2, -1); (-2, -1) to (1, 3); (1, 3) to (3, -2); (3, -2) to (5, 1). At (-2, -1) the unbroken graph has a sharp point where the curve is vertical on both sides (a cusp). At x = 1 the curve passes through an open circle at (1, 3), and a separate filled dot is at (1, 1). At x = 3 the curve passes through an open circle at (3, -2); no dot is drawn at that x-value. Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "x = −2"
   },
   {
     "question_id": "apcalcab-calc-derivative-definition-easy-b0020",
@@ -976,37 +2187,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "differentiability",
-    "prompt": "At what value of x is f(x) = 5|x − 5| − 5 not differentiable?",
+    "prompt": "At what value of x is f(x) = 4|x + 2| − 2 not differentiable?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "The corner has been shifted away from 0."
-      },
-      {
-        "id": "B",
-        "text": "5",
+        "text": "-2",
         "rationale": "Correct."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "-5",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "2",
         "rationale": "The corner is where the expression inside the absolute value is zero."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "0",
+        "rationale": "The corner has been shifted away from 0."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The graph has a corner where x − 5 = 0, that is at x = 5: the slopes on the two sides are −5 and 5.",
+    "correct_choice": "A",
+    "explanation": "The graph has a corner where x + 2 = 0, that is at x = −2: the slopes on the two sides are −4 and 4.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
       "differentiability",
       "family:dv_differentiable"
     ],
-    "answer_verification": "val=5"
+    "answer_verification": "val=-2"
   }
 ]

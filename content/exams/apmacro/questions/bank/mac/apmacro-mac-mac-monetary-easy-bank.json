@@ -10,40 +10,108 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "Which statement best defines “loanable funds market”?",
+    "subskill": "reserve_market",
+    "prompt": "DR is banks' demand for reserves and SR the supply set by the central bank. The discount rate is 6%, and the central bank pays 4% interest on reserves. What is the policy rate, the rate at which banks lend reserves to one another overnight?",
     "choices": [
       {
         "id": "A",
-        "text": "The market in which currencies are exchanged",
-        "rationale": "That changes a key part of the definition."
+        "text": "4%",
+        "rationale": "Read the rate where SR crosses DR."
       },
       {
         "id": "B",
-        "text": "The market in which the central bank buys and sells government bonds, setting the nominal interest rate",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "C",
-        "text": "The market in which savers supply funds and borrowers demand them, setting the real interest rate",
+        "text": "5%",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "2%",
+        "rationale": "Close, but not what the numbers give: work the last step again."
+      },
+      {
         "id": "D",
-        "text": "The market in which shares of corporations are bought and sold, setting share prices",
-        "rationale": "That changes a key part of the definition."
+        "text": "3%",
+        "rationale": "Read the interest rate on the vertical axis, not the quantity of reserves."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Loanable funds market: the market in which savers supply funds and borrowers demand them, setting the real interest rate.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "SR stands at $300 billion and crosses DR at 5%.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "ma_moneta",
-      "macroeconomics",
-      "meaning",
-      "family:ma_moneta_meaning"
+      "graph",
+      "family:ag_reserves"
     ],
-    "answer_verification": "The market in which savers supply funds and borrowers demand them, setting the real interest rate"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "The market for bank reserves",
+        "x_label": "Quantity of reserves ($ billions)",
+        "y_label": "Interest rate (%)",
+        "x_min": 0,
+        "x_max": 600,
+        "y_min": 0,
+        "y_max": 8,
+        "x_ticks": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600
+        ],
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "lines": [
+          {
+            "label": "DR",
+            "points": [
+              [
+                0,
+                6
+              ],
+              [
+                200,
+                6
+              ],
+              [
+                400,
+                4
+              ],
+              [
+                600,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "SR",
+            "points": [
+              [
+                300,
+                0
+              ],
+              [
+                300,
+                8
+              ]
+            ]
+          }
+        ],
+        "alt": "DR runs from (0, 6) through (200, 6), (400, 4) to (600, 4). SR runs from (300, 0) to (300, 8). Horizontal axis: Quantity of reserves ($ billions), 0 to 600. Vertical axis: Interest rate (%), 0 to 8."
+      }
+    },
+    "answer_verification": "5%"
   },
   {
     "question_id": "apmacro-mac-mac-monetary-easy-b0002",
@@ -56,135 +124,41 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "When interest rates fall, people keep more of their wealth in cash and checking accounts. Which of the following does this best illustrate?",
+    "subskill": "quantity_theory",
+    "prompt": "An economy's nominal GDP is $48 trillion and its money supply is $8 trillion. What is the velocity of money?",
     "choices": [
       {
         "id": "A",
-        "text": "Central bank",
-        "rationale": "The situation does not show that."
+        "text": "3",
+        "rationale": "That is half the answer: check each step of the calculation."
       },
       {
         "id": "B",
-        "text": "Interest on reserves",
-        "rationale": "The situation does not show that."
+        "text": "384",
+        "rationale": "Divide nominal GDP by the money supply; do not multiply."
       },
       {
         "id": "C",
-        "text": "Money demand",
+        "text": "6",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Reserve requirement",
-        "rationale": "The situation does not show that."
+        "text": "0.17",
+        "rationale": "Divide nominal GDP by the money supply, not the reverse."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The situation shows money demand: the amount of wealth people want to hold as cash and checking balances at each interest rate.",
+    "explanation": "MV = PQ, so V = PQ ÷ M = 48 ÷ 8 = 6.",
     "estimated_time_seconds": 80,
     "tags": [
-      "ma_moneta",
-      "macroeconomics",
-      "application",
-      "family:ma_moneta_apply"
+      "velocity",
+      "family:ma_velocity"
     ],
-    "answer_verification": "Money demand"
+    "answer_verification": "6"
   },
   {
     "question_id": "apmacro-mac-mac-monetary-easy-b0003",
-    "exam_id": "apmacro",
-    "exam_name": "AP Macro",
-    "domain": "macroeconomics",
-    "section": "mac_u4",
-    "skill": "mac_monetary",
-    "lesson_id": "apmacro-mac-mac-monetary-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "The rate the central bank pays banks on the balances they hold with it. Which term does this describe?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Money demand",
-        "rationale": "That term has a different meaning."
-      },
-      {
-        "id": "B",
-        "text": "Interest on reserves",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Expansionary monetary policy",
-        "rationale": "That term has a different meaning."
-      },
-      {
-        "id": "D",
-        "text": "Loanable funds market",
-        "rationale": "That term has a different meaning."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Interest on reserves: the rate the central bank pays banks on the balances they hold with it.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "ma_moneta",
-      "macroeconomics",
-      "definition",
-      "family:ma_moneta_define"
-    ],
-    "answer_verification": "Interest on reserves"
-  },
-  {
-    "question_id": "apmacro-mac-mac-monetary-easy-b0004",
-    "exam_id": "apmacro",
-    "exam_name": "AP Macro",
-    "domain": "macroeconomics",
-    "section": "mac_u4",
-    "skill": "mac_monetary",
-    "lesson_id": "apmacro-mac-mac-monetary-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "Which statement best defines “federal funds rate”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The interest rate the federal government pays on its bonds",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "B",
-        "text": "The interest rate that the Treasury pays on the bonds it sells to the public",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "C",
-        "text": "The interest rate banks charge one another on overnight loans of reserves",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "The interest rate the central bank charges on loans it makes to banks",
-        "rationale": "That changes a key part of the definition."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Federal funds rate: the interest rate banks charge one another on overnight loans of reserves.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "ma_moneta",
-      "macroeconomics",
-      "meaning",
-      "family:ma_moneta_meaning"
-    ],
-    "answer_verification": "The interest rate banks charge one another on overnight loans of reserves"
-  },
-  {
-    "question_id": "apmacro-mac-mac-monetary-easy-b0005",
     "exam_id": "apmacro",
     "exam_name": "AP Macro",
     "domain": "macroeconomics",
@@ -199,26 +173,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "The interest rate banks charge their most reliable business customers",
+        "text": "The interest rate at which the Treasury borrows by selling short-term bills",
         "rationale": "That changes a key part of the definition."
       },
       {
         "id": "B",
-        "text": "The amount by which a bond's price is below its face value",
+        "text": "The interest rate that banks charge their most creditworthy business borrowers for short-term loans",
         "rationale": "That changes a key part of the definition."
       },
       {
         "id": "C",
-        "text": "The interest rate the central bank charges on loans it makes to commercial banks",
-        "rationale": "Correct."
+        "text": "The amount by which a bond's price is below its face value",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "D",
-        "text": "The interest rate that banks charge their most creditworthy business borrowers for short-term loans",
-        "rationale": "That changes a key part of the definition."
+        "text": "The interest rate the central bank charges on loans it makes to commercial banks",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "D",
     "explanation": "Discount rate: the interest rate the central bank charges on loans it makes to commercial banks.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -228,6 +202,96 @@
       "family:ma_moneta_meaning"
     ],
     "answer_verification": "The interest rate the central bank charges on loans it makes to commercial banks"
+  },
+  {
+    "question_id": "apmacro-mac-mac-monetary-easy-b0004",
+    "exam_id": "apmacro",
+    "exam_name": "AP Macro",
+    "domain": "macroeconomics",
+    "section": "mac_u4",
+    "skill": "mac_monetary",
+    "lesson_id": "apmacro-mac-mac-monetary-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "quantity_theory",
+    "prompt": "An economy's nominal GDP is $20 trillion and its money supply is $5 trillion. What is the velocity of money?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.25",
+        "rationale": "Divide nominal GDP by the money supply, not the reverse."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "That is half the answer: check each step of the calculation."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "Close, but not what the numbers give: work the last step again."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "MV = PQ, so V = PQ ÷ M = 20 ÷ 5 = 4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "velocity",
+      "family:ma_velocity"
+    ],
+    "answer_verification": "4"
+  },
+  {
+    "question_id": "apmacro-mac-mac-monetary-easy-b0005",
+    "exam_id": "apmacro",
+    "exam_name": "AP Macro",
+    "domain": "macroeconomics",
+    "section": "mac_u4",
+    "skill": "mac_monetary",
+    "lesson_id": "apmacro-mac-mac-monetary-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "definitions",
+    "prompt": "A banking system in which reserves are scarce enough that small changes in their quantity move interest rates. Which term does this describe?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Interest on reserves",
+        "rationale": "That term has a different meaning."
+      },
+      {
+        "id": "B",
+        "text": "Money demand",
+        "rationale": "That term has a different meaning."
+      },
+      {
+        "id": "C",
+        "text": "Quantity theory of money",
+        "rationale": "That term has a different meaning."
+      },
+      {
+        "id": "D",
+        "text": "Limited reserves",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Limited reserves: a banking system in which reserves are scarce enough that small changes in their quantity move interest rates.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "ma_moneta",
+      "macroeconomics",
+      "definition",
+      "family:ma_moneta_define"
+    ],
+    "answer_verification": "Limited reserves"
   },
   {
     "question_id": "apmacro-mac-mac-monetary-easy-b0006",
@@ -240,40 +304,40 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "The Fed raises what it pays banks on their deposits at the Fed, so banks lend less to others. Which of the following does this best illustrate?",
+    "subskill": "definitions",
+    "prompt": "Which statement best defines “ample reserves”?",
     "choices": [
       {
         "id": "A",
-        "text": "Interest on reserves",
-        "rationale": "Correct."
+        "text": "A banking system in which banks must hold every dollar of their deposits and may lend none of it",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "B",
-        "text": "Quantity theory of money",
-        "rationale": "The situation does not show that."
+        "text": "A banking system in which reserves are so scarce that small changes in their quantity move interest rates",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "C",
-        "text": "Loanable funds market",
-        "rationale": "The situation does not show that."
+        "text": "A banking system in which the central bank pays no interest on banks' balances",
+        "rationale": "That changes a key part of the definition."
       },
       {
         "id": "D",
-        "text": "Expansionary monetary policy",
-        "rationale": "The situation does not show that."
+        "text": "A banking system in which banks hold so many reserves that small changes in their quantity do not move interest rates",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The situation shows interest on reserves: the rate the central bank pays banks on the balances they hold with it.",
+    "correct_choice": "D",
+    "explanation": "Ample reserves: a banking system in which banks hold so many reserves that small changes in their quantity do not move interest rates.",
     "estimated_time_seconds": 80,
     "tags": [
       "ma_moneta",
       "macroeconomics",
-      "application",
-      "family:ma_moneta_apply"
+      "meaning",
+      "family:ma_moneta_meaning"
     ],
-    "answer_verification": "Interest on reserves"
+    "answer_verification": "A banking system in which banks hold so many reserves that small changes in their quantity do not move interest rates"
   },
   {
     "question_id": "apmacro-mac-mac-monetary-easy-b0007",
@@ -286,40 +350,40 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "The buying and selling of government bonds by the central bank to change bank reserves. Which term does this describe?",
+    "subskill": "applications",
+    "prompt": "A central bank's committee votes to move its target for overnight lending between banks up by a quarter point. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "Money demand",
-        "rationale": "That term has a different meaning."
+        "text": "Velocity of money",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "B",
-        "text": "Velocity of money",
-        "rationale": "That term has a different meaning."
+        "text": "Money demand",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "C",
-        "text": "Open market operations",
-        "rationale": "Correct."
+        "text": "Quantity theory of money",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "D",
-        "text": "Loanable funds market",
-        "rationale": "That term has a different meaning."
+        "text": "Policy rate",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Open market operations: the buying and selling of government bonds by the central bank to change bank reserves.",
+    "correct_choice": "D",
+    "explanation": "The situation shows policy rate: the short-term interest rate that a central bank targets in order to carry out monetary policy.",
     "estimated_time_seconds": 80,
     "tags": [
       "ma_moneta",
       "macroeconomics",
-      "definition",
-      "family:ma_moneta_define"
+      "application",
+      "family:ma_moneta_apply"
     ],
-    "answer_verification": "Open market operations"
+    "answer_verification": "Policy rate"
   },
   {
     "question_id": "apmacro-mac-mac-monetary-easy-b0008",
@@ -332,38 +396,108 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "quantity_theory",
-    "prompt": "An economy's nominal GDP is $24 trillion and its money supply is $4 trillion. What is the velocity of money?",
+    "subskill": "reserve_market",
+    "prompt": "DR is banks' demand for reserves and SR the supply set by the central bank. The discount rate is 6%, and the central bank pays 4% interest on reserves. What is the policy rate, the rate at which banks lend reserves to one another overnight?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
+        "text": "5%",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "28",
-        "rationale": "Velocity is nominal GDP divided by the money supply."
+        "text": "4%",
+        "rationale": "Read the rate where SR crosses DR."
       },
       {
         "id": "C",
-        "text": "20",
-        "rationale": "Velocity is a ratio, not a difference."
+        "text": "2%",
+        "rationale": "Read the interest rate on the vertical axis, not the quantity of reserves."
       },
       {
         "id": "D",
-        "text": "96",
-        "rationale": "Divide nominal GDP by the money supply; do not multiply."
+        "text": "3%",
+        "rationale": "Close, but not what the numbers give: work the last step again."
       }
     ],
     "correct_choice": "A",
-    "explanation": "MV = PQ, so V = PQ ÷ M = 24 ÷ 4 = 6.",
-    "estimated_time_seconds": 80,
+    "explanation": "SR stands at $200 billion and crosses DR at 5%.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "velocity",
-      "family:ma_velocity"
+      "graph",
+      "family:ag_reserves"
     ],
-    "answer_verification": "6"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "The market for bank reserves",
+        "x_label": "Quantity of reserves ($ billions)",
+        "y_label": "Interest rate (%)",
+        "x_min": 0,
+        "x_max": 600,
+        "y_min": 0,
+        "y_max": 8,
+        "x_ticks": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600
+        ],
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "lines": [
+          {
+            "label": "DR",
+            "points": [
+              [
+                0,
+                6
+              ],
+              [
+                100,
+                6
+              ],
+              [
+                300,
+                4
+              ],
+              [
+                600,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "SR",
+            "points": [
+              [
+                200,
+                0
+              ],
+              [
+                200,
+                8
+              ]
+            ]
+          }
+        ],
+        "alt": "DR runs from (0, 6) through (100, 6), (300, 4) to (600, 4). SR runs from (200, 0) to (200, 8). Horizontal axis: Quantity of reserves ($ billions), 0 to 600. Vertical axis: Interest rate (%), 0 to 8."
+      }
+    },
+    "answer_verification": "5%"
   },
   {
     "question_id": "apmacro-mac-mac-monetary-easy-b0009",
@@ -376,40 +510,40 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "Which statement best defines “central bank”?",
+    "subskill": "applications",
+    "prompt": "The Federal Reserve sets a target for short-term interest rates. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "The government department that collects taxes and pays the government's bills",
-        "rationale": "That changes a key part of the definition."
+        "text": "Money demand",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "B",
-        "text": "The institution that controls a nation's money supply and regulates its banks",
-        "rationale": "Correct."
+        "text": "Velocity of money",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "C",
-        "text": "The agency that insures deposits and closes banks that fail",
-        "rationale": "That changes a key part of the definition."
+        "text": "Loanable funds market",
+        "rationale": "The situation does not show that."
       },
       {
         "id": "D",
-        "text": "The largest commercial bank in a country, which holds most of its deposits",
-        "rationale": "That changes a key part of the definition."
+        "text": "Central bank",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Central bank: the institution that controls a nation's money supply and regulates its banks.",
+    "correct_choice": "D",
+    "explanation": "The situation shows central bank: the institution that conducts a nation's monetary policy and acts as banker to its banks.",
     "estimated_time_seconds": 80,
     "tags": [
       "ma_moneta",
       "macroeconomics",
-      "meaning",
-      "family:ma_moneta_meaning"
+      "application",
+      "family:ma_moneta_apply"
     ],
-    "answer_verification": "The institution that controls a nation's money supply and regulates its banks"
+    "answer_verification": "Central bank"
   },
   {
     "question_id": "apmacro-mac-mac-monetary-easy-b0010",
@@ -423,39 +557,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "definitions",
-    "prompt": "Which statement best defines “reserve requirement”?",
+    "prompt": "The institution that conducts a nation's monetary policy and acts as banker to its banks. Which term does this describe?",
     "choices": [
       {
         "id": "A",
-        "text": "The interest rate that the central bank pays on balances banks keep with it",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "B",
-        "text": "The fraction of deposits that banks are required by the central bank to hold",
+        "text": "Central bank",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Money demand",
+        "rationale": "That term has a different meaning."
+      },
+      {
         "id": "C",
-        "text": "The fraction of deposits that banks choose to lend out",
-        "rationale": "That changes a key part of the definition."
+        "text": "Velocity of money",
+        "rationale": "That term has a different meaning."
       },
       {
         "id": "D",
-        "text": "The fraction of deposits that banks choose to hold beyond the legal minimum",
-        "rationale": "That changes a key part of the definition."
+        "text": "Quantity theory of money",
+        "rationale": "That term has a different meaning."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Reserve requirement: the fraction of deposits that banks are required by the central bank to hold.",
+    "correct_choice": "A",
+    "explanation": "Central bank: the institution that conducts a nation's monetary policy and acts as banker to its banks.",
     "estimated_time_seconds": 80,
     "tags": [
       "ma_moneta",
       "macroeconomics",
-      "meaning",
-      "family:ma_moneta_meaning"
+      "definition",
+      "family:ma_moneta_define"
     ],
-    "answer_verification": "The fraction of deposits that banks are required by the central bank to hold"
+    "answer_verification": "Central bank"
   },
   {
     "question_id": "apmacro-mac-mac-monetary-easy-b0011",
@@ -468,40 +602,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "The average number of times a unit of currency is spent on final goods and services in a year. Which term does this describe?",
+    "subskill": "quantity_theory",
+    "prompt": "An economy's nominal GDP is $10 trillion and its money supply is $5 trillion. What is the velocity of money?",
     "choices": [
       {
         "id": "A",
-        "text": "Velocity of money",
-        "rationale": "Correct."
+        "text": "0.5",
+        "rationale": "Divide nominal GDP by the money supply, not the reverse."
       },
       {
         "id": "B",
-        "text": "Reserve requirement",
-        "rationale": "That term has a different meaning."
+        "text": "50",
+        "rationale": "Divide nominal GDP by the money supply; do not multiply."
       },
       {
         "id": "C",
-        "text": "Expansionary monetary policy",
-        "rationale": "That term has a different meaning."
+        "text": "1",
+        "rationale": "That is half the answer: check each step of the calculation."
       },
       {
         "id": "D",
-        "text": "Federal funds rate",
-        "rationale": "That term has a different meaning."
+        "text": "2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Velocity of money: the average number of times a unit of currency is spent on final goods and services in a year.",
+    "correct_choice": "D",
+    "explanation": "MV = PQ, so V = PQ ÷ M = 10 ÷ 5 = 2.",
     "estimated_time_seconds": 80,
     "tags": [
-      "ma_moneta",
-      "macroeconomics",
-      "definition",
-      "family:ma_moneta_define"
+      "velocity",
+      "family:ma_velocity"
     ],
-    "answer_verification": "Velocity of money"
+    "answer_verification": "2"
   },
   {
     "question_id": "apmacro-mac-mac-monetary-easy-b0012",
@@ -515,38 +647,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "definitions",
-    "prompt": "Which statement best defines “open market operations”?",
+    "prompt": "Action by the central bank that raises interest rates in order to reduce total spending. Which term does this describe?",
     "choices": [
       {
         "id": "A",
-        "text": "The buying and selling of government bonds by the central bank to change bank reserves",
-        "rationale": "Correct."
+        "text": "Reserve requirement",
+        "rationale": "That term has a different meaning."
       },
       {
         "id": "B",
-        "text": "The sale of new bonds by the Treasury to pay for government spending",
-        "rationale": "That changes a key part of the definition."
+        "text": "Contractionary monetary policy",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "The buying and selling of foreign currencies by the Treasury",
-        "rationale": "That changes a key part of the definition."
+        "text": "Discount rate",
+        "rationale": "That term has a different meaning."
       },
       {
         "id": "D",
-        "text": "The lending of reserves by the central bank directly to commercial banks that are short of funds",
-        "rationale": "That changes a key part of the definition."
+        "text": "Ample reserves",
+        "rationale": "That term has a different meaning."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Open market operations: the buying and selling of government bonds by the central bank to change bank reserves.",
+    "correct_choice": "B",
+    "explanation": "Contractionary monetary policy: action by the central bank that raises interest rates in order to reduce total spending.",
     "estimated_time_seconds": 80,
     "tags": [
       "ma_moneta",
       "macroeconomics",
-      "meaning",
-      "family:ma_moneta_meaning"
+      "definition",
+      "family:ma_moneta_define"
     ],
-    "answer_verification": "The buying and selling of government bonds by the central bank to change bank reserves"
+    "answer_verification": "Contractionary monetary policy"
   }
 ]

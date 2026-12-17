@@ -862,43 +862,51 @@ def se_nth_term(rng, d):
 
 
 # --------------------------------------------------------------------------- topic-level skills
-from . import calc_bc as _bc, calc_gen as _g  # noqa: E402
+from . import calc_bc as _bc, calc_gen as _g, calc_graphs as _gr  # noqa: E402
 from .ap_core import table_of  # noqa: E402
 
+# The families from calc_graphs show a graph to read (the real exam leans on
+# them); they come last in each list, so a 12-question lesson of a skill with
+# three other families shows a graph in one question out of four.
 FAMILIES = table_of(
     # Unit 1
-    ("limits_estimating", [_g.lim_table, _g.lim_piecewise, lim_one_sided]),
+    ("limits_estimating", [_g.lim_table, _g.lim_piecewise, lim_one_sided, _gr.gl_limits]),
     ("limits_algebraic", [_g.lim_algebraic, _g.lim_trig, lim_laws, lim_squeeze]),
-    ("continuity", [_g.lim_discontinuity, _g.lim_ivt, lim_continuity_k]),
-    ("limits_infinity", [_g.lim_infinity, lim_vertical, lim_growth]),
+    ("continuity", [_g.lim_discontinuity, _g.lim_ivt, lim_continuity_k, _gr.gc_continuity]),
+    ("limits_infinity", [_g.lim_infinity, lim_vertical, lim_growth, _gr.gl_asymptotes]),
     # Unit 2
-    ("derivative_definition", [_g.dv_definition, _g.dv_estimate, _g.dv_tangent_line, dv_differentiable]),
+    ("derivative_definition", [_g.dv_definition, _g.dv_estimate, _g.dv_tangent_line, dv_differentiable, _gr.gd_differentiable]),
     ("derivative_rules", [_g.dv_power, _g.dv_table_rules, _g.dv_transcendental, dv_product_quotient]),
     # Unit 3
     ("chain_rule", [_g.ch_table, _g.ch_power, _g.ch_exp_log]),
     ("implicit_inverse", [_g.ch_implicit, _g.ch_inverse, _g.ch_higher, ch_inverse_trig]),
     # Unit 4
-    ("motion_rates", [_g.ca_motion, _g.ca_rates_context, ca_interpret]),
+    ("motion_rates", [_g.ca_motion, _g.ca_rates_context, ca_interpret, _gr.gm_velocity_motion]),
     ("related_rates", [_g.ca_related_rates, ca_related_shapes, ca_related_setup]),
     ("linearization_lhopital", [_g.ca_linearization, _g.ca_lhopital, ca_lhopital_forms]),
     # Unit 5
-    ("mvt_extrema", [_g.aa_mvt, _g.aa_extrema, aa_critical]),
-    ("curve_analysis", [_g.aa_concavity, _g.aa_sign_chart, aa_second_test, _g.aa_optimization]),
+    ("mvt_extrema", [_g.aa_mvt, _g.aa_extrema, aa_critical, _gr.ga_fprime_extrema, _gr.gt_mvt_graph]),
+    ("curve_analysis", [_g.aa_concavity, _g.aa_sign_chart, aa_second_test, _g.aa_optimization, _gr.gd_slope_signs,
+                        _gr.ga_fprime_concavity]),
     # Unit 6
-    ("riemann_accumulation", [_g.in_riemann, _g.in_properties, in_accumulation]),
-    ("fundamental_theorem", [_g.in_definite, _g.in_ftc, _g.in_initial]),
+    ("riemann_accumulation", [_g.in_riemann, _g.in_properties, in_accumulation, _gr.gi_riemann_graph, _gr.gi_accumulation]),
+    # in_ftc's hard form describes a graph in words (areas above and below the
+    # axis); at that tier the graph family takes its place
+    ("fundamental_theorem", {"easy": [_g.in_definite, _g.in_ftc, _g.in_initial, _gr.gi_ftc_area],
+                             "medium": [_g.in_definite, _g.in_ftc, _g.in_initial, _gr.gi_ftc_area],
+                             "hard": [_g.in_definite, _g.in_initial, _gr.gi_ftc_area]}),
     ("substitution", [_g.in_substitution, in_usub_bounds, in_antideriv_forms]),
     # Unit 7
-    ("slope_fields_modeling", [_g.de_slope, _g.de_verify, de_model]),
+    ("slope_fields_modeling", [_g.de_slope, _g.de_verify, de_model, _gr.gs_slope_field]),
     ("separable_equations", [_g.de_separable, _g.de_exponential, _g.de_general]),
     # Unit 8
-    ("average_value_motion", [_g.ia_average, _g.ia_motion, _g.ia_accumulation]),
-    ("integral_area_volume", [_g.ia_area, _g.ia_volume, ia_cross_section]),
+    ("average_value_motion", [_g.ia_average, _g.ia_motion, _g.ia_accumulation, _gr.gm_velocity_distance]),
+    ("integral_area_volume", [_g.ia_area, _g.ia_volume, ia_cross_section, _gr.gb_area_between]),
     # BC only
     ("integration_techniques", [_bc.bi_parts, _bc.bi_partial, _bc.bi_improper]),
-    ("euler_logistic_arc", [_bc.bi_euler, _bc.bi_logistic, bi_arc_length]),
-    ("parametric_vector", [_bc.pp_slope, _bc.pp_speed, _bc.pp_position]),
-    ("polar_calculus", [_bc.pp_polar_area, _bc.pp_convert, _bc.pp_setup]),
+    ("euler_logistic_arc", [_bc.bi_euler, _bc.bi_logistic, bi_arc_length, _gr.gb_logistic]),
+    ("parametric_vector", [_bc.pp_slope, _bc.pp_speed, _bc.pp_position, _gr.gp_parametric]),
+    ("polar_calculus", [_bc.pp_polar_area, _bc.pp_convert, _bc.pp_setup, _gr.gp_polar_curve]),
     ("series_convergence", [_bc.se_geometric, _bc.se_tests, se_nth_term]),
     ("power_series", [_bc.se_taylor, _bc.se_radius, _bc.se_error, _bc.se_identify]),
 )

@@ -10,39 +10,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "antiderivatives",
-    "prompt": "If f′(x) = 6x² − 2x − 1 and f(2) = −5, what is f(4)?",
+    "subskill": "definite_integrals",
+    "prompt": "What is the value of the integral of −6x² + 6x + 2 from x = −1 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "93",
-        "rationale": "Correct."
+        "text": "12",
+        "rationale": "Evaluate an antiderivative, not the integrand, at the limits."
       },
       {
         "id": "B",
-        "text": "82",
-        "rationale": "Integrate f′; do not just evaluate it."
+        "text": "0",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-103",
-        "rationale": "The net change is added to the starting value."
+        "text": "1",
+        "rationale": "Subtract the value at the lower limit from the value at the upper limit."
       },
       {
         "id": "D",
-        "text": "98",
-        "rationale": "Add the starting value f(a)."
+        "text": "3",
+        "rationale": "Subtract the antiderivative's value at the lower limit."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f(4) = f(2) + the integral of f′ from 2 to 4 = −5 + (98) = 93.",
+    "correct_choice": "B",
+    "explanation": "An antiderivative evaluated from −1 to 1 gives 0.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "initial-condition",
-      "family:in_initial"
+      "family:in_definite"
     ],
-    "answer_verification": "val=93"
+    "answer_verification": "val=0"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0002",
@@ -55,39 +54,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "ftc",
-    "prompt": "Let g(x) be the integral of t² + 4t − 2 with respect to t from t = 0 to t = x². What is g′(2)?",
+    "subskill": "definite_integrals",
+    "prompt": "What is the value of the integral of −6x² − 6x + 5 from x = −1 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "30",
-        "rationale": "Multiply by the derivative of the upper limit, 2x."
+        "text": "-12",
+        "rationale": "Evaluate an antiderivative, not the integrand, at the limits."
       },
       {
         "id": "B",
-        "text": "40",
-        "rationale": "Evaluate the integrand at the upper limit x²."
+        "text": "0",
+        "rationale": "Subtract the antiderivative's value at the lower limit."
       },
       {
         "id": "C",
-        "text": "120",
-        "rationale": "Correct."
+        "text": "-6",
+        "rationale": "Subtract the value at the lower limit from the value at the upper limit."
       },
       {
         "id": "D",
-        "text": "10",
-        "rationale": "Evaluate the integrand at x², then use the chain rule."
+        "text": "6",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "g′(x) = f(x²)·2x. At x = 2: f(4)·4 = 120.",
+    "correct_choice": "D",
+    "explanation": "An antiderivative evaluated from −1 to 1 gives 6.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "chain-rule",
-      "family:in_ftc"
+      "family:in_definite"
     ],
-    "answer_verification": "val=120"
+    "answer_verification": "val=6"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0003",
@@ -100,39 +98,117 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "antiderivatives",
-    "prompt": "If f′(x) = 6x² + 6x + 3 and f(0) = 6, what is f(2)?",
+    "subskill": "ftc",
+    "prompt": "The graph of f′, the derivative of the function f, consists of line segments, as shown. If f(−1) = 0, what is f(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "40",
+        "text": "−4",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "-28",
-        "rationale": "The net change is added to the starting value."
+        "text": "−6",
+        "rationale": "Find each area from the grid."
       },
       {
         "id": "C",
-        "text": "45",
-        "rationale": "Integrate f′; do not just evaluate it."
+        "text": "−8",
+        "rationale": "The area of a triangle is half its base times its height."
       },
       {
         "id": "D",
-        "text": "34",
-        "rationale": "Add the starting value f(a)."
+        "text": "−5",
+        "rationale": "Find each area from the grid."
       }
     ],
     "correct_choice": "A",
-    "explanation": "f(2) = f(0) + the integral of f′ from 0 to 2 = 6 + (34) = 40.",
-    "estimated_time_seconds": 80,
+    "explanation": "f(3) = f(−1) + the integral of f′ from −1 to 3. Signed areas: 1 on [−1, 0], −5 on [0, 3], total −4. So f(3) = 0 + (−4) = −4.",
+    "estimated_time_seconds": 120,
     "tags": [
+      "graph",
+      "integration",
       "ftc",
-      "initial-condition",
-      "family:in_initial"
+      "net-change",
+      "family:gi_ftc_area"
     ],
-    "answer_verification": "val=40"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f′, the derivative of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -4,
+        "x_max": 4,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -4,
+                0
+              ],
+              [
+                -3,
+                3
+              ],
+              [
+                -2,
+                0
+              ],
+              [
+                -1,
+                2
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -2
+              ],
+              [
+                3,
+                -2
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (-4,0) (-3,3) (-2,0) (-1,2) (0,0) (1,-2) (3,-2) (4,0). It is the graph of f′: line segments joining (-4, 0), (-3, 3), (-2, 0), (-1, 2), (0, 0), (1, -2), (3, -2), (4, 0). Horizontal axis: x, -4 to 4. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "−4"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0004",
@@ -145,38 +221,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definite_integrals",
-    "prompt": "What is the value of the integral of −3x² + 6x − 4 from x = 1 to x = 2?",
+    "subskill": "ftc",
+    "prompt": "Let g(x) be the integral of t² − t with respect to t from t = 0 to t = x². What is g′(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "-3",
-        "rationale": "Evaluate an antiderivative, not the integrand, at the limits."
+        "text": "6",
+        "rationale": "Evaluate the integrand at x², then use the chain rule."
       },
       {
         "id": "B",
-        "text": "-2",
+        "text": "432",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-4",
-        "rationale": "Subtract the antiderivative's value at the lower limit."
+        "text": "72",
+        "rationale": "Multiply by the derivative of the upper limit, 2x."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "Subtract the value at the lower limit from the value at the upper limit."
+        "text": "36",
+        "rationale": "Evaluate the integrand at the upper limit x²."
       }
     ],
     "correct_choice": "B",
-    "explanation": "An antiderivative evaluated from 1 to 2 gives −2.",
+    "explanation": "g′(x) = f(x²)·2x. At x = 3: f(9)·6 = 432.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "family:in_definite"
+      "chain-rule",
+      "family:in_ftc"
     ],
-    "answer_verification": "val=-2"
+    "answer_verification": "val=432"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0005",
@@ -189,39 +266,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "ftc",
-    "prompt": "Let g(x) be the integral of −3t² + 3t − 4 with respect to t from t = 0 to t = x². What is g′(2)?",
+    "subskill": "definite_integrals",
+    "prompt": "What is the value of the integral of −3x² + 4x + 4 from x = −1 to x = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "-40",
-        "rationale": "Multiply by the derivative of the upper limit, 2x."
+        "text": "8",
+        "rationale": "Subtract the antiderivative's value at the lower limit."
       },
       {
         "id": "B",
-        "text": "-160",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "Evaluate an antiderivative, not the integrand, at the limits."
       },
       {
         "id": "C",
-        "text": "-10",
-        "rationale": "Evaluate the integrand at x², then use the chain rule."
+        "text": "9",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-159",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "-9",
+        "rationale": "Subtract the value at the lower limit from the value at the upper limit."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "g′(x) = f(x²)·2x. At x = 2: f(4)·4 = −160.",
+    "correct_choice": "C",
+    "explanation": "An antiderivative evaluated from −1 to 2 gives 9.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "chain-rule",
-      "family:in_ftc"
+      "family:in_definite"
     ],
-    "answer_verification": "val=-160"
+    "answer_verification": "val=9"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0006",
@@ -234,39 +310,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "ftc",
-    "prompt": "Let g(x) be the integral of −3t² − 3t − 4 with respect to t from t = 0 to t = x². What is g′(3)?",
+    "subskill": "antiderivatives",
+    "prompt": "If f′(x) = −3x² + 2x and f(2) = 6, what is f(4)?",
     "choices": [
       {
         "id": "A",
-        "text": "-274",
-        "rationale": "Multiply by the derivative of the upper limit, 2x."
+        "text": "50",
+        "rationale": "The net change is added to the starting value."
       },
       {
         "id": "B",
-        "text": "-240",
-        "rationale": "Evaluate the integrand at the upper limit x²."
+        "text": "-34",
+        "rationale": "Integrate f′; do not just evaluate it."
       },
       {
         "id": "C",
-        "text": "-1644",
-        "rationale": "Correct."
+        "text": "-44",
+        "rationale": "Add the starting value f(a)."
       },
       {
         "id": "D",
-        "text": "-40",
-        "rationale": "Evaluate the integrand at x², then use the chain rule."
+        "text": "-38",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "g′(x) = f(x²)·2x. At x = 3: f(9)·6 = −1644.",
+    "correct_choice": "D",
+    "explanation": "f(4) = f(2) + the integral of f′ from 2 to 4 = 6 + (−44) = −38.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "chain-rule",
-      "family:in_ftc"
+      "initial-condition",
+      "family:in_initial"
     ],
-    "answer_verification": "val=-1644"
+    "answer_verification": "val=-38"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0007",
@@ -279,39 +355,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "ftc",
-    "prompt": "Let g(x) be the integral of −3t² + 3t + 1 with respect to t from t = 0 to t = x². What is g′(1)?",
+    "subskill": "definite_integrals",
+    "prompt": "What is the value of the integral of −6x² − 2x + 1 from x = −1 to x = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
         "text": "0",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "2",
         "rationale": "Correct."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "1",
-        "rationale": "Multiply by the derivative of the upper limit, 2x."
+        "rationale": "Subtract the value at the lower limit from the value at the upper limit."
+      },
+      {
+        "id": "C",
+        "text": "-5",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Evaluate an antiderivative, not the integrand, at the limits."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "g′(x) = f(x²)·2x. At x = 1: f(1)·2 = 2.",
+    "correct_choice": "A",
+    "explanation": "An antiderivative evaluated from −1 to 0 gives 0.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "chain-rule",
-      "family:in_ftc"
+      "family:in_definite"
     ],
-    "answer_verification": "val=2"
+    "answer_verification": "val=0"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0008",
@@ -324,38 +399,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definite_integrals",
-    "prompt": "What is the value of the integral of 3x² − 4x + 3 from x = −2 to x = 1?",
+    "subskill": "ftc",
+    "prompt": "Let g(x) be the integral of −3t² − 4t + 3 with respect to t from t = 0 to t = x². What is g′(1)?",
     "choices": [
       {
         "id": "A",
-        "text": "-21",
-        "rationale": "Evaluate an antiderivative, not the integrand, at the limits."
+        "text": "-8",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "-24",
-        "rationale": "Subtract the value at the lower limit from the value at the upper limit."
+        "text": "-10",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "Subtract the antiderivative's value at the lower limit."
+        "text": "-4",
+        "rationale": "Multiply by the derivative of the upper limit, 2x."
       },
       {
         "id": "D",
-        "text": "24",
-        "rationale": "Correct."
+        "text": "-6",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "An antiderivative evaluated from −2 to 1 gives 24.",
+    "correct_choice": "A",
+    "explanation": "g′(x) = f(x²)·2x. At x = 1: f(1)·2 = −8.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "family:in_definite"
+      "chain-rule",
+      "family:in_ftc"
     ],
-    "answer_verification": "val=24"
+    "answer_verification": "val=-8"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0009",
@@ -368,39 +444,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "antiderivatives",
-    "prompt": "If f′(x) = 6x² + 6x + 3 and f(1) = 6, what is f(4)?",
+    "subskill": "ftc",
+    "prompt": "Let g(x) be the integral of 2t² − 3t − 4 with respect to t from t = 0 to t = x². What is g′(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "-174",
-        "rationale": "The net change is added to the starting value."
-      },
-      {
-        "id": "B",
-        "text": "186",
+        "text": "786",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "30",
+        "rationale": "Evaluate the integrand at the upper limit x²."
+      },
+      {
         "id": "C",
-        "text": "180",
-        "rationale": "Add the starting value f(a)."
+        "text": "5",
+        "rationale": "Evaluate the integrand at x², then use the chain rule."
       },
       {
         "id": "D",
-        "text": "129",
-        "rationale": "Integrate f′; do not just evaluate it."
+        "text": "131",
+        "rationale": "Multiply by the derivative of the upper limit, 2x."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f(4) = f(1) + the integral of f′ from 1 to 4 = 6 + (180) = 186.",
+    "correct_choice": "A",
+    "explanation": "g′(x) = f(x²)·2x. At x = 3: f(9)·6 = 786.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "initial-condition",
-      "family:in_initial"
+      "chain-rule",
+      "family:in_ftc"
     ],
-    "answer_verification": "val=186"
+    "answer_verification": "val=786"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0010",
@@ -413,38 +489,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definite_integrals",
-    "prompt": "What is the value of the integral of 3x² − 6x + 4 from x = 0 to x = 2?",
+    "subskill": "ftc",
+    "prompt": "Let g(x) be the integral of −t² − 4t + 3 with respect to t from t = 0 to t = x². What is g′(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "-4",
-        "rationale": "Subtract the value at the lower limit from the value at the upper limit."
+        "text": "-18",
+        "rationale": "Evaluate the integrand at x², then use the chain rule."
       },
       {
         "id": "B",
-        "text": "13/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "-108",
+        "rationale": "Evaluate the integrand at the upper limit x²."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "Evaluate an antiderivative, not the integrand, at the limits."
+        "text": "-684",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "-114",
+        "rationale": "Multiply by the derivative of the upper limit, 2x."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "An antiderivative evaluated from 0 to 2 gives 4.",
+    "correct_choice": "C",
+    "explanation": "g′(x) = f(x²)·2x. At x = 3: f(9)·6 = −684.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "family:in_definite"
+      "chain-rule",
+      "family:in_ftc"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "val=-684"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0011",
@@ -457,38 +534,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definite_integrals",
-    "prompt": "What is the value of the integral of −3x² − 2x − 4 from x = 1 to x = 2?",
+    "subskill": "antiderivatives",
+    "prompt": "If f′(x) = 6x² − 6x + 1 and f(0) = 1, what is f(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "-20",
-        "rationale": "Subtract the antiderivative's value at the lower limit."
+        "text": "38",
+        "rationale": "Integrate f′; do not just evaluate it."
       },
       {
         "id": "B",
-        "text": "-11",
-        "rationale": "Evaluate an antiderivative, not the integrand, at the limits."
+        "text": "31",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "14",
-        "rationale": "Subtract the value at the lower limit from the value at the upper limit."
+        "text": "30",
+        "rationale": "Add the starting value f(a)."
       },
       {
         "id": "D",
-        "text": "-14",
-        "rationale": "Correct."
+        "text": "-29",
+        "rationale": "The net change is added to the starting value."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "An antiderivative evaluated from 1 to 2 gives −14.",
+    "correct_choice": "B",
+    "explanation": "f(3) = f(0) + the integral of f′ from 0 to 3 = 1 + (30) = 31.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "family:in_definite"
+      "initial-condition",
+      "family:in_initial"
     ],
-    "answer_verification": "val=-14"
+    "answer_verification": "val=31"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0012",
@@ -501,38 +579,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definite_integrals",
-    "prompt": "What is the value of the integral of 3x² + 4x + 3 from x = 0 to x = 2?",
+    "subskill": "antiderivatives",
+    "prompt": "If f′(x) = 3x² + 2x − 3 and f(0) = −3, what is f(2)?",
     "choices": [
       {
         "id": "A",
-        "text": "20",
-        "rationale": "Evaluate an antiderivative, not the integrand, at the limits."
+        "text": "-9",
+        "rationale": "The net change is added to the starting value."
       },
       {
         "id": "B",
-        "text": "-22",
-        "rationale": "Subtract the value at the lower limit from the value at the upper limit."
+        "text": "3",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "6",
+        "rationale": "Add the starting value f(a)."
       },
       {
         "id": "D",
-        "text": "22",
-        "rationale": "Correct."
+        "text": "10",
+        "rationale": "Integrate f′; do not just evaluate it."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "An antiderivative evaluated from 0 to 2 gives 22.",
+    "correct_choice": "B",
+    "explanation": "f(2) = f(0) + the integral of f′ from 0 to 2 = −3 + (6) = 3.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "family:in_definite"
+      "initial-condition",
+      "family:in_initial"
     ],
-    "answer_verification": "val=22"
+    "answer_verification": "val=3"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0013",
@@ -545,39 +624,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "antiderivatives",
-    "prompt": "If f′(x) = −3x² + 2x − 1 and f(0) = −3, what is f(2)?",
+    "subskill": "ftc",
+    "prompt": "Let g(x) be the integral of −t² + t + 5 with respect to t from t = 0 to t = x². What is g′(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "-9",
+        "text": "-402",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "The net change is added to the starting value."
+        "text": "-1",
+        "rationale": "Evaluate the integrand at x², then use the chain rule."
       },
       {
         "id": "C",
-        "text": "-6",
-        "rationale": "Add the starting value f(a)."
+        "text": "-67",
+        "rationale": "Multiply by the derivative of the upper limit, 2x."
       },
       {
         "id": "D",
-        "text": "-12",
-        "rationale": "Integrate f′; do not just evaluate it."
+        "text": "-6",
+        "rationale": "Evaluate the integrand at the upper limit x²."
       }
     ],
     "correct_choice": "A",
-    "explanation": "f(2) = f(0) + the integral of f′ from 0 to 2 = −3 + (−6) = −9.",
+    "explanation": "g′(x) = f(x²)·2x. At x = 3: f(9)·6 = −402.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "initial-condition",
-      "family:in_initial"
+      "chain-rule",
+      "family:in_ftc"
     ],
-    "answer_verification": "val=-9"
+    "answer_verification": "val=-402"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0014",
@@ -591,38 +670,112 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "ftc",
-    "prompt": "Let g(x) be the integral of −2t² + t + 1 with respect to t from t = 0 to t = x². What is g′(2)?",
+    "prompt": "The graph of f′, the derivative of the function f, consists of line segments, as shown. If f(−4) = 1, what is f(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "-108",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "f′(3) is a slope, not the change in f."
       },
       {
         "id": "B",
-        "text": "-27",
-        "rationale": "Multiply by the derivative of the upper limit, 2x."
+        "text": "−3.5",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-20",
-        "rationale": "Evaluate the integrand at the upper limit x²."
+        "text": "5.5",
+        "rationale": "Add the integral of f′; do not subtract it."
       },
       {
         "id": "D",
-        "text": "-5",
-        "rationale": "Evaluate the integrand at x², then use the chain rule."
+        "text": "11.5",
+        "rationale": "Area below the x-axis lowers f."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "g′(x) = f(x²)·2x. At x = 2: f(4)·4 = −108.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "f(3) = f(−4) + the integral of f′ from −4 to 3. Signed areas: −1.5 on [−4, −3], −6 on [−3, 1], 3 on [1, 3], total −4.5. So f(3) = 1 + (−4.5) = −3.5.",
+    "estimated_time_seconds": 120,
     "tags": [
+      "graph",
+      "integration",
       "ftc",
-      "chain-rule",
-      "family:in_ftc"
+      "net-change",
+      "family:gi_ftc_area"
     ],
-    "answer_verification": "val=-108"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f′, the derivative of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -4,
+        "x_max": 4,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -4,
+                -3
+              ],
+              [
+                -3,
+                0
+              ],
+              [
+                -1,
+                -3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (-4,-3) (-3,0) (-1,-3) (1,0) (2,2) (3,2) (4,0). It is the graph of f′: line segments joining (-4, -3), (-3, 0), (-1, -3), (1, 0), (2, 2), (3, 2), (4, 0). Horizontal axis: x, -4 to 4. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "−3.5"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0015",
@@ -636,38 +789,112 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "ftc",
-    "prompt": "Let g(x) be the integral of 2t² + t with respect to t from t = 0 to t = x². What is g′(3)?",
+    "prompt": "The graph of f′, the derivative of the function f, consists of line segments, as shown. If f(2) = 6, what is f(6)?",
     "choices": [
       {
         "id": "A",
-        "text": "1026",
-        "rationale": "Correct."
+        "text": "8",
+        "rationale": "Find each area from the grid."
       },
       {
         "id": "B",
-        "text": "126",
-        "rationale": "Evaluate the integrand at the upper limit x²."
+        "text": "12",
+        "rationale": "Area below the x-axis lowers f."
       },
       {
         "id": "C",
-        "text": "21",
-        "rationale": "Evaluate the integrand at x², then use the chain rule."
+        "text": "6",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "171",
-        "rationale": "Multiply by the derivative of the upper limit, 2x."
+        "text": "7",
+        "rationale": "Find each area from the grid."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "g′(x) = f(x²)·2x. At x = 3: f(9)·6 = 1026.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "f(6) = f(2) + the integral of f′ from 2 to 6. Signed areas: 3 on [2, 4], −3 on [4, 6], total 0. So f(6) = 6 + (0) = 6.",
+    "estimated_time_seconds": 120,
     "tags": [
+      "graph",
+      "integration",
       "ftc",
-      "chain-rule",
-      "family:in_ftc"
+      "net-change",
+      "family:gi_ftc_area"
     ],
-    "answer_verification": "val=1026"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f′, the derivative of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -2,
+        "x_max": 6,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -2,
+                0
+              ],
+              [
+                0,
+                -2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                6,
+                -3
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (-2,0) (0,-2) (1,0) (2,2) (3,2) (4,0) (6,-3). It is the graph of f′: line segments joining (-2, 0), (0, -2), (1, 0), (2, 2), (3, 2), (4, 0), (6, -3). Horizontal axis: x, -2 to 6. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "6"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0016",
@@ -680,39 +907,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "ftc",
-    "prompt": "Let g(x) be the integral of t² + 2t − 4 with respect to t from t = 0 to t = x². What is g′(2)?",
+    "subskill": "definite_integrals",
+    "prompt": "What is the value of the integral of 3x² − 2x + 5 from x = 0 to x = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "80",
-        "rationale": "Correct."
+        "text": "21",
+        "rationale": "Evaluate an antiderivative, not the integrand, at the limits."
       },
       {
         "id": "B",
-        "text": "20",
-        "rationale": "Multiply by the derivative of the upper limit, 2x."
+        "text": "33",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Evaluate the integrand at x², then use the chain rule."
+        "text": "89/3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "16",
-        "rationale": "Evaluate the integrand at the upper limit x²."
+        "text": "-33",
+        "rationale": "Subtract the value at the lower limit from the value at the upper limit."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "g′(x) = f(x²)·2x. At x = 2: f(4)·4 = 80.",
+    "correct_choice": "B",
+    "explanation": "An antiderivative evaluated from 0 to 3 gives 33.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "chain-rule",
-      "family:in_ftc"
+      "family:in_definite"
     ],
-    "answer_verification": "val=80"
+    "answer_verification": "val=33"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0017",
@@ -726,38 +952,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "antiderivatives",
-    "prompt": "If f′(x) = 6x² + 4x + 4 and f(1) = −5, what is f(3)?",
+    "prompt": "If f′(x) = −3x² + 2x + 1 and f(2) = −6, what is f(5)?",
     "choices": [
       {
         "id": "A",
-        "text": "-81",
-        "rationale": "The net change is added to the starting value."
-      },
-      {
-        "id": "B",
-        "text": "71",
+        "text": "-99",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "-70",
+        "rationale": "Integrate f′; do not just evaluate it."
+      },
+      {
         "id": "C",
-        "text": "76",
+        "text": "-93",
         "rationale": "Add the starting value f(a)."
       },
       {
         "id": "D",
-        "text": "65",
-        "rationale": "Integrate f′; do not just evaluate it."
+        "text": "87",
+        "rationale": "The net change is added to the starting value."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f(3) = f(1) + the integral of f′ from 1 to 3 = −5 + (76) = 71.",
+    "correct_choice": "A",
+    "explanation": "f(5) = f(2) + the integral of f′ from 2 to 5 = −6 + (−93) = −99.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
       "initial-condition",
       "family:in_initial"
     ],
-    "answer_verification": "val=71"
+    "answer_verification": "val=-99"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0018",
@@ -770,39 +996,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "ftc",
-    "prompt": "Let g(x) be the integral of −3t² − t + 1 with respect to t from t = 0 to t = x². What is g′(2)?",
+    "subskill": "antiderivatives",
+    "prompt": "If f′(x) = −6x² + 2x − 4 and f(2) = 9, what is f(5)?",
     "choices": [
       {
         "id": "A",
-        "text": "-508",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "-135",
+        "rationale": "Integrate f′; do not just evaluate it."
       },
       {
         "id": "B",
-        "text": "-660",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "-204",
+        "text": "-216",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "-225",
+        "rationale": "Add the starting value f(a)."
+      },
+      {
         "id": "D",
-        "text": "-812",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "234",
+        "rationale": "The net change is added to the starting value."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "g′(x) = f(x²)·2x. At x = 2: f(4)·4 = −204.",
+    "correct_choice": "B",
+    "explanation": "f(5) = f(2) + the integral of f′ from 2 to 5 = 9 + (−225) = −216.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "chain-rule",
-      "family:in_ftc"
+      "initial-condition",
+      "family:in_initial"
     ],
-    "answer_verification": "val=-204"
+    "answer_verification": "val=-216"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0019",
@@ -815,38 +1041,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "definite_integrals",
-    "prompt": "What is the value of the integral of 6x² − 2x + 4 from x = −2 to x = 0?",
+    "subskill": "antiderivatives",
+    "prompt": "If f′(x) = −6x² − 2x − 2 and f(1) = 8, what is f(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "94/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "-58",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "B",
-        "text": "28",
-        "rationale": "Correct."
+        "text": "-64",
+        "rationale": "Add the starting value f(a)."
       },
       {
         "id": "C",
-        "text": "-28",
-        "rationale": "Evaluate an antiderivative, not the integrand, at the limits."
+        "text": "-72",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "Subtract the antiderivative's value at the lower limit."
+        "text": "-56",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "An antiderivative evaluated from −2 to 0 gives 28.",
+    "correct_choice": "D",
+    "explanation": "f(3) = f(1) + the integral of f′ from 1 to 3 = 8 + (−64) = −56.",
     "estimated_time_seconds": 80,
     "tags": [
       "ftc",
-      "family:in_definite"
+      "initial-condition",
+      "family:in_initial"
     ],
-    "answer_verification": "val=28"
+    "answer_verification": "val=-56"
   },
   {
     "question_id": "apcalcab-calc-fundamental-theorem-medium-b0020",
@@ -860,37 +1087,111 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "ftc",
-    "prompt": "Let g(x) be the integral of −t² − 4t + 1 with respect to t from t = 0 to t = x². What is g′(3)?",
+    "prompt": "The graph of f′, the derivative of the function f, consists of line segments, as shown. If f(4) = 1, what is f(6)?",
     "choices": [
       {
         "id": "A",
-        "text": "-116",
-        "rationale": "Multiply by the derivative of the upper limit, 2x."
+        "text": "3.5",
+        "rationale": "Area below the x-axis lowers f."
       },
       {
         "id": "B",
-        "text": "-20",
-        "rationale": "Evaluate the integrand at x², then use the chain rule."
+        "text": "−0.5",
+        "rationale": "That is the change in f. Add it to f(4)."
       },
       {
         "id": "C",
-        "text": "-120",
-        "rationale": "Evaluate the integrand at the upper limit x²."
+        "text": "0.5",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-696",
-        "rationale": "Correct."
+        "text": "1.5",
+        "rationale": "Add the integral of f′; do not subtract it."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "g′(x) = f(x²)·2x. At x = 3: f(9)·6 = −696.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "f(6) = f(4) + the integral of f′ from 4 to 6. Signed areas: 1 on [4, 5], −1.5 on [5, 6], total −0.5. So f(6) = 1 + (−0.5) = 0.5.",
+    "estimated_time_seconds": 120,
     "tags": [
+      "graph",
+      "integration",
       "ftc",
-      "chain-rule",
-      "family:in_ftc"
+      "net-change",
+      "family:gi_ftc_area"
     ],
-    "answer_verification": "val=-696"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f′, the derivative of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                -3
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (0,0) (1,-1) (2,0) (4,2) (5,0) (6,-3) (8,0). It is the graph of f′: line segments joining (0, 0), (1, -1), (2, 0), (4, 2), (5, 0), (6, -3), (8, 0). Horizontal axis: x, 0 to 8. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "0.5"
   }
 ]

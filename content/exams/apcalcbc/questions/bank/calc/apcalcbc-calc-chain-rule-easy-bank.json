@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "If f(x) = e^(3x), what is f′(3)?",
+    "prompt": "If f(x) = e^(3x), what is f′(1)?",
     "choices": [
       {
         "id": "A",
-        "text": "e⁹",
-        "rationale": "Multiply by the derivative of the exponent, 3."
+        "text": "3e¹",
+        "rationale": "Evaluate the exponent at the point."
       },
       {
         "id": "B",
-        "text": "3e⁸",
+        "text": "3e²",
         "rationale": "The power rule does not apply to e raised to x."
       },
       {
         "id": "C",
-        "text": "3e⁹",
-        "rationale": "Correct."
+        "text": "e³",
+        "rationale": "Multiply by the derivative of the exponent, 3."
       },
       {
         "id": "D",
-        "text": "9e⁹",
-        "rationale": "Multiply by the derivative of the exponent, not the exponent."
+        "text": "3e³",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "f′(x) = 3e^(3x), so f′(3) = 3e⁹.",
+    "correct_choice": "D",
+    "explanation": "f′(x) = 3e^(3x), so f′(1) = 3e³.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
       "exponential",
       "family:ch_exp_log"
     ],
-    "answer_verification": "3e⁹"
+    "answer_verification": "3e³"
   },
   {
     "question_id": "apcalcbc-calc-chain-rule-easy-b0002",
@@ -56,37 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "If f(x) = (3x − 4)³, what is f′(1)?",
+    "prompt": "If f(x) = e^(2x), what is f′(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Multiply by the derivative of the inside, 3."
+        "text": "2e⁵",
+        "rationale": "The power rule does not apply to e raised to x."
       },
       {
         "id": "B",
-        "text": "-1",
-        "rationale": "That is f at the point."
+        "text": "e⁶",
+        "rationale": "Multiply by the derivative of the exponent, 2."
       },
       {
         "id": "C",
-        "text": "-9",
-        "rationale": "Lower the exponent by 1."
+        "text": "6e⁶",
+        "rationale": "Multiply by the derivative of the exponent, not the exponent."
       },
       {
         "id": "D",
-        "text": "9",
+        "text": "2e⁶",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "f′(x) = 3(3x − 4)²·3; at x = 1 that is 9.",
+    "explanation": "f′(x) = 2e^(2x), so f′(3) = 2e⁶.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
-      "family:ch_power"
+      "exponential",
+      "family:ch_exp_log"
     ],
-    "answer_verification": "val=9"
+    "answer_verification": "2e⁶"
   },
   {
     "question_id": "apcalcbc-calc-chain-rule-easy-b0003",
@@ -100,81 +101,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "Using the table, if h(x) = f(g(x)), what is h′(4)?",
+    "prompt": "If f(x) = (3x − 4)², what is f′(2)?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Multiply by the derivative of the inside function."
+        "text": "24",
+        "rationale": "Lower the exponent by 1."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "Evaluate f′ at g(a), not at a."
+        "text": "4",
+        "rationale": "Multiply by the derivative of the inside, 3."
       },
       {
         "id": "C",
-        "text": "24",
-        "rationale": "Correct."
+        "text": "22",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "-1",
-        "rationale": "That is h at the point, not h′."
+        "text": "12",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "h′(4) = f′(g(4))·g′(4) = f′(3)·(6) = (4)(6) = 24.",
+    "correct_choice": "D",
+    "explanation": "f′(x) = 2(3x − 4)¹·3; at x = 2 that is 12.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
-      "table",
-      "family:ch_table"
+      "family:ch_power"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f, g and their derivatives",
-        "headers": [
-          "x",
-          "f(x)",
-          "f′(x)",
-          "g(x)",
-          "g′(x)"
-        ],
-        "rows": [
-          [
-            "1",
-            "1",
-            "1",
-            "2",
-            "1"
-          ],
-          [
-            "2",
-            "5",
-            "6",
-            "4",
-            "4"
-          ],
-          [
-            "3",
-            "−1",
-            "4",
-            "1",
-            "−3"
-          ],
-          [
-            "4",
-            "−3",
-            "2",
-            "3",
-            "6"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=24"
+    "answer_verification": "val=12"
   },
   {
     "question_id": "apcalcbc-calc-chain-rule-easy-b0004",
@@ -188,37 +145,81 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "If f(x) = (4x − 4)³, what is f′(2)?",
+    "prompt": "Using the table, if h(x) = f(g(x)), what is h′(4)?",
     "choices": [
       {
         "id": "A",
-        "text": "64",
-        "rationale": "That is f at the point."
+        "text": "2",
+        "rationale": "Multiply by the derivative of the inside function."
       },
       {
         "id": "B",
-        "text": "192",
-        "rationale": "Correct."
+        "text": "10",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
-        "text": "48",
-        "rationale": "Multiply by the derivative of the inside, 4."
+        "text": "-2",
+        "rationale": "That is h at the point, not h′."
       },
       {
         "id": "D",
-        "text": "768",
-        "rationale": "Lower the exponent by 1."
+        "text": "12",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f′(x) = 3(4x − 4)²·4; at x = 2 that is 192.",
+    "correct_choice": "D",
+    "explanation": "h′(4) = f′(g(4))·g′(4) = f′(4)·(6) = (2)(6) = 12.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
-      "family:ch_power"
+      "table",
+      "family:ch_table"
     ],
-    "answer_verification": "val=192"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f, g and their derivatives",
+        "headers": [
+          "x",
+          "f(x)",
+          "f′(x)",
+          "g(x)",
+          "g′(x)"
+        ],
+        "rows": [
+          [
+            "1",
+            "−1",
+            "1",
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "−2",
+            "4",
+            "3",
+            "−3"
+          ],
+          [
+            "3",
+            "2",
+            "−5",
+            "2",
+            "−2"
+          ],
+          [
+            "4",
+            "−2",
+            "2",
+            "4",
+            "6"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=12"
   },
   {
     "question_id": "apcalcbc-calc-chain-rule-easy-b0005",
@@ -232,37 +233,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "If f(x) = (4x − 3)², what is f′(1)?",
+    "prompt": "If f(x) = (3x + 4)², what is f′(−1)?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "That is f at the point."
       },
       {
         "id": "B",
-        "text": "3",
+        "text": "-4",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
         "text": "2",
-        "rationale": "Multiply by the derivative of the inside, 4."
+        "rationale": "Multiply by the derivative of the inside, 3."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "That is f at the point."
+        "text": "6",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = 2(4x − 3)¹·4; at x = 1 that is 8.",
+    "correct_choice": "D",
+    "explanation": "f′(x) = 2(3x + 4)¹·3; at x = −1 that is 6.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
       "family:ch_power"
     ],
-    "answer_verification": "val=8"
+    "answer_verification": "val=6"
   },
   {
     "question_id": "apcalcbc-calc-chain-rule-easy-b0006",
@@ -276,38 +277,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "If f(x) = e^(2x), what is f′(1)?",
+    "prompt": "If f(x) = e^(3x), what is f′(2)?",
     "choices": [
       {
         "id": "A",
-        "text": "2e¹",
+        "text": "3e⁵",
         "rationale": "The power rule does not apply to e raised to x."
       },
       {
         "id": "B",
-        "text": "3e²",
-        "rationale": "Recheck the arithmetic step by step."
+        "text": "e⁶",
+        "rationale": "Multiply by the derivative of the exponent, 3."
       },
       {
         "id": "C",
-        "text": "2e²",
+        "text": "3e⁶",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "e²",
-        "rationale": "Multiply by the derivative of the exponent, 2."
+        "text": "6e⁶",
+        "rationale": "Multiply by the derivative of the exponent, not the exponent."
       }
     ],
     "correct_choice": "C",
-    "explanation": "f′(x) = 2e^(2x), so f′(1) = 2e².",
+    "explanation": "f′(x) = 3e^(3x), so f′(2) = 3e⁶.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
       "exponential",
       "family:ch_exp_log"
     ],
-    "answer_verification": "2e²"
+    "answer_verification": "3e⁶"
   },
   {
     "question_id": "apcalcbc-calc-chain-rule-easy-b0007",
@@ -321,31 +322,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "Using the table, if h(x) = f(g(x)), what is h′(3)?",
+    "prompt": "Using the table, if h(x) = f(g(x)), what is h′(2)?",
     "choices": [
       {
         "id": "A",
+        "text": "1",
+        "rationale": "Multiply by the derivative of the inside function."
+      },
+      {
+        "id": "B",
+        "text": "-3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
         "text": "-4",
         "rationale": "That is h at the point, not h′."
       },
       {
-        "id": "B",
-        "text": "4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
         "id": "D",
-        "text": "1",
-        "rationale": "Multiply by the derivative of the inside function."
+        "text": "2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "h′(3) = f′(g(3))·g′(3) = f′(3)·(4) = (1)(4) = 4.",
+    "correct_choice": "D",
+    "explanation": "h′(2) = f′(g(2))·g′(2) = f′(2)·(2) = (1)(2) = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
@@ -366,36 +367,36 @@
         "rows": [
           [
             "1",
-            "−1",
+            "−2",
             "6",
-            "4",
-            "−5"
+            "3",
+            "6"
           ],
           [
             "2",
-            "4",
+            "−4",
+            "1",
             "2",
-            "2",
-            "−1"
+            "2"
           ],
           [
             "3",
-            "−4",
+            "2",
             "1",
-            "3",
-            "4"
+            "4",
+            "2"
           ],
           [
             "4",
-            "−4",
+            "3",
+            "3",
             "1",
-            "1",
-            "−2"
+            "−3"
           ]
         ]
       }
     },
-    "answer_verification": "val=4"
+    "answer_verification": "val=2"
   },
   {
     "question_id": "apcalcbc-calc-chain-rule-easy-b0008",
@@ -409,119 +410,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "Using the table, if h(x) = f(g(x)), what is h′(1)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "That is h at the point, not h′."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Multiply by the derivative of the inside function."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "-8",
-        "rationale": "Evaluate f′ at g(a), not at a."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "h′(1) = f′(g(1))·g′(1) = f′(2)·(4) = (2)(4) = 8.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "chain-rule",
-      "table",
-      "family:ch_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f, g and their derivatives",
-        "headers": [
-          "x",
-          "f(x)",
-          "f′(x)",
-          "g(x)",
-          "g′(x)"
-        ],
-        "rows": [
-          [
-            "1",
-            "−4",
-            "−2",
-            "2",
-            "4"
-          ],
-          [
-            "2",
-            "4",
-            "2",
-            "4",
-            "−3"
-          ],
-          [
-            "3",
-            "−2",
-            "4",
-            "1",
-            "−4"
-          ],
-          [
-            "4",
-            "4",
-            "2",
-            "3",
-            "−2"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=8"
-  },
-  {
-    "question_id": "apcalcbc-calc-chain-rule-easy-b0009",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "chain_rule",
-    "lesson_id": "apcalcbc-calc-chain-rule-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "chain_rule",
     "prompt": "Using the table, if h(x) = f(g(x)), what is h′(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "-2",
-        "rationale": "Multiply by the derivative of the inside function."
-      },
-      {
-        "id": "B",
-        "text": "-4",
+        "text": "-18",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
-        "id": "C",
-        "text": "-5",
+        "id": "B",
+        "text": "6",
         "rationale": "That is h at the point, not h′."
       },
       {
+        "id": "C",
+        "text": "-4",
+        "rationale": "Multiply by the derivative of the inside function."
+      },
+      {
         "id": "D",
-        "text": "-6",
+        "text": "-16",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "h′(3) = f′(g(3))·g′(3) = f′(3)·(3) = (−2)(3) = −6.",
+    "explanation": "h′(3) = f′(g(3))·g′(3) = f′(3)·(4) = (−4)(4) = −16.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
@@ -542,480 +455,39 @@
         "rows": [
           [
             "1",
-            "−3",
-            "−5",
-            "2",
-            "−1"
-          ],
-          [
-            "2",
-            "2",
-            "1",
-            "4",
-            "3"
-          ],
-          [
-            "3",
-            "−5",
-            "−2",
-            "3",
-            "3"
-          ],
-          [
-            "4",
-            "6",
-            "2",
-            "1",
-            "3"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=-6"
-  },
-  {
-    "question_id": "apcalcbc-calc-chain-rule-easy-b0010",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "chain_rule",
-    "lesson_id": "apcalcbc-calc-chain-rule-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "chain_rule",
-    "prompt": "If f(x) = (2x + 2)², what is f′(1)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8",
-        "rationale": "Multiply by the derivative of the inside, 2."
-      },
-      {
-        "id": "B",
-        "text": "18",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "16",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "64",
-        "rationale": "Lower the exponent by 1."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "f′(x) = 2(2x + 2)¹·2; at x = 1 that is 16.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "chain-rule",
-      "family:ch_power"
-    ],
-    "answer_verification": "val=16"
-  },
-  {
-    "question_id": "apcalcbc-calc-chain-rule-easy-b0011",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "chain_rule",
-    "lesson_id": "apcalcbc-calc-chain-rule-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "chain_rule",
-    "prompt": "Using the table, if h(x) = f(g(x)), what is h′(4)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-3",
-        "rationale": "Multiply by the derivative of the inside function."
-      },
-      {
-        "id": "C",
-        "text": "-2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "That is h at the point, not h′."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "h′(4) = f′(g(4))·g′(4) = f′(4)·(−1) = (−3)(−1) = 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "chain-rule",
-      "table",
-      "family:ch_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f, g and their derivatives",
-        "headers": [
-          "x",
-          "f(x)",
-          "f′(x)",
-          "g(x)",
-          "g′(x)"
-        ],
-        "rows": [
-          [
-            "1",
-            "2",
             "−4",
-            "1",
-            "−5"
+            "−5",
+            "4",
+            "3"
           ],
           [
             "2",
+            "5",
             "−1",
-            "3",
-            "2",
-            "−3"
-          ],
-          [
-            "3",
-            "−5",
-            "4",
-            "3",
-            "3"
-          ],
-          [
-            "4",
-            "4",
-            "−3",
-            "4",
+            "1",
             "−1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=3"
-  },
-  {
-    "question_id": "apcalcbc-calc-chain-rule-easy-b0012",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "chain_rule",
-    "lesson_id": "apcalcbc-calc-chain-rule-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "chain_rule",
-    "prompt": "If f(x) = (2x − 4)³, what is f′(0)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "96",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-384",
-        "rationale": "Lower the exponent by 1."
-      },
-      {
-        "id": "C",
-        "text": "-64",
-        "rationale": "That is f at the point."
-      },
-      {
-        "id": "D",
-        "text": "48",
-        "rationale": "Multiply by the derivative of the inside, 2."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = 3(2x − 4)²·2; at x = 0 that is 96.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "chain-rule",
-      "family:ch_power"
-    ],
-    "answer_verification": "val=96"
-  },
-  {
-    "question_id": "apcalcbc-calc-chain-rule-easy-b0013",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "chain_rule",
-    "lesson_id": "apcalcbc-calc-chain-rule-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "chain_rule",
-    "prompt": "Using the table, if h(x) = f(g(x)), what is h′(4)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "5",
-        "rationale": "Multiply by the derivative of the inside function."
-      },
-      {
-        "id": "C",
-        "text": "-6",
-        "rationale": "Evaluate f′ at g(a), not at a."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "That is h at the point, not h′."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "h′(4) = f′(g(4))·g′(4) = f′(3)·(3) = (5)(3) = 15.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "chain-rule",
-      "table",
-      "family:ch_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f, g and their derivatives",
-        "headers": [
-          "x",
-          "f(x)",
-          "f′(x)",
-          "g(x)",
-          "g′(x)"
-        ],
-        "rows": [
-          [
-            "1",
-            "−2",
-            "3",
-            "1",
-            "2"
           ],
           [
-            "2",
-            "−5",
+            "3",
+            "6",
             "−4",
-            "4",
-            "−4"
+            "3",
+            "4"
           ],
           [
-            "3",
             "4",
-            "5",
+            "−3",
+            "−1",
             "2",
-            "−4"
-          ],
-          [
-            "4",
-            "5",
-            "−2",
-            "3",
             "3"
           ]
         ]
       }
     },
-    "answer_verification": "val=15"
+    "answer_verification": "val=-16"
   },
   {
-    "question_id": "apcalcbc-calc-chain-rule-easy-b0014",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "chain_rule",
-    "lesson_id": "apcalcbc-calc-chain-rule-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "chain_rule",
-    "prompt": "If f(x) = (2x − 1)², what is f′(0)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-2",
-        "rationale": "Multiply by the derivative of the inside, 2."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "That is f at the point."
-      },
-      {
-        "id": "C",
-        "text": "4",
-        "rationale": "Lower the exponent by 1."
-      },
-      {
-        "id": "D",
-        "text": "-4",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "f′(x) = 2(2x − 1)¹·2; at x = 0 that is −4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "chain-rule",
-      "family:ch_power"
-    ],
-    "answer_verification": "val=-4"
-  },
-  {
-    "question_id": "apcalcbc-calc-chain-rule-easy-b0015",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "chain_rule",
-    "lesson_id": "apcalcbc-calc-chain-rule-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "chain_rule",
-    "prompt": "If f(x) = e^(2x), what is f′(2)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2e⁴",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "e⁴",
-        "rationale": "Multiply by the derivative of the exponent, 2."
-      },
-      {
-        "id": "C",
-        "text": "4e⁴",
-        "rationale": "Multiply by the derivative of the exponent, not the exponent."
-      },
-      {
-        "id": "D",
-        "text": "2e³",
-        "rationale": "The power rule does not apply to e raised to x."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = 2e^(2x), so f′(2) = 2e⁴.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "chain-rule",
-      "exponential",
-      "family:ch_exp_log"
-    ],
-    "answer_verification": "2e⁴"
-  },
-  {
-    "question_id": "apcalcbc-calc-chain-rule-easy-b0016",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "chain_rule",
-    "lesson_id": "apcalcbc-calc-chain-rule-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "chain_rule",
-    "prompt": "Using the table, if h(x) = f(g(x)), what is h′(4)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-3",
-        "rationale": "That is h at the point, not h′."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "Multiply by the derivative of the inside function."
-      },
-      {
-        "id": "D",
-        "text": "30",
-        "rationale": "Evaluate f′ at g(a), not at a."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "h′(4) = f′(g(4))·g′(4) = f′(2)·(6) = (2)(6) = 12.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "chain-rule",
-      "table",
-      "family:ch_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f, g and their derivatives",
-        "headers": [
-          "x",
-          "f(x)",
-          "f′(x)",
-          "g(x)",
-          "g′(x)"
-        ],
-        "rows": [
-          [
-            "1",
-            "−2",
-            "4",
-            "1",
-            "−5"
-          ],
-          [
-            "2",
-            "−3",
-            "2",
-            "4",
-            "1"
-          ],
-          [
-            "3",
-            "−5",
-            "−2",
-            "3",
-            "−1"
-          ],
-          [
-            "4",
-            "4",
-            "5",
-            "2",
-            "6"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=12"
-  },
-  {
-    "question_id": "apcalcbc-calc-chain-rule-easy-b0017",
+    "question_id": "apcalcbc-calc-chain-rule-easy-b0009",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -1030,26 +502,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "8e⁸",
-        "rationale": "Multiply by the derivative of the exponent, not the exponent."
-      },
-      {
-        "id": "B",
-        "text": "4e⁸",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "4e⁷",
         "rationale": "The power rule does not apply to e raised to x."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "e⁸",
         "rationale": "Multiply by the derivative of the exponent, 4."
+      },
+      {
+        "id": "C",
+        "text": "8e⁸",
+        "rationale": "Multiply by the derivative of the exponent, not the exponent."
+      },
+      {
+        "id": "D",
+        "text": "4e⁸",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "D",
     "explanation": "f′(x) = 4e^(4x), so f′(2) = 4e⁸.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -1060,7 +532,7 @@
     "answer_verification": "4e⁸"
   },
   {
-    "question_id": "apcalcbc-calc-chain-rule-easy-b0018",
+    "question_id": "apcalcbc-calc-chain-rule-easy-b0010",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -1071,75 +543,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "If f(x) = (2x + 3)³, what is f′(1)?",
+    "prompt": "Using the table, if h(x) = f(g(x)), what is h′(2)?",
     "choices": [
       {
         "id": "A",
-        "text": "150",
+        "text": "15",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "75",
-        "rationale": "Multiply by the derivative of the inside, 2."
-      },
-      {
-        "id": "C",
-        "text": "125",
-        "rationale": "That is f at the point."
-      },
-      {
-        "id": "D",
-        "text": "25",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = 3(2x + 3)²·2; at x = 1 that is 150.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "chain-rule",
-      "family:ch_power"
-    ],
-    "answer_verification": "val=150"
-  },
-  {
-    "question_id": "apcalcbc-calc-chain-rule-easy-b0019",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "chain_rule",
-    "lesson_id": "apcalcbc-calc-chain-rule-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "chain_rule",
-    "prompt": "Using the table, if h(x) = f(g(x)), what is h′(1)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-4",
+        "text": "-12",
         "rationale": "Evaluate f′ at g(a), not at a."
       },
       {
-        "id": "B",
+        "id": "C",
         "text": "5",
         "rationale": "Multiply by the derivative of the inside function."
       },
       {
-        "id": "C",
-        "text": "-10",
-        "rationale": "Correct."
-      },
-      {
         "id": "D",
-        "text": "3",
-        "rationale": "That is h at the point, not h′."
+        "text": "25",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "h′(1) = f′(g(1))·g′(1) = f′(4)·(−2) = (5)(−2) = −10.",
+    "correct_choice": "A",
+    "explanation": "h′(2) = f′(g(2))·g′(2) = f′(1)·(3) = (5)(3) = 15.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
@@ -1160,36 +588,565 @@
         "rows": [
           [
             "1",
-            "1",
+            "5",
+            "5",
             "2",
-            "4",
-            "−2"
+            "−3"
           ],
           [
             "2",
+            "−1",
             "−4",
-            "−4",
-            "3",
+            "1",
             "3"
           ],
           [
             "3",
             "1",
-            "−5",
             "2",
+            "4",
+            "−3"
+          ],
+          [
+            "4",
+            "6",
+            "3",
+            "3",
+            "−3"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=15"
+  },
+  {
+    "question_id": "apcalcbc-calc-chain-rule-easy-b0011",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "chain_rule",
+    "lesson_id": "apcalcbc-calc-chain-rule-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "chain_rule",
+    "prompt": "Using the table, if h(x) = f(g(x)), what is h′(1)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "That is h at the point, not h′."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "Multiply by the derivative of the inside function."
+      },
+      {
+        "id": "C",
+        "text": "18",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-24",
+        "rationale": "Evaluate f′ at g(a), not at a."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "h′(1) = f′(g(1))·g′(1) = f′(3)·(6) = (3)(6) = 18.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chain-rule",
+      "table",
+      "family:ch_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f, g and their derivatives",
+        "headers": [
+          "x",
+          "f(x)",
+          "f′(x)",
+          "g(x)",
+          "g′(x)"
+        ],
+        "rows": [
+          [
+            "1",
+            "6",
+            "−4",
+            "3",
+            "6"
+          ],
+          [
+            "2",
+            "1",
+            "−2",
+            "4",
+            "4"
+          ],
+          [
+            "3",
+            "5",
+            "3",
+            "1",
             "−2"
           ],
           [
             "4",
-            "3",
-            "5",
-            "1",
+            "6",
+            "6",
+            "2",
             "−5"
           ]
         ]
       }
     },
-    "answer_verification": "val=-10"
+    "answer_verification": "val=18"
+  },
+  {
+    "question_id": "apcalcbc-calc-chain-rule-easy-b0012",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "chain_rule",
+    "lesson_id": "apcalcbc-calc-chain-rule-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "chain_rule",
+    "prompt": "If f(x) = (2x + 3)³, what is f′(2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "147",
+        "rationale": "Multiply by the derivative of the inside, 2."
+      },
+      {
+        "id": "B",
+        "text": "2058",
+        "rationale": "Lower the exponent by 1."
+      },
+      {
+        "id": "C",
+        "text": "343",
+        "rationale": "That is f at the point."
+      },
+      {
+        "id": "D",
+        "text": "294",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "f′(x) = 3(2x + 3)²·2; at x = 2 that is 294.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chain-rule",
+      "family:ch_power"
+    ],
+    "answer_verification": "val=294"
+  },
+  {
+    "question_id": "apcalcbc-calc-chain-rule-easy-b0013",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "chain_rule",
+    "lesson_id": "apcalcbc-calc-chain-rule-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "chain_rule",
+    "prompt": "If f(x) = (4x − 1)³, what is f′(0)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "Multiply by the derivative of the inside, 4."
+      },
+      {
+        "id": "B",
+        "text": "-1",
+        "rationale": "That is f at the point."
+      },
+      {
+        "id": "C",
+        "text": "-12",
+        "rationale": "Lower the exponent by 1."
+      },
+      {
+        "id": "D",
+        "text": "12",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "f′(x) = 3(4x − 1)²·4; at x = 0 that is 12.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chain-rule",
+      "family:ch_power"
+    ],
+    "answer_verification": "val=12"
+  },
+  {
+    "question_id": "apcalcbc-calc-chain-rule-easy-b0014",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "chain_rule",
+    "lesson_id": "apcalcbc-calc-chain-rule-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "chain_rule",
+    "prompt": "Using the table, if h(x) = f(g(x)), what is h′(1)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-15",
+        "rationale": "Evaluate f′ at g(a), not at a."
+      },
+      {
+        "id": "B",
+        "text": "-9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "Multiply by the derivative of the inside function."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "That is h at the point, not h′."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "h′(1) = f′(g(1))·g′(1) = f′(3)·(−3) = (3)(−3) = −9.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chain-rule",
+      "table",
+      "family:ch_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f, g and their derivatives",
+        "headers": [
+          "x",
+          "f(x)",
+          "f′(x)",
+          "g(x)",
+          "g′(x)"
+        ],
+        "rows": [
+          [
+            "1",
+            "3",
+            "5",
+            "3",
+            "−3"
+          ],
+          [
+            "2",
+            "−3",
+            "1",
+            "4",
+            "−4"
+          ],
+          [
+            "3",
+            "4",
+            "3",
+            "1",
+            "4"
+          ],
+          [
+            "4",
+            "−1",
+            "−2",
+            "2",
+            "2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=-9"
+  },
+  {
+    "question_id": "apcalcbc-calc-chain-rule-easy-b0015",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "chain_rule",
+    "lesson_id": "apcalcbc-calc-chain-rule-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "chain_rule",
+    "prompt": "If f(x) = (4x − 2)³, what is f′(1)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "96",
+        "rationale": "Lower the exponent by 1."
+      },
+      {
+        "id": "B",
+        "text": "48",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "That is f at the point."
+      },
+      {
+        "id": "D",
+        "text": "12",
+        "rationale": "Multiply by the derivative of the inside, 4."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "f′(x) = 3(4x − 2)²·4; at x = 1 that is 48.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chain-rule",
+      "family:ch_power"
+    ],
+    "answer_verification": "val=48"
+  },
+  {
+    "question_id": "apcalcbc-calc-chain-rule-easy-b0016",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "chain_rule",
+    "lesson_id": "apcalcbc-calc-chain-rule-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "chain_rule",
+    "prompt": "If f(x) = e^(5x), what is f′(2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "e¹⁰",
+        "rationale": "Multiply by the derivative of the exponent, 5."
+      },
+      {
+        "id": "B",
+        "text": "5e¹⁰",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "5e⁹",
+        "rationale": "The power rule does not apply to e raised to x."
+      },
+      {
+        "id": "D",
+        "text": "10e¹⁰",
+        "rationale": "Multiply by the derivative of the exponent, not the exponent."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "f′(x) = 5e^(5x), so f′(2) = 5e¹⁰.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chain-rule",
+      "exponential",
+      "family:ch_exp_log"
+    ],
+    "answer_verification": "5e¹⁰"
+  },
+  {
+    "question_id": "apcalcbc-calc-chain-rule-easy-b0017",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "chain_rule",
+    "lesson_id": "apcalcbc-calc-chain-rule-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "chain_rule",
+    "prompt": "Using the table, if h(x) = f(g(x)), what is h′(2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-165",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "-105",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "-25",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-85",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "h′(2) = f′(g(2))·g′(2) = f′(4)·(5) = (−5)(5) = −25.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chain-rule",
+      "table",
+      "family:ch_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f, g and their derivatives",
+        "headers": [
+          "x",
+          "f(x)",
+          "f′(x)",
+          "g(x)",
+          "g′(x)"
+        ],
+        "rows": [
+          [
+            "1",
+            "−5",
+            "2",
+            "3",
+            "4"
+          ],
+          [
+            "2",
+            "−3",
+            "4",
+            "4",
+            "5"
+          ],
+          [
+            "3",
+            "−4",
+            "1",
+            "2",
+            "4"
+          ],
+          [
+            "4",
+            "3",
+            "−5",
+            "1",
+            "1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=-25"
+  },
+  {
+    "question_id": "apcalcbc-calc-chain-rule-easy-b0018",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "chain_rule",
+    "lesson_id": "apcalcbc-calc-chain-rule-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "chain_rule",
+    "prompt": "If f(x) = (4x + 4)³, what is f′(2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1728",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "432",
+        "rationale": "Multiply by the derivative of the inside, 4."
+      },
+      {
+        "id": "C",
+        "text": "20736",
+        "rationale": "Lower the exponent by 1."
+      },
+      {
+        "id": "D",
+        "text": "1730",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "f′(x) = 3(4x + 4)²·4; at x = 2 that is 1728.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chain-rule",
+      "family:ch_power"
+    ],
+    "answer_verification": "val=1728"
+  },
+  {
+    "question_id": "apcalcbc-calc-chain-rule-easy-b0019",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "chain_rule",
+    "lesson_id": "apcalcbc-calc-chain-rule-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "chain_rule",
+    "prompt": "If f(x) = (2x − 3)³, what is f′(−1)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "75",
+        "rationale": "Multiply by the derivative of the inside, 2."
+      },
+      {
+        "id": "B",
+        "text": "-750",
+        "rationale": "Lower the exponent by 1."
+      },
+      {
+        "id": "C",
+        "text": "150",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-125",
+        "rationale": "That is f at the point."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "f′(x) = 3(2x − 3)²·2; at x = −1 that is 150.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chain-rule",
+      "family:ch_power"
+    ],
+    "answer_verification": "val=150"
   },
   {
     "question_id": "apcalcbc-calc-chain-rule-easy-b0020",
@@ -1203,37 +1160,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "If f(x) = e^(5x), what is f′(3)?",
+    "prompt": "If f(x) = e^(5x), what is f′(1)?",
     "choices": [
       {
         "id": "A",
-        "text": "5e¹⁴",
-        "rationale": "The power rule does not apply to e raised to x."
-      },
-      {
-        "id": "B",
-        "text": "5e¹⁵",
+        "text": "5e⁵",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "5e⁴",
+        "rationale": "The power rule does not apply to e raised to x."
+      },
+      {
         "id": "C",
-        "text": "e¹⁵",
-        "rationale": "Multiply by the derivative of the exponent, 5."
+        "text": "5e¹",
+        "rationale": "Evaluate the exponent at the point."
       },
       {
         "id": "D",
-        "text": "15e¹⁵",
-        "rationale": "Multiply by the derivative of the exponent, not the exponent."
+        "text": "e⁵",
+        "rationale": "Multiply by the derivative of the exponent, 5."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f′(x) = 5e^(5x), so f′(3) = 5e¹⁵.",
+    "correct_choice": "A",
+    "explanation": "f′(x) = 5e^(5x), so f′(1) = 5e⁵.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
       "exponential",
       "family:ch_exp_log"
     ],
-    "answer_verification": "5e¹⁵"
+    "answer_verification": "5e⁵"
   }
 ]
