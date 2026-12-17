@@ -11,22 +11,22 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "buoyancy",
-    "prompt": "A block of density 700 kg/m³ floats in water. What percentage of the block's volume is below the water surface? The density of water is 1,000 kg/m³.",
+    "prompt": "A block of density 600 kg/m³ floats in water. What percentage of the block's volume is below the water surface? The density of water is 1,000 kg/m³.",
     "choices": [
       {
         "id": "A",
         "text": "30%",
-        "rationale": "That is the fraction above the surface."
+        "rationale": "The submerged fraction is ρ_block/ρ_water."
       },
       {
         "id": "B",
-        "text": "70%",
-        "rationale": "Correct."
+        "text": "40%",
+        "rationale": "That is the fraction above the surface."
       },
       {
         "id": "C",
-        "text": "35%",
-        "rationale": "The submerged fraction is ρ_block/ρ_water."
+        "text": "60%",
+        "rationale": "Correct."
       },
       {
         "id": "D",
@@ -34,8 +34,8 @@
         "rationale": "It floats partly above the surface."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Floating means the weight of displaced water equals the block's weight, so the submerged fraction is ρ_block/ρ_water = 700/1,000 = 70%.",
+    "correct_choice": "C",
+    "explanation": "Floating means the weight of displaced water equals the block's weight, so the submerged fraction is ρ_block/ρ_water = 600/1,000 = 60%.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
@@ -43,7 +43,7 @@
       "floating",
       "family:fl_buoyancy"
     ],
-    "answer_verification": "val=70%"
+    "answer_verification": "val=60%"
   },
   {
     "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0002",
@@ -56,450 +56,179 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "pressure",
-    "prompt": "What is the gauge pressure (the pressure due to the water alone) at a depth of 5 m in a lake? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "subskill": "buoyancy",
+    "prompt": "A rectangular block floats at rest in water, as the diagram shows. The block's base has an area of 0.02 m². What is the mass of the block? The density of water is 1,000 kg/m³.",
     "choices": [
       {
         "id": "A",
-        "text": "5 kPa",
-        "rationale": "P = ρgh = (1,000)(10)h Pa."
-      },
-      {
-        "id": "B",
-        "text": "500 kPa",
-        "rationale": "ρg = 10,000 Pa per meter, or 10 kPa per meter."
-      },
-      {
-        "id": "C",
-        "text": "50 kPa",
+        "text": "0.8 kg",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "2 kg",
+        "rationale": "That would be the mass of a block of water of the whole height. Only the part under water counts."
+      },
+      {
+        "id": "C",
+        "text": "0.08 kg",
+        "rationale": "A floating block's mass equals the mass of the water it displaces."
+      },
+      {
         "id": "D",
-        "text": "150 kPa",
-        "rationale": "That adds atmospheric pressure, giving the absolute pressure."
+        "text": "0.4 kg",
+        "rationale": "Recheck each factor in the calculation."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "P = ρgh = (1,000)(10)(5) = 50000 Pa = 50 kPa.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "A floating block has the same mass as the water it displaces: (1,000 kg/m³)(0.02 m²)(0.04 m) = 0.8 kg.",
+    "estimated_time_seconds": 90,
     "tags": [
       "fluids",
-      "pressure",
-      "family:fl_pressure"
+      "buoyancy",
+      "mass",
+      "figure",
+      "diagram",
+      "fig:pf_buoyancy_block",
+      "family:pf_fluid_statics"
     ],
-    "answer_verification": "val=50 kPa"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "width": 300,
+        "height": 160,
+        "elements": [
+          {
+            "type": "rect",
+            "x": 61,
+            "y": 70,
+            "w": 178,
+            "h": 80,
+            "fill": "accent",
+            "stroke": "none"
+          },
+          {
+            "type": "line",
+            "from": [
+              61,
+              70
+            ],
+            "to": [
+              239,
+              70
+            ],
+            "stroke": "accent"
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                60,
+                14
+              ],
+              [
+                60,
+                150
+              ],
+              [
+                240,
+                150
+              ],
+              [
+                240,
+                14
+              ]
+            ],
+            "line_width": 2.2
+          },
+          {
+            "type": "rect",
+            "x": 100,
+            "y": 34.0,
+            "w": 70,
+            "h": 60,
+            "fill": "surface"
+          },
+          {
+            "type": "line",
+            "from": [
+              176,
+              34.0
+            ],
+            "to": [
+              184,
+              34.0
+            ],
+            "line_width": 1.2
+          },
+          {
+            "type": "line",
+            "from": [
+              176,
+              70
+            ],
+            "to": [
+              184,
+              70
+            ],
+            "line_width": 1.2
+          },
+          {
+            "type": "line",
+            "from": [
+              176,
+              94.0
+            ],
+            "to": [
+              184,
+              94.0
+            ],
+            "line_width": 1.2
+          },
+          {
+            "type": "line",
+            "from": [
+              180,
+              34.0
+            ],
+            "to": [
+              180,
+              94.0
+            ],
+            "line_width": 1.2
+          },
+          {
+            "type": "text",
+            "x": 206,
+            "y": 52.0,
+            "text": "6 cm",
+            "halo": true,
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 206,
+            "y": 82.0,
+            "text": "4 cm",
+            "halo": true,
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 212,
+            "y": 140,
+            "text": "water",
+            "size": "s"
+          }
+        ],
+        "alt": "6 cm of a block's height is above the water and 4 cm of it is below the water: a rectangular block 10 cm tall floats upright in an open tank of water."
+      }
+    },
+    "answer_verification": "0.8 kg"
   },
   {
     "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0003",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "pressure_buoyancy",
-    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "buoyancy",
-    "prompt": "A block of density 300 kg/m³ floats in water. What percentage of the block's volume is below the water surface? The density of water is 1,000 kg/m³.",
-    "choices": [
-      {
-        "id": "A",
-        "text": "30%",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "15%",
-        "rationale": "The submerged fraction is ρ_block/ρ_water."
-      },
-      {
-        "id": "C",
-        "text": "100%",
-        "rationale": "It floats partly above the surface."
-      },
-      {
-        "id": "D",
-        "text": "70%",
-        "rationale": "That is the fraction above the surface."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Floating means the weight of displaced water equals the block's weight, so the submerged fraction is ρ_block/ρ_water = 300/1,000 = 30%.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "fluids",
-      "buoyancy",
-      "floating",
-      "family:fl_buoyancy"
-    ],
-    "answer_verification": "val=30%"
-  },
-  {
-    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0004",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "pressure_buoyancy",
-    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "buoyancy",
-    "prompt": "A block of density 150 kg/m³ floats in water. What percentage of the block's volume is below the water surface? The density of water is 1,000 kg/m³.",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7.5%",
-        "rationale": "The submerged fraction is ρ_block/ρ_water."
-      },
-      {
-        "id": "B",
-        "text": "15%",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "85%",
-        "rationale": "That is the fraction above the surface."
-      },
-      {
-        "id": "D",
-        "text": "100%",
-        "rationale": "It floats partly above the surface."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Floating means the weight of displaced water equals the block's weight, so the submerged fraction is ρ_block/ρ_water = 150/1,000 = 15%.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "fluids",
-      "buoyancy",
-      "floating",
-      "family:fl_buoyancy"
-    ],
-    "answer_verification": "val=15%"
-  },
-  {
-    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0005",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "pressure_buoyancy",
-    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pressure",
-    "prompt": "What is the gauge pressure (the pressure due to the water alone) at a depth of 4 m in a lake? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "40 kPa",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "140 kPa",
-        "rationale": "That adds atmospheric pressure, giving the absolute pressure."
-      },
-      {
-        "id": "C",
-        "text": "4 kPa",
-        "rationale": "P = ρgh = (1,000)(10)h Pa."
-      },
-      {
-        "id": "D",
-        "text": "400 kPa",
-        "rationale": "ρg = 10,000 Pa per meter, or 10 kPa per meter."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "P = ρgh = (1,000)(10)(4) = 40000 Pa = 40 kPa.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "fluids",
-      "pressure",
-      "family:fl_pressure"
-    ],
-    "answer_verification": "val=40 kPa"
-  },
-  {
-    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0006",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "pressure_buoyancy",
-    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pressure",
-    "prompt": "What is the gauge pressure (the pressure due to the water alone) at a depth of 2 m in a lake? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "120 kPa",
-        "rationale": "That adds atmospheric pressure, giving the absolute pressure."
-      },
-      {
-        "id": "B",
-        "text": "2 kPa",
-        "rationale": "P = ρgh = (1,000)(10)h Pa."
-      },
-      {
-        "id": "C",
-        "text": "20 kPa",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "200 kPa",
-        "rationale": "ρg = 10,000 Pa per meter, or 10 kPa per meter."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "P = ρgh = (1,000)(10)(2) = 20000 Pa = 20 kPa.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "fluids",
-      "pressure",
-      "family:fl_pressure"
-    ],
-    "answer_verification": "val=20 kPa"
-  },
-  {
-    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0007",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "pressure_buoyancy",
-    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pressure",
-    "prompt": "What is the gauge pressure (the pressure due to the water alone) at a depth of 2.5 m in a lake? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2.5 kPa",
-        "rationale": "P = ρgh = (1,000)(10)h Pa."
-      },
-      {
-        "id": "B",
-        "text": "50 kPa",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "C",
-        "text": "25 kPa",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "250 kPa",
-        "rationale": "ρg = 10,000 Pa per meter, or 10 kPa per meter."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "P = ρgh = (1,000)(10)(2.5) = 25000 Pa = 25 kPa.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "fluids",
-      "pressure",
-      "family:fl_pressure"
-    ],
-    "answer_verification": "val=25 kPa"
-  },
-  {
-    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0008",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "pressure_buoyancy",
-    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pressure",
-    "prompt": "What is the gauge pressure (the pressure due to the water alone) at a depth of 0.5 m in a lake? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.5 kPa",
-        "rationale": "P = ρgh = (1,000)(10)h Pa."
-      },
-      {
-        "id": "B",
-        "text": "5 kPa",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "50 kPa",
-        "rationale": "ρg = 10,000 Pa per meter, or 10 kPa per meter."
-      },
-      {
-        "id": "D",
-        "text": "105 kPa",
-        "rationale": "That adds atmospheric pressure, giving the absolute pressure."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "P = ρgh = (1,000)(10)(0.5) = 5000 Pa = 5 kPa.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "fluids",
-      "pressure",
-      "family:fl_pressure"
-    ],
-    "answer_verification": "val=5 kPa"
-  },
-  {
-    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0009",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "pressure_buoyancy",
-    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pressure",
-    "prompt": "What is the gauge pressure (the pressure due to the water alone) at a depth of 3 m in a lake? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "300 kPa",
-        "rationale": "ρg = 10,000 Pa per meter, or 10 kPa per meter."
-      },
-      {
-        "id": "B",
-        "text": "3 kPa",
-        "rationale": "P = ρgh = (1,000)(10)h Pa."
-      },
-      {
-        "id": "C",
-        "text": "130 kPa",
-        "rationale": "That adds atmospheric pressure, giving the absolute pressure."
-      },
-      {
-        "id": "D",
-        "text": "30 kPa",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "P = ρgh = (1,000)(10)(3) = 30000 Pa = 30 kPa.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "fluids",
-      "pressure",
-      "family:fl_pressure"
-    ],
-    "answer_verification": "val=30 kPa"
-  },
-  {
-    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0010",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "pressure_buoyancy",
-    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "buoyancy",
-    "prompt": "A block of density 900 kg/m³ floats in water. What percentage of the block's volume is below the water surface? The density of water is 1,000 kg/m³.",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10%",
-        "rationale": "That is the fraction above the surface."
-      },
-      {
-        "id": "B",
-        "text": "100%",
-        "rationale": "It floats partly above the surface."
-      },
-      {
-        "id": "C",
-        "text": "45%",
-        "rationale": "The submerged fraction is ρ_block/ρ_water."
-      },
-      {
-        "id": "D",
-        "text": "90%",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Floating means the weight of displaced water equals the block's weight, so the submerged fraction is ρ_block/ρ_water = 900/1,000 = 90%.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "fluids",
-      "buoyancy",
-      "floating",
-      "family:fl_buoyancy"
-    ],
-    "answer_verification": "val=90%"
-  },
-  {
-    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0011",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "pressure_buoyancy",
-    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pressure",
-    "prompt": "What is the gauge pressure (the pressure due to the water alone) at a depth of 15 m in a lake? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15 kPa",
-        "rationale": "P = ρgh = (1,000)(10)h Pa."
-      },
-      {
-        "id": "B",
-        "text": "1500 kPa",
-        "rationale": "ρg = 10,000 Pa per meter, or 10 kPa per meter."
-      },
-      {
-        "id": "C",
-        "text": "150 kPa",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "250 kPa",
-        "rationale": "That adds atmospheric pressure, giving the absolute pressure."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "P = ρgh = (1,000)(10)(15) = 150000 Pa = 150 kPa.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "fluids",
-      "pressure",
-      "family:fl_pressure"
-    ],
-    "answer_verification": "val=150 kPa"
-  },
-  {
-    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0012",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -514,18 +243,18 @@
     "choices": [
       {
         "id": "A",
+        "text": "250 kPa",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
         "text": "25 kPa",
         "rationale": "P = ρgh = (1,000)(10)h Pa."
       },
       {
-        "id": "B",
+        "id": "C",
         "text": "2500 kPa",
         "rationale": "ρg = 10,000 Pa per meter, or 10 kPa per meter."
-      },
-      {
-        "id": "C",
-        "text": "250 kPa",
-        "rationale": "Correct."
       },
       {
         "id": "D",
@@ -533,7 +262,7 @@
         "rationale": "That adds atmospheric pressure, giving the absolute pressure."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "A",
     "explanation": "P = ρgh = (1,000)(10)(25) = 250000 Pa = 250 kPa.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -542,6 +271,620 @@
       "family:fl_pressure"
     ],
     "answer_verification": "val=250 kPa"
+  },
+  {
+    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0004",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "pressure_buoyancy",
+    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "buoyancy",
+    "prompt": "A rectangular block floats at rest in water, as the diagram shows. The block's base has an area of 0.01 m². What is the mass of the block? The density of water is 1,000 kg/m³.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1 kg",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0.5 kg",
+        "rationale": "Recheck each factor in the calculation."
+      },
+      {
+        "id": "C",
+        "text": "2 kg",
+        "rationale": "That would be the mass of a block of water of the whole height. Only the part under water counts."
+      },
+      {
+        "id": "D",
+        "text": "0.1 kg",
+        "rationale": "A floating block's mass equals the mass of the water it displaces."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "A floating block has the same mass as the water it displaces: (1,000 kg/m³)(0.01 m²)(0.1 m) = 1 kg.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "fluids",
+      "buoyancy",
+      "mass",
+      "figure",
+      "diagram",
+      "fig:pf_buoyancy_block",
+      "family:pf_fluid_statics"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "width": 300,
+        "height": 160,
+        "elements": [
+          {
+            "type": "rect",
+            "x": 61,
+            "y": 70,
+            "w": 178,
+            "h": 80,
+            "fill": "accent",
+            "stroke": "none"
+          },
+          {
+            "type": "line",
+            "from": [
+              61,
+              70
+            ],
+            "to": [
+              239,
+              70
+            ],
+            "stroke": "accent"
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                60,
+                14
+              ],
+              [
+                60,
+                150
+              ],
+              [
+                240,
+                150
+              ],
+              [
+                240,
+                14
+              ]
+            ],
+            "line_width": 2.2
+          },
+          {
+            "type": "rect",
+            "x": 100,
+            "y": 40.0,
+            "w": 70,
+            "h": 60,
+            "fill": "surface"
+          },
+          {
+            "type": "line",
+            "from": [
+              176,
+              40.0
+            ],
+            "to": [
+              184,
+              40.0
+            ],
+            "line_width": 1.2
+          },
+          {
+            "type": "line",
+            "from": [
+              176,
+              70
+            ],
+            "to": [
+              184,
+              70
+            ],
+            "line_width": 1.2
+          },
+          {
+            "type": "line",
+            "from": [
+              176,
+              100.0
+            ],
+            "to": [
+              184,
+              100.0
+            ],
+            "line_width": 1.2
+          },
+          {
+            "type": "line",
+            "from": [
+              180,
+              40.0
+            ],
+            "to": [
+              180,
+              100.0
+            ],
+            "line_width": 1.2
+          },
+          {
+            "type": "text",
+            "x": 206,
+            "y": 55.0,
+            "text": "10 cm",
+            "halo": true,
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 206,
+            "y": 85.0,
+            "text": "10 cm",
+            "halo": true,
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 212,
+            "y": 140,
+            "text": "water",
+            "size": "s"
+          }
+        ],
+        "alt": "10 cm of a block's height is above the water and 10 cm of it is below the water: a rectangular block 20 cm tall floats upright in an open tank of water."
+      }
+    },
+    "answer_verification": "1 kg"
+  },
+  {
+    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0005",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "pressure_buoyancy",
+    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "buoyancy",
+    "prompt": "A block of density 100 kg/m³ floats in water. What percentage of the block's volume is below the water surface? The density of water is 1,000 kg/m³.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10%",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "5%",
+        "rationale": "The submerged fraction is ρ_block/ρ_water."
+      },
+      {
+        "id": "C",
+        "text": "100%",
+        "rationale": "It floats partly above the surface."
+      },
+      {
+        "id": "D",
+        "text": "90%",
+        "rationale": "That is the fraction above the surface."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Floating means the weight of displaced water equals the block's weight, so the submerged fraction is ρ_block/ρ_water = 100/1,000 = 10%.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "fluids",
+      "buoyancy",
+      "floating",
+      "family:fl_buoyancy"
+    ],
+    "answer_verification": "val=10%"
+  },
+  {
+    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0006",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "pressure_buoyancy",
+    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pressure",
+    "prompt": "A sensor measures the pressure at different depths in a liquid in a closed tank; the gas above the liquid is kept at a steady pressure. The graph shows the results. What is the density of the liquid? Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3,600 kg/m³",
+        "rationale": "Use the change in pressure with depth (the slope), not the pressure itself: the line does not start at zero."
+      },
+      {
+        "id": "B",
+        "text": "200 kg/m³",
+        "rationale": "The pressures are in kilopascals: 1 kPa is 1,000 Pa."
+      },
+      {
+        "id": "C",
+        "text": "2,000 kg/m³",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "1,600 kg/m³",
+        "rationale": "The reading at the surface is the pressure of the gas above the liquid; it does not give the density."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "P = P₀ + ρgh, so the slope of the line is ρg. The slope is (360 − 180) kPa ÷ (10 − 1) m = 20 kPa/m = 20,000 Pa/m, and ρ = 20,000/10 = 2,000 kg/m³.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "fluids",
+      "pressure",
+      "slope",
+      "density",
+      "figure",
+      "graph",
+      "fig:pf_pressure_depth",
+      "family:pf_fluid_statics"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Pressure in a liquid",
+        "x_label": "Depth (m)",
+        "y_label": "Pressure (kPa)",
+        "x_min": 0,
+        "x_max": 10,
+        "y_min": 160,
+        "y_max": 360,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "y_ticks": [
+          160,
+          180,
+          200,
+          220,
+          240,
+          260,
+          280,
+          300,
+          320,
+          340,
+          360
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                160
+              ],
+              [
+                10,
+                360
+              ]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 180
+          },
+          {
+            "x": 10,
+            "y": 360
+          }
+        ],
+        "alt": "The line runs from (0, 160) to (10, 360). A filled dot is at (1, 180). A filled dot is at (10, 360). Horizontal axis: Depth (m), 0 to 10. Vertical axis: Pressure (kPa), 160 to 360."
+      }
+    },
+    "answer_verification": "2,000 kg/m³"
+  },
+  {
+    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0007",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "pressure_buoyancy",
+    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pressure",
+    "prompt": "What is the gauge pressure (the pressure due to the water alone) at a depth of 6 m in a lake? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6 kPa",
+        "rationale": "P = ρgh = (1,000)(10)h Pa."
+      },
+      {
+        "id": "B",
+        "text": "60 kPa",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "160 kPa",
+        "rationale": "That adds atmospheric pressure, giving the absolute pressure."
+      },
+      {
+        "id": "D",
+        "text": "600 kPa",
+        "rationale": "ρg = 10,000 Pa per meter, or 10 kPa per meter."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "P = ρgh = (1,000)(10)(6) = 60000 Pa = 60 kPa.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "fluids",
+      "pressure",
+      "family:fl_pressure"
+    ],
+    "answer_verification": "val=60 kPa"
+  },
+  {
+    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0008",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "pressure_buoyancy",
+    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pressure",
+    "prompt": "What is the gauge pressure (the pressure due to the water alone) at a depth of 12 m in a lake? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12 kPa",
+        "rationale": "P = ρgh = (1,000)(10)h Pa."
+      },
+      {
+        "id": "B",
+        "text": "1200 kPa",
+        "rationale": "ρg = 10,000 Pa per meter, or 10 kPa per meter."
+      },
+      {
+        "id": "C",
+        "text": "120 kPa",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "220 kPa",
+        "rationale": "That adds atmospheric pressure, giving the absolute pressure."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "P = ρgh = (1,000)(10)(12) = 120000 Pa = 120 kPa.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "fluids",
+      "pressure",
+      "family:fl_pressure"
+    ],
+    "answer_verification": "val=120 kPa"
+  },
+  {
+    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0009",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "pressure_buoyancy",
+    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "buoyancy",
+    "prompt": "A block of density 900 kg/m³ floats in water. What percentage of the block's volume is below the water surface? The density of water is 1,000 kg/m³.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "100%",
+        "rationale": "It floats partly above the surface."
+      },
+      {
+        "id": "B",
+        "text": "10%",
+        "rationale": "That is the fraction above the surface."
+      },
+      {
+        "id": "C",
+        "text": "90%",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "45%",
+        "rationale": "The submerged fraction is ρ_block/ρ_water."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Floating means the weight of displaced water equals the block's weight, so the submerged fraction is ρ_block/ρ_water = 900/1,000 = 90%.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "fluids",
+      "buoyancy",
+      "floating",
+      "family:fl_buoyancy"
+    ],
+    "answer_verification": "val=90%"
+  },
+  {
+    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0010",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "pressure_buoyancy",
+    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "buoyancy",
+    "prompt": "A block of density 450 kg/m³ floats in water. What percentage of the block's volume is below the water surface? The density of water is 1,000 kg/m³.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "22.5%",
+        "rationale": "The submerged fraction is ρ_block/ρ_water."
+      },
+      {
+        "id": "B",
+        "text": "100%",
+        "rationale": "It floats partly above the surface."
+      },
+      {
+        "id": "C",
+        "text": "45%",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "55%",
+        "rationale": "That is the fraction above the surface."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Floating means the weight of displaced water equals the block's weight, so the submerged fraction is ρ_block/ρ_water = 450/1,000 = 45%.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "fluids",
+      "buoyancy",
+      "floating",
+      "family:fl_buoyancy"
+    ],
+    "answer_verification": "val=45%"
+  },
+  {
+    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0011",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "pressure_buoyancy",
+    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pressure",
+    "prompt": "What is the gauge pressure (the pressure due to the water alone) at a depth of 30 m in a lake? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "300 kPa",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "400 kPa",
+        "rationale": "That adds atmospheric pressure, giving the absolute pressure."
+      },
+      {
+        "id": "C",
+        "text": "3000 kPa",
+        "rationale": "ρg = 10,000 Pa per meter, or 10 kPa per meter."
+      },
+      {
+        "id": "D",
+        "text": "30 kPa",
+        "rationale": "P = ρgh = (1,000)(10)h Pa."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "P = ρgh = (1,000)(10)(30) = 300000 Pa = 300 kPa.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "fluids",
+      "pressure",
+      "family:fl_pressure"
+    ],
+    "answer_verification": "val=300 kPa"
+  },
+  {
+    "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0012",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "pressure_buoyancy",
+    "lesson_id": "apphysics1-phys-pressure-buoyancy-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pressure",
+    "prompt": "What is the gauge pressure (the pressure due to the water alone) at a depth of 1 m in a lake? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1 kPa",
+        "rationale": "P = ρgh = (1,000)(10)h Pa."
+      },
+      {
+        "id": "B",
+        "text": "10 kPa",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "110 kPa",
+        "rationale": "That adds atmospheric pressure, giving the absolute pressure."
+      },
+      {
+        "id": "D",
+        "text": "100 kPa",
+        "rationale": "ρg = 10,000 Pa per meter, or 10 kPa per meter."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "P = ρgh = (1,000)(10)(1) = 10000 Pa = 10 kPa.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "fluids",
+      "pressure",
+      "family:fl_pressure"
+    ],
+    "answer_verification": "val=10 kPa"
   },
   {
     "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0013",
@@ -555,31 +898,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "buoyancy",
-    "prompt": "A block of density 850 kg/m³ floats in water. What percentage of the block's volume is below the water surface? The density of water is 1,000 kg/m³.",
+    "prompt": "A block of density 950 kg/m³ floats in water. What percentage of the block's volume is below the water surface? The density of water is 1,000 kg/m³.",
     "choices": [
       {
         "id": "A",
-        "text": "42.5%",
-        "rationale": "The submerged fraction is ρ_block/ρ_water."
-      },
-      {
-        "id": "B",
-        "text": "85%",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "100%",
         "rationale": "It floats partly above the surface."
       },
       {
+        "id": "B",
+        "text": "47.5%",
+        "rationale": "The submerged fraction is ρ_block/ρ_water."
+      },
+      {
+        "id": "C",
+        "text": "95%",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "15%",
+        "text": "5%",
         "rationale": "That is the fraction above the surface."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Floating means the weight of displaced water equals the block's weight, so the submerged fraction is ρ_block/ρ_water = 850/1,000 = 85%.",
+    "correct_choice": "C",
+    "explanation": "Floating means the weight of displaced water equals the block's weight, so the submerged fraction is ρ_block/ρ_water = 950/1,000 = 95%.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
@@ -587,7 +930,7 @@
       "floating",
       "family:fl_buoyancy"
     ],
-    "answer_verification": "val=85%"
+    "answer_verification": "val=95%"
   },
   {
     "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0014",
@@ -601,38 +944,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pressure",
-    "prompt": "What is the gauge pressure (the pressure due to the water alone) at a depth of 20 m in a lake? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "prompt": "What is the gauge pressure (the pressure due to the water alone) at a depth of 8 m in a lake? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "300 kPa",
-        "rationale": "That adds atmospheric pressure, giving the absolute pressure."
-      },
-      {
-        "id": "B",
-        "text": "2000 kPa",
+        "text": "800 kPa",
         "rationale": "ρg = 10,000 Pa per meter, or 10 kPa per meter."
       },
       {
-        "id": "C",
-        "text": "20 kPa",
+        "id": "B",
+        "text": "8 kPa",
         "rationale": "P = ρgh = (1,000)(10)h Pa."
       },
       {
+        "id": "C",
+        "text": "180 kPa",
+        "rationale": "That adds atmospheric pressure, giving the absolute pressure."
+      },
+      {
         "id": "D",
-        "text": "200 kPa",
+        "text": "80 kPa",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "P = ρgh = (1,000)(10)(20) = 200000 Pa = 200 kPa.",
+    "explanation": "P = ρgh = (1,000)(10)(8) = 80000 Pa = 80 kPa.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
       "pressure",
       "family:fl_pressure"
     ],
-    "answer_verification": "val=200 kPa"
+    "answer_verification": "val=80 kPa"
   },
   {
     "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0015",
@@ -646,38 +989,105 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pressure",
-    "prompt": "What is the gauge pressure (the pressure due to the water alone) at a depth of 1.5 m in a lake? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "prompt": "A sensor measures the pressure at different depths in a liquid in a closed tank; the gas above the liquid is kept at a steady pressure. The graph shows the results. What is the density of the liquid? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "1.5 kPa",
-        "rationale": "P = ρgh = (1,000)(10)h Pa."
+        "text": "2,600 kg/m³",
+        "rationale": "Close, but not what the numbers give: work the last step again."
       },
       {
         "id": "B",
-        "text": "15 kPa",
+        "text": "1,600 kg/m³",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "30 kPa",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "16,000 kg/m³",
+        "rationale": "The slope of the line is ρg; divide by g."
       },
       {
         "id": "D",
-        "text": "150 kPa",
-        "rationale": "ρg = 10,000 Pa per meter, or 10 kPa per meter."
+        "text": "3,200 kg/m³",
+        "rationale": "Use the change in pressure with depth (the slope), not the pressure itself: the line does not start at zero."
       }
     ],
     "correct_choice": "B",
-    "explanation": "P = ρgh = (1,000)(10)(1.5) = 15000 Pa = 15 kPa.",
-    "estimated_time_seconds": 80,
+    "explanation": "P = P₀ + ρgh, so the slope of the line is ρg. The slope is (320 − 240) kPa ÷ (10 − 5) m = 16 kPa/m = 16,000 Pa/m, and ρ = 16,000/10 = 1,600 kg/m³.",
+    "estimated_time_seconds": 90,
     "tags": [
       "fluids",
       "pressure",
-      "family:fl_pressure"
+      "slope",
+      "density",
+      "figure",
+      "graph",
+      "fig:pf_pressure_depth",
+      "family:pf_fluid_statics"
     ],
-    "answer_verification": "val=15 kPa"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Pressure in a liquid",
+        "x_label": "Depth (m)",
+        "y_label": "Pressure (kPa)",
+        "x_min": 0,
+        "x_max": 10,
+        "y_min": 160,
+        "y_max": 320,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "y_ticks": [
+          160,
+          180,
+          200,
+          220,
+          240,
+          260,
+          280,
+          300,
+          320
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                160
+              ],
+              [
+                10,
+                320
+              ]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": 5,
+            "y": 240
+          },
+          {
+            "x": 10,
+            "y": 320
+          }
+        ],
+        "alt": "The line runs from (0, 160) to (10, 320). A filled dot is at (5, 240). A filled dot is at (10, 320). Horizontal axis: Depth (m), 0 to 10. Vertical axis: Pressure (kPa), 160 to 320."
+      }
+    },
+    "answer_verification": "1,600 kg/m³"
   },
   {
     "question_id": "apphysics1-phys-pressure-buoyancy-medium-b0016",
@@ -691,31 +1101,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "buoyancy",
-    "prompt": "A block of density 550 kg/m³ floats in water. What percentage of the block's volume is below the water surface? The density of water is 1,000 kg/m³.",
+    "prompt": "A block of density 800 kg/m³ floats in water. What percentage of the block's volume is below the water surface? The density of water is 1,000 kg/m³.",
     "choices": [
       {
         "id": "A",
-        "text": "45%",
-        "rationale": "That is the fraction above the surface."
-      },
-      {
-        "id": "B",
-        "text": "27.5%",
-        "rationale": "The submerged fraction is ρ_block/ρ_water."
-      },
-      {
-        "id": "C",
-        "text": "55%",
+        "text": "80%",
         "rationale": "Correct."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "20%",
+        "rationale": "That is the fraction above the surface."
+      },
+      {
+        "id": "C",
         "text": "100%",
         "rationale": "It floats partly above the surface."
+      },
+      {
+        "id": "D",
+        "text": "40%",
+        "rationale": "The submerged fraction is ρ_block/ρ_water."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Floating means the weight of displaced water equals the block's weight, so the submerged fraction is ρ_block/ρ_water = 550/1,000 = 55%.",
+    "correct_choice": "A",
+    "explanation": "Floating means the weight of displaced water equals the block's weight, so the submerged fraction is ρ_block/ρ_water = 800/1,000 = 80%.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
@@ -723,6 +1133,6 @@
       "floating",
       "family:fl_buoyancy"
     ],
-    "answer_verification": "val=55%"
+    "answer_verification": "val=80%"
   }
 ]

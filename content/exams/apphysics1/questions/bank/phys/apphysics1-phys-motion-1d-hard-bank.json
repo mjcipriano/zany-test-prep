@@ -10,39 +10,96 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "free_fall",
-    "prompt": "A ball is thrown straight up at 20 m/s from the edge of a cliff 25 m above the ground. Ignoring air resistance, how long after the throw does it hit the ground? Use g = 10 m/s².",
+    "subskill": "motion_graphs",
+    "prompt": "The graph shows the velocity of a glider that moves along a straight track. What is the glider's displacement from t = 0 to t = 7 s?",
     "choices": [
       {
         "id": "A",
-        "text": "5 s",
-        "rationale": "Correct."
+        "text": "16 m",
+        "rationale": "That is the total distance. Area below the time axis counts as negative displacement."
       },
       {
         "id": "B",
-        "text": "3 s",
-        "rationale": "That leaves out the time spent rising."
+        "text": "12 m",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "7 s",
-        "rationale": "Solve −h = v₀t − ½gt² for t."
+        "text": "−2 m",
+        "rationale": "That is the displacement up to the moment the velocity changes sign."
       },
       {
         "id": "D",
-        "text": "4 s",
-        "rationale": "That is when it passes the launch height on the way down."
+        "text": "14 m",
+        "rationale": "That is the displacement after the velocity changes sign only."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Taking up as positive, −25 = 20t − 5t². Then 5t² − 20t − 25 = 0, whose positive root is t = 5 s.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Displacement is the signed area: −2 m up to t = 1 s and 14 m after it, a total of 12 m.",
+    "estimated_time_seconds": 90,
     "tags": [
       "kinematics",
-      "free_fall",
-      "family:kn_freefall"
+      "velocity_time",
+      "area",
+      "figure",
+      "graph",
+      "fig:pf_velocity_time",
+      "family:pf_motion_graphs"
     ],
-    "answer_verification": "val=5 s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Velocity of a glider",
+        "x_label": "Time (s)",
+        "y_label": "Velocity (m/s)",
+        "x_min": 0,
+        "x_max": 7,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "y_ticks": [
+          -4,
+          -2,
+          0,
+          2,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                -4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                7,
+                2
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, -4) through (2, 4), (4, 2) to (7, 2). Horizontal axis: Time (s), 0 to 7. Vertical axis: Velocity (m/s), -4 to 4."
+      }
+    },
+    "answer_verification": "12 m"
   },
   {
     "question_id": "apphysics1-phys-motion-1d-hard-b0002",
@@ -56,38 +113,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "constant_acceleration",
-    "prompt": "A cart traveling at 4 m/s brakes with a constant deceleration of 2 m/s². How far does it travel before stopping?",
+    "prompt": "A cart traveling at 10 m/s brakes with a constant deceleration of 5 m/s². How far does it travel before stopping?",
     "choices": [
       {
         "id": "A",
-        "text": "8 m",
-        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
-      },
-      {
-        "id": "B",
-        "text": "4 m",
+        "text": "10 m",
         "rationale": "Correct."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "2 m",
         "rationale": "That is the stopping time, not the distance."
       },
       {
-        "id": "D",
-        "text": "16 m",
+        "id": "C",
+        "text": "5 m",
         "rationale": "Recheck each factor in the calculation."
+      },
+      {
+        "id": "D",
+        "text": "20 m",
+        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 4²/(2·2) = 4 m.",
+    "correct_choice": "A",
+    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 10²/(2·5) = 10 m.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinematics",
       "braking",
       "family:kn_accel"
     ],
-    "answer_verification": "val=4 m"
+    "answer_verification": "val=10 m"
   },
   {
     "question_id": "apphysics1-phys-motion-1d-hard-b0003",
@@ -100,42 +157,634 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "constant_acceleration",
-    "prompt": "A train traveling at 20 m/s brakes with a constant deceleration of 4 m/s². How far does it travel before stopping?",
+    "subskill": "free_fall",
+    "prompt": "A ball is thrown straight up at 40 m/s from the edge of a cliff 165 m above the ground. Ignoring air resistance, how long after the throw does it hit the ground? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "25 m",
+        "text": "7 s",
+        "rationale": "That leaves out the time spent rising."
+      },
+      {
+        "id": "B",
+        "text": "8 s",
+        "rationale": "That is when it passes the launch height on the way down."
+      },
+      {
+        "id": "C",
+        "text": "15 s",
+        "rationale": "Solve −h = v₀t − ½gt² for t."
+      },
+      {
+        "id": "D",
+        "text": "11 s",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Taking up as positive, −165 = 40t − 5t². Then 5t² − 40t − 165 = 0, whose positive root is t = 11 s.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinematics",
+      "free_fall",
+      "family:kn_freefall"
+    ],
+    "answer_verification": "val=11 s"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-hard-b0004",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "constant_acceleration",
+    "prompt": "A cart traveling at 16 m/s brakes with a constant deceleration of 4 m/s². How far does it travel before stopping?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "16 m",
         "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "B",
-        "text": "5 m",
+        "text": "4 m",
         "rationale": "That is the stopping time, not the distance."
       },
       {
         "id": "C",
-        "text": "50 m",
-        "rationale": "Correct."
+        "text": "64 m",
+        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
       },
       {
         "id": "D",
-        "text": "100 m",
-        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
+        "text": "32 m",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 20²/(2·4) = 50 m.",
+    "correct_choice": "D",
+    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 16²/(2·4) = 32 m.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinematics",
       "braking",
       "family:kn_accel"
     ],
-    "answer_verification": "val=50 m"
+    "answer_verification": "val=32 m"
   },
   {
-    "question_id": "apphysics1-phys-motion-1d-hard-b0004",
+    "question_id": "apphysics1-phys-motion-1d-hard-b0005",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "free_fall",
+    "prompt": "A ball is thrown straight up at 10 m/s from the edge of a cliff 15 m above the ground. Ignoring air resistance, how long after the throw does it hit the ground? Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4 s",
+        "rationale": "Solve −h = v₀t − ½gt² for t."
+      },
+      {
+        "id": "B",
+        "text": "6 s",
+        "rationale": "Recheck each factor in the calculation."
+      },
+      {
+        "id": "C",
+        "text": "2 s",
+        "rationale": "That is when it passes the launch height on the way down."
+      },
+      {
+        "id": "D",
+        "text": "3 s",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Taking up as positive, −15 = 10t − 5t². Then 5t² − 10t − 15 = 0, whose positive root is t = 3 s.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinematics",
+      "free_fall",
+      "family:kn_freefall"
+    ],
+    "answer_verification": "val=3 s"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-hard-b0006",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "constant_acceleration",
+    "prompt": "A train traveling at 4 m/s brakes with a constant deceleration of 2 m/s². How far does it travel before stopping?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8 m",
+        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
+      },
+      {
+        "id": "B",
+        "text": "2 m",
+        "rationale": "That is the stopping time, not the distance."
+      },
+      {
+        "id": "C",
+        "text": "16 m",
+        "rationale": "Recheck each factor in the calculation."
+      },
+      {
+        "id": "D",
+        "text": "4 m",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 4²/(2·2) = 4 m.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinematics",
+      "braking",
+      "family:kn_accel"
+    ],
+    "answer_verification": "val=4 m"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-hard-b0007",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "motion_graphs",
+    "prompt": "The graph shows the position of a robot that moves along a straight track. What is the robot's average velocity from t = 0 to t = 6 s?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−1 m/s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "3 m/s",
+        "rationale": "That is the average speed: total distance, not displacement, divided by the time."
+      },
+      {
+        "id": "C",
+        "text": "−6 m/s",
+        "rationale": "That is the displacement. Divide it by the time."
+      },
+      {
+        "id": "D",
+        "text": "−1.75 m/s",
+        "rationale": "The parts last different times, so their velocities cannot simply be averaged."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Average velocity is displacement divided by time: (−2 − 4) m ÷ 6 s = −1 m/s.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "kinematics",
+      "position_time",
+      "average",
+      "figure",
+      "graph",
+      "fig:pf_position_time",
+      "family:pf_motion_graphs"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Position of a robot",
+        "x_label": "Time (s)",
+        "y_label": "Position (m)",
+        "x_min": 0,
+        "x_max": 6,
+        "y_min": -2,
+        "y_max": 10,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                10
+              ],
+              [
+                3,
+                10
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                6,
+                -2
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 4) through (2, 10), (3, 10), (4, 2) to (6, -2). Horizontal axis: Time (s), 0 to 6. Vertical axis: Position (m), -2 to 10."
+      }
+    },
+    "answer_verification": "−1 m/s"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-hard-b0008",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "motion_graphs",
+    "prompt": "On a position–time graph, what does the slope of the line at a given instant represent?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The object's change in velocity",
+        "rationale": "Slope means 'rate of change of the vertical quantity'; area means 'vertical quantity × time'."
+      },
+      {
+        "id": "B",
+        "text": "The object's acceleration",
+        "rationale": "Slope means 'rate of change of the vertical quantity'; area means 'vertical quantity × time'."
+      },
+      {
+        "id": "C",
+        "text": "The object's velocity",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The object's displacement",
+        "rationale": "Slope means 'rate of change of the vertical quantity'; area means 'vertical quantity × time'."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Slope gives the rate of change of the plotted quantity; area gives that quantity multiplied by time. The object's velocity is the result here.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinematics",
+      "graphs",
+      "family:kn_graphs"
+    ],
+    "answer_verification": "The object's velocity"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-hard-b0009",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "motion_graphs",
+    "prompt": "The graph shows the position of a cart that moves along a straight track. What total distance does the cart travel from t = 0 to t = 8 s?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6 m",
+        "rationale": "That is the size of the displacement. The distance counts the path in both directions."
+      },
+      {
+        "id": "B",
+        "text": "10 m",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "14 m",
+        "rationale": "Count only the changes in position, not the starting position itself."
+      },
+      {
+        "id": "D",
+        "text": "12 m",
+        "rationale": "Add the size of every change in position."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Add the sizes of the changes in position on each straight part: 2 + 2 + 6 = 10 m.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "kinematics",
+      "position_time",
+      "distance",
+      "figure",
+      "graph",
+      "fig:pf_position_time",
+      "family:pf_motion_graphs"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Position of a cart",
+        "x_label": "Time (s)",
+        "y_label": "Position (m)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -6,
+        "y_max": 2,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -6,
+          -4,
+          -2,
+          0,
+          2
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                -4
+              ],
+              [
+                1,
+                -6
+              ],
+              [
+                3,
+                -4
+              ],
+              [
+                5,
+                -4
+              ],
+              [
+                8,
+                2
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, -4) through (1, -6), (3, -4), (5, -4) to (8, 2). Horizontal axis: Time (s), 0 to 8. Vertical axis: Position (m), -6 to 2."
+      }
+    },
+    "answer_verification": "10 m"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-hard-b0010",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "motion_graphs",
+    "prompt": "The graph shows the position of a cart that moves along a straight track. What is the cart's average velocity from t = 0 to t = 8 s?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6 m/s",
+        "rationale": "That is the displacement. Divide it by the time."
+      },
+      {
+        "id": "B",
+        "text": "1.75 m/s",
+        "rationale": "That is the average speed: total distance, not displacement, divided by the time."
+      },
+      {
+        "id": "C",
+        "text": "0.75 m/s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "0.25 m/s",
+        "rationale": "The parts last different times, so their velocities cannot simply be averaged."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Average velocity is displacement divided by time: (2 + 4) m ÷ 8 s = 0.75 m/s.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "kinematics",
+      "position_time",
+      "average",
+      "figure",
+      "graph",
+      "fig:pf_position_time",
+      "family:pf_motion_graphs"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Position of a cart",
+        "x_label": "Time (s)",
+        "y_label": "Position (m)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -8,
+        "y_max": 2,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                -4
+              ],
+              [
+                3,
+                -4
+              ],
+              [
+                4,
+                -8
+              ],
+              [
+                6,
+                -4
+              ],
+              [
+                8,
+                2
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, -4) through (3, -4), (4, -8), (6, -4) to (8, 2). Horizontal axis: Time (s), 0 to 8. Vertical axis: Position (m), -8 to 2."
+      }
+    },
+    "answer_verification": "0.75 m/s"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-hard-b0011",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "free_fall",
+    "prompt": "A ball is thrown straight up at 40 m/s from the edge of a cliff 45 m above the ground. Ignoring air resistance, how long after the throw does it hit the ground? Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "13 s",
+        "rationale": "Solve −h = v₀t − ½gt² for t."
+      },
+      {
+        "id": "B",
+        "text": "5 s",
+        "rationale": "That leaves out the time spent rising."
+      },
+      {
+        "id": "C",
+        "text": "8 s",
+        "rationale": "That is when it passes the launch height on the way down."
+      },
+      {
+        "id": "D",
+        "text": "9 s",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Taking up as positive, −45 = 40t − 5t². Then 5t² − 40t − 45 = 0, whose positive root is t = 9 s.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinematics",
+      "free_fall",
+      "family:kn_freefall"
+    ],
+    "answer_verification": "val=9 s"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-hard-b0012",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "free_fall",
+    "prompt": "A ball is thrown straight up at 30 m/s from the edge of a cliff 80 m above the ground. Ignoring air resistance, how long after the throw does it hit the ground? Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6 s",
+        "rationale": "That is when it passes the launch height on the way down."
+      },
+      {
+        "id": "B",
+        "text": "11 s",
+        "rationale": "Solve −h = v₀t − ½gt² for t."
+      },
+      {
+        "id": "C",
+        "text": "5 s",
+        "rationale": "That leaves out the time spent rising."
+      },
+      {
+        "id": "D",
+        "text": "8 s",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Taking up as positive, −80 = 30t − 5t². Then 5t² − 30t − 80 = 0, whose positive root is t = 8 s.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinematics",
+      "free_fall",
+      "family:kn_freefall"
+    ],
+    "answer_verification": "val=8 s"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-hard-b0013",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -155,8 +804,8 @@
       },
       {
         "id": "B",
-        "text": "14 s",
-        "rationale": "Solve −h = v₀t − ½gt² for t."
+        "text": "6 s",
+        "rationale": "That leaves out the time spent rising."
       },
       {
         "id": "C",
@@ -165,8 +814,8 @@
       },
       {
         "id": "D",
-        "text": "6 s",
-        "rationale": "That leaves out the time spent rising."
+        "text": "14 s",
+        "rationale": "Solve −h = v₀t − ½gt² for t."
       }
     ],
     "correct_choice": "C",
@@ -180,97 +829,7 @@
     "answer_verification": "val=10 s"
   },
   {
-    "question_id": "apphysics1-phys-motion-1d-hard-b0005",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "constant_acceleration",
-    "prompt": "A cart traveling at 10 m/s brakes with a constant deceleration of 5 m/s². How far does it travel before stopping?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "20 m",
-        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
-      },
-      {
-        "id": "B",
-        "text": "2 m",
-        "rationale": "That is the stopping time, not the distance."
-      },
-      {
-        "id": "C",
-        "text": "5 m",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "D",
-        "text": "10 m",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 10²/(2·5) = 10 m.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinematics",
-      "braking",
-      "family:kn_accel"
-    ],
-    "answer_verification": "val=10 m"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-hard-b0006",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "constant_acceleration",
-    "prompt": "A runner traveling at 16 m/s brakes with a constant deceleration of 4 m/s². How far does it travel before stopping?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4 m",
-        "rationale": "That is the stopping time, not the distance."
-      },
-      {
-        "id": "B",
-        "text": "64 m",
-        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
-      },
-      {
-        "id": "C",
-        "text": "16 m",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "D",
-        "text": "32 m",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 16²/(2·4) = 32 m.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinematics",
-      "braking",
-      "family:kn_accel"
-    ],
-    "answer_verification": "val=32 m"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-hard-b0007",
+    "question_id": "apphysics1-phys-motion-1d-hard-b0014",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -285,26 +844,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "5 s",
-        "rationale": "That leaves out the time spent rising."
-      },
-      {
-        "id": "B",
-        "text": "4 s",
-        "rationale": "That is when it passes the launch height on the way down."
-      },
-      {
-        "id": "C",
         "text": "9 s",
         "rationale": "Solve −h = v₀t − ½gt² for t."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "7 s",
         "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "5 s",
+        "rationale": "That leaves out the time spent rising."
+      },
+      {
+        "id": "D",
+        "text": "4 s",
+        "rationale": "That is when it passes the launch height on the way down."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "B",
     "explanation": "Taking up as positive, −105 = 20t − 5t². Then 5t² − 20t − 105 = 0, whose positive root is t = 7 s.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -313,321 +872,6 @@
       "family:kn_freefall"
     ],
     "answer_verification": "val=7 s"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-hard-b0008",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "constant_acceleration",
-    "prompt": "A runner traveling at 8 m/s brakes with a constant deceleration of 2 m/s². How far does it travel before stopping?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "16 m",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "32 m",
-        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
-      },
-      {
-        "id": "C",
-        "text": "4 m",
-        "rationale": "That is the stopping time, not the distance."
-      },
-      {
-        "id": "D",
-        "text": "8 m",
-        "rationale": "Recheck each factor in the calculation."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 8²/(2·2) = 16 m.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinematics",
-      "braking",
-      "family:kn_accel"
-    ],
-    "answer_verification": "val=16 m"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-hard-b0009",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "free_fall",
-    "prompt": "A ball is thrown straight up at 20 m/s from the edge of a cliff 60 m above the ground. Ignoring air resistance, how long after the throw does it hit the ground? Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6 s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "8 s",
-        "rationale": "Solve −h = v₀t − ½gt² for t."
-      },
-      {
-        "id": "C",
-        "text": "12 s",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "D",
-        "text": "4 s",
-        "rationale": "That is when it passes the launch height on the way down."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Taking up as positive, −60 = 20t − 5t². Then 5t² − 20t − 60 = 0, whose positive root is t = 6 s.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinematics",
-      "free_fall",
-      "family:kn_freefall"
-    ],
-    "answer_verification": "val=6 s"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-hard-b0010",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "free_fall",
-    "prompt": "A ball is thrown straight up at 30 m/s from the edge of a cliff 35 m above the ground. Ignoring air resistance, how long after the throw does it hit the ground? Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7 s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "6 s",
-        "rationale": "That is when it passes the launch height on the way down."
-      },
-      {
-        "id": "C",
-        "text": "10 s",
-        "rationale": "Solve −h = v₀t − ½gt² for t."
-      },
-      {
-        "id": "D",
-        "text": "4 s",
-        "rationale": "That leaves out the time spent rising."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Taking up as positive, −35 = 30t − 5t². Then 5t² − 30t − 35 = 0, whose positive root is t = 7 s.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinematics",
-      "free_fall",
-      "family:kn_freefall"
-    ],
-    "answer_verification": "val=7 s"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-hard-b0011",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "constant_acceleration",
-    "prompt": "A cyclist traveling at 4 m/s brakes with a constant deceleration of 2 m/s². How far does it travel before stopping?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4 m",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "16 m",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "C",
-        "text": "8 m",
-        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
-      },
-      {
-        "id": "D",
-        "text": "2 m",
-        "rationale": "That is the stopping time, not the distance."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 4²/(2·2) = 4 m.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinematics",
-      "braking",
-      "family:kn_accel"
-    ],
-    "answer_verification": "val=4 m"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-hard-b0012",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "constant_acceleration",
-    "prompt": "A runner traveling at 20 m/s brakes with a constant deceleration of 4 m/s². How far does it travel before stopping?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5 m",
-        "rationale": "That is the stopping time, not the distance."
-      },
-      {
-        "id": "B",
-        "text": "50 m",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "25 m",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "D",
-        "text": "100 m",
-        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 20²/(2·4) = 50 m.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinematics",
-      "braking",
-      "family:kn_accel"
-    ],
-    "answer_verification": "val=50 m"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-hard-b0013",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "constant_acceleration",
-    "prompt": "A cart traveling at 12 m/s brakes with a constant deceleration of 4 m/s². How far does it travel before stopping?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "18 m",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "3 m",
-        "rationale": "That is the stopping time, not the distance."
-      },
-      {
-        "id": "C",
-        "text": "9 m",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "D",
-        "text": "36 m",
-        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 12²/(2·4) = 18 m.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinematics",
-      "braking",
-      "family:kn_accel"
-    ],
-    "answer_verification": "val=18 m"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-hard-b0014",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "constant_acceleration",
-    "prompt": "A cart traveling at 15 m/s brakes with a constant deceleration of 5 m/s². How far does it travel before stopping?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "22.5 m",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "11.25 m",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "C",
-        "text": "45 m",
-        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
-      },
-      {
-        "id": "D",
-        "text": "3 m",
-        "rationale": "That is the stopping time, not the distance."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 15²/(2·5) = 22.5 m.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinematics",
-      "braking",
-      "family:kn_accel"
-    ],
-    "answer_verification": "val=22.5 m"
   },
   {
     "question_id": "apphysics1-phys-motion-1d-hard-b0015",
@@ -641,38 +885,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "constant_acceleration",
-    "prompt": "A cyclist traveling at 10 m/s brakes with a constant deceleration of 5 m/s². How far does it travel before stopping?",
+    "prompt": "A runner traveling at 12 m/s brakes with a constant deceleration of 4 m/s². How far does it travel before stopping?",
     "choices": [
       {
         "id": "A",
-        "text": "20 m",
-        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
+        "text": "3 m",
+        "rationale": "That is the stopping time, not the distance."
       },
       {
         "id": "B",
-        "text": "5 m",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "36 m",
+        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
       },
       {
         "id": "C",
-        "text": "10 m",
+        "text": "18 m",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "2 m",
-        "rationale": "That is the stopping time, not the distance."
+        "text": "9 m",
+        "rationale": "Recheck each factor in the calculation."
       }
     ],
     "correct_choice": "C",
-    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 10²/(2·5) = 10 m.",
+    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 12²/(2·4) = 18 m.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinematics",
       "braking",
       "family:kn_accel"
     ],
-    "answer_verification": "val=10 m"
+    "answer_verification": "val=18 m"
   },
   {
     "question_id": "apphysics1-phys-motion-1d-hard-b0016",
@@ -685,38 +929,102 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "constant_acceleration",
-    "prompt": "A cart traveling at 6 m/s brakes with a constant deceleration of 2 m/s². How far does it travel before stopping?",
+    "subskill": "motion_graphs",
+    "prompt": "The graph shows the position of a glider that moves along a straight track. What is the glider's average velocity from t = 0 to t = 8 s?",
     "choices": [
       {
         "id": "A",
-        "text": "9 m",
+        "text": "0.75 m/s",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "18 m",
-        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
+        "text": "1 m/s",
+        "rationale": "Use the change in position, not the final position."
       },
       {
         "id": "C",
-        "text": "4.5 m",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "1.75 m/s",
+        "rationale": "That is the average speed: total distance, not displacement, divided by the time."
       },
       {
         "id": "D",
-        "text": "3 m",
-        "rationale": "That is the stopping time, not the distance."
+        "text": "6 m/s",
+        "rationale": "That is the displacement. Divide it by the time."
       }
     ],
     "correct_choice": "A",
-    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 6²/(2·2) = 9 m.",
-    "estimated_time_seconds": 80,
+    "explanation": "Average velocity is displacement divided by time: (8 − 2) m ÷ 8 s = 0.75 m/s.",
+    "estimated_time_seconds": 90,
     "tags": [
       "kinematics",
-      "braking",
-      "family:kn_accel"
+      "position_time",
+      "average",
+      "figure",
+      "graph",
+      "fig:pf_position_time",
+      "family:pf_motion_graphs"
     ],
-    "answer_verification": "val=9 m"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Position of a glider",
+        "x_label": "Time (s)",
+        "y_label": "Position (m)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": 0,
+        "y_max": 12,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                4,
+                12
+              ],
+              [
+                6,
+                8
+              ],
+              [
+                8,
+                8
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 2) through (2, 4), (4, 12), (6, 8) to (8, 8). Horizontal axis: Time (s), 0 to 8. Vertical axis: Position (m), 0 to 12."
+      }
+    },
+    "answer_verification": "0.75 m/s"
   }
 ]

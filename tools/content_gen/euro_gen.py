@@ -24,6 +24,60 @@ def _cap(s):
     return s[0].upper() + s[1:]
 
 
+# Developments that lasted longer than the one year their row carries, as (first year, last year). A chronology
+# question never sets two developments against each other when these spans touch or overlap, because "earliest"
+# or "latest" would then have two defensible answers (the Council of Trent opened before the Peace of Augsburg
+# and closed after it). A row not listed here counts as its single year.
+_SPAN = {
+    "the invention of the printing press": (1440, 1455),
+    "the voyage of Columbus": (1492, 1493),
+    "the voyage of Vasco da Gama": (1497, 1499),
+    "the German Peasants' War": (1524, 1525),
+    "the founding of the Jesuits": (1534, 1540),
+    "the Council of Trent": (1545, 1563),
+    "the English Civil War": (1642, 1651),
+    "the personal rule of Louis XIV": (1661, 1715),
+    "the Glorious Revolution": (1688, 1689),
+    "the Peace of Utrecht": (1713, 1715),
+    "the publication of Locke's Two Treatises of Government": (1689, 1690),
+    "the publication of the Encyclopédie": (1751, 1772),
+    "the Seven Years' War": (1756, 1763),
+    "the Haitian Revolution": (1791, 1804),
+    "the Reign of Terror": (1793, 1794),
+    "the Congress of Vienna": (1814, 1815),
+    "the improvement of the steam engine by James Watt": (1765, 1776),
+    "the Crimean War": (1853, 1856),
+    "the unification of Italy": (1859, 1870),
+    "the Berlin Conference": (1884, 1885),
+    "the Dreyfus Affair": (1894, 1906),
+    "the founding of the League of Nations": (1919, 1920),
+    "the German hyperinflation": (1922, 1923),
+    "the Great Depression": (1929, 1939),
+    "the Spanish Civil War": (1936, 1939),
+    "the Battle of Stalingrad": (1942, 1943),
+    "the Marshall Plan": (1947, 1952),
+    "the Treaty of Rome": (1957, 1958),
+    "the rise of Solidarity": (1980, 1981),
+    "the Maastricht Treaty": (1992, 1993),
+    "the Thirty Years' War": (1618, 1648),
+    "the partitions of Poland": (1772, 1795),
+    "the Continental System": (1806, 1814),
+    "the Chartist movement": (1838, 1848),
+    "the New Economic Policy": (1921, 1928),
+}
+
+
+def _overlap(picks):
+    """True when any two of the picked developments share a year of their real spans."""
+    spans = sorted(_SPAN.get(e[0], (e[1], e[1])) for e in picks)
+    last = spans[0][1]
+    for start, end in spans[1:]:
+        if start <= last:
+            return True
+        last = max(last, end)
+    return False
+
+
 def _topic(skill, unit, title, intro, block):
     rows = []
     for line in block.strip().splitlines():
@@ -109,7 +163,7 @@ def _make(skill):
         for _ in range(300):
             picks = rng.sample(dated, 3 if d == "hard" else 4)
             years = sorted(e[1] for e in picks)
-            if len(set(years)) != len(years):
+            if _overlap(picks):        # equal years, or real dates that run into each other
                 continue
             found.append((years[1] - years[0] if first else years[-1] - years[-2], len(found), picks))
             if d == "hard" or len(found) == min(5, max(1, len(dated) - 4)):
@@ -152,6 +206,8 @@ the publication of The Prince | 1532 | Machiavelli's treatise advised rulers to 
 the rise of Italian humanism | - | Scholars revived the study of classical Greek and Roman texts and stressed human achievement and civic life. | The wealth of the Italian city-states and the recovery of ancient manuscripts | Education shifted toward history, rhetoric and moral philosophy, and art celebrated the individual | culture
 the Columbian Exchange | - | Plants, animals, people and diseases moved between the Eastern and Western Hemispheres. | Regular Atlantic crossings after the voyages of the 1490s | American crops such as the potato fed a growing European population, while disease devastated Native Americans | exploration
 the rise of the new monarchies | - | Rulers in France, England and Spain strengthened royal power through new taxes, control of armed force and justice, and officials loyal to the crown. | The weakening of the nobility in long wars and the growth of royal revenue | More centralized states emerged in western Europe | politics
+the Northern Renaissance | - | Humanist learning spread north of the Alps, where scholars such as Erasmus applied it to the Bible and to the reform of religion. | The printing press and trade between Italy and the towns of the Low Countries and Germany | Calls for the reform of the church grew among educated Christians before Luther | culture
+the Atlantic slave trade | - | European ships carried some twelve million enslaved Africans across the Atlantic to work in the Americas. | The demand for labor on sugar and other plantations after disease and overwork had killed Indigenous workers | A plantation economy grew up around the Atlantic and enriched European merchants | economy
 """)
 
 _topic("eu_reformation", 2, "The Age of Reformation", "In 1517 a dispute over indulgences began the breakup of Western "
@@ -166,6 +222,9 @@ the Council of Trent | 1545 | Catholic bishops reaffirmed traditional doctrine a
 the Peace of Augsburg | 1555 | The princes of the Holy Roman Empire won the right to choose Lutheranism or Catholicism for their lands. | Years of inconclusive war between the emperor and the Lutheran princes | The religious division of Germany became permanent, with Calvinists left out of the settlement | politics
 the Edict of Nantes | 1598 | Henry IV granted French Protestants limited rights to worship and to hold fortified towns. | Decades of civil war between French Catholics and Huguenots | The French Wars of Religion ended, and royal authority recovered | politics
 the Peace of Westphalia | 1648 | Treaties ended the Thirty Years' War and confirmed the German princes' control of government and religion in their own lands. | The exhaustion of all sides after thirty years of war in central Europe | Calvinism gained legal standing in the empire, and religion faded as a cause of war between European states | politics
+Calvin's reform of Geneva | 1541 | John Calvin returned to Geneva and gave its church a strict discipline enforced by ministers and elders. | The city council's invitation to Calvin after Geneva's church had fallen into disorder | Geneva trained ministers who carried Calvinism to France, Scotland and the Netherlands | protestant
+the Thirty Years' War | 1618 | A Bohemian revolt against the Habsburg emperor grew into a European war fought largely on German soil. | Religious and political tensions in the Holy Roman Empire that the Peace of Augsburg had left unsettled | Millions died in the German lands, and Catholic France fought the Catholic Habsburgs | politics
+the European witch hunts | - | Courts across Europe tried about 100,000 people for witchcraft and executed tens of thousands, mostly women. | Belief in a pact with the Devil, religious conflict, and courts that used torture to get confessions | Trials declined in the later seventeenth century as judges came to doubt the evidence and restricted torture | society
 """)
 
 _topic("eu_absolutism", 3, "Absolutism & Constitutionalism", "After 1648 European states took two paths. In France, "
@@ -180,6 +239,8 @@ the Peace of Utrecht | 1713 | Treaties ended the War of the Spanish Succession a
 the Dutch Golden Age | - | The Dutch Republic became Europe's leading commercial and financial power under a government of merchant oligarchs. | Independence from Spain, a large merchant fleet and the bank and exchange of Amsterdam | A wealthy urban society flourished without an absolute monarch | constitutional
 the rise of Prussia | - | The Hohenzollern rulers built a disciplined army and an efficient bureaucracy out of scattered lands. | The devastation of the Thirty Years' War and the rulers' bargain with the Junker nobility | Prussia became a major military power in central Europe | east
 the development of mercantilism | - | Governments tried to increase national wealth by exporting more than they imported and by controlling colonial trade. | The belief that the world's wealth was fixed and that states competed for their share of it | Colonial rivalries and trade wars intensified among the European powers | economy
+the Agricultural Revolution | - | Farmers in Britain and the Low Countries raised output with new crop rotations, enclosed fields and selective breeding. | Growing markets for food, the enclosure of common fields and methods borrowed from Dutch farmers | More food supported a larger population, and villagers who lost common rights sought work in towns | economy
+the partitions of Poland | 1772 | Russia, Prussia and Austria carved up the Polish-Lithuanian Commonwealth in three partitions. | A weak monarchy in which one noble deputy could block any law and neighbors interfered at will | Poland vanished from the map in 1795 and did not return as a state until 1918 | east
 """)
 
 _topic("eu_enlightenment", 4, "Scientific Revolution & Enlightenment", "Between Copernicus and Newton, Europeans "
@@ -194,6 +255,8 @@ the publication of the Encyclopédie | 1751 | Diderot and other writers began a 
 the publication of The Social Contract | 1762 | Rousseau argued that legitimate authority comes from the general will of the people. | Rousseau's criticism of inequality and of governments founded on force or birth | Ideas of popular sovereignty inspired later democrats and revolutionaries | thought
 the publication of The Wealth of Nations | 1776 | Adam Smith argued that free markets and the division of labor produce prosperity. | Criticism of mercantilist regulation of trade | Governments were urged to reduce restrictions on trade and industry | economy
 the rule of the enlightened absolutists | - | Monarchs such as Frederick the Great of Prussia and Joseph II of Austria imposed reforms from above while keeping their power. | The appeal of Enlightenment ideas to rulers who wanted stronger, more efficient states | Religious toleration and legal reform advanced, but serfdom and absolute rule largely remained | politics
+the publication of Bacon's Novum Organum | 1620 | Francis Bacon argued that knowledge of nature must be built up from observation and experiment. | Distrust of the reliance on Aristotle and on deductive logic in the universities | The inductive, experimental method became a foundation of modern science | science
+Voltaire's campaign for toleration | - | Voltaire attacked religious persecution and the power of the clergy in pamphlets, letters and a treatise on tolerance. | The torture and execution of the Huguenot merchant Jean Calas | The verdict against Calas was overturned, and toleration became a leading Enlightenment cause | thought
 """)
 
 _topic("eu_revolution", 5, "The French Revolution & Napoleon", "Colonial wars left France deep in debt, and the "
@@ -208,6 +271,8 @@ the coup of Brumaire | 1799 | Napoleon Bonaparte overthrew the Directory and too
 the Napoleonic Code | 1804 | A single law code for France guaranteed equality before the law and property rights while restricting the rights of women. | The need to replace the patchwork of old regional and feudal laws | Legal equality for men spread to the lands France conquered | napoleon
 the invasion of Russia | 1812 | Napoleon led a huge army to Moscow and lost most of it in the retreat. | Russia's withdrawal from the Continental System, which banned trade with Britain | Napoleon's enemies united and defeated him by 1814 | napoleon
 the Congress of Vienna | 1815 | The great powers redrew the map of Europe after Napoleon's defeat. | The victors' wish to restore stability and to prevent another French bid for dominance | Old dynasties were restored, and a balance of power kept general peace for decades | diplomacy
+the rise of Romanticism | - | Writers and artists turned from reason and classical rules to emotion, imagination, nature and the medieval past. | A reaction against Enlightenment rationalism and against the ugliness of early industry | Interest in folk traditions and national history fed the growth of nationalism | culture
+the Continental System | 1806 | Napoleon forbade the lands under French control to trade with Britain. | Napoleon's inability to invade Britain after his fleet was destroyed at Trafalgar | Smuggling flourished, and enforcing the ban drew France into wars in Spain and Russia | napoleon
 """)
 
 _topic("eu_industry", 6, "Industrialization & Its Effects", "Steam power and factories began in Britain and spread "
@@ -222,6 +287,8 @@ the Great Exhibition | 1851 | Britain displayed its industrial products in the C
 the growth of industrial cities | - | Towns such as Manchester grew rapidly and suffered from overcrowding, poor sanitation and pollution. | The movement of rural workers to factory jobs | Reformers pressed for public health measures such as sewers and clean water | society
 the rise of the middle class | - | Factory owners, merchants and professionals grew in number, wealth and political influence. | The expansion of industry, trade and the professions | Ideals of domesticity and self-help shaped nineteenth-century culture | society
 the Second Industrial Revolution | - | Steel, chemicals, electricity and petroleum transformed production in the later nineteenth century. | New processes such as Bessemer steelmaking and the application of science to industry | Germany and the United States caught up with Britain and took the lead in newer industries such as chemicals | technology
+the Concert of Europe | - | The great powers met in congresses and agreed to act together to keep the settlement of 1815 and put down revolution. | Fear among the victors over Napoleon that revolution and French power might return | Austrian troops crushed a liberal revolt in Naples, and the powers approved French intervention in Spain | politics
+the Chartist movement | 1838 | British workers petitioned Parliament for the vote for all men, the secret ballot and pay for its members. | Anger that the Reform Act of 1832 had left men without property without the vote | Parliament rejected the petitions, but most of the Charter's demands became law in later decades | reform
 """)
 
 _topic("eu_nationalism", 7, "Nationalism, Unification & Empire", "After 1848 nationalism passed from the hands of "
@@ -233,23 +300,27 @@ the publication of On the Origin of Species | 1859 | Darwin argued that species 
 the emancipation of the Russian serfs | 1861 | Tsar Alexander II ended serfdom, giving millions of Russian peasants their legal freedom. | Russia's defeat in the Crimean War, which exposed its backwardness | Peasants gained legal freedom but stayed poor and burdened with payments for land | reform
 the unification of Italy | 1861 | The Kingdom of Italy was proclaimed under the king of Piedmont-Sardinia. | Cavour's diplomacy in the north and Garibaldi's campaign in the south | A single Italian state replaced a patchwork of kingdoms and duchies | unification
 the unification of Germany | 1871 | The German Empire was proclaimed at Versailles under the Prussian king. | Bismarck's wars against Denmark, Austria and France | A powerful new state upset the European balance of power | unification
-the Berlin Conference | 1884 | European powers set rules for claiming territory in Africa. | Competition among European states for colonies and resources | Almost all of Africa was partitioned among European powers within a generation | empire
+the Berlin Conference | 1884 | European powers set rules for claiming territory in Africa. | Competition among European states for colonies and resources | The race for claims quickened, and by 1914 nearly all of Africa was under European rule | empire
 the Dreyfus Affair | 1894 | A Jewish officer in the French army was wrongly convicted of treason, dividing France for a decade. | Antisemitism and the army's refusal to admit its error | The French Republic asserted itself against the church and the army, and Zionism gained support | politics
 the new imperialism | - | European states rapidly took control of most of Africa and much of Asia. | Industrial demand for raw materials and markets, national rivalry, and new weapons and medicines | Colonized peoples were subjected to foreign rule, and tensions among the powers grew | empire
+the Russian Revolution of 1905 | 1905 | Strikes, mutinies and peasant risings forced Tsar Nicholas II to promise civil liberties and an elected Duma. | Defeat in the war with Japan and the shooting of peaceful petitioners on Bloody Sunday | The tsar kept most of his power, soon limited the Duma, and discontent remained | revolt
+the campaign for women's suffrage | - | Women organized to demand the vote, some by petition and others, like Britain's suffragettes, by militant protest. | Laws that denied women the vote while reform acts extended it to more and more men | Britain gave the vote to many women over thirty in 1918 and on equal terms with men in 1928 | politics
 """)
 
 _topic("eu_wwi", 8, "World War I & Its Aftermath", "A war expected to last months lasted four years and destroyed "
        "four empires. The peace that followed satisfied almost no one, and within a decade revolution, inflation and "
        "depression had shaken faith in liberal government.", """
-the assassination of Archduke Franz Ferdinand | 1914 | A Serbian nationalist killed the heir to the Austrian throne in Sarajevo. | Slavic nationalism in the Balkans and resentment of Austrian rule in Bosnia | The alliance system turned a regional crisis into a general war | war
+the assassination of Archduke Franz Ferdinand | 1914 | A Bosnian Serb nationalist killed the heir to the Austro-Hungarian throne in Sarajevo. | Slavic nationalism in the Balkans and resentment of Austrian rule in Bosnia | The alliance system turned a regional crisis into a general war | war
 the Battle of the Somme | 1916 | British and French forces attacked German lines and suffered enormous losses for little ground. | The stalemate of trench warfare on the Western Front | The battle became a symbol of the futility of industrial warfare | war
 the Bolshevik Revolution | 1917 | Lenin's party seized power in Russia. | Military defeat, food shortages and the weakness of the Provisional Government | Russia left the war, and the first communist state was founded | russia
 the Treaty of Versailles | 1919 | The peace settlement blamed Germany for the war and imposed reparations and losses of territory. | The Allies' wish to punish and weaken Germany | Lasting German resentment undermined the Weimar Republic | peace
 the founding of the League of Nations | 1920 | An international body was created to settle disputes and prevent war. | Wilson's Fourteen Points and horror at the cost of the war | The League proved too weak to stop aggression in the following decade | peace
 the March on Rome | 1922 | Mussolini's Fascists threatened the Italian capital, and the king made him prime minister. | Postwar disorder, fear of socialism and disappointment with the peace settlement | Italy became the first fascist dictatorship | dictators
-the German hyperinflation | 1923 | The German currency lost nearly all its value. | Reparations, the French occupation of the Ruhr and the printing of money | Middle-class savings were wiped out, and faith in the Weimar Republic weakened | economy
+the German hyperinflation | 1923 | The German currency lost nearly all its value. | The printing of money to meet war debts, reparations and the cost of resisting the French occupation of the Ruhr | Middle-class savings were wiped out, and faith in the Weimar Republic weakened | economy
 the Great Depression | 1929 | A worldwide economic collapse brought mass unemployment. | The Wall Street crash and the withdrawal of American loans from Europe | Extremist parties gained support, especially in Germany | economy
 the collectivization of Soviet agriculture | - | Stalin forced peasants onto farms controlled by the state. | Stalin's drive to industrialize rapidly and to control the food supply | Millions died in famine, especially in Ukraine | russia
+the New Economic Policy | 1921 | Lenin replaced the seizure of grain with a tax and allowed peasants and small traders to sell for profit. | Famine, economic collapse and the sailors' rising at Kronstadt after the civil war | Output recovered to prewar levels before Stalin ended the policy in 1928 | russia
+the Great Purge | - | Stalin's secret police arrested and shot hundreds of thousands, among them Old Bolsheviks and most senior army commanders. | Stalin's drive to destroy rivals and suspected enemies, with the murder of Kirov as the occasion | The Red Army lost most of its senior commanders a few years before Germany invaded | dictators
 """)
 
 _topic("eu_wwii", 8, "Dictators & World War II", "Hitler dismantled the peace settlement step by step while the "
@@ -264,12 +335,13 @@ the Wannsee Conference | 1942 | Nazi officials coordinated the plan to murder th
 the Battle of Stalingrad | 1942 | Soviet forces surrounded and destroyed a German army on the Volga. | Hitler's drive toward the oil of the Caucasus | The German advance in the east was reversed | war
 the D-Day landings | 1944 | Allied forces invaded German-occupied France across the English Channel. | The Allies' agreement to open a second front in western Europe | France was liberated, and Germany was pressed from both west and east | war
 the Yalta Conference | 1945 | Roosevelt, Churchill and Stalin planned the occupation of Germany and the future of eastern Europe. | The approaching defeat of Germany and the Red Army's presence in eastern Europe | Disputes over Poland and eastern Europe fed the Cold War | peace
+the fall of France | 1940 | German armored forces broke through the Ardennes and defeated France in six weeks. | A German thrust around the Maginot Line and a French command slow to react | Germany occupied northern and western France, and a French government at Vichy collaborated | war
 """)
 
 _topic("eu_coldwar", 9, "Cold War & Contemporary Europe", "For forty years an armed border ran through the middle of "
        "Europe. West of it, states rebuilt, built welfare systems and joined their economies. East of it, Soviet "
        "control held until 1989 and then collapsed within months.", """
-the Marshall Plan | 1948 | The United States gave billions of dollars to rebuild the economies of western Europe. | Fear that poverty would strengthen communist parties in western Europe | Western European economies recovered quickly and drew closer to the United States | division
+the Marshall Plan | 1948 | The United States gave billions of dollars to rebuild the economies of western Europe. | Fear that poverty would strengthen communist parties in western Europe | The aid sped a recovery already under way and tied western Europe more closely to the United States | division
 the founding of NATO | 1949 | The United States, Canada and western European states formed a military alliance. | The Soviet blockade of Berlin and fear of Soviet expansion | Europe was divided between two armed alliances | division
 the Hungarian uprising | 1956 | Hungarians rose against Soviet control, and Soviet tanks crushed the revolt. | Hopes raised by Khrushchev's criticism of Stalin | The limits of reform within the Soviet bloc were made clear | soviet
 the Treaty of Rome | 1957 | Six western European states created the European Economic Community. | The wish to bind France and West Germany together and to widen markets | Economic integration began that later produced the European Union | integration
@@ -278,6 +350,8 @@ the Prague Spring | 1968 | Czechoslovak leaders tried to create a more open soci
 the rise of Solidarity | 1980 | An independent trade union won mass support among Polish workers. | Rising food prices and resentment of communist rule in Poland | The Communist Party's claim to speak for the workers was undermined | soviet
 the fall of the Berlin Wall | 1989 | East Germany opened its border, and crowds began tearing down the wall. | Gorbachev's refusal to use force to prop up the governments of eastern Europe | Communist governments collapsed across eastern Europe, and Germany was reunified the next year | collapse
 the Maastricht Treaty | 1992 | Members of the European Community created the European Union and planned a common currency. | The end of the Cold War and the wish to tie a reunified Germany into Europe | The euro was introduced, and the Union later expanded eastward | integration
+the independence of Algeria | 1962 | France gave up Algeria, which it had ruled as part of France itself, after eight years of war. | A nationalist war that France could not win and that had already brought down one republic | Some 900,000 European settlers left for France within months | empire
+the dissolution of the Soviet Union | 1991 | The Soviet Union broke up into fifteen independent states. | Economic stagnation, national movements in the republics and a failed coup by communist hard-liners | The Cold War ended, and the former Soviet republics turned toward market economies | collapse
 """)
 
 # --------------------------------------------------------------------------- source passages
@@ -329,11 +403,12 @@ SOURCES = dict([
     _src("eu_reformation",
          "Luther was not the first to say that the church needed reform, and he was far from the most radical. Jan "
          "Hus had said much the same a century earlier and was burned for it. The difference in 1517 lay less in "
-         "the message than in the circumstances. The Holy Roman Empire was a patchwork of some three hundred "
-         "states whose princes resented money flowing to Rome and had little wish to strengthen a Habsburg "
-         "emperor. A printing industry already existed and wanted material that would sell. Luther wrote in plain, "
-         "forceful German, and within three years his pamphlets had gone through hundreds of editions. A heretic "
-         "with a prince's protection and a publisher is a different problem from a heretic alone.",
+         "the message than in the circumstances. The Holy Roman Empire was a patchwork of principalities, "
+         "bishoprics and free cities whose princes resented money flowing to Rome and had little wish to "
+         "strengthen a Habsburg emperor. A printing industry already existed and wanted material that would sell. "
+         "Luther wrote in plain, forceful German, and within weeks of their translation his theses were being read "
+         "across Germany. A heretic with a prince's protection and a publisher is a different problem from a "
+         "heretic alone.",
          ("According to the passage, why did Luther succeed where earlier reformers had failed?",
           "Political division and the printing press gave him protection and an audience",
           [("His ideas were far more radical than those of earlier reformers", "The passage says he was far from the most radical."),
@@ -379,9 +454,9 @@ SOURCES = dict([
            ("Intendants regularly sought the consent of provincial estates", "That would support the picture of bargaining.")],
           "If nobles were simply overruled, government by bargaining would be a poor description.")),
     _src("eu_enlightenment",
-         "The Enlightenment was carried on in drawing rooms as much as in print, and the drawing rooms belonged "
-         "to women. Madame Geoffrin in Paris chose her guests, set the topics and helped pay for the Encyclopédie "
-         "when its publishers ran short. Yet the philosophes who dined at her table rarely extended their "
+         "The Enlightenment was carried on in drawing rooms as much as in print, and the drawing rooms belonged to "
+         "women. Madame Geoffrin in Paris chose her guests, set the topics and paid allowances to d'Alembert and "
+         "other writers out of her own purse. Yet the philosophes who dined at her table rarely extended their "
          "arguments to her sex. Rousseau, the great critic of inequality, held that a girl's education should fit "
          "her to please a husband. When Mary Wollstonecraft answered him in 1792, she did not need a new "
          "philosophy. She took the principle the philosophes had already stated, that reason is common to all "
@@ -400,18 +475,18 @@ SOURCES = dict([
           "Salons were private gatherings, usually hosted by wealthy women, where writers met patrons."),
          ("Which earlier event most resembles Wollstonecraft's method as the passage describes it?",
           "Olympe de Gouges rewrote the Declaration of the Rights of Man to include women",
-          [("Catherine the Great corresponded with Voltaire and bought the library of Diderot", "That is patronage, not turning a principle on its authors."),
-           ("Maria Theresa reformed the taxes and schools of Austria", "That is a ruler's reform, not an argument from principle."),
-           ("Madame de Pompadour protected writers at the French court", "That is another example of patronage.")],
+          [("Catherine the Great bought the library of Diderot and paid him to keep it", "That is patronage, not turning a principle on its authors."),
+           ("Joseph II granted toleration to Protestants and Jews in the Habsburg lands", "That is a ruler's reform, not an argument from principle."),
+           ("Diderot and d'Alembert brought out the first volume of the Encyclopédie", "That is publishing, not turning a principle on its authors.")],
           "De Gouges, like Wollstonecraft, took a universal principle and asked why women were left out.")),
     _src("eu_revolution",
-         "The men who met at Versailles in May 1789 had not come to abolish anything. Most were lawyers and "
-         "officeholders, and the lists of grievances they carried asked for regular meetings of the Estates, fair "
-         "taxes and an end to arbitrary arrest. What turned reform into revolution over that summer was a set of "
-         "accidents and fears. The king dithered and then moved troops. Bread in Paris cost more than it had in "
-         "living memory. In the countryside a rumor spread that nobles had hired brigands to burn the harvest, and "
-         "peasants answered by burning manor records. On the night of 4 August the Assembly gave up feudal dues "
-         "largely because it could think of no other way to stop them.",
+         "The deputies of the Third Estate who came to Versailles in May 1789 had not come to abolish anything. "
+         "Most were lawyers and officeholders, and the lists of grievances they carried asked for regular meetings "
+         "of the Estates and a fairer share of taxes. What turned reform into revolution over that summer was a "
+         "set of accidents and fears. The king dithered and then moved troops. Two bad harvests had made bread in "
+         "Paris dear. In the countryside rumors spread of a plot by the nobles to starve the people and burn the "
+         "crops, and peasants answered by burning manor records. On the night of 4 August the Assembly gave up "
+         "feudal dues largely because it could think of no other way to stop them.",
          ("What does the author argue about the deputies of 1789?",
           "They were pushed toward radical measures by events they had not planned",
           [("They arrived at Versailles determined to abolish both the monarchy and the nobility", "The passage says they had not come to abolish anything."),
@@ -425,37 +500,38 @@ SOURCES = dict([
            ("the Vendée", "That was a counterrevolutionary rising in western France.")],
           "The Great Fear of July and August 1789 was the wave of rural panic and attacks on manors."),
          ("Which piece of evidence would best support the author's interpretation?",
-          "Most grievance lists of 1789 expressed loyalty to the king",
+          "The grievance lists of 1789 proposed reforms and did not call for an end to the monarchy",
           [("Pamphlets of 1788 called for a republic on the Roman model", "That would suggest revolution was intended from the start."),
            ("The deputies had drafted a plan to end feudalism before May", "That would contradict the claim that they acted under pressure."),
            ("Peasants in 1789 paid lighter dues than their grandparents had", "That concerns the causes of unrest, not the deputies' aims.")],
-          "Loyal grievance lists fit the claim that the deputies came to reform, not to overthrow.")),
+          "Grievance lists that stop at reform fit the claim that the deputies came to mend, not to overthrow.")),
     _src("eu_industry",
          "Did the first generation of factory workers live better or worse than their parents? Historians have "
          "argued the point for a century, and the answer depends on what is counted. Wages, measured against the "
-         "price of bread and rent, hardly moved in Britain between 1780 and the 1830s and rose steadily only after that. "
-         "But a wage does not record the fourteen-hour day, the loss of the garden plot, or the discipline of the "
-         "factory bell imposed on people who had once set their own pace. Nor does it record the death rate in "
-         "Manchester and Liverpool, where a laborer's child born in the 1840s could expect to live about half as "
-         "long as one born in a farming county. People were paid more to live shorter lives in dirtier places.",
+         "price of bread and rent, hardly moved in Britain between 1780 and the 1830s and rose steadily only after "
+         "that. But a wage does not record the fourteen-hour day, the loss of the garden plot, or the discipline "
+         "of the factory bell imposed on people who had once set their own pace. Nor does it record the cholera "
+         "and typhoid that spread through the crowded, undrained streets of Manchester and Liverpool, or what "
+         "Chadwick's sanitary report of 1842 set out in figures: how long a laborer could expect to live depended "
+         "on where he lived. People were paid more to live shorter lives in dirtier places.",
          ("The author's position in the debate described is that",
           "wage figures alone give too favorable a picture of workers' lives",
           [("workers' wages fell throughout the nineteenth century", "The passage says wages rose steadily after the 1830s."),
-           ("factory work improved the health of laborers' children", "The passage reports far shorter lives in the cities."),
-           ("the question cannot be studied because no records survive", "The author cites wages, hours and death rates.")],
+           ("factory work improved the health of laborers' children", "The passage reports disease and shorter lives in the cities."),
+           ("the question cannot be studied because no records survive", "The author cites wages, hours and a sanitary report.")],
           "The author accepts the wage evidence but lists what it leaves out."),
-         ("Which reform most directly addressed the death rates the passage describes?",
+         ("Which reform most directly addressed the conditions in the towns that the passage describes?",
           "The Public Health Act of 1848, which promoted sewers and clean water",
           [("The Reform Act of 1832, which widened the vote", "That changed who could vote, not sanitation."),
            ("The repeal of the Corn Laws, which lowered grain tariffs", "That affected food prices, not disease in cities."),
            ("The Poor Law of 1834, which sent those who sought relief to workhouses", "That concerned relief for the poor, not public health.")],
           "Edwin Chadwick's sanitary campaign led to the 1848 act on drainage and water supply."),
          ("A historian who disagreed with the author would most likely point out that",
-          "by 1850 working families bought more meat, sugar and cloth than before",
+          "one well-known estimate has real wages nearly doubling between 1819 and 1851",
           [("factory owners fined workers who arrived after the bell", "That supports the author's point about discipline."),
            ("cholera struck the industrial towns in 1832 and 1848", "That supports the author's point about health."),
            ("handloom weavers saw their earnings collapse as power looms spread after 1820", "That is evidence of hardship, not improvement.")],
-          "Rising consumption is the main evidence used by those who see living standards improving.")),
+          "Lindert and Williamson's wage series is the best-known evidence for the view that living standards rose.")),
     _src("eu_nationalism",
          "Bismarck did not set out to make Germany. He set out to make Prussia safe, and he disliked the liberals "
          "who had talked about a German nation in 1848. What he saw more clearly than they did was that "
@@ -463,7 +539,8 @@ SOURCES = dict([
          "affairs and brought the southern states in, and the empire proclaimed in 1871 kept the Prussian king, "
          "the Prussian army and a chancellor answerable to the emperor alone. Then Bismarck gave every adult man "
          "the vote for the Reichstag, reckoning that peasants would vote as their landlords wished. On that point "
-         "he was wrong. Within twenty years the largest party in Germany was socialist.",
+         "he was wrong. Within twenty years the socialists were winning more votes than any other party in "
+         "Germany.",
          ("Which statement best summarizes the passage?",
           "Bismarck used nationalism to preserve Prussian conservative power, with results he did not foresee",
           [("Bismarck unified Germany to fulfill the liberal program of 1848", "The passage says he disliked those liberals."),
@@ -476,7 +553,7 @@ SOURCES = dict([
            ("Romanticism", "That was a movement in art and literature."),
            ("Zionism", "That was the movement for a Jewish national home.")],
           "Realpolitik means pursuing practical goals of power without regard to ideology."),
-         ("How did Bismarck respond to the development mentioned in the final sentence?",
+         ("How did Bismarck respond to the growth of the party mentioned in the final sentence?",
           "He banned socialist organizations and introduced state insurance for workers",
           [("He gave socialist leaders seats in the Prussian cabinet", "He treated the socialists as enemies of the state."),
            ("He abolished the Reichstag, ruled by decree and restored the vote to landowners alone", "The Reichstag continued to sit and to be elected."),

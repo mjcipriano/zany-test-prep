@@ -10,39 +10,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "Water flows at 12 m/s through a pipe section of cross-sectional area 4 cm². The pipe then changes to a cross-sectional area of 16 cm². What is the water's speed in the second section?",
+    "subskill": "flow_rate",
+    "prompt": "Water flows at 3 m/s through a pipe of cross-sectional area 0.005 m². What is the volume flow rate?",
     "choices": [
       {
         "id": "A",
-        "text": "12 m/s",
-        "rationale": "The speed changes when the area changes."
+        "text": "0.6 m³/s",
+        "rationale": "Multiply the area by the speed."
       },
       {
         "id": "B",
-        "text": "3 m/s",
+        "text": "0.015 m³/s",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "48 m/s",
-        "rationale": "A narrower pipe means faster flow, and a wider pipe slower flow."
+        "text": "0.00167 m³/s",
+        "rationale": "Flow rate is area × speed."
       },
       {
         "id": "D",
-        "text": "24 m/s",
-        "rationale": "Use A₁v₁ = A₂v₂."
+        "text": "0.15 m³/s",
+        "rationale": "Check the decimal places."
       }
     ],
     "correct_choice": "B",
-    "explanation": "A₁v₁ = A₂v₂, so v₂ = (4)(12)/16 = 3 m/s.",
+    "explanation": "Q = Av = (0.005)(3) = 0.015 m³/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
-      "continuity",
-      "family:fl_continuity"
+      "flow",
+      "family:fl_flow_rate"
     ],
-    "answer_verification": "val=3 m/s"
+    "answer_verification": "val=0.015 m³/s"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-easy-b0002",
@@ -55,39 +55,142 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "flow_rate",
-    "prompt": "Water flows at 1 m/s through a pipe of cross-sectional area 0.02 m². What is the volume flow rate?",
+    "subskill": "continuity",
+    "prompt": "Water flows steadily through a level pipe that narrows, filling it completely. The diagram, which is not drawn to scale, gives the cross-sectional area of each part of the pipe and the speed of the water in the wide part. What is the speed of the water in the narrow part?",
     "choices": [
       {
         "id": "A",
-        "text": "0.2 m³/s",
-        "rationale": "Check the decimal places."
+        "text": "40 m/s",
+        "rationale": "That is ten times too large: check the decimal point."
       },
       {
         "id": "B",
-        "text": "0.02 m³/s",
-        "rationale": "Correct."
+        "text": "5 m/s",
+        "rationale": "Close, but not what the numbers give: work the last step again."
       },
       {
         "id": "C",
-        "text": "0.04 m³/s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "4 m/s",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.05 m³/s",
-        "rationale": "Multiply the area by the speed."
+        "text": "8 m/s",
+        "rationale": "The speed is inversely proportional to the area, not to its square."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Q = Av = (0.02)(1) = 0.02 m³/s.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "The flow rate is the same in both parts: A₁v₁ = A₂v₂, so v₂ = (8)(2)/4 = 4 m/s.",
+    "estimated_time_seconds": 90,
     "tags": [
       "fluids",
       "flow",
-      "family:fl_flow_rate"
+      "continuity",
+      "figure",
+      "diagram",
+      "fig:pf_pipe",
+      "family:pf_flow_figures"
     ],
-    "answer_verification": "val=0.02 m³/s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "width": 300,
+        "height": 144,
+        "elements": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                20,
+                46
+              ],
+              [
+                120,
+                46
+              ],
+              [
+                170,
+                68
+              ],
+              [
+                280,
+                68
+              ],
+              [
+                280,
+                94
+              ],
+              [
+                170,
+                94
+              ],
+              [
+                120,
+                116
+              ],
+              [
+                20,
+                116
+              ]
+            ],
+            "fill": "accent"
+          },
+          {
+            "type": "arrow",
+            "from": [
+              40,
+              81
+            ],
+            "to": [
+              104,
+              81
+            ]
+          },
+          {
+            "type": "arrow",
+            "from": [
+              190,
+              81
+            ],
+            "to": [
+              262,
+              81
+            ]
+          },
+          {
+            "type": "text",
+            "x": 70,
+            "y": 32,
+            "text": "area 8 cm²",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 70,
+            "y": 130,
+            "text": "v = 2 m/s",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 225,
+            "y": 54,
+            "text": "area 4 cm²",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 225,
+            "y": 108,
+            "text": "v = ?",
+            "size": "s"
+          }
+        ],
+        "alt": "area 8 cm² and v = 2 m/s in the wide part; area 4 cm² and v = ? in the narrow part. A level pipe narrows from left to right, and arrows show the water flowing from the wide part into the narrow part."
+      }
+    },
+    "answer_verification": "4 m/s"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-easy-b0003",
@@ -100,39 +203,142 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "flow_rate",
-    "prompt": "Water flows at 6 m/s through a pipe of cross-sectional area 0.05 m². What is the volume flow rate?",
+    "subskill": "continuity",
+    "prompt": "Water flows steadily through a level pipe that narrows, filling it completely. The diagram, which is not drawn to scale, gives the cross-sectional area of each part of the pipe and the speed of the water in the wide part. What is the speed of the water in the narrow part?",
     "choices": [
       {
         "id": "A",
-        "text": "0.3 m³/s",
-        "rationale": "Correct."
+        "text": "1 m/s",
+        "rationale": "Use A₁v₁ = A₂v₂: multiply by the ratio of the areas."
       },
       {
         "id": "B",
-        "text": "0.12 m³/s",
-        "rationale": "Multiply the area by the speed."
+        "text": "1.5 m/s",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.00833 m³/s",
-        "rationale": "Flow rate is area × speed."
+        "text": "0.5 m/s",
+        "rationale": "The same volume must pass each point every second, so the speed changes with the area."
       },
       {
         "id": "D",
-        "text": "3 m³/s",
-        "rationale": "Check the decimal places."
+        "text": "0.167 m/s",
+        "rationale": "The water speeds up where the pipe narrows; it does not slow down."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Q = Av = (0.05)(6) = 0.3 m³/s.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "The flow rate is the same in both parts: A₁v₁ = A₂v₂, so v₂ = (12)(0.5)/4 = 1.5 m/s.",
+    "estimated_time_seconds": 90,
     "tags": [
       "fluids",
       "flow",
-      "family:fl_flow_rate"
+      "continuity",
+      "figure",
+      "diagram",
+      "fig:pf_pipe",
+      "family:pf_flow_figures"
     ],
-    "answer_verification": "val=0.3 m³/s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "width": 300,
+        "height": 144,
+        "elements": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                20,
+                46
+              ],
+              [
+                120,
+                46
+              ],
+              [
+                170,
+                68
+              ],
+              [
+                280,
+                68
+              ],
+              [
+                280,
+                94
+              ],
+              [
+                170,
+                94
+              ],
+              [
+                120,
+                116
+              ],
+              [
+                20,
+                116
+              ]
+            ],
+            "fill": "accent"
+          },
+          {
+            "type": "arrow",
+            "from": [
+              40,
+              81
+            ],
+            "to": [
+              104,
+              81
+            ]
+          },
+          {
+            "type": "arrow",
+            "from": [
+              190,
+              81
+            ],
+            "to": [
+              262,
+              81
+            ]
+          },
+          {
+            "type": "text",
+            "x": 70,
+            "y": 32,
+            "text": "area 12 cm²",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 70,
+            "y": 130,
+            "text": "v = 0.5 m/s",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 225,
+            "y": 54,
+            "text": "area 4 cm²",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 225,
+            "y": 108,
+            "text": "v = ?",
+            "size": "s"
+          }
+        ],
+        "alt": "area 12 cm² and v = 0.5 m/s in the wide part; area 4 cm² and v = ? in the narrow part. A level pipe narrows from left to right, and arrows show the water flowing from the wide part into the narrow part."
+      }
+    },
+    "answer_verification": "1.5 m/s"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-easy-b0004",
@@ -146,38 +352,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "continuity",
-    "prompt": "Water flows at 2.5 m/s through a pipe section of cross-sectional area 15 cm². The pipe then changes to a cross-sectional area of 5 cm². What is the water's speed in the second section?",
+    "prompt": "Water flows at 3 m/s through a pipe section of cross-sectional area 8 cm². The pipe then changes to a cross-sectional area of 4 cm². What is the water's speed in the second section?",
     "choices": [
       {
         "id": "A",
-        "text": "7.5 m/s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0.833 m/s",
-        "rationale": "A narrower pipe means faster flow, and a wider pipe slower flow."
-      },
-      {
-        "id": "C",
-        "text": "2.5 m/s",
+        "text": "3 m/s",
         "rationale": "The speed changes when the area changes."
       },
       {
+        "id": "B",
+        "text": "6 m/s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "1.5 m/s",
+        "rationale": "A narrower pipe means faster flow, and a wider pipe slower flow."
+      },
+      {
         "id": "D",
-        "text": "12.5 m/s",
+        "text": "7 m/s",
         "rationale": "Use A₁v₁ = A₂v₂."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "A₁v₁ = A₂v₂, so v₂ = (15)(2.5)/5 = 7.5 m/s.",
+    "correct_choice": "B",
+    "explanation": "A₁v₁ = A₂v₂, so v₂ = (8)(3)/4 = 6 m/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
       "continuity",
       "family:fl_continuity"
     ],
-    "answer_verification": "val=7.5 m/s"
+    "answer_verification": "val=6 m/s"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-easy-b0005",
@@ -190,39 +396,142 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "flow_rate",
-    "prompt": "Water flows at 4 m/s through a pipe of cross-sectional area 0.005 m². What is the volume flow rate?",
+    "subskill": "continuity",
+    "prompt": "Water flows steadily through a level pipe that narrows, filling it completely. The diagram, which is not drawn to scale, gives the cross-sectional area of each part of the pipe and the speed of the water in the wide part. What is the speed of the water in the narrow part?",
     "choices": [
       {
         "id": "A",
-        "text": "0.8 m³/s",
-        "rationale": "Multiply the area by the speed."
+        "text": "8 m/s",
+        "rationale": "The speed is inversely proportional to the area, not to its square."
       },
       {
         "id": "B",
-        "text": "0.02 m³/s",
-        "rationale": "Correct."
+        "text": "4.5 m/s",
+        "rationale": "Use A₁v₁ = A₂v₂."
       },
       {
         "id": "C",
-        "text": "0.2 m³/s",
-        "rationale": "Check the decimal places."
+        "text": "2 m/s",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.00125 m³/s",
-        "rationale": "Flow rate is area × speed."
+        "text": "4 m/s",
+        "rationale": "That is double the answer: check each step of the calculation."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Q = Av = (0.005)(4) = 0.02 m³/s.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "The flow rate is the same in both parts: A₁v₁ = A₂v₂, so v₂ = (16)(0.5)/4 = 2 m/s.",
+    "estimated_time_seconds": 90,
     "tags": [
       "fluids",
       "flow",
-      "family:fl_flow_rate"
+      "continuity",
+      "figure",
+      "diagram",
+      "fig:pf_pipe",
+      "family:pf_flow_figures"
     ],
-    "answer_verification": "val=0.02 m³/s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "width": 300,
+        "height": 144,
+        "elements": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                20,
+                46
+              ],
+              [
+                120,
+                46
+              ],
+              [
+                170,
+                68
+              ],
+              [
+                280,
+                68
+              ],
+              [
+                280,
+                94
+              ],
+              [
+                170,
+                94
+              ],
+              [
+                120,
+                116
+              ],
+              [
+                20,
+                116
+              ]
+            ],
+            "fill": "accent"
+          },
+          {
+            "type": "arrow",
+            "from": [
+              40,
+              81
+            ],
+            "to": [
+              104,
+              81
+            ]
+          },
+          {
+            "type": "arrow",
+            "from": [
+              190,
+              81
+            ],
+            "to": [
+              262,
+              81
+            ]
+          },
+          {
+            "type": "text",
+            "x": 70,
+            "y": 32,
+            "text": "area 16 cm²",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 70,
+            "y": 130,
+            "text": "v = 0.5 m/s",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 225,
+            "y": 54,
+            "text": "area 4 cm²",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 225,
+            "y": 108,
+            "text": "v = ?",
+            "size": "s"
+          }
+        ],
+        "alt": "area 16 cm² and v = 0.5 m/s in the wide part; area 4 cm² and v = ? in the narrow part. A level pipe narrows from left to right, and arrows show the water flowing from the wide part into the narrow part."
+      }
+    },
+    "answer_verification": "2 m/s"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-easy-b0006",
@@ -235,39 +544,119 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "flow_rate",
-    "prompt": "Water flows at 3 m/s through a pipe of cross-sectional area 0.002 m². What is the volume flow rate?",
+    "subskill": "bernoulli",
+    "prompt": "In a laboratory on another planet, water runs out of a small hole in the side of a tall open tank. Students measure the speed of the water leaving the hole for six heights of the water's surface above the hole, and plot the square of the speed against that height. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
     "choices": [
       {
         "id": "A",
-        "text": "1.5 m³/s",
-        "rationale": "Multiply the area by the speed."
-      },
-      {
-        "id": "B",
-        "text": "0.06 m³/s",
-        "rationale": "Check the decimal places."
-      },
-      {
-        "id": "C",
-        "text": "0.006 m³/s",
+        "text": "10 m/s²",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "6 m/s²",
+        "rationale": "That is the rise of the line across the whole graph. Divide it by the run."
+      },
+      {
+        "id": "C",
+        "text": "0.1 m/s²",
+        "rationale": "Slope is rise over run: the change in the vertical quantity divided by the change in the horizontal one."
+      },
+      {
         "id": "D",
-        "text": "0.00067 m³/s",
-        "rationale": "Flow rate is area × speed."
+        "text": "5 m/s²",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Q = Av = (0.002)(3) = 0.006 m³/s.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The line passes through (0, 0) and (0.6, 6), so its slope is 6 m²/s² ÷ 0.6 m = 10 m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "fluids",
-      "flow",
-      "family:fl_flow_rate"
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_tank",
+      "family:pf_flow_figures"
     ],
-    "answer_verification": "val=0.006 m³/s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Speed squared of water leaving a tank",
+        "x_label": "Height of surface above hole (m)",
+        "y_label": "Speed squared (m²/s²)",
+        "x_min": 0,
+        "x_max": 0.6,
+        "y_min": 0,
+        "y_max": 6.0,
+        "x_ticks": [
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0.6,
+                6.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.1,
+            "y": 1.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.2,
+            "y": 1.6,
+            "color": "accent"
+          },
+          {
+            "x": 0.3,
+            "y": 3.4,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 4.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.5,
+            "y": 5.4,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 5.6,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.1, 1), (0.2, 1.6), (0.3, 3.4), (0.4, 4), (0.5, 5.4), (0.6, 5.6). The line runs from (0, 0) to (0.6, 6). Horizontal axis: Height of surface above hole (m), 0 to 0.6. Vertical axis: Speed squared (m²/s²), 0 to 6."
+      }
+    },
+    "answer_verification": "10 m/s²"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-easy-b0007",
@@ -280,39 +669,142 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "flow_rate",
-    "prompt": "Water flows at 1 m/s through a pipe of cross-sectional area 0.01 m². What is the volume flow rate?",
+    "subskill": "continuity",
+    "prompt": "Water flows steadily through a level pipe that narrows, filling it completely. The diagram, which is not drawn to scale, gives the cross-sectional area of each part of the pipe and the speed of the water in the wide part. What is the speed of the water in the narrow part?",
     "choices": [
       {
         "id": "A",
-        "text": "0.005 m³/s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "24 m/s",
+        "rationale": "That is double the answer: check each step of the calculation."
       },
       {
         "id": "B",
-        "text": "0.1 m³/s",
-        "rationale": "Multiply the area by the speed."
+        "text": "0.75 m/s",
+        "rationale": "The water speeds up where the pipe narrows; it does not slow down."
       },
       {
         "id": "C",
-        "text": "0.02 m³/s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "48 m/s",
+        "rationale": "The speed is inversely proportional to the area, not to its square."
       },
       {
         "id": "D",
-        "text": "0.01 m³/s",
+        "text": "12 m/s",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Q = Av = (0.01)(1) = 0.01 m³/s.",
-    "estimated_time_seconds": 80,
+    "explanation": "The flow rate is the same in both parts: A₁v₁ = A₂v₂, so v₂ = (16)(3)/4 = 12 m/s.",
+    "estimated_time_seconds": 90,
     "tags": [
       "fluids",
       "flow",
-      "family:fl_flow_rate"
+      "continuity",
+      "figure",
+      "diagram",
+      "fig:pf_pipe",
+      "family:pf_flow_figures"
     ],
-    "answer_verification": "val=0.01 m³/s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "width": 300,
+        "height": 144,
+        "elements": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                20,
+                46
+              ],
+              [
+                120,
+                46
+              ],
+              [
+                170,
+                68
+              ],
+              [
+                280,
+                68
+              ],
+              [
+                280,
+                94
+              ],
+              [
+                170,
+                94
+              ],
+              [
+                120,
+                116
+              ],
+              [
+                20,
+                116
+              ]
+            ],
+            "fill": "accent"
+          },
+          {
+            "type": "arrow",
+            "from": [
+              40,
+              81
+            ],
+            "to": [
+              104,
+              81
+            ]
+          },
+          {
+            "type": "arrow",
+            "from": [
+              190,
+              81
+            ],
+            "to": [
+              262,
+              81
+            ]
+          },
+          {
+            "type": "text",
+            "x": 70,
+            "y": 32,
+            "text": "area 16 cm²",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 70,
+            "y": 130,
+            "text": "v = 3 m/s",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 225,
+            "y": 54,
+            "text": "area 4 cm²",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 225,
+            "y": 108,
+            "text": "v = ?",
+            "size": "s"
+          }
+        ],
+        "alt": "area 16 cm² and v = 3 m/s in the wide part; area 4 cm² and v = ? in the narrow part. A level pipe narrows from left to right, and arrows show the water flowing from the wide part into the narrow part."
+      }
+    },
+    "answer_verification": "12 m/s"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-easy-b0008",
@@ -325,39 +817,119 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "flow_rate",
-    "prompt": "Water flows at 6 m/s through a pipe of cross-sectional area 0.01 m². What is the volume flow rate?",
+    "subskill": "bernoulli",
+    "prompt": "In a laboratory on another planet, water runs out of a small hole in the side of a tall open tank. Students measure the speed of the water leaving the hole for six heights of the water's surface above the hole, and plot the square of the speed against that height. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
     "choices": [
       {
         "id": "A",
-        "text": "0.12 m³/s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "100 m/s²",
+        "rationale": "That is ten times too large: check the decimal point."
       },
       {
         "id": "B",
-        "text": "0.06 m³/s",
-        "rationale": "Correct."
+        "text": "30 m/s²",
+        "rationale": "Close, but not what the numbers give: work the last step again."
       },
       {
         "id": "C",
-        "text": "0.00167 m³/s",
-        "rationale": "Flow rate is area × speed."
+        "text": "20 m/s²",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
       },
       {
         "id": "D",
-        "text": "0.6 m³/s",
-        "rationale": "Multiply the area by the speed."
+        "text": "10 m/s²",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Q = Av = (0.01)(6) = 0.06 m³/s.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "The line passes through (0, 0) and (0.6, 6), so its slope is 6 m²/s² ÷ 0.6 m = 10 m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "fluids",
-      "flow",
-      "family:fl_flow_rate"
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_tank",
+      "family:pf_flow_figures"
     ],
-    "answer_verification": "val=0.06 m³/s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Speed squared of water leaving a tank",
+        "x_label": "Height of surface above hole (m)",
+        "y_label": "Speed squared (m²/s²)",
+        "x_min": 0,
+        "x_max": 0.6,
+        "y_min": 0,
+        "y_max": 6.0,
+        "x_ticks": [
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0.6,
+                6.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.1,
+            "y": 0.6,
+            "color": "accent"
+          },
+          {
+            "x": 0.2,
+            "y": 2.8,
+            "color": "accent"
+          },
+          {
+            "x": 0.3,
+            "y": 2.6,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 3.6,
+            "color": "accent"
+          },
+          {
+            "x": 0.5,
+            "y": 5.8,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 5.6,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.1, 0.6), (0.2, 2.8), (0.3, 2.6), (0.4, 3.6), (0.5, 5.8), (0.6, 5.6). The line runs from (0, 0) to (0.6, 6). Horizontal axis: Height of surface above hole (m), 0 to 0.6. Vertical axis: Speed squared (m²/s²), 0 to 6."
+      }
+    },
+    "answer_verification": "10 m/s²"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-easy-b0009",
@@ -370,39 +942,119 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "flow_rate",
-    "prompt": "Water flows at 2 m/s through a pipe of cross-sectional area 0.02 m². What is the volume flow rate?",
+    "subskill": "bernoulli",
+    "prompt": "In a laboratory on another planet, water runs out of a small hole in the side of a tall open tank. Students measure the speed of the water leaving the hole for six heights of the water's surface above the hole, and plot the square of the speed against that height. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
     "choices": [
       {
         "id": "A",
-        "text": "0.1 m³/s",
-        "rationale": "Multiply the area by the speed."
-      },
-      {
-        "id": "B",
-        "text": "0.04 m³/s",
+        "text": "30 m/s²",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "60 m/s²",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
+      },
+      {
         "id": "C",
-        "text": "0.01 m³/s",
-        "rationale": "Flow rate is area × speed."
+        "text": "300 m/s²",
+        "rationale": "That is ten times too large: check the decimal point."
       },
       {
         "id": "D",
-        "text": "0.4 m³/s",
-        "rationale": "Check the decimal places."
+        "text": "40 m/s²",
+        "rationale": "Close, but not what the numbers give: work the last step again."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Q = Av = (0.02)(2) = 0.04 m³/s.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The line passes through (0, 0) and (0.6, 18), so its slope is 18 m²/s² ÷ 0.6 m = 30 m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "fluids",
-      "flow",
-      "family:fl_flow_rate"
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_tank",
+      "family:pf_flow_figures"
     ],
-    "answer_verification": "val=0.04 m³/s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Speed squared of water leaving a tank",
+        "x_label": "Height of surface above hole (m)",
+        "y_label": "Speed squared (m²/s²)",
+        "x_min": 0,
+        "x_max": 0.6,
+        "y_min": 0,
+        "y_max": 18.0,
+        "x_ticks": [
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6
+        ],
+        "y_ticks": [
+          0,
+          6,
+          12,
+          18
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0.6,
+                18.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.1,
+            "y": 3.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.2,
+            "y": 6.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.3,
+            "y": 7.8,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 14.4,
+            "color": "accent"
+          },
+          {
+            "x": 0.5,
+            "y": 13.8,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 18.0,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.1, 3), (0.2, 6), (0.3, 7.8), (0.4, 14.4), (0.5, 13.8), (0.6, 18). The line runs from (0, 0) to (0.6, 18). Horizontal axis: Height of surface above hole (m), 0 to 0.6. Vertical axis: Speed squared (m²/s²), 0 to 18."
+      }
+    },
+    "answer_verification": "30 m/s²"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-easy-b0010",
@@ -416,38 +1068,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "continuity",
-    "prompt": "Water flows at 1.5 m/s through a pipe section of cross-sectional area 12 cm². The pipe then changes to a cross-sectional area of 4 cm². What is the water's speed in the second section?",
+    "prompt": "Water flows at 4 m/s through a pipe section of cross-sectional area 6 cm². The pipe then changes to a cross-sectional area of 24 cm². What is the water's speed in the second section?",
     "choices": [
       {
         "id": "A",
-        "text": "9.5 m/s",
+        "text": "22 m/s",
         "rationale": "Use A₁v₁ = A₂v₂."
       },
       {
         "id": "B",
-        "text": "1.5 m/s",
-        "rationale": "The speed changes when the area changes."
-      },
-      {
-        "id": "C",
-        "text": "0.5 m/s",
+        "text": "16 m/s",
         "rationale": "A narrower pipe means faster flow, and a wider pipe slower flow."
       },
       {
-        "id": "D",
-        "text": "4.5 m/s",
+        "id": "C",
+        "text": "1 m/s",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4 m/s",
+        "rationale": "The speed changes when the area changes."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "A₁v₁ = A₂v₂, so v₂ = (12)(1.5)/4 = 4.5 m/s.",
+    "correct_choice": "C",
+    "explanation": "A₁v₁ = A₂v₂, so v₂ = (6)(4)/24 = 1 m/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
       "continuity",
       "family:fl_continuity"
     ],
-    "answer_verification": "val=4.5 m/s"
+    "answer_verification": "val=1 m/s"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-easy-b0011",
@@ -465,8 +1117,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "0.02 m³/s",
-        "rationale": "Multiply the area by the speed."
+        "text": "0.5 m³/s",
+        "rationale": "Check the decimal places."
       },
       {
         "id": "B",
@@ -475,16 +1127,16 @@
       },
       {
         "id": "C",
-        "text": "0.5 m³/s",
-        "rationale": "Check the decimal places."
+        "text": "0.05 m³/s",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.05 m³/s",
-        "rationale": "Correct."
+        "text": "0.02 m³/s",
+        "rationale": "Multiply the area by the speed."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "C",
     "explanation": "Q = Av = (0.05)(1) = 0.05 m³/s.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -506,38 +1158,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "continuity",
-    "prompt": "Water flows at 2.5 m/s through a pipe section of cross-sectional area 8 cm². The pipe then changes to a cross-sectional area of 2 cm². What is the water's speed in the second section?",
+    "prompt": "Water flows at 3 m/s through a pipe section of cross-sectional area 20 cm². The pipe then changes to a cross-sectional area of 5 cm². What is the water's speed in the second section?",
     "choices": [
       {
         "id": "A",
-        "text": "10 m/s",
-        "rationale": "Correct."
+        "text": "0.75 m/s",
+        "rationale": "A narrower pipe means faster flow, and a wider pipe slower flow."
       },
       {
         "id": "B",
-        "text": "2.5 m/s",
-        "rationale": "The speed changes when the area changes."
+        "text": "18 m/s",
+        "rationale": "Use A₁v₁ = A₂v₂."
       },
       {
         "id": "C",
-        "text": "20 m/s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "12 m/s",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "8.5 m/s",
-        "rationale": "Use A₁v₁ = A₂v₂."
+        "text": "3 m/s",
+        "rationale": "The speed changes when the area changes."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "A₁v₁ = A₂v₂, so v₂ = (8)(2.5)/2 = 10 m/s.",
+    "correct_choice": "C",
+    "explanation": "A₁v₁ = A₂v₂, so v₂ = (20)(3)/5 = 12 m/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
       "continuity",
       "family:fl_continuity"
     ],
-    "answer_verification": "val=10 m/s"
+    "answer_verification": "val=12 m/s"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-easy-b0013",
@@ -550,39 +1202,123 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "Water flows at 6.0 m/s through a pipe section of cross-sectional area 3 cm². The pipe then changes to a cross-sectional area of 12 cm². What is the water's speed in the second section?",
+    "subskill": "bernoulli",
+    "prompt": "In a laboratory on another planet, water runs out of a small hole in the side of a tall open tank. Students measure the speed of the water leaving the hole for six heights of the water's surface above the hole, and plot the square of the speed against that height. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
     "choices": [
       {
         "id": "A",
-        "text": "15 m/s",
-        "rationale": "Use A₁v₁ = A₂v₂."
+        "text": "0.25 m/s²",
+        "rationale": "Slope is rise over run: the change in the vertical quantity divided by the change in the horizontal one."
       },
       {
         "id": "B",
-        "text": "6 m/s",
-        "rationale": "The speed changes when the area changes."
+        "text": "4 m/s²",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "24 m/s",
-        "rationale": "A narrower pipe means faster flow, and a wider pipe slower flow."
+        "text": "8 m/s²",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
       },
       {
         "id": "D",
-        "text": "1.5 m/s",
-        "rationale": "Correct."
+        "text": "2.4 m/s²",
+        "rationale": "That is the rise of the line across the whole graph. Divide it by the run."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "A₁v₁ = A₂v₂, so v₂ = (3)(6.0)/12 = 1.5 m/s.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "The line passes through (0, 0) and (0.6, 2.4), so its slope is 2.4 m²/s² ÷ 0.6 m = 4 m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "fluids",
-      "continuity",
-      "family:fl_continuity"
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_tank",
+      "family:pf_flow_figures"
     ],
-    "answer_verification": "val=1.5 m/s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Speed squared of water leaving a tank",
+        "x_label": "Height of surface above hole (m)",
+        "y_label": "Speed squared (m²/s²)",
+        "x_min": 0,
+        "x_max": 0.6,
+        "y_min": 0,
+        "y_max": 2.8,
+        "x_ticks": [
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6
+        ],
+        "y_ticks": [
+          0,
+          0.4,
+          0.8,
+          1.2,
+          1.6,
+          2,
+          2.4,
+          2.8
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0.6,
+                2.4
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.1,
+            "y": 0.4,
+            "color": "accent"
+          },
+          {
+            "x": 0.2,
+            "y": 0.8,
+            "color": "accent"
+          },
+          {
+            "x": 0.3,
+            "y": 1.2,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 1.68,
+            "color": "accent"
+          },
+          {
+            "x": 0.5,
+            "y": 1.84,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 2.48,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.1, 0.4), (0.2, 0.8), (0.3, 1.2), (0.4, 1.68), (0.5, 1.84), (0.6, 2.48). The line runs from (0, 0) to (0.6, 2.4). Horizontal axis: Height of surface above hole (m), 0 to 0.6. Vertical axis: Speed squared (m²/s²), 0 to 2.8."
+      }
+    },
+    "answer_verification": "4 m/s²"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-easy-b0014",
@@ -595,39 +1331,119 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "Water flows at 2.5 m/s through a pipe section of cross-sectional area 18 cm². The pipe then changes to a cross-sectional area of 6 cm². What is the water's speed in the second section?",
+    "subskill": "bernoulli",
+    "prompt": "In a laboratory on another planet, water runs out of a small hole in the side of a tall open tank. Students measure the speed of the water leaving the hole for six heights of the water's surface above the hole, and plot the square of the speed against that height. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
     "choices": [
       {
         "id": "A",
-        "text": "0.833 m/s",
-        "rationale": "A narrower pipe means faster flow, and a wider pipe slower flow."
-      },
-      {
-        "id": "B",
-        "text": "7.5 m/s",
+        "text": "10 m/s²",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "5 m/s²",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
+      },
+      {
         "id": "C",
-        "text": "2.5 m/s",
-        "rationale": "The speed changes when the area changes."
+        "text": "6 m/s²",
+        "rationale": "That is the rise of the line across the whole graph. Divide it by the run."
       },
       {
         "id": "D",
-        "text": "14.5 m/s",
-        "rationale": "Use A₁v₁ = A₂v₂."
+        "text": "0.1 m/s²",
+        "rationale": "Slope is rise over run: the change in the vertical quantity divided by the change in the horizontal one."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "A₁v₁ = A₂v₂, so v₂ = (18)(2.5)/6 = 7.5 m/s.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The line passes through (0, 0) and (0.6, 6), so its slope is 6 m²/s² ÷ 0.6 m = 10 m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "fluids",
-      "continuity",
-      "family:fl_continuity"
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_tank",
+      "family:pf_flow_figures"
     ],
-    "answer_verification": "val=7.5 m/s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Speed squared of water leaving a tank",
+        "x_label": "Height of surface above hole (m)",
+        "y_label": "Speed squared (m²/s²)",
+        "x_min": 0,
+        "x_max": 0.6,
+        "y_min": 0,
+        "y_max": 6.0,
+        "x_ticks": [
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0.6,
+                6.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.1,
+            "y": 1.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.2,
+            "y": 2.4,
+            "color": "accent"
+          },
+          {
+            "x": 0.3,
+            "y": 2.6,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 3.6,
+            "color": "accent"
+          },
+          {
+            "x": 0.5,
+            "y": 5.4,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 6.0,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.1, 1), (0.2, 2.4), (0.3, 2.6), (0.4, 3.6), (0.5, 5.4), (0.6, 6). The line runs from (0, 0) to (0.6, 6). Horizontal axis: Height of surface above hole (m), 0 to 0.6. Vertical axis: Speed squared (m²/s²), 0 to 6."
+      }
+    },
+    "answer_verification": "10 m/s²"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-easy-b0015",
@@ -641,38 +1457,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "flow_rate",
-    "prompt": "Water flows at 4 m/s through a pipe of cross-sectional area 0.05 m². What is the volume flow rate?",
+    "prompt": "Water flows at 4 m/s through a pipe of cross-sectional area 0.001 m². What is the volume flow rate?",
     "choices": [
       {
         "id": "A",
-        "text": "0.08 m³/s",
-        "rationale": "Multiply the area by the speed."
-      },
-      {
-        "id": "B",
-        "text": "2 m³/s",
+        "text": "0.04 m³/s",
         "rationale": "Check the decimal places."
       },
       {
+        "id": "B",
+        "text": "4 m³/s",
+        "rationale": "Multiply the area by the speed."
+      },
+      {
         "id": "C",
-        "text": "0.2 m³/s",
+        "text": "0.004 m³/s",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.0125 m³/s",
+        "text": "0.00025 m³/s",
         "rationale": "Flow rate is area × speed."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Q = Av = (0.05)(4) = 0.2 m³/s.",
+    "explanation": "Q = Av = (0.001)(4) = 0.004 m³/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
       "flow",
       "family:fl_flow_rate"
     ],
-    "answer_verification": "val=0.2 m³/s"
+    "answer_verification": "val=0.004 m³/s"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-easy-b0016",
@@ -686,37 +1502,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "continuity",
-    "prompt": "Water flows at 2 m/s through a pipe section of cross-sectional area 5 cm². The pipe then changes to a cross-sectional area of 10 cm². What is the water's speed in the second section?",
+    "prompt": "Water flows at 12 m/s through a pipe section of cross-sectional area 3 cm². The pipe then changes to a cross-sectional area of 12 cm². What is the water's speed in the second section?",
     "choices": [
       {
         "id": "A",
-        "text": "7 m/s",
-        "rationale": "Use A₁v₁ = A₂v₂."
+        "text": "3 m/s",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "4 m/s",
+        "text": "48 m/s",
         "rationale": "A narrower pipe means faster flow, and a wider pipe slower flow."
       },
       {
         "id": "C",
-        "text": "1 m/s",
-        "rationale": "Correct."
+        "text": "21 m/s",
+        "rationale": "Use A₁v₁ = A₂v₂."
       },
       {
         "id": "D",
-        "text": "2 m/s",
+        "text": "12 m/s",
         "rationale": "The speed changes when the area changes."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "A₁v₁ = A₂v₂, so v₂ = (5)(2)/10 = 1 m/s.",
+    "correct_choice": "A",
+    "explanation": "A₁v₁ = A₂v₂, so v₂ = (3)(12)/12 = 3 m/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
       "continuity",
       "family:fl_continuity"
     ],
-    "answer_verification": "val=1 m/s"
+    "answer_verification": "val=3 m/s"
   }
 ]

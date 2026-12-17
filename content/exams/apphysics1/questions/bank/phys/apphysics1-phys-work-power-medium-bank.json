@@ -11,38 +11,93 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "work",
-    "prompt": "A rope pulls a cart 3 m along a level floor with a force of 40 N directed 37° above the horizontal. How much work does the rope do? (cos 37° = 0.8)",
+    "prompt": "The graph shows the net force on a box as it moves along a straight, level track, plotted against its position. How much work does the force do on the box from x = 0 to x = 5 m?",
     "choices": [
       {
         "id": "A",
-        "text": "96 J",
-        "rationale": "Correct."
+        "text": "80 J",
+        "rationale": "That treats the force as its greatest value all the way. Find the area under the line."
       },
       {
         "id": "B",
-        "text": "120 J",
-        "rationale": "Only the component of the force along the motion does work."
+        "text": "112 J",
+        "rationale": "That is double the answer: check each step of the calculation."
       },
       {
         "id": "C",
-        "text": "32 J",
-        "rationale": "Multiply by the distance."
+        "text": "56 J",
+        "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "72 J",
-        "rationale": "Use the cosine of the angle."
+        "rationale": "Add the areas of the rectangles and triangles under the line."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "W = Fd cos θ = (40)(3)(0.8) = 96 J.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Work is the area under the force-position graph. Adding its rectangles and triangles gives 56 J.",
+    "estimated_time_seconds": 90,
     "tags": [
       "energy",
       "work",
-      "family:we_work"
+      "area",
+      "figure",
+      "graph",
+      "fig:pf_force_position",
+      "family:pf_work_graphs"
     ],
-    "answer_verification": "val=96 J"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Force on a box",
+        "x_label": "Position (m)",
+        "y_label": "Force (N)",
+        "x_min": 0,
+        "x_max": 5,
+        "y_min": 0,
+        "y_max": 16,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          0,
+          4,
+          8,
+          12,
+          16
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                8
+              ],
+              [
+                3,
+                8
+              ],
+              [
+                3,
+                16
+              ],
+              [
+                5,
+                16
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 8) through (3, 8), (3, 16) to (5, 16). Horizontal axis: Position (m), 0 to 5. Vertical axis: Force (N), 0 to 16."
+      }
+    },
+    "answer_verification": "56 J"
   },
   {
     "question_id": "apphysics1-phys-work-power-medium-b0002",
@@ -55,39 +110,87 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "work",
-    "prompt": "A rope pulls a box 6 m along a level floor with a force of 30 N directed 37° above the horizontal. How much work does the rope do? (cos 37° = 0.8)",
+    "subskill": "spring_energy",
+    "prompt": "The graph shows the force needed to hold a spring stretched, plotted against the spring's extension. How much work is needed to stretch the spring from its natural length to an extension of 0.1 m?",
     "choices": [
       {
         "id": "A",
-        "text": "24 J",
-        "rationale": "Multiply by the distance."
-      },
-      {
-        "id": "B",
-        "text": "180 J",
-        "rationale": "Only the component of the force along the motion does work."
-      },
-      {
-        "id": "C",
-        "text": "144 J",
+        "text": "0.05 J",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "0.1 J",
+        "rationale": "The area under the line is a triangle: half of base times height."
+      },
+      {
+        "id": "C",
+        "text": "0.025 J",
+        "rationale": "Find the area of the triangle under the line."
+      },
+      {
         "id": "D",
-        "text": "108 J",
-        "rationale": "Use the cosine of the angle."
+        "text": "0.013 J",
+        "rationale": "Recheck each factor in the calculation."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "W = Fd cos θ = (30)(6)(0.8) = 144 J.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The work is the area under the line up to 0.1 m, a triangle: ½(0.1 m)(1 N) = 0.05 J.",
+    "estimated_time_seconds": 90,
     "tags": [
       "energy",
-      "work",
-      "family:we_work"
+      "springs",
+      "area",
+      "figure",
+      "graph",
+      "fig:pf_spring_graph",
+      "family:pf_work_graphs"
     ],
-    "answer_verification": "val=144 J"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Force needed to stretch a spring",
+        "x_label": "Extension (m)",
+        "y_label": "Force (N)",
+        "x_min": 0,
+        "x_max": 0.5,
+        "y_min": 0,
+        "y_max": 5,
+        "x_ticks": [
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5
+        ],
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.5,
+                5
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 0) to (0.5, 5). Horizontal axis: Extension (m), 0 to 0.5. Vertical axis: Force (N), 0 to 5."
+      }
+    },
+    "answer_verification": "0.05 J"
   },
   {
     "question_id": "apphysics1-phys-work-power-medium-b0003",
@@ -100,39 +203,97 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "power",
-    "prompt": "A car's engine exerts a constant forward force of 400 N on the car while it moves at a steady 21 m/s. What power does the engine deliver to the car?",
+    "subskill": "work",
+    "prompt": "The graph shows the net force on a box as it moves along a straight, level track, plotted against its position. How much work does the force do on the box from x = 0 to x = 8 m?",
     "choices": [
       {
         "id": "A",
-        "text": "8400 W",
+        "text": "22 J",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "4200 W",
-        "rationale": "For a steady speed, P = Fv with no factor of ½."
+        "text": "32 J",
+        "rationale": "That treats the force as its greatest value all the way. Find the area under the line."
       },
       {
         "id": "C",
-        "text": "19 W",
-        "rationale": "P = Fv."
+        "text": "11 J",
+        "rationale": "Add the whole area under the line."
       },
       {
         "id": "D",
-        "text": "176400 W",
-        "rationale": "Power is force times speed."
+        "text": "26 J",
+        "rationale": "Add the areas of the rectangles and triangles under the line."
       }
     ],
     "correct_choice": "A",
-    "explanation": "P = Fv = (400)(21) = 8400 W.",
-    "estimated_time_seconds": 80,
+    "explanation": "Work is the area under the force-position graph. Adding its rectangles and triangles gives 22 J.",
+    "estimated_time_seconds": 90,
     "tags": [
       "energy",
-      "power",
-      "family:we_power"
+      "work",
+      "area",
+      "figure",
+      "graph",
+      "fig:pf_force_position",
+      "family:pf_work_graphs"
     ],
-    "answer_verification": "val=8400 W"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Force on a box",
+        "x_label": "Position (m)",
+        "y_label": "Force (N)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": 0,
+        "y_max": 16,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          0,
+          4,
+          8,
+          12,
+          16
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                8,
+                0
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 0) through (1, 4), (4, 4) to (8, 0). Horizontal axis: Position (m), 0 to 8. Vertical axis: Force (N), 0 to 16."
+      }
+    },
+    "answer_verification": "22 J"
   },
   {
     "question_id": "apphysics1-phys-work-power-medium-b0004",
@@ -146,38 +307,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "work",
-    "prompt": "A rope pulls a box 3 m along a level floor with a force of 40 N directed 60° above the horizontal. How much work does the rope do? (cos 60° = 0.5)",
+    "prompt": "A rope pulls a crate 6 m along a level floor with a force of 30 N directed 53° above the horizontal. How much work does the rope do? (cos 53° = 0.6)",
     "choices": [
       {
         "id": "A",
-        "text": "104.4 J",
-        "rationale": "Use the cosine of the angle."
+        "text": "180 J",
+        "rationale": "Only the component of the force along the motion does work."
       },
       {
         "id": "B",
-        "text": "20 J",
+        "text": "18 J",
         "rationale": "Multiply by the distance."
       },
       {
         "id": "C",
-        "text": "120 J",
-        "rationale": "Only the component of the force along the motion does work."
+        "text": "144 J",
+        "rationale": "Use the cosine of the angle."
       },
       {
         "id": "D",
-        "text": "60 J",
+        "text": "108 J",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "W = Fd cos θ = (40)(3)(0.5) = 60 J.",
+    "explanation": "W = Fd cos θ = (30)(6)(0.6) = 108 J.",
     "estimated_time_seconds": 80,
     "tags": [
       "energy",
       "work",
       "family:we_work"
     ],
-    "answer_verification": "val=60 J"
+    "answer_verification": "val=108 J"
   },
   {
     "question_id": "apphysics1-phys-work-power-medium-b0005",
@@ -190,39 +351,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "work",
-    "prompt": "A rope pulls a cart 5 m along a level floor with a force of 50 N directed 37° above the horizontal. How much work does the rope do? (cos 37° = 0.8)",
+    "subskill": "power",
+    "prompt": "A car's engine exerts a constant forward force of 500 N on the car while it moves at a steady 4 m/s. What power does the engine deliver to the car?",
     "choices": [
       {
         "id": "A",
-        "text": "250 J",
-        "rationale": "Only the component of the force along the motion does work."
-      },
-      {
-        "id": "B",
-        "text": "200 J",
+        "text": "2000 W",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "8000 W",
+        "rationale": "Power is force times speed."
+      },
+      {
         "id": "C",
-        "text": "150 J",
-        "rationale": "Use the cosine of the angle."
+        "text": "125 W",
+        "rationale": "P = Fv."
       },
       {
         "id": "D",
-        "text": "40 J",
-        "rationale": "Multiply by the distance."
+        "text": "1000 W",
+        "rationale": "For a steady speed, P = Fv with no factor of ½."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "W = Fd cos θ = (50)(5)(0.8) = 200 J.",
+    "correct_choice": "A",
+    "explanation": "P = Fv = (500)(4) = 2000 W.",
     "estimated_time_seconds": 80,
     "tags": [
       "energy",
-      "work",
-      "family:we_work"
+      "power",
+      "family:we_power"
     ],
-    "answer_verification": "val=200 J"
+    "answer_verification": "val=2000 W"
   },
   {
     "question_id": "apphysics1-phys-work-power-medium-b0006",
@@ -235,39 +396,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "work",
-    "prompt": "A rope pulls a box 4 m along a level floor with a force of 30 N directed 60° above the horizontal. How much work does the rope do? (cos 60° = 0.5)",
+    "subskill": "power",
+    "prompt": "A car's engine exerts a constant forward force of 400 N on the car while it moves at a steady 11 m/s. What power does the engine deliver to the car?",
     "choices": [
       {
         "id": "A",
-        "text": "104.4 J",
-        "rationale": "Use the cosine of the angle."
+        "text": "2200 W",
+        "rationale": "For a steady speed, P = Fv with no factor of ½."
       },
       {
         "id": "B",
-        "text": "120 J",
-        "rationale": "Only the component of the force along the motion does work."
-      },
-      {
-        "id": "C",
-        "text": "60 J",
+        "text": "4400 W",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "36.4 W",
+        "rationale": "P = Fv."
+      },
+      {
         "id": "D",
-        "text": "15 J",
-        "rationale": "Multiply by the distance."
+        "text": "48400 W",
+        "rationale": "Power is force times speed."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "W = Fd cos θ = (30)(4)(0.5) = 60 J.",
+    "correct_choice": "B",
+    "explanation": "P = Fv = (400)(11) = 4400 W.",
     "estimated_time_seconds": 80,
     "tags": [
       "energy",
-      "work",
-      "family:we_work"
+      "power",
+      "family:we_power"
     ],
-    "answer_verification": "val=60 J"
+    "answer_verification": "val=4400 W"
   },
   {
     "question_id": "apphysics1-phys-work-power-medium-b0007",
@@ -280,39 +441,91 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "power",
-    "prompt": "A car's engine exerts a constant forward force of 800 N on the car while it moves at a steady 15 m/s. What power does the engine deliver to the car?",
+    "subskill": "work",
+    "prompt": "The graph shows the net force on a sled as it moves along a straight, level track, plotted against its position. How much work does the force do on the sled from x = 0 to x = 6 m?",
     "choices": [
       {
         "id": "A",
-        "text": "12000 W",
-        "rationale": "Correct."
+        "text": "72 J",
+        "rationale": "That treats the force as its greatest value all the way. Find the area under the line."
       },
       {
         "id": "B",
-        "text": "180000 W",
-        "rationale": "Power is force times speed."
+        "text": "120 J",
+        "rationale": "That is double the answer: check each step of the calculation."
       },
       {
         "id": "C",
-        "text": "6000 W",
-        "rationale": "For a steady speed, P = Fv with no factor of ½."
+        "text": "30 J",
+        "rationale": "Add the whole area under the line."
       },
       {
         "id": "D",
-        "text": "53.3 W",
-        "rationale": "P = Fv."
+        "text": "60 J",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "P = Fv = (800)(15) = 12000 W.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "Work is the area under the force-position graph. Adding its rectangles and triangles gives 60 J.",
+    "estimated_time_seconds": 90,
     "tags": [
       "energy",
-      "power",
-      "family:we_power"
+      "work",
+      "area",
+      "figure",
+      "graph",
+      "fig:pf_force_position",
+      "family:pf_work_graphs"
     ],
-    "answer_verification": "val=12000 W"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Force on a sled",
+        "x_label": "Position (m)",
+        "y_label": "Force (N)",
+        "x_min": 0,
+        "x_max": 6,
+        "y_min": 0,
+        "y_max": 16,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          0,
+          4,
+          8,
+          12,
+          16
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                12
+              ],
+              [
+                4,
+                12
+              ],
+              [
+                6,
+                0
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 12) through (4, 12) to (6, 0). Horizontal axis: Position (m), 0 to 6. Vertical axis: Force (N), 0 to 16."
+      }
+    },
+    "answer_verification": "60 J"
   },
   {
     "question_id": "apphysics1-phys-work-power-medium-b0008",
@@ -326,38 +539,93 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "work",
-    "prompt": "A rope pulls a sled 12 m along a level floor with a force of 10 N directed 53° above the horizontal. How much work does the rope do? (cos 53° = 0.6)",
+    "prompt": "The graph shows the net force on a sled as it moves along a straight, level track, plotted against its position. How much work does the force do on the sled from x = 0 to x = 5 m?",
     "choices": [
       {
         "id": "A",
-        "text": "6 J",
-        "rationale": "Multiply by the distance."
+        "text": "480 J",
+        "rationale": "That is ten times too large: check the decimal point."
       },
       {
         "id": "B",
-        "text": "96 J",
-        "rationale": "Use the cosine of the angle."
+        "text": "48 J",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "120 J",
-        "rationale": "Only the component of the force along the motion does work."
+        "text": "96 J",
+        "rationale": "That is double the answer: check each step of the calculation."
       },
       {
         "id": "D",
-        "text": "72 J",
-        "rationale": "Correct."
+        "text": "60 J",
+        "rationale": "That treats the force as its greatest value all the way. Find the area under the line."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "W = Fd cos θ = (10)(12)(0.6) = 72 J.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Work is the area under the force-position graph. Adding its rectangles and triangles gives 48 J.",
+    "estimated_time_seconds": 90,
     "tags": [
       "energy",
       "work",
-      "family:we_work"
+      "area",
+      "figure",
+      "graph",
+      "fig:pf_force_position",
+      "family:pf_work_graphs"
     ],
-    "answer_verification": "val=72 J"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Force on a sled",
+        "x_label": "Position (m)",
+        "y_label": "Force (N)",
+        "x_min": 0,
+        "x_max": 5,
+        "y_min": 0,
+        "y_max": 16,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          0,
+          4,
+          8,
+          12,
+          16
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                12
+              ],
+              [
+                4,
+                12
+              ],
+              [
+                5,
+                0
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 0) through (1, 12), (4, 12) to (5, 0). Horizontal axis: Position (m), 0 to 5. Vertical axis: Force (N), 0 to 16."
+      }
+    },
+    "answer_verification": "48 J"
   },
   {
     "question_id": "apphysics1-phys-work-power-medium-b0009",
@@ -371,38 +639,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "work",
-    "prompt": "A rope pulls a crate 12 m along a level floor with a force of 30 N directed 60° above the horizontal. How much work does the rope do? (cos 60° = 0.5)",
+    "prompt": "A rope pulls a box 11 m along a level floor with a force of 50 N directed 53° above the horizontal. How much work does the rope do? (cos 53° = 0.6)",
     "choices": [
       {
         "id": "A",
-        "text": "15 J",
-        "rationale": "Multiply by the distance."
-      },
-      {
-        "id": "B",
-        "text": "180 J",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "313.2 J",
+        "text": "440 J",
         "rationale": "Use the cosine of the angle."
       },
       {
-        "id": "D",
-        "text": "360 J",
+        "id": "B",
+        "text": "550 J",
         "rationale": "Only the component of the force along the motion does work."
+      },
+      {
+        "id": "C",
+        "text": "330 J",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "30 J",
+        "rationale": "Multiply by the distance."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "W = Fd cos θ = (30)(12)(0.5) = 180 J.",
+    "correct_choice": "C",
+    "explanation": "W = Fd cos θ = (50)(11)(0.6) = 330 J.",
     "estimated_time_seconds": 80,
     "tags": [
       "energy",
       "work",
       "family:we_work"
     ],
-    "answer_verification": "val=180 J"
+    "answer_verification": "val=330 J"
   },
   {
     "question_id": "apphysics1-phys-work-power-medium-b0010",
@@ -416,38 +684,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "work",
-    "prompt": "A rope pulls a crate 12 m along a level floor with a force of 30 N directed 37° above the horizontal. How much work does the rope do? (cos 37° = 0.8)",
+    "prompt": "A rope pulls a block 6 m along a level floor with a force of 50 N directed 37° above the horizontal. How much work does the rope do? (cos 37° = 0.8)",
     "choices": [
       {
         "id": "A",
-        "text": "216 J",
-        "rationale": "Use the cosine of the angle."
+        "text": "40 J",
+        "rationale": "Multiply by the distance."
       },
       {
         "id": "B",
-        "text": "288 J",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "360 J",
+        "text": "300 J",
         "rationale": "Only the component of the force along the motion does work."
       },
       {
+        "id": "C",
+        "text": "180 J",
+        "rationale": "Use the cosine of the angle."
+      },
+      {
         "id": "D",
-        "text": "24 J",
-        "rationale": "Multiply by the distance."
+        "text": "240 J",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "W = Fd cos θ = (30)(12)(0.8) = 288 J.",
+    "correct_choice": "D",
+    "explanation": "W = Fd cos θ = (50)(6)(0.8) = 240 J.",
     "estimated_time_seconds": 80,
     "tags": [
       "energy",
       "work",
       "family:we_work"
     ],
-    "answer_verification": "val=288 J"
+    "answer_verification": "val=240 J"
   },
   {
     "question_id": "apphysics1-phys-work-power-medium-b0011",
@@ -460,39 +728,87 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "work",
-    "prompt": "A rope pulls a sled 11 m along a level floor with a force of 50 N directed 60° above the horizontal. How much work does the rope do? (cos 60° = 0.5)",
+    "subskill": "spring_energy",
+    "prompt": "The graph shows the force needed to hold a spring stretched, plotted against the spring's extension. How much work is needed to stretch the spring from its natural length to an extension of 0.3 m?",
     "choices": [
       {
         "id": "A",
-        "text": "550 J",
-        "rationale": "Only the component of the force along the motion does work."
+        "text": "18 J",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "478.5 J",
-        "rationale": "Use the cosine of the angle."
+        "text": "120 J",
+        "rationale": "That is the force at that extension, in newtons, not the work."
       },
       {
         "id": "C",
-        "text": "25 J",
-        "rationale": "Multiply by the distance."
+        "text": "36 J",
+        "rationale": "The area under the line is a triangle: half of base times height."
       },
       {
         "id": "D",
-        "text": "275 J",
-        "rationale": "Correct."
+        "text": "60 J",
+        "rationale": "The work is ½kx²; the extension is squared."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "W = Fd cos θ = (50)(11)(0.5) = 275 J.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The work is the area under the line up to 0.3 m, a triangle: ½(0.3 m)(120 N) = 18 J.",
+    "estimated_time_seconds": 90,
     "tags": [
       "energy",
-      "work",
-      "family:we_work"
+      "springs",
+      "area",
+      "figure",
+      "graph",
+      "fig:pf_spring_graph",
+      "family:pf_work_graphs"
     ],
-    "answer_verification": "val=275 J"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Force needed to stretch a spring",
+        "x_label": "Extension (m)",
+        "y_label": "Force (N)",
+        "x_min": 0,
+        "x_max": 0.5,
+        "y_min": 0,
+        "y_max": 200,
+        "x_ticks": [
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5
+        ],
+        "y_ticks": [
+          0,
+          40,
+          80,
+          120,
+          160,
+          200
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.5,
+                200
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 0) to (0.5, 200). Horizontal axis: Extension (m), 0 to 0.5. Vertical axis: Force (N), 0 to 200."
+      }
+    },
+    "answer_verification": "18 J"
   },
   {
     "question_id": "apphysics1-phys-work-power-medium-b0012",
@@ -505,39 +821,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "power",
-    "prompt": "A car's engine exerts a constant forward force of 400 N on the car while it moves at a steady 10 m/s. What power does the engine deliver to the car?",
+    "subskill": "work",
+    "prompt": "A rope pulls a cart 10 m along a level floor with a force of 40 N directed 60° above the horizontal. How much work does the rope do? (cos 60° = 0.5)",
     "choices": [
       {
         "id": "A",
-        "text": "4000 W",
-        "rationale": "Correct."
+        "text": "20 J",
+        "rationale": "Multiply by the distance."
       },
       {
         "id": "B",
-        "text": "40 W",
-        "rationale": "P = Fv."
+        "text": "400 J",
+        "rationale": "Only the component of the force along the motion does work."
       },
       {
         "id": "C",
-        "text": "40000 W",
-        "rationale": "Power is force times speed."
+        "text": "348 J",
+        "rationale": "Use the cosine of the angle."
       },
       {
         "id": "D",
-        "text": "2000 W",
-        "rationale": "For a steady speed, P = Fv with no factor of ½."
+        "text": "200 J",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "P = Fv = (400)(10) = 4000 W.",
+    "correct_choice": "D",
+    "explanation": "W = Fd cos θ = (40)(10)(0.5) = 200 J.",
     "estimated_time_seconds": 80,
     "tags": [
       "energy",
-      "power",
-      "family:we_power"
+      "work",
+      "family:we_work"
     ],
-    "answer_verification": "val=4000 W"
+    "answer_verification": "val=200 J"
   },
   {
     "question_id": "apphysics1-phys-work-power-medium-b0013",
@@ -551,38 +867,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "power",
-    "prompt": "A car's engine exerts a constant forward force of 400 N on the car while it moves at a steady 2 m/s. What power does the engine deliver to the car?",
+    "prompt": "A car's engine exerts a constant forward force of 200 N on the car while it moves at a steady 11 m/s. What power does the engine deliver to the car?",
     "choices": [
       {
         "id": "A",
-        "text": "1600 W",
-        "rationale": "Power is force times speed."
-      },
-      {
-        "id": "B",
-        "text": "800 W",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "400 W",
+        "text": "1100 W",
         "rationale": "For a steady speed, P = Fv with no factor of ½."
       },
       {
-        "id": "D",
-        "text": "200 W",
+        "id": "B",
+        "text": "24200 W",
+        "rationale": "Power is force times speed."
+      },
+      {
+        "id": "C",
+        "text": "18.2 W",
         "rationale": "P = Fv."
+      },
+      {
+        "id": "D",
+        "text": "2200 W",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "P = Fv = (400)(2) = 800 W.",
+    "correct_choice": "D",
+    "explanation": "P = Fv = (200)(11) = 2200 W.",
     "estimated_time_seconds": 80,
     "tags": [
       "energy",
       "power",
       "family:we_power"
     ],
-    "answer_verification": "val=800 W"
+    "answer_verification": "val=2200 W"
   },
   {
     "question_id": "apphysics1-phys-work-power-medium-b0014",
@@ -595,39 +911,87 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "work",
-    "prompt": "A rope pulls a crate 3 m along a level floor with a force of 20 N directed 60° above the horizontal. How much work does the rope do? (cos 60° = 0.5)",
+    "subskill": "spring_energy",
+    "prompt": "The graph shows the force needed to hold a spring stretched, plotted against the spring's extension. How much work is needed to stretch the spring from its natural length to an extension of 0.2 m?",
     "choices": [
       {
         "id": "A",
-        "text": "52.2 J",
-        "rationale": "Use the cosine of the angle."
-      },
-      {
-        "id": "B",
-        "text": "30 J",
+        "text": "3 J",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "6 J",
+        "rationale": "The area under the line is a triangle: half of base times height."
+      },
+      {
         "id": "C",
-        "text": "10 J",
-        "rationale": "Multiply by the distance."
+        "text": "0.75 J",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "D",
-        "text": "60 J",
-        "rationale": "Only the component of the force along the motion does work."
+        "text": "1.5 J",
+        "rationale": "Find the area of the triangle under the line."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "W = Fd cos θ = (20)(3)(0.5) = 30 J.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The work is the area under the line up to 0.2 m, a triangle: ½(0.2 m)(30 N) = 3 J.",
+    "estimated_time_seconds": 90,
     "tags": [
       "energy",
-      "work",
-      "family:we_work"
+      "springs",
+      "area",
+      "figure",
+      "graph",
+      "fig:pf_spring_graph",
+      "family:pf_work_graphs"
     ],
-    "answer_verification": "val=30 J"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Force needed to stretch a spring",
+        "x_label": "Extension (m)",
+        "y_label": "Force (N)",
+        "x_min": 0,
+        "x_max": 0.5,
+        "y_min": 0,
+        "y_max": 75,
+        "x_ticks": [
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5
+        ],
+        "y_ticks": [
+          0,
+          15,
+          30,
+          45,
+          60,
+          75
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.5,
+                75
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 0) to (0.5, 75). Horizontal axis: Extension (m), 0 to 0.5. Vertical axis: Force (N), 0 to 75."
+      }
+    },
+    "answer_verification": "3 J"
   },
   {
     "question_id": "apphysics1-phys-work-power-medium-b0015",
@@ -640,39 +1004,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "power",
-    "prompt": "A car's engine exerts a constant forward force of 500 N on the car while it moves at a steady 17 m/s. What power does the engine deliver to the car?",
+    "subskill": "work",
+    "prompt": "A rope pulls a cart 3 m along a level floor with a force of 40 N directed 60° above the horizontal. How much work does the rope do? (cos 60° = 0.5)",
     "choices": [
       {
         "id": "A",
-        "text": "29.4 W",
-        "rationale": "P = Fv."
+        "text": "120 J",
+        "rationale": "Only the component of the force along the motion does work."
       },
       {
         "id": "B",
-        "text": "4250 W",
-        "rationale": "For a steady speed, P = Fv with no factor of ½."
+        "text": "20 J",
+        "rationale": "Multiply by the distance."
       },
       {
         "id": "C",
-        "text": "8500 W",
+        "text": "60 J",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "144500 W",
-        "rationale": "Power is force times speed."
+        "text": "104.4 J",
+        "rationale": "Use the cosine of the angle."
       }
     ],
     "correct_choice": "C",
-    "explanation": "P = Fv = (500)(17) = 8500 W.",
+    "explanation": "W = Fd cos θ = (40)(3)(0.5) = 60 J.",
     "estimated_time_seconds": 80,
     "tags": [
       "energy",
-      "power",
-      "family:we_power"
+      "work",
+      "family:we_work"
     ],
-    "answer_verification": "val=8500 W"
+    "answer_verification": "val=60 J"
   },
   {
     "question_id": "apphysics1-phys-work-power-medium-b0016",
@@ -685,38 +1049,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "work",
-    "prompt": "A rope pulls a sled 6 m along a level floor with a force of 50 N directed 60° above the horizontal. How much work does the rope do? (cos 60° = 0.5)",
+    "subskill": "power",
+    "prompt": "A car's engine exerts a constant forward force of 800 N on the car while it moves at a steady 9 m/s. What power does the engine deliver to the car?",
     "choices": [
       {
         "id": "A",
-        "text": "300 J",
-        "rationale": "Only the component of the force along the motion does work."
+        "text": "88.9 W",
+        "rationale": "P = Fv."
       },
       {
         "id": "B",
-        "text": "25 J",
-        "rationale": "Multiply by the distance."
+        "text": "64800 W",
+        "rationale": "Power is force times speed."
       },
       {
         "id": "C",
-        "text": "261 J",
-        "rationale": "Use the cosine of the angle."
+        "text": "3600 W",
+        "rationale": "For a steady speed, P = Fv with no factor of ½."
       },
       {
         "id": "D",
-        "text": "150 J",
+        "text": "7200 W",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "W = Fd cos θ = (50)(6)(0.5) = 150 J.",
+    "explanation": "P = Fv = (800)(9) = 7200 W.",
     "estimated_time_seconds": 80,
     "tags": [
       "energy",
-      "work",
-      "family:we_work"
+      "power",
+      "family:we_power"
     ],
-    "answer_verification": "val=150 J"
+    "answer_verification": "val=7200 W"
   }
 ]

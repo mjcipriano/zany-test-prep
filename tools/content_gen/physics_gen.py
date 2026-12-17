@@ -2176,31 +2176,48 @@ def _an(fn):
     return fixed
 
 
+from . import physics_figures as _pf  # noqa: E402  (graph and diagram families; they come last in a list)
+
+# A slot that draws from several figure families: whichever it picks, a lesson
+# of a skill with three other families shows a figure in one question out of four.
+pf_motion_graphs = _pf.mixed("pf_motion_graphs", _pf.pf_position_time, _pf.pf_velocity_time, _pf.pf_accel_time,
+                             _pf.pf_lab_motion)
+pf_force_diagrams = _pf.mixed("pf_force_diagrams", _pf.pf_fbd_net, _pf.pf_fbd_missing, _pf.pf_fbd_two_block, _pf.pf_lab_cart)
+pf_incline_diagrams = _pf.mixed("pf_incline_diagrams", _pf.pf_fbd_incline, _pf.pf_fbd_angle)
+pf_work_graphs = _pf.mixed("pf_work_graphs", _pf.pf_force_position, _pf.pf_spring_graph)
+pf_energy_graphs = _pf.mixed("pf_energy_graphs", _pf.pf_energy_bars, _pf.pf_potential_curve)
+pf_shm_graphs = _pf.mixed("pf_shm_graphs", _pf.pf_shm_position, _pf.pf_shm_energy)
+pf_fluid_statics = _pf.mixed("pf_fluid_statics", _pf.pf_fluid_tank, _pf.pf_buoyancy_block, _pf.pf_pressure_depth)
+pf_flow_figures = _pf.mixed("pf_flow_figures", _pf.pf_pipe, _pf.pf_lab_tank)
+
 FAMILIES = table_of(
-    # Unit 1
-    ("motion_1d", [kn_accel, kn_freefall, kn_graphs]),
+    # Unit 1. The families that give data as a table (kn_graphs, mo_force_time,
+    # os_graph) stay beside the graph families: with only three families in a
+    # skill, one of them a small pool of concept items, the graph family filled
+    # more than half of the practice bank.
+    ("motion_1d", [kn_accel, kn_freefall, kn_graphs, pf_motion_graphs]),
     ("motion_2d", [kn_projectile, kn_vectors, kn_concepts]),
     # Unit 2
-    ("newtons_laws", [fd_newton2, fd_systems, fd_concepts]),
-    ("friction_inclines", [fd_friction, fd_incline, fd_hooke]),
-    ("circular_gravity", [fd_circular, fd_gravity, fd_vertical_circle]),
+    ("newtons_laws", [fd_newton2, fd_systems, fd_concepts, pf_force_diagrams]),
+    ("friction_inclines", [fd_friction, fd_incline, fd_hooke, pf_incline_diagrams]),
+    ("circular_gravity", [fd_circular, fd_gravity, fd_vertical_circle, _pf.pf_fbd_loop]),
     # Unit 3
-    ("work_power", [we_work, we_power, we_scaling]),
-    ("energy_conservation", [we_conservation, we_spring, we_concepts]),
+    ("work_power", [we_work, we_power, we_scaling, pf_work_graphs]),
+    ("energy_conservation", [we_conservation, we_spring, we_concepts, pf_energy_graphs]),
     # Unit 4
-    ("impulse_momentum", [mo_impulse, mo_force_time, mo_concepts]),
-    ("collisions", [mo_inelastic, mo_explosion, mo_center_of_mass]),
+    ("impulse_momentum", [mo_impulse, mo_force_time, mo_concepts, _pf.pf_force_time]),
+    ("collisions", [mo_inelastic, mo_explosion, mo_center_of_mass, _pf.pf_collision_carts]),
     # Unit 5
-    ("torque_equilibrium", [tr_torque, tr_balance, tr_concepts]),
-    ("rotational_dynamics", [tr_kinematics, tr_newton2, tr_inertia]),
+    ("torque_equilibrium", [tr_torque, tr_balance, tr_concepts, _pf.pf_beam]),
+    ("rotational_dynamics", [tr_kinematics, tr_newton2, tr_inertia, _pf.pf_omega_time]),
     # Unit 6
     ("rotational_energy", [re_kinetic, re_rolling, re_flywheel]),
-    ("angular_momentum_orbits", [re_angular_momentum, re_angular_impulse, re_orbits]),
+    ("angular_momentum_orbits", [re_angular_momentum, re_angular_impulse, re_orbits, _pf.pf_angular_momentum_graph]),
     # Unit 7
-    ("shm_period", [os_spring, os_pendulum, os_equation]),
-    ("shm_energy", [os_energy, os_graph, os_concepts]),
+    ("shm_period", [os_spring, os_pendulum, os_equation, _pf.pf_lab_period]),
+    ("shm_energy", [os_energy, os_graph, os_concepts, pf_shm_graphs]),
     # Unit 8
-    ("pressure_buoyancy", [fl_pressure, fl_buoyancy, fl_concepts]),
-    ("fluid_flow", [fl_continuity, fl_bernoulli, fl_flow_rate]),
+    ("pressure_buoyancy", [fl_pressure, fl_buoyancy, fl_concepts, pf_fluid_statics]),
+    ("fluid_flow", [fl_continuity, fl_bernoulli, fl_flow_rate, pf_flow_figures]),
 )
 FAMILIES = {skill: {d: [_an(fn) for fn in fns] for d, fns in by_diff.items()} for skill, by_diff in FAMILIES.items()}

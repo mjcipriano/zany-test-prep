@@ -10,39 +10,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "newtons_second_law",
-    "prompt": "An 8 kg cart is pushed to the right with a force of 55 N while a friction force of 39 N acts to the left. What is its acceleration?",
+    "subskill": "systems",
+    "prompt": "A 3 kg block and a 3 kg block are connected by a light string on a frictionless floor. A horizontal force of 24 N pulls the 3 kg block so that the string between them is taut. What is the tension in the string?",
     "choices": [
       {
         "id": "A",
-        "text": "2 m/s²",
-        "rationale": "Correct."
+        "text": "24 N",
+        "rationale": "The string only has to accelerate the trailing block."
       },
       {
         "id": "B",
-        "text": "16 m/s²",
-        "rationale": "That is the net force; divide by the mass."
+        "text": "12 N",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "6.875 m/s²",
-        "rationale": "Subtract the friction force first."
+        "text": "6 N",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "D",
-        "text": "11.75 m/s²",
-        "rationale": "The forces act in opposite directions."
+        "text": "25 N",
+        "rationale": "The tension depends on the trailing block's mass."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "F_net = 55 − 39 = 16 N, so a = 16/8 = 2 m/s².",
+    "correct_choice": "B",
+    "explanation": "The system accelerates at 24/6 = 4 m/s². The string alone accelerates the 3 kg block: T = (3)(4) = 12 N.",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
-      "net_force",
-      "family:fd_newton2"
+      "tension",
+      "family:fd_systems"
     ],
-    "answer_verification": "val=2 m/s²"
+    "answer_verification": "val=12 N"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-medium-b0002",
@@ -56,38 +56,144 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "systems",
-    "prompt": "A 1 kg block and a 5 kg block are connected by a light string on a frictionless floor. A horizontal force of 24 N pulls the 1 kg block so that the string between them is taut. What is the tension in the string?",
+    "prompt": "A block on a level table is joined by a light string over a light pulley that turns freely to a hanging block, as the diagram shows. Friction between the block and the table is negligible. What is the tension in the string? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "12 N",
-        "rationale": "The tension depends on the trailing block's mass."
+        "text": "25 N",
+        "rationale": "The hanging block accelerates downward, so the tension is less than its weight."
       },
       {
         "id": "B",
-        "text": "24 N",
-        "rationale": "The string only has to accelerate the trailing block."
+        "text": "20 N",
+        "rationale": "The tension equals the hanging block's weight only if that block is not accelerating."
       },
       {
         "id": "C",
-        "text": "4 N",
-        "rationale": "The string pulls the trailing block, whose mass is the other one."
+        "text": "60 N",
+        "rationale": "That is the weight of the block on the table, which the table supports."
       },
       {
         "id": "D",
-        "text": "20 N",
+        "text": "15 N",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The system accelerates at 24/6 = 4 m/s². The string alone accelerates the 5 kg block: T = (5)(4) = 20 N.",
-    "estimated_time_seconds": 80,
+    "explanation": "The system's acceleration is 2.5 m/s². For the hanging block, (2)(10) − T = (2)(2.5), so T = 15 N. (For the block on the table, T = (6)(2.5) gives the same value.)",
+    "estimated_time_seconds": 90,
     "tags": [
       "forces",
+      "systems",
       "tension",
-      "family:fd_systems"
+      "figure",
+      "diagram",
+      "fig:pf_fbd_two_block",
+      "family:pf_force_diagrams"
     ],
-    "answer_verification": "val=20 N"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "width": 300,
+        "height": 156,
+        "elements": [
+          {
+            "type": "line",
+            "from": [
+              20,
+              80
+            ],
+            "to": [
+              196,
+              80
+            ],
+            "line_width": 2.2
+          },
+          {
+            "type": "line",
+            "from": [
+              36,
+              80
+            ],
+            "to": [
+              36,
+              150
+            ]
+          },
+          {
+            "type": "line",
+            "from": [
+              196,
+              80
+            ],
+            "to": [
+              196,
+              150
+            ]
+          },
+          {
+            "type": "rect",
+            "x": 64,
+            "y": 50,
+            "w": 56,
+            "h": 30,
+            "label": "6 kg",
+            "fill": "muted"
+          },
+          {
+            "type": "line",
+            "from": [
+              120,
+              65
+            ],
+            "to": [
+              204,
+              65
+            ]
+          },
+          {
+            "type": "circle",
+            "cx": 204,
+            "cy": 73,
+            "r": 8
+          },
+          {
+            "type": "line",
+            "from": [
+              196,
+              80
+            ],
+            "to": [
+              204,
+              73
+            ]
+          },
+          {
+            "type": "line",
+            "from": [
+              212,
+              73
+            ],
+            "to": [
+              212,
+              108
+            ]
+          },
+          {
+            "type": "rect",
+            "x": 190,
+            "y": 108,
+            "w": 44,
+            "h": 30,
+            "label": "2 kg",
+            "fill": "muted"
+          }
+        ],
+        "alt": "6 kg block on a level table, 2 kg block hanging: a string runs level from the block on the table to a pulley at the table's edge and then straight down to the hanging block."
+      }
+    },
+    "answer_verification": "15 N"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-medium-b0003",
@@ -100,39 +206,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "newtons_second_law",
-    "prompt": "A 9 kg box is pushed to the right with a force of 66 N while a friction force of 39 N acts to the left. What is its acceleration?",
+    "subskill": "force_concepts",
+    "prompt": "A crate sits at rest on a ramp. As the ramp's angle is slowly increased, the crate stays at rest for a while. What happens to the static friction force during this time?",
     "choices": [
       {
         "id": "A",
-        "text": "27 m/s²",
-        "rationale": "That is the net force; divide by the mass."
+        "text": "It increases",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "6 m/s²",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "It decreases",
+        "rationale": "The component of weight along the ramp grows and friction must match it."
       },
       {
         "id": "C",
-        "text": "11.7 m/s²",
-        "rationale": "The forces act in opposite directions."
+        "text": "It is always equal to μₛN",
+        "rationale": "That is only its maximum value."
       },
       {
         "id": "D",
-        "text": "3 m/s²",
-        "rationale": "Correct."
+        "text": "It stays the same",
+        "rationale": "Static friction adjusts to balance the growing component of weight."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "F_net = 66 − 39 = 27 N, so a = 27/9 = 3 m/s².",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Static friction matches mg sin θ, which grows with the angle, until its maximum is reached.",
+    "estimated_time_seconds": 60,
     "tags": [
       "forces",
-      "net_force",
-      "family:fd_newton2"
+      "concept",
+      "family:fd_concepts"
     ],
-    "answer_verification": "val=3 m/s²"
+    "answer_verification": "It increases"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-medium-b0004",
@@ -146,38 +252,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "newtons_second_law",
-    "prompt": "An 8 kg block is pushed to the right with a force of 39 N while a friction force of 23 N acts to the left. What is its acceleration?",
+    "prompt": "A 12 kg cart is pushed to the right with a force of 69 N while a friction force of 21 N acts to the left. What is its acceleration?",
     "choices": [
       {
         "id": "A",
-        "text": "7.75 m/s²",
+        "text": "7.5 m/s²",
         "rationale": "The forces act in opposite directions."
       },
       {
         "id": "B",
-        "text": "2 m/s²",
+        "text": "4 m/s²",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "16 m/s²",
+        "text": "48 m/s²",
         "rationale": "That is the net force; divide by the mass."
       },
       {
         "id": "D",
-        "text": "4 m/s²",
+        "text": "8 m/s²",
         "rationale": "Recheck each factor in the calculation."
       }
     ],
     "correct_choice": "B",
-    "explanation": "F_net = 39 − 23 = 16 N, so a = 16/8 = 2 m/s².",
+    "explanation": "F_net = 69 − 21 = 48 N, so a = 48/12 = 4 m/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
       "net_force",
       "family:fd_newton2"
     ],
-    "answer_verification": "val=2 m/s²"
+    "answer_verification": "val=4 m/s²"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-medium-b0005",
@@ -191,38 +297,96 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "newtons_second_law",
-    "prompt": "A 7 kg crate is pushed to the right with a force of 73 N while a friction force of 31 N acts to the left. What is its acceleration?",
+    "prompt": "A 6 kg bucket hangs from a cable. The diagram shows the two forces on it, each labelled with its size. What is the magnitude of the bucket's acceleration?",
     "choices": [
       {
         "id": "A",
-        "text": "14.9 m/s²",
-        "rationale": "The forces act in opposite directions."
+        "text": "0.1 m/s²",
+        "rationale": "Divide the net force by the mass, not by the weight."
       },
       {
         "id": "B",
-        "text": "42 m/s²",
-        "rationale": "That is the net force; divide by the mass."
-      },
-      {
-        "id": "C",
-        "text": "6 m/s²",
+        "text": "1 m/s²",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "3 m/s²",
+        "id": "C",
+        "text": "0.5 m/s²",
         "rationale": "Recheck each factor in the calculation."
+      },
+      {
+        "id": "D",
+        "text": "9 m/s²",
+        "rationale": "That uses the upward force alone. Subtract the weight first."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "F_net = 73 − 31 = 42 N, so a = 42/7 = 6 m/s².",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "The net force is the difference between the two forces: 60 N − 54 N = 6 N, downward. Then a = F_net/m = 6/6 = 1 m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "forces",
       "net_force",
-      "family:fd_newton2"
+      "acceleration",
+      "figure",
+      "diagram",
+      "fig:pf_fbd_net",
+      "family:pf_force_diagrams"
     ],
-    "answer_verification": "val=6 m/s²"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "width": 300,
+        "height": 224,
+        "elements": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                127,
+                95
+              ],
+              [
+                173,
+                95
+              ],
+              [
+                173,
+                129
+              ],
+              [
+                127,
+                129
+              ]
+            ],
+            "label": "6 kg",
+            "fill": "muted"
+          },
+          {
+            "type": "force",
+            "from": [
+              150,
+              95
+            ],
+            "angle": 90,
+            "length": 63,
+            "label": "54 N"
+          },
+          {
+            "type": "force",
+            "from": [
+              150,
+              129
+            ],
+            "angle": 270,
+            "length": 70,
+            "label": "60 N"
+          }
+        ],
+        "alt": "54 N points straight up; 60 N points straight down. These are the forces on the box marked 6 kg, drawn as arrows from it. By arrow length, longest first: 60 N; then 54 N."
+      }
+    },
+    "answer_verification": "1 m/s²"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-medium-b0006",
@@ -236,38 +400,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "newtons_second_law",
-    "prompt": "An 8 kg box is pushed to the right with a force of 51 N while a friction force of 19 N acts to the left. What is its acceleration?",
+    "prompt": "A 12 kg box is pushed to the right with a force of 129 N while a friction force of 57 N acts to the left. What is its acceleration?",
     "choices": [
       {
         "id": "A",
-        "text": "4 m/s²",
+        "text": "6 m/s²",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "32 m/s²",
+        "text": "72 m/s²",
         "rationale": "That is the net force; divide by the mass."
       },
       {
         "id": "C",
-        "text": "6.375 m/s²",
+        "text": "10.75 m/s²",
         "rationale": "Subtract the friction force first."
       },
       {
         "id": "D",
-        "text": "8.75 m/s²",
+        "text": "15.5 m/s²",
         "rationale": "The forces act in opposite directions."
       }
     ],
     "correct_choice": "A",
-    "explanation": "F_net = 51 − 19 = 32 N, so a = 32/8 = 4 m/s².",
+    "explanation": "F_net = 129 − 57 = 72 N, so a = 72/12 = 6 m/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
       "net_force",
       "family:fd_newton2"
     ],
-    "answer_verification": "val=4 m/s²"
+    "answer_verification": "val=6 m/s²"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-medium-b0007",
@@ -280,39 +444,268 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "newtons_second_law",
-    "prompt": "A 2 kg cart is pushed to the right with a force of 19 N while a friction force of 7 N acts to the left. What is its acceleration?",
+    "subskill": "force_concepts",
+    "prompt": "A crate is pulled up a rough ramp at constant speed by a rope parallel to the ramp. A student draws this diagram of the forces on the crate. In the diagram, FN is the normal force, Fg is the gravitational force (the weight), FT is the tension force and Ff is the friction force. Which force, if any, is drawn in the wrong direction?",
     "choices": [
       {
         "id": "A",
-        "text": "13 m/s²",
-        "rationale": "The forces act in opposite directions."
+        "text": "Ff, the friction force",
+        "rationale": "Ff points down the ramp, as it should."
       },
       {
         "id": "B",
-        "text": "3 m/s²",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "Fg, the gravitational force (the weight)",
+        "rationale": "Fg points straight down, as it should."
       },
       {
         "id": "C",
-        "text": "6 m/s²",
+        "text": "None of them: every arrow points the right way",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "12 m/s²",
-        "rationale": "That is the net force; divide by the mass."
+        "text": "FN, the normal force",
+        "rationale": "FN points away from the ramp, at a right angle to it, as it should."
       }
     ],
     "correct_choice": "C",
-    "explanation": "F_net = 19 − 7 = 12 N, so a = 12/2 = 6 m/s².",
-    "estimated_time_seconds": 80,
+    "explanation": "Each force points as it should: FN away from the ramp, at a right angle to it; Fg straight down; FT up the ramp; Ff down the ramp.",
+    "estimated_time_seconds": 90,
     "tags": [
       "forces",
-      "net_force",
-      "family:fd_newton2"
+      "free_body",
+      "figure",
+      "diagram",
+      "fig:pf_fbd_missing",
+      "family:pf_force_diagrams"
     ],
-    "answer_verification": "val=6 m/s²"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "width": 300,
+        "height": 224,
+        "elements": [
+          {
+            "type": "line",
+            "from": [
+              75.4,
+              174.7
+            ],
+            "to": [
+              241.6,
+              78.7
+            ],
+            "line_width": 2.2
+          },
+          {
+            "type": "line",
+            "from": [
+              82.3,
+              170.7
+            ],
+            "to": [
+              79.7,
+              180.3
+            ],
+            "stroke": "muted",
+            "line_width": 1.2
+          },
+          {
+            "type": "line",
+            "from": [
+              101.3,
+              159.7
+            ],
+            "to": [
+              98.8,
+              169.3
+            ],
+            "stroke": "muted",
+            "line_width": 1.2
+          },
+          {
+            "type": "line",
+            "from": [
+              120.4,
+              148.7
+            ],
+            "to": [
+              117.8,
+              158.3
+            ],
+            "stroke": "muted",
+            "line_width": 1.2
+          },
+          {
+            "type": "line",
+            "from": [
+              139.4,
+              137.7
+            ],
+            "to": [
+              136.9,
+              147.3
+            ],
+            "stroke": "muted",
+            "line_width": 1.2
+          },
+          {
+            "type": "line",
+            "from": [
+              158.5,
+              126.7
+            ],
+            "to": [
+              155.9,
+              136.3
+            ],
+            "stroke": "muted",
+            "line_width": 1.2
+          },
+          {
+            "type": "line",
+            "from": [
+              177.6,
+              115.7
+            ],
+            "to": [
+              175,
+              125.3
+            ],
+            "stroke": "muted",
+            "line_width": 1.2
+          },
+          {
+            "type": "line",
+            "from": [
+              196.6,
+              104.7
+            ],
+            "to": [
+              194,
+              114.3
+            ],
+            "stroke": "muted",
+            "line_width": 1.2
+          },
+          {
+            "type": "line",
+            "from": [
+              215.7,
+              93.7
+            ],
+            "to": [
+              213.1,
+              103.3
+            ],
+            "stroke": "muted",
+            "line_width": 1.2
+          },
+          {
+            "type": "line",
+            "from": [
+              234.7,
+              82.7
+            ],
+            "to": [
+              232.1,
+              92.3
+            ],
+            "stroke": "muted",
+            "line_width": 1.2
+          },
+          {
+            "type": "line",
+            "from": [
+              75.4,
+              174.7
+            ],
+            "to": [
+              241.6,
+              174.7
+            ],
+            "stroke": "muted",
+            "dashed": true,
+            "line_width": 1.2
+          },
+          {
+            "type": "arc",
+            "cx": 75.4,
+            "cy": 174.7,
+            "r": 34,
+            "start": 0,
+            "sweep": 30.0,
+            "label": "30°",
+            "stroke": "muted"
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                121.6,
+                108.8
+              ],
+              [
+                161.4,
+                85.8
+              ],
+              [
+                178.4,
+                115.2
+              ],
+              [
+                138.6,
+                138.2
+              ]
+            ],
+            "fill": "muted"
+          },
+          {
+            "type": "force",
+            "from": [
+              140.2,
+              95
+            ],
+            "angle": 120,
+            "length": 60.9,
+            "label": "FN"
+          },
+          {
+            "type": "force",
+            "from": [
+              150,
+              129
+            ],
+            "angle": 270,
+            "length": 70,
+            "label": "Fg"
+          },
+          {
+            "type": "force",
+            "from": [
+              173,
+              98.7
+            ],
+            "angle": 30,
+            "length": 66.5,
+            "label": "FT"
+          },
+          {
+            "type": "force",
+            "from": [
+              127,
+              125.3
+            ],
+            "angle": 210,
+            "length": 21,
+            "label": "Ff"
+          }
+        ],
+        "alt": "FN points up and to the left, 60° above the horizontal; Fg points straight down; FT points up and to the right, 30° above the horizontal; Ff points down and to the left, 30° below the horizontal. These are the forces on a box, drawn as arrows from it. It rests on a slope that rises to the right at 30° to the horizontal. By arrow length, longest first: Fg; then FT; then FN; then Ff."
+      }
+    },
+    "answer_verification": "None of them: every arrow points the right way"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-medium-b0008",
@@ -326,38 +719,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "newtons_second_law",
-    "prompt": "An 11 kg block is pushed to the right with a force of 91 N while a friction force of 47 N acts to the left. What is its acceleration?",
+    "prompt": "A 5 kg block is pushed to the right with a force of 18 N while a friction force of 8 N acts to the left. What is its acceleration?",
     "choices": [
       {
         "id": "A",
-        "text": "12.5 m/s²",
-        "rationale": "The forces act in opposite directions."
+        "text": "4 m/s²",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "B",
-        "text": "44 m/s²",
-        "rationale": "That is the net force; divide by the mass."
+        "text": "5.2 m/s²",
+        "rationale": "The forces act in opposite directions."
       },
       {
         "id": "C",
-        "text": "4 m/s²",
+        "text": "2 m/s²",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "8 m/s²",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "10 m/s²",
+        "rationale": "That is the net force; divide by the mass."
       }
     ],
     "correct_choice": "C",
-    "explanation": "F_net = 91 − 47 = 44 N, so a = 44/11 = 4 m/s².",
+    "explanation": "F_net = 18 − 8 = 10 N, so a = 10/5 = 2 m/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
       "net_force",
       "family:fd_newton2"
     ],
-    "answer_verification": "val=4 m/s²"
+    "answer_verification": "val=2 m/s²"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-medium-b0009",
@@ -371,38 +764,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "newtons_second_law",
-    "prompt": "A 3 kg cart is pushed to the right with a force of 15 N while a friction force of 6 N acts to the left. What is its acceleration?",
+    "prompt": "A 10 kg box is pushed to the right with a force of 63 N while a friction force of 43 N acts to the left. What is its acceleration?",
     "choices": [
       {
         "id": "A",
-        "text": "7 m/s²",
-        "rationale": "The forces act in opposite directions."
+        "text": "2 m/s²",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "9 m/s²",
+        "text": "20 m/s²",
         "rationale": "That is the net force; divide by the mass."
       },
       {
         "id": "C",
-        "text": "3 m/s²",
-        "rationale": "Correct."
+        "text": "6.3 m/s²",
+        "rationale": "Subtract the friction force first."
       },
       {
         "id": "D",
-        "text": "5 m/s²",
-        "rationale": "Subtract the friction force first."
+        "text": "4 m/s²",
+        "rationale": "Recheck each factor in the calculation."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "F_net = 15 − 6 = 9 N, so a = 9/3 = 3 m/s².",
+    "correct_choice": "A",
+    "explanation": "F_net = 63 − 43 = 20 N, so a = 20/10 = 2 m/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
       "net_force",
       "family:fd_newton2"
     ],
-    "answer_verification": "val=3 m/s²"
+    "answer_verification": "val=2 m/s²"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-medium-b0010",
@@ -416,38 +809,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "newtons_second_law",
-    "prompt": "A 3 kg box is pushed to the right with a force of 13 N while a friction force of 7 N acts to the left. What is its acceleration?",
+    "prompt": "A 7 kg sled is pushed to the right with a force of 48 N while a friction force of 13 N acts to the left. What is its acceleration?",
     "choices": [
       {
         "id": "A",
-        "text": "6 m/s²",
-        "rationale": "That is the net force; divide by the mass."
+        "text": "5 m/s²",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "6.67 m/s²",
+        "text": "8.71 m/s²",
         "rationale": "The forces act in opposite directions."
       },
       {
         "id": "C",
-        "text": "4.33 m/s²",
-        "rationale": "Subtract the friction force first."
+        "text": "35 m/s²",
+        "rationale": "That is the net force; divide by the mass."
       },
       {
         "id": "D",
-        "text": "2 m/s²",
-        "rationale": "Correct."
+        "text": "6.86 m/s²",
+        "rationale": "Subtract the friction force first."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "F_net = 13 − 7 = 6 N, so a = 6/3 = 2 m/s².",
+    "correct_choice": "A",
+    "explanation": "F_net = 48 − 13 = 35 N, so a = 35/7 = 5 m/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
       "net_force",
       "family:fd_newton2"
     ],
-    "answer_verification": "val=2 m/s²"
+    "answer_verification": "val=5 m/s²"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-medium-b0011",
@@ -460,39 +853,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "newtons_second_law",
-    "prompt": "A 2 kg box is pushed to the right with a force of 14 N while a friction force of 10 N acts to the left. What is its acceleration?",
+    "subskill": "systems",
+    "prompt": "A 4 kg block and a 1 kg block are connected by a light string on a frictionless floor. A horizontal force of 15 N pulls the 4 kg block so that the string between them is taut. What is the tension in the string?",
     "choices": [
       {
         "id": "A",
-        "text": "7 m/s²",
-        "rationale": "Subtract the friction force first."
+        "text": "12 N",
+        "rationale": "The string pulls the trailing block, whose mass is the other one."
       },
       {
         "id": "B",
-        "text": "2 m/s²",
-        "rationale": "Correct."
+        "text": "6 N",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "C",
-        "text": "12 m/s²",
-        "rationale": "The forces act in opposite directions."
+        "text": "3 N",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4 m/s²",
-        "rationale": "That is the net force; divide by the mass."
+        "text": "15 N",
+        "rationale": "The string only has to accelerate the trailing block."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "F_net = 14 − 10 = 4 N, so a = 4/2 = 2 m/s².",
+    "correct_choice": "C",
+    "explanation": "The system accelerates at 15/5 = 3 m/s². The string alone accelerates the 1 kg block: T = (1)(3) = 3 N.",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
-      "net_force",
-      "family:fd_newton2"
+      "tension",
+      "family:fd_systems"
     ],
-    "answer_verification": "val=2 m/s²"
+    "answer_verification": "val=3 N"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-medium-b0012",
@@ -505,39 +898,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "newtons_second_law",
-    "prompt": "A 6 kg sled is pushed to the right with a force of 45 N while a friction force of 15 N acts to the left. What is its acceleration?",
+    "subskill": "systems",
+    "prompt": "A 3 kg block and a 1 kg block are connected by a light string on a frictionless floor. A horizontal force of 16 N pulls the 3 kg block so that the string between them is taut. What is the tension in the string?",
     "choices": [
       {
         "id": "A",
-        "text": "7.5 m/s²",
-        "rationale": "Subtract the friction force first."
+        "text": "4 N",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "30 m/s²",
-        "rationale": "That is the net force; divide by the mass."
+        "text": "16 N",
+        "rationale": "The string only has to accelerate the trailing block."
       },
       {
         "id": "C",
-        "text": "10 m/s²",
-        "rationale": "The forces act in opposite directions."
+        "text": "8 N",
+        "rationale": "The tension depends on the trailing block's mass."
       },
       {
         "id": "D",
-        "text": "5 m/s²",
-        "rationale": "Correct."
+        "text": "12 N",
+        "rationale": "The string pulls the trailing block, whose mass is the other one."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "F_net = 45 − 15 = 30 N, so a = 30/6 = 5 m/s².",
+    "correct_choice": "A",
+    "explanation": "The system accelerates at 16/4 = 4 m/s². The string alone accelerates the 1 kg block: T = (1)(4) = 4 N.",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
-      "net_force",
-      "family:fd_newton2"
+      "tension",
+      "family:fd_systems"
     ],
-    "answer_verification": "val=5 m/s²"
+    "answer_verification": "val=4 N"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-medium-b0013",
@@ -550,39 +943,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "newtons_second_law",
-    "prompt": "A 4 kg cart is pushed to the right with a force of 25 N while a friction force of 13 N acts to the left. What is its acceleration?",
+    "subskill": "systems",
+    "prompt": "A 6 kg block and a 3 kg block are connected by a light string on a frictionless floor. A horizontal force of 36 N pulls the 6 kg block so that the string between them is taut. What is the tension in the string?",
     "choices": [
       {
         "id": "A",
-        "text": "9.5 m/s²",
-        "rationale": "The forces act in opposite directions."
-      },
-      {
-        "id": "B",
-        "text": "3 m/s²",
+        "text": "12 N",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "24 N",
+        "rationale": "The string pulls the trailing block, whose mass is the other one."
+      },
+      {
         "id": "C",
-        "text": "6 m/s²",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "18 N",
+        "rationale": "The tension depends on the trailing block's mass."
       },
       {
         "id": "D",
-        "text": "12 m/s²",
-        "rationale": "That is the net force; divide by the mass."
+        "text": "36 N",
+        "rationale": "The string only has to accelerate the trailing block."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "F_net = 25 − 13 = 12 N, so a = 12/4 = 3 m/s².",
+    "correct_choice": "A",
+    "explanation": "The system accelerates at 36/9 = 4 m/s². The string alone accelerates the 3 kg block: T = (3)(4) = 12 N.",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
-      "net_force",
-      "family:fd_newton2"
+      "tension",
+      "family:fd_systems"
     ],
-    "answer_verification": "val=3 m/s²"
+    "answer_verification": "val=12 N"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-medium-b0014",
@@ -595,39 +988,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "newtons_second_law",
-    "prompt": "A 12 kg cart is pushed to the right with a force of 117 N while a friction force of 57 N acts to the left. What is its acceleration?",
+    "subskill": "systems",
+    "prompt": "A 3 kg block and a 1 kg block are connected by a light string on a frictionless floor. A horizontal force of 20 N pulls the 3 kg block so that the string between them is taut. What is the tension in the string?",
     "choices": [
       {
         "id": "A",
-        "text": "9.75 m/s²",
-        "rationale": "Subtract the friction force first."
+        "text": "15 N",
+        "rationale": "The string pulls the trailing block, whose mass is the other one."
       },
       {
         "id": "B",
-        "text": "14.5 m/s²",
-        "rationale": "The forces act in opposite directions."
+        "text": "5 N",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "60 m/s²",
-        "rationale": "That is the net force; divide by the mass."
+        "text": "10 N",
+        "rationale": "The tension depends on the trailing block's mass."
       },
       {
         "id": "D",
-        "text": "5 m/s²",
-        "rationale": "Correct."
+        "text": "20 N",
+        "rationale": "The string only has to accelerate the trailing block."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "F_net = 117 − 57 = 60 N, so a = 60/12 = 5 m/s².",
+    "correct_choice": "B",
+    "explanation": "The system accelerates at 20/4 = 5 m/s². The string alone accelerates the 1 kg block: T = (1)(5) = 5 N.",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
-      "net_force",
-      "family:fd_newton2"
+      "tension",
+      "family:fd_systems"
     ],
-    "answer_verification": "val=5 m/s²"
+    "answer_verification": "val=5 N"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-medium-b0015",
@@ -641,38 +1034,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "newtons_second_law",
-    "prompt": "A 3 kg cart is pushed to the right with a force of 25 N while a friction force of 7 N acts to the left. What is its acceleration?",
+    "prompt": "A 9 kg crate is pushed to the right with a force of 43 N while a friction force of 25 N acts to the left. What is its acceleration?",
     "choices": [
       {
         "id": "A",
-        "text": "6 m/s²",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "3 m/s²",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "C",
         "text": "18 m/s²",
         "rationale": "That is the net force; divide by the mass."
       },
       {
-        "id": "D",
-        "text": "10.7 m/s²",
+        "id": "B",
+        "text": "2 m/s²",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "7.56 m/s²",
         "rationale": "The forces act in opposite directions."
+      },
+      {
+        "id": "D",
+        "text": "4 m/s²",
+        "rationale": "Recheck each factor in the calculation."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "F_net = 25 − 7 = 18 N, so a = 18/3 = 6 m/s².",
+    "correct_choice": "B",
+    "explanation": "F_net = 43 − 25 = 18 N, so a = 18/9 = 2 m/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
       "net_force",
       "family:fd_newton2"
     ],
-    "answer_verification": "val=6 m/s²"
+    "answer_verification": "val=2 m/s²"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-medium-b0016",
@@ -686,37 +1079,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "newtons_second_law",
-    "prompt": "An 11 kg cart is pushed to the right with a force of 80 N while a friction force of 36 N acts to the left. What is its acceleration?",
+    "prompt": "An 11 kg sled is pushed to the right with a force of 36 N while a friction force of 14 N acts to the left. What is its acceleration?",
     "choices": [
       {
         "id": "A",
         "text": "4 m/s²",
-        "rationale": "Correct."
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "B",
-        "text": "7.27 m/s²",
-        "rationale": "Subtract the friction force first."
-      },
-      {
-        "id": "C",
-        "text": "44 m/s²",
+        "text": "22 m/s²",
         "rationale": "That is the net force; divide by the mass."
       },
       {
-        "id": "D",
-        "text": "10.5 m/s²",
+        "id": "C",
+        "text": "4.55 m/s²",
         "rationale": "The forces act in opposite directions."
+      },
+      {
+        "id": "D",
+        "text": "2 m/s²",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "F_net = 80 − 36 = 44 N, so a = 44/11 = 4 m/s².",
+    "correct_choice": "D",
+    "explanation": "F_net = 36 − 14 = 22 N, so a = 22/11 = 2 m/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
       "net_force",
       "family:fd_newton2"
     ],
-    "answer_verification": "val=4 m/s²"
+    "answer_verification": "val=2 m/s²"
   }
 ]

@@ -10,38 +10,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "period_frequency",
-    "prompt": "A buoy bobbing on a lake completes one full oscillation every 2.5 s. What is the frequency of the oscillation?",
+    "subskill": "shm_equation",
+    "prompt": "The position of an oscillating block is x(t) = 0.3 cos(4πt), with x in meters and t in seconds. What is the amplitude of the motion?",
     "choices": [
       {
         "id": "A",
-        "text": "5 Hz",
-        "rationale": "f = 1/T."
+        "text": "0.15 m",
+        "rationale": "The amplitude is the coefficient of the cosine."
       },
       {
         "id": "B",
-        "text": "0.4 Hz",
+        "text": "0.3 m",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "2.51 Hz",
-        "rationale": "That is the angular frequency, in rad/s."
+        "text": "4 m",
+        "rationale": "That is the number multiplying π in the angular frequency."
       },
       {
         "id": "D",
-        "text": "2.5 Hz",
-        "rationale": "Frequency is the reciprocal of the period."
+        "text": "0.6 m",
+        "rationale": "That is the full distance between the two extremes."
       }
     ],
     "correct_choice": "B",
-    "explanation": "f = 1/T = 1/2.5 = 0.4 Hz.",
+    "explanation": "In x = A cos(ωt), the amplitude A is the coefficient: 0.3 m.",
     "estimated_time_seconds": 80,
     "tags": [
       "oscillations",
-      "family:os_spring"
+      "equation",
+      "family:os_equation"
     ],
-    "answer_verification": "val=0.4 Hz"
+    "answer_verification": "val=0.3 m"
   },
   {
     "question_id": "apphysics1-phys-shm-period-easy-b0002",
@@ -54,39 +55,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.5 cos(8πt), with x in meters and t in seconds. What is the amplitude of the motion?",
+    "subskill": "pendulum",
+    "prompt": "A simple pendulum is released from a slightly larger (but still small) angle. What happens to its period?",
     "choices": [
       {
         "id": "A",
-        "text": "1 m",
-        "rationale": "That is the full distance between the two extremes."
+        "text": "It increases noticeably",
+        "rationale": "For small angles the period is independent of amplitude."
       },
       {
         "id": "B",
-        "text": "8 m",
-        "rationale": "That is the number multiplying π in the angular frequency."
+        "text": "It stays the same",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.25 m",
-        "rationale": "The amplitude is the coefficient of the cosine."
+        "text": "It decreases noticeably",
+        "rationale": "For small angles the period is independent of amplitude."
       },
       {
         "id": "D",
-        "text": "0.5 m",
-        "rationale": "Correct."
+        "text": "It doubles",
+        "rationale": "For small angles the period is independent of amplitude."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "In x = A cos(ωt), the amplitude A is the coefficient: 0.5 m.",
+    "correct_choice": "B",
+    "explanation": "T = 2π√(L/g): the period depends only on the length and on g.",
     "estimated_time_seconds": 80,
     "tags": [
       "oscillations",
-      "equation",
-      "family:os_equation"
+      "pendulum",
+      "family:os_pendulum"
     ],
-    "answer_verification": "val=0.5 m"
+    "answer_verification": "It stays the same"
   },
   {
     "question_id": "apphysics1-phys-shm-period-easy-b0003",
@@ -99,39 +100,119 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.2 cos(πt), with x in meters and t in seconds. What is the amplitude of the motion?",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
     "choices": [
       {
         "id": "A",
-        "text": "0.4 m",
-        "rationale": "That is the full distance between the two extremes."
+        "text": "0.25 s²/m",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "B",
-        "text": "0.2 m",
+        "text": "1 s²/m",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "1 m",
-        "rationale": "That is the number multiplying π in the angular frequency."
+        "text": "0.5 s²/m",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
       },
       {
         "id": "D",
-        "text": "0.1 m",
-        "rationale": "The amplitude is the coefficient of the cosine."
+        "text": "0.1 s²/m",
+        "rationale": "Recheck each factor in the calculation."
       }
     ],
     "correct_choice": "B",
-    "explanation": "In x = A cos(ωt), the amplitude A is the coefficient: 0.2 m.",
-    "estimated_time_seconds": 80,
+    "explanation": "The line passes through (0, 0) and (1.2, 1.2), so its slope is 1.2 s² ÷ 1.2 m = 1 s²/m.",
+    "estimated_time_seconds": 90,
     "tags": [
       "oscillations",
-      "equation",
-      "family:os_equation"
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
     ],
-    "answer_verification": "val=0.2 m"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 1.2,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          0.4,
+          0.8,
+          1.2
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                1.2
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 0.2,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 0.4,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 0.68,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 0.64,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 1.08,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 1.2,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 0.2), (0.4, 0.4), (0.6, 0.68), (0.8, 0.64), (1, 1.08), (1.2, 1.2). The line runs from (0, 0) to (1.2, 1.2). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 1.2."
+      }
+    },
+    "answer_verification": "1 s²/m"
   },
   {
     "question_id": "apphysics1-phys-shm-period-easy-b0004",
@@ -144,39 +225,119 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.1 cos(8πt), with x in meters and t in seconds. What is the amplitude of the motion?",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
     "choices": [
       {
         "id": "A",
-        "text": "8 m",
-        "rationale": "That is the number multiplying π in the angular frequency."
+        "text": "2.5 s²/m",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "B",
-        "text": "0.1 m",
+        "text": "10 s²/m",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.05 m",
-        "rationale": "The amplitude is the coefficient of the cosine."
+        "text": "0.1 s²/m",
+        "rationale": "Slope is rise over run: the change in the vertical quantity divided by the change in the horizontal one."
       },
       {
         "id": "D",
-        "text": "0.2 m",
-        "rationale": "That is the full distance between the two extremes."
+        "text": "5 s²/m",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
       }
     ],
     "correct_choice": "B",
-    "explanation": "In x = A cos(ωt), the amplitude A is the coefficient: 0.1 m.",
-    "estimated_time_seconds": 80,
+    "explanation": "The line passes through (0, 0) and (1.2, 12), so its slope is 12 s² ÷ 1.2 m = 10 s²/m.",
+    "estimated_time_seconds": 90,
     "tags": [
       "oscillations",
-      "equation",
-      "family:os_equation"
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
     ],
-    "answer_verification": "val=0.1 m"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 12.0,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          4,
+          8,
+          12
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                12.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 2.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 4.8,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 5.2,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 7.2,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 10.8,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 12.0,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 2), (0.4, 4.8), (0.6, 5.2), (0.8, 7.2), (1, 10.8), (1.2, 12). The line runs from (0, 0) to (1.2, 12). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 12."
+      }
+    },
+    "answer_verification": "10 s²/m"
   },
   {
     "question_id": "apphysics1-phys-shm-period-easy-b0005",
@@ -189,39 +350,122 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.05 cos(πt), with x in meters and t in seconds. What is the amplitude of the motion?",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
     "choices": [
       {
         "id": "A",
-        "text": "0.025 m",
-        "rationale": "The amplitude is the coefficient of the cosine."
-      },
-      {
-        "id": "B",
-        "text": "1 m",
-        "rationale": "That is the number multiplying π in the angular frequency."
-      },
-      {
-        "id": "C",
-        "text": "0.05 m",
+        "text": "2 s²/m",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "1 s²/m",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
+      },
+      {
+        "id": "C",
+        "text": "0.5 s²/m",
+        "rationale": "Slope is rise over run: the change in the vertical quantity divided by the change in the horizontal one."
+      },
+      {
         "id": "D",
-        "text": "0.1 m",
-        "rationale": "That is the full distance between the two extremes."
+        "text": "0.2 s²/m",
+        "rationale": "Recheck each factor in the calculation."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "In x = A cos(ωt), the amplitude A is the coefficient: 0.05 m.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The line passes through (0, 0) and (1.2, 2.4), so its slope is 2.4 s² ÷ 1.2 m = 2 s²/m.",
+    "estimated_time_seconds": 90,
     "tags": [
       "oscillations",
-      "equation",
-      "family:os_equation"
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
     ],
-    "answer_verification": "val=0.05 m"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 2.4,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          0.4,
+          0.8,
+          1.2,
+          1.6,
+          2,
+          2.4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                2.4
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 0.4,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 0.72,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 1.36,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 1.52,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 2.0,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 2.4,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 0.4), (0.4, 0.72), (0.6, 1.36), (0.8, 1.52), (1, 2), (1.2, 2.4). The line runs from (0, 0) to (1.2, 2.4). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 2.4."
+      }
+    },
+    "answer_verification": "2 s²/m"
   },
   {
     "question_id": "apphysics1-phys-shm-period-easy-b0006",
@@ -234,39 +478,122 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.1 cos(4πt), with x in meters and t in seconds. What is the amplitude of the motion?",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
     "choices": [
       {
         "id": "A",
-        "text": "0.2 m",
-        "rationale": "That is the full distance between the two extremes."
+        "text": "0.2 s²/m",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "B",
-        "text": "0.05 m",
-        "rationale": "The amplitude is the coefficient of the cosine."
+        "text": "0.5 s²/m",
+        "rationale": "Slope is rise over run: the change in the vertical quantity divided by the change in the horizontal one."
       },
       {
         "id": "C",
-        "text": "4 m",
-        "rationale": "That is the number multiplying π in the angular frequency."
+        "text": "2 s²/m",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.1 m",
-        "rationale": "Correct."
+        "text": "1 s²/m",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "In x = A cos(ωt), the amplitude A is the coefficient: 0.1 m.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "The line passes through (0, 0) and (1.2, 2.4), so its slope is 2.4 s² ÷ 1.2 m = 2 s²/m.",
+    "estimated_time_seconds": 90,
     "tags": [
       "oscillations",
-      "equation",
-      "family:os_equation"
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
     ],
-    "answer_verification": "val=0.1 m"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 2.4,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          0.4,
+          0.8,
+          1.2,
+          1.6,
+          2,
+          2.4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                2.4
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 0.32,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 0.96,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 1.12,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 1.6,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 2.0,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 2.4,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 0.32), (0.4, 0.96), (0.6, 1.12), (0.8, 1.6), (1, 2), (1.2, 2.4). The line runs from (0, 0) to (1.2, 2.4). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 2.4."
+      }
+    },
+    "answer_verification": "2 s²/m"
   },
   {
     "question_id": "apphysics1-phys-shm-period-easy-b0007",
@@ -279,38 +606,119 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "period_frequency",
-    "prompt": "A mass on a spring completes one full oscillation every 10 s. What is the frequency of the oscillation?",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
     "choices": [
       {
         "id": "A",
-        "text": "10 Hz",
-        "rationale": "Frequency is the reciprocal of the period."
+        "text": "0.25 s²/m",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "B",
-        "text": "0.63 Hz",
-        "rationale": "That is the angular frequency, in rad/s."
+        "text": "1.2 s²/m",
+        "rationale": "That is the rise of the line across the whole graph. Divide it by the run."
       },
       {
         "id": "C",
-        "text": "20 Hz",
-        "rationale": "f = 1/T."
+        "text": "1 s²/m",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.1 Hz",
-        "rationale": "Correct."
+        "text": "0.5 s²/m",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "f = 1/T = 1/10 = 0.1 Hz.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "The line passes through (0, 0) and (1.2, 1.2), so its slope is 1.2 s² ÷ 1.2 m = 1 s²/m.",
+    "estimated_time_seconds": 90,
     "tags": [
       "oscillations",
-      "family:os_spring"
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
     ],
-    "answer_verification": "val=0.1 Hz"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 1.2,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          0.4,
+          0.8,
+          1.2
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                1.2
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 0.2,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 0.48,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 0.44,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 0.8,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 1.16,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 1.12,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 0.2), (0.4, 0.48), (0.6, 0.44), (0.8, 0.8), (1, 1.16), (1.2, 1.12). The line runs from (0, 0) to (1.2, 1.2). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 1.2."
+      }
+    },
+    "answer_verification": "1 s²/m"
   },
   {
     "question_id": "apphysics1-phys-shm-period-easy-b0008",
@@ -323,38 +731,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "period_frequency",
-    "prompt": "A vibrating reed completes one full oscillation every 2 s. What is the frequency of the oscillation?",
+    "subskill": "shm_equation",
+    "prompt": "The position of an oscillating block is x(t) = 0.5 cos(4πt), with x in meters and t in seconds. What is the amplitude of the motion?",
     "choices": [
       {
         "id": "A",
-        "text": "3.14 Hz",
-        "rationale": "That is the angular frequency, in rad/s."
+        "text": "1 m",
+        "rationale": "That is the full distance between the two extremes."
       },
       {
         "id": "B",
-        "text": "2 Hz",
-        "rationale": "Frequency is the reciprocal of the period."
+        "text": "0.25 m",
+        "rationale": "The amplitude is the coefficient of the cosine."
       },
       {
         "id": "C",
-        "text": "0.5 Hz",
+        "text": "0.5 m",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4 Hz",
-        "rationale": "f = 1/T."
+        "text": "4 m",
+        "rationale": "That is the number multiplying π in the angular frequency."
       }
     ],
     "correct_choice": "C",
-    "explanation": "f = 1/T = 1/2 = 0.5 Hz.",
+    "explanation": "In x = A cos(ωt), the amplitude A is the coefficient: 0.5 m.",
     "estimated_time_seconds": 80,
     "tags": [
       "oscillations",
-      "family:os_spring"
+      "equation",
+      "family:os_equation"
     ],
-    "answer_verification": "val=0.5 Hz"
+    "answer_verification": "val=0.5 m"
   },
   {
     "question_id": "apphysics1-phys-shm-period-easy-b0009",
@@ -367,220 +776,122 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "period_frequency",
-    "prompt": "A vibrating reed completes one full oscillation every 0.5 s. What is the frequency of the oscillation?",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
     "choices": [
       {
         "id": "A",
-        "text": "12.56 Hz",
-        "rationale": "That is the angular frequency, in rad/s."
+        "text": "0.1 s²/m",
+        "rationale": "Slope is rise over run: the change in the vertical quantity divided by the change in the horizontal one."
       },
       {
         "id": "B",
-        "text": "0.5 Hz",
-        "rationale": "Frequency is the reciprocal of the period."
-      },
-      {
-        "id": "C",
-        "text": "1 Hz",
-        "rationale": "f = 1/T."
-      },
-      {
-        "id": "D",
-        "text": "2 Hz",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "f = 1/T = 1/0.5 = 2 Hz.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "oscillations",
-      "family:os_spring"
-    ],
-    "answer_verification": "val=2 Hz"
-  },
-  {
-    "question_id": "apphysics1-phys-shm-period-easy-b0010",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "oscillations",
-    "skill": "shm_period",
-    "lesson_id": "apphysics1-phys-shm-period-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "period_frequency",
-    "prompt": "A vibrating reed completes one full oscillation every 5 s. What is the frequency of the oscillation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1.26 Hz",
-        "rationale": "That is the angular frequency, in rad/s."
-      },
-      {
-        "id": "B",
-        "text": "10 Hz",
-        "rationale": "f = 1/T."
-      },
-      {
-        "id": "C",
-        "text": "0.2 Hz",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "5 Hz",
-        "rationale": "Frequency is the reciprocal of the period."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "f = 1/T = 1/5 = 0.2 Hz.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "oscillations",
-      "family:os_spring"
-    ],
-    "answer_verification": "val=0.2 Hz"
-  },
-  {
-    "question_id": "apphysics1-phys-shm-period-easy-b0011",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "oscillations",
-    "skill": "shm_period",
-    "lesson_id": "apphysics1-phys-shm-period-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.3 cos(8πt), with x in meters and t in seconds. What is the amplitude of the motion?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.3 m",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "8 m",
-        "rationale": "That is the number multiplying π in the angular frequency."
-      },
-      {
-        "id": "C",
-        "text": "0.15 m",
-        "rationale": "The amplitude is the coefficient of the cosine."
-      },
-      {
-        "id": "D",
-        "text": "0.6 m",
-        "rationale": "That is the full distance between the two extremes."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "In x = A cos(ωt), the amplitude A is the coefficient: 0.3 m.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "oscillations",
-      "equation",
-      "family:os_equation"
-    ],
-    "answer_verification": "val=0.3 m"
-  },
-  {
-    "question_id": "apphysics1-phys-shm-period-easy-b0012",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "oscillations",
-    "skill": "shm_period",
-    "lesson_id": "apphysics1-phys-shm-period-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.2 cos(10πt), with x in meters and t in seconds. What is the amplitude of the motion?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.1 m",
-        "rationale": "The amplitude is the coefficient of the cosine."
-      },
-      {
-        "id": "B",
-        "text": "10 m",
-        "rationale": "That is the number multiplying π in the angular frequency."
-      },
-      {
-        "id": "C",
-        "text": "0.2 m",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.4 m",
-        "rationale": "That is the full distance between the two extremes."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "In x = A cos(ωt), the amplitude A is the coefficient: 0.2 m.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "oscillations",
-      "equation",
-      "family:os_equation"
-    ],
-    "answer_verification": "val=0.2 m"
-  },
-  {
-    "question_id": "apphysics1-phys-shm-period-easy-b0013",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "oscillations",
-    "skill": "shm_period",
-    "lesson_id": "apphysics1-phys-shm-period-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.05 cos(2πt), with x in meters and t in seconds. What is the amplitude of the motion?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.025 m",
-        "rationale": "The amplitude is the coefficient of the cosine."
-      },
-      {
-        "id": "B",
-        "text": "0.05 m",
+        "text": "10 s²/m",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.1 m",
-        "rationale": "That is the full distance between the two extremes."
+        "text": "20 s²/m",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
       },
       {
         "id": "D",
-        "text": "2 m",
-        "rationale": "That is the number multiplying π in the angular frequency."
+        "text": "12 s²/m",
+        "rationale": "That is the rise of the line across the whole graph. Divide it by the run."
       }
     ],
     "correct_choice": "B",
-    "explanation": "In x = A cos(ωt), the amplitude A is the coefficient: 0.05 m.",
-    "estimated_time_seconds": 80,
+    "explanation": "The line passes through (0, 0) and (1.2, 12), so its slope is 12 s² ÷ 1.2 m = 10 s²/m.",
+    "estimated_time_seconds": 90,
     "tags": [
       "oscillations",
-      "equation",
-      "family:os_equation"
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
     ],
-    "answer_verification": "val=0.05 m"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 12.0,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          4,
+          8,
+          12
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                12.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 2.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 4.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 6.8,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 6.4,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 10.8,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 12.0,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 2), (0.4, 4), (0.6, 6.8), (0.8, 6.4), (1, 10.8), (1.2, 12). The line runs from (0, 0) to (1.2, 12). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 12."
+      }
+    },
+    "answer_verification": "10 s²/m"
   },
   {
-    "question_id": "apphysics1-phys-shm-period-easy-b0014",
+    "question_id": "apphysics1-phys-shm-period-easy-b0010",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -595,18 +906,18 @@
     "choices": [
       {
         "id": "A",
-        "text": "0.6 m",
-        "rationale": "That is the full distance between the two extremes."
-      },
-      {
-        "id": "B",
         "text": "2 m",
         "rationale": "That is the number multiplying π in the angular frequency."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "0.15 m",
         "rationale": "The amplitude is the coefficient of the cosine."
+      },
+      {
+        "id": "C",
+        "text": "0.6 m",
+        "rationale": "That is the full distance between the two extremes."
       },
       {
         "id": "D",
@@ -625,7 +936,132 @@
     "answer_verification": "val=0.3 m"
   },
   {
-    "question_id": "apphysics1-phys-shm-period-easy-b0015",
+    "question_id": "apphysics1-phys-shm-period-easy-b0011",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "oscillations",
+    "skill": "shm_period",
+    "lesson_id": "apphysics1-phys-shm-period-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10 s²/m",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "5 s²/m",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
+      },
+      {
+        "id": "C",
+        "text": "2.5 s²/m",
+        "rationale": "Recheck each factor in the calculation."
+      },
+      {
+        "id": "D",
+        "text": "0.1 s²/m",
+        "rationale": "Slope is rise over run: the change in the vertical quantity divided by the change in the horizontal one."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The line passes through (0, 0) and (1.2, 12), so its slope is 12 s² ÷ 1.2 m = 10 s²/m.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "oscillations",
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 12.0,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          4,
+          8,
+          12
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                12.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 1.2,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 5.6,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 4.4,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 9.6,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 9.2,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 12.0,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 1.2), (0.4, 5.6), (0.6, 4.4), (0.8, 9.6), (1, 9.2), (1.2, 12). The line runs from (0, 0) to (1.2, 12). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 12."
+      }
+    },
+    "answer_verification": "10 s²/m"
+  },
+  {
+    "question_id": "apphysics1-phys-shm-period-easy-b0012",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -636,37 +1072,335 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "period_frequency",
-    "prompt": "A mass on a spring completes one full oscillation every 0.8 s. What is the frequency of the oscillation?",
+    "prompt": "A vibrating reed completes one full oscillation every 0.4 s. What is the frequency of the oscillation?",
     "choices": [
       {
         "id": "A",
-        "text": "1.25 Hz",
-        "rationale": "Correct."
+        "text": "15.7 Hz",
+        "rationale": "That is the angular frequency, in rad/s."
       },
       {
         "id": "B",
-        "text": "1.6 Hz",
+        "text": "0.8 Hz",
         "rationale": "f = 1/T."
       },
       {
         "id": "C",
-        "text": "0.8 Hz",
-        "rationale": "Frequency is the reciprocal of the period."
+        "text": "2.5 Hz",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "7.85 Hz",
-        "rationale": "That is the angular frequency, in rad/s."
+        "text": "0.4 Hz",
+        "rationale": "Frequency is the reciprocal of the period."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f = 1/T = 1/0.8 = 1.25 Hz.",
+    "correct_choice": "C",
+    "explanation": "f = 1/T = 1/0.4 = 2.5 Hz.",
     "estimated_time_seconds": 80,
     "tags": [
       "oscillations",
       "family:os_spring"
     ],
-    "answer_verification": "val=1.25 Hz"
+    "answer_verification": "val=2.5 Hz"
+  },
+  {
+    "question_id": "apphysics1-phys-shm-period-easy-b0013",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "oscillations",
+    "skill": "shm_period",
+    "lesson_id": "apphysics1-phys-shm-period-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "shm_equation",
+    "prompt": "The position of an oscillating block is x(t) = 0.2 cos(8πt), with x in meters and t in seconds. What is the amplitude of the motion?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.2 m",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0.4 m",
+        "rationale": "That is the full distance between the two extremes."
+      },
+      {
+        "id": "C",
+        "text": "8 m",
+        "rationale": "That is the number multiplying π in the angular frequency."
+      },
+      {
+        "id": "D",
+        "text": "0.1 m",
+        "rationale": "The amplitude is the coefficient of the cosine."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "In x = A cos(ωt), the amplitude A is the coefficient: 0.2 m.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "oscillations",
+      "equation",
+      "family:os_equation"
+    ],
+    "answer_verification": "val=0.2 m"
+  },
+  {
+    "question_id": "apphysics1-phys-shm-period-easy-b0014",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "oscillations",
+    "skill": "shm_period",
+    "lesson_id": "apphysics1-phys-shm-period-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2.5 s²/m",
+        "rationale": "Recheck each factor in the calculation."
+      },
+      {
+        "id": "B",
+        "text": "5 s²/m",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
+      },
+      {
+        "id": "C",
+        "text": "0.1 s²/m",
+        "rationale": "Slope is rise over run: the change in the vertical quantity divided by the change in the horizontal one."
+      },
+      {
+        "id": "D",
+        "text": "10 s²/m",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The line passes through (0, 0) and (1.2, 12), so its slope is 12 s² ÷ 1.2 m = 10 s²/m.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "oscillations",
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 12.0,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          4,
+          8,
+          12
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                12.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 2.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 4.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 6.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 7.2,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 11.6,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 11.2,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 2), (0.4, 4), (0.6, 6), (0.8, 7.2), (1, 11.6), (1.2, 11.2). The line runs from (0, 0) to (1.2, 12). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 12."
+      }
+    },
+    "answer_verification": "10 s²/m"
+  },
+  {
+    "question_id": "apphysics1-phys-shm-period-easy-b0015",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "oscillations",
+    "skill": "shm_period",
+    "lesson_id": "apphysics1-phys-shm-period-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.5 s²/m",
+        "rationale": "Slope is rise over run: the change in the vertical quantity divided by the change in the horizontal one."
+      },
+      {
+        "id": "B",
+        "text": "2.4 s²/m",
+        "rationale": "That is the rise of the line across the whole graph. Divide it by the run."
+      },
+      {
+        "id": "C",
+        "text": "2 s²/m",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4 s²/m",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The line passes through (0, 0) and (1.2, 2.4), so its slope is 2.4 s² ÷ 1.2 m = 2 s²/m.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "oscillations",
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 2.4,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          0.4,
+          0.8,
+          1.2,
+          1.6,
+          2,
+          2.4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                2.4
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 0.48,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 0.64,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 1.36,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 1.44,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 2.08,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 2.4,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 0.48), (0.4, 0.64), (0.6, 1.36), (0.8, 1.44), (1, 2.08), (1.2, 2.4). The line runs from (0, 0) to (1.2, 2.4). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 2.4."
+      }
+    },
+    "answer_verification": "2 s²/m"
   },
   {
     "question_id": "apphysics1-phys-shm-period-easy-b0016",
@@ -680,37 +1414,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.1 cos(10πt), with x in meters and t in seconds. What is the amplitude of the motion?",
+    "prompt": "The position of an oscillating block is x(t) = 0.3 cos(πt), with x in meters and t in seconds. What is the amplitude of the motion?",
     "choices": [
       {
         "id": "A",
-        "text": "0.05 m",
+        "text": "0.15 m",
         "rationale": "The amplitude is the coefficient of the cosine."
       },
       {
         "id": "B",
-        "text": "0.1 m",
+        "text": "0.3 m",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.2 m",
-        "rationale": "That is the full distance between the two extremes."
+        "text": "1 m",
+        "rationale": "That is the number multiplying π in the angular frequency."
       },
       {
         "id": "D",
-        "text": "10 m",
-        "rationale": "That is the number multiplying π in the angular frequency."
+        "text": "0.6 m",
+        "rationale": "That is the full distance between the two extremes."
       }
     ],
     "correct_choice": "B",
-    "explanation": "In x = A cos(ωt), the amplitude A is the coefficient: 0.1 m.",
+    "explanation": "In x = A cos(ωt), the amplitude A is the coefficient: 0.3 m.",
     "estimated_time_seconds": 80,
     "tags": [
       "oscillations",
       "equation",
       "family:os_equation"
     ],
-    "answer_verification": "val=0.1 m"
+    "answer_verification": "val=0.3 m"
   }
 ]

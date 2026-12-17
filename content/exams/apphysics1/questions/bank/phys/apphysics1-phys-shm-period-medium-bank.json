@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.5 cos(10πt), with x in meters and t in seconds. What is the frequency of the motion?",
+    "prompt": "The position of an oscillating block is x(t) = 0.05 cos(8πt), with x in meters and t in seconds. What is the period of the motion?",
     "choices": [
       {
         "id": "A",
-        "text": "10 Hz",
-        "rationale": "ω = 2πf, so f = ω/(2π)."
+        "text": "8 s",
+        "rationale": "ω = 2π/T, so T = 2π/ω."
       },
       {
         "id": "B",
-        "text": "2.5 Hz",
-        "rationale": "f = ω/(2π)."
+        "text": "4 s",
+        "rationale": "That is the frequency."
       },
       {
         "id": "C",
-        "text": "0.2 Hz",
-        "rationale": "That is the period."
+        "text": "0.25 s",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "5 Hz",
-        "rationale": "Correct."
+        "text": "0.125 s",
+        "rationale": "T = 2π/ω."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "ω = 10π rad/s and f = ω/(2π) = 5 Hz.",
+    "correct_choice": "C",
+    "explanation": "ω = 8π rad/s and T = 2π/ω = 0.25 s.",
     "estimated_time_seconds": 80,
     "tags": [
       "oscillations",
       "equation",
       "family:os_equation"
     ],
-    "answer_verification": "val=5 Hz"
+    "answer_verification": "val=0.25 s"
   },
   {
     "question_id": "apphysics1-phys-shm-period-medium-b0002",
@@ -55,39 +55,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.2 cos(2πt), with x in meters and t in seconds. What is the period of the motion?",
+    "subskill": "pendulum",
+    "prompt": "What is the period of a simple pendulum of length 0.9 m? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "2 s",
-        "rationale": "ω = 2π/T, so T = 2π/ω."
+        "text": "1.2π s",
+        "rationale": "Use T = 2π√(L/g)."
       },
       {
         "id": "B",
-        "text": "1 s",
-        "rationale": "Correct."
+        "text": "0.36π s",
+        "rationale": "Use T = 2π√(L/g)."
       },
       {
         "id": "C",
-        "text": "4 s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "0.3π s",
+        "rationale": "Use T = 2π√(L/g)."
       },
       {
         "id": "D",
-        "text": "0.5 s",
-        "rationale": "T = 2π/ω."
+        "text": "0.6π s",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "ω = 2π rad/s and T = 2π/ω = 1 s.",
+    "correct_choice": "D",
+    "explanation": "T = 2π√(L/g) = 2π√(0.9/10) = 0.6π s.",
     "estimated_time_seconds": 80,
     "tags": [
       "oscillations",
-      "equation",
-      "family:os_equation"
+      "pendulum",
+      "family:os_pendulum"
     ],
-    "answer_verification": "val=1 s"
+    "answer_verification": "0.6π s"
   },
   {
     "question_id": "apphysics1-phys-shm-period-medium-b0003",
@@ -100,39 +100,120 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "spring_period",
-    "prompt": "A mass on a spring oscillates with a period of 2 s. The spring is replaced by one with four times the spring constant. What is the new period?",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What does the slope of the best-fit line equal, and what is the acceleration due to gravity g on this planet?",
     "choices": [
       {
         "id": "A",
-        "text": "0.5 s",
-        "rationale": "Check whether the change slows or speeds the oscillation."
+        "text": "It equals 4π²/g, so g = 1.6π² m/s²",
+        "rationale": "If the slope is 4π²/g, then g = 4π² ÷ slope."
       },
       {
         "id": "B",
-        "text": "1 s",
-        "rationale": "Correct."
+        "text": "It equals g/4π², so g = 20π² m/s²",
+        "rationale": "T = 2π√(L/g) gives T² = (4π²/g)L, so the slope is 4π²/g."
       },
       {
         "id": "C",
-        "text": "8 s",
-        "rationale": "The period depends on the square root, not directly."
+        "text": "It equals 4π²/g, so g = 0.8π² m/s²",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "2 s",
-        "rationale": "This change does affect the period."
+        "text": "It equals 2π/g, so g = 0.4π m/s²",
+        "rationale": "Squaring T = 2π√(L/g) gives 4π²/g, not 2π/g."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "T = 2π√(m/k). Quadrupling k halves the period, since T is proportional to 1/√k.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "T = 2π√(L/g), so T² = (4π²/g)L: a graph of T² against L has slope 4π²/g. The slope is 6 s² ÷ 1.2 m = 5 s²/m, so g = 4π²/5 = 0.8π² m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "oscillations",
-      "spring",
-      "family:os_spring"
+      "experiment",
+      "best_fit",
+      "slope",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
     ],
-    "answer_verification": "val=1 s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 6.0,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                6.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 0.6,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 2.8,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 2.2,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 4.8,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 4.6,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 6.0,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 0.6), (0.4, 2.8), (0.6, 2.2), (0.8, 4.8), (1, 4.6), (1.2, 6). The line runs from (0, 0) to (1.2, 6). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 6."
+      }
+    },
+    "answer_verification": "It equals 4π²/g, so g = 0.8π² m/s²"
   },
   {
     "question_id": "apphysics1-phys-shm-period-medium-b0004",
@@ -145,39 +226,120 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.5 cos(10πt), with x in meters and t in seconds. What is the period of the motion?",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What does the slope of the best-fit line equal, and what is the acceleration due to gravity g on this planet?",
     "choices": [
       {
         "id": "A",
-        "text": "0.2 s",
-        "rationale": "Correct."
+        "text": "It equals 4π²/g, so g = 2π² m/s²",
+        "rationale": "If the slope is 4π²/g, then g = 4π² ÷ slope."
       },
       {
         "id": "B",
-        "text": "5 s",
-        "rationale": "That is the frequency."
+        "text": "It equals g/4π², so g = 4π² m/s²",
+        "rationale": "T = 2π√(L/g) gives T² = (4π²/g)L, so the slope is 4π²/g."
       },
       {
         "id": "C",
-        "text": "10 s",
-        "rationale": "ω = 2π/T, so T = 2π/ω."
+        "text": "It equals 4π²/g, so g = 8π² m/s²",
+        "rationale": "If the slope is 4π²/g, then g = 4π² ÷ slope."
       },
       {
         "id": "D",
-        "text": "0.1 s",
-        "rationale": "T = 2π/ω."
+        "text": "It equals 4π²/g, so g = 4π² m/s²",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "ω = 10π rad/s and T = 2π/ω = 0.2 s.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "T = 2π√(L/g), so T² = (4π²/g)L: a graph of T² against L has slope 4π²/g. The slope is 1.2 s² ÷ 1.2 m = 1 s²/m, so g = 4π²/1 = 4π² m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "oscillations",
-      "equation",
-      "family:os_equation"
+      "experiment",
+      "best_fit",
+      "slope",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
     ],
-    "answer_verification": "val=0.2 s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 1.2,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          0.4,
+          0.8,
+          1.2
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                1.2
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 0.2,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 0.32,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 0.68,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 0.8,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 1.08,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 1.12,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 0.2), (0.4, 0.32), (0.6, 0.68), (0.8, 0.8), (1, 1.08), (1.2, 1.12). The line runs from (0, 0) to (1.2, 1.2). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 1.2."
+      }
+    },
+    "answer_verification": "It equals 4π²/g, so g = 4π² m/s²"
   },
   {
     "question_id": "apphysics1-phys-shm-period-medium-b0005",
@@ -191,38 +353,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.05 cos(2πt), with x in meters and t in seconds. What is the period of the motion?",
+    "prompt": "The position of an oscillating block is x(t) = 0.2 cos(10πt), with x in meters and t in seconds. What is the period of the motion?",
     "choices": [
       {
         "id": "A",
-        "text": "1 s",
-        "rationale": "Correct."
+        "text": "5 s",
+        "rationale": "That is the frequency."
       },
       {
         "id": "B",
-        "text": "4 s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "0.1 s",
+        "rationale": "T = 2π/ω."
       },
       {
         "id": "C",
-        "text": "2 s",
+        "text": "10 s",
         "rationale": "ω = 2π/T, so T = 2π/ω."
       },
       {
         "id": "D",
-        "text": "0.5 s",
-        "rationale": "T = 2π/ω."
+        "text": "0.2 s",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "ω = 2π rad/s and T = 2π/ω = 1 s.",
+    "correct_choice": "D",
+    "explanation": "ω = 10π rad/s and T = 2π/ω = 0.2 s.",
     "estimated_time_seconds": 80,
     "tags": [
       "oscillations",
       "equation",
       "family:os_equation"
     ],
-    "answer_verification": "val=1 s"
+    "answer_verification": "val=0.2 s"
   },
   {
     "question_id": "apphysics1-phys-shm-period-medium-b0006",
@@ -235,39 +397,120 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.3 cos(πt), with x in meters and t in seconds. What is the period of the motion?",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What does the slope of the best-fit line equal, and what is the acceleration due to gravity g on this planet?",
     "choices": [
       {
         "id": "A",
-        "text": "4 s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "It equals 4π²/g, so g = 8π² m/s²",
+        "rationale": "If the slope is 4π²/g, then g = 4π² ÷ slope."
       },
       {
         "id": "B",
-        "text": "0.5 s",
-        "rationale": "That is the frequency."
+        "text": "It equals 2π/g, so g = 2π m/s²",
+        "rationale": "Squaring T = 2π√(L/g) gives 4π²/g, not 2π/g."
       },
       {
         "id": "C",
-        "text": "1 s",
-        "rationale": "ω = 2π/T, so T = 2π/ω."
+        "text": "It equals 4π²/g, so g = 0.25π² m/s²",
+        "rationale": "If the slope is 4π²/g, then g = 4π² ÷ slope."
       },
       {
         "id": "D",
-        "text": "2 s",
+        "text": "It equals 4π²/g, so g = 4π² m/s²",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "ω = π rad/s and T = 2π/ω = 2 s.",
-    "estimated_time_seconds": 80,
+    "explanation": "T = 2π√(L/g), so T² = (4π²/g)L: a graph of T² against L has slope 4π²/g. The slope is 1.2 s² ÷ 1.2 m = 1 s²/m, so g = 4π²/1 = 4π² m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "oscillations",
-      "equation",
-      "family:os_equation"
+      "experiment",
+      "best_fit",
+      "slope",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
     ],
-    "answer_verification": "val=2 s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 1.2,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          0.4,
+          0.8,
+          1.2
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                1.2
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 0.12,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 0.48,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 0.68,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 0.72,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 1.2,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 0.12), (0.4, 0.48), (0.6, 0.68), (0.8, 0.72), (1, 1), (1.2, 1.2). The line runs from (0, 0) to (1.2, 1.2). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 1.2."
+      }
+    },
+    "answer_verification": "It equals 4π²/g, so g = 4π² m/s²"
   },
   {
     "question_id": "apphysics1-phys-shm-period-medium-b0007",
@@ -280,39 +523,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "spring_period",
-    "prompt": "A mass on a spring oscillates with a period of 0.5 s. The amplitude is doubled. What is the new period?",
+    "subskill": "pendulum",
+    "prompt": "What is the period of a simple pendulum of length 1.6 m? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "2 s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "0.4π s",
+        "rationale": "Use T = 2π√(L/g)."
       },
       {
         "id": "B",
-        "text": "1 s",
-        "rationale": "The period depends on the square root, not directly."
+        "text": "1.6π s",
+        "rationale": "Use T = 2π√(L/g)."
       },
       {
         "id": "C",
-        "text": "0.25 s",
-        "rationale": "Check whether the change slows or speeds the oscillation."
+        "text": "0.8π s",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.5 s",
-        "rationale": "Correct."
+        "text": "0.64π s",
+        "rationale": "Use T = 2π√(L/g)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "T = 2π√(m/k). The period of a mass on a spring does not depend on amplitude.",
+    "correct_choice": "C",
+    "explanation": "T = 2π√(L/g) = 2π√(1.6/10) = 0.8π s.",
     "estimated_time_seconds": 80,
     "tags": [
       "oscillations",
-      "spring",
-      "family:os_spring"
+      "pendulum",
+      "family:os_pendulum"
     ],
-    "answer_verification": "val=0.5 s"
+    "answer_verification": "0.8π s"
   },
   {
     "question_id": "apphysics1-phys-shm-period-medium-b0008",
@@ -326,38 +569,120 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pendulum",
-    "prompt": "What is the period of a simple pendulum of length 2.5 m? Use g = 10 m/s².",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What does the slope of the best-fit line equal, and what is the acceleration due to gravity g on this planet?",
     "choices": [
       {
         "id": "A",
-        "text": "0.5π s",
-        "rationale": "Use T = 2π√(L/g)."
+        "text": "It equals 4π²/g, so g = 0.2π² m/s²",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "2π s",
-        "rationale": "Use T = 2π√(L/g)."
+        "text": "It equals 4π²/g, so g = 5π² m/s²",
+        "rationale": "If the slope is 4π²/g, then g = 4π² ÷ slope."
       },
       {
         "id": "C",
-        "text": "4π s",
-        "rationale": "Use T = 2π√(L/g)."
+        "text": "It equals g/4π², so g = 0.2π² m/s²",
+        "rationale": "T = 2π√(L/g) gives T² = (4π²/g)L, so the slope is 4π²/g."
       },
       {
         "id": "D",
-        "text": "π s",
-        "rationale": "Correct."
+        "text": "It equals 4π²/g, so g = 0.4π² m/s²",
+        "rationale": "If the slope is 4π²/g, then g = 4π² ÷ slope."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "T = 2π√(L/g) = 2π√(2.5/10) = π s.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "T = 2π√(L/g), so T² = (4π²/g)L: a graph of T² against L has slope 4π²/g. The slope is 24 s² ÷ 1.2 m = 20 s²/m, so g = 4π²/20 = 0.2π² m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "oscillations",
-      "pendulum",
-      "family:os_pendulum"
+      "experiment",
+      "best_fit",
+      "slope",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
     ],
-    "answer_verification": "π s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 32.0,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          8,
+          16,
+          24,
+          32
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                24.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 4.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 8.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 13.6,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 14.4,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 18.4,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 25.6,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 4), (0.4, 8), (0.6, 13.6), (0.8, 14.4), (1, 18.4), (1.2, 25.6). The line runs from (0, 0) to (1.2, 24). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 32."
+      }
+    },
+    "answer_verification": "It equals 4π²/g, so g = 0.2π² m/s²"
   },
   {
     "question_id": "apphysics1-phys-shm-period-medium-b0009",
@@ -370,39 +695,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "pendulum",
-    "prompt": "What is the period of a simple pendulum of length 0.1 m? Use g = 10 m/s².",
+    "subskill": "shm_equation",
+    "prompt": "The position of an oscillating block is x(t) = 0.05 cos(10πt), with x in meters and t in seconds. What is the period of the motion?",
     "choices": [
       {
         "id": "A",
-        "text": "0.04π s",
-        "rationale": "Use T = 2π√(L/g)."
+        "text": "10 s",
+        "rationale": "ω = 2π/T, so T = 2π/ω."
       },
       {
         "id": "B",
-        "text": "0.4π s",
-        "rationale": "Use T = 2π√(L/g)."
+        "text": "5 s",
+        "rationale": "That is the frequency."
       },
       {
         "id": "C",
-        "text": "0.2π s",
-        "rationale": "Correct."
+        "text": "0.1 s",
+        "rationale": "T = 2π/ω."
       },
       {
         "id": "D",
-        "text": "0.1π s",
-        "rationale": "Use T = 2π√(L/g)."
+        "text": "0.2 s",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "T = 2π√(L/g) = 2π√(0.1/10) = 0.2π s.",
+    "correct_choice": "D",
+    "explanation": "ω = 10π rad/s and T = 2π/ω = 0.2 s.",
     "estimated_time_seconds": 80,
     "tags": [
       "oscillations",
-      "pendulum",
-      "family:os_pendulum"
+      "equation",
+      "family:os_equation"
     ],
-    "answer_verification": "0.2π s"
+    "answer_verification": "val=0.2 s"
   },
   {
     "question_id": "apphysics1-phys-shm-period-medium-b0010",
@@ -416,38 +741,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.05 cos(10πt), with x in meters and t in seconds. What is the frequency of the motion?",
+    "prompt": "The position of an oscillating block is x(t) = 0.1 cos(8πt), with x in meters and t in seconds. What is the period of the motion?",
     "choices": [
       {
         "id": "A",
-        "text": "2.5 Hz",
-        "rationale": "f = ω/(2π)."
+        "text": "4 s",
+        "rationale": "That is the frequency."
       },
       {
         "id": "B",
-        "text": "10 Hz",
-        "rationale": "ω = 2πf, so f = ω/(2π)."
+        "text": "0.125 s",
+        "rationale": "T = 2π/ω."
       },
       {
         "id": "C",
-        "text": "5 Hz",
+        "text": "0.25 s",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.2 Hz",
-        "rationale": "That is the period."
+        "text": "8 s",
+        "rationale": "ω = 2π/T, so T = 2π/ω."
       }
     ],
     "correct_choice": "C",
-    "explanation": "ω = 10π rad/s and f = ω/(2π) = 5 Hz.",
+    "explanation": "ω = 8π rad/s and T = 2π/ω = 0.25 s.",
     "estimated_time_seconds": 80,
     "tags": [
       "oscillations",
       "equation",
       "family:os_equation"
     ],
-    "answer_verification": "val=5 Hz"
+    "answer_verification": "val=0.25 s"
   },
   {
     "question_id": "apphysics1-phys-shm-period-medium-b0011",
@@ -460,39 +785,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.5 cos(πt), with x in meters and t in seconds. What is the frequency of the motion?",
+    "subskill": "pendulum",
+    "prompt": "What is the period of a simple pendulum of length 10 m? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "0.25 Hz",
-        "rationale": "f = ω/(2π)."
+        "text": "10π s",
+        "rationale": "Use T = 2π√(L/g)."
       },
       {
         "id": "B",
-        "text": "1 Hz",
-        "rationale": "ω = 2πf, so f = ω/(2π)."
-      },
-      {
-        "id": "C",
-        "text": "0.5 Hz",
+        "text": "2π s",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "4π s",
+        "rationale": "Use T = 2π√(L/g)."
+      },
+      {
         "id": "D",
-        "text": "2 Hz",
-        "rationale": "That is the period."
+        "text": "π s",
+        "rationale": "Use T = 2π√(L/g)."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "ω = π rad/s and f = ω/(2π) = 0.5 Hz.",
+    "correct_choice": "B",
+    "explanation": "T = 2π√(L/g) = 2π√(10/10) = 2π s.",
     "estimated_time_seconds": 80,
     "tags": [
       "oscillations",
-      "equation",
-      "family:os_equation"
+      "pendulum",
+      "family:os_pendulum"
     ],
-    "answer_verification": "val=0.5 Hz"
+    "answer_verification": "2π s"
   },
   {
     "question_id": "apphysics1-phys-shm-period-medium-b0012",
@@ -505,39 +830,123 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.1 cos(2πt), with x in meters and t in seconds. What is the frequency of the motion?",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What does the slope of the best-fit line equal, and what is the acceleration due to gravity g on this planet?",
     "choices": [
       {
         "id": "A",
-        "text": "0.5 Hz",
-        "rationale": "f = ω/(2π)."
+        "text": "It equals 2π/g, so g = 1π m/s²",
+        "rationale": "Squaring T = 2π√(L/g) gives 4π²/g, not 2π/g."
       },
       {
         "id": "B",
-        "text": "1 Hz",
-        "rationale": "Correct."
+        "text": "It equals g/4π², so g = 8π² m/s²",
+        "rationale": "T = 2π√(L/g) gives T² = (4π²/g)L, so the slope is 4π²/g."
       },
       {
         "id": "C",
-        "text": "2 Hz",
-        "rationale": "That is the period."
+        "text": "It equals g/4π², so g = 2π² m/s²",
+        "rationale": "T = 2π√(L/g) gives T² = (4π²/g)L, so the slope is 4π²/g."
       },
       {
         "id": "D",
-        "text": "4 Hz",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "It equals 4π²/g, so g = 2π² m/s²",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "ω = 2π rad/s and f = ω/(2π) = 1 Hz.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "T = 2π√(L/g), so T² = (4π²/g)L: a graph of T² against L has slope 4π²/g. The slope is 2.4 s² ÷ 1.2 m = 2 s²/m, so g = 4π²/2 = 2π² m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "oscillations",
-      "equation",
-      "family:os_equation"
+      "experiment",
+      "best_fit",
+      "slope",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
     ],
-    "answer_verification": "val=1 Hz"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 2.4,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          0.4,
+          0.8,
+          1.2,
+          1.6,
+          2,
+          2.4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                2.4
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 0.4,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 0.72,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 1.28,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 1.68,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 1.92,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 2.4,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 0.4), (0.4, 0.72), (0.6, 1.28), (0.8, 1.68), (1, 1.92), (1.2, 2.4). The line runs from (0, 0) to (1.2, 2.4). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 2.4."
+      }
+    },
+    "answer_verification": "It equals 4π²/g, so g = 2π² m/s²"
   },
   {
     "question_id": "apphysics1-phys-shm-period-medium-b0013",
@@ -550,39 +959,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.5 cos(2πt), with x in meters and t in seconds. What is the frequency of the motion?",
+    "subskill": "pendulum",
+    "prompt": "What is the period of a simple pendulum of length 0.4 m? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "4 Hz",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "0.16π s",
+        "rationale": "Use T = 2π√(L/g)."
       },
       {
         "id": "B",
-        "text": "2 Hz",
-        "rationale": "That is the period."
+        "text": "0.4π s",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.5 Hz",
-        "rationale": "f = ω/(2π)."
+        "text": "0.8π s",
+        "rationale": "Use T = 2π√(L/g)."
       },
       {
         "id": "D",
-        "text": "1 Hz",
-        "rationale": "Correct."
+        "text": "0.2π s",
+        "rationale": "Use T = 2π√(L/g)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "ω = 2π rad/s and f = ω/(2π) = 1 Hz.",
+    "correct_choice": "B",
+    "explanation": "T = 2π√(L/g) = 2π√(0.4/10) = 0.4π s.",
     "estimated_time_seconds": 80,
     "tags": [
       "oscillations",
-      "equation",
-      "family:os_equation"
+      "pendulum",
+      "family:os_pendulum"
     ],
-    "answer_verification": "val=1 Hz"
+    "answer_verification": "0.4π s"
   },
   {
     "question_id": "apphysics1-phys-shm-period-medium-b0014",
@@ -595,39 +1004,121 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.1 cos(πt), with x in meters and t in seconds. What is the period of the motion?",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What does the slope of the best-fit line equal, and what is the acceleration due to gravity g on this planet?",
     "choices": [
       {
         "id": "A",
-        "text": "2 s",
-        "rationale": "Correct."
+        "text": "It equals 4π²/g, so g = 0.25π² m/s²",
+        "rationale": "If the slope is 4π²/g, then g = 4π² ÷ slope."
       },
       {
         "id": "B",
-        "text": "1 s",
-        "rationale": "ω = 2π/T, so T = 2π/ω."
+        "text": "It equals g/4π², so g = 4π² m/s²",
+        "rationale": "T = 2π√(L/g) gives T² = (4π²/g)L, so the slope is 4π²/g."
       },
       {
         "id": "C",
-        "text": "0.5 s",
-        "rationale": "That is the frequency."
+        "text": "It equals 4π²/g, so g = 2π² m/s²",
+        "rationale": "If the slope is 4π²/g, then g = 4π² ÷ slope."
       },
       {
         "id": "D",
-        "text": "4 s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "It equals 4π²/g, so g = 4π² m/s²",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "ω = π rad/s and T = 2π/ω = 2 s.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "T = 2π√(L/g), so T² = (4π²/g)L: a graph of T² against L has slope 4π²/g. The slope is 1.2 s² ÷ 1.2 m = 1 s²/m, so g = 4π²/1 = 4π² m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "oscillations",
-      "equation",
-      "family:os_equation"
+      "experiment",
+      "best_fit",
+      "slope",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
     ],
-    "answer_verification": "val=2 s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 1.6,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          0.4,
+          0.8,
+          1.2,
+          1.6
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                1.2
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 0.2,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 0.32,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 0.76,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 0.8,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 0.84,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 1.28,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 0.2), (0.4, 0.32), (0.6, 0.76), (0.8, 0.8), (1, 0.84), (1.2, 1.28). The line runs from (0, 0) to (1.2, 1.2). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 1.6."
+      }
+    },
+    "answer_verification": "It equals 4π²/g, so g = 4π² m/s²"
   },
   {
     "question_id": "apphysics1-phys-shm-period-medium-b0015",
@@ -640,39 +1131,120 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.1 cos(4πt), with x in meters and t in seconds. What is the frequency of the motion?",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What does the slope of the best-fit line equal, and what is the acceleration due to gravity g on this planet?",
     "choices": [
       {
         "id": "A",
-        "text": "1 Hz",
-        "rationale": "f = ω/(2π)."
+        "text": "It equals 4π²/g, so g = 0.2π² m/s²",
+        "rationale": "If the slope is 4π²/g, then g = 4π² ÷ slope."
       },
       {
         "id": "B",
-        "text": "2 Hz",
+        "text": "It equals 4π²/g, so g = 0.4π² m/s²",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.5 Hz",
-        "rationale": "That is the period."
+        "text": "It equals 4π²/g, so g = 0.8π² m/s²",
+        "rationale": "If the slope is 4π²/g, then g = 4π² ÷ slope."
       },
       {
         "id": "D",
-        "text": "4 Hz",
-        "rationale": "ω = 2πf, so f = ω/(2π)."
+        "text": "It equals 4π²/g, so g = 2.5π² m/s²",
+        "rationale": "If the slope is 4π²/g, then g = 4π² ÷ slope."
       }
     ],
     "correct_choice": "B",
-    "explanation": "ω = 4π rad/s and f = ω/(2π) = 2 Hz.",
-    "estimated_time_seconds": 80,
+    "explanation": "T = 2π√(L/g), so T² = (4π²/g)L: a graph of T² against L has slope 4π²/g. The slope is 12 s² ÷ 1.2 m = 10 s²/m, so g = 4π²/10 = 0.4π² m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "oscillations",
-      "equation",
-      "family:os_equation"
+      "experiment",
+      "best_fit",
+      "slope",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
     ],
-    "answer_verification": "val=2 Hz"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 12.0,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          4,
+          8,
+          12
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                12.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 2.8,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 2.4,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 6.8,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 8.0,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 10.0,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 12.0,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 2.8), (0.4, 2.4), (0.6, 6.8), (0.8, 8), (1, 10), (1.2, 12). The line runs from (0, 0) to (1.2, 12). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 12."
+      }
+    },
+    "answer_verification": "It equals 4π²/g, so g = 0.4π² m/s²"
   },
   {
     "question_id": "apphysics1-phys-shm-period-medium-b0016",
@@ -685,38 +1257,120 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.2 cos(8πt), with x in meters and t in seconds. What is the period of the motion?",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What does the slope of the best-fit line equal, and what is the acceleration due to gravity g on this planet?",
     "choices": [
       {
         "id": "A",
-        "text": "0.125 s",
-        "rationale": "T = 2π/ω."
+        "text": "It equals g/4π², so g = 40π² m/s²",
+        "rationale": "T = 2π√(L/g) gives T² = (4π²/g)L, so the slope is 4π²/g."
       },
       {
         "id": "B",
-        "text": "8 s",
-        "rationale": "ω = 2π/T, so T = 2π/ω."
+        "text": "It equals 4π²/g, so g = 0.8π² m/s²",
+        "rationale": "If the slope is 4π²/g, then g = 4π² ÷ slope."
       },
       {
         "id": "C",
-        "text": "4 s",
-        "rationale": "That is the frequency."
+        "text": "It equals 4π²/g, so g = 0.4π² m/s²",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.25 s",
-        "rationale": "Correct."
+        "text": "It equals 4π²/g, so g = 2.5π² m/s²",
+        "rationale": "If the slope is 4π²/g, then g = 4π² ÷ slope."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "ω = 8π rad/s and T = 2π/ω = 0.25 s.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "T = 2π√(L/g), so T² = (4π²/g)L: a graph of T² against L has slope 4π²/g. The slope is 12 s² ÷ 1.2 m = 10 s²/m, so g = 4π²/10 = 0.4π² m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "oscillations",
-      "equation",
-      "family:os_equation"
+      "experiment",
+      "best_fit",
+      "slope",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
     ],
-    "answer_verification": "val=0.25 s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 16.0,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          4,
+          8,
+          12,
+          16
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                12.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 2.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 4.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 6.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 8.8,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 8.4,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 12.8,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 2), (0.4, 4), (0.6, 6), (0.8, 8.8), (1, 8.4), (1.2, 12.8). The line runs from (0, 0) to (1.2, 12). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 16."
+      }
+    },
+    "answer_verification": "It equals 4π²/g, so g = 0.4π² m/s²"
   }
 ]

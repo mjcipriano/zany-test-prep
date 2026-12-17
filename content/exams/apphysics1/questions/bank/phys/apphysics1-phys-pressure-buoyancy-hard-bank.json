@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "buoyancy",
-    "prompt": "A 3.75 kg metal block of volume 0.0015 m³ hangs from a string and is completely submerged in water. What is the tension in the string? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "prompt": "A 7.5 kg metal block of volume 0.003 m³ hangs from a string and is completely submerged in water. What is the tension in the string? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "15 N",
+        "text": "30 N",
         "rationale": "That is the buoyant force alone."
       },
       {
         "id": "B",
-        "text": "52.5 N",
+        "text": "105 N",
         "rationale": "The buoyant force acts upward, reducing the tension."
       },
       {
         "id": "C",
-        "text": "22.5 N",
-        "rationale": "Correct."
+        "text": "75 N",
+        "rationale": "The buoyant force supports part of the weight."
       },
       {
         "id": "D",
-        "text": "37.5 N",
-        "rationale": "The buoyant force supports part of the weight."
+        "text": "45 N",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "T + F_b = mg, with F_b = (1,000)(0.0015)(10) = 15 N. So T = 37.5 − 15 = 22.5 N.",
+    "correct_choice": "D",
+    "explanation": "T + F_b = mg, with F_b = (1,000)(0.003)(10) = 30 N. So T = 75.0 − 30 = 45 N.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
       "buoyancy",
       "family:fl_buoyancy"
     ],
-    "answer_verification": "val=22.5 N"
+    "answer_verification": "val=45 N"
   },
   {
     "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0002",
@@ -55,39 +55,105 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "buoyancy",
-    "prompt": "An 8.0 kg metal block of volume 0.002 m³ hangs from a string and is completely submerged in water. What is the tension in the string? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "subskill": "pressure",
+    "prompt": "A probe on another planet lowers a pressure sensor into a lake of water. The graph shows the pressure it measures at different depths. What is the acceleration due to gravity on this planet? The density of water is 1,000 kg/m³.",
     "choices": [
       {
         "id": "A",
-        "text": "20 N",
-        "rationale": "That is the buoyant force alone."
-      },
-      {
-        "id": "B",
-        "text": "60 N",
+        "text": "8 m/s²",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "4 m/s²",
+        "rationale": "Recheck each factor in the calculation."
+      },
+      {
         "id": "C",
-        "text": "80 N",
-        "rationale": "The buoyant force supports part of the weight."
+        "text": "0.8 m/s²",
+        "rationale": "The slope is ρg with ρ = 1,000 kg/m³ and pressures in kilopascals; check the powers of ten."
       },
       {
         "id": "D",
-        "text": "100 N",
-        "rationale": "The buoyant force acts upward, reducing the tension."
+        "text": "6 m/s²",
+        "rationale": "The reading at the surface is the pressure of the planet's atmosphere; it does not give g."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "T + F_b = mg, with F_b = (1,000)(0.002)(10) = 20 N. So T = 80.0 − 20 = 60 N.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "P = P₀ + ρgh, so the slope of the line is ρg. The slope is (140 − 100) kPa ÷ (10 − 5) m = 8 kPa/m = 8,000 Pa/m, so g = 8,000/1,000 = 8 m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "fluids",
-      "buoyancy",
-      "family:fl_buoyancy"
+      "pressure",
+      "slope",
+      "gravity",
+      "figure",
+      "graph",
+      "fig:pf_pressure_depth",
+      "family:pf_fluid_statics"
     ],
-    "answer_verification": "val=60 N"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Pressure in a liquid",
+        "x_label": "Depth (m)",
+        "y_label": "Pressure (kPa)",
+        "x_min": 0,
+        "x_max": 10,
+        "y_min": 0,
+        "y_max": 140,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "y_ticks": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120,
+          140
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                60
+              ],
+              [
+                10,
+                140
+              ]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": 5,
+            "y": 100
+          },
+          {
+            "x": 10,
+            "y": 140
+          }
+        ],
+        "alt": "The line runs from (0, 60) to (10, 140). A filled dot is at (5, 100). A filled dot is at (10, 140). Horizontal axis: Depth (m), 0 to 10. Vertical axis: Pressure (kPa), 0 to 140."
+      }
+    },
+    "answer_verification": "8 m/s²"
   },
   {
     "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0003",
@@ -100,39 +166,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "buoyancy",
-    "prompt": "A 3.0 kg metal block of volume 0.0015 m³ hangs from a string and is completely submerged in water. What is the tension in the string? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "subskill": "pressure",
+    "prompt": "What is the absolute pressure at a depth of 25 m in a lake open to the atmosphere? Atmospheric pressure is 100 kPa. The density of water is 1,000 kg/m³. Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "7.5 N",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "2500 kPa",
+        "rationale": "P = P₀ + ρgh."
       },
       {
         "id": "B",
-        "text": "30 N",
-        "rationale": "The buoyant force supports part of the weight."
+        "text": "250 kPa",
+        "rationale": "That is the gauge pressure; add atmospheric pressure."
       },
       {
         "id": "C",
-        "text": "15 N",
+        "text": "350 kPa",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "45 N",
-        "rationale": "The buoyant force acts upward, reducing the tension."
+        "text": "125 kPa",
+        "rationale": "Each meter of water adds 10 kPa."
       }
     ],
     "correct_choice": "C",
-    "explanation": "T + F_b = mg, with F_b = (1,000)(0.0015)(10) = 15 N. So T = 30.0 − 15 = 15 N.",
+    "explanation": "P = P₀ + ρgh = 100 kPa + 250 kPa = 350 kPa.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
-      "buoyancy",
-      "family:fl_buoyancy"
+      "pressure",
+      "family:fl_pressure"
     ],
-    "answer_verification": "val=15 N"
+    "answer_verification": "val=350 kPa"
   },
   {
     "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0004",
@@ -145,39 +211,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "buoyancy",
-    "prompt": "A 2.5 kg metal block of volume 0.0005 m³ hangs from a string and is completely submerged in water. What is the tension in the string? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "subskill": "pressure",
+    "prompt": "What is the absolute pressure at a depth of 1 m in a lake open to the atmosphere? Atmospheric pressure is 100 kPa. The density of water is 1,000 kg/m³. Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "20 N",
-        "rationale": "Correct."
+        "text": "10 kPa",
+        "rationale": "That is the gauge pressure; add atmospheric pressure."
       },
       {
         "id": "B",
-        "text": "25 N",
-        "rationale": "The buoyant force supports part of the weight."
+        "text": "100 kPa",
+        "rationale": "P = P₀ + ρgh."
       },
       {
         "id": "C",
-        "text": "30 N",
-        "rationale": "The buoyant force acts upward, reducing the tension."
+        "text": "110 kPa",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "5 N",
-        "rationale": "That is the buoyant force alone."
+        "text": "101 kPa",
+        "rationale": "Each meter of water adds 10 kPa."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "T + F_b = mg, with F_b = (1,000)(0.0005)(10) = 5 N. So T = 25.0 − 5 = 20 N.",
+    "correct_choice": "C",
+    "explanation": "P = P₀ + ρgh = 100 kPa + 10 kPa = 110 kPa.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
-      "buoyancy",
-      "family:fl_buoyancy"
+      "pressure",
+      "family:fl_pressure"
     ],
-    "answer_verification": "val=20 N"
+    "answer_verification": "val=110 kPa"
   },
   {
     "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0005",
@@ -191,41 +257,86 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pressure",
-    "prompt": "What is the absolute pressure at a depth of 10 m in a lake open to the atmosphere? Atmospheric pressure is 100 kPa. The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "prompt": "What is the absolute pressure at a depth of 12 m in a lake open to the atmosphere? Atmospheric pressure is 100 kPa. The density of water is 1,000 kg/m³. Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "1000 kPa",
-        "rationale": "P = P₀ + ρgh."
+        "text": "112 kPa",
+        "rationale": "Each meter of water adds 10 kPa."
       },
       {
         "id": "B",
-        "text": "200 kPa",
+        "text": "220 kPa",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "100 kPa",
-        "rationale": "That is the gauge pressure; add atmospheric pressure."
+        "text": "1200 kPa",
+        "rationale": "P = P₀ + ρgh."
       },
       {
         "id": "D",
-        "text": "110 kPa",
-        "rationale": "Each meter of water adds 10 kPa."
+        "text": "120 kPa",
+        "rationale": "That is the gauge pressure; add atmospheric pressure."
       }
     ],
     "correct_choice": "B",
-    "explanation": "P = P₀ + ρgh = 100 kPa + 100 kPa = 200 kPa.",
+    "explanation": "P = P₀ + ρgh = 100 kPa + 120 kPa = 220 kPa.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
       "pressure",
       "family:fl_pressure"
     ],
-    "answer_verification": "val=200 kPa"
+    "answer_verification": "val=220 kPa"
   },
   {
     "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0006",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "pressure_buoyancy",
+    "lesson_id": "apphysics1-phys-pressure-buoyancy-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "buoyancy",
+    "prompt": "A 20.0 kg metal block of volume 0.004 m³ hangs from a string and is completely submerged in water. What is the tension in the string? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "40 N",
+        "rationale": "That is the buoyant force alone."
+      },
+      {
+        "id": "B",
+        "text": "200 N",
+        "rationale": "The buoyant force supports part of the weight."
+      },
+      {
+        "id": "C",
+        "text": "160 N",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "240 N",
+        "rationale": "The buoyant force acts upward, reducing the tension."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "T + F_b = mg, with F_b = (1,000)(0.004)(10) = 40 N. So T = 200.0 − 40 = 160 N.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "fluids",
+      "buoyancy",
+      "family:fl_buoyancy"
+    ],
+    "answer_verification": "val=160 N"
+  },
+  {
+    "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0007",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -270,51 +381,6 @@
     "answer_verification": "val=115 kPa"
   },
   {
-    "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0007",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "pressure_buoyancy",
-    "lesson_id": "apphysics1-phys-pressure-buoyancy-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "buoyancy",
-    "prompt": "A 12.0 kg metal block of volume 0.003 m³ hangs from a string and is completely submerged in water. What is the tension in the string? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "150 N",
-        "rationale": "The buoyant force acts upward, reducing the tension."
-      },
-      {
-        "id": "B",
-        "text": "120 N",
-        "rationale": "The buoyant force supports part of the weight."
-      },
-      {
-        "id": "C",
-        "text": "90 N",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "30 N",
-        "rationale": "That is the buoyant force alone."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "T + F_b = mg, with F_b = (1,000)(0.003)(10) = 30 N. So T = 120.0 − 30 = 90 N.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "fluids",
-      "buoyancy",
-      "family:fl_buoyancy"
-    ],
-    "answer_verification": "val=90 N"
-  },
-  {
     "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0008",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
@@ -326,38 +392,105 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pressure",
-    "prompt": "What is the absolute pressure at a depth of 15 m in a lake open to the atmosphere? Atmospheric pressure is 100 kPa. The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "prompt": "A probe on another planet lowers a pressure sensor into a lake of water. The graph shows the pressure it measures at different depths. What is the acceleration due to gravity on this planet? The density of water is 1,000 kg/m³.",
     "choices": [
       {
         "id": "A",
-        "text": "150 kPa",
-        "rationale": "That is the gauge pressure; add atmospheric pressure."
-      },
-      {
-        "id": "B",
-        "text": "1500 kPa",
-        "rationale": "P = P₀ + ρgh."
-      },
-      {
-        "id": "C",
-        "text": "250 kPa",
+        "text": "8 m/s²",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "80 m/s²",
+        "rationale": "The slope is ρg with ρ = 1,000 kg/m³ and pressures in kilopascals; check the powers of ten."
+      },
+      {
+        "id": "C",
+        "text": "10 m/s²",
+        "rationale": "That is the value on Earth. The slope of this line gives ρg for this planet."
+      },
+      {
         "id": "D",
-        "text": "115 kPa",
-        "rationale": "Each meter of water adds 10 kPa."
+        "text": "16 m/s²",
+        "rationale": "Use the change in pressure with depth (the slope), not the pressure itself: the line does not start at zero."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "P = P₀ + ρgh = 100 kPa + 150 kPa = 250 kPa.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "P = P₀ + ρgh, so the slope of the line is ρg. The slope is (160 − 120) kPa ÷ (10 − 5) m = 8 kPa/m = 8,000 Pa/m, so g = 8,000/1,000 = 8 m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "fluids",
       "pressure",
-      "family:fl_pressure"
+      "slope",
+      "gravity",
+      "figure",
+      "graph",
+      "fig:pf_pressure_depth",
+      "family:pf_fluid_statics"
     ],
-    "answer_verification": "val=250 kPa"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Pressure in a liquid",
+        "x_label": "Depth (m)",
+        "y_label": "Pressure (kPa)",
+        "x_min": 0,
+        "x_max": 10,
+        "y_min": 0,
+        "y_max": 160,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "y_ticks": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120,
+          140,
+          160
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                80
+              ],
+              [
+                10,
+                160
+              ]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": 5,
+            "y": 120
+          },
+          {
+            "x": 10,
+            "y": 160
+          }
+        ],
+        "alt": "The line runs from (0, 80) to (10, 160). A filled dot is at (5, 120). A filled dot is at (10, 160). Horizontal axis: Depth (m), 0 to 10. Vertical axis: Pressure (kPa), 0 to 160."
+      }
+    },
+    "answer_verification": "8 m/s²"
   },
   {
     "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0009",
@@ -370,39 +503,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "pressure",
-    "prompt": "What is the absolute pressure at a depth of 30 m in a lake open to the atmosphere? Atmospheric pressure is 100 kPa. The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "subskill": "buoyancy",
+    "prompt": "A 7.5 kg metal block of volume 0.0015 m³ hangs from a string and is completely submerged in water. What is the tension in the string? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "3000 kPa",
-        "rationale": "P = P₀ + ρgh."
-      },
-      {
-        "id": "B",
-        "text": "130 kPa",
-        "rationale": "Each meter of water adds 10 kPa."
-      },
-      {
-        "id": "C",
-        "text": "400 kPa",
+        "text": "60 N",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "75 N",
+        "rationale": "The buoyant force supports part of the weight."
+      },
+      {
+        "id": "C",
+        "text": "90 N",
+        "rationale": "The buoyant force acts upward, reducing the tension."
+      },
+      {
         "id": "D",
-        "text": "300 kPa",
-        "rationale": "That is the gauge pressure; add atmospheric pressure."
+        "text": "15 N",
+        "rationale": "That is the buoyant force alone."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "P = P₀ + ρgh = 100 kPa + 300 kPa = 400 kPa.",
+    "correct_choice": "A",
+    "explanation": "T + F_b = mg, with F_b = (1,000)(0.0015)(10) = 15 N. So T = 75.0 − 15 = 60 N.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
-      "pressure",
-      "family:fl_pressure"
+      "buoyancy",
+      "family:fl_buoyancy"
     ],
-    "answer_verification": "val=400 kPa"
+    "answer_verification": "val=60 N"
   },
   {
     "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0010",
@@ -416,131 +549,271 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pressure",
-    "prompt": "What is the absolute pressure at a depth of 25 m in a lake open to the atmosphere? Atmospheric pressure is 100 kPa. The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "prompt": "An open tank holds a layer of oil, of density 900 kg/m³, floating on water. The diagram shows the two layers and a depth scale. By how much is the pressure at point B greater than the pressure of the air at the top surface? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "125 kPa",
-        "rationale": "Each meter of water adds 10 kPa."
+        "text": "139 kPa",
+        "rationale": "The question asks for the pressure above that of the air, so the air's pressure is not added."
       },
       {
         "id": "B",
-        "text": "2500 kPa",
-        "rationale": "P = P₀ + ρgh."
+        "text": "36 kPa",
+        "rationale": "Below the oil the liquid is water, which is denser."
       },
       {
         "id": "C",
-        "text": "250 kPa",
-        "rationale": "That is the gauge pressure; add atmospheric pressure."
+        "text": "39 kPa",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "350 kPa",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "P = P₀ + ρgh = 100 kPa + 250 kPa = 350 kPa.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "fluids",
-      "pressure",
-      "family:fl_pressure"
-    ],
-    "answer_verification": "val=350 kPa"
-  },
-  {
-    "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0011",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "pressure_buoyancy",
-    "lesson_id": "apphysics1-phys-pressure-buoyancy-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pressure",
-    "prompt": "What is the absolute pressure at a depth of 4 m in a lake open to the atmosphere? Atmospheric pressure is 100 kPa. The density of water is 1,000 kg/m³. Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
         "text": "40 kPa",
-        "rationale": "That is the gauge pressure; add atmospheric pressure."
-      },
-      {
-        "id": "B",
-        "text": "400 kPa",
-        "rationale": "P = P₀ + ρgh."
-      },
-      {
-        "id": "C",
-        "text": "140 kPa",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "104 kPa",
-        "rationale": "Each meter of water adds 10 kPa."
+        "rationale": "The top layer is oil, which is less dense than water."
       }
     ],
     "correct_choice": "C",
-    "explanation": "P = P₀ + ρgh = 100 kPa + 40 kPa = 140 kPa.",
-    "estimated_time_seconds": 80,
+    "explanation": "Each layer adds ρgh. The oil adds (900)(10)(1) = 9,000 Pa and the 3 m of water above B adds (1,000)(10)(3) = 30,000 Pa: 39 kPa in all.",
+    "estimated_time_seconds": 90,
     "tags": [
       "fluids",
       "pressure",
-      "family:fl_pressure"
+      "layers",
+      "figure",
+      "diagram",
+      "fig:pf_fluid_tank",
+      "family:pf_fluid_statics"
     ],
-    "answer_verification": "val=140 kPa"
-  },
-  {
-    "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0012",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "pressure_buoyancy",
-    "lesson_id": "apphysics1-phys-pressure-buoyancy-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "buoyancy",
-    "prompt": "A 4.0 kg metal block of volume 0.001 m³ hangs from a string and is completely submerged in water. What is the tension in the string? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10 N",
-        "rationale": "That is the buoyant force alone."
-      },
-      {
-        "id": "B",
-        "text": "50 N",
-        "rationale": "The buoyant force acts upward, reducing the tension."
-      },
-      {
-        "id": "C",
-        "text": "40 N",
-        "rationale": "The buoyant force supports part of the weight."
-      },
-      {
-        "id": "D",
-        "text": "30 N",
-        "rationale": "Correct."
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "width": 300,
+        "height": 164,
+        "elements": [
+          {
+            "type": "rect",
+            "x": 91,
+            "y": 30.0,
+            "w": 158,
+            "h": 24.0,
+            "fill": "amber",
+            "stroke": "none"
+          },
+          {
+            "type": "text",
+            "x": 226,
+            "y": 44.0,
+            "text": "oil",
+            "size": "s"
+          },
+          {
+            "type": "rect",
+            "x": 91,
+            "y": 54.0,
+            "w": 158,
+            "h": 96.0,
+            "fill": "accent",
+            "stroke": "none"
+          },
+          {
+            "type": "text",
+            "x": 226,
+            "y": 140.0,
+            "text": "water",
+            "size": "s"
+          },
+          {
+            "type": "line",
+            "from": [
+              91,
+              30
+            ],
+            "to": [
+              249,
+              30
+            ],
+            "stroke": "accent"
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                90,
+                14
+              ],
+              [
+                90,
+                150
+              ],
+              [
+                250,
+                150
+              ],
+              [
+                250,
+                14
+              ]
+            ],
+            "line_width": 2.2
+          },
+          {
+            "type": "line",
+            "from": [
+              66,
+              30
+            ],
+            "to": [
+              66,
+              150
+            ]
+          },
+          {
+            "type": "text",
+            "x": 52,
+            "y": 12,
+            "text": "depth (m)",
+            "size": "xs"
+          },
+          {
+            "type": "line",
+            "from": [
+              61,
+              30.0
+            ],
+            "to": [
+              66,
+              30.0
+            ],
+            "line_width": 1.2
+          },
+          {
+            "type": "text",
+            "x": 50,
+            "y": 30.0,
+            "text": "0",
+            "size": "xs"
+          },
+          {
+            "type": "line",
+            "from": [
+              61,
+              54.0
+            ],
+            "to": [
+              66,
+              54.0
+            ],
+            "line_width": 1.2
+          },
+          {
+            "type": "text",
+            "x": 50,
+            "y": 54.0,
+            "text": "1",
+            "size": "xs"
+          },
+          {
+            "type": "line",
+            "from": [
+              61,
+              78.0
+            ],
+            "to": [
+              66,
+              78.0
+            ],
+            "line_width": 1.2
+          },
+          {
+            "type": "text",
+            "x": 50,
+            "y": 78.0,
+            "text": "2",
+            "size": "xs"
+          },
+          {
+            "type": "line",
+            "from": [
+              61,
+              102.0
+            ],
+            "to": [
+              66,
+              102.0
+            ],
+            "line_width": 1.2
+          },
+          {
+            "type": "text",
+            "x": 50,
+            "y": 102.0,
+            "text": "3",
+            "size": "xs"
+          },
+          {
+            "type": "line",
+            "from": [
+              61,
+              126.0
+            ],
+            "to": [
+              66,
+              126.0
+            ],
+            "line_width": 1.2
+          },
+          {
+            "type": "text",
+            "x": 50,
+            "y": 126.0,
+            "text": "4",
+            "size": "xs"
+          },
+          {
+            "type": "line",
+            "from": [
+              61,
+              150.0
+            ],
+            "to": [
+              66,
+              150.0
+            ],
+            "line_width": 1.2
+          },
+          {
+            "type": "text",
+            "x": 50,
+            "y": 150.0,
+            "text": "5",
+            "size": "xs"
+          },
+          {
+            "type": "dots",
+            "points": [
+              [
+                170,
+                126
+              ]
+            ],
+            "r": 3.5,
+            "fill": "ink"
+          },
+          {
+            "type": "text",
+            "x": 182,
+            "y": 126.0,
+            "text": "B"
+          }
+        ],
+        "alt": "1 m of oil on top of 4 m of water in an open tank; point B is 4 m below the top surface, in the water. A depth scale beside the tank is marked every meter, from 0 at the top surface to 5 at the bottom."
       }
-    ],
-    "correct_choice": "D",
-    "explanation": "T + F_b = mg, with F_b = (1,000)(0.001)(10) = 10 N. So T = 40.0 − 10 = 30 N.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "fluids",
-      "buoyancy",
-      "family:fl_buoyancy"
-    ],
-    "answer_verification": "val=30 N"
+    },
+    "answer_verification": "39 kPa"
   },
   {
-    "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0013",
+    "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0011",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -555,13 +828,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "200 kPa",
-        "rationale": "P = P₀ + ρgh."
+        "text": "102 kPa",
+        "rationale": "Each meter of water adds 10 kPa."
       },
       {
         "id": "B",
-        "text": "102 kPa",
-        "rationale": "Each meter of water adds 10 kPa."
+        "text": "120 kPa",
+        "rationale": "Correct."
       },
       {
         "id": "C",
@@ -570,11 +843,11 @@
       },
       {
         "id": "D",
-        "text": "120 kPa",
-        "rationale": "Correct."
+        "text": "200 kPa",
+        "rationale": "P = P₀ + ρgh."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "B",
     "explanation": "P = P₀ + ρgh = 100 kPa + 20 kPa = 120 kPa.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -583,6 +856,96 @@
       "family:fl_pressure"
     ],
     "answer_verification": "val=120 kPa"
+  },
+  {
+    "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0012",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "pressure_buoyancy",
+    "lesson_id": "apphysics1-phys-pressure-buoyancy-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pressure",
+    "prompt": "What is the absolute pressure at a depth of 30 m in a lake open to the atmosphere? Atmospheric pressure is 100 kPa. The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "130 kPa",
+        "rationale": "Each meter of water adds 10 kPa."
+      },
+      {
+        "id": "B",
+        "text": "3000 kPa",
+        "rationale": "P = P₀ + ρgh."
+      },
+      {
+        "id": "C",
+        "text": "300 kPa",
+        "rationale": "That is the gauge pressure; add atmospheric pressure."
+      },
+      {
+        "id": "D",
+        "text": "400 kPa",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "P = P₀ + ρgh = 100 kPa + 300 kPa = 400 kPa.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "fluids",
+      "pressure",
+      "family:fl_pressure"
+    ],
+    "answer_verification": "val=400 kPa"
+  },
+  {
+    "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0013",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "pressure_buoyancy",
+    "lesson_id": "apphysics1-phys-pressure-buoyancy-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "buoyancy",
+    "prompt": "A 3.75 kg metal block of volume 0.0015 m³ hangs from a string and is completely submerged in water. What is the tension in the string? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "52.5 N",
+        "rationale": "The buoyant force acts upward, reducing the tension."
+      },
+      {
+        "id": "B",
+        "text": "37.5 N",
+        "rationale": "The buoyant force supports part of the weight."
+      },
+      {
+        "id": "C",
+        "text": "22.5 N",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "15 N",
+        "rationale": "That is the buoyant force alone."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "T + F_b = mg, with F_b = (1,000)(0.0015)(10) = 15 N. So T = 37.5 − 15 = 22.5 N.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "fluids",
+      "buoyancy",
+      "family:fl_buoyancy"
+    ],
+    "answer_verification": "val=22.5 N"
   },
   {
     "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0014",
@@ -595,39 +958,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "pressure",
-    "prompt": "What is the absolute pressure at a depth of 12 m in a lake open to the atmosphere? Atmospheric pressure is 100 kPa. The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "subskill": "buoyancy",
+    "prompt": "A 6.0 kg metal block of volume 0.003 m³ hangs from a string and is completely submerged in water. What is the tension in the string? The density of water is 1,000 kg/m³. Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "1200 kPa",
-        "rationale": "P = P₀ + ρgh."
+        "text": "30 N",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "112 kPa",
-        "rationale": "Each meter of water adds 10 kPa."
+        "text": "15 N",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "C",
-        "text": "120 kPa",
-        "rationale": "That is the gauge pressure; add atmospheric pressure."
+        "text": "60 N",
+        "rationale": "The buoyant force supports part of the weight."
       },
       {
         "id": "D",
-        "text": "220 kPa",
-        "rationale": "Correct."
+        "text": "90 N",
+        "rationale": "The buoyant force acts upward, reducing the tension."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "P = P₀ + ρgh = 100 kPa + 120 kPa = 220 kPa.",
+    "correct_choice": "A",
+    "explanation": "T + F_b = mg, with F_b = (1,000)(0.003)(10) = 30 N. So T = 60.0 − 30 = 30 N.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
-      "pressure",
-      "family:fl_pressure"
+      "buoyancy",
+      "family:fl_buoyancy"
     ],
-    "answer_verification": "val=220 kPa"
+    "answer_verification": "val=30 N"
   },
   {
     "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0015",
@@ -641,38 +1004,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pressure",
-    "prompt": "What is the absolute pressure at a depth of 2.5 m in a lake open to the atmosphere? Atmospheric pressure is 100 kPa. The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "prompt": "What is the absolute pressure at a depth of 15 m in a lake open to the atmosphere? Atmospheric pressure is 100 kPa. The density of water is 1,000 kg/m³. Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "25 kPa",
-        "rationale": "That is the gauge pressure; add atmospheric pressure."
-      },
-      {
-        "id": "B",
-        "text": "125 kPa",
+        "text": "250 kPa",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "250 kPa",
+        "id": "B",
+        "text": "1500 kPa",
         "rationale": "P = P₀ + ρgh."
       },
       {
-        "id": "D",
-        "text": "102.5 kPa",
+        "id": "C",
+        "text": "115 kPa",
         "rationale": "Each meter of water adds 10 kPa."
+      },
+      {
+        "id": "D",
+        "text": "150 kPa",
+        "rationale": "That is the gauge pressure; add atmospheric pressure."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "P = P₀ + ρgh = 100 kPa + 25 kPa = 125 kPa.",
+    "correct_choice": "A",
+    "explanation": "P = P₀ + ρgh = 100 kPa + 150 kPa = 250 kPa.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
       "pressure",
       "family:fl_pressure"
     ],
-    "answer_verification": "val=125 kPa"
+    "answer_verification": "val=250 kPa"
   },
   {
     "question_id": "apphysics1-phys-pressure-buoyancy-hard-b0016",
@@ -686,37 +1049,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pressure",
-    "prompt": "What is the absolute pressure at a depth of 5 m in a lake open to the atmosphere? Atmospheric pressure is 100 kPa. The density of water is 1,000 kg/m³. Use g = 10 m/s².",
+    "prompt": "What is the absolute pressure at a depth of 6 m in a lake open to the atmosphere? Atmospheric pressure is 100 kPa. The density of water is 1,000 kg/m³. Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "150 kPa",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "50 kPa",
+        "text": "60 kPa",
         "rationale": "That is the gauge pressure; add atmospheric pressure."
       },
       {
+        "id": "B",
+        "text": "106 kPa",
+        "rationale": "Each meter of water adds 10 kPa."
+      },
+      {
         "id": "C",
-        "text": "500 kPa",
+        "text": "600 kPa",
         "rationale": "P = P₀ + ρgh."
       },
       {
         "id": "D",
-        "text": "105 kPa",
-        "rationale": "Each meter of water adds 10 kPa."
+        "text": "160 kPa",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "P = P₀ + ρgh = 100 kPa + 50 kPa = 150 kPa.",
+    "correct_choice": "D",
+    "explanation": "P = P₀ + ρgh = 100 kPa + 60 kPa = 160 kPa.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
       "pressure",
       "family:fl_pressure"
     ],
-    "answer_verification": "val=150 kPa"
+    "answer_verification": "val=160 kPa"
   }
 ]

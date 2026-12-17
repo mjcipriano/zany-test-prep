@@ -104,7 +104,7 @@ _p("easy", "poem", "ozymandias", "Ozymandias", "Percy Bysshe Shelley, 1818", [
      "the sculptor who copied the king's passions and the king who felt them",
      ["the king who punished his people and the people who fed him", "the traveller who found the statue and the speaker who later heard of it",
       "the desert that wore the statue down and the years that buried it"],
-     "“Mock’d” here means imitated: the sculptor's hand copied the passions on which the king's heart fed."),
+     "“Mock’d” here means imitated: the sculptor's hand copied the passions, and the king's heart fed them."),
     ("pl", "The words “frown,” “wrinkled lip” and “sneer of cold command” characterize the king as",
      "arrogant and harsh",
      ["weary and sad", "wise and patient", "fearful and weak"],
