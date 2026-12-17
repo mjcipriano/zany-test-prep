@@ -5,9 +5,12 @@
 - **AP is multiple choice only.** The nineteen AP courses cover each course's units with
   original multiple-choice questions and estimate a 1–5 score from them. Free-response
   questions (about half of each exam, more for U.S. History) are not offered, because
-  the app cannot grade written work. The graph figure draws straight segments only, so the
-  graph-reading questions common on the Calculus, Precalculus and Physics exams are
-  replaced by tables and descriptions. AP U.S. History questions are mostly direct
+  the app cannot grade written work. Calculus AB, Calculus BC and Precalculus have
+  graph-reading questions (13 to 17% of each course); a question shows one graph and
+  four written choices, never four graphs to choose among, and the chain rule from two
+  graphs, semi-log plots and tangent graphs are not yet written. Physics, Statistics,
+  Chemistry and Biology still describe in words what the exams show as a graph or a
+  diagram. AP U.S. History questions are mostly direct
   questions on causes, effects and chronology with one short secondary-source set per
   topic; the real exam ties every question to a source, including images and maps.
   World History is built the same way with one passage per unit. U.S. Government,
@@ -33,17 +36,21 @@
   twenty-four appear in practice tests and the practice bank, because a lesson holds at
   most 25 questions.
 - **What the newer AP courses draw, and what they do not.** Macroeconomics and
-  Microeconomics include graphs to read (supply and demand with shifts and price
-  controls, a monopolist's demand, marginal revenue and marginal cost, production
-  possibilities, AD–AS, the money market, loanable funds, foreign exchange): about one
-  question in six. The graph figure draws straight segments, so a competitive firm's
-  cost curves and the Phillips curve are described in words, not drawn. Environmental
-  Science includes data tables and line graphs, about one question in seven; maps and
-  diagrams are not drawn. AP CSP has robot-grid programs (the grid is drawn in text
-  characters), a reading set and two-answer questions; a two-answer question is
-  answered by choosing the right pair of statements from four pairs, because a question
-  in the app takes one choice. European History has one source passage per topic, as
-  World History does.
+  Microeconomics include graphs to read: supply and demand with shifts, price controls and
+  a tax, a competitive firm's cost curves, monopoly, monopolistic competition, a labor
+  market with one employer, externalities, Lorenz curves, production possibilities, AD-AS,
+  the money market, the market for reserves, loanable funds, the Phillips curve and
+  foreign exchange. Payoff matrices, long-run cost curves and bank balance sheets are not
+  drawn. Environmental Science includes data tables and line graphs, about one question
+  in seven; maps and diagrams are not drawn yet. AP CSP has robot-grid programs (the grid
+  is drawn in text characters), a reading set and two-answer questions; a two-answer
+  question is answered by choosing the right pair of statements from four pairs, because
+  a question in the app takes one choice. European History has one source passage per
+  topic, as World History does.
+- **Checked against sources so far:** Environmental Science, Computer Science Principles,
+  Macroeconomics, Microeconomics, and the first five of European History's ten topics.
+  Not yet: the rest of European History, the first 216 AP Lit answer keys (72 re-read),
+  and every course released before version 3.5.
 - **The PSAT 8/9 is pitched lower by construction, not by calibration.** Its medium and
   hard tiers draw partly on the tier below, and the densest third of the reading
   passages is left out. It has not been compared with difficulty data from the real

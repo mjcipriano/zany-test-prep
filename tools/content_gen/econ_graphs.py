@@ -1180,7 +1180,7 @@ def _lorenz_fig(curves):
     axes = ("Cumulative share of households (%)", "Cumulative share of income (%)")
     pts = [(name, [(0, 0)] + [(20 * (i + 1), v) for i, v in enumerate(c)] + [(100, 100)]) for name, c in curves]
     return F.stimulus(F.graph("Lorenz curve" + ("s of two countries" if len(curves) > 1 else ""), *axes, (0, 100, 20), (0, 100, 10),
-                              lines=[F.line("Equality", [(0, 0), (100, 100)], dashed=True)] +
+                              lines=[F.line("Equality", [(0, 0), (100, 100)], dashed=True, label_at=(20, 38))] +
                                     [F.line(name, p, curve=True) for name, p in pts],
                               alt=_curve_alt(pts, ["The dashed line Equality runs from (0, 0) to (100, 100)."], axes[0], 100, axes[1], 100)))
 
