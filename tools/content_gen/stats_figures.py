@@ -731,7 +731,8 @@ def _rv_fig(ctx, xs, ps, hide=None):
     said = "; ".join(f"{x}: {'not shown' if i == hide else f'{float(p):.2f}'}" for i, (x, p) in enumerate(zip(xs, ps)))
     alt = (f"{said}. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to {n_(top)}. "
            f"Horizontal axis: {ctx[2]}.")
-    return F.bar_chart(ctx[1], ctx[2], "Probability", xs, shown, y=(0, top, 0.05), alt=alt)
+    # ticks every 0.1: labels of two decimals crowd the axis title, and a bar at 0.35 reads clearly halfway between two lines
+    return F.bar_chart(ctx[1], ctx[2], "Probability", xs, shown, y=(0, top, 0.1), alt=alt)
 
 
 def _p2(v) -> str:
