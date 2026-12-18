@@ -70,6 +70,12 @@ Everything below is on the branch and waits for the owner's word before a merge 
   by the sloping border above it, the values of isolines printed on top of each other,
   "20" and "40 km" touching under the scale bar, and two town names written into each
   other; each is fixed, and the last has a test.
+- **Checks on the branch.** 483 tooling tests pass; all 23 exams validate; a full
+  regeneration of every exam changes nothing; `automated_checks.py` has no warnings for
+  the six courses touched. Human Geography: right answer longest 0.25, shortest 0.16;
+  wrong choices that are another question's answer 0.40 of statements and 0.88 of names
+  (0.41 and 0.93 at 3.7.0: the concept tables, as before). Environmental Science: 0.02
+  and 0.43 (0.02 and 0.48). The Flutter tests ran in CI on each push.
 - **A warning that is not new.** `validate_content.py` warns that in Statistics the right
   answer is the longest option 46% of the time. It has done so since 3.7.0 (44% at
   3.6.0): the graph questions offer four numbers of equal length, and the validator
