@@ -230,21 +230,37 @@ class TestAssembler {
     Iterable<Question> of(Difficulty d) => src.where((q) => q.difficulty == d);
     // Each section gets its share, in this module's difficulty mix; a
     // section short of one difficulty borrows from its nearest.
+    final want = mix.allocate(m.count);
+    final split = {
+      for (final e in targets.entries) e.key: mix.allocate(e.value),
+    };
+    // Rounding section by section drifts from the module's mix: move single
+    // questions between difficulties, inside a section, until it agrees.
+    for (var i = 0; i < m.count && split.isNotEmpty; i++) {
+      int total(int d) => split.values.fold(0, (s, v) => s + v[d]);
+      final over = [0, 1, 2].where((d) => total(d) > want[d]).toList();
+      final under = [0, 1, 2].where((d) => total(d) < want[d]).toList();
+      if (over.isEmpty || under.isEmpty) break;
+      final o = over.first;
+      final from = split.values.reduce((a, b) => a[o] >= b[o] ? a : b);
+      from[o]--;
+      from[under.first]++;
+    }
     for (final e in targets.entries) {
       final before = picked.length;
-      final split = mix.allocate(e.value);
       for (final d in Difficulty.values) {
-        take(of(d).where((q) => q.section == e.key), split[d.index]);
+        final n = split[e.key]![d.index];
+        take(of(d).where((q) => q.section == e.key), n);
       }
       for (final d in mix.fillOrder) {
         final need = e.value - (picked.length - before);
         take(of(d).where((q) => q.section == e.key), need);
       }
     }
-    final want = mix.allocate(m.count);
     for (final d in Difficulty.values) {
       final have = picked.where((q) => q.difficulty == d).length;
-      take(of(d), want[d.index] - have);
+      final room = m.count - picked.length;
+      take(of(d), min(want[d.index] - have, room));
     }
     // Borrow from the nearest difficulty if a bucket ran dry.
     for (final d in mix.fillOrder) {

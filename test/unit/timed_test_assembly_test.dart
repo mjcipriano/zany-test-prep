@@ -252,6 +252,43 @@ void main() {
       expect(_ascending(second), isTrue);
     });
 
+    test('uneven shares still give the module its size and its mix', () {
+      final bundle = _sectionedBundle({'a': 90, 'b': 90, 'c': 90, 'e': 90});
+      const sat = {'a': 28.0, 'b': 26.0, 'c': 26.0, 'e': 20.0};
+      final a = TestAssembler(
+        bundle.questions,
+        const TimedTestPlan(
+          modules: [
+            TestModule(
+              name: 'M1',
+              domain: 'd',
+              count: 27,
+              minutes: 32,
+              shares: sat,
+            ),
+            TestModule(
+              name: 'M2',
+              domain: 'd',
+              count: 27,
+              minutes: 32,
+              shares: sat,
+            ),
+          ],
+          adaptive: AdaptiveSpec(enabled: true),
+        ),
+        Random(7),
+      );
+      final module = a.buildModule(0);
+      expect(module, hasLength(27));
+      expect(_bySection(module), {'a': 8, 'b': 7, 'c': 7, 'e': 5});
+      expect(_mix(module), {
+        Difficulty.easy: 9,
+        Difficulty.medium: 9,
+        Difficulty.hard: 9,
+      });
+      expect(_ascending(module), isTrue);
+    });
+
     test('shares are read from exam.yaml', () {
       final m = TestModule.fromJson({
         'name': 'M',
