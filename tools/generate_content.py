@@ -139,6 +139,7 @@ class Builder:
                     self.reading[spec.source], [n for _, n in spec.tiers])
         self.cross_text = passages.build_cross_text(self.rng)
         self._skill_rngs = {}
+        self._in_bank = False
         self.lessons = []
         self.questions_by_lesson = {}
         self.bank_files = {}
@@ -172,7 +173,13 @@ class Builder:
         return q
 
     def rng_for(self, spec: SkillSpec) -> random.Random:
-        """The exam's RNG, or the skill's own for ``isolated`` skills."""
+        """The exam's RNG, or the skill's own for ``isolated`` skills and for the
+        practice bank of ``own_bank`` skills."""
+        if spec.own_bank and self._in_bank and not spec.isolated:
+            key = spec.skill + ":bank"
+            if key not in self._skill_rngs:
+                self._skill_rngs[key] = random.Random(self.plan.seed ^ zlib.crc32(key.encode()))
+            return self._skill_rngs[key]
         if not spec.isolated:
             return self.rng
         if spec.skill not in self._skill_rngs:
@@ -183,7 +190,7 @@ class Builder:
     def signature(self, body: dict, spec: SkillSpec | None = None) -> str:
         if self.plan.stem_signatures:
             return item_signature_stem(body)
-        full = self.plan.full_signatures or (spec is not None and spec.isolated)
+        full = self.plan.full_signatures or (spec is not None and (spec.isolated or (spec.own_bank and self._in_bank)))
         return item_signature_full(body) if full else item_signature(body)
 
     def _draw(self, fns, diff: str, domain: str, index: int, *, tries: int,
@@ -203,6 +210,12 @@ class Builder:
             k = self.signature(body, spec)
             if k in self.seen:
                 continue
+            if spec is not None and spec.own_bank and self._in_bank:
+                # the skill's lessons were recorded under the coarser signature
+                coarse = item_signature(body)
+                if coarse in self.seen:
+                    continue
+                self.seen.add(coarse)
             if self.plan.stem_signatures:
                 # also satisfy the validator's coarser near-duplicate rule
                 # (prompt + option set, with sub/superscripts ignored)
@@ -294,6 +307,7 @@ class Builder:
             target = spec.bank_per_tier or self.plan.bank_per_kind.get(domain, 0)
             if target <= 0:
                 continue
+            self._in_bank = True
             for diff, _n in spec.tiers:
                 lid = self.lesson_id(spec, diff)
                 qs = []
@@ -312,6 +326,7 @@ class Builder:
                     idx += 1
                 if qs:
                     self.bank_files[f"{lid}-bank"] = (domain, qs)
+            self._in_bank = False
         if self.plan.long_passage_sets:
             self.build_passage_set_bank()
 

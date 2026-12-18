@@ -48,8 +48,17 @@ the gaps, release right after, don't wait") on 2026-12-18.
   freedom, independence against homogeneity, the null hypothesis, conclusions, the
   meaning of the P-value, the cell that contributes most. Every answer is recomputed in
   `tools/tests/test_report_fixes.py`. The course is now 1,220 questions.
-- **Checks.** Tooling suite and validator as recorded below in this entry's commit
-  message; Flutter tests in CI.
+- **SAT, PSAT and ACT: a practice bank for circles, right triangles and trigonometry.**
+  These three skills had 24 lesson questions each and no bank, so about one practice
+  test in five met one of them. Each now has 60 a tier (40 on the PSAT) from its
+  existing seven, six and eight families, drawn from the skill's own stream
+  (`SkillSpec.own_bank`), so no existing question changed: 540 new questions on the
+  SAT, 360 on the PSAT, 540 on the ACT. The PSAT 8/9, which does not test circles or
+  trigonometry, keeps them as lessons only. The answer-key audit passes for all three
+  exams; fourteen samples were worked by hand.
+- **Checks.** Tooling suite passes (521 tests); validator: 23 of 23 exams pass with no
+  warnings; `automated_checks.py` reports no failures for SAT, PSAT and ACT. Flutter
+  tests run in CI.
 - **Not done.** Everything else in `docs/gap-report.md`: the reading, passage, source and
   data content (C), reasoning families and a real hard tier (B, D), missing topics (E),
   PSAT scope (F), free-response substitutes and calculator pools (H), the rest of E8.

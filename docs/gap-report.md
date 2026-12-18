@@ -67,8 +67,10 @@ whatever the size of each part of the bank. ACT Reading and the two AP English c
 are still dealt by passage set. A weight cannot make a thin part of the bank varied:
 SAT Craft and Structure, ACT Production of Writing and ACT evaluation of models now
 come up in their true proportion and will repeat sooner, so C, E and F matter more, not
-less. AP Statistics has chi-square tests for two-way tables (its G1). Everything else
-in this report is still open.
+less. AP Statistics has chi-square tests for two-way tables (its G1). Circles, right
+triangles and trigonometry have a practice bank on the SAT, PSAT and ACT (SAT G4, in
+part: the families are the existing ones; unit-circle and more circle-equation forms
+are still to write). Everything else in this report is still open.
 
 | # | What | Where | How many | Cause |
 |---|---|---|---|---|

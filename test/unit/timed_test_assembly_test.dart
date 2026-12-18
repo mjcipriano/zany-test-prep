@@ -68,7 +68,7 @@ ContentBundle _sectionedBundle(Map<String, int> perSection) =>
     ContentBundle.fromJson({
       'exam': {
         'exam_id': 'x',
-        'exam_name': 'X',
+        'exam_name': 'One domain whose sections differ in size',
         'domains': ['d'],
       },
       'skills': {
@@ -178,7 +178,7 @@ void main() {
         bundle.questions,
         const TimedTestPlan(
           modules: [
-            TestModule(name: 'M', domain: 'd', count: 20, minutes: 20),
+            TestModule(name: 'Module', domain: 'd', count: 20, minutes: 20),
           ],
         ),
         Random(3),

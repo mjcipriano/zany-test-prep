@@ -47,6 +47,10 @@ class SkillSpec:
     # duplicate detection). Skills added to an existing exam set this so the
     # rest of that exam's bank stays byte-for-byte identical.
     isolated: bool = False
+    # Draw only this skill's practice bank from its own seeded RNG; its lessons stay
+    # on the exam's. For giving a bank to a skill that had none without changing any
+    # question the exam already has.
+    own_bank: bool = False
 
     @property
     def family_key(self) -> str:
@@ -158,8 +162,9 @@ SAT_MATH = [
     SkillSpec("proportions"), SkillSpec("data_analysis"),
     SkillSpec("statistics"), SkillSpec("probability"),
     SkillSpec("area_volume"),
-    SkillSpec("circles", tiers=SMALL3), SkillSpec("right_triangles", tiers=SMALL3),
-    SkillSpec("trigonometry", tiers=SMALL3),
+    SkillSpec("circles", tiers=SMALL3, bank_per_tier=60, own_bank=True),
+    SkillSpec("right_triangles", tiers=SMALL3, bank_per_tier=60, own_bank=True),
+    SkillSpec("trigonometry", tiers=SMALL3, bank_per_tier=60, own_bank=True),
     SkillSpec("word_problems"), SkillSpec("absolute_value"),
     SkillSpec("exponential"), SkillSpec("two_way_tables"),
     SkillSpec("scatterplots"),
@@ -202,7 +207,10 @@ SAT_PLAN = ExamPlan(
     domain_slug={"reading_writing": "rw", "math": "math"},
     skill_titles=SKILL_TITLES,
     bank_per_kind={"math": 260, "reading_writing": 500},
-    no_bank_skills=frozenset({"circles", "right_triangles", "trigonometry"}),
+    # Circles, right triangles and trigonometry have a practice bank of 60 a tier from
+    # their own stream (SkillSpec.own_bank): half of the test's Geometry and Trigonometry
+    # questions come from them. PSAT 8/9 does not test circles or trigonometry and keeps
+    # them, and right triangles, as lessons only.
 )
 
 # --------------------------------------------------------------------------- #
@@ -231,8 +239,9 @@ ACT_MATH = [
     SkillSpec("absolute_value"), SkillSpec("polynomials"),
     SkillSpec("functions"), SkillSpec("quadratics"), SkillSpec("exponential"),
     SkillSpec("sequences"), SkillSpec("logarithms"),
-    SkillSpec("area_volume"), SkillSpec("circles", tiers=SMALL3),
-    SkillSpec("right_triangles", tiers=SMALL3), SkillSpec("trigonometry", tiers=SMALL3),
+    SkillSpec("area_volume"), SkillSpec("circles", tiers=SMALL3, bank_per_tier=60, own_bank=True),
+    SkillSpec("right_triangles", tiers=SMALL3, bank_per_tier=60, own_bank=True),
+    SkillSpec("trigonometry", tiers=SMALL3, bank_per_tier=60, own_bank=True),
     SkillSpec("angles_polygons"), SkillSpec("coordinate_geometry"),
     SkillSpec("statistics"), SkillSpec("probability"), SkillSpec("data_analysis"),
     SkillSpec("two_way_tables"), SkillSpec("scatterplots"),
@@ -333,8 +342,7 @@ ACT_PLAN = ExamPlan(
     skill_titles={**SKILL_TITLES, **ACT_TITLE_OVERRIDES},
     # ACT Math has had four options, like the other sections, since the 2025 enhancements.
     bank_per_kind={"english": 200, "math": 160, "science": 150},
-    no_bank_skills=frozenset({"circles", "right_triangles", "trigonometry",
-                              "conflicting_viewpoints"}),
+    no_bank_skills=frozenset({"conflicting_viewpoints"}),
     transforms=[act_no_change],
     exclude_family=_act_exclude,
     accept_body=_act_accept,
@@ -353,7 +361,8 @@ PSAT_PLAN = replace(SAT_PLAN, exam_id="psat", exam_name="PSAT", seed=20261213,
 # and the densest third of the reading passages is left out.
 PSAT89_PLAN = replace(PSAT_PLAN, exam_id="psat89", exam_name="PSAT 8/9", seed=20261216,
                       tier_levels={"medium": ("easy", "medium"), "hard": ("medium", "hard", "medium")},
-                      reading_ceiling=2 / 3)
+                      reading_ceiling=2 / 3,
+                      no_bank_skills=frozenset({"circles", "right_triangles", "trigonometry"}))
 
 PLANS = {"sat": SAT_PLAN, "psat": PSAT_PLAN, "psat89": PSAT89_PLAN, "act": ACT_PLAN}
 
