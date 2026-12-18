@@ -8,10 +8,12 @@ from .concept_gen import topic
 # Pairs of concepts too close to be offered against each other (one is a kind
 # of the other, or a situation showing one fairly shows both).
 OVERLAPS = {
-    "gov_foundations": "popular sovereignty ~ participatory democracy",
+    "gov_foundations": ("popular sovereignty ~ participatory democracy, Gettysburg Address, Declaration of Independence; "
+                        "natural rights ~ Declaration of Independence; social contract ~ Declaration of Independence; "
+                        "Declaration of Independence ~ Gettysburg Address; republicanism ~ Gettysburg Address"),
     "gov_federalism": ("federalism ~ concurrent powers, reserved powers, enumerated powers; "
                        "McCulloch v. Maryland ~ necessary and proper clause, supremacy clause; "
-                       "commerce clause ~ United States v. Lopez, enumerated powers"),
+                       "commerce clause ~ United States v. Lopez, enumerated powers; federalism ~ Federalist No. 39"),
     "gov_congress": "oversight ~ power of the purse",
     "gov_presidency": "veto ~ pocket veto; rule making ~ bureaucratic discretion",
     "gov_judiciary": ("judicial review ~ Marbury v. Madison, judicial activism; stare decisis ~ precedent, judicial restraint; "
@@ -22,7 +24,9 @@ OVERLAPS = {
     "gov_rights": ("equal protection clause ~ Brown v. Board of Education, de jure segregation; "
                    "de jure segregation ~ Brown v. Board of Education; civil disobedience ~ Letter from Birmingham Jail"),
     "gov_ideology": ("fiscal policy ~ Keynesian economics, supply-side economics; "
-                     "conservative ideology ~ supply-side economics; liberal ideology ~ Keynesian economics"),
+                     "conservative ideology ~ supply-side economics; liberal ideology ~ Keynesian economics; "
+                     "free enterprise ~ The Wealth of Nations, libertarian ideology, conservative ideology, supply-side economics; "
+                     "The Wealth of Nations ~ libertarian ideology"),
     "gov_participation": "linkage institution ~ political party; rational-choice voting ~ prospective voting",
     "gov_elections": "Electoral College ~ winner-take-all; super PAC ~ Citizens United v. FEC",
 }
@@ -50,6 +54,8 @@ Federalist No. 10 | the essay arguing that a large republic controls the dangers
 Brutus No. 1 | the Anti-Federalist essay arguing that a large national government would threaten liberty and the states | An essay warns that the necessary and proper clause and supremacy clause will swallow the state governments. | A writer insists that a free republic can survive only in a small territory. | documents
 Federalist No. 51 | the essay arguing that separation of powers and checks and balances keep government from abusing power | Madison writes that "ambition must be made to counteract ambition." | An essay explains that each branch must be given the means to resist the others. | documents
 Articles of Confederation | the first national framework, which created a weak central government with no power to tax | Congress could ask the states for money but could not make them pay. | The national government had no executive and no national courts. | documents
+Declaration of Independence | the 1776 document that justified independence by appeal to natural rights and the consent of the governed | A document holds that governments derive "their just powers from the consent of the governed." | A text lists a king's abuses and asserts a people's right to alter or abolish a government that destroys their rights. | documents
+Gettysburg Address | Lincoln's 1863 speech that restated equality and government by the people as the nation's founding ideals | At a battlefield cemetery, a president says the nation was "dedicated to the proposition that all men are created equal." | A wartime speech resolves that "government of the people, by the people, for the people, shall not perish from the earth." | documents
 """),
     _t("gov_federalism", "The Constitution & Federalism",
        "The Constitution divides power among three branches and between the national government and the states. Where "
@@ -68,6 +74,7 @@ block grant | federal money given to states for a broad purpose, with few condit
 unfunded mandate | a federal requirement that states must follow without receiving money to pay for it | Washington orders states to make public buildings accessible but provides no funds. | A federal law requires costly new testing by states at their own expense. | grants
 McCulloch v. Maryland | the decision that upheld implied powers and barred states from taxing the national government | The Court ruled that Congress could create a national bank and that a state could not tax it. | A ruling held that the necessary and proper clause gives Congress powers beyond those listed. | cases
 United States v. Lopez | the decision that limited Congress's commerce power by striking down a federal ban on guns near schools | The Court held that carrying a gun in a school zone is not economic activity Congress may regulate. | A ruling marked the first limit on the commerce clause in decades, favoring the states. | cases
+Federalist No. 39 | the essay arguing that the Constitution sets up a republic that is partly national and partly federal | Madison calls the proposed government "neither a national nor a federal Constitution, but a composition of both." | An essay notes that the House would draw its power from the people and the Senate from the states as equals. | structure
 """),
     # ---- Unit 2: Interactions Among Branches -------------------------------------------------------
     _t("gov_congress", "Congress",
@@ -153,6 +160,7 @@ affirmative action | policies meant to increase opportunities for groups that ha
 de jure segregation | separation of groups that is required by law | A state statute orders separate railroad cars for Black and white passengers. | Laws assign children to different schools according to race. | policies
 de facto segregation | separation of groups that results from circumstances such as housing patterns, not from law | Schools are largely of one race because neighborhoods are. | No statute requires it, yet a city's districts remain divided by race. | policies
 Nineteenth Amendment | the amendment that guaranteed women the right to vote | After decades of campaigning, women vote in the 1920 election nationwide. | A constitutional change bars denying the vote on account of sex. | constitution
+Emancipation Proclamation | Lincoln's 1863 wartime order declaring enslaved people free in the states then in rebellion | Acting as commander in chief, a president declares that people held as slaves in rebelling states "are, and henceforward shall be free." | A wartime order frees enslaved people only where a rebellion is under way, so an amendment is later needed to end slavery everywhere. | constitution
 """),
     # ---- Unit 4: Political Ideologies and Beliefs -----------------------------------------------
     _t("gov_ideology", "Ideology, Public Opinion & Policy",
@@ -162,6 +170,8 @@ political socialization | the process by which people acquire their political be
 liberal ideology | the belief that government should act to promote equality and regulate the economy, while protecting personal freedoms | A voter favors more spending on social programs and stricter rules for business. | A candidate calls for expanded public health insurance. | ideologies
 conservative ideology | the belief in limited government involvement in the economy, lower taxes and traditional social values | A voter wants lower taxes and fewer business regulations and supports laws that uphold traditional social values. | A candidate calls for a stronger military, lower taxes and a return to traditional values. | ideologies
 libertarian ideology | the belief that government should stay out of both economic and personal matters as far as possible | A voter opposes both business regulation and laws restricting private behavior. | A candidate wants minimal taxes and minimal government in every area of life. | ideologies
+free enterprise | an economic system in which individuals and businesses compete in markets with little government regulation | A voter says that prices and wages should be set by buyers and sellers, not by a government board. | A shop owner argues that anyone should be free to open a rival store and compete for her customers. | beliefs
+The Wealth of Nations | Adam Smith's 1776 book arguing that self-interest and competition in free markets serve the public good | A writer argues that the baker supplies bread out of regard for his own interest, and that competition turns this to everyone's benefit. | A book claims that people seeking their own gain are led, as if by an invisible hand, to promote the good of society. | beliefs
 Keynesian economics | the view that government should raise spending or cut taxes to boost demand in a downturn | During a recession, Congress funds public works to create jobs. | An economist urges deficit spending to revive a weak economy. | economics
 supply-side economics | the view that cutting taxes and regulation encourages production and growth | A president argues that lower tax rates will lead businesses to invest and hire. | A plan reduces taxes on companies to stimulate output. | economics
 fiscal policy | the government's use of taxing and spending to influence the economy | Congress and the president agree on a tax cut and a spending bill. | Lawmakers debate whether to raise taxes to reduce the deficit. | economics

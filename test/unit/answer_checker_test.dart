@@ -90,6 +90,28 @@ void main() {
         isTrue,
       );
     });
+    test('a long decimal rounded or cut off to fill the field', () {
+      final q = _spr(value: 5 / 18, accepted: ['5/18']);
+      expect(checker.checkProduced(q, '5/18'), isTrue);
+      expect(checker.checkProduced(q, '0.2778'), isTrue);
+      expect(checker.checkProduced(q, '.2777'), isTrue);
+      expect(checker.checkProduced(q, '0.277'), isTrue);
+      expect(checker.checkProduced(q, '0.278'), isTrue);
+      expect(checker.checkProduced(q, '0.28'), isFalse);
+      expect(checker.checkProduced(q, '0.3'), isFalse);
+      expect(checker.checkProduced(q, '0.279'), isFalse);
+      final neg = _spr(value: -2 / 3, accepted: ['-2/3']);
+      expect(checker.checkProduced(neg, '-0.666'), isTrue);
+      expect(checker.checkProduced(neg, '−.6667'), isTrue);
+      expect(checker.checkProduced(neg, '-0.67'), isFalse);
+    });
+    test('an exact decimal is not loosened', () {
+      final q = _spr(value: 0.29, accepted: ['0.29']);
+      expect(checker.checkProduced(q, '0.290'), isTrue);
+      expect(checker.checkProduced(q, '0.289'), isFalse);
+      expect(checker.checkProduced(q, '0.300'), isFalse);
+      expect(checker.checkProduced(_spr(), '12.01'), isFalse);
+    });
     test('empty input is wrong', () {
       expect(checker.checkProduced(_spr(value: 12), ''), isFalse);
     });

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 
-from .ap_core import F, coef, m, nz, num, pi, pick, poly, root, sg, sup, table, table_of, text
+from .ap_core import F, coef, ep, m, nz, num, pi, pick, poly, root, sg, sup, table, table_of, text
 
 DNE = "The limit does not exist."
 
@@ -83,12 +83,12 @@ def lim_algebraic(rng, d):
                 (0, "0/0 is indeterminate: factor the difference of cubes."),
                 (2 * a * a, "The remaining factor is x² + ax + a², which tends to 3a².")],
                sub="evaluate_limits", tags=["limits", "factoring"],
-               why=f"x³ − {a ** 3} = (x − {a})(x² + {a}x + {a * a}). After cancelling, substitute "
+               why=f"x³ − {a ** 3} = (x − {a})(x² + {a}x + {a * a}). After canceling, substitute "
                    f"x = {a}: 3·{a * a} = {val}.")
 
 
 def lim_infinity(rng, d):
-    """End behaviour of rational functions (and a radical at −∞)."""
+    """End behavior of rational functions (and a radical at −∞)."""
     p, q = nz(rng, -6, 6), nz(rng, 2, 7)
     b, c = nz(rng, -9, 9), nz(rng, -9, 9)
     if d == "easy":
@@ -247,7 +247,7 @@ def lim_discontinuity(rng, d):
                        (-b, "That is a zero of the numerator: an x-intercept."),
                        (-c, "Solve x − c = 0 for the asymptote.")],
                    sub="discontinuities", tags=["continuity", "asymptotes"],
-                   why=f"After cancelling (x {sg(-a)}), the denominator is still zero at x = {m(c)} while "
+                   why=f"After canceling (x {sg(-a)}), the denominator is still zero at x = {m(c)} while "
                        f"the numerator is not, so there is a vertical asymptote at x = {m(c)}.")
     if d == "medium":
         return num(rng, f"Let f(x) = {f}. At what value of x does f have a removable discontinuity?",
@@ -348,7 +348,7 @@ def dv_power(rng, d):
 
 
 def dv_definition(rng, d):
-    """Recognise a limit as a derivative; average vs instantaneous rate."""
+    """Recognize a limit as a derivative; average vs instantaneous rate."""
     a, n = rng.randint(1, 4), rng.choice([2, 3, 4])
     if d == "easy":
         val = n * a ** (n - 1)
@@ -466,13 +466,13 @@ def dv_transcendental(rng, d):
                    why=f"f′(x) = {m(a)} + ({m(b)})/x, so f′({k}) = {m(val)}.")
     k = rng.randint(1, 4)
     val = a * (k + 1)
-    return text(rng, f"If f(x) = {coef(a, 'x')}eˣ, what is f′({k})?", f"{m(val)}e{sup(k)}",
-                [(f"{m(a)}e{sup(k)}", "The product rule gives two terms: a·eˣ + ax·eˣ."),
-                 (f"{m(a * k)}e{sup(k)}", "Add the term from differentiating x as well."),
-                 (f"{m(a * k)}e{sup(k - 1)}", "eˣ is its own derivative; the power rule does not apply to it."),
-                 (f"{m(val)}e", "Evaluate eˣ at the given point.")],
+    return text(rng, f"If f(x) = {coef(a, 'x')}eˣ, what is f′({k})?", coef(val, ep(k)),
+                [(coef(a, ep(k)), "The product rule gives two terms: a·eˣ + ax·eˣ."),
+                 (coef(a * k, ep(k)), "Add the term from differentiating x as well."),
+                 (coef(a * k, ep(k - 1)), "eˣ is its own derivative; the power rule does not apply to it."),
+                 (coef(val, "e"), "Evaluate eˣ at the given point.")],
                 sub="transcendental", tags=["derivative", "product-rule"],
-                why=f"f′(x) = {m(a)}eˣ + {m(a)}x·eˣ = {m(a)}(1 + x)eˣ, so f′({k}) = {m(val)}e{sup(k)}.")
+                why=f"f′(x) = {m(a)}eˣ + {m(a)}x·eˣ = {m(a)}(1 + x)eˣ, so f′({k}) = {coef(val, ep(k))}.")
 
 
 def dv_estimate(rng, d):
@@ -666,13 +666,13 @@ def ch_exp_log(rng, d):
     """Chain rule with exponentials and logarithms."""
     k, a = rng.randint(2, 5), rng.randint(1, 3)
     if d == "easy":
-        return text(rng, f"If f(x) = e^({k}x), what is f′({a})?", f"{k}e{sup(k * a)}",
-                    [(f"e{sup(k * a)}", f"Multiply by the derivative of the exponent, {k}."),
-                     (f"{k * a}e{sup(k * a)}", "Multiply by the derivative of the exponent, not the exponent."),
-                     (f"{k}e{sup(k * a - 1)}", "The power rule does not apply to e raised to x."),
-                     (f"{k}e{sup(a)}", "Evaluate the exponent at the point.")],
+        return text(rng, f"If f(x) = e^({k}x), what is f′({a})?", f"{k}{ep(k * a)}",
+                    [(f"{ep(k * a)}", f"Multiply by the derivative of the exponent, {k}."),
+                     (f"{k * a}{ep(k * a)}", "Multiply by the derivative of the exponent, not the exponent."),
+                     (f"{k}{ep(k * a - 1)}", "The power rule does not apply to e raised to x."),
+                     (f"{k}{ep(a)}", "Evaluate the exponent at the point.")],
                     sub="chain_rule", tags=["chain-rule", "exponential"],
-                    why=f"f′(x) = {k}e^({k}x), so f′({a}) = {k}e{sup(k * a)}.")
+                    why=f"f′(x) = {k}e^({k}x), so f′({a}) = {k}{ep(k * a)}.")
     if d == "medium":
         b = rng.randint(1, 6)
         val = F(k, k * a + b)
@@ -975,7 +975,7 @@ def aa_optimization(rng, d):
         return num(rng, f"A rectangle has a perimeter of {p} meters. What is the greatest possible area, in "
                         f"square meters?", val,
                    [(F(p, 2) ** 2, "Each side of the best rectangle is a quarter of the perimeter."),
-                    (F(p * p, 8), "Maximise x(p/2 − x)."), (F(p, 4), "That is the side length, not the area.")],
+                    (F(p * p, 8), "Maximize x(p/2 − x)."), (F(p, 4), "That is the side length, not the area.")],
                    sub="optimization", tags=["optimization"],
                    why=f"With sides x and {p // 2} − x, the area x({p // 2} − x) peaks at x = {m(F(p, 4))}, "
                        f"a square of area {m(val)}.")
@@ -986,7 +986,7 @@ def aa_optimization(rng, d):
                         f"river; no fence is needed along the river. What is the greatest possible area, in "
                         f"square meters?", val,
                    [(F(L * L, 16), "With only three sides fenced, the best pen is not a square."),
-                    (F(L * L, 4), "Maximise x(L − 2x)."), (F(L, 2), "That is the length of the long side.")],
+                    (F(L * L, 4), "Maximize x(L − 2x)."), (F(L, 2), "That is the length of the long side.")],
                    sub="optimization", tags=["optimization"],
                    why=f"With width x, the area is x({L} − 2x), which peaks at x = {L // 4}: "
                        f"{L // 4} × {L // 2} = {m(val)}.")
@@ -1000,7 +1000,7 @@ def aa_optimization(rng, d):
 
 
 def aa_sign_chart(rng, d):
-    """Read behaviour of f from the signs of f′ and f″."""
+    """Read behavior of f from the signs of f′ and f″."""
     a, b, c = sorted(rng.sample(range(-5, 8), 3))
     signs = rng.choice([("+", "−", "+"), ("−", "+", "−"), ("+", "−", "−"), ("−", "+", "+"), ("+", "+", "−"), ("−", "−", "+")])
     which = "f′" if d != "hard" else "f″"
@@ -1165,11 +1165,11 @@ def in_substitution(rng, d):
     a, p = rng.randint(1, 4), rng.choice([2, 3])
     e = a ** p
     return text(rng, f"What is the value of the integral of x{sup(p - 1) if p > 2 else ''}·e^(x{sup(p)}) from "
-                     f"x = 0 to x = {a}?", f"(e{sup(e)} − 1)/{p}",
-                [(f"e{sup(e)} − 1", f"With u = x{sup(p)}, the differential brings a factor of 1/{p}."),
-                 (f"e{sup(e)}/{p}", f"Subtract the value at the lower limit, e⁰/{p}."),
-                 (f"(e{sup(a)} − 1)/{p}", "Change the upper limit to its u-value."),
-                 (f"{a ** (p - 1)}e{sup(e)}", "That is the integrand at the upper limit.")],
+                     f"x = 0 to x = {a}?", f"({ep(e)} − 1)/{p}",
+                [(f"{ep(e)} − 1", f"With u = x{sup(p)}, the differential brings a factor of 1/{p}."),
+                 (f"{ep(e)}/{p}", f"Subtract the value at the lower limit, e⁰/{p}."),
+                 (f"({ep(a)} − 1)/{p}", "Change the upper limit to its u-value."),
+                 (coef(a ** (p - 1), ep(e)), "That is the integrand at the upper limit.")],
                 sub="substitution", tags=["substitution"],
                 why=f"Let u = x{sup(p)}, du = {p}x{sup(p - 1) if p > 2 else ''} dx. The integral is "
                     f"(1/{p})e^u from 0 to {e}.")
@@ -1256,7 +1256,7 @@ def de_separable(rng, d):
 
 
 def de_verify(rng, d):
-    """Recognise a solution or a proportional-growth statement."""
+    """Recognize a solution or a proportional-growth statement."""
     k = rng.randint(2, 6)
     if d == "easy":
         k = rng.choice([-9, -7, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9])
@@ -1320,7 +1320,7 @@ def de_exponential(rng, d):
 
 
 def de_general(rng, d):
-    """General solutions and behaviour of solution curves."""
+    """General solutions and behavior of solution curves."""
     p = nz(rng, -3, 4) * 2
     q = rng.randint(-5, 5)
     if d == "easy":

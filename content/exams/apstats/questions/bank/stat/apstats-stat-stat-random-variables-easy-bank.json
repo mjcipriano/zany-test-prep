@@ -101,39 +101,64 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "X has mean 12 and standard deviation 6. What is the mean of Y = 2X + 20?",
+    "subskill": "probability_distributions",
+    "prompt": "X is the number of customers in line at a bakery when a shopper arrives. One probability is missing from the table. What is P(X = 0)?",
     "choices": [
       {
         "id": "A",
-        "text": "44",
-        "rationale": "Correct."
+        "text": "0.8",
+        "rationale": "That is the sum of the other four. Subtract it from 1."
       },
       {
         "id": "B",
-        "text": "64",
-        "rationale": "Multiply first, then add."
+        "text": "0.2",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "32",
-        "rationale": "Multiply by the coefficient."
+        "text": "0.05",
+        "rationale": "The five probabilities must add to 1."
       },
       {
         "id": "D",
-        "text": "24",
-        "rationale": "Add the constant."
+        "text": "0.1",
+        "rationale": "Recheck which values of the variable qualify."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "E(Y) = 2(12) + 20 = 44.",
+    "correct_choice": "B",
+    "explanation": "The probabilities add to 1: 1 − (0.25 + 0.3 + 0.15 + 0.1) = 0.2.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "linear_transformation",
-      "family:rv_linear"
+      "random_variable",
+      "table",
+      "family:rv_table_prob"
     ],
-    "answer_verification": "44"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X, the number of customers in line at a bakery when a shopper arrives",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "?",
+            "0.25",
+            "0.3",
+            "0.15",
+            "0.1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.2"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-easy-b0003",
@@ -147,231 +172,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "expected_value",
-    "prompt": "What is the expected value of X?",
+    "prompt": "Let X be the number of defective bulbs in a randomly chosen pack of four. The graph shows the probability distribution of X. What is the probability that X is at most 3?",
     "choices": [
       {
         "id": "A",
-        "text": "2.5",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.25",
+        "rationale": "That is the probability of the opposite event, that X is not at most 3."
       },
       {
         "id": "B",
-        "text": "10",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.65",
+        "rationale": "“At most 3” includes X = 3 itself."
       },
       {
         "id": "C",
-        "text": "15",
-        "rationale": "Multiply each value by its probability, then add."
+        "text": "0.10",
+        "rationale": "That is P(X = 3) alone. Add the bars for every value that is at most 3."
       },
       {
         "id": "D",
-        "text": "5",
+        "text": "0.75",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "E(X) = 0(0.25) + 5(0.5) + 10(0.25) = 5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "random_variable",
-      "family:rv_expected"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Probability distribution of X",
-        "headers": [
-          "x",
-          "0",
-          "5",
-          "10"
-        ],
-        "rows": [
-          [
-            "P(X = x)",
-            "0.25",
-            "0.5",
-            "0.25"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "5"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-easy-b0004",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "X has mean 31 and standard deviation 7. What is the mean of Y = 5X + 5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "36",
-        "rationale": "Multiply by the coefficient."
-      },
-      {
-        "id": "B",
-        "text": "180",
-        "rationale": "Multiply first, then add."
-      },
-      {
-        "id": "C",
-        "text": "160",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "155",
-        "rationale": "Add the constant."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "E(Y) = 5(31) + 5 = 160.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "linear_transformation",
-      "family:rv_linear"
-    ],
-    "answer_verification": "160"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-easy-b0005",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "A commute has two parts with mean times 38 and 13 minutes. What is the mean total time?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "51 minutes",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "25 minutes",
-        "rationale": "Add the means."
-      },
-      {
-        "id": "C",
-        "text": "25.5 minutes",
-        "rationale": "The total, not the average."
-      },
-      {
-        "id": "D",
-        "text": "102 minutes",
-        "rationale": "Recheck the set-up and the arithmetic."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Means add: 38 + 13 = 51.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "sum",
-      "family:rv_combine"
-    ],
-    "answer_verification": "51 minutes"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-easy-b0006",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "A commute has two parts with mean times 39 and 5 minutes. What is the mean total time?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "44 minutes",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "34 minutes",
-        "rationale": "Add the means."
-      },
-      {
-        "id": "C",
-        "text": "88 minutes",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "D",
-        "text": "22 minutes",
-        "rationale": "The total, not the average."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Means add: 39 + 5 = 44.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "sum",
-      "family:rv_combine"
-    ],
-    "answer_verification": "44 minutes"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-easy-b0007",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "expected_value",
-    "prompt": "Let X be the number of items a randomly chosen customer buys at a kiosk. The graph shows the probability distribution of X. What is the probability that X is more than 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.95",
-        "rationale": "That is the probability of the opposite event, that X is not more than 4."
-      },
-      {
-        "id": "B",
-        "text": "0.15",
-        "rationale": "That is P(X = 4) alone. Add the bars for every value that is more than 4."
-      },
-      {
-        "id": "C",
-        "text": "0.05",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.20",
-        "rationale": "“More than 4” does not include X = 4 itself."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "P(X > 4) = 0.05 = 0.05, the sum of the bars for X = 5.",
+    "explanation": "P(X ≤ 3) = 0.15 + 0.35 + 0.15 + 0.10 = 0.75, the sum of the bars for X = 0, 1, 2, 3.",
     "estimated_time_seconds": 90,
     "tags": [
       "random_variable",
@@ -387,8 +212,8 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Items bought by a customer",
-        "x_label": "Number of items",
+        "caption": "Defective bulbs in a pack",
+        "x_label": "Number of defective bulbs",
         "y_label": "Probability",
         "y_min": 0,
         "y_max": 0.4,
@@ -401,32 +226,417 @@
         ],
         "bars": {
           "categories": [
+            "0",
             "1",
             "2",
             "3",
-            "4",
-            "5"
+            "4"
           ],
           "series": [
             {
               "label": "",
               "values": [
-                0.25,
-                0.2,
+                0.15,
                 0.35,
                 0.15,
-                0.05
+                0.1,
+                0.25
               ]
             }
           ]
         },
-        "alt": "1: 0.25; 2: 0.20; 3: 0.35; 4: 0.15; 5: 0.05. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.4. Horizontal axis: Number of items."
+        "alt": "0: 0.15; 1: 0.35; 2: 0.15; 3: 0.10; 4: 0.25. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.4. Horizontal axis: Number of defective bulbs."
+      }
+    },
+    "answer_verification": "0.75"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-easy-b0004",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "expected_value",
+    "prompt": "What is the expected value of X?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "17",
+        "rationale": "Multiply each value by its probability, then add."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "That is the most likely value."
+      },
+      {
+        "id": "C",
+        "text": "5.67",
+        "rationale": "Weight each value by its probability."
+      },
+      {
+        "id": "D",
+        "text": "7.2",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "E(X) = 2(0.1) + 5(0.4) + 10(0.5) = 7.2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "random_variable",
+      "family:rv_expected"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X",
+        "headers": [
+          "x",
+          "2",
+          "5",
+          "10"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.1",
+            "0.4",
+            "0.5"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "7.2"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-easy-b0005",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "interpretation",
+    "prompt": "X is the number of eggs a flock lays in a day. The expected value of X is 21.3. Which interpretation is correct?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "21.3 eggs is the single most likely value of X in any one day",
+        "rationale": "The most likely value is the mode; the expected value is an average."
+      },
+      {
+        "id": "B",
+        "text": "Over a great many days, X would average about 21.3 eggs",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "In the next day, X will be 21.3 eggs",
+        "rationale": "An expected value describes the long run, not one outcome."
+      },
+      {
+        "id": "D",
+        "text": "X is above 21.3 in half of all days",
+        "rationale": "That describes a median."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The expected value of a random variable is its mean: the long-run average over many repetitions.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "random_variable",
+      "interpretation",
+      "family:rv_meaning"
+    ],
+    "answer_verification": "Over a great many days, X would average about 21.3 eggs"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-easy-b0006",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "expected_value",
+    "prompt": "What is the expected value of X?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "30",
+        "rationale": "Multiply each value by its probability, then add."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "Recheck the set-up and the arithmetic."
+      },
+      {
+        "id": "D",
+        "text": "20",
+        "rationale": "Recheck the set-up and the arithmetic."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "E(X) = 0(0.25) + 10(0.5) + 20(0.25) = 10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "random_variable",
+      "family:rv_expected"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X",
+        "headers": [
+          "x",
+          "0",
+          "10",
+          "20"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.25",
+            "0.5",
+            "0.25"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "10"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-easy-b0007",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "probability_distributions",
+    "prompt": "X is the number of defective bulbs in a box of four. One probability is missing from the table. What is P(X = 4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0.07",
+        "rationale": "The five probabilities must add to 1."
+      },
+      {
+        "id": "C",
+        "text": "0.9",
+        "rationale": "That is the sum of the other four. Subtract it from 1."
+      },
+      {
+        "id": "D",
+        "text": "0.2",
+        "rationale": "The five values need not be equally likely."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The probabilities add to 1: 1 − (0.2 + 0.25 + 0.3 + 0.15) = 0.1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "random_variable",
+      "table",
+      "family:rv_table_prob"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X, the number of defective bulbs in a box of four",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.2",
+            "0.25",
+            "0.3",
+            "0.15",
+            "?"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.1"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-easy-b0008",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "probability_distributions",
+    "prompt": "X is the number of free throws a player makes in four attempts. One probability is missing from the table. What is P(X = 4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.03",
+        "rationale": "Recheck which values of the variable qualify."
+      },
+      {
+        "id": "B",
+        "text": "0.2",
+        "rationale": "The five values need not be equally likely."
+      },
+      {
+        "id": "C",
+        "text": "0.95",
+        "rationale": "That is the sum of the other four. Subtract it from 1."
+      },
+      {
+        "id": "D",
+        "text": "0.05",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The probabilities add to 1: 1 − (0.4 + 0.25 + 0.2 + 0.1) = 0.05.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "random_variable",
+      "table",
+      "family:rv_table_prob"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X, the number of free throws a player makes in four attempts",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.4",
+            "0.25",
+            "0.2",
+            "0.1",
+            "?"
+          ]
+        ]
       }
     },
     "answer_verification": "0.05"
   },
   {
-    "question_id": "apstats-stat-stat-random-variables-easy-b0008",
+    "question_id": "apstats-stat-stat-random-variables-easy-b0009",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "probability_distributions",
+    "prompt": "X is the number of calls a help desk receives in one minute. One probability is missing from the table. What is P(X = 2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.2",
+        "rationale": "The five values need not be equally likely."
+      },
+      {
+        "id": "B",
+        "text": "0.15",
+        "rationale": "Recheck which values of the variable qualify."
+      },
+      {
+        "id": "C",
+        "text": "0.3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "0.05",
+        "rationale": "The five probabilities must add to 1."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The probabilities add to 1: 1 − (0.2 + 0.25 + 0.15 + 0.1) = 0.3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "random_variable",
+      "table",
+      "family:rv_table_prob"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X, the number of calls a help desk receives in one minute",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.2",
+            "0.25",
+            "?",
+            "0.15",
+            "0.1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.3"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-easy-b0010",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -516,7 +726,7 @@
     "answer_verification": "0.35"
   },
   {
-    "question_id": "apstats-stat-stat-random-variables-easy-b0009",
+    "question_id": "apstats-stat-stat-random-variables-easy-b0011",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -581,7 +791,7 @@
     "answer_verification": "11"
   },
   {
-    "question_id": "apstats-stat-stat-random-variables-easy-b0010",
+    "question_id": "apstats-stat-stat-random-variables-easy-b0012",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -668,140 +878,5 @@
       }
     },
     "answer_verification": "0.35"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-easy-b0011",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "expected_value",
-    "prompt": "Let X be the number of cars a dealer sells on a randomly chosen day. The graph shows the probability distribution of X. What is the probability that X is at most 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.35",
-        "rationale": "That is P(X = 3) alone. Add the bars for every value that is at most 3."
-      },
-      {
-        "id": "B",
-        "text": "0.40",
-        "rationale": "“At most 3” includes X = 3 itself."
-      },
-      {
-        "id": "C",
-        "text": "0.25",
-        "rationale": "That is the probability of the opposite event, that X is not at most 3."
-      },
-      {
-        "id": "D",
-        "text": "0.75",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "P(X ≤ 3) = 0.20 + 0.10 + 0.10 + 0.35 = 0.75, the sum of the bars for X = 0, 1, 2, 3.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "random_variable",
-      "probability_distribution",
-      "probability",
-      "statistics",
-      "figure",
-      "graph",
-      "fig:sf_probdist",
-      "family:sf_probdist"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Cars sold in a day",
-        "x_label": "Number of cars sold",
-        "y_label": "Probability",
-        "y_min": 0,
-        "y_max": 0.4,
-        "y_ticks": [
-          0,
-          0.1,
-          0.2,
-          0.3,
-          0.4
-        ],
-        "bars": {
-          "categories": [
-            "0",
-            "1",
-            "2",
-            "3",
-            "4"
-          ],
-          "series": [
-            {
-              "label": "",
-              "values": [
-                0.2,
-                0.1,
-                0.1,
-                0.35,
-                0.25
-              ]
-            }
-          ]
-        },
-        "alt": "0: 0.20; 1: 0.10; 2: 0.10; 3: 0.35; 4: 0.25. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.4. Horizontal axis: Number of cars sold."
-      }
-    },
-    "answer_verification": "0.75"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-easy-b0012",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "X has mean 10 and standard deviation 2. What is the mean of Y = 3X + 10?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "40",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "20",
-        "rationale": "Multiply by the coefficient."
-      },
-      {
-        "id": "C",
-        "text": "30",
-        "rationale": "Add the constant."
-      },
-      {
-        "id": "D",
-        "text": "60",
-        "rationale": "Multiply first, then add."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "E(Y) = 3(10) + 10 = 40.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "linear_transformation",
-      "family:rv_linear"
-    ],
-    "answer_verification": "40"
   }
 ]

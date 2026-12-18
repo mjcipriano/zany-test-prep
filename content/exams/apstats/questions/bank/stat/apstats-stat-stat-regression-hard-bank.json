@@ -11,125 +11,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line for predicting taxi fare (dollars) from distance is predicted taxi fare = 3 + 2(distance). The graph is the residual plot for the eight taxi rides in the data. What was the observed taxi fare for the point with distance (km) equal to 16?",
+    "prompt": "A least-squares line is predicted fuel used per 100 km = 4 + 2(engine size). An observation with engine size = 4 has a residual of -4. What does this mean?",
     "choices": [
       {
         "id": "A",
-        "text": "35 dollars",
-        "rationale": "That is the predicted value. The observed value is the prediction plus the residual."
+        "text": "The slope of the line is -4",
+        "rationale": "A residual belongs to one point."
       },
       {
         "id": "B",
-        "text": "34.5 dollars",
+        "text": "The actual fuel used per 100 km was 4 liters less than the line predicted",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "35.5 dollars",
-        "rationale": "A residual is observed minus predicted, so observed = predicted + residual."
+        "text": "The predicted fuel used per 100 km was 4 liters",
+        "rationale": "The residual is the prediction error."
       },
       {
         "id": "D",
-        "text": "2.5 dollars",
-        "rationale": "Put distance = 16 into the equation before adding the residual."
+        "text": "The actual fuel used per 100 km was 4 liters more than the line predicted",
+        "rationale": "Residual = actual − predicted."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The predicted value is 3 + 2(16) = 35 and the residual at 16 is −0.5. Observed = predicted + residual = 34.5 dollars.",
-    "estimated_time_seconds": 120,
+    "explanation": "A negative residual means the point lies below the line; a positive one, above.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "regression",
-      "residual_plot",
-      "residual",
       "statistics",
-      "figure",
-      "graph",
-      "fig:sf_regression",
-      "family:sf_regression"
+      "residual",
+      "interpretation",
+      "family:rg_predict"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Residuals: taxi fare and distance",
-        "x_label": "Distance (km)",
-        "y_label": "Residual (dollars)",
-        "x_min": 0,
-        "x_max": 16,
-        "y_min": -1.5,
-        "y_max": 1.5,
-        "x_ticks": [
-          0,
-          2,
-          4,
-          6,
-          8,
-          10,
-          12,
-          14,
-          16
-        ],
-        "y_ticks": [
-          -1.5,
-          -1,
-          -0.5,
-          0,
-          0.5,
-          1,
-          1.5
-        ],
-        "points": [
-          {
-            "x": 2,
-            "y": -0.5,
-            "color": "accent"
-          },
-          {
-            "x": 4,
-            "y": 1.0,
-            "color": "accent"
-          },
-          {
-            "x": 6,
-            "y": -1.0,
-            "color": "accent"
-          },
-          {
-            "x": 8,
-            "y": 0.5,
-            "color": "accent"
-          },
-          {
-            "x": 10,
-            "y": 0.5,
-            "color": "accent"
-          },
-          {
-            "x": 12,
-            "y": -1.0,
-            "color": "accent"
-          },
-          {
-            "x": 14,
-            "y": 1.0,
-            "color": "accent"
-          },
-          {
-            "x": 16,
-            "y": -0.5,
-            "color": "accent"
-          }
-        ],
-        "hlines": [
-          {
-            "y": 0,
-            "label": ""
-          }
-        ],
-        "alt": "Residual plot of 8 points: (2, -0.5), (4, 1), (6, -1), (8, 0.5), (10, 0.5), (12, -1), (14, 1), (16, -0.5). A horizontal line marks a residual of 0. Horizontal axis: Distance (km). Vertical axis: Residual, -1.5 to 1.5."
-      }
-    },
-    "answer_verification": "34.5 dollars"
+    "answer_verification": "The actual fuel used per 100 km was 4 liters less than the line predicted"
   },
   {
     "question_id": "apstats-stat-stat-regression-hard-b0002",
@@ -143,39 +57,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line is predicted taxi fare = 3 + 2.5(distance). An observation with distance = 1 has a residual of 5. What does this mean?",
+    "prompt": "A least-squares line, predicted fuel used per 100 km = 4 + 2(engine size), was fitted to data with engine size between 1 and 5. Why should it not be used to predict fuel used per 100 km when engine size is 25?",
     "choices": [
       {
         "id": "A",
-        "text": "The slope of the line is 5",
-        "rationale": "A residual belongs to one point."
+        "text": "The residual at that value is too large",
+        "rationale": "No observation exists there, so there is no residual."
       },
       {
         "id": "B",
-        "text": "The actual taxi fare was 5 dollars less than the line predicted",
-        "rationale": "Residual = actual − predicted."
+        "text": "The slope would become negative",
+        "rationale": "The equation's slope does not change."
       },
       {
         "id": "C",
-        "text": "The actual taxi fare was 5 dollars more than the line predicted",
-        "rationale": "Correct."
+        "text": "The correlation is not exactly 1",
+        "rationale": "That alone does not prevent predictions within the data range."
       },
       {
         "id": "D",
-        "text": "The predicted taxi fare was 5 dollars",
-        "rationale": "The residual is the prediction error."
+        "text": "That value is far outside the data, and the linear pattern may not continue (extrapolation)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "A negative residual means the point lies below the line; a positive one, above.",
+    "correct_choice": "D",
+    "explanation": "Predicting beyond the range of the explanatory variable is extrapolation and is unreliable.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "residual",
-      "interpretation",
-      "family:rg_predict"
+      "extrapolation",
+      "family:rg_slope"
     ],
-    "answer_verification": "The actual taxi fare was 5 dollars more than the line predicted"
+    "answer_verification": "That value is far outside the data, and the linear pattern may not continue (extrapolation)"
   },
   {
     "question_id": "apstats-stat-stat-regression-hard-b0003",
@@ -189,30 +102,30 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line, predicted exam score = 40 + 5(hours studied), was fitted to data with hours studied between 2 and 9. Why should it not be used to predict exam score when hours studied is 90?",
+    "prompt": "A least-squares line, predicted taxi fare = 3 + 2.5(distance), was fitted to data with distance between 1 and 12. Why should it not be used to predict taxi fare when distance is 120?",
     "choices": [
       {
         "id": "A",
-        "text": "That value is far outside the data, and the linear pattern may not continue (extrapolation)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "The correlation is not exactly 1",
-        "rationale": "That alone does not prevent predictions within the data range."
-      },
-      {
-        "id": "C",
         "text": "The residual at that value is too large",
         "rationale": "No observation exists there, so there is no residual."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "That value is far outside the data, and the linear pattern may not continue (extrapolation)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
         "text": "The slope would become negative",
         "rationale": "The equation's slope does not change."
+      },
+      {
+        "id": "D",
+        "text": "The correlation is not exactly 1",
+        "rationale": "That alone does not prevent predictions within the data range."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "B",
     "explanation": "Predicting beyond the range of the explanatory variable is extrapolation and is unreliable.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -234,7 +147,232 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line, predicted exam score = 40 + 5(hours studied), was fitted to data with hours studied between 2 and 9. Why should it not be used to predict exam score when hours studied is 45?",
+    "prompt": "A student draws a line by eye through a scatterplot of value of a used car against age and then plots the residuals, each observed value minus the value on the line. Which conclusion does the residual plot support?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The line fits well: the residuals are scattered above and below zero with no pattern",
+        "rationale": "Residuals from a line that fits are a mix of positive and negative values with no pattern from left to right."
+      },
+      {
+        "id": "B",
+        "text": "The line is too high: nearly all the residuals are negative",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "A straight line is the wrong model: the residuals follow a curve",
+        "rationale": "A curved residual plot bends: the residuals are on one side of zero at both ends and on the other side in the middle."
+      },
+      {
+        "id": "D",
+        "text": "The line is too low: nearly all the residuals are positive",
+        "rationale": "A line that is too low leaves the points above it, so the residuals (observed minus predicted) are positive."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "A line that is too high leaves the points below it, so the residuals (observed minus predicted) are negative. That is what this plot shows.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "regression",
+      "residual_plot",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_regression",
+      "family:sf_regression"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Residuals: value and age of used cars",
+        "x_label": "Age (years)",
+        "y_label": "Residual (thousand dollars)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -4.0,
+        "y_max": 4.0,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": -2.0,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": -3.0,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": -2.0,
+            "color": "accent"
+          },
+          {
+            "x": 4,
+            "y": -3.0,
+            "color": "accent"
+          },
+          {
+            "x": 5,
+            "y": -3.0,
+            "color": "accent"
+          },
+          {
+            "x": 6,
+            "y": -2.0,
+            "color": "accent"
+          },
+          {
+            "x": 7,
+            "y": -3.0,
+            "color": "accent"
+          },
+          {
+            "x": 8,
+            "y": -2.0,
+            "color": "accent"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 0,
+            "label": ""
+          }
+        ],
+        "alt": "Residual plot of 8 points: (1, -2), (2, -3), (3, -2), (4, -3), (5, -3), (6, -2), (7, -3), (8, -2). A horizontal line marks a residual of 0. Horizontal axis: Age (years). Vertical axis: Residual, -4 to 4."
+      }
+    },
+    "answer_verification": "The line is too high: nearly all the residuals are negative"
+  },
+  {
+    "question_id": "apstats-stat-stat-regression-hard-b0005",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u5",
+    "skill": "stat_regression",
+    "lesson_id": "apstats-stat-stat-regression-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "regression",
+    "prompt": "A least-squares line is predicted exam score = 40 + 5(hours studied). An observation with hours studied = 4 has a residual of 3. What does this mean?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The predicted exam score was 3 points",
+        "rationale": "The residual is the prediction error."
+      },
+      {
+        "id": "B",
+        "text": "The slope of the line is 3",
+        "rationale": "A residual belongs to one point."
+      },
+      {
+        "id": "C",
+        "text": "The actual exam score was 3 points less than the line predicted",
+        "rationale": "Residual = actual − predicted."
+      },
+      {
+        "id": "D",
+        "text": "The actual exam score was 3 points more than the line predicted",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "A negative residual means the point lies below the line; a positive one, above.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "residual",
+      "interpretation",
+      "family:rg_predict"
+    ],
+    "answer_verification": "The actual exam score was 3 points more than the line predicted"
+  },
+  {
+    "question_id": "apstats-stat-stat-regression-hard-b0006",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u5",
+    "skill": "stat_regression",
+    "lesson_id": "apstats-stat-stat-regression-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "regression",
+    "prompt": "A least-squares line is predicted height of a tree = 3 + 1.5(age). An observation with age = 17 has a residual of -6. What does this mean?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The predicted height of a tree was 6 feet",
+        "rationale": "The residual is the prediction error."
+      },
+      {
+        "id": "B",
+        "text": "The actual height of a tree was 6 feet more than the line predicted",
+        "rationale": "Residual = actual − predicted."
+      },
+      {
+        "id": "C",
+        "text": "The slope of the line is -6",
+        "rationale": "A residual belongs to one point."
+      },
+      {
+        "id": "D",
+        "text": "The actual height of a tree was 6 feet less than the line predicted",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "A negative residual means the point lies below the line; a positive one, above.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "residual",
+      "interpretation",
+      "family:rg_predict"
+    ],
+    "answer_verification": "The actual height of a tree was 6 feet less than the line predicted"
+  },
+  {
+    "question_id": "apstats-stat-stat-regression-hard-b0007",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u5",
+    "skill": "stat_regression",
+    "lesson_id": "apstats-stat-stat-regression-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "regression",
+    "prompt": "A least-squares line, predicted ice cream cones sold = 20 + 8(temperature), was fitted to data with temperature between 15 and 35. Why should it not be used to predict ice cream cones sold when temperature is 350?",
     "choices": [
       {
         "id": "A",
@@ -248,13 +386,13 @@
       },
       {
         "id": "C",
-        "text": "The slope would become negative",
-        "rationale": "The equation's slope does not change."
+        "text": "The residual at that value is too large",
+        "rationale": "No observation exists there, so there is no residual."
       },
       {
         "id": "D",
-        "text": "The residual at that value is too large",
-        "rationale": "No observation exists there, so there is no residual."
+        "text": "The slope would become negative",
+        "rationale": "The equation's slope does not change."
       }
     ],
     "correct_choice": "B",
@@ -268,7 +406,231 @@
     "answer_verification": "That value is far outside the data, and the linear pattern may not continue (extrapolation)"
   },
   {
-    "question_id": "apstats-stat-stat-regression-hard-b0005",
+    "question_id": "apstats-stat-stat-regression-hard-b0008",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u5",
+    "skill": "stat_regression",
+    "lesson_id": "apstats-stat-stat-regression-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "regression",
+    "prompt": "A least-squares line for predicting energy used (kilojoules) from time on a treadmill is predicted energy used = 0 + 30(time on a treadmill). The graph is the residual plot for the eight workouts in the data. What was the observed energy used for the point with time (minutes) equal to 10?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "298 kilojoules",
+        "rationale": "A residual is observed minus predicted, so observed = predicted + residual."
+      },
+      {
+        "id": "B",
+        "text": "302 kilojoules",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "304 kilojoules",
+        "rationale": "Add the residual once."
+      },
+      {
+        "id": "D",
+        "text": "300 kilojoules",
+        "rationale": "That is the predicted value. The observed value is the prediction plus the residual."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The predicted value is 0 + 30(10) = 300 and the residual at 10 is 2. Observed = predicted + residual = 302 kilojoules.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "regression",
+      "residual_plot",
+      "residual",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_regression",
+      "family:sf_regression"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Residuals: energy used and time on a treadmill",
+        "x_label": "Time (minutes)",
+        "y_label": "Residual (kilojoules)",
+        "x_min": 0,
+        "x_max": 40,
+        "y_min": -3.0,
+        "y_max": 3.0,
+        "x_ticks": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        "y_ticks": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ],
+        "points": [
+          {
+            "x": 5,
+            "y": -1.0,
+            "color": "accent"
+          },
+          {
+            "x": 10,
+            "y": 2.0,
+            "color": "accent"
+          },
+          {
+            "x": 15,
+            "y": 1.0,
+            "color": "accent"
+          },
+          {
+            "x": 20,
+            "y": -2.0,
+            "color": "accent"
+          },
+          {
+            "x": 25,
+            "y": -2.0,
+            "color": "accent"
+          },
+          {
+            "x": 30,
+            "y": 1.0,
+            "color": "accent"
+          },
+          {
+            "x": 35,
+            "y": 2.0,
+            "color": "accent"
+          },
+          {
+            "x": 40,
+            "y": -1.0,
+            "color": "accent"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 0,
+            "label": ""
+          }
+        ],
+        "alt": "Residual plot of 8 points: (5, -1), (10, 2), (15, 1), (20, -2), (25, -2), (30, 1), (35, 2), (40, -1). A horizontal line marks a residual of 0. Horizontal axis: Time (minutes). Vertical axis: Residual, -3 to 3."
+      }
+    },
+    "answer_verification": "302 kilojoules"
+  },
+  {
+    "question_id": "apstats-stat-stat-regression-hard-b0009",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u5",
+    "skill": "stat_regression",
+    "lesson_id": "apstats-stat-stat-regression-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "regression",
+    "prompt": "A least-squares line is predicted height of a tree = 3 + 1.5(age). An observation with age = 12 has a residual of -6. What does this mean?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The actual height of a tree was 6 feet less than the line predicted",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "The slope of the line is -6",
+        "rationale": "A residual belongs to one point."
+      },
+      {
+        "id": "C",
+        "text": "The predicted height of a tree was 6 feet",
+        "rationale": "The residual is the prediction error."
+      },
+      {
+        "id": "D",
+        "text": "The actual height of a tree was 6 feet more than the line predicted",
+        "rationale": "Residual = actual − predicted."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "A negative residual means the point lies below the line; a positive one, above.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "residual",
+      "interpretation",
+      "family:rg_predict"
+    ],
+    "answer_verification": "The actual height of a tree was 6 feet less than the line predicted"
+  },
+  {
+    "question_id": "apstats-stat-stat-regression-hard-b0010",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u5",
+    "skill": "stat_regression",
+    "lesson_id": "apstats-stat-stat-regression-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "regression",
+    "prompt": "A least-squares line is predicted weekly sales = 120 + 15(advertising). An observation with advertising = 10 has a residual of 5. What does this mean?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The predicted weekly sales was 5 units",
+        "rationale": "The residual is the prediction error."
+      },
+      {
+        "id": "B",
+        "text": "The slope of the line is 5",
+        "rationale": "A residual belongs to one point."
+      },
+      {
+        "id": "C",
+        "text": "The actual weekly sales was 5 units more than the line predicted",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The actual weekly sales was 5 units less than the line predicted",
+        "rationale": "Residual = actual − predicted."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "A negative residual means the point lies below the line; a positive one, above.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "residual",
+      "interpretation",
+      "family:rg_predict"
+    ],
+    "answer_verification": "The actual weekly sales was 5 units more than the line predicted"
+  },
+  {
+    "question_id": "apstats-stat-stat-regression-hard-b0011",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -283,12 +645,12 @@
     "choices": [
       {
         "id": "A",
-        "text": "There is an outlier",
+        "text": "A curved model is needed",
         "rationale": "Review what residuals show about a model."
       },
       {
         "id": "B",
-        "text": "A curved model is needed",
+        "text": "There is an outlier",
         "rationale": "Review what residuals show about a model."
       },
       {
@@ -313,281 +675,6 @@
     "answer_verification": "A linear model is appropriate for the data"
   },
   {
-    "question_id": "apstats-stat-stat-regression-hard-b0006",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u5",
-    "skill": "stat_regression",
-    "lesson_id": "apstats-stat-stat-regression-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "regression",
-    "prompt": "A least-squares line is predicted taxi fare = 3 + 2.5(distance). An observation with distance = 3 has a residual of -6. What does this mean?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The predicted taxi fare was 6 dollars",
-        "rationale": "The residual is the prediction error."
-      },
-      {
-        "id": "B",
-        "text": "The slope of the line is -6",
-        "rationale": "A residual belongs to one point."
-      },
-      {
-        "id": "C",
-        "text": "The actual taxi fare was 6 dollars more than the line predicted",
-        "rationale": "Residual = actual − predicted."
-      },
-      {
-        "id": "D",
-        "text": "The actual taxi fare was 6 dollars less than the line predicted",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "A negative residual means the point lies below the line; a positive one, above.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "residual",
-      "interpretation",
-      "family:rg_predict"
-    ],
-    "answer_verification": "The actual taxi fare was 6 dollars less than the line predicted"
-  },
-  {
-    "question_id": "apstats-stat-stat-regression-hard-b0007",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u5",
-    "skill": "stat_regression",
-    "lesson_id": "apstats-stat-stat-regression-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "regression",
-    "prompt": "A least-squares line is predicted ice cream cones sold = 20 + 8(temperature). An observation with temperature = 29 has a residual of -4. What does this mean?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The predicted ice cream cones sold was 4 cones",
-        "rationale": "The residual is the prediction error."
-      },
-      {
-        "id": "B",
-        "text": "The slope of the line is -4",
-        "rationale": "A residual belongs to one point."
-      },
-      {
-        "id": "C",
-        "text": "The actual ice cream cones sold was 4 cones more than the line predicted",
-        "rationale": "Residual = actual − predicted."
-      },
-      {
-        "id": "D",
-        "text": "The actual ice cream cones sold was 4 cones less than the line predicted",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "A negative residual means the point lies below the line; a positive one, above.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "residual",
-      "interpretation",
-      "family:rg_predict"
-    ],
-    "answer_verification": "The actual ice cream cones sold was 4 cones less than the line predicted"
-  },
-  {
-    "question_id": "apstats-stat-stat-regression-hard-b0008",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u5",
-    "skill": "stat_regression",
-    "lesson_id": "apstats-stat-stat-regression-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "regression",
-    "prompt": "A least-squares line, predicted height of a tree = 3 + 1.5(age), was fitted to data with age between 2 and 20. Why should it not be used to predict height of a tree when age is 200?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "That value is far outside the data, and the linear pattern may not continue (extrapolation)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "The residual at that value is too large",
-        "rationale": "No observation exists there, so there is no residual."
-      },
-      {
-        "id": "C",
-        "text": "The correlation is not exactly 1",
-        "rationale": "That alone does not prevent predictions within the data range."
-      },
-      {
-        "id": "D",
-        "text": "The slope would become negative",
-        "rationale": "The equation's slope does not change."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Predicting beyond the range of the explanatory variable is extrapolation and is unreliable.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "extrapolation",
-      "family:rg_slope"
-    ],
-    "answer_verification": "That value is far outside the data, and the linear pattern may not continue (extrapolation)"
-  },
-  {
-    "question_id": "apstats-stat-stat-regression-hard-b0009",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u5",
-    "skill": "stat_regression",
-    "lesson_id": "apstats-stat-stat-regression-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "regression",
-    "prompt": "A least-squares line is predicted taxi fare = 3 + 2.5(distance). An observation with distance = 2 has a residual of -6. What does this mean?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The predicted taxi fare was 6 dollars",
-        "rationale": "The residual is the prediction error."
-      },
-      {
-        "id": "B",
-        "text": "The actual taxi fare was 6 dollars more than the line predicted",
-        "rationale": "Residual = actual − predicted."
-      },
-      {
-        "id": "C",
-        "text": "The slope of the line is -6",
-        "rationale": "A residual belongs to one point."
-      },
-      {
-        "id": "D",
-        "text": "The actual taxi fare was 6 dollars less than the line predicted",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "A negative residual means the point lies below the line; a positive one, above.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "residual",
-      "interpretation",
-      "family:rg_predict"
-    ],
-    "answer_verification": "The actual taxi fare was 6 dollars less than the line predicted"
-  },
-  {
-    "question_id": "apstats-stat-stat-regression-hard-b0010",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u5",
-    "skill": "stat_regression",
-    "lesson_id": "apstats-stat-stat-regression-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "regression",
-    "prompt": "A least-squares line is predicted exam score = 40 + 5(hours studied). An observation with hours studied = 2 has a residual of 7.5. What does this mean?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The actual exam score was 7.5 points less than the line predicted",
-        "rationale": "Residual = actual − predicted."
-      },
-      {
-        "id": "B",
-        "text": "The slope of the line is 7.5",
-        "rationale": "A residual belongs to one point."
-      },
-      {
-        "id": "C",
-        "text": "The actual exam score was 7.5 points more than the line predicted",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "The predicted exam score was 7.5 points",
-        "rationale": "The residual is the prediction error."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "A negative residual means the point lies below the line; a positive one, above.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "residual",
-      "interpretation",
-      "family:rg_predict"
-    ],
-    "answer_verification": "The actual exam score was 7.5 points more than the line predicted"
-  },
-  {
-    "question_id": "apstats-stat-stat-regression-hard-b0011",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u5",
-    "skill": "stat_regression",
-    "lesson_id": "apstats-stat-stat-regression-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "regression",
-    "prompt": "A least-squares line is predicted weekly sales = 120 + 15(advertising). An observation with advertising = 10 has a residual of -2.5. What does this mean?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The predicted weekly sales was 2.5 units",
-        "rationale": "The residual is the prediction error."
-      },
-      {
-        "id": "B",
-        "text": "The slope of the line is -2.5",
-        "rationale": "A residual belongs to one point."
-      },
-      {
-        "id": "C",
-        "text": "The actual weekly sales was 2.5 units more than the line predicted",
-        "rationale": "Residual = actual − predicted."
-      },
-      {
-        "id": "D",
-        "text": "The actual weekly sales was 2.5 units less than the line predicted",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "A negative residual means the point lies below the line; a positive one, above.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "residual",
-      "interpretation",
-      "family:rg_predict"
-    ],
-    "answer_verification": "The actual weekly sales was 2.5 units less than the line predicted"
-  },
-  {
     "question_id": "apstats-stat-stat-regression-hard-b0012",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
@@ -599,30 +686,30 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line is predicted fuel used per 100 km = 4 + 2(engine size). An observation with engine size = 4 has a residual of 5. What does this mean?",
+    "prompt": "A least-squares line is predicted taxi fare = 3 + 2.5(distance). An observation with distance = 10 has a residual of 5. What does this mean?",
     "choices": [
       {
         "id": "A",
-        "text": "The actual fuel used per 100 km was 5 liters less than the line predicted",
-        "rationale": "Residual = actual − predicted."
-      },
-      {
-        "id": "B",
-        "text": "The predicted fuel used per 100 km was 5 liters",
+        "text": "The predicted taxi fare was 5 dollars",
         "rationale": "The residual is the prediction error."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "The slope of the line is 5",
         "rationale": "A residual belongs to one point."
       },
       {
-        "id": "D",
-        "text": "The actual fuel used per 100 km was 5 liters more than the line predicted",
+        "id": "C",
+        "text": "The actual taxi fare was 5 dollars more than the line predicted",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The actual taxi fare was 5 dollars less than the line predicted",
+        "rationale": "Residual = actual − predicted."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "C",
     "explanation": "A negative residual means the point lies below the line; a positive one, above.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -631,6 +718,6 @@
       "interpretation",
       "family:rg_predict"
     ],
-    "answer_verification": "The actual fuel used per 100 km was 5 liters more than the line predicted"
+    "answer_verification": "The actual taxi fare was 5 dollars more than the line predicted"
   }
 ]

@@ -28,7 +28,7 @@ def _factor(r, m=1):
 
 @retrying
 def pg_poly_zeros(rng, d):
-    """Zeros with multiplicity, end behaviour and the leading coefficient, from a polynomial's graph."""
+    """Zeros with multiplicity, end behavior and the leading coefficient, from a polynomial's graph."""
     k = rng.choice([2, 3])
     roots = sorted(rng.sample(range(-4, 5), k))
     mult = [rng.choice([1, 1, 2]) for _ in roots]
@@ -46,7 +46,7 @@ def pg_poly_zeros(rng, d):
     # one size for each set of zeros at the first two tiers (two heights of one curve would be the same question twice)
     a = (rng.choice(sizes) if d == "hard" else sizes[0]) * rng.choice([1, -1])
     f = lambda x: float(a) * prod(x)
-    # between neighbouring zeros the curve must clearly leave the axis, or crossing and touching cannot be told apart
+    # between neighboring zeros the curve must clearly leave the axis, or crossing and touching cannot be told apart
     if any(max(abs(f(r1 + (r2 - r1) * i / 40)) for i in range(41)) < 0.7 for r1, r2 in zip(roots, roots[1:])):
         raise Degenerate("a bump too small to see")
     f0 = a * math.prod((-r) ** m for r, m in zip(roots, mult))
@@ -604,7 +604,7 @@ def pg_polar(rng, d):
         cu = polar_family(rng, ("circle", "rose", "limacon", "circle0"))
         if cu.rmax > 6:
             raise Degenerate("too large")
-        notes = {"circle0": "That is a circle centred at the pole.", "circle": "That is a circle that passes through the pole.",
+        notes = {"circle0": "That is a circle centered at the pole.", "circle": "That is a circle that passes through the pole.",
                  "rose": "That is a rose curve, with petals that meet at the pole.", "limacon": "That is a limaçon: a single closed curve around or through the pole."}
         return ask(rng, polar_plot([cu], alt=cu.words() + "."), "Which of these polar equations has the graph shown?", cu.text,
                    [(o.text, notes[o.kind]) for o in _same_reach(rng, cu)], sub="polar_graphs", tags=["polar", "graphs"],
@@ -830,12 +830,12 @@ def pg_tangent(rng, d):
     intro = "The graph of f, a transformation of the tangent function, is shown with its vertical asymptotes dashed. "
     if d == "easy":
         return asknum(rng, fig, intro + "What is the period of f?", Pi(0, p),
-                      [(Pi(0, 2 * p), "The tangent function repeats once between each pair of neighbouring asymptotes, not once every two."),
+                      [(Pi(0, 2 * p), "The tangent function repeats once between each pair of neighboring asymptotes, not once every two."),
                        (Pi(0, p / 2), "That is the distance from a zero of the basic shape to the next asymptote: half a period."),
                        (Pi(0, p / 4), "Measure from one asymptote to the next."), (Pi(0, 4 * p), "Measure from one asymptote to the next."),
                        (Pi(0, p * Fraction(3, 2)), "Measure from one asymptote to the next.")],
                       sub="tangent_function", tags=["trig", "tangent", "period", "graph"],
-                      why=f"Neighbouring asymptotes are at x = −{_pi(p / 2)} and x = {_pi(p / 2)}, a distance of {_pi(p)} apart: one period.")
+                      why=f"Neighboring asymptotes are at x = −{_pi(p / 2)} and x = {_pi(p / 2)}, a distance of {_pi(p)} apart: one period.")
     if d == "medium":
         eq = lambda a, b, dd: f"f(x) = {_tan_text(a, b, dd)}"
         otherB = [b for b in (Fraction(1, 2), Fraction(1), Fraction(2)) if b != B]
@@ -843,17 +843,17 @@ def pg_tangent(rng, d):
                  (eq(A, otherB[1], D), f"The period is π divided by the coefficient of x, and the graph's period is {_pi(p)}."),
                  (eq(-A, B, D), f"Check whether each branch rises or falls from left to right."),
                  (eq(A, B, D + 1 if D < 1 else D - 1), f"The graph passes through (0, {n_(D)})."),
-                 (eq(2 * A if abs(A) == 1 else A // 2, B, D), f"A quarter of a period to the right of the centre, the graph is {abs(A)} above or below it.")]
+                 (eq(2 * A if abs(A) == 1 else A // 2, B, D), f"A quarter of a period to the right of the center, the graph is {abs(A)} above or below it.")]
         return ask(rng, fig, intro + "Which equation defines f?", eq(A, B, D), wrong, sub="tangent_function",
                    tags=["trig", "tangent", "equation", "graph"], est=120,
-                   why=f"The period is {_pi(p)}, so the coefficient of x is π ÷ {_pi(p)} = {n_(B)}. The centre of the middle branch is (0, {n_(D)}), "
+                   why=f"The period is {_pi(p)}, so the coefficient of x is π ÷ {_pi(p)} = {n_(B)}. The center of the middle branch is (0, {n_(D)}), "
                        f"and the marked point ({_pi(p / 4)}, {n_(D + A)}) is {abs(A)} {'above' if A > 0 else 'below'} it, which fits {eq(A, B, D)}.")
     j = rng.choice([1, 2, 3, -2, -3])                        # −1 would land inside the part of the graph shown
     x = p * Fraction(1, 4) + j * p
     wrong = [(p * Fraction(1, 4) + (2 * j + 1) * p / 2, "Half a period away the function has a different value; it repeats only after a whole period."),
-             (-p * Fraction(1, 4) + j * p, "That is the mirror-image point, where the offset from the centre has the other sign."),
+             (-p * Fraction(1, 4) + j * p, "That is the mirror-image point, where the offset from the center has the other sign."),
              (p * Fraction(1, 4) + (2 * j - 1) * p / 2, "Half a period away the function has a different value."),
-             (-p * Fraction(1, 4) + (j + 1) * p, "That is the mirror-image point, where the offset from the centre has the other sign."),
+             (-p * Fraction(1, 4) + (j + 1) * p, "That is the mirror-image point, where the offset from the center has the other sign."),
              (p * Fraction(1, 2) + j * p, "That is an asymptote: f is not defined there."),
              (j * p, "At whole periods from 0 the function equals its value at 0.")]
     return asknum(rng, fig, intro + f"The marked point shows that f({_pi(p / 4)}) = {n_(D + A)}. At which of these values of x, outside the "

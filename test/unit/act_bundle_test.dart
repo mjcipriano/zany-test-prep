@@ -46,21 +46,21 @@ void main() {
         expect(bundle.lessonsForDomain(d), isNotEmpty, reason: 'domain $d');
       }
 
-      // The ACT has no grid-ins; its math items carry 5 choices (most) and every
-      // item resolves to exactly one correct choice.
-      var fiveChoiceMath = 0, mathTotal = 0, noChange = 0;
+      // The ACT has no grid-ins; its math items carry 4 choices, as on the
+      // test since 2025, and every item resolves to exactly one correct choice.
+      var fourChoiceMath = 0, mathTotal = 0, noChange = 0;
       for (final q in bundle.questions) {
         expect(q.type, isNot(QuestionType.studentProduced), reason: q.id);
         expect(q.correct, isNotNull, reason: q.id);
         if (q.domain == 'math') {
           mathTotal++;
-          if (q.choices.length == 5) fiveChoiceMath++;
+          if (q.choices.length == 4) fourChoiceMath++;
         }
         if (q.domain == 'english' && q.choices.first.text == 'NO CHANGE') {
           noChange++;
         }
       }
-      expect(fiveChoiceMath / mathTotal, greaterThan(0.6));
+      expect(fourChoiceMath, mathTotal);
       expect(noChange, greaterThan(100));
 
       // Science items come with data: a table, passage, or figure.

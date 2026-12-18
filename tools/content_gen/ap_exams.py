@@ -3,7 +3,7 @@ exam.yaml and skills.yaml derived from it.
 
 Each AP exam is a single domain whose *sections* are the course's units; the
 app shows the units as sub-headings on the path. Only the multiple-choice
-section is modelled (the app cannot grade free-response answers), so the
+section is modeled (the app cannot grade free-response answers), so the
 practice test mirrors Section I and the 1–5 score is an estimate from
 multiple choice alone.
 
@@ -125,7 +125,7 @@ class Course:
         return {
             "exam_id": self.id, "exam_name": self.name, "display_name": self.display,
             "tagline": self.tagline, "enabled": True, "content_version": "1.0.0", "unit_headings": True,
-            "description": (f"Original, AP-style multiple-choice practice for {self.display}, organised by the "
+            "description": (f"Original, AP-style multiple-choice practice for {self.display}, organized by the "
                             f"course's units. All content is original and contains no copyrighted {self.owner} "
                             f"material. Free-response questions are not included."),
             "domains": [d],

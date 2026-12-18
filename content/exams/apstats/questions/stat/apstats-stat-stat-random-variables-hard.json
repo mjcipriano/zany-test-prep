@@ -15,27 +15,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "60.25",
-        "rationale": "Take the square root of the variance."
+        "text": "4.61",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "10",
+        "text": "5",
         "rationale": "Weight the squared deviations by the probabilities."
       },
       {
         "id": "C",
-        "text": "7.76",
-        "rationale": "Correct."
+        "text": "21.24",
+        "rationale": "Take the square root of the variance."
       },
       {
         "id": "D",
-        "text": "8.5",
+        "text": "5.4",
         "rationale": "That is the mean."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "E(X) = 8.5. Variance = Σ(x − 8.5)²·P(x) = 60.25, so SD = 7.76.",
+    "correct_choice": "A",
+    "explanation": "E(X) = 5.4. Variance = Σ(x − 5.4)²·P(x) = 21.24, so SD = 4.61.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -50,20 +50,20 @@
         "headers": [
           "x",
           "0",
-          "5",
-          "20"
+          "1",
+          "10"
         ],
         "rows": [
           [
             "P(X = x)",
-            "0.2",
-            "0.5",
-            "0.3"
+            "0.1",
+            "0.4",
+            "0.5"
           ]
         ]
       }
     },
-    "answer_verification": "7.76"
+    "answer_verification": "4.61"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-hard-q02",
@@ -76,39 +76,64 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "X and Y are independent, with standard deviations 9 and 12. What is the standard deviation of X − Y?",
+    "subskill": "probability_distributions",
+    "prompt": "X is the number of defective bulbs in a box of four. What is the probability that X is more than 0 but no more than 2?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Variances add even for a difference."
-      },
-      {
-        "id": "B",
-        "text": "15",
+        "text": "0.55",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "0.25",
+        "rationale": "“No more than 2” includes 2."
+      },
+      {
         "id": "C",
-        "text": "7.5",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.75",
+        "rationale": "“More than 0” leaves out 0."
       },
       {
         "id": "D",
-        "text": "11.25",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.45",
+        "rationale": "That is the probability of the other values."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Variances add: 9² + 12² = 225, so the SD is 15.",
+    "correct_choice": "A",
+    "explanation": "The values 1 and 2 qualify: 0.25 + 0.3 = 0.55.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "independent",
-      "family:rv_linear"
+      "random_variable",
+      "table",
+      "family:rv_table_prob"
     ],
-    "answer_verification": "15"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X, the number of defective bulbs in a box of four",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.2",
+            "0.25",
+            "0.3",
+            "0.15",
+            "0.1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.55"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-hard-q03",
@@ -121,40 +146,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "The weight of one apple has standard deviation 4 g. For 16 apples chosen independently, what is the standard deviation of the total weight?",
+    "subskill": "interpretation",
+    "prompt": "X is the number of customers who come to a food truck in an hour. The expected value of X is 12.4. A student objects that X is always a whole number, so 12.4 must be a mistake. Which reply is correct?",
     "choices": [
       {
         "id": "A",
-        "text": "4 g",
-        "rationale": "The total varies more than one apple."
+        "text": "The student is right: an expected value must be one of the possible values",
+        "rationale": "An average of whole numbers need not be whole."
       },
       {
         "id": "B",
-        "text": "16 g",
-        "rationale": "Correct."
+        "text": "The probabilities in the distribution must not add to 1",
+        "rationale": "A fractional mean says nothing about the probabilities."
       },
       {
         "id": "C",
-        "text": "1 g",
-        "rationale": "That is the SD of the mean weight."
+        "text": "An expected value is a long-run average, so it need not be a value X can take",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "64 g",
-        "rationale": "Variances add; standard deviations do not."
+        "text": "The expected value should be rounded to the nearest whole number of customers before it is reported",
+        "rationale": "Rounding would misstate the long-run average."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Variance of the total = 16(4²), so SD = 4√16 = 16 g.",
+    "correct_choice": "C",
+    "explanation": "The mean of a discrete random variable is a weighted average of its values, which is often not one of them.",
     "estimated_time_seconds": 80,
     "tags": [
-      "statistics",
-      "sum",
-      "independent",
-      "family:rv_combine"
+      "random_variable",
+      "interpretation",
+      "family:rv_meaning"
     ],
-    "answer_verification": "16 g"
+    "answer_verification": "An expected value is a long-run average, so it need not be a value X can take"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-hard-q04",
@@ -168,31 +192,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "expected_value",
-    "prompt": "Let X be the number of defective bulbs in a randomly chosen pack of four. The graph shows the probability distribution of X. The bar for X = 4 has been left off the graph. What is the expected value (mean) of X?",
+    "prompt": "Let X be the number of people in a randomly chosen car entering a car park. The graph shows the probability distribution of X. The bar for X = 4 has been left off the graph. What is the expected value (mean) of X?",
     "choices": [
       {
         "id": "A",
-        "text": "2.50",
-        "rationale": "That is double the answer: check each step of the calculation."
-      },
-      {
-        "id": "B",
-        "text": "4.65",
+        "text": "6.70",
         "rationale": "Multiply 4 by its probability, 0.15, before adding it."
       },
       {
-        "id": "C",
-        "text": "2.25",
+        "id": "B",
+        "text": "4.30",
         "rationale": "Multiply each value of X, not its place in the list, by its probability."
       },
       {
+        "id": "C",
+        "text": "6.60",
+        "rationale": "That is double the answer: check each step of the calculation."
+      },
+      {
         "id": "D",
-        "text": "1.25",
+        "text": "3.30",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The probabilities add to 1, so P(X = 4) = 1 − 0.45 − 0.25 − 0.05 − 0.10 = 0.15. Then E(X) = 0(0.45) + 1(0.25) + 2(0.05) + 3(0.10) + 4(0.15) = 1.25.",
+    "explanation": "The probabilities add to 1, so P(X = 4) = 1 − 0.20 − 0.05 − 0.30 − 0.30 = 0.15. Then E(X) = 1(0.20) + 2(0.05) + 3(0.30) + 4(0.15) + 5(0.30) = 3.30.",
     "estimated_time_seconds": 110,
     "tags": [
       "random_variable",
@@ -209,44 +233,42 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Defective bulbs in a pack",
-        "x_label": "Number of defective bulbs",
+        "caption": "People in a car",
+        "x_label": "Number of people",
         "y_label": "Probability",
         "y_min": 0,
-        "y_max": 0.5,
+        "y_max": 0.3,
         "y_ticks": [
           0,
           0.1,
           0.2,
-          0.3,
-          0.4,
-          0.5
+          0.3
         ],
         "bars": {
           "categories": [
-            "0",
             "1",
             "2",
             "3",
-            "4"
+            "4",
+            "5"
           ],
           "series": [
             {
               "label": "",
               "values": [
-                0.45,
-                0.25,
+                0.2,
                 0.05,
-                0.1,
-                0
+                0.3,
+                0,
+                0.3
               ]
             }
           ]
         },
-        "alt": "0: 0.45; 1: 0.25; 2: 0.05; 3: 0.10; 4: not shown. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.5. Horizontal axis: Number of defective bulbs."
+        "alt": "1: 0.20; 2: 0.05; 3: 0.30; 4: not shown; 5: 0.30. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.3. Horizontal axis: Number of people."
       }
     },
-    "answer_verification": "1.25"
+    "answer_verification": "3.30"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-hard-q05",
@@ -264,27 +286,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "11",
+        "text": "11.25",
         "rationale": "Take the square root of the variance."
       },
       {
         "id": "B",
-        "text": "3.32",
+        "text": "3.35",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "Weight the squared deviations by the probabilities."
+        "text": "2.5",
+        "rationale": "That is the mean."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "That is the mean."
+        "text": "5",
+        "rationale": "Weight the squared deviations by the probabilities."
       }
     ],
     "correct_choice": "B",
-    "explanation": "E(X) = 7. Variance = Σ(x − 7)²·P(x) = 11, so SD = 3.32.",
+    "explanation": "E(X) = 2.5. Variance = Σ(x − 2.5)²·P(x) = 11.25, so SD = 3.35.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -305,14 +327,14 @@
         "rows": [
           [
             "P(X = x)",
-            "0.1",
-            "0.4",
-            "0.5"
+            "0.6",
+            "0.3",
+            "0.1"
           ]
         ]
       }
     },
-    "answer_verification": "3.32"
+    "answer_verification": "3.35"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-hard-q06",
@@ -325,39 +347,64 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "X and Y are independent, with standard deviations 6 and 8. What is the standard deviation of X + Y?",
+    "subskill": "probability_distributions",
+    "prompt": "X is the number of customers in line at a bakery when a shopper arrives. What is the probability that X is more than 1 but no more than 3?",
     "choices": [
       {
         "id": "A",
-        "text": "100",
-        "rationale": "Take the square root of the summed variances."
+        "text": "0.3",
+        "rationale": "“No more than 3” includes 3."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "Variances add even for a difference."
+        "text": "0.7",
+        "rationale": "“More than 1” leaves out 1."
       },
       {
         "id": "C",
-        "text": "10",
+        "text": "0.45",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "14",
-        "rationale": "Add variances, not standard deviations."
+        "text": "0.55",
+        "rationale": "That is the probability of the other values."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Variances add: 6² + 8² = 100, so the SD is 10.",
+    "explanation": "The values 2 and 3 qualify: 0.3 + 0.15 = 0.45.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "independent",
-      "family:rv_linear"
+      "random_variable",
+      "table",
+      "family:rv_table_prob"
     ],
-    "answer_verification": "10"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X, the number of customers in line at a bakery when a shopper arrives",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.2",
+            "0.25",
+            "0.3",
+            "0.15",
+            "0.1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.45"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-hard-q07",
@@ -370,290 +417,42 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "The weight of one apple has standard deviation 10 g. For 16 apples chosen independently, what is the standard deviation of the total weight?",
+    "subskill": "interpretation",
+    "prompt": "X is the number of minutes a bus runs late on a trip. The expected value of X is 6.8. A student objects that X is always a whole number, so 6.8 must be a mistake. Which reply is correct?",
     "choices": [
       {
         "id": "A",
-        "text": "10 g",
-        "rationale": "The total varies more than one apple."
+        "text": "The student is right: an expected value must be one of the possible values",
+        "rationale": "An average of whole numbers need not be whole."
       },
       {
         "id": "B",
-        "text": "160 g",
-        "rationale": "Variances add; standard deviations do not."
+        "text": "The expected value should be rounded to the nearest whole number of minutes before it is reported",
+        "rationale": "Rounding would misstate the long-run average."
       },
       {
         "id": "C",
-        "text": "40 g",
-        "rationale": "Correct."
+        "text": "The probabilities in the distribution must not add to 1",
+        "rationale": "A fractional mean says nothing about the probabilities."
       },
       {
         "id": "D",
-        "text": "2.5 g",
-        "rationale": "That is the SD of the mean weight."
+        "text": "An expected value is a long-run average, so it need not be a value X can take",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Variance of the total = 16(10²), so SD = 10√16 = 40 g.",
+    "correct_choice": "D",
+    "explanation": "The mean of a discrete random variable is a weighted average of its values, which is often not one of them.",
     "estimated_time_seconds": 80,
     "tags": [
-      "statistics",
-      "sum",
-      "independent",
-      "family:rv_combine"
+      "random_variable",
+      "interpretation",
+      "family:rv_meaning"
     ],
-    "answer_verification": "40 g"
+    "answer_verification": "An expected value is a long-run average, so it need not be a value X can take"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-hard-q08",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "expected_value",
-    "prompt": "Let X be the number of cars a dealer sells on a randomly chosen day. The graph shows the probability distribution of X. The bar for X = 2 has been left off the graph. What is the expected value (mean) of X?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2.20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "4.10",
-        "rationale": "Multiply 2 by its probability, 0.05, before adding it."
-      },
-      {
-        "id": "C",
-        "text": "3.20",
-        "rationale": "Multiply each value of X, not its place in the list, by its probability."
-      },
-      {
-        "id": "D",
-        "text": "4.40",
-        "rationale": "That is double the answer: check each step of the calculation."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The probabilities add to 1, so P(X = 2) = 1 − 0.25 − 0.15 − 0.25 − 0.30 = 0.05. Then E(X) = 0(0.25) + 1(0.15) + 2(0.05) + 3(0.25) + 4(0.30) = 2.20.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "random_variable",
-      "probability_distribution",
-      "expected_value",
-      "missing",
-      "statistics",
-      "figure",
-      "graph",
-      "fig:sf_probdist",
-      "family:sf_probdist"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Cars sold in a day",
-        "x_label": "Number of cars sold",
-        "y_label": "Probability",
-        "y_min": 0,
-        "y_max": 0.3,
-        "y_ticks": [
-          0,
-          0.1,
-          0.2,
-          0.3
-        ],
-        "bars": {
-          "categories": [
-            "0",
-            "1",
-            "2",
-            "3",
-            "4"
-          ],
-          "series": [
-            {
-              "label": "",
-              "values": [
-                0.25,
-                0.15,
-                0,
-                0.25,
-                0.3
-              ]
-            }
-          ]
-        },
-        "alt": "0: 0.25; 1: 0.15; 2: not shown; 3: 0.25; 4: 0.30. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.3. Horizontal axis: Number of cars sold."
-      }
-    },
-    "answer_verification": "2.20"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-hard-q09",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "expected_value",
-    "prompt": "What is the standard deviation of X?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6.39",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "11.4",
-        "rationale": "That is the mean."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "Weight the squared deviations by the probabilities."
-      },
-      {
-        "id": "D",
-        "text": "40.84",
-        "rationale": "Take the square root of the variance."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "E(X) = 11.4. Variance = Σ(x − 11.4)²·P(x) = 40.84, so SD = 6.39.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "random_variable",
-      "sd",
-      "family:rv_expected"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Probability distribution of X",
-        "headers": [
-          "x",
-          "2",
-          "10",
-          "20"
-        ],
-        "rows": [
-          [
-            "P(X = x)",
-            "0.2",
-            "0.5",
-            "0.3"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "6.39"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-hard-q10",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "X and Y are independent, with standard deviations 5 and 12. What is the standard deviation of X + Y?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "17",
-        "rationale": "Add variances, not standard deviations."
-      },
-      {
-        "id": "B",
-        "text": "169",
-        "rationale": "Take the square root of the summed variances."
-      },
-      {
-        "id": "C",
-        "text": "13",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "Variances add even for a difference."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Variances add: 5² + 12² = 169, so the SD is 13.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "independent",
-      "family:rv_linear"
-    ],
-    "answer_verification": "13"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-hard-q11",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "The weight of one apple has standard deviation 10 g. For 25 apples chosen independently, what is the standard deviation of the total weight?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "50 g",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "10 g",
-        "rationale": "The total varies more than one apple."
-      },
-      {
-        "id": "C",
-        "text": "2 g",
-        "rationale": "That is the SD of the mean weight."
-      },
-      {
-        "id": "D",
-        "text": "25 g",
-        "rationale": "Recheck the set-up and the arithmetic."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Variance of the total = 25(10²), so SD = 10√25 = 50 g.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "sum",
-      "independent",
-      "family:rv_combine"
-    ],
-    "answer_verification": "50 g"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-hard-q12",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -668,27 +467,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "4.90",
-        "rationale": "Multiply 4 by its probability, 0.30, before adding it."
-      },
-      {
-        "id": "B",
-        "text": "2.10",
+        "text": "2.55",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "1.35",
+        "rationale": "That leaves out X = 4. Its probability is what remains when the other bars are subtracted from 1."
+      },
+      {
         "id": "C",
-        "text": "3.10",
-        "rationale": "Multiply each value of X, not its place in the list, by its probability."
+        "text": "1.55",
+        "rationale": "Close, but not what the numbers give: work the last step again."
       },
       {
         "id": "D",
-        "text": "4.20",
-        "rationale": "That is double the answer: check each step of the calculation."
+        "text": "0.30",
+        "rationale": "That is P(X = 4). Use it to finish the expected value."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The probabilities add to 1, so P(X = 4) = 1 − 0.25 − 0.10 − 0.25 − 0.10 = 0.30. Then E(X) = 0(0.25) + 1(0.10) + 2(0.25) + 3(0.10) + 4(0.30) = 2.10.",
+    "correct_choice": "A",
+    "explanation": "The probabilities add to 1, so P(X = 4) = 1 − 0.15 − 0.10 − 0.10 − 0.35 = 0.30. Then E(X) = 0(0.15) + 1(0.10) + 2(0.10) + 3(0.35) + 4(0.30) = 2.55.",
     "estimated_time_seconds": 110,
     "tags": [
       "random_variable",
@@ -709,6 +508,280 @@
         "x_label": "Number of defective bulbs",
         "y_label": "Probability",
         "y_min": 0,
+        "y_max": 0.4,
+        "y_ticks": [
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ],
+        "bars": {
+          "categories": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "series": [
+            {
+              "label": "",
+              "values": [
+                0.15,
+                0.1,
+                0.1,
+                0.35,
+                0
+              ]
+            }
+          ]
+        },
+        "alt": "0: 0.15; 1: 0.10; 2: 0.10; 3: 0.35; 4: not shown. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.4. Horizontal axis: Number of defective bulbs."
+      }
+    },
+    "answer_verification": "2.55"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-hard-q09",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "expected_value",
+    "prompt": "What is the standard deviation of X?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8.7",
+        "rationale": "That is the mean."
+      },
+      {
+        "id": "B",
+        "text": "7.55",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "57.01",
+        "rationale": "Take the square root of the variance."
+      },
+      {
+        "id": "D",
+        "text": "9.5",
+        "rationale": "Weight the squared deviations by the probabilities."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "E(X) = 8.7. Variance = Σ(x − 8.7)²·P(x) = 57.01, so SD = 7.55.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "random_variable",
+      "sd",
+      "family:rv_expected"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X",
+        "headers": [
+          "x",
+          "1",
+          "5",
+          "20"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.2",
+            "0.5",
+            "0.3"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "7.55"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-hard-q10",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "probability_distributions",
+    "prompt": "X is the number of free throws a player makes in four attempts. Given that X is at least 1, what is the probability that X is at least 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.2",
+        "rationale": "Divide by the probability of the condition, P(X ≥ 1)."
+      },
+      {
+        "id": "B",
+        "text": "0.071",
+        "rationale": "“At least 3” includes 3 itself."
+      },
+      {
+        "id": "C",
+        "text": "0.286",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "0.14",
+        "rationale": "Divide by P(X ≥ 1); do not multiply."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "P(X ≥ 3 | X ≥ 1) = P(X ≥ 3) ÷ P(X ≥ 1) = 0.2 ÷ 0.7 = 0.286.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "random_variable",
+      "table",
+      "conditional",
+      "family:rv_table_prob"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X, the number of free throws a player makes in four attempts",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.3",
+            "0.3",
+            "0.2",
+            "0.15",
+            "0.05"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.286"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-hard-q11",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "interpretation",
+    "prompt": "Y is another random variable with the same mean as X, 46.5, and a larger standard deviation. X is the number of emails a clerk receives in a day. What does this say about Y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Y takes more distinct values than X",
+        "rationale": "Spread measures distance from the mean, not the number of values."
+      },
+      {
+        "id": "B",
+        "text": "Y is above 46.5 more often than X is",
+        "rationale": "A larger spread does not make values above the mean more common."
+      },
+      {
+        "id": "C",
+        "text": "Over the long run, Y averages more than X",
+        "rationale": "The means are equal, so the long-run averages are equal."
+      },
+      {
+        "id": "D",
+        "text": "Single values of Y tend to fall farther from 46.5 than single values of X do",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Equal means give equal long-run averages; the larger standard deviation means values lie farther from the mean.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "random_variable",
+      "interpretation",
+      "sd",
+      "family:rv_meaning"
+    ],
+    "answer_verification": "Single values of Y tend to fall farther from 46.5 than single values of X do"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-hard-q12",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "expected_value",
+    "prompt": "Let X be the number of pets in a randomly chosen household in a town. The graph shows the probability distribution of X. The bar for X = 4 has been left off the graph. What is the expected value (mean) of X?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1.20",
+        "rationale": "That leaves out X = 4. Its probability is what remains when the other bars are subtracted from 1."
+      },
+      {
+        "id": "B",
+        "text": "2.60",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.35",
+        "rationale": "That is P(X = 4). Use it to finish the expected value."
+      },
+      {
+        "id": "D",
+        "text": "5.20",
+        "rationale": "Multiply 4 by its probability, 0.35, before adding it."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The probabilities add to 1, so P(X = 4) = 1 − 0.15 − 0.10 − 0.10 − 0.30 = 0.35. Then E(X) = 0(0.15) + 1(0.10) + 2(0.10) + 3(0.30) + 4(0.35) = 2.60.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "random_variable",
+      "probability_distribution",
+      "expected_value",
+      "missing",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_probdist",
+      "family:sf_probdist"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Pets in a household",
+        "x_label": "Number of pets",
+        "y_label": "Probability",
+        "y_min": 0,
         "y_max": 0.3,
         "y_ticks": [
           0,
@@ -728,18 +801,18 @@
             {
               "label": "",
               "values": [
-                0.25,
+                0.15,
                 0.1,
-                0.25,
                 0.1,
+                0.3,
                 0
               ]
             }
           ]
         },
-        "alt": "0: 0.25; 1: 0.10; 2: 0.25; 3: 0.10; 4: not shown. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.3. Horizontal axis: Number of defective bulbs."
+        "alt": "0: 0.15; 1: 0.10; 2: 0.10; 3: 0.30; 4: not shown. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.3. Horizontal axis: Number of pets."
       }
     },
-    "answer_verification": "2.10"
+    "answer_verification": "2.60"
   }
 ]

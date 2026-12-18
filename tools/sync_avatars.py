@@ -24,7 +24,7 @@ keep the APK small; the app places sprites with contain-fit so this is lossless
 for layout (the catalog's sprite_size keeps the source dimensions). Pass
 --max-side 0 to keep originals.
 
-Images are re-encoded as WebP by default (--format webp): lossy colour at
+Images are re-encoded as WebP by default (--format webp): lossy color at
 --webp-quality with a *lossless* alpha channel, so every transparency edge and
 the placement maths stay identical while the art shrinks ~80% (the pack's PNGs
 were ~97 MB of a 152 MB APK). The vendored catalog's asset paths are rewritten
@@ -79,7 +79,7 @@ def read_local(root: str, path_in_repo: str) -> bytes:
 
 
 def to_webp(data: bytes, quality: int) -> bytes:
-    """Re-encode PNG bytes as WebP: lossy colour, lossless alpha."""
+    """Re-encode PNG bytes as WebP: lossy color, lossless alpha."""
     from PIL import Image
     with Image.open(io.BytesIO(data)) as im:
         buf = io.BytesIO()
@@ -124,7 +124,7 @@ def main() -> int:
     ap.add_argument("--format", choices=["webp", "png"], default="webp",
                     help="image format to vendor (default webp: ~80%% smaller)")
     ap.add_argument("--webp-quality", type=int, default=85,
-                    help="WebP colour quality (alpha is always lossless)")
+                    help="WebP color quality (alpha is always lossless)")
     group = ap.add_mutually_exclusive_group()
     group.add_argument("--full", action="store_true", help="vendor all images")
     group.add_argument(

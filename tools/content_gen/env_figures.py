@@ -555,7 +555,7 @@ _WHEN = ["start of Stage 1", "end of Stage 1", "end of Stage 2", "end of Stage 3
 
 @family("graph")
 def ef_transition(rng, d):
-    """The demographic transition: recognise a stage; the rate of natural increase; a doubling time from the graph."""
+    """The demographic transition: recognize a stage; the rate of natural increase; a doubling time from the graph."""
     b, dth, fig = _transition(rng)
     tags = ["demographic_transition"]
     intro = ("The graph shows a country's birth rate and death rate as it passes through the four stages of the demographic "

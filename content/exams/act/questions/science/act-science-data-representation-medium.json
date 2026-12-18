@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "compare_entries",
-    "prompt": "Based on Table 1, by how much did the tire pressure change as the air temperature went from 20 °C to 40 °C?",
+    "prompt": "Based on Table 1, by how much did the horizontal distance the ball traveled change as the launch angle went from 20° to 40°?",
     "choices": [
       {
         "id": "A",
-        "text": "22.7 kPa",
-        "rationale": "This uses the row for 10 °C instead of 20 °C."
+        "text": "4.6 m",
+        "rationale": "This uses the row for 50° instead of 40°."
       },
       {
         "id": "B",
-        "text": "−15.1 kPa",
-        "rationale": "This subtracts in the wrong order; the amount of the difference is positive."
+        "text": "5.6 m",
+        "rationale": "Correct. |21.1 − 15.5| = 5.6."
       },
       {
         "id": "C",
-        "text": "15.1 kPa",
-        "rationale": "Correct. |236.7 − 221.6| = 15.1."
+        "text": "−5.6 m",
+        "rationale": "This subtracts in the wrong order; the amount of the difference is positive."
       },
       {
         "id": "D",
-        "text": "22.6 kPa",
-        "rationale": "This uses the row for 50 °C instead of 40 °C."
+        "text": "4.2 m",
+        "rationale": "This uses the row for 30° instead of 40°."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Read the tire pressure at 40 °C (236.7) and at 20 °C (221.6); the difference is 15.1 kPa.",
+    "correct_choice": "B",
+    "explanation": "Read the horizontal distance the ball traveled at 40° (21.1) and at 20° (15.5); the difference is 5.6 m.",
     "estimated_time_seconds": 55,
     "tags": [
       "science",
@@ -45,37 +45,33 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Temperature and Tire Pressure",
+      "title": "Launch Angle and Range",
       "table": {
-        "caption": "Table 1. Pressure in a sealed tire at several air temperatures.",
+        "caption": "Table 1. Horizontal distance traveled by a ball launched at several angles.",
         "headers": [
-          "Air temperature (°C)",
-          "Pressure (kPa)"
+          "Launch angle (°)",
+          "Range (m)"
         ],
         "rows": [
           [
-            "0",
-            "206.5"
-          ],
-          [
-            "10",
-            "214.0"
-          ],
-          [
             "20",
-            "221.6"
+            "15.5"
           ],
           [
             "30",
-            "229.1"
+            "19.7"
           ],
           [
             "40",
-            "236.7"
+            "21.1"
           ],
           [
             "50",
-            "244.2"
+            "20.1"
+          ],
+          [
+            "60",
+            "16.9"
           ]
         ]
       }
@@ -94,120 +90,37 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "compare_entries",
-    "prompt": "According to Table 1, the period of the pendulum at 80 cm was approximately how many times the period of the pendulum at 20 cm?",
+    "prompt": "Based on Table 1, the ratio of the count rate at 20 min to that at 40 min is closest to:",
     "choices": [
       {
         "id": "A",
-        "text": "2.2",
-        "rationale": "This uses the row for 100 cm instead of one of the rows asked about."
+        "text": "1.4",
+        "rationale": "This uses the row for 30 min instead of one of the rows asked about."
       },
       {
         "id": "B",
-        "text": "0.50",
-        "rationale": "This divides the smaller value by the larger one (0.91 ÷ 1.82); the question asks the reverse."
+        "text": "2.1",
+        "rationale": "Correct. 861 ÷ 411 ≈ 2.1."
       },
       {
         "id": "C",
-        "text": "2.0",
-        "rationale": "Correct. 1.82 ÷ 0.91 ≈ 2.0."
+        "text": "0.48",
+        "rationale": "This divides the smaller value by the larger one (411 ÷ 861); the question asks the reverse."
       },
       {
         "id": "D",
-        "text": "0.91",
+        "text": "450",
         "rationale": "This is the difference between the two values, not their ratio."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Divide the larger value by the smaller: 1.82 ÷ 0.91 ≈ 2.0, so the value at 80 cm is about 2.0 times that at 20 cm.",
+    "correct_choice": "B",
+    "explanation": "Divide the larger value by the smaller: 861 ÷ 411 ≈ 2.1, so the value at 20 min is about 2.1 times that at 40 min.",
     "estimated_time_seconds": 60,
     "tags": [
       "science",
       "data-representation",
       "ratio",
       "family:dr_ratio"
-    ],
-    "stimulus": {
-      "type": "table",
-      "title": "Pendulum Period",
-      "table": {
-        "caption": "Table 1. Period of a pendulum measured at several string lengths.",
-        "headers": [
-          "Length of string (cm)",
-          "Period (s)"
-        ],
-        "rows": [
-          [
-            "20",
-            "0.91"
-          ],
-          [
-            "40",
-            "1.29"
-          ],
-          [
-            "60",
-            "1.58"
-          ],
-          [
-            "80",
-            "1.82"
-          ],
-          [
-            "100",
-            "2.03"
-          ],
-          [
-            "120",
-            "2.23"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "science:ratio;x1=20;x2=80;col=1"
-  },
-  {
-    "question_id": "act-science-data-representation-medium-q03",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "science",
-    "section": "interpretation_of_data",
-    "skill": "data_representation",
-    "lesson_id": "act-science-data-representation-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "consistent_statement",
-    "prompt": "Based on Table 1, which of the following statements is true?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The count rate was least at 60 min.",
-        "rationale": "Correct. Checking the listed values confirms this statement."
-      },
-      {
-        "id": "B",
-        "text": "The count rate was greatest at 30 min.",
-        "rationale": "The greatest value, 1709 counts/min, is at 10 min."
-      },
-      {
-        "id": "C",
-        "text": "The count rate at 60 min was more than twice its value at 50 min.",
-        "rationale": "Twice 412 counts/min is 824 counts/min, and the value at 60 min is 288 counts/min."
-      },
-      {
-        "id": "D",
-        "text": "The count rate was greater at 60 min than at 50 min.",
-        "rationale": "The table lists 288 counts/min at 60 min and 412 counts/min at 50 min."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Test each statement against the table: only \"The count rate was least at 60 min.\" matches the listed values.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "science",
-      "data-representation",
-      "statement",
-      "family:dr_consistent_statement"
     ],
     "stimulus": {
       "type": "table",
@@ -221,27 +134,102 @@
         "rows": [
           [
             "10",
-            "1709"
+            "1247"
           ],
           [
             "20",
-            "1197"
+            "861"
           ],
           [
             "30",
-            "839"
+            "595"
           ],
           [
             "40",
-            "588"
+            "411"
           ],
           [
             "50",
-            "412"
+            "284"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "science:ratio;x1=40;x2=20;col=1"
+  },
+  {
+    "question_id": "act-science-data-representation-medium-q03",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "science",
+    "section": "interpretation_of_data",
+    "skill": "data_representation",
+    "lesson_id": "act-science-data-representation-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "consistent_statement",
+    "prompt": "Which statement about the results in Table 1 is supported by the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The period of the pendulum at 100 cm was more than twice its value at 120 cm.",
+        "rationale": "Twice 2.21 s is 4.42 s, and the value at 100 cm is 2.02 s."
+      },
+      {
+        "id": "B",
+        "text": "The period of the pendulum was greater at 120 cm than at 60 cm.",
+        "rationale": "Correct. Checking the listed values confirms this statement."
+      },
+      {
+        "id": "C",
+        "text": "The period of the pendulum at 60 cm was more than twice its value at 40 cm.",
+        "rationale": "Twice 1.28 s is 2.56 s, and the value at 60 cm is 1.56 s."
+      },
+      {
+        "id": "D",
+        "text": "The period of the pendulum was greater at 100 cm than at 120 cm.",
+        "rationale": "The table lists 2.02 s at 100 cm and 2.21 s at 120 cm."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Test each statement against the table: only \"The period of the pendulum was greater at 120 cm than at 60 cm.\" matches the listed values.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "science",
+      "data-representation",
+      "statement",
+      "family:dr_consistent_statement"
+    ],
+    "stimulus": {
+      "type": "table",
+      "title": "Pendulum Period",
+      "table": {
+        "caption": "Table 1. Period of a pendulum measured at several string lengths.",
+        "headers": [
+          "Length of string (cm)",
+          "Period (s)"
+        ],
+        "rows": [
+          [
+            "40",
+            "1.28"
           ],
           [
             "60",
-            "288"
+            "1.56"
+          ],
+          [
+            "80",
+            "1.80"
+          ],
+          [
+            "100",
+            "2.02"
+          ],
+          [
+            "120",
+            "2.21"
           ]
         ]
       }
@@ -259,31 +247,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "compare_entries",
-    "prompt": "Based on Table 1, when the time the lamp had been on was 10 h, which condition gave the greater voltage, and what was the difference between the two conditions?",
+    "prompt": "According to Table 1, at a time of 25 min, the temperature of the water was greater under which condition, and by how much?",
     "choices": [
       {
         "id": "A",
-        "text": "20°C, by 0.13 V",
-        "rationale": "This is the difference in the row for 8 h, not for 10 h."
+        "text": "Foam cup, by 9.9 °C",
+        "rationale": "This is the difference in the row for 30 min, not for 25 min."
       },
       {
         "id": "B",
-        "text": "20°C, by 0.10 V",
-        "rationale": "Correct. At 10 h: 20°C 0.78 versus 0°C 0.68, a difference of 0.10."
+        "text": "Foam cup, by 10.5 °C",
+        "rationale": "Correct. At 25 min: foam cup 47.3 versus ceramic cup 36.8, a difference of 10.5."
       },
       {
         "id": "C",
-        "text": "0°C, by 0.10 V",
-        "rationale": "The difference is right, but 0°C gave the smaller value at 10 h."
+        "text": "Neither; both conditions gave the same water temperature at 25 min",
+        "rationale": "The two columns differ at 25 min: 47.3 versus 36.8."
       },
       {
         "id": "D",
-        "text": "Neither; both conditions gave the same voltage at 10 h",
-        "rationale": "The two columns differ at 10 h: 0.78 versus 0.68."
+        "text": "Ceramic cup, by 10.5 °C",
+        "rationale": "The difference is right, but ceramic cup gave the smaller value at 25 min."
       }
     ],
     "correct_choice": "B",
-    "explanation": "In the 10 h row, compare the two condition columns: 0.78 (20°C) minus 0.68 (0°C) = 0.10 V.",
+    "explanation": "In the 25 min row, compare the two condition columns: 47.3 (foam cup) minus 36.8 (ceramic cup) = 10.5 °C.",
     "estimated_time_seconds": 65,
     "tags": [
       "science",
@@ -293,44 +281,44 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Battery Voltage Over Time",
+      "title": "Cooling Curve",
       "table": {
-        "caption": "Table 1. Voltage of a battery after several hours of powering a lamp. Results are shown for two conditions: 20°C and 0°C.",
+        "caption": "Table 1. Temperature of hot water in an open cup at several times after pouring. Results are shown for two conditions: ceramic cup and foam cup.",
         "headers": [
-          "Time (h)",
-          "Voltage (V), 20°C",
-          "Voltage (V), 0°C"
+          "Time since pouring (min)",
+          "Water temperature (°C), ceramic cup",
+          "Water temperature (°C), foam cup"
         ],
         "rows": [
           [
-            "2",
-            "1.45",
-            "1.26"
+            "15",
+            "49.2",
+            "59.5"
           ],
           [
-            "4",
-            "1.34",
-            "1.16"
+            "20",
+            "42.1",
+            "52.8"
           ],
           [
-            "6",
-            "1.19",
-            "1.03"
+            "25",
+            "36.8",
+            "47.3"
           ],
           [
-            "8",
-            "1.00",
-            "0.87"
+            "30",
+            "32.8",
+            "42.7"
           ],
           [
-            "10",
-            "0.78",
-            "0.68"
+            "35",
+            "29.9",
+            "39.0"
           ]
         ]
       }
     },
-    "answer_verification": "science:conddiff;x=10"
+    "answer_verification": "science:conddiff;x=25"
   },
   {
     "question_id": "act-science-data-representation-medium-q05",
@@ -344,31 +332,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "consistent_statement",
-    "prompt": "In how many rows of Table 1 is the boiling point of the water less than 97.55 °C?",
+    "prompt": "In how many rows of Table 1 is the number of colonies less than 279.5 colonies?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
+        "text": "5",
         "rationale": "Recount the column carefully; this is off by one or more."
       },
       {
         "id": "B",
         "text": "4",
-        "rationale": "Correct. Exactly 4 entries in the Boiling point (°C) column are less than 97.55 °C."
+        "rationale": "Correct. Exactly 4 entries in the Colony count (colonies) column are less than 279.5 colonies."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "This counts the entries greater than 97.55 °C instead."
+        "text": "1",
+        "rationale": "This counts the entries greater than 279.5 colonies instead."
       },
       {
         "id": "D",
-        "text": "5",
+        "text": "3",
         "rationale": "Recount the column carefully; this is off by one or more."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Compare each entry in the Boiling point (°C) column with 97.55 °C; 4 of the 6 entries are less than it.",
+    "explanation": "Compare each entry in the Colony count (colonies) column with 279.5 colonies; 4 of the 5 entries are less than it.",
     "estimated_time_seconds": 55,
     "tags": [
       "science",
@@ -378,42 +366,38 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Altitude and Boiling Point",
+      "title": "Antibiotic Dose and Bacterial Growth",
       "table": {
-        "caption": "Table 1. Boiling point of water measured at several altitudes.",
+        "caption": "Table 1. Number of bacterial colonies on plates with several antibiotic concentrations.",
         "headers": [
-          "Altitude (m)",
-          "Boiling point (°C)"
+          "Antibiotic concentration (µg/mL)",
+          "Colony count (colonies)"
         ],
         "rows": [
           [
             "0",
-            "100.0"
+            "365"
           ],
           [
-            "500",
-            "98.4"
+            "5",
+            "194"
           ],
           [
-            "1000",
-            "96.7"
+            "10",
+            "103"
           ],
           [
-            "1500",
-            "95.1"
+            "15",
+            "55"
           ],
           [
-            "2000",
-            "93.5"
-          ],
-          [
-            "2500",
-            "91.9"
+            "20",
+            "29"
           ]
         ]
       }
     },
-    "answer_verification": "science:count;op=lt;v=97.55;col=1"
+    "answer_verification": "science:count;op=lt;v=279.5;col=1"
   },
   {
     "question_id": "act-science-data-representation-medium-q06",
@@ -427,12 +411,12 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "consistent_statement",
-    "prompt": "In how many rows of Table 1 is the driver only value greater than 16.45 km/L while the driver plus 300 kg value is less than 14.3 km/L?",
+    "prompt": "In how many rows of Table 1 is the Sample A value greater than 923.5 counts/min while the Sample B value is greater than 4531 counts/min?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Check each row against both conditions; this count is wrong."
+        "text": "3",
+        "rationale": "This counts rows meeting only the Sample A condition (greater than 923.5 counts/min), ignoring the second condition."
       },
       {
         "id": "B",
@@ -441,17 +425,17 @@
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "This counts rows meeting only the driver only condition (greater than 16.45 km/L), ignoring the second condition."
+        "text": "5",
+        "rationale": "Check each row against both conditions; this count is wrong."
       },
       {
         "id": "D",
-        "text": "4",
+        "text": "2",
         "rationale": "Check each row against both conditions; this count is wrong."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Go row by row: a row counts only if its driver only value is greater than 16.45 km/L and its driver plus 300 kg value is less than 14.3 km/L. 1 rows pass both tests.",
+    "explanation": "Go row by row: a row counts only if its Sample A value is greater than 923.5 counts/min and its Sample B value is greater than 4531 counts/min. 1 rows pass both tests.",
     "estimated_time_seconds": 75,
     "tags": [
       "science",
@@ -462,44 +446,49 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Speed and Fuel Efficiency",
+      "title": "Radioactive Decay",
       "table": {
-        "caption": "Table 1. Fuel efficiency of a car driven at several steady speeds. Results are shown for two conditions: driver only and driver plus 300 kg.",
+        "caption": "Table 1. Counts per minute recorded from a radioactive sample at several times. Results are shown for two conditions: Sample A and Sample B.",
         "headers": [
-          "Speed (km/h)",
-          "Fuel efficiency (km/L), driver only",
-          "Fuel efficiency (km/L), driver plus 300 kg"
+          "Time (min)",
+          "Counts per minute (counts/min), Sample A",
+          "Counts per minute (counts/min), Sample B"
         ],
         "rows": [
           [
+            "10",
+            "2323",
+            "5373"
+          ],
+          [
+            "20",
+            "1595",
+            "3689"
+          ],
+          [
+            "30",
+            "1095",
+            "2533"
+          ],
+          [
             "40",
-            "14.2",
-            "12.1"
+            "752",
+            "1739"
           ],
           [
             "50",
-            "15.7",
-            "13.5"
+            "516",
+            "1194"
           ],
           [
             "60",
-            "16.6",
-            "14.2"
-          ],
-          [
-            "70",
-            "16.8",
-            "14.4"
-          ],
-          [
-            "80",
-            "16.3",
-            "14.0"
+            "354",
+            "820"
           ]
         ]
       }
     },
-    "answer_verification": "science:count2;opa=gt;ta=16.45;opb=lt;tb=14.3"
+    "answer_verification": "science:count2;opa=gt;ta=923.5;opb=gt;tb=4531.0"
   },
   {
     "question_id": "act-science-data-representation-medium-q07",
@@ -513,31 +502,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "compare_entries",
-    "prompt": "Based on Table 1, at 80 °C, the mean of the mass of salt that dissolved for Salt A and for Salt B is approximately:",
+    "prompt": "Based on Table 1, at 600 µmol/m²/s, the mean of the rate of photosynthesis for low CO₂ and for high CO₂ is approximately:",
     "choices": [
       {
         "id": "A",
-        "text": "77.0 g",
-        "rationale": "This averages the row for 60 °C instead of 80."
+        "text": "41.50 bubbles/min",
+        "rationale": "This averages the row for 500 µmol/m²/s instead of 600."
       },
       {
         "id": "B",
-        "text": "152 g",
-        "rationale": "This is the Salt A value alone."
+        "text": "42.8 bubbles/min",
+        "rationale": "Correct. (33.4 + 52.3) ÷ 2 = 42.8."
       },
       {
         "id": "C",
-        "text": "120 g",
-        "rationale": "Correct. (152 + 87) ÷ 2 = 120."
+        "text": "85.7 bubbles/min",
+        "rationale": "This is the sum of the two values, not their average."
       },
       {
         "id": "D",
-        "text": "239 g",
-        "rationale": "This is the sum of the two values, not their average."
+        "text": "33.4 bubbles/min",
+        "rationale": "This is the low CO₂ value alone."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Add the two values in the 80 row (152 and 87) and divide by 2: 120 g.",
+    "correct_choice": "B",
+    "explanation": "Add the two values in the 600 row (33.4 and 52.3) and divide by 2: 42.8 bubbles/min.",
     "estimated_time_seconds": 65,
     "tags": [
       "science",
@@ -548,44 +537,49 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Solubility and Temperature",
+      "title": "Light and Photosynthesis",
       "table": {
-        "caption": "Table 1. Mass of a salt that dissolves in 100 g of water at several temperatures. Results are shown for two conditions: Salt A and Salt B.",
+        "caption": "Table 1. Rate of photosynthesis of a water plant at several light intensities. Results are shown for two conditions: low CO₂ and high CO₂.",
         "headers": [
-          "Water temperature (°C)",
-          "Mass dissolved (g), Salt A",
-          "Mass dissolved (g), Salt B"
+          "Light intensity (µmol/m²/s)",
+          "Bubbles per minute (bubbles/min), low CO₂",
+          "Bubbles per minute (bubbles/min), high CO₂"
         ],
         "rows": [
           [
-            "0",
-            "15",
-            "9"
+            "100",
+            "18.4",
+            "28.7"
           ],
           [
-            "20",
-            "30",
-            "17"
+            "200",
+            "25.2",
+            "39.4"
           ],
           [
-            "40",
-            "57",
-            "33"
+            "300",
+            "28.7",
+            "44.9"
           ],
           [
-            "60",
-            "98",
-            "56"
+            "400",
+            "30.9",
+            "48.3"
           ],
           [
-            "80",
-            "152",
-            "87"
+            "500",
+            "32.4",
+            "50.6"
+          ],
+          [
+            "600",
+            "33.4",
+            "52.3"
           ]
         ]
       }
     },
-    "answer_verification": "science:condavg;x=80"
+    "answer_verification": "science:condavg;x=600"
   },
   {
     "question_id": "act-science-data-representation-medium-q08",
@@ -599,31 +593,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "compare_entries",
-    "prompt": "According to Table 1, the difference between the power output of the turbine at 7 m/s and at 4 m/s is:",
+    "prompt": "Based on Table 1, by how much did the maximum ground motion change as the distance from the epicenter went from 150 km to 300 km?",
     "choices": [
       {
         "id": "A",
-        "text": "429 W",
-        "rationale": "Correct. |527 − 98| = 429."
-      },
-      {
-        "id": "B",
-        "text": "234 W",
-        "rationale": "This uses the row for 6 m/s instead of 7 m/s."
-      },
-      {
-        "id": "C",
-        "text": "−429 W",
+        "text": "−0.66 mm",
         "rationale": "This subtracts in the wrong order; the amount of the difference is positive."
       },
       {
+        "id": "B",
+        "text": "0.55 mm",
+        "rationale": "This uses the row for 250 km instead of 300 km."
+      },
+      {
+        "id": "C",
+        "text": "1.51 mm",
+        "rationale": "This uses the row for 100 km instead of 150 km."
+      },
+      {
         "id": "D",
-        "text": "689 W",
-        "rationale": "This uses the row for 8 m/s instead of 7 m/s."
+        "text": "0.66 mm",
+        "rationale": "Correct. |0.36 − 1.02| = 0.66."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Read the power output of the turbine at 7 m/s (527) and at 4 m/s (98); the difference is 429 W.",
+    "correct_choice": "D",
+    "explanation": "Read the maximum ground motion at 300 km (0.36) and at 150 km (1.02); the difference is 0.66 mm.",
     "estimated_time_seconds": 55,
     "tags": [
       "science",
@@ -633,38 +627,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Wind Speed and Turbine Power",
+      "title": "Earthquake Distance and Shaking",
       "table": {
-        "caption": "Table 1. Electrical power produced by a small wind turbine at several wind speeds.",
+        "caption": "Table 1. Maximum ground motion recorded by seismographs at several distances from an earthquake.",
         "headers": [
-          "Wind speed (m/s)",
-          "Power output (W)"
+          "Distance from epicenter (km)",
+          "Ground motion (mm)"
         ],
         "rows": [
           [
-            "4",
-            "98"
+            "50",
+            "5.28"
           ],
           [
-            "5",
-            "192"
+            "100",
+            "1.87"
           ],
           [
-            "6",
-            "332"
+            "150",
+            "1.02"
           ],
           [
-            "7",
-            "527"
+            "200",
+            "0.66"
           ],
           [
-            "8",
-            "787"
+            "250",
+            "0.47"
+          ],
+          [
+            "300",
+            "0.36"
           ]
         ]
       }
     },
-    "answer_verification": "science:diff;x1=4;x2=7;col=1"
+    "answer_verification": "science:diff;x1=150;x2=300;col=1"
   },
   {
     "question_id": "act-science-data-representation-medium-q09",
@@ -678,31 +676,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "compare_entries",
-    "prompt": "Based on Table 1, the ratio of the maximum ground motion at 150 km to that at 200 km is closest to:",
+    "prompt": "Based on Table 1, the ratio of the number of mayfly nymphs at 6 mg/L to that at 2 mg/L is closest to:",
     "choices": [
       {
         "id": "A",
-        "text": "0.39",
-        "rationale": "This is the difference between the two values, not their ratio."
+        "text": "0.16",
+        "rationale": "This divides the smaller value by the larger one (10 ÷ 62); the question asks the reverse."
       },
       {
         "id": "B",
-        "text": "1.5",
-        "rationale": "Correct. 1.11 ÷ 0.72 ≈ 1.5."
+        "text": "6.2",
+        "rationale": "Correct. 62 ÷ 10 ≈ 6.2."
       },
       {
         "id": "C",
-        "text": "2.8",
-        "rationale": "This uses the row for 100 km instead of one of the rows asked about."
+        "text": "10.4",
+        "rationale": "This uses the row for 8 mg/L instead of one of the rows asked about."
       },
       {
         "id": "D",
-        "text": "0.65",
-        "rationale": "This divides the smaller value by the larger one (0.72 ÷ 1.11); the question asks the reverse."
+        "text": "52",
+        "rationale": "This is the difference between the two values, not their ratio."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Divide the larger value by the smaller: 1.11 ÷ 0.72 ≈ 1.5, so the value at 150 km is about 1.5 times that at 200 km.",
+    "explanation": "Divide the larger value by the smaller: 62 ÷ 10 ≈ 6.2, so the value at 6 mg/L is about 6.2 times that at 2 mg/L.",
     "estimated_time_seconds": 60,
     "tags": [
       "science",
@@ -712,38 +710,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Earthquake Distance and Shaking",
+      "title": "Dissolved Oxygen and Mayflies",
       "table": {
-        "caption": "Table 1. Maximum ground motion recorded by seismographs at several distances from an earthquake.",
+        "caption": "Table 1. Number of mayfly nymphs found in stream samples with several dissolved-oxygen levels.",
         "headers": [
-          "Distance from epicenter (km)",
-          "Ground motion (mm)"
+          "Dissolved oxygen (mg/L)",
+          "Mayfly count (nymphs)"
         ],
         "rows": [
           [
-            "100",
-            "2.04"
+            "2",
+            "10"
           ],
           [
-            "150",
-            "1.11"
+            "4",
+            "30"
           ],
           [
-            "200",
-            "0.72"
+            "6",
+            "62"
           ],
           [
-            "250",
-            "0.52"
+            "8",
+            "104"
           ],
           [
-            "300",
-            "0.39"
+            "10",
+            "157"
+          ],
+          [
+            "12",
+            "220"
           ]
         ]
       }
     },
-    "answer_verification": "science:ratio;x1=200;x2=150;col=1"
+    "answer_verification": "science:ratio;x1=2;x2=6;col=1"
   },
   {
     "question_id": "act-science-data-representation-medium-q10",
@@ -757,31 +759,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "consistent_statement",
-    "prompt": "Which of the following statements is consistent with the data in Table 1?",
+    "prompt": "Which statement about the results in Table 1 is supported by the data?",
     "choices": [
       {
         "id": "A",
-        "text": "The heart rate was greater at 4 km/h than at 8 km/h.",
-        "rationale": "The table lists 101 beats/min at 4 km/h and 137 beats/min at 8 km/h."
-      },
-      {
-        "id": "B",
-        "text": "The heart rate at 4 km/h was more than twice its value at 6 km/h.",
-        "rationale": "Twice 119 beats/min is 238 beats/min, and the value at 4 km/h is 101 beats/min."
-      },
-      {
-        "id": "C",
-        "text": "The heart rate was greatest at 10 km/h.",
+        "text": "The blood glucose level was greatest at 30 min.",
         "rationale": "Correct. Checking the listed values confirms this statement."
       },
       {
+        "id": "B",
+        "text": "The blood glucose level at 45 min was more than twice its value at 90 min.",
+        "rationale": "Twice 125 mg/dL is 250 mg/dL, and the value at 45 min is 154 mg/dL."
+      },
+      {
+        "id": "C",
+        "text": "The blood glucose level at 45 min was more than twice its value at 60 min.",
+        "rationale": "Twice 145 mg/dL is 290 mg/dL, and the value at 45 min is 154 mg/dL."
+      },
+      {
         "id": "D",
-        "text": "The heart rate at 6 km/h was more than twice its value at 2 km/h.",
-        "rationale": "Twice 84 beats/min is 168 beats/min, and the value at 6 km/h is 119 beats/min."
+        "text": "The blood glucose level was greatest at 90 min.",
+        "rationale": "The greatest value, 155 mg/dL, is at 30 min."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Test each statement against the table: only \"The heart rate was greatest at 10 km/h.\" matches the listed values.",
+    "correct_choice": "A",
+    "explanation": "Test each statement against the table: only \"The blood glucose level was greatest at 30 min.\" matches the listed values.",
     "estimated_time_seconds": 70,
     "tags": [
       "science",
@@ -791,33 +793,33 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Exercise Intensity and Heart Rate",
+      "title": "Blood Glucose After a Meal",
       "table": {
-        "caption": "Table 1. Heart rate of a volunteer walking or running on a treadmill at several speeds.",
+        "caption": "Table 1. Blood glucose of a volunteer at several times after eating a meal.",
         "headers": [
-          "Treadmill speed (km/h)",
-          "Heart rate (beats/min)"
+          "Time after meal (min)",
+          "Blood glucose (mg/dL)"
         ],
         "rows": [
           [
-            "2",
-            "84"
+            "15",
+            "140"
           ],
           [
-            "4",
-            "101"
-          ],
-          [
-            "6",
-            "119"
-          ],
-          [
-            "8",
-            "137"
-          ],
-          [
-            "10",
+            "30",
             "155"
+          ],
+          [
+            "45",
+            "154"
+          ],
+          [
+            "60",
+            "145"
+          ],
+          [
+            "90",
+            "125"
           ]
         ]
       }
@@ -835,31 +837,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "compare_entries",
-    "prompt": "According to Table 1, at a time of 10 min, the count rate was greater under which condition, and by how much?",
+    "prompt": "According to Table 1, at an acid concentration of 0.2 mol/L, the volume of base needed was greater under which condition, and by how much?",
     "choices": [
       {
         "id": "A",
-        "text": "Sample B, by 1393 counts/min",
-        "rationale": "Correct. At 10 min: Sample B 3304 versus Sample A 1911, a difference of 1393."
+        "text": "0.10 M base, by 24.8 mL",
+        "rationale": "This is the difference in the row for 0.25 mol/L, not for 0.2 mol/L."
       },
       {
         "id": "B",
-        "text": "Neither; both conditions gave the same count rate at 10 min",
-        "rationale": "The two columns differ at 10 min: 3304 versus 1911."
+        "text": "Neither; both conditions gave the same base volume at 0.2 mol/L",
+        "rationale": "The two columns differ at 0.2 mol/L: 39.7 versus 19.8."
       },
       {
         "id": "C",
-        "text": "Sample A, by 1393 counts/min",
-        "rationale": "The difference is right, but Sample A gave the smaller value at 10 min."
+        "text": "0.10 M base, by 19.9 mL",
+        "rationale": "Correct. At 0.2 mol/L: 0.10 M base 39.7 versus 0.20 M base 19.8, a difference of 19.9."
       },
       {
         "id": "D",
-        "text": "Sample B, by 914 counts/min",
-        "rationale": "This is the difference in the row for 20 min, not for 10 min."
+        "text": "0.20 M base, by 19.9 mL",
+        "rationale": "The difference is right, but 0.20 M base gave the smaller value at 0.2 mol/L."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "In the 10 min row, compare the two condition columns: 3304 (Sample B) minus 1911 (Sample A) = 1393 counts/min.",
+    "correct_choice": "C",
+    "explanation": "In the 0.2 mol/L row, compare the two condition columns: 39.7 (0.10 M base) minus 19.8 (0.20 M base) = 19.9 mL.",
     "estimated_time_seconds": 65,
     "tags": [
       "science",
@@ -869,49 +871,44 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Radioactive Decay",
+      "title": "Acid Concentration and Titration",
       "table": {
-        "caption": "Table 1. Counts per minute recorded from a radioactive sample at several times. Results are shown for two conditions: Sample A and Sample B.",
+        "caption": "Table 1. Volume of base solution needed to neutralize 25 mL of acid at several acid concentrations. Results are shown for two conditions: 0.10 M base and 0.20 M base.",
         "headers": [
-          "Time (min)",
-          "Counts per minute (counts/min), Sample A",
-          "Counts per minute (counts/min), Sample B"
+          "Acid concentration (mol/L)",
+          "Volume of base (mL), 0.10 M base",
+          "Volume of base (mL), 0.20 M base"
         ],
         "rows": [
           [
-            "10",
-            "1911",
-            "3304"
+            "0.05",
+            "9.9",
+            "5.0"
           ],
           [
-            "20",
-            "1254",
-            "2168"
+            "0.1",
+            "19.8",
+            "9.9"
           ],
           [
-            "30",
-            "823",
-            "1423"
+            "0.15",
+            "29.8",
+            "14.9"
           ],
           [
-            "40",
-            "540",
-            "934"
+            "0.2",
+            "39.7",
+            "19.8"
           ],
           [
-            "50",
-            "354",
-            "613"
-          ],
-          [
-            "60",
-            "233",
-            "402"
+            "0.25",
+            "49.6",
+            "24.8"
           ]
         ]
       }
     },
-    "answer_verification": "science:conddiff;x=10"
+    "answer_verification": "science:conddiff;x=0.2"
   },
   {
     "question_id": "act-science-data-representation-medium-q12",
@@ -925,31 +922,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "consistent_statement",
-    "prompt": "In how many rows of Table 1 is the sound intensity greater than 3.75 µW/m²?",
+    "prompt": "In how many rows of Table 1 is the number of native grass stems less than 59.5?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Correct. Exactly 4 entries in the Intensity (µW/m²) column are greater than 3.75 µW/m²."
+        "text": "1",
+        "rationale": "Recount the column carefully; this is off by one or more."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "Recount the column carefully; this is off by one or more."
+        "text": "2",
+        "rationale": "Correct. Exactly 2 entries in the Native grass stems column are less than 59.5."
       },
       {
         "id": "C",
         "text": "3",
-        "rationale": "Recount the column carefully; this is off by one or more."
+        "rationale": "This counts the entries greater than 59.5 instead."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "This counts the entries less than 3.75 µW/m² instead."
+        "text": "4",
+        "rationale": "Recount the column carefully; this is off by one or more."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Compare each entry in the Intensity (µW/m²) column with 3.75 µW/m²; 4 of the 5 entries are greater than it.",
+    "correct_choice": "B",
+    "explanation": "Compare each entry in the Native grass stems column with 59.5; 2 of the 5 entries are less than it.",
     "estimated_time_seconds": 55,
     "tags": [
       "science",
@@ -959,37 +956,43 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Distance and Sound Intensity",
+      "title": "Native and Invasive Plants",
       "table": {
-        "caption": "Table 1. Sound intensity measured at several distances from a speaker.",
+        "caption": "Table 1. Stems of a native grass and of an invasive knapweed counted in a 1 m² plot each summer.",
         "headers": [
-          "Distance (m)",
-          "Intensity (µW/m²)"
+          "Year",
+          "Native grass stems",
+          "Knapweed stems"
         ],
         "rows": [
           [
-            "2",
-            "27.8"
+            "2017",
+            "87",
+            "29"
           ],
           [
-            "3",
-            "12.3"
+            "2018",
+            "76",
+            "40"
           ],
           [
-            "4",
-            "6.9"
+            "2019",
+            "65",
+            "51"
           ],
           [
-            "5",
-            "4.4"
+            "2020",
+            "54",
+            "62"
           ],
           [
-            "6",
-            "3.1"
+            "2021",
+            "43",
+            "73"
           ]
         ]
       }
     },
-    "answer_verification": "science:count;op=gt;v=3.75;col=1"
+    "answer_verification": "science:count;op=lt;v=59.5;col=1"
   }
 ]

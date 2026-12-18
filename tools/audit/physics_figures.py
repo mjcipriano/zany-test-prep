@@ -412,7 +412,7 @@ class Check:
         p, bars = body["prompt"], fig_of(body)["bars"]
         vals = {s["label"]: dict(zip(bars["categories"], s["values"])) for s in bars["series"]}
         if "total mechanical energy" in p:
-            same(body, sum(vals[grab(r"labelled (Before|After)\?", p, str)].values()))
+            same(body, sum(vals[grab(r"labeled (Before|After)\?", p, str)].values()))
         elif "thermal" in p:
             same(body, sum(vals["Before"].values()) - sum(vals["After"].values()))
         elif "speed" in p:
@@ -643,7 +643,7 @@ class Check:
                  if e["type"] == "text" and e["text"].endswith(" cm")}
         frac = parts["below"] / (parts["above"] + parts["below"])
         drawn = (block["y"] + block["h"] - water["y"]) / block["h"]
-        expect(abs(drawn - frac) < 0.01, body, f"drawn {drawn:.3f} of the block under water, labelled {frac:.3f}")
+        expect(abs(drawn - frac) < 0.01, body, f"drawn {drawn:.3f} of the block under water, labeled {frac:.3f}")
         if "density of the block" in p:
             same(body, 1000 * frac, 1e-6)
         else:

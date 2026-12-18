@@ -543,9 +543,9 @@ class Check:
     def _oval(fig):
         els = fig["elements"]
         curve = np.array(next(e["points"] for e in els if e["type"] == "polyline"), dtype=float)
-        centre = (curve.max(axis=0) + curve.min(axis=0)) / 2
+        center = (curve.max(axis=0) + curve.min(axis=0)) / 2
         heads = [e for e in els if e["type"] == "arrow" and e.get("stroke") == "accent"]
-        turn = lambda a, c: (a[0] - centre[0]) * (c[1] - a[1]) - (a[1] - centre[1]) * (c[0] - a[0])
+        turn = lambda a, c: (a[0] - center[0]) * (c[1] - a[1]) - (a[1] - center[1]) * (c[0] - a[0])
         ccw = sum(1 if turn(e["from"], e["to"]) < 0 else -1 for e in heads) > 0     # the canvas runs downward
         closed = curve[:-1]
         order = np.sum(closed[:, 0] * np.roll(closed[:, 1], -1) - np.roll(closed[:, 0], -1) * closed[:, 1]) < 0   # listed counter-clockwise?
@@ -556,7 +556,7 @@ class Check:
             dot = min(dots, key=lambda d: math.hypot(d["cx"] - lb["x"], d["cy"] - lb["y"]))
             where[lb["text"]] = np.array([dot["cx"], dot["cy"]])
         ticks = sorted((float(e["text"].replace("−", "-")), e["x"]) for e in els
-                       if e["type"] == "text" and re.fullmatch(r"[−-]?\d+", e["text"]) and abs(e["y"] - centre[1] - 10) < 1.5)
+                       if e["type"] == "text" and re.fullmatch(r"[−-]?\d+", e["text"]) and abs(e["y"] - center[1] - 10) < 1.5)
         unit = (ticks[-1][1] - ticks[0][1]) / (ticks[-1][0] - ticks[0][0])
 
         def travel(pos):
@@ -564,10 +564,10 @@ class Check:
             tangent = closed[(i + 1) % len(closed)] - closed[i - 1]
             s = 1 if ccw == order else -1
             return s * tangent[0], -s * tangent[1]                    # (dx, dy) with y upward
-        return curve, centre, unit, ccw, where, travel
+        return curve, center, unit, ccw, where, travel
 
     def gp_parametric(self, b, tier):
-        curve, centre, unit, ccw, where, travel = self._oval(fig_of(b))
+        curve, center, unit, ccw, where, travel = self._oval(fig_of(b))
         word = lambda v: "positive" if v > 0 else "negative"
         if tier == "easy":
             dx, dy = travel(where["P"])
@@ -579,7 +579,7 @@ class Check:
                 dx, dy = travel(where[name])
                 return abs(dx) < 0.15 * abs(dy) if vertical else abs(dy) < 0.15 * abs(dx)
             return only(self.t, b, holds)
-        start = (where["t = 0"] - centre) * [1, -1] / unit
+        start = (where["t = 0"] - center) * [1, -1] / unit
         reach = (curve.max(axis=0) - curve.min(axis=0)) / 2 / unit
 
         def holds(text):
@@ -597,7 +597,7 @@ class Check:
     def _polar(fig):
         els = fig["elements"]
         rings = sorted(e["r"] for e in els if e["type"] == "circle" and e.get("stroke") == "muted")
-        centre = next((e["cx"], e["cy"]) for e in els if e["type"] == "circle" and e.get("stroke") == "muted")
+        center = next((e["cx"], e["cy"]) for e in els if e["type"] == "circle" and e.get("stroke") == "muted")
         unit = rings[0]
         curves = [np.array(e["points"], dtype=float) for e in els if e["type"] == "polyline"]
         shade = next((np.array(e["points"], dtype=float) for e in els if e["type"] == "polygon"), None)
@@ -605,10 +605,10 @@ class Check:
         if shade is not None:
             x, y = shade[:, 0], shade[:, 1]
             area = abs(float(np.sum(x * np.roll(y, -1) - np.roll(x, -1) * y)) / 2) / unit ** 2
-        return centre, unit, curves, area
+        return center, unit, curves, area
 
     def gp_polar_curve(self, b, tier):
-        centre, unit, curves, area = self._polar(fig_of(b))
+        center, unit, curves, area = self._polar(fig_of(b))
         if tier == "easy":
             drawn = curves[0]
 
@@ -616,7 +616,7 @@ class Check:
                 expr = text.split("=")[1]
                 ts = np.linspace(0, 2 * math.pi, 1441)
                 r = np.array([ev(expr, t=t) for t in ts])
-                pts = np.stack([centre[0] + unit * r * np.cos(ts), centre[1] - unit * r * np.sin(ts)], axis=1)
+                pts = np.stack([center[0] + unit * r * np.cos(ts), center[1] - unit * r * np.sin(ts)], axis=1)
                 gap = lambda a, c: max(float(np.min(np.hypot(*(c - q).T))) for q in a)
                 return gap(drawn, pts) < 1.5 and gap(pts[::8], drawn) < 9.0
             return only(self.t, b, holds)
@@ -847,9 +847,9 @@ class Check:
         if tier != "hard":
             return self.gp_polar_curve(b, "easy")
         fig, p = fig_of(b), b["prompt"]
-        centre, unit, curves, _ = self._polar(fig)
+        center, unit, curves, _ = self._polar(fig)
         total = num(re.search(r"0 ≤ θ ≤ (\S+)\.", p).group(1))
-        dist = np.hypot(*(curves[0] - centre).T)
+        dist = np.hypot(*(curves[0] - center).T)
         away = "away from the pole throughout" in p
 
         def holds(text):

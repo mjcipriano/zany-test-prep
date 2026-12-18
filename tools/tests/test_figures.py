@@ -132,7 +132,7 @@ class GraphBuilderTests(unittest.TestCase):
 
     def test_graph_description_says_what_is_drawn(self):
         fig = FIGS["surplus"]
-        for words in ("D runs from (0, 18) to (90, 0)", "Point E is at (40, 10)", "labelled CS",
+        for words in ("D runs from (0, 18) to (90, 0)", "Point E is at (40, 10)", "labeled CS",
                       "Horizontal axis: Quantity (units), 0 to 100", "Vertical axis: Price ($), 0 to 20"):
             self.assertIn(words, fig["alt"])
         self.assertIn("The area under v from 2 to 6", FIGS["curve_area"]["alt"])
@@ -232,7 +232,7 @@ class DiagramBuilderTests(unittest.TestCase):
             a = math.radians(f["angle"])
             ux, uy = math.cos(a), -math.sin(a)
             w, h = F.text_width(f["label"]), 14
-            # the app centres the name this far past the arrowhead
+            # the app centers the name this far past the arrowhead
             reach = f["length"] + 5 + (abs(ux) * w + abs(uy) * h) / 2
             cx, cy = f["from"][0] + ux * reach, f["from"][1] + uy * reach
             self.assertTrue(0 <= cx - w / 2 and cx + w / 2 <= F.W, f)
@@ -353,7 +353,7 @@ class DiagramBuilderTests(unittest.TestCase):
         rings = FIGS["rings"]
         radii = [e["r"] for e in rings["elements"] if e["type"] == "circle" and e.get("fill") != "surface"]
         self.assertEqual(sorted(radii, reverse=True), radii)
-        self.assertIn("From the centre outward: 1 Central business district; 2 Zone of transition", rings["alt"])
+        self.assertIn("From the center outward: 1 Central business district; 2 Zone of transition", rings["alt"])
         with self.assertRaises(ValueError):
             F.rings(list("abcdefg"))
         pie = FIGS["sectors"]

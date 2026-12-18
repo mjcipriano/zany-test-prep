@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "expected_value",
-    "prompt": "X is the prize, in dollars, in a game that costs $3 to play. What is the expected net gain per play?",
+    "prompt": "X is the prize, in dollars, in a game that costs $2 to play. What is the expected net gain per play?",
     "choices": [
       {
         "id": "A",
-        "text": "$17.10",
-        "rationale": "Subtract the cost."
+        "text": "$3.00",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "B",
-        "text": "$14.10",
-        "rationale": "Subtract the cost of playing."
+        "text": "$5.00",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "C",
-        "text": "$11.10",
+        "text": "$6.00",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−$11.10",
-        "rationale": "Net gain is winnings minus cost."
+        "text": "$4.50",
+        "rationale": "Recheck the set-up and the arithmetic."
       }
     ],
     "correct_choice": "C",
-    "explanation": "E(X) = 14.1, so the net gain is 14.1 − 3 = 11.1 dollars.",
+    "explanation": "E(X) = 8, so the net gain is 8 − 2 = 6 dollars.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -48,21 +48,21 @@
         "caption": "Probability distribution of X",
         "headers": [
           "x",
-          "1",
+          "5",
           "10",
           "20"
         ],
         "rows": [
           [
             "P(X = x)",
-            "0.1",
-            "0.4",
-            "0.5"
+            "0.6",
+            "0.3",
+            "0.1"
           ]
         ]
       }
     },
-    "answer_verification": "$11.10"
+    "answer_verification": "$6.00"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-medium-q02",
@@ -75,39 +75,64 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "X has mean 16 and standard deviation 3. What is the standard deviation of Y = 5X + 20?",
+    "subskill": "probability_distributions",
+    "prompt": "X is the number of calls a help desk receives in one minute. What is the probability that X is at most 1?",
     "choices": [
       {
         "id": "A",
-        "text": "75",
-        "rationale": "The variance, not the SD, is multiplied by the square."
+        "text": "0.55",
+        "rationale": "That is the probability of the other values."
       },
       {
         "id": "B",
-        "text": "35",
-        "rationale": "Adding a constant does not change spread."
+        "text": "0.2",
+        "rationale": "“At most 1” includes 1 itself."
       },
       {
         "id": "C",
-        "text": "15",
+        "text": "0.45",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "Multiplying rescales the spread."
+        "text": "0.25",
+        "rationale": "Add the probability of every value that is at most 1."
       }
     ],
     "correct_choice": "C",
-    "explanation": "SD(Y) = 5·SD(X) = 15; the constant 20 only shifts.",
+    "explanation": "P(X is at most 1) = 0.2 + 0.25 = 0.45.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "linear_transformation",
-      "family:rv_linear"
+      "random_variable",
+      "table",
+      "family:rv_table_prob"
     ],
-    "answer_verification": "15"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X, the number of calls a help desk receives in one minute",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.2",
+            "0.25",
+            "0.3",
+            "0.15",
+            "0.1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.45"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-medium-q03",
@@ -120,533 +145,43 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "The weight of one apple has mean 155 g. What is the mean total weight of 4 randomly chosen apples?",
+    "subskill": "interpretation",
+    "prompt": "X is the number of points a player scores in a game. X has mean 18.6 and standard deviation 5.2. Which interpretation of the standard deviation is correct?",
     "choices": [
       {
         "id": "A",
-        "text": "310 g",
-        "rationale": "The square root applies to standard deviations."
+        "text": "The largest and smallest possible values of X are 5.2 points apart",
+        "rationale": "That would be the range."
       },
       {
         "id": "B",
-        "text": "155 g",
-        "rationale": "Add the mean once for each apple."
-      },
-      {
-        "id": "C",
-        "text": "620 g",
+        "text": "X typically differs from 18.6 by about 5.2 points",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "X is never more than 5.2 points away from 18.6",
+        "rationale": "A standard deviation is a typical distance, not a limit."
+      },
+      {
         "id": "D",
-        "text": "1240 g",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "The mean of X changes by 5.2 points from one game to the next",
+        "rationale": "The mean of X is fixed; X itself varies."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "4 × 155 = 620 g.",
+    "correct_choice": "B",
+    "explanation": "The standard deviation is the typical distance between a value of X and the mean.",
     "estimated_time_seconds": 80,
     "tags": [
-      "statistics",
-      "sum",
-      "family:rv_combine"
+      "random_variable",
+      "interpretation",
+      "sd",
+      "family:rv_meaning"
     ],
-    "answer_verification": "620 g"
+    "answer_verification": "X typically differs from 18.6 by about 5.2 points"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-medium-q04",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "expected_value",
-    "prompt": "Let X be the number of people in a randomly chosen car entering a car park. The graph shows the probability distribution of X. What is the expected value (mean) of X?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6.10",
-        "rationale": "That is double the answer: check each step of the calculation."
-      },
-      {
-        "id": "B",
-        "text": "3.05",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "4.05",
-        "rationale": "Multiply each value of X, not its place in the list, by its probability."
-      },
-      {
-        "id": "D",
-        "text": "2.00",
-        "rationale": "That is the most likely value. The expected value weights every value by its probability."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "E(X) = 1(0.05) + 2(0.35) + 3(0.30) + 4(0.10) + 5(0.20) = 3.05.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "random_variable",
-      "probability_distribution",
-      "expected_value",
-      "statistics",
-      "figure",
-      "graph",
-      "fig:sf_probdist",
-      "family:sf_probdist"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "People in a car",
-        "x_label": "Number of people",
-        "y_label": "Probability",
-        "y_min": 0,
-        "y_max": 0.4,
-        "y_ticks": [
-          0,
-          0.1,
-          0.2,
-          0.3,
-          0.4
-        ],
-        "bars": {
-          "categories": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "series": [
-            {
-              "label": "",
-              "values": [
-                0.05,
-                0.35,
-                0.3,
-                0.1,
-                0.2
-              ]
-            }
-          ]
-        },
-        "alt": "1: 0.05; 2: 0.35; 3: 0.30; 4: 0.10; 5: 0.20. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.4. Horizontal axis: Number of people."
-      }
-    },
-    "answer_verification": "3.05"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-medium-q05",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "expected_value",
-    "prompt": "X is the prize, in dollars, in a game that costs $2 to play. What is the expected net gain per play?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "$2.60",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "B",
-        "text": "$1.80",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "C",
-        "text": "$3.60",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "$2.70",
-        "rationale": "Recheck the set-up and the arithmetic."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "E(X) = 5.6, so the net gain is 5.6 − 2 = 3.6 dollars.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "random_variable",
-      "family:rv_expected"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Probability distribution of X",
-        "headers": [
-          "x",
-          "1",
-          "10",
-          "20"
-        ],
-        "rows": [
-          [
-            "P(X = x)",
-            "0.6",
-            "0.3",
-            "0.1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "$3.60"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-medium-q06",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "X has mean 27 and standard deviation 8. What is the standard deviation of Y = 5X + 10?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "50",
-        "rationale": "Adding a constant does not change spread."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "Multiplying rescales the spread."
-      },
-      {
-        "id": "C",
-        "text": "40",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "200",
-        "rationale": "The variance, not the SD, is multiplied by the square."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "SD(Y) = 5·SD(X) = 40; the constant 10 only shifts.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "linear_transformation",
-      "family:rv_linear"
-    ],
-    "answer_verification": "40"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-medium-q07",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "The weight of one apple has mean 280 g. What is the mean total weight of 3 randomly chosen apples?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "484.97 g",
-        "rationale": "The square root applies to standard deviations."
-      },
-      {
-        "id": "B",
-        "text": "420 g",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "C",
-        "text": "840 g",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "280 g",
-        "rationale": "Add the mean once for each apple."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "3 × 280 = 840 g.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "sum",
-      "family:rv_combine"
-    ],
-    "answer_verification": "840 g"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-medium-q08",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "expected_value",
-    "prompt": "Let X be the number of people in a randomly chosen car entering a car park. The graph shows the probability distribution of X. What is the expected value (mean) of X?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3.50",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "5.00",
-        "rationale": "That is the most likely value. The expected value weights every value by its probability."
-      },
-      {
-        "id": "C",
-        "text": "4.50",
-        "rationale": "Multiply each value of X, not its place in the list, by its probability."
-      },
-      {
-        "id": "D",
-        "text": "7.00",
-        "rationale": "That is double the answer: check each step of the calculation."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "E(X) = 1(0.20) + 2(0.15) + 3(0.05) + 4(0.15) + 5(0.45) = 3.50.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "random_variable",
-      "probability_distribution",
-      "expected_value",
-      "statistics",
-      "figure",
-      "graph",
-      "fig:sf_probdist",
-      "family:sf_probdist"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "People in a car",
-        "x_label": "Number of people",
-        "y_label": "Probability",
-        "y_min": 0,
-        "y_max": 0.5,
-        "y_ticks": [
-          0,
-          0.1,
-          0.2,
-          0.3,
-          0.4,
-          0.5
-        ],
-        "bars": {
-          "categories": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "series": [
-            {
-              "label": "",
-              "values": [
-                0.2,
-                0.15,
-                0.05,
-                0.15,
-                0.45
-              ]
-            }
-          ]
-        },
-        "alt": "1: 0.20; 2: 0.15; 3: 0.05; 4: 0.15; 5: 0.45. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.5. Horizontal axis: Number of people."
-      }
-    },
-    "answer_verification": "3.50"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-medium-q09",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "expected_value",
-    "prompt": "X is the prize, in dollars, in a game that costs $3 to play. What is the expected net gain per play?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "$6.20",
-        "rationale": "Subtract the cost."
-      },
-      {
-        "id": "B",
-        "text": "$3.20",
-        "rationale": "Subtract the cost of playing."
-      },
-      {
-        "id": "C",
-        "text": "$0.20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "−$0.20",
-        "rationale": "Net gain is winnings minus cost."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "E(X) = 3.2, so the net gain is 3.2 − 3 = 0.2 dollars.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "random_variable",
-      "family:rv_expected"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Probability distribution of X",
-        "headers": [
-          "x",
-          "1",
-          "2",
-          "20"
-        ],
-        "rows": [
-          [
-            "P(X = x)",
-            "0.6",
-            "0.3",
-            "0.1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "$0.20"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-medium-q10",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "X has mean 28 and standard deviation 3. What is the standard deviation of Y = 5X + 10?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "25",
-        "rationale": "Adding a constant does not change spread."
-      },
-      {
-        "id": "B",
-        "text": "75",
-        "rationale": "The variance, not the SD, is multiplied by the square."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "Multiplying rescales the spread."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "SD(Y) = 5·SD(X) = 15; the constant 10 only shifts.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "linear_transformation",
-      "family:rv_linear"
-    ],
-    "answer_verification": "15"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-medium-q11",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "The weight of one apple has mean 275 g. What is the mean total weight of 4 randomly chosen apples?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2200 g",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "B",
-        "text": "1100 g",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "275 g",
-        "rationale": "Add the mean once for each apple."
-      },
-      {
-        "id": "D",
-        "text": "550 g",
-        "rationale": "The square root applies to standard deviations."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "4 × 275 = 1100 g.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "sum",
-      "family:rv_combine"
-    ],
-    "answer_verification": "1100 g"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-medium-q12",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -661,27 +196,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "0.35",
-        "rationale": "That is the largest probability, not a value of X."
-      },
-      {
-        "id": "B",
-        "text": "3.00",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "2.00",
+        "text": "1.85",
         "rationale": "Multiply each value of X, not its place in the list, by its probability."
       },
       {
-        "id": "D",
-        "text": "0.60",
+        "id": "B",
+        "text": "0.57",
         "rationale": "Do not divide by the number of values: the probabilities already do the averaging."
+      },
+      {
+        "id": "C",
+        "text": "2.85",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "2.00",
+        "rationale": "That is the most likely value. The expected value weights every value by its probability."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "E(X) = 1(0.30) + 2(0.05) + 3(0.15) + 4(0.35) + 5(0.15) = 3.00.",
+    "correct_choice": "C",
+    "explanation": "E(X) = 1(0.10) + 2(0.40) + 3(0.15) + 4(0.25) + 5(0.10) = 2.85.",
     "estimated_time_seconds": 90,
     "tags": [
       "random_variable",
@@ -721,18 +256,559 @@
             {
               "label": "",
               "values": [
-                0.3,
-                0.05,
+                0.1,
+                0.4,
                 0.15,
-                0.35,
-                0.15
+                0.25,
+                0.1
               ]
             }
           ]
         },
-        "alt": "1: 0.30; 2: 0.05; 3: 0.15; 4: 0.35; 5: 0.15. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.4. Horizontal axis: Number of items."
+        "alt": "1: 0.10; 2: 0.40; 3: 0.15; 4: 0.25; 5: 0.10. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.4. Horizontal axis: Number of items."
       }
     },
-    "answer_verification": "3.00"
+    "answer_verification": "2.85"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-medium-q05",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "expected_value",
+    "prompt": "X is the prize, in dollars, in a game that costs $1 to play. What is the expected net gain per play?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "$4.57",
+        "rationale": "Recheck the set-up and the arithmetic."
+      },
+      {
+        "id": "B",
+        "text": "$5.10",
+        "rationale": "Recheck the set-up and the arithmetic."
+      },
+      {
+        "id": "C",
+        "text": "$6.10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "$3.05",
+        "rationale": "Recheck the set-up and the arithmetic."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "E(X) = 7.1, so the net gain is 7.1 − 1 = 6.1 dollars.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "random_variable",
+      "family:rv_expected"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X",
+        "headers": [
+          "x",
+          "1",
+          "5",
+          "10"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.1",
+            "0.4",
+            "0.5"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "$6.10"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-medium-q06",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "probability_distributions",
+    "prompt": "X is the number of calls a help desk receives in one minute. What is the probability that X is at most 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0.3",
+        "rationale": "“At most 2” includes 2 itself."
+      },
+      {
+        "id": "C",
+        "text": "0.4",
+        "rationale": "Add the probability of every value that is at most 2."
+      },
+      {
+        "id": "D",
+        "text": "0.35",
+        "rationale": "Recheck which values of the variable qualify."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "P(X is at most 2) = 0.1 + 0.2 + 0.4 = 0.7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "random_variable",
+      "table",
+      "family:rv_table_prob"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X, the number of calls a help desk receives in one minute",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.1",
+            "0.2",
+            "0.4",
+            "0.2",
+            "0.1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.7"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-medium-q07",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "interpretation",
+    "prompt": "X is the number of emails a clerk receives in a day. X has mean 46.5 and standard deviation 8.3. Which interpretation of the standard deviation is correct?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "X is never more than 8.3 emails away from 46.5",
+        "rationale": "A standard deviation is a typical distance, not a limit."
+      },
+      {
+        "id": "B",
+        "text": "The largest and smallest possible values of X are 8.3 emails apart",
+        "rationale": "That would be the range."
+      },
+      {
+        "id": "C",
+        "text": "X typically differs from 46.5 by about 8.3 emails",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The mean of X changes by 8.3 emails from one day to the next",
+        "rationale": "The mean of X is fixed; X itself varies."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The standard deviation is the typical distance between a value of X and the mean.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "random_variable",
+      "interpretation",
+      "sd",
+      "family:rv_meaning"
+    ],
+    "answer_verification": "X typically differs from 46.5 by about 8.3 emails"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-medium-q08",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "expected_value",
+    "prompt": "Let X be the number of pets in a randomly chosen household in a town. The graph shows the probability distribution of X. What is the expected value (mean) of X?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1.00",
+        "rationale": "That is the most likely value. The expected value weights every value by its probability."
+      },
+      {
+        "id": "B",
+        "text": "4.30",
+        "rationale": "That is double the answer: check each step of the calculation."
+      },
+      {
+        "id": "C",
+        "text": "2.15",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "3.15",
+        "rationale": "Multiply each value of X, not its place in the list, by its probability."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "E(X) = 0(0.05) + 1(0.30) + 2(0.30) + 3(0.15) + 4(0.20) = 2.15.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "random_variable",
+      "probability_distribution",
+      "expected_value",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_probdist",
+      "family:sf_probdist"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Pets in a household",
+        "x_label": "Number of pets",
+        "y_label": "Probability",
+        "y_min": 0,
+        "y_max": 0.3,
+        "y_ticks": [
+          0,
+          0.1,
+          0.2,
+          0.3
+        ],
+        "bars": {
+          "categories": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "series": [
+            {
+              "label": "",
+              "values": [
+                0.05,
+                0.3,
+                0.3,
+                0.15,
+                0.2
+              ]
+            }
+          ]
+        },
+        "alt": "0: 0.05; 1: 0.30; 2: 0.30; 3: 0.15; 4: 0.20. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.3. Horizontal axis: Number of pets."
+      }
+    },
+    "answer_verification": "2.15"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-medium-q09",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "expected_value",
+    "prompt": "X is the prize, in dollars, in a game that costs $2 to play. What is the expected net gain per play?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "$0.50",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "$4.50",
+        "rationale": "Subtract the cost."
+      },
+      {
+        "id": "C",
+        "text": "−$0.50",
+        "rationale": "Net gain is winnings minus cost."
+      },
+      {
+        "id": "D",
+        "text": "$2.50",
+        "rationale": "Subtract the cost of playing."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "E(X) = 2.5, so the net gain is 2.5 − 2 = 0.5 dollars.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "random_variable",
+      "family:rv_expected"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X",
+        "headers": [
+          "x",
+          "0",
+          "2",
+          "5"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.2",
+            "0.5",
+            "0.3"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "$0.50"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-medium-q10",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "probability_distributions",
+    "prompt": "X is the number of free throws a player makes in four attempts. What is the probability that X is at most 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.55",
+        "rationale": "That is the probability of the other values."
+      },
+      {
+        "id": "B",
+        "text": "0.2",
+        "rationale": "“At most 1” includes 1 itself."
+      },
+      {
+        "id": "C",
+        "text": "0.45",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "0.25",
+        "rationale": "Add the probability of every value that is at most 1."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "P(X is at most 1) = 0.2 + 0.25 = 0.45.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "random_variable",
+      "table",
+      "family:rv_table_prob"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X, the number of free throws a player makes in four attempts",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.2",
+            "0.25",
+            "0.3",
+            "0.15",
+            "0.1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.45"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-medium-q11",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "interpretation",
+    "prompt": "X is the number of minutes a bus runs late on a trip. X has mean 6.8 and standard deviation 4.5. Which interpretation of the standard deviation is correct?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "X typically differs from 6.8 by about 4.5 minutes",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "The largest and smallest possible values of X are 4.5 minutes apart",
+        "rationale": "That would be the range."
+      },
+      {
+        "id": "C",
+        "text": "The mean of X changes by 4.5 minutes from one trip to the next",
+        "rationale": "The mean of X is fixed; X itself varies."
+      },
+      {
+        "id": "D",
+        "text": "X is never more than 4.5 minutes away from 6.8",
+        "rationale": "A standard deviation is a typical distance, not a limit."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The standard deviation is the typical distance between a value of X and the mean.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "random_variable",
+      "interpretation",
+      "sd",
+      "family:rv_meaning"
+    ],
+    "answer_verification": "X typically differs from 6.8 by about 4.5 minutes"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-medium-q12",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "expected_value",
+    "prompt": "Let X be the number of items a randomly chosen customer buys at a kiosk. The graph shows the probability distribution of X. What is the expected value (mean) of X?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2.60",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0.52",
+        "rationale": "Do not divide by the number of values: the probabilities already do the averaging."
+      },
+      {
+        "id": "C",
+        "text": "1.00",
+        "rationale": "That is the most likely value. The expected value weights every value by its probability."
+      },
+      {
+        "id": "D",
+        "text": "1.60",
+        "rationale": "Multiply each value of X, not its place in the list, by its probability."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "E(X) = 1(0.40) + 2(0.10) + 3(0.10) + 4(0.30) + 5(0.10) = 2.60.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "random_variable",
+      "probability_distribution",
+      "expected_value",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_probdist",
+      "family:sf_probdist"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Items bought by a customer",
+        "x_label": "Number of items",
+        "y_label": "Probability",
+        "y_min": 0,
+        "y_max": 0.4,
+        "y_ticks": [
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ],
+        "bars": {
+          "categories": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "series": [
+            {
+              "label": "",
+              "values": [
+                0.4,
+                0.1,
+                0.1,
+                0.3,
+                0.1
+              ]
+            }
+          ]
+        },
+        "alt": "1: 0.40; 2: 0.10; 3: 0.10; 4: 0.30; 5: 0.10. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.4. Horizontal axis: Number of items."
+      }
+    },
+    "answer_verification": "2.60"
   }
 ]

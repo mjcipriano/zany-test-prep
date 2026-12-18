@@ -3,7 +3,7 @@
 Three kinds of content live here:
   * Combinatorial conventions (sentence boundaries, subject-verb agreement,
     punctuation, pronoun case, modifiers) and transitions — every skill is a
-    *family table* (see registry.py): several recognisable question forms per
+    *family table* (see registry.py): several recognizable question forms per
     difficulty, each built from clause/noun pools so items are unique and have
     exactly one defensible answer.
   * Legacy dispatchers (gen_sva, gen_boundaries, ...) that pick a random family
@@ -2050,7 +2050,7 @@ _TRANS_ITEMS = [
     ("The choir warmed up backstage.", "they walked out to perform.", "sequence"),
 ]
 # Relations whose transitions are safe WRONG answers for an item keyed to the
-# given relation. Neighbouring relations are left out on purpose: a "cause"
+# given relation. Neighboring relations are left out on purpose: a "cause"
 # item usually also reads as a time sequence ("The drought withered the corn.
 # Later, yields fell") and an "addition" item as emphasis or an example, so
 # offering those made two choices defensible (answer-key audit, phase 3).

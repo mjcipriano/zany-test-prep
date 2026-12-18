@@ -12,6 +12,9 @@ to be offered against each other at all.
 """
 from __future__ import annotations
 
+import random
+import zlib
+
 from .ap_core import text
 from .teaching_ap import card
 from .wrong_concepts import WRONG
@@ -55,9 +58,9 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
     to the wrong definitions written for it (see wrong_concepts) and ``near``
     to the near-miss situations written for it (see wrong_more).
 
-    * easy    recall: name the term, choose its meaning, and recognise it in a
+    * easy    recall: name the term, choose its meaning, and recognize it in a
               situation when the other options are unrelated concepts
-    * medium  application: recognise the concept in a second situation, pick the
+    * medium  application: recognize the concept in a second situation, pick the
               situation that shows a term, state the idea behind a situation
     * hard    discrimination: the same tasks against the concepts most easily
               confused with the right one, and two situations to tell apart
@@ -165,10 +168,23 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
         sa, sb = a[rng.choice((2, 3))], b[rng.choice((2, 3))]
         label = lambda x, y: f"Situation 1: {x}; Situation 2: {y}"
         c = third[0]
-        wrong = [label(b[0], a[0]), label(a[0], c), label(c, b[0])] + ([label(c, a[0])] if len(third) > 0 else [])
+        # The four options are a two-by-two grid: Situation 1 is a or c, Situation 2 is
+        # b or e. Every name then appears twice in its place, so the options alone do
+        # not show the answer. (With one part changed per wrong option, the key was
+        # always the option whose two parts recurred most.) The fourth name comes from
+        # its own stream, so the rest of the course keeps its questions.
+        side = random.Random(zlib.crc32(f"{a[0]}|{b[0]}|{c}".encode()))
+        taken = {a[0], b[0], c}
+        fourth = [t for t in others(side, b, 0, "close") if t not in taken]
+        if not fourth:
+            fourth = [r[0] for r in rows if r[0] not in taken and frozenset((r[0], b[0])) not in overlap]
+            side.shuffle(fourth)
+        e = fourth[0]
+        wrong = [(label(a[0], e), f"Situation 1 is named correctly. Situation 2 shows {b[0]}: {b[1]}."),
+                 (label(c, b[0]), f"Situation 2 is named correctly. Situation 1 shows {a[0]}: {a[1]}."),
+                 (label(c, e), "Neither fits. Check each situation against the definitions; these concepts are easy to mix up.")]
         return text(rng, f"Situation 1: {sa} Situation 2: {sb} Which choice correctly names what each situation illustrates?",
-                    label(a[0], b[0]),
-                    [(w, "Check each situation against the definitions; these two concepts are easy to mix up.") for w in wrong],
+                    label(a[0], b[0]), wrong,
                     sub="comparisons", tags=tags + ["comparison"],
                     why=f"Situation 1 shows {a[0]}: {a[1]}. Situation 2 shows {b[0]}: {b[1]}.")
 

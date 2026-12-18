@@ -447,7 +447,7 @@ def _graph_alt(fig, xa, ya, first="", turns=None):
         name = f" {p['label']}" if p.get("label") else ""
         said.append(f"{kind}{name} is at ({_g(p['x'])}, {_g(p['y'])}).")
     for r in fig.get("regions", ()):
-        name = f", labelled {r['label']}" if r.get("label") else ""
+        name = f", labeled {r['label']}" if r.get("label") else ""
         span = f"from {_g(r.get('from', xa['lo']))} to {_g(r.get('to', xa['hi']))} on the horizontal axis"
         if r["kind"] == "under":
             said.append(f"The area under {r['line']} {span}, down to {_g(r.get('base', max(ya['lo'], 0)))}, is shaded{name}.")
@@ -685,7 +685,7 @@ def _style(fill=None, stroke=None, solid=False, dashed=False, size=None, color=N
 
 
 def rect(x, y, w, h, label="", *, r=None, **style):
-    """A rectangle (rounded with ``r``), with a label centred in it."""
+    """A rectangle (rounded with ``r``), with a label centered in it."""
     return _tidy({"type": "rect", "x": x, "y": y, "w": w, "h": h, "r": r, "label": label, **_style(**style)})
 
 
@@ -736,7 +736,7 @@ def wedge(cx, cy, r, start, sweep, label="", *, r_inner=None, label_r=None, labe
 
 
 def text(x, y, words, *, anchor=None, max_width=None, halo=False, **style):
-    """Words centred on a point (or starting or ending there with
+    """Words centered on a point (or starting or ending there with
     ``anchor="start"`` or ``"end"``). ``size`` is "xs", "s", "m" or "l"."""
     return _tidy({"type": "text", "x": x, "y": y, "text": words, "anchor": anchor, "max_width": max_width, "halo": halo,
                   **_style(**style)})
@@ -817,7 +817,7 @@ def diagram(elements, *, alt, height, width=W, caption=None):
 # --------------------------------------------------------------------------- geometry for the layouts
 
 def _rect_edge(box, toward, gap=0.0):
-    """Where the line from the centre of ``box`` (cx, cy, w, h) toward a
+    """Where the line from the center of ``box`` (cx, cy, w, h) toward a
     point leaves the box, moved ``gap`` further out."""
     cx, cy, w, h = box
     dx, dy = toward[0] - cx, toward[1] - cy
@@ -842,8 +842,8 @@ def _route(ca, cb, edge_a, edge_b, others, bend=0.0):
     """Where to draw an arrow between two shapes so that it keeps clear of
     the other boxes: its start, its end and how far it bows.
 
-    ``ca`` and ``cb`` are the shapes' centres; ``edge_a(toward)`` and
-    ``edge_b(toward)`` give the point where a line from the centre toward a
+    ``ca`` and ``cb`` are the shapes' centers; ``edge_a(toward)`` and
+    ``edge_b(toward)`` give the point where a line from the center toward a
     target leaves each shape; ``others`` are boxes (cx, cy, w, h) to avoid.
     A straight arrow is kept when nothing is in its way; otherwise the
     smallest bow that clears the boxes is chosen."""
@@ -898,7 +898,7 @@ def _direction(angle):
 # =========================================================================== free-body diagram
 
 def free_body(forces, *, body="", shape="box", surface=None, caption=None, alt=None):
-    """A free-body diagram: a box (or a dot, ``shape="dot"``) with a labelled
+    """A free-body diagram: a box (or a dot, ``shape="dot"``) with a labeled
     arrow for each force.
 
     ``forces`` is a list of ``(label, angle)`` or ``(label, angle, size)``:
@@ -1107,7 +1107,7 @@ def circuit(loop, *, source=("battery", "12 V"), bottom=(), caption=None, alt=No
 # =========================================================================== boxes joined by arrows
 
 def _node_boxes(rows, *, y0, row_gap, size=12, pad_x=8, min_w=38):
-    """Size and place rows of labelled boxes, each row spread across the
+    """Size and place rows of labeled boxes, each row spread across the
     width. Returns {name: (cx, cy, w, h, label)} and the bottom of the rows."""
     boxes, y = {}, y0
     for row in rows:
@@ -1162,7 +1162,7 @@ def _level_of(levels, name):
 
 
 def cycle(boxes, arrows, *, positions=None, caption=None, alt=None, box_width=96):
-    """Boxes joined by labelled arrows: a nutrient cycle, a circular-flow
+    """Boxes joined by labeled arrows: a nutrient cycle, a circular-flow
     model, any system of stores and flows.
 
     ``boxes`` is a list of names; ``arrows`` a list of ``(from, to, label)``
@@ -1453,7 +1453,7 @@ def pedigree(generations, couples, *, caption=None, alt=None):
     for ci, (a, b, kids) in enumerate(couples):
         (ga, ia), (gb, ib) = order[a], order[b]
         if ga != gb or abs(ia - ib) != 1:
-            raise ValueError(f"pedigree couple {a!r} and {b!r} must be neighbours in one generation")
+            raise ValueError(f"pedigree couple {a!r} and {b!r} must be neighbors in one generation")
         left, right = (a, b) if xs[a] < xs[b] else (b, a)
         y = ys[a]
         els.append(segment(_r((xs[left] + size / 2, y)), _r((xs[right] - size / 2, y))))
@@ -1559,7 +1559,7 @@ def venn(sets, regions, *, caption=None, alt=None, size="m"):
 # =========================================================================== network
 
 def network(nodes, edges, *, positions=None, directed=False, caption=None, alt=None):
-    """Labelled nodes joined by edges: a computer network, a graph of
+    """Labeled nodes joined by edges: a computer network, a graph of
     routes, a social network. ``edges`` is a list of ``(a, b)`` or
     ``(a, b, label)`` (a weight, a distance). Nodes sit on a ring in the
     order given unless ``positions`` gives each a ``(column, row)``."""
@@ -1715,7 +1715,7 @@ def _key(els, items, y):
 
 
 def rings(labels, *, caption=None, alt=None):
-    """Concentric rings, named from the centre outward: a city's zones, the
+    """Concentric rings, named from the center outward: a city's zones, the
     layers of the Earth, electron shells. Each ring carries a number and a
     key under the figure gives the names (short names, three characters or
     fewer, are written in the rings and need no key)."""
@@ -1736,7 +1736,7 @@ def rings(labels, *, caption=None, alt=None):
     y = cy + R + 10
     if not direct:
         y = _key(els, [(i + 1, str(l)) for i, l in enumerate(labels)], y)
-    described = ("From the centre outward: " + "; ".join(f"{i + 1} {l}" for i, l in enumerate(labels))
+    described = ("From the center outward: " + "; ".join(f"{i + 1} {l}" for i, l in enumerate(labels))
                  + ". These are concentric rings, one inside the next.")
     return diagram(els, alt=alt or described, height=y + 2, caption=caption)
 
@@ -2009,7 +2009,7 @@ def _validate_graph(fig):
         if at is not None and at not in ("start", "end", "none") and not (_is_point(at) and inside(at)):
             errors.append(f"{where} has a label_at that is not start, end, none or a point inside the axes")
         if ln.get("color") is not None and ln["color"] not in PALETTE[:5]:
-            errors.append(f"{where} has a colour that is not in the palette: {ln['color']!r}")
+            errors.append(f"{where} has a color that is not in the palette: {ln['color']!r}")
     if fig.get("legend") and any(not n for n in names):
         errors.append("a graph with a legend needs a label on every line")
     for i, p in enumerate(fig.get("points", ()) if xy else ()):
@@ -2067,7 +2067,7 @@ def _validate_graph(fig):
             elif a < xs[0] - 1e-6 or b > xs[-1] + 1e-6:
                 errors.append(f"{where} runs from {a} to {b}, beyond line {ref!r} ({xs[0]} to {xs[-1]})")
         if r.get("color") is not None and r["color"] not in PALETTE[:5]:
-            errors.append(f"{where} has a colour that is not in the palette: {r['color']!r}")
+            errors.append(f"{where} has a color that is not in the palette: {r['color']!r}")
     h = fig.get("histogram")
     if h is not None and xy:
         edges, counts = (h.get("edges"), h.get("counts")) if isinstance(h, dict) else (None, None)

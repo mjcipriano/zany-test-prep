@@ -33,9 +33,10 @@ class PlanShapeTests(unittest.TestCase):
                     self.assertGreaterEqual(n, plan.min_lesson_items)
                     self.assertLessEqual(n, 25)
 
-    def test_act_math_uses_five_choices_and_english_four(self):
+    def test_every_act_section_has_four_choices(self):
+        """ACT Math went from five options to four with the 2025 enhancements."""
         act = PLANS["act"]
-        self.assertEqual(act.option_count_for("math"), 5)
+        self.assertEqual(act.option_count_for("math"), 4)
         self.assertEqual(act.option_count_for("english"), 4)
         self.assertEqual(PLANS["sat"].option_count_for("math"), 4)
 

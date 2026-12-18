@@ -331,7 +331,7 @@ ACT_PLAN = ExamPlan(
     domain_slug={"english": "english", "math": "math", "reading": "reading",
                  "science": "science"},
     skill_titles={**SKILL_TITLES, **ACT_TITLE_OVERRIDES},
-    option_count={"math": 5},
+    # ACT Math has had four options, like the other sections, since the 2025 enhancements.
     bank_per_kind={"english": 200, "math": 160, "science": 150},
     no_bank_skills=frozenset({"circles", "right_triangles", "trigonometry",
                               "conflicting_viewpoints"}),

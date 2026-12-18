@@ -150,7 +150,7 @@ class VerificationTest(unittest.TestCase):
 
 class SolverTest(unittest.TestCase):
     def assertResolves(self, q):
-        self.assertIsNotNone(solvers.expectation(q), "no solver recognised the stem")
+        self.assertIsNotNone(solvers.expectation(q), "no solver recognized the stem")
         self.assertEqual(resolve(q), ac.PASS)
 
     def assertResolveFails(self, q, fragment=""):

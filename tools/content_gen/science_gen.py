@@ -1139,7 +1139,7 @@ def dr_lookup_value(rng, difficulty):
     nb = [j for j in (i - 1, i + 1) if 0 <= j < n]
     if len(nb) == 2:
         avg = (col["vals"][nb[0]] + col["vals"][nb[1]]) / 2
-    # On a linear column the neighbours' average IS the right value (98.0 vs
+    # On a linear column the neighbors' average IS the right value (98.0 vs
     # 98): only offer it as a distractor when it differs.
     if len(nb) == 2 and abs(avg - col["vals"][i]) > 1e-9:
         distractors.append((_vu(f"{avg:.{ds['dec'] + 1}f}", yu),
@@ -1149,7 +1149,7 @@ def dr_lookup_value(rng, difficulty):
         j = nb[0]
         avg = (col["vals"][i] + col["vals"][j]) / 2
         distractors.append((_vu(f"{avg:.{ds['dec'] + 1}f}", yu),
-                            f"This averages the row for {_vu(x, xu)} with its neighbour at "
+                            f"This averages the row for {_vu(x, xu)} with its neighbor at "
                             f"{_vu(ds['xstrs'][j], xu)} instead of reading the row itself."))
     if i > 0:
         distractors.append((_vu(col["strs"][i - 1], yu),
@@ -1324,7 +1324,7 @@ def dr_figure_read(rng, difficulty):
     vals = col["vals"]
     n = len(vals)
     i = rng.randrange(n)
-    # Neighbouring points must be clearly separated for a visual read.
+    # Neighboring points must be clearly separated for a visual read.
     rng_v = max(vals) - min(vals)
     if any(abs(vals[j] - vals[i]) < 0.12 * rng_v for j in range(n) if j != i):
         return None
@@ -1341,7 +1341,7 @@ def dr_figure_read(rng, difficulty):
     j0 = i - 1 if i > 0 else i + 1
     mid = (vals[i] + vals[j0]) / 2
     distractors.append((_vu(f"{mid:.{ds['dec'] + 1}f}", yu),
-                        f"This is halfway between the point at {_vu(x, xu)} and its neighbour at "
+                        f"This is halfway between the point at {_vu(x, xu)} and its neighbor at "
                         f"{_vu(ds['xstrs'][j0], xu)}, not the height of the point itself."))
     for j in sorted(range(n), key=lambda j: abs(j - i)):
         if j != i and len(distractors) < 3:

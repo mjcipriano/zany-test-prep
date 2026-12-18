@@ -32,6 +32,12 @@ def sup(n) -> str:
     return str(n).translate(SUP)
 
 
+def ep(n) -> str:
+    """A power of e as it is written: ep(1) -> 'e', ep(3) -> 'e³'. Writing 'e¹'
+    makes an option that is equal to a plain 'e' beside it."""
+    return "e" if n == 1 else f"e{sup(n)}"
+
+
 def sub(n) -> str:
     """Subscript digits: sub(2) -> '₂'."""
     return str(n).translate(SUB)

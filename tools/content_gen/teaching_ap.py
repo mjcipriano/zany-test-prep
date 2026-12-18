@@ -55,7 +55,7 @@ TEACHING_AP = {
          "limit of those averages as the points merge. From a table, estimate f′ with the two nearest values.",
          ["Average rate = slope of a secant line.", "Derivative = slope of the tangent line.",
           "Units of f′: units of f per unit of x."]),
-        ("Recognising a derivative in disguise", "A limit such as ((2 + h)³ − 8)/h as h → 0 is the definition of the "
+        ("Recognizing a derivative in disguise", "A limit such as ((2 + h)³ − 8)/h as h → 0 is the definition of the "
          "derivative of x³ at x = 2. Identify the function and the point, then differentiate instead of expanding.",
          ["Spot f(a + h) − f(a) over h.", "Differentiate, then substitute a."])),
     "derivative_composite": card(
@@ -219,14 +219,14 @@ TEACHING_AP = {
          ["Increasing vs decreasing is about the outputs.", "Concavity is about how the rate changes."])),
     "rational_functions": card(
         "Polynomial & Rational Functions",
-        "A polynomial's degree and leading coefficient control its end behaviour; a rational function's zeros, holes and "
+        "A polynomial's degree and leading coefficient control its end behavior; a rational function's zeros, holes and "
         "asymptotes come from its factored numerator and denominator.",
         ["Zeros: where the numerator is zero and the denominator is not.",
          "Vertical asymptote: a denominator factor that does not cancel. Hole: a factor that cancels.",
          "Horizontal asymptote: compare degrees (equal → ratio of leading coefficients; bottom larger → y = 0).",
          "Even multiplicity: the graph touches the axis; odd: it crosses."],
         "f(x) = (x − 2)(x + 1)/((x − 2)(x − 5)) has a hole at x = 2, a vertical asymptote at x = 5 and a zero at x = −1.",
-        ("End behaviour of polynomials", "Only the leading term matters far from the origin. Even degree: both ends go the "
+        ("End behavior of polynomials", "Only the leading term matters far from the origin. Even degree: both ends go the "
          "same way; odd degree: opposite ways. A positive leading coefficient sends the right end up.",
          ["Even degree, positive lead: up on both ends.", "Odd degree, positive lead: down on the left, up on the right."]),
         ("Inequalities", "Find the zeros and undefined points, mark them on a number line, and test the sign on each "
@@ -259,7 +259,7 @@ TEACHING_AP = {
         ("Exact values", "Learn the first-quadrant values for π/6, π/4 and π/3; every other special angle uses one of "
          "them as a reference angle with the sign of its quadrant (sine is positive in I and II, cosine in I and IV).",
          ["sin π/6 = 1/2, sin π/4 = √2/2, sin π/3 = √3/2.", "Cosine takes the same values in reverse order."]),
-        ("Modelling", "From a maximum and a minimum: amplitude = (max − min)/2 and midline = (max + min)/2. The period "
+        ("Modeling", "From a maximum and a minimum: amplitude = (max − min)/2 and midline = (max + min)/2. The period "
          "sets the coefficient 2π/period. Use cosine if the model starts at a maximum, sine if it starts at the midline.",
          ["Amplitude is half the range.", "Coefficient of x = 2π/period."])),
     "trig_equations_identities": card(
@@ -300,7 +300,7 @@ TEACHING_AP = {
          "Line and parabola: set the expressions equal and solve the quadratic.",
          "One intersection point means the discriminant is zero."],
         "√(x + 3) = x − 3: squaring gives x² − 7x + 6 = 0, so x = 1 or 6. Only x = 6 checks (x = 1 gives 2 = −2).",
-        ("Equivalent rational expressions", "Factor before cancelling: (x² − 9)/(x − 3) = x + 3. To add fractions, use a "
+        ("Equivalent rational expressions", "Factor before canceling: (x² − 9)/(x − 3) = x + 3. To add fractions, use a "
          "common denominator: 1/(x + 1) + 1/(x + 2) = (2x + 3)/((x + 1)(x + 2)).",
          ["Cancel factors, never terms.", "Common denominator before adding."]),
         ("Quadratic form", "x⁴ − 5x² + 4 = 0 is a quadratic in u = x²: (u − 1)(u − 4) = 0, so x = ±1 or ±2.",
@@ -1369,7 +1369,7 @@ _MOVE = [
     ("limits_algebraic", "Three ways a limit can fail", "continuity"),
     ("limits_algebraic", "The Intermediate Value Theorem", "continuity"),
     ("derivative_rules", "Average vs instantaneous", "derivative_definition"),
-    ("derivative_rules", "Recognising a derivative in disguise", "derivative_definition"),
+    ("derivative_rules", "Recognizing a derivative in disguise", "derivative_definition"),
     ("chain_rule", "Implicit differentiation", "implicit_inverse"),
     ("motion_rates", "Related rates, step by step", "related_rates"),
     ("motion_rates", "Over- or underestimate?", "linearization_lhopital"),
@@ -1381,10 +1381,10 @@ _MOVE = [
     ("integration_techniques", "Euler's method", "euler_logistic_arc"),
     ("parametric_vector", "Polar curves", "polar_calculus"),
     # Precalculus
-    ("rational_asymptotes", "End behaviour of polynomials", "function_models"),
+    ("rational_asymptotes", "End behavior of polynomials", "function_models"),
     ("rational_asymptotes", "Inequalities", "rational_zeros"),
     ("trig_identities", "Solving equations", "inverse_trig_equations"),
-    ("unit_circle_trig", "Modelling", "sinusoidal_functions"),
+    ("unit_circle_trig", "Modeling", "sinusoidal_functions"),
 ]
 
 # key points to drop, by how they start

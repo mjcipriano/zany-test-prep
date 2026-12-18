@@ -348,8 +348,8 @@ void main() {
         'trig_functions',
       ]),
     );
-    // ACT Math keeps five choices on the new skills.
+    // ACT Math has four choices, as the test has had since 2025.
     final q = act.questions.firstWhere((q) => q.skill == 'matrices_vectors');
-    expect(q.choices, hasLength(5));
+    expect(q.choices, hasLength(4));
   });
 }
