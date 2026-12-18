@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "period_frequency",
-    "prompt": "A buoy bobbing on a lake completes one full oscillation every 10 s. What is the frequency of the oscillation?",
+    "prompt": "A pendulum completes one full oscillation every 0.2 s. What is the frequency of the oscillation?",
     "choices": [
       {
         "id": "A",
-        "text": "20 Hz",
-        "rationale": "f = 1/T."
-      },
-      {
-        "id": "B",
-        "text": "0.1 Hz",
+        "text": "5 Hz",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "0.63 Hz",
+        "id": "B",
+        "text": "31.4 Hz",
         "rationale": "That is the angular frequency, in rad/s."
       },
       {
+        "id": "C",
+        "text": "0.4 Hz",
+        "rationale": "f = 1/T."
+      },
+      {
         "id": "D",
-        "text": "10 Hz",
+        "text": "0.2 Hz",
         "rationale": "Frequency is the reciprocal of the period."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f = 1/T = 1/10 = 0.1 Hz.",
+    "correct_choice": "A",
+    "explanation": "f = 1/T = 1/0.2 = 5 Hz.",
     "estimated_time_seconds": 80,
     "tags": [
       "oscillations",
       "family:os_spring"
     ],
-    "answer_verification": "val=0.1 Hz"
+    "answer_verification": "val=5 Hz"
   },
   {
     "question_id": "apphysics1-phys-shm-period-easy-q02",
@@ -64,21 +64,21 @@
       },
       {
         "id": "B",
-        "text": "It stays the same",
-        "rationale": "The period depends on g."
-      },
-      {
-        "id": "C",
         "text": "It becomes zero",
         "rationale": "The pendulum still swings, only more slowly."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "It increases",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "It stays the same",
+        "rationale": "The period depends on g."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "C",
     "explanation": "T = 2π√(L/g): the period depends only on the length and on g.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -104,13 +104,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "4 m",
-        "rationale": "That is the number multiplying π in the angular frequency."
+        "text": "0.2 m",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.2 m",
-        "rationale": "Correct."
+        "text": "0.1 m",
+        "rationale": "The amplitude is the coefficient of the cosine."
       },
       {
         "id": "C",
@@ -119,11 +119,11 @@
       },
       {
         "id": "D",
-        "text": "0.1 m",
-        "rationale": "The amplitude is the coefficient of the cosine."
+        "text": "4 m",
+        "rationale": "That is the number multiplying π in the angular frequency."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "A",
     "explanation": "In x = A cos(ωt), the amplitude A is the coefficient: 0.2 m.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -144,38 +144,119 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "period_frequency",
-    "prompt": "A pendulum completes one full oscillation every 0.2 s. What is the frequency of the oscillation?",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
     "choices": [
       {
         "id": "A",
-        "text": "5 Hz",
-        "rationale": "Correct."
+        "text": "10 s²/m",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
       },
       {
         "id": "B",
-        "text": "0.4 Hz",
-        "rationale": "f = 1/T."
+        "text": "0.05 s²/m",
+        "rationale": "Slope is rise over run: the change in the vertical quantity divided by the change in the horizontal one."
       },
       {
         "id": "C",
-        "text": "0.2 Hz",
-        "rationale": "Frequency is the reciprocal of the period."
+        "text": "5 s²/m",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "D",
-        "text": "31.4 Hz",
-        "rationale": "That is the angular frequency, in rad/s."
+        "text": "20 s²/m",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f = 1/T = 1/0.2 = 5 Hz.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "The line passes through (0, 0) and (1.2, 24), so its slope is 24 s² ÷ 1.2 m = 20 s²/m.",
+    "estimated_time_seconds": 90,
     "tags": [
       "oscillations",
-      "family:os_spring"
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
     ],
-    "answer_verification": "val=5 Hz"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 24.0,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          8,
+          16,
+          24
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                24.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 4.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 8.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 10.4,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 19.2,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 18.4,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 24.0,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 4), (0.4, 8), (0.6, 10.4), (0.8, 19.2), (1, 18.4), (1.2, 24). The line runs from (0, 0) to (1.2, 24). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 24."
+      }
+    },
+    "answer_verification": "20 s²/m"
   },
   {
     "question_id": "apphysics1-phys-shm-period-easy-q05",
@@ -188,131 +269,41 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "pendulum",
-    "prompt": "A simple pendulum is released from a slightly larger (but still small) angle. What happens to its period?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It increases noticeably",
-        "rationale": "For small angles the period is independent of amplitude."
-      },
-      {
-        "id": "B",
-        "text": "It decreases noticeably",
-        "rationale": "For small angles the period is independent of amplitude."
-      },
-      {
-        "id": "C",
-        "text": "It doubles",
-        "rationale": "For small angles the period is independent of amplitude."
-      },
-      {
-        "id": "D",
-        "text": "It stays the same",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "T = 2π√(L/g): the period depends only on the length and on g.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "oscillations",
-      "pendulum",
-      "family:os_pendulum"
-    ],
-    "answer_verification": "It stays the same"
-  },
-  {
-    "question_id": "apphysics1-phys-shm-period-easy-q06",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "oscillations",
-    "skill": "shm_period",
-    "lesson_id": "apphysics1-phys-shm-period-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.3 cos(10πt), with x in meters and t in seconds. What is the amplitude of the motion?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.3 m",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0.6 m",
-        "rationale": "That is the full distance between the two extremes."
-      },
-      {
-        "id": "C",
-        "text": "10 m",
-        "rationale": "That is the number multiplying π in the angular frequency."
-      },
-      {
-        "id": "D",
-        "text": "0.15 m",
-        "rationale": "The amplitude is the coefficient of the cosine."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "In x = A cos(ωt), the amplitude A is the coefficient: 0.3 m.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "oscillations",
-      "equation",
-      "family:os_equation"
-    ],
-    "answer_verification": "val=0.3 m"
-  },
-  {
-    "question_id": "apphysics1-phys-shm-period-easy-q07",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "oscillations",
-    "skill": "shm_period",
-    "lesson_id": "apphysics1-phys-shm-period-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
     "subskill": "period_frequency",
-    "prompt": "A pendulum completes one full oscillation every 1.25 s. What is the frequency of the oscillation?",
+    "prompt": "A vibrating reed completes one full oscillation every 4 s. What is the frequency of the oscillation?",
     "choices": [
       {
         "id": "A",
-        "text": "2.5 Hz",
-        "rationale": "f = 1/T."
-      },
-      {
-        "id": "B",
-        "text": "0.8 Hz",
+        "text": "0.25 Hz",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "4 Hz",
+        "rationale": "Frequency is the reciprocal of the period."
+      },
+      {
         "id": "C",
-        "text": "5.02 Hz",
+        "text": "1.57 Hz",
         "rationale": "That is the angular frequency, in rad/s."
       },
       {
         "id": "D",
-        "text": "1.25 Hz",
-        "rationale": "Frequency is the reciprocal of the period."
+        "text": "8 Hz",
+        "rationale": "f = 1/T."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f = 1/T = 1/1.25 = 0.8 Hz.",
+    "correct_choice": "A",
+    "explanation": "f = 1/T = 1/4 = 0.25 Hz.",
     "estimated_time_seconds": 80,
     "tags": [
       "oscillations",
       "family:os_spring"
     ],
-    "answer_verification": "val=0.8 Hz"
+    "answer_verification": "val=0.25 Hz"
   },
   {
-    "question_id": "apphysics1-phys-shm-period-easy-q08",
+    "question_id": "apphysics1-phys-shm-period-easy-q06",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -327,13 +318,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "It increases by a factor of √2",
+        "text": "It doubles",
         "rationale": "T = 2π√(L/g) has no mass in it."
       },
       {
         "id": "B",
-        "text": "It doubles",
-        "rationale": "T = 2π√(L/g) has no mass in it."
+        "text": "It stays the same",
+        "rationale": "Correct."
       },
       {
         "id": "C",
@@ -342,11 +333,11 @@
       },
       {
         "id": "D",
-        "text": "It stays the same",
-        "rationale": "Correct."
+        "text": "It increases by a factor of √2",
+        "rationale": "T = 2π√(L/g) has no mass in it."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "B",
     "explanation": "T = 2π√(L/g): the period depends only on the length and on g.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -357,7 +348,266 @@
     "answer_verification": "It stays the same"
   },
   {
+    "question_id": "apphysics1-phys-shm-period-easy-q07",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "oscillations",
+    "skill": "shm_period",
+    "lesson_id": "apphysics1-phys-shm-period-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "shm_equation",
+    "prompt": "The position of an oscillating block is x(t) = 0.1 cos(8πt), with x in meters and t in seconds. What is the amplitude of the motion?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.05 m",
+        "rationale": "The amplitude is the coefficient of the cosine."
+      },
+      {
+        "id": "B",
+        "text": "0.2 m",
+        "rationale": "That is the full distance between the two extremes."
+      },
+      {
+        "id": "C",
+        "text": "8 m",
+        "rationale": "That is the number multiplying π in the angular frequency."
+      },
+      {
+        "id": "D",
+        "text": "0.1 m",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "In x = A cos(ωt), the amplitude A is the coefficient: 0.1 m.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "oscillations",
+      "equation",
+      "family:os_equation"
+    ],
+    "answer_verification": "val=0.1 m"
+  },
+  {
+    "question_id": "apphysics1-phys-shm-period-easy-q08",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "oscillations",
+    "skill": "shm_period",
+    "lesson_id": "apphysics1-phys-shm-period-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5 s²/m",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "2 s²/m",
+        "rationale": "Recheck each factor in the calculation."
+      },
+      {
+        "id": "C",
+        "text": "2.5 s²/m",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
+      },
+      {
+        "id": "D",
+        "text": "0.2 s²/m",
+        "rationale": "Slope is rise over run: the change in the vertical quantity divided by the change in the horizontal one."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The line passes through (0, 0) and (1.2, 6), so its slope is 6 s² ÷ 1.2 m = 5 s²/m.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "oscillations",
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 6.0,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                6.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 1.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 1.6,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 3.4,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 4.0,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 5.4,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 5.6,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 1), (0.4, 1.6), (0.6, 3.4), (0.8, 4), (1, 5.4), (1.2, 5.6). The line runs from (0, 0) to (1.2, 6). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 6."
+      }
+    },
+    "answer_verification": "5 s²/m"
+  },
+  {
     "question_id": "apphysics1-phys-shm-period-easy-q09",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "oscillations",
+    "skill": "shm_period",
+    "lesson_id": "apphysics1-phys-shm-period-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "period_frequency",
+    "prompt": "A mass on a spring completes one full oscillation every 0.2 s. What is the frequency of the oscillation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "31.4 Hz",
+        "rationale": "That is the angular frequency, in rad/s."
+      },
+      {
+        "id": "B",
+        "text": "5 Hz",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.2 Hz",
+        "rationale": "Frequency is the reciprocal of the period."
+      },
+      {
+        "id": "D",
+        "text": "0.4 Hz",
+        "rationale": "f = 1/T."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "f = 1/T = 1/0.2 = 5 Hz.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "oscillations",
+      "family:os_spring"
+    ],
+    "answer_verification": "val=5 Hz"
+  },
+  {
+    "question_id": "apphysics1-phys-shm-period-easy-q10",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "oscillations",
+    "skill": "shm_period",
+    "lesson_id": "apphysics1-phys-shm-period-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pendulum",
+    "prompt": "Which change would increase the period of a simple pendulum?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Moving it to a planet with larger g",
+        "rationale": "Larger g shortens the period."
+      },
+      {
+        "id": "B",
+        "text": "Releasing it from a smaller angle",
+        "rationale": "For small angles the period does not depend on amplitude."
+      },
+      {
+        "id": "C",
+        "text": "Making the string longer",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Using a heavier bob",
+        "rationale": "The period does not depend on mass."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "T = 2π√(L/g): the period depends only on the length and on g.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "oscillations",
+      "pendulum",
+      "family:os_pendulum"
+    ],
+    "answer_verification": "Making the string longer"
+  },
+  {
+    "question_id": "apphysics1-phys-shm-period-easy-q11",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -372,13 +622,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "2 m",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "0.25 m",
+        "rationale": "The amplitude is the coefficient of the cosine."
       },
       {
         "id": "B",
-        "text": "0.25 m",
-        "rationale": "The amplitude is the coefficient of the cosine."
+        "text": "2 m",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "C",
@@ -402,95 +652,6 @@
     "answer_verification": "val=0.5 m"
   },
   {
-    "question_id": "apphysics1-phys-shm-period-easy-q10",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "oscillations",
-    "skill": "shm_period",
-    "lesson_id": "apphysics1-phys-shm-period-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "period_frequency",
-    "prompt": "A vibrating reed completes one full oscillation every 0.1 s. What is the frequency of the oscillation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.1 Hz",
-        "rationale": "Frequency is the reciprocal of the period."
-      },
-      {
-        "id": "B",
-        "text": "10 Hz",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "0.2 Hz",
-        "rationale": "f = 1/T."
-      },
-      {
-        "id": "D",
-        "text": "20 Hz",
-        "rationale": "Recheck each factor in the calculation."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "f = 1/T = 1/0.1 = 10 Hz.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "oscillations",
-      "family:os_spring"
-    ],
-    "answer_verification": "val=10 Hz"
-  },
-  {
-    "question_id": "apphysics1-phys-shm-period-easy-q11",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "oscillations",
-    "skill": "shm_period",
-    "lesson_id": "apphysics1-phys-shm-period-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pendulum",
-    "prompt": "Which change would increase the period of a simple pendulum?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Releasing it from a smaller angle",
-        "rationale": "For small angles the period does not depend on amplitude."
-      },
-      {
-        "id": "B",
-        "text": "Using a heavier bob",
-        "rationale": "The period does not depend on mass."
-      },
-      {
-        "id": "C",
-        "text": "Moving it to a planet with larger g",
-        "rationale": "Larger g shortens the period."
-      },
-      {
-        "id": "D",
-        "text": "Making the string longer",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "T = 2π√(L/g): the period depends only on the length and on g.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "oscillations",
-      "pendulum",
-      "family:os_pendulum"
-    ],
-    "answer_verification": "Making the string longer"
-  },
-  {
     "question_id": "apphysics1-phys-shm-period-easy-q12",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
@@ -501,38 +662,119 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "shm_equation",
-    "prompt": "The position of an oscillating block is x(t) = 0.3 cos(4πt), with x in meters and t in seconds. What is the amplitude of the motion?",
+    "subskill": "pendulum",
+    "prompt": "In a laboratory on another planet, students time a simple pendulum of six different lengths and plot the square of its period against its length. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
     "choices": [
       {
         "id": "A",
-        "text": "0.6 m",
-        "rationale": "That is the full distance between the two extremes."
+        "text": "40 s²/m",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
       },
       {
         "id": "B",
-        "text": "4 m",
-        "rationale": "That is the number multiplying π in the angular frequency."
-      },
-      {
-        "id": "C",
-        "text": "0.3 m",
+        "text": "20 s²/m",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "200 s²/m",
+        "rationale": "That is ten times too large: check the decimal point."
+      },
+      {
         "id": "D",
-        "text": "0.15 m",
-        "rationale": "The amplitude is the coefficient of the cosine."
+        "text": "24 s²/m",
+        "rationale": "That is the rise of the line across the whole graph. Divide it by the run."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "In x = A cos(ωt), the amplitude A is the coefficient: 0.3 m.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "The line passes through (0, 0) and (1.2, 24), so its slope is 24 s² ÷ 1.2 m = 20 s²/m.",
+    "estimated_time_seconds": 90,
     "tags": [
       "oscillations",
-      "equation",
-      "family:os_equation"
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_period",
+      "family:pf_lab_period"
     ],
-    "answer_verification": "val=0.3 m"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Period squared and length of a pendulum",
+        "x_label": "Length (m)",
+        "y_label": "Period squared (s²)",
+        "x_min": 0,
+        "x_max": 1.2,
+        "y_min": 0,
+        "y_max": 32.0,
+        "x_ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "y_ticks": [
+          0,
+          8,
+          16,
+          24,
+          32
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                24.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0.2,
+            "y": 4.0,
+            "color": "accent"
+          },
+          {
+            "x": 0.4,
+            "y": 6.4,
+            "color": "accent"
+          },
+          {
+            "x": 0.6,
+            "y": 15.2,
+            "color": "accent"
+          },
+          {
+            "x": 0.8,
+            "y": 16.0,
+            "color": "accent"
+          },
+          {
+            "x": 1.0,
+            "y": 16.8,
+            "color": "accent"
+          },
+          {
+            "x": 1.2,
+            "y": 25.6,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (0.2, 4), (0.4, 6.4), (0.6, 15.2), (0.8, 16), (1, 16.8), (1.2, 25.6). The line runs from (0, 0) to (1.2, 24). Horizontal axis: Length (m), 0 to 1.2. Vertical axis: Period squared (s²), 0 to 32."
+      }
+    },
+    "answer_verification": "20 s²/m"
   }
 ]

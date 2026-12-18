@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "empirical_rule",
-    "prompt": "A distribution is approximately normal with mean 170 and standard deviation 20. About what percent of the values are less than 130?",
+    "prompt": "A distribution is approximately normal with mean 100 and standard deviation 20. About what percent of the values are greater than 120?",
     "choices": [
       {
         "id": "A",
-        "text": "0.15%",
-        "rationale": "Take the percent outside the band and halve it."
+        "text": "16%",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "16%",
+        "text": "2.5%",
         "rationale": "Take the percent outside the band and halve it."
       },
       {
         "id": "C",
-        "text": "2.5%",
-        "rationale": "Correct."
+        "text": "32%",
+        "rationale": "Take the percent outside the band and halve it."
       },
       {
         "id": "D",
-        "text": "32%",
+        "text": "0.15%",
         "rationale": "Take the percent outside the band and halve it."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "130 is 2 SD from the mean; one tail is (100% − 95%)/2 = 2.5%.",
+    "correct_choice": "A",
+    "explanation": "120 is 1 SD from the mean; one tail is (100% − 68%)/2 = 16%.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
       "family:sn_empirical"
     ],
-    "answer_verification": "2.5%"
+    "answer_verification": "16%"
   },
   {
     "question_id": "apstats-stat-stat-normal-hard-q02",
@@ -56,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "normal_probability",
-    "prompt": "X is normally distributed with mean 64 and standard deviation 4. What is P(58 < X < 70)? (For a standard normal variable, P(Z < 1.5) = 0.9332.)",
+    "prompt": "X is normally distributed with mean 50 and standard deviation 8. What is P(42 < X < 58)? (For a standard normal variable, P(Z < 1) = 0.8413.)",
     "choices": [
       {
         "id": "A",
-        "text": "0.4332",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "B",
-        "text": "0.0668",
+        "text": "0.1587",
         "rationale": "That is one tail."
       },
       {
+        "id": "B",
+        "text": "0.8413",
+        "rationale": "Subtract the area in the left tail."
+      },
+      {
         "id": "C",
-        "text": "0.8664",
+        "text": "0.6826",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.1336",
+        "text": "0.3174",
         "rationale": "That is the area outside the interval."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The limits are z = ±1.5. Area between = 0.9332 − (1 − 0.9332) = 0.8664.",
+    "explanation": "The limits are z = ±1. Area between = 0.8413 − (1 − 0.8413) = 0.6826.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
       "family:sn_prob"
     ],
-    "answer_verification": "0.8664"
+    "answer_verification": "0.6826"
   },
   {
     "question_id": "apstats-stat-stat-normal-hard-q03",
@@ -101,38 +101,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "normal_inverse",
-    "prompt": "A machine fills bags with a mean of 1200 g, and the weights are normally distributed. If 10% of bags weigh less than 1072 g, what is the standard deviation? (The 10th percentile of the standard normal distribution is z = -1.28.)",
+    "prompt": "A machine fills bags with a mean of 500 g, and the weights are normally distributed. If 2.5% of bags weigh less than 470.6 g, what is the standard deviation? (The 2.5th percentile of the standard normal distribution is z = -1.96.)",
     "choices": [
       {
         "id": "A",
-        "text": "200 g",
+        "text": "30 g",
         "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "B",
-        "text": "50 g",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "C",
-        "text": "128 g",
+        "text": "29.4 g",
         "rationale": "Divide the distance from the mean by z."
       },
       {
+        "id": "C",
+        "text": "7.5 g",
+        "rationale": "Recheck the set-up and the arithmetic."
+      },
+      {
         "id": "D",
-        "text": "100 g",
+        "text": "15 g",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "1072 = 1200 + (-1.28)σ, so σ = -128/-1.28 ≈ 100 g.",
+    "explanation": "470.6 = 500 + (-1.96)σ, so σ = -29.4/-1.96 ≈ 15 g.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
       "family:sn_inverse"
     ],
-    "answer_verification": "100 g"
+    "answer_verification": "15 g"
   },
   {
     "question_id": "apstats-stat-stat-normal-hard-q04",
@@ -145,39 +145,244 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "empirical_rule",
-    "prompt": "A distribution is approximately normal with mean 100 and standard deviation 5. About what percent of the values are less than 90?",
+    "subskill": "normal_inverse",
+    "prompt": "The commute times of the workers at a factory are approximately normally distributed, as the graph shows. The tick marks on the horizontal axis are one standard deviation apart, with the mean at the center. About what commute time is at the 84th percentile?",
     "choices": [
       {
         "id": "A",
-        "text": "0.15%",
-        "rationale": "Take the percent outside the band and halve it."
+        "text": "25 minutes",
+        "rationale": "Use the 68–95–99.7 rule to find how many standard deviations from the mean this percentile is, then read that tick mark."
       },
       {
         "id": "B",
-        "text": "1.88%",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "50 minutes",
+        "rationale": "Use the 68–95–99.7 rule to find how many standard deviations from the mean this percentile is, then read that tick mark."
       },
       {
         "id": "C",
-        "text": "2.5%",
-        "rationale": "Correct."
+        "text": "55 minutes",
+        "rationale": "Use the 68–95–99.7 rule to find how many standard deviations from the mean this percentile is, then read that tick mark."
       },
       {
         "id": "D",
-        "text": "1.25%",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "45 minutes",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "90 is 2 SD from the mean; one tail is (100% − 95%)/2 = 2.5%.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "The mean is 40 minutes and the tick marks are 5 minutes apart. About 84% of a normal distribution lies below the value 1 standard deviation above the mean, which is 45 minutes.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "statistics",
       "normal",
-      "family:sn_empirical"
+      "empirical_rule",
+      "percentile",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_normal",
+      "family:sf_normal"
     ],
-    "answer_verification": "2.5%"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Commute times of workers",
+        "x_label": "Time (minutes)",
+        "y_label": "",
+        "x_min": 22.5,
+        "x_max": 57.5,
+        "y_min": 0,
+        "y_max": 1.12,
+        "x_ticks": [
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55
+        ],
+        "y_ticks": [
+          0
+        ],
+        "lines": [
+          {
+            "label": "curve",
+            "points": [
+              [
+                22.5,
+                0.002
+              ],
+              [
+                23.38,
+                0.004
+              ],
+              [
+                24.25,
+                0.007
+              ],
+              [
+                25.12,
+                0.012
+              ],
+              [
+                26,
+                0.02
+              ],
+              [
+                26.88,
+                0.032
+              ],
+              [
+                27.75,
+                0.05
+              ],
+              [
+                28.62,
+                0.075
+              ],
+              [
+                29.5,
+                0.11
+              ],
+              [
+                30.38,
+                0.157
+              ],
+              [
+                31.25,
+                0.216
+              ],
+              [
+                32.12,
+                0.289
+              ],
+              [
+                33,
+                0.375
+              ],
+              [
+                33.88,
+                0.472
+              ],
+              [
+                34.75,
+                0.576
+              ],
+              [
+                35.62,
+                0.682
+              ],
+              [
+                36.5,
+                0.783
+              ],
+              [
+                37.38,
+                0.871
+              ],
+              [
+                38.25,
+                0.941
+              ],
+              [
+                39.12,
+                0.985
+              ],
+              [
+                40,
+                1
+              ],
+              [
+                40.88,
+                0.985
+              ],
+              [
+                41.75,
+                0.941
+              ],
+              [
+                42.62,
+                0.871
+              ],
+              [
+                43.5,
+                0.783
+              ],
+              [
+                44.38,
+                0.682
+              ],
+              [
+                45.25,
+                0.576
+              ],
+              [
+                46.12,
+                0.472
+              ],
+              [
+                47,
+                0.375
+              ],
+              [
+                47.88,
+                0.289
+              ],
+              [
+                48.75,
+                0.216
+              ],
+              [
+                49.62,
+                0.157
+              ],
+              [
+                50.5,
+                0.11
+              ],
+              [
+                51.38,
+                0.075
+              ],
+              [
+                52.25,
+                0.05
+              ],
+              [
+                53.12,
+                0.032
+              ],
+              [
+                54,
+                0.02
+              ],
+              [
+                54.88,
+                0.012
+              ],
+              [
+                55.75,
+                0.007
+              ],
+              [
+                56.62,
+                0.004
+              ],
+              [
+                57.5,
+                0.002
+              ]
+            ],
+            "curve": true,
+            "label_at": "none"
+          }
+        ],
+        "grid": false,
+        "alt": "Bell-shaped curve with its peak above 40; tick marks at 25, 30, 35, 40, 45, 50, 55 on the horizontal axis, Time (minutes)."
+      }
+    },
+    "answer_verification": "45 minutes"
   },
   {
     "question_id": "apstats-stat-stat-normal-hard-q05",
@@ -190,8 +395,438 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
+    "subskill": "empirical_rule",
+    "prompt": "A distribution is approximately normal with mean 170 and standard deviation 5. About what percent of the values are less than 155?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "16%",
+        "rationale": "Take the percent outside the band and halve it."
+      },
+      {
+        "id": "B",
+        "text": "0.15%",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "2.5%",
+        "rationale": "Take the percent outside the band and halve it."
+      },
+      {
+        "id": "D",
+        "text": "32%",
+        "rationale": "Take the percent outside the band and halve it."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "155 is 3 SD from the mean; one tail is (100% − 99.7%)/2 = 0.15%.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "normal",
+      "family:sn_empirical"
+    ],
+    "answer_verification": "0.15%"
+  },
+  {
+    "question_id": "apstats-stat-stat-normal-hard-q06",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u1",
+    "skill": "stat_normal",
+    "lesson_id": "apstats-stat-stat-normal-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
     "subskill": "normal_probability",
-    "prompt": "X is normally distributed with mean 250 and standard deviation 8. What is P(240.4 < X < 259.6)? (For a standard normal variable, P(Z < 1.2) = 0.8849.)",
+    "prompt": "X is normally distributed with mean 50 and standard deviation 8. What is P(40.4 < X < 59.6)? (For a standard normal variable, P(Z < 1.2) = 0.8849.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.7698",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0.2302",
+        "rationale": "That is the area outside the interval."
+      },
+      {
+        "id": "C",
+        "text": "0.1151",
+        "rationale": "That is one tail."
+      },
+      {
+        "id": "D",
+        "text": "0.8849",
+        "rationale": "Subtract the area in the left tail."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The limits are z = ±1.2. Area between = 0.8849 − (1 − 0.8849) = 0.7698.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "normal",
+      "family:sn_prob"
+    ],
+    "answer_verification": "0.7698"
+  },
+  {
+    "question_id": "apstats-stat-stat-normal-hard-q07",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u1",
+    "skill": "stat_normal",
+    "lesson_id": "apstats-stat-stat-normal-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "normal_inverse",
+    "prompt": "A machine fills bags with a mean of 100 g, and the weights are normally distributed. If 90% of bags weigh less than 119.2 g, what is the standard deviation? (The 90th percentile of the standard normal distribution is z = 1.28.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "11.2 g",
+        "rationale": "Recheck the set-up and the arithmetic."
+      },
+      {
+        "id": "B",
+        "text": "15 g",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "14 g",
+        "rationale": "Recheck the set-up and the arithmetic."
+      },
+      {
+        "id": "D",
+        "text": "7.5 g",
+        "rationale": "Recheck the set-up and the arithmetic."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "119.2 = 100 + (1.28)σ, so σ = 19.2/1.28 ≈ 15 g.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "normal",
+      "family:sn_inverse"
+    ],
+    "answer_verification": "15 g"
+  },
+  {
+    "question_id": "apstats-stat-stat-normal-hard-q08",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u1",
+    "skill": "stat_normal",
+    "lesson_id": "apstats-stat-stat-normal-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "normal_probability",
+    "prompt": "The heights of the adult women in a town are approximately normally distributed, as the graph shows. The tick marks on the horizontal axis are one standard deviation apart, with the mean at the center. Using the empirical rule (68–95–99.7), about what percent of the heights are less than 174 cm?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "97.5%",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "95%",
+        "rationale": "Mark each value as a number of standard deviations from the mean, then use 68% within one and 95% within two."
+      },
+      {
+        "id": "C",
+        "text": "2.5%",
+        "rationale": "Mark each value as a number of standard deviations from the mean, then use 68% within one and 95% within two."
+      },
+      {
+        "id": "D",
+        "text": "84%",
+        "rationale": "Mark each value as a number of standard deviations from the mean, then use 68% within one and 95% within two."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The mean is 160 cm and the tick marks are 7 cm apart. 174 cm is 2 standard deviations above the mean. By the rule, 95% of the values are within 2 standard deviations of the mean, which leaves 2.5% in each tail; the part below 174 is 97.5%.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "normal",
+      "empirical_rule",
+      "reading",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_normal",
+      "family:sf_normal"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Heights of adult women",
+        "x_label": "Height (cm)",
+        "y_label": "",
+        "x_min": 135.5,
+        "x_max": 184.5,
+        "y_min": 0,
+        "y_max": 1.12,
+        "x_ticks": [
+          139,
+          146,
+          153,
+          160,
+          167,
+          174,
+          181
+        ],
+        "y_ticks": [
+          0
+        ],
+        "lines": [
+          {
+            "label": "curve",
+            "points": [
+              [
+                135.5,
+                0.002
+              ],
+              [
+                136.72,
+                0.004
+              ],
+              [
+                137.95,
+                0.007
+              ],
+              [
+                139.18,
+                0.012
+              ],
+              [
+                140.4,
+                0.02
+              ],
+              [
+                141.62,
+                0.032
+              ],
+              [
+                142.85,
+                0.05
+              ],
+              [
+                144.07,
+                0.075
+              ],
+              [
+                145.3,
+                0.11
+              ],
+              [
+                146.53,
+                0.157
+              ],
+              [
+                147.75,
+                0.216
+              ],
+              [
+                148.97,
+                0.289
+              ],
+              [
+                150.2,
+                0.375
+              ],
+              [
+                151.43,
+                0.472
+              ],
+              [
+                152.65,
+                0.576
+              ],
+              [
+                153.88,
+                0.682
+              ],
+              [
+                155.1,
+                0.783
+              ],
+              [
+                156.32,
+                0.871
+              ],
+              [
+                157.55,
+                0.941
+              ],
+              [
+                158.78,
+                0.985
+              ],
+              [
+                160,
+                1
+              ],
+              [
+                161.22,
+                0.985
+              ],
+              [
+                162.45,
+                0.941
+              ],
+              [
+                163.68,
+                0.871
+              ],
+              [
+                164.9,
+                0.783
+              ],
+              [
+                166.12,
+                0.682
+              ],
+              [
+                167.35,
+                0.576
+              ],
+              [
+                168.57,
+                0.472
+              ],
+              [
+                169.8,
+                0.375
+              ],
+              [
+                171.03,
+                0.289
+              ],
+              [
+                172.25,
+                0.216
+              ],
+              [
+                173.47,
+                0.157
+              ],
+              [
+                174.7,
+                0.11
+              ],
+              [
+                175.93,
+                0.075
+              ],
+              [
+                177.15,
+                0.05
+              ],
+              [
+                178.38,
+                0.032
+              ],
+              [
+                179.6,
+                0.02
+              ],
+              [
+                180.82,
+                0.012
+              ],
+              [
+                182.05,
+                0.007
+              ],
+              [
+                183.28,
+                0.004
+              ],
+              [
+                184.5,
+                0.002
+              ]
+            ],
+            "curve": true,
+            "label_at": "none"
+          }
+        ],
+        "grid": false,
+        "alt": "Bell-shaped curve with its peak above 160; tick marks at 139, 146, 153, 160, 167, 174, 181 on the horizontal axis, Height (cm)."
+      }
+    },
+    "answer_verification": "97.5%"
+  },
+  {
+    "question_id": "apstats-stat-stat-normal-hard-q09",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u1",
+    "skill": "stat_normal",
+    "lesson_id": "apstats-stat-stat-normal-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "empirical_rule",
+    "prompt": "A distribution is approximately normal with mean 500 and standard deviation 15. About what percent of the values are less than 485?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2.5%",
+        "rationale": "Take the percent outside the band and halve it."
+      },
+      {
+        "id": "B",
+        "text": "0.15%",
+        "rationale": "Take the percent outside the band and halve it."
+      },
+      {
+        "id": "C",
+        "text": "32%",
+        "rationale": "Take the percent outside the band and halve it."
+      },
+      {
+        "id": "D",
+        "text": "16%",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "485 is 1 SD from the mean; one tail is (100% − 68%)/2 = 16%.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "normal",
+      "family:sn_empirical"
+    ],
+    "answer_verification": "16%"
+  },
+  {
+    "question_id": "apstats-stat-stat-normal-hard-q10",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u1",
+    "skill": "stat_normal",
+    "lesson_id": "apstats-stat-stat-normal-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "normal_probability",
+    "prompt": "X is normally distributed with mean 250 and standard deviation 5. What is P(244 < X < 256)? (For a standard normal variable, P(Z < 1.2) = 0.8849.)",
     "choices": [
       {
         "id": "A",
@@ -200,8 +835,8 @@
       },
       {
         "id": "B",
-        "text": "0.8849",
-        "rationale": "Subtract the area in the left tail."
+        "text": "0.3849",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "C",
@@ -225,231 +860,6 @@
     "answer_verification": "0.7698"
   },
   {
-    "question_id": "apstats-stat-stat-normal-hard-q06",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u1",
-    "skill": "stat_normal",
-    "lesson_id": "apstats-stat-stat-normal-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "normal_inverse",
-    "prompt": "A machine fills bags with a mean of 1200 g, and the weights are normally distributed. If 2.5% of bags weigh less than 1170.6 g, what is the standard deviation? (The 2.5th percentile of the standard normal distribution is z = -1.96.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7.5 g",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "B",
-        "text": "14 g",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "C",
-        "text": "11.2 g",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "D",
-        "text": "15 g",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "1170.6 = 1200 + (-1.96)σ, so σ = -29.4/-1.96 ≈ 15 g.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "normal",
-      "family:sn_inverse"
-    ],
-    "answer_verification": "15 g"
-  },
-  {
-    "question_id": "apstats-stat-stat-normal-hard-q07",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u1",
-    "skill": "stat_normal",
-    "lesson_id": "apstats-stat-stat-normal-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "empirical_rule",
-    "prompt": "A distribution is approximately normal with mean 170 and standard deviation 15. About what percent of the values are less than 155?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2.5%",
-        "rationale": "Take the percent outside the band and halve it."
-      },
-      {
-        "id": "B",
-        "text": "0.15%",
-        "rationale": "Take the percent outside the band and halve it."
-      },
-      {
-        "id": "C",
-        "text": "16%",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "32%",
-        "rationale": "Take the percent outside the band and halve it."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "155 is 1 SD from the mean; one tail is (100% − 68%)/2 = 16%.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "normal",
-      "family:sn_empirical"
-    ],
-    "answer_verification": "16%"
-  },
-  {
-    "question_id": "apstats-stat-stat-normal-hard-q08",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u1",
-    "skill": "stat_normal",
-    "lesson_id": "apstats-stat-stat-normal-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "normal_probability",
-    "prompt": "X is normally distributed with mean 64 and standard deviation 8. What is P(60 < X < 68)? (For a standard normal variable, P(Z < 0.5) = 0.6915.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.383",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0.617",
-        "rationale": "That is the area outside the interval."
-      },
-      {
-        "id": "C",
-        "text": "0.6915",
-        "rationale": "Subtract the area in the left tail."
-      },
-      {
-        "id": "D",
-        "text": "0.766",
-        "rationale": "Recheck the set-up and the arithmetic."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The limits are z = ±0.5. Area between = 0.6915 − (1 − 0.6915) = 0.383.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "normal",
-      "family:sn_prob"
-    ],
-    "answer_verification": "0.383"
-  },
-  {
-    "question_id": "apstats-stat-stat-normal-hard-q09",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u1",
-    "skill": "stat_normal",
-    "lesson_id": "apstats-stat-stat-normal-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "normal_inverse",
-    "prompt": "A machine fills bags with a mean of 1200 g, and the weights are normally distributed. If 20% of bags weigh less than 1116 g, what is the standard deviation? (The 20th percentile of the standard normal distribution is z = -0.84.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "100 g",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "50 g",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "C",
-        "text": "200 g",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "D",
-        "text": "84 g",
-        "rationale": "Divide the distance from the mean by z."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "1116 = 1200 + (-0.84)σ, so σ = -84/-0.84 ≈ 100 g.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "normal",
-      "family:sn_inverse"
-    ],
-    "answer_verification": "100 g"
-  },
-  {
-    "question_id": "apstats-stat-stat-normal-hard-q10",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u1",
-    "skill": "stat_normal",
-    "lesson_id": "apstats-stat-stat-normal-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "empirical_rule",
-    "prompt": "A distribution is approximately normal with mean 60 and standard deviation 20. About what percent of the values are less than 20?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "32%",
-        "rationale": "Take the percent outside the band and halve it."
-      },
-      {
-        "id": "B",
-        "text": "0.15%",
-        "rationale": "Take the percent outside the band and halve it."
-      },
-      {
-        "id": "C",
-        "text": "16%",
-        "rationale": "Take the percent outside the band and halve it."
-      },
-      {
-        "id": "D",
-        "text": "2.5%",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "20 is 2 SD from the mean; one tail is (100% − 95%)/2 = 2.5%.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "normal",
-      "family:sn_empirical"
-    ],
-    "answer_verification": "2.5%"
-  },
-  {
     "question_id": "apstats-stat-stat-normal-hard-q11",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
@@ -460,39 +870,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "normal_probability",
-    "prompt": "X is normally distributed with mean 50 and standard deviation 10. What is P(45 < X < 55)? (For a standard normal variable, P(Z < 0.5) = 0.6915.)",
+    "subskill": "normal_inverse",
+    "prompt": "A machine fills bags with a mean of 500 g, and the weights are normally distributed. If 75% of bags weigh less than 567 g, what is the standard deviation? (The 75th percentile of the standard normal distribution is z = 0.67.)",
     "choices": [
       {
         "id": "A",
-        "text": "0.383",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0.6915",
-        "rationale": "Subtract the area in the left tail."
-      },
-      {
-        "id": "C",
-        "text": "0.766",
+        "text": "75 g",
         "rationale": "Recheck the set-up and the arithmetic."
       },
       {
+        "id": "B",
+        "text": "50 g",
+        "rationale": "Recheck the set-up and the arithmetic."
+      },
+      {
+        "id": "C",
+        "text": "67 g",
+        "rationale": "Divide the distance from the mean by z."
+      },
+      {
         "id": "D",
-        "text": "0.617",
-        "rationale": "That is the area outside the interval."
+        "text": "100 g",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The limits are z = ±0.5. Area between = 0.6915 − (1 − 0.6915) = 0.383.",
+    "correct_choice": "D",
+    "explanation": "567 = 500 + (0.67)σ, so σ = 67/0.67 ≈ 100 g.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
-      "family:sn_prob"
+      "family:sn_inverse"
     ],
-    "answer_verification": "0.383"
+    "answer_verification": "100 g"
   },
   {
     "question_id": "apstats-stat-stat-normal-hard-q12",
@@ -505,38 +915,243 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "normal_inverse",
-    "prompt": "A machine fills bags with a mean of 100 g, and the weights are normally distributed. If 80% of bags weigh less than 112.6 g, what is the standard deviation? (The 80th percentile of the standard normal distribution is z = 0.84.)",
+    "subskill": "normal_probability",
+    "prompt": "The lifetimes of a brand of light bulb are approximately normally distributed, as the graph shows. The tick marks on the horizontal axis are one standard deviation apart, with the mean at the center. Using the empirical rule (68–95–99.7), about what percent of the lifetimes are greater than 1,450 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "12.6 g",
-        "rationale": "Divide the distance from the mean by z."
+        "text": "97.5%",
+        "rationale": "Mark each value as a number of standard deviations from the mean, then use 68% within one and 95% within two."
       },
       {
         "id": "B",
-        "text": "15 g",
-        "rationale": "Correct."
+        "text": "95%",
+        "rationale": "Mark each value as a number of standard deviations from the mean, then use 68% within one and 95% within two."
       },
       {
         "id": "C",
-        "text": "7.5 g",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "94%",
+        "rationale": "Close, but not what the numbers give: work the last step again."
       },
       {
         "id": "D",
-        "text": "11.2 g",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "84%",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "112.6 = 100 + (0.84)σ, so σ = 12.6/0.84 ≈ 15 g.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "The mean is 1,500 hours and the tick marks are 50 hours apart. 1,450 hours is 1 standard deviation below the mean. By the rule, 68% of the values are within 1 standard deviation of the mean, which leaves 16% in each tail; the part above 1,450 is 84%.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "statistics",
       "normal",
-      "family:sn_inverse"
+      "empirical_rule",
+      "reading",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_normal",
+      "family:sf_normal"
     ],
-    "answer_verification": "15 g"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Lifetimes of light bulbs",
+        "x_label": "Lifetime (hours)",
+        "y_label": "",
+        "x_min": 1325.0,
+        "x_max": 1675.0,
+        "y_min": 0,
+        "y_max": 1.12,
+        "x_ticks": [
+          1350,
+          1400,
+          1450,
+          1500,
+          1550,
+          1600,
+          1650
+        ],
+        "y_ticks": [
+          0
+        ],
+        "lines": [
+          {
+            "label": "curve",
+            "points": [
+              [
+                1325,
+                0.002
+              ],
+              [
+                1333.8,
+                0.004
+              ],
+              [
+                1342.5,
+                0.007
+              ],
+              [
+                1351.2,
+                0.012
+              ],
+              [
+                1360,
+                0.02
+              ],
+              [
+                1368.8,
+                0.032
+              ],
+              [
+                1377.5,
+                0.05
+              ],
+              [
+                1386.2,
+                0.075
+              ],
+              [
+                1395,
+                0.11
+              ],
+              [
+                1403.8,
+                0.157
+              ],
+              [
+                1412.5,
+                0.216
+              ],
+              [
+                1421.2,
+                0.289
+              ],
+              [
+                1430,
+                0.375
+              ],
+              [
+                1438.8,
+                0.472
+              ],
+              [
+                1447.5,
+                0.576
+              ],
+              [
+                1456.2,
+                0.682
+              ],
+              [
+                1465,
+                0.783
+              ],
+              [
+                1473.8,
+                0.871
+              ],
+              [
+                1482.5,
+                0.941
+              ],
+              [
+                1491.2,
+                0.985
+              ],
+              [
+                1500,
+                1
+              ],
+              [
+                1508.8,
+                0.985
+              ],
+              [
+                1517.5,
+                0.941
+              ],
+              [
+                1526.2,
+                0.871
+              ],
+              [
+                1535,
+                0.783
+              ],
+              [
+                1543.8,
+                0.682
+              ],
+              [
+                1552.5,
+                0.576
+              ],
+              [
+                1561.2,
+                0.472
+              ],
+              [
+                1570,
+                0.375
+              ],
+              [
+                1578.8,
+                0.289
+              ],
+              [
+                1587.5,
+                0.216
+              ],
+              [
+                1596.2,
+                0.157
+              ],
+              [
+                1605,
+                0.11
+              ],
+              [
+                1613.8,
+                0.075
+              ],
+              [
+                1622.5,
+                0.05
+              ],
+              [
+                1631.2,
+                0.032
+              ],
+              [
+                1640,
+                0.02
+              ],
+              [
+                1648.8,
+                0.012
+              ],
+              [
+                1657.5,
+                0.007
+              ],
+              [
+                1666.2,
+                0.004
+              ],
+              [
+                1675,
+                0.002
+              ]
+            ],
+            "curve": true,
+            "label_at": "none"
+          }
+        ],
+        "grid": false,
+        "alt": "Bell-shaped curve with its peak above 1500; tick marks at 1350, 1400, 1450, 1500, 1550, 1600, 1650 on the horizontal axis, Lifetime (hours)."
+      }
+    },
+    "answer_verification": "84%"
   }
 ]

@@ -8,9 +8,15 @@
   the app cannot grade written work. Calculus AB, Calculus BC and Precalculus have
   graph-reading questions (13 to 17% of each course); a question shows one graph and
   four written choices, never four graphs to choose among, and the chain rule from two
-  graphs, semi-log plots and tangent graphs are not yet written. Physics, Statistics,
-  Chemistry and Biology still describe in words what the exams show as a graph or a
-  diagram. AP U.S. History questions are mostly direct
+  graphs, semi-log plots and tangent graphs are not yet written. Physics 1 has motion,
+  force, energy and momentum graphs, free-body and torque diagrams, fluid diagrams and
+  best-fit lines through lab data in 15 of its 17 topics, about one question in four
+  there. Statistics has histograms, dot plots, box plots, normal curves, the graph of a
+  probability distribution, dot plots of simulated results, scatterplots, lines of best
+  fit and residual plots in six of its sixteen topics, about one question in ten over the
+  course; two-way tables are shown as text tables, and its inference topics have no
+  graphs. Chemistry and Biology still describe in words what the exams show as a graph or
+  a diagram. AP U.S. History questions are mostly direct
   questions on causes, effects and chronology with one short secondary-source set per
   topic; the real exam ties every question to a source, including images and maps.
   World History is built the same way with one passage per unit. U.S. Government,
@@ -48,9 +54,16 @@
   a question in the app takes one choice. European History has one source passage per
   topic, as World History does.
 - **Checked against sources so far:** Environmental Science, Computer Science Principles,
-  Macroeconomics, Microeconomics, and the first five of European History's ten topics.
-  Not yet: the rest of European History, the first 216 AP Lit answer keys (72 re-read),
-  and every course released before version 3.5.
+  Macroeconomics, Microeconomics and European History. The European History check has
+  limits: most rows rest on one source, usually Wikipedia, with the course description
+  or OpenStax as a second where they cover the point; the 755 wrong answers left
+  unchanged were read against the facts gathered for their row, not looked up one by
+  one; seven standard claims could not be confirmed on a page that loaded (they are
+  listed in the checking session's report, not in this repository); and one passage lost
+  a life-expectancy figure whose source would not load. The first 216 AP Lit answer
+  keys were answered again without sight of the key, and all 216 agree; their
+  explanations and the 576 questions on the 24 later texts were not re-read by a second
+  reader. Not yet checked against sources: every course released before version 3.5.
 - **The PSAT 8/9 is pitched lower by construction, not by calibration.** Its medium and
   hard tiers draw partly on the tier below, and the densest third of the reading
   passages is left out. It has not been compared with difficulty data from the real

@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "energy_dissipation",
-    "prompt": "A 2 kg block starts from rest and slides down a rough ramp, dropping a vertical height of 1.8 m. Its speed at the bottom is 4 m/s. How much mechanical energy was dissipated by friction? Use g = 10 m/s².",
+    "prompt": "A 10 kg block starts from rest and slides down a rough ramp, dropping a vertical height of 20 m. Its speed at the bottom is 16 m/s. How much mechanical energy was dissipated by friction? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "36 J",
-        "rationale": "That is the initial potential energy; some became kinetic energy."
-      },
-      {
-        "id": "B",
-        "text": "16 J",
-        "rationale": "That is the final kinetic energy."
-      },
-      {
-        "id": "C",
-        "text": "20 J",
+        "text": "720 J",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "52 J",
+        "id": "B",
+        "text": "3280 J",
         "rationale": "Subtract the final kinetic energy from the initial potential energy."
+      },
+      {
+        "id": "C",
+        "text": "360 J",
+        "rationale": "Recheck each factor in the calculation."
+      },
+      {
+        "id": "D",
+        "text": "1280 J",
+        "rationale": "That is the final kinetic energy."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Initial energy = mgh = 36 J. Final kinetic energy = ½mv² = 16 J. The difference, 20 J, was dissipated.",
+    "correct_choice": "A",
+    "explanation": "Initial energy = mgh = 2000 J. Final kinetic energy = ½mv² = 1280 J. The difference, 720 J, was dissipated.",
     "estimated_time_seconds": 80,
     "tags": [
       "energy",
       "friction",
       "family:we_conservation"
     ],
-    "answer_verification": "val=20 J"
+    "answer_verification": "val=720 J"
   },
   {
     "question_id": "apphysics1-phys-energy-conservation-hard-b0002",
@@ -55,39 +55,136 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "energy_dissipation",
-    "prompt": "A 4 kg block starts from rest and slides down a rough ramp, dropping a vertical height of 5 m. Its speed at the bottom is 6 m/s. How much mechanical energy was dissipated by friction? Use g = 10 m/s².",
+    "subskill": "energy_conservation",
+    "prompt": "The curve shows the potential energy U of a system as a function of the position x of an object that moves along a line. The dashed line marks the system's total mechanical energy, 8 J, which stays constant. Point P is on the curve at x = 1 m. In which direction is the force on the object when it is at P?",
     "choices": [
       {
         "id": "A",
-        "text": "72 J",
-        "rationale": "That is the final kinetic energy."
-      },
-      {
-        "id": "B",
-        "text": "272 J",
-        "rationale": "Subtract the final kinetic energy from the initial potential energy."
-      },
-      {
-        "id": "C",
-        "text": "128 J",
+        "text": "In the +x direction, because U decreases as x increases there",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "In the −x direction, because U increases as x increases there",
+        "rationale": "At P the curve falls as x increases; it does not rise."
+      },
+      {
+        "id": "C",
+        "text": "No force acts on it there, because the U curve is level there",
+        "rationale": "The curve slopes at P, so there is a force."
+      },
+      {
         "id": "D",
-        "text": "200 J",
-        "rationale": "That is the initial potential energy; some became kinetic energy."
+        "text": "In the −x direction, because U decreases as x increases there",
+        "rationale": "The force points toward lower potential energy, which here is toward larger x."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Initial energy = mgh = 200 J. Final kinetic energy = ½mv² = 72 J. The difference, 128 J, was dissipated.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The force is the negative of the slope of the U curve, so it points toward lower potential energy. At P the curve falls as x increases, so the force is in the +x direction.",
+    "estimated_time_seconds": 90,
     "tags": [
       "energy",
-      "friction",
-      "family:we_conservation"
+      "potential_energy",
+      "force",
+      "figure",
+      "graph",
+      "fig:pf_potential_curve",
+      "family:pf_energy_graphs"
     ],
-    "answer_verification": "val=128 J"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Potential energy of a system",
+        "x_label": "Position x (m)",
+        "y_label": "Energy (J)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": 0,
+        "y_max": 16,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "lines": [
+          {
+            "label": "U",
+            "points": [
+              [
+                0,
+                8
+              ],
+              [
+                1,
+                6
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                8
+              ],
+              [
+                7,
+                12
+              ],
+              [
+                8,
+                14
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 6,
+            "label": "P"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 8,
+            "label": "E"
+          }
+        ],
+        "alt": "U in joules at x = 0, 1, 2, 3, 4, 5, 6, 7 and 8 m: 8, 6, 2, 0, 2, 6, 8, 12, 14. A smooth curve joins these values. U curves from (0, 8), down to a low point at (3, 0), then up to (8, 14). A dashed horizontal line marks E at 8. Point P is at (1, 6). Horizontal axis: Position x (m), 0 to 8. Vertical axis: Energy (J), 0 to 16."
+      }
+    },
+    "answer_verification": "In the +x direction, because U decreases as x increases there"
   },
   {
     "question_id": "apphysics1-phys-energy-conservation-hard-b0003",
@@ -100,39 +197,134 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "spring_energy",
-    "prompt": "A 0.5 kg block sliding at 3 m/s on a frictionless floor runs into a spring (k = 50 N/m). What is the maximum compression of the spring?",
+    "subskill": "energy_conservation",
+    "prompt": "The curve shows the potential energy U of a system as a function of the position x of an object that moves along a line. The dashed line marks the system's total mechanical energy, 6 J, which stays constant. Point P is on the curve at x = 4 m. In which direction is the force on the object when it is at P?",
     "choices": [
       {
         "id": "A",
-        "text": "0.6 m",
-        "rationale": "The factors of ½ cancel."
+        "text": "No force acts on it there, because the total energy is constant",
+        "rationale": "A constant total energy does not mean zero force: energy moves between kinetic and potential."
       },
       {
         "id": "B",
-        "text": "0.09 m",
-        "rationale": "x² = mv²/k; take the square root."
-      },
-      {
-        "id": "C",
-        "text": "0.3 m",
+        "text": "In the −x direction, because U increases as x increases there",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "In the +x direction, because U increases as x increases there",
+        "rationale": "The force points toward lower potential energy, which here is toward smaller x."
+      },
+      {
         "id": "D",
-        "text": "0.03 m",
-        "rationale": "Use energy conservation, which involves squares."
+        "text": "No force acts on it there, because the U curve is level there",
+        "rationale": "The curve slopes at P, so there is a force."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "½mv² = ½kx², so x = v√(m/k) = (3)√(0.5/50) = 0.3 m.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "The force is the negative of the slope of the U curve, so it points toward lower potential energy. At P the curve rises as x increases, so the force is in the −x direction.",
+    "estimated_time_seconds": 90,
     "tags": [
       "energy",
-      "spring",
-      "family:we_spring"
+      "potential_energy",
+      "force",
+      "figure",
+      "graph",
+      "fig:pf_potential_curve",
+      "family:pf_energy_graphs"
     ],
-    "answer_verification": "val=0.3 m"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Potential energy of a system",
+        "x_label": "Position x (m)",
+        "y_label": "Energy (J)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": 0,
+        "y_max": 12,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "lines": [
+          {
+            "label": "U",
+            "points": [
+              [
+                0,
+                8
+              ],
+              [
+                1,
+                6
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                8
+              ],
+              [
+                7,
+                10
+              ],
+              [
+                8,
+                12
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "points": [
+          {
+            "x": 4,
+            "y": 4,
+            "label": "P"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 6,
+            "label": "E"
+          }
+        ],
+        "alt": "U in joules at x = 0, 1, 2, 3, 4, 5, 6, 7 and 8 m: 8, 6, 2, 0, 4, 6, 8, 10, 12. A smooth curve joins these values. U curves from (0, 8), down to a low point at (3, 0), then up to (8, 12). A dashed horizontal line marks E at 6. Point P is at (4, 4). Horizontal axis: Position x (m), 0 to 8. Vertical axis: Energy (J), 0 to 12."
+      }
+    },
+    "answer_verification": "In the −x direction, because U increases as x increases there"
   },
   {
     "question_id": "apphysics1-phys-energy-conservation-hard-b0004",
@@ -145,492 +337,139 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "energy_dissipation",
-    "prompt": "A 4 kg block starts from rest and slides down a rough ramp, dropping a vertical height of 5 m. Its speed at the bottom is 8 m/s. How much mechanical energy was dissipated by friction? Use g = 10 m/s².",
+    "subskill": "energy_conservation",
+    "prompt": "The curve shows the potential energy U of a system as a function of the position x of an object that moves along a line. The dashed line marks the system's total mechanical energy, 4 J, which stays constant. Point P is on the curve at x = 2 m. In which direction is the force on the object when it is at P?",
     "choices": [
       {
         "id": "A",
-        "text": "36 J",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "B",
-        "text": "72 J",
+        "text": "In the +x direction, because U decreases as x increases there",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "In the −x direction, because U increases as x increases there",
+        "rationale": "At P the curve falls as x increases; it does not rise."
+      },
+      {
         "id": "C",
-        "text": "128 J",
-        "rationale": "That is the final kinetic energy."
+        "text": "In the −x direction, because U decreases as x increases there",
+        "rationale": "The force points toward lower potential energy, which here is toward larger x."
       },
       {
         "id": "D",
-        "text": "328 J",
-        "rationale": "Subtract the final kinetic energy from the initial potential energy."
+        "text": "No force acts on it there, because the U curve is level there",
+        "rationale": "The curve slopes at P, so there is a force."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Initial energy = mgh = 200 J. Final kinetic energy = ½mv² = 128 J. The difference, 72 J, was dissipated.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The force is the negative of the slope of the U curve, so it points toward lower potential energy. At P the curve falls as x increases, so the force is in the +x direction.",
+    "estimated_time_seconds": 90,
     "tags": [
       "energy",
-      "friction",
-      "family:we_conservation"
+      "potential_energy",
+      "force",
+      "figure",
+      "graph",
+      "fig:pf_potential_curve",
+      "family:pf_energy_graphs"
     ],
-    "answer_verification": "val=72 J"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Potential energy of a system",
+        "x_label": "Position x (m)",
+        "y_label": "Energy (J)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": 0,
+        "y_max": 16,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "lines": [
+          {
+            "label": "U",
+            "points": [
+              [
+                0,
+                6
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                8
+              ],
+              [
+                7,
+                12
+              ],
+              [
+                8,
+                14
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "points": [
+          {
+            "x": 2,
+            "y": 2,
+            "label": "P"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 4,
+            "label": "E"
+          }
+        ],
+        "alt": "U in joules at x = 0, 1, 2, 3, 4, 5, 6, 7 and 8 m: 6, 4, 2, 0, 4, 6, 8, 12, 14. A smooth curve joins these values. U curves from (0, 6), down to a low point at (3, 0), then up to (8, 14). A dashed horizontal line marks E at 4. Point P is at (2, 2). Horizontal axis: Position x (m), 0 to 8. Vertical axis: Energy (J), 0 to 16."
+      }
+    },
+    "answer_verification": "In the +x direction, because U decreases as x increases there"
   },
   {
     "question_id": "apphysics1-phys-energy-conservation-hard-b0005",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "energy_conservation",
-    "lesson_id": "apphysics1-phys-energy-conservation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spring_energy",
-    "prompt": "A 4 kg block sliding at 2 m/s on a frictionless floor runs into a spring (k = 100 N/m). What is the maximum compression of the spring?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.4 m",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0.16 m",
-        "rationale": "x² = mv²/k; take the square root."
-      },
-      {
-        "id": "C",
-        "text": "0.8 m",
-        "rationale": "The factors of ½ cancel."
-      },
-      {
-        "id": "D",
-        "text": "0.08 m",
-        "rationale": "Use energy conservation, which involves squares."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "½mv² = ½kx², so x = v√(m/k) = (2)√(4/100) = 0.4 m.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "spring",
-      "family:we_spring"
-    ],
-    "answer_verification": "val=0.4 m"
-  },
-  {
-    "question_id": "apphysics1-phys-energy-conservation-hard-b0006",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "energy_conservation",
-    "lesson_id": "apphysics1-phys-energy-conservation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "energy_dissipation",
-    "prompt": "A 2 kg block starts from rest and slides down a rough ramp, dropping a vertical height of 5 m. Its speed at the bottom is 8 m/s. How much mechanical energy was dissipated by friction? Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "164 J",
-        "rationale": "Subtract the final kinetic energy from the initial potential energy."
-      },
-      {
-        "id": "B",
-        "text": "100 J",
-        "rationale": "That is the initial potential energy; some became kinetic energy."
-      },
-      {
-        "id": "C",
-        "text": "64 J",
-        "rationale": "That is the final kinetic energy."
-      },
-      {
-        "id": "D",
-        "text": "36 J",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Initial energy = mgh = 100 J. Final kinetic energy = ½mv² = 64 J. The difference, 36 J, was dissipated.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "friction",
-      "family:we_conservation"
-    ],
-    "answer_verification": "val=36 J"
-  },
-  {
-    "question_id": "apphysics1-phys-energy-conservation-hard-b0007",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "energy_conservation",
-    "lesson_id": "apphysics1-phys-energy-conservation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "energy_dissipation",
-    "prompt": "A 2 kg block starts from rest and slides down a rough ramp, dropping a vertical height of 5 m. Its speed at the bottom is 6 m/s. How much mechanical energy was dissipated by friction? Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "36 J",
-        "rationale": "That is the final kinetic energy."
-      },
-      {
-        "id": "B",
-        "text": "64 J",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "136 J",
-        "rationale": "Subtract the final kinetic energy from the initial potential energy."
-      },
-      {
-        "id": "D",
-        "text": "100 J",
-        "rationale": "That is the initial potential energy; some became kinetic energy."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Initial energy = mgh = 100 J. Final kinetic energy = ½mv² = 36 J. The difference, 64 J, was dissipated.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "friction",
-      "family:we_conservation"
-    ],
-    "answer_verification": "val=64 J"
-  },
-  {
-    "question_id": "apphysics1-phys-energy-conservation-hard-b0008",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "energy_conservation",
-    "lesson_id": "apphysics1-phys-energy-conservation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spring_energy",
-    "prompt": "A 1 kg block sliding at 2 m/s on a frictionless floor runs into a spring (k = 100 N/m). What is the maximum compression of the spring?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.2 m",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0.4 m",
-        "rationale": "The factors of ½ cancel."
-      },
-      {
-        "id": "C",
-        "text": "0.02 m",
-        "rationale": "Use energy conservation, which involves squares."
-      },
-      {
-        "id": "D",
-        "text": "0.04 m",
-        "rationale": "x² = mv²/k; take the square root."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "½mv² = ½kx², so x = v√(m/k) = (2)√(1/100) = 0.2 m.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "spring",
-      "family:we_spring"
-    ],
-    "answer_verification": "val=0.2 m"
-  },
-  {
-    "question_id": "apphysics1-phys-energy-conservation-hard-b0009",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "energy_conservation",
-    "lesson_id": "apphysics1-phys-energy-conservation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "energy_dissipation",
-    "prompt": "A 5 kg block starts from rest and slides down a rough ramp, dropping a vertical height of 7.2 m. Its speed at the bottom is 10 m/s. How much mechanical energy was dissipated by friction? Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "610 J",
-        "rationale": "Subtract the final kinetic energy from the initial potential energy."
-      },
-      {
-        "id": "B",
-        "text": "110 J",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "250 J",
-        "rationale": "That is the final kinetic energy."
-      },
-      {
-        "id": "D",
-        "text": "360 J",
-        "rationale": "That is the initial potential energy; some became kinetic energy."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Initial energy = mgh = 360 J. Final kinetic energy = ½mv² = 250 J. The difference, 110 J, was dissipated.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "friction",
-      "family:we_conservation"
-    ],
-    "answer_verification": "val=110 J"
-  },
-  {
-    "question_id": "apphysics1-phys-energy-conservation-hard-b0010",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "energy_conservation",
-    "lesson_id": "apphysics1-phys-energy-conservation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "energy_dissipation",
-    "prompt": "A 5 kg block starts from rest and slides down a rough ramp, dropping a vertical height of 5 m. Its speed at the bottom is 8 m/s. How much mechanical energy was dissipated by friction? Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "45 J",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "B",
-        "text": "160 J",
-        "rationale": "That is the final kinetic energy."
-      },
-      {
-        "id": "C",
-        "text": "90 J",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "410 J",
-        "rationale": "Subtract the final kinetic energy from the initial potential energy."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Initial energy = mgh = 250 J. Final kinetic energy = ½mv² = 160 J. The difference, 90 J, was dissipated.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "friction",
-      "family:we_conservation"
-    ],
-    "answer_verification": "val=90 J"
-  },
-  {
-    "question_id": "apphysics1-phys-energy-conservation-hard-b0011",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "energy_conservation",
-    "lesson_id": "apphysics1-phys-energy-conservation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "energy_dissipation",
-    "prompt": "A 5 kg block starts from rest and slides down a rough ramp, dropping a vertical height of 20 m. Its speed at the bottom is 10 m/s. How much mechanical energy was dissipated by friction? Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1250 J",
-        "rationale": "Subtract the final kinetic energy from the initial potential energy."
-      },
-      {
-        "id": "B",
-        "text": "750 J",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "250 J",
-        "rationale": "That is the final kinetic energy."
-      },
-      {
-        "id": "D",
-        "text": "1000 J",
-        "rationale": "That is the initial potential energy; some became kinetic energy."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Initial energy = mgh = 1000 J. Final kinetic energy = ½mv² = 250 J. The difference, 750 J, was dissipated.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "friction",
-      "family:we_conservation"
-    ],
-    "answer_verification": "val=750 J"
-  },
-  {
-    "question_id": "apphysics1-phys-energy-conservation-hard-b0012",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "energy_conservation",
-    "lesson_id": "apphysics1-phys-energy-conservation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "energy_dissipation",
-    "prompt": "A 4 kg block starts from rest and slides down a rough ramp, dropping a vertical height of 20 m. Its speed at the bottom is 10 m/s. How much mechanical energy was dissipated by friction? Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "800 J",
-        "rationale": "That is the initial potential energy; some became kinetic energy."
-      },
-      {
-        "id": "B",
-        "text": "200 J",
-        "rationale": "That is the final kinetic energy."
-      },
-      {
-        "id": "C",
-        "text": "1000 J",
-        "rationale": "Subtract the final kinetic energy from the initial potential energy."
-      },
-      {
-        "id": "D",
-        "text": "600 J",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Initial energy = mgh = 800 J. Final kinetic energy = ½mv² = 200 J. The difference, 600 J, was dissipated.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "friction",
-      "family:we_conservation"
-    ],
-    "answer_verification": "val=600 J"
-  },
-  {
-    "question_id": "apphysics1-phys-energy-conservation-hard-b0013",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "energy_conservation",
-    "lesson_id": "apphysics1-phys-energy-conservation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "energy_dissipation",
-    "prompt": "A 10 kg block starts from rest and slides down a rough ramp, dropping a vertical height of 3.2 m. Its speed at the bottom is 6 m/s. How much mechanical energy was dissipated by friction? Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "320 J",
-        "rationale": "That is the initial potential energy; some became kinetic energy."
-      },
-      {
-        "id": "B",
-        "text": "500 J",
-        "rationale": "Subtract the final kinetic energy from the initial potential energy."
-      },
-      {
-        "id": "C",
-        "text": "140 J",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "180 J",
-        "rationale": "That is the final kinetic energy."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Initial energy = mgh = 320 J. Final kinetic energy = ½mv² = 180 J. The difference, 140 J, was dissipated.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "friction",
-      "family:we_conservation"
-    ],
-    "answer_verification": "val=140 J"
-  },
-  {
-    "question_id": "apphysics1-phys-energy-conservation-hard-b0014",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "energy_conservation",
-    "lesson_id": "apphysics1-phys-energy-conservation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "energy_dissipation",
-    "prompt": "A 2 kg block starts from rest and slides down a rough ramp, dropping a vertical height of 7.2 m. Its speed at the bottom is 10 m/s. How much mechanical energy was dissipated by friction? Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "144 J",
-        "rationale": "That is the initial potential energy; some became kinetic energy."
-      },
-      {
-        "id": "B",
-        "text": "100 J",
-        "rationale": "That is the final kinetic energy."
-      },
-      {
-        "id": "C",
-        "text": "244 J",
-        "rationale": "Subtract the final kinetic energy from the initial potential energy."
-      },
-      {
-        "id": "D",
-        "text": "44 J",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Initial energy = mgh = 144 J. Final kinetic energy = ½mv² = 100 J. The difference, 44 J, was dissipated.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "friction",
-      "family:we_conservation"
-    ],
-    "answer_verification": "val=44 J"
-  },
-  {
-    "question_id": "apphysics1-phys-energy-conservation-hard-b0015",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -650,13 +489,13 @@
       },
       {
         "id": "B",
-        "text": "0.2 m",
-        "rationale": "The factors of ½ cancel."
+        "text": "0.1 m",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.1 m",
-        "rationale": "Correct."
+        "text": "0.2 m",
+        "rationale": "The factors of ½ cancel."
       },
       {
         "id": "D",
@@ -664,7 +503,7 @@
         "rationale": "Use energy conservation, which involves squares."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "B",
     "explanation": "½mv² = ½kx², so x = v√(m/k) = (2)√(2/800) = 0.1 m.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -673,6 +512,653 @@
       "family:we_spring"
     ],
     "answer_verification": "val=0.1 m"
+  },
+  {
+    "question_id": "apphysics1-phys-energy-conservation-hard-b0006",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "energy_conservation",
+    "lesson_id": "apphysics1-phys-energy-conservation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spring_energy",
+    "prompt": "A 1 kg block sliding at 2 m/s on a frictionless floor runs into a spring (k = 100 N/m). What is the maximum compression of the spring?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.4 m",
+        "rationale": "The factors of ½ cancel."
+      },
+      {
+        "id": "B",
+        "text": "0.02 m",
+        "rationale": "Use energy conservation, which involves squares."
+      },
+      {
+        "id": "C",
+        "text": "0.04 m",
+        "rationale": "x² = mv²/k; take the square root."
+      },
+      {
+        "id": "D",
+        "text": "0.2 m",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "½mv² = ½kx², so x = v√(m/k) = (2)√(1/100) = 0.2 m.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "energy",
+      "spring",
+      "family:we_spring"
+    ],
+    "answer_verification": "val=0.2 m"
+  },
+  {
+    "question_id": "apphysics1-phys-energy-conservation-hard-b0007",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "energy_conservation",
+    "lesson_id": "apphysics1-phys-energy-conservation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "energy_dissipation",
+    "prompt": "A 5 kg block starts from rest and slides down a rough ramp, dropping a vertical height of 5 m. Its speed at the bottom is 8 m/s. How much mechanical energy was dissipated by friction? Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "410 J",
+        "rationale": "Subtract the final kinetic energy from the initial potential energy."
+      },
+      {
+        "id": "B",
+        "text": "90 J",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "250 J",
+        "rationale": "That is the initial potential energy; some became kinetic energy."
+      },
+      {
+        "id": "D",
+        "text": "160 J",
+        "rationale": "That is the final kinetic energy."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Initial energy = mgh = 250 J. Final kinetic energy = ½mv² = 160 J. The difference, 90 J, was dissipated.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "energy",
+      "friction",
+      "family:we_conservation"
+    ],
+    "answer_verification": "val=90 J"
+  },
+  {
+    "question_id": "apphysics1-phys-energy-conservation-hard-b0008",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "energy_conservation",
+    "lesson_id": "apphysics1-phys-energy-conservation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "energy_conservation",
+    "prompt": "A block attached to a spring moves on a track. The bar chart shows the kinetic energy K, the gravitational potential energy Ug and the spring potential energy Us of the system of the block, the spring and the Earth at two moments, labelled Before and After. The block's mass is 25 kg. What is the block's speed at the moment labelled After?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.5 m/s",
+        "rationale": "Recheck each factor in the calculation."
+      },
+      {
+        "id": "B",
+        "text": "2 m/s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.2 m/s",
+        "rationale": "Recheck each factor in the calculation."
+      },
+      {
+        "id": "D",
+        "text": "1 m/s",
+        "rationale": "Recheck each factor in the calculation."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "At that moment K = 50 J. From K = ½mv², v² = 2(50)/25 = 4, so v = 2 m/s.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "energy",
+      "conservation",
+      "speed",
+      "figure",
+      "graph",
+      "fig:pf_energy_bars",
+      "family:pf_energy_graphs"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Energy of a block, a spring and the Earth",
+        "x_label": "",
+        "y_label": "Energy (J)",
+        "y_min": 0,
+        "y_max": 60,
+        "y_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60
+        ],
+        "bars": {
+          "categories": [
+            "K",
+            "Ug",
+            "Us"
+          ],
+          "series": [
+            {
+              "label": "Before",
+              "values": [
+                30,
+                30,
+                10
+              ]
+            },
+            {
+              "label": "After",
+              "values": [
+                50,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "alt": "K: Before 30, After 50; Ug: Before 30, After 0; Us: Before 10, After 0. These are the bars of a bar chart. Vertical axis: Energy (J), 0 to 60."
+      }
+    },
+    "answer_verification": "2 m/s"
+  },
+  {
+    "question_id": "apphysics1-phys-energy-conservation-hard-b0009",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "energy_conservation",
+    "lesson_id": "apphysics1-phys-energy-conservation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "energy_conservation",
+    "prompt": "A block attached to a spring moves on a track. The bar chart shows the kinetic energy K, the gravitational potential energy Ug and the spring potential energy Us of the system of the block, the spring and the Earth at two moments, labelled Before and After. The block's mass is 0.5 kg, and Ug is zero at the level of the floor. How high above the floor is the block at the moment labelled After? Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2 m",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "20 m",
+        "rationale": "Ug = mgh, so divide by g as well as by the mass."
+      },
+      {
+        "id": "C",
+        "text": "1 m",
+        "rationale": "Ug = mgh, so divide by the mass as well."
+      },
+      {
+        "id": "D",
+        "text": "0.5 m",
+        "rationale": "Recheck each factor in the calculation."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "At that moment Ug = 10 J. From Ug = mgh, h = 10/((0.5)(10)) = 2 m.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "energy",
+      "conservation",
+      "height",
+      "figure",
+      "graph",
+      "fig:pf_energy_bars",
+      "family:pf_energy_graphs"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Energy of a block, a spring and the Earth",
+        "x_label": "",
+        "y_label": "Energy (J)",
+        "y_min": 0,
+        "y_max": 40,
+        "y_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40
+        ],
+        "bars": {
+          "categories": [
+            "K",
+            "Ug",
+            "Us"
+          ],
+          "series": [
+            {
+              "label": "Before",
+              "values": [
+                0,
+                30,
+                40
+              ]
+            },
+            {
+              "label": "After",
+              "values": [
+                30,
+                10,
+                10
+              ]
+            }
+          ]
+        },
+        "alt": "K: Before 0, After 30; Ug: Before 30, After 10; Us: Before 40, After 10. These are the bars of a bar chart. Vertical axis: Energy (J), 0 to 40."
+      }
+    },
+    "answer_verification": "2 m"
+  },
+  {
+    "question_id": "apphysics1-phys-energy-conservation-hard-b0010",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "energy_conservation",
+    "lesson_id": "apphysics1-phys-energy-conservation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spring_energy",
+    "prompt": "A 1 kg block sliding at 2 m/s on a frictionless floor runs into a spring (k = 400 N/m). What is the maximum compression of the spring?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.005 m",
+        "rationale": "Use energy conservation, which involves squares."
+      },
+      {
+        "id": "B",
+        "text": "0.01 m",
+        "rationale": "x² = mv²/k; take the square root."
+      },
+      {
+        "id": "C",
+        "text": "0.2 m",
+        "rationale": "The factors of ½ cancel."
+      },
+      {
+        "id": "D",
+        "text": "0.1 m",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "½mv² = ½kx², so x = v√(m/k) = (2)√(1/400) = 0.1 m.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "energy",
+      "spring",
+      "family:we_spring"
+    ],
+    "answer_verification": "val=0.1 m"
+  },
+  {
+    "question_id": "apphysics1-phys-energy-conservation-hard-b0011",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "energy_conservation",
+    "lesson_id": "apphysics1-phys-energy-conservation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "energy_dissipation",
+    "prompt": "A 2 kg block starts from rest and slides down a rough ramp, dropping a vertical height of 20 m. Its speed at the bottom is 16 m/s. How much mechanical energy was dissipated by friction? Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "144 J",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "256 J",
+        "rationale": "That is the final kinetic energy."
+      },
+      {
+        "id": "C",
+        "text": "656 J",
+        "rationale": "Subtract the final kinetic energy from the initial potential energy."
+      },
+      {
+        "id": "D",
+        "text": "400 J",
+        "rationale": "That is the initial potential energy; some became kinetic energy."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Initial energy = mgh = 400 J. Final kinetic energy = ½mv² = 256 J. The difference, 144 J, was dissipated.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "energy",
+      "friction",
+      "family:we_conservation"
+    ],
+    "answer_verification": "val=144 J"
+  },
+  {
+    "question_id": "apphysics1-phys-energy-conservation-hard-b0012",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "energy_conservation",
+    "lesson_id": "apphysics1-phys-energy-conservation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spring_energy",
+    "prompt": "A 0.5 kg block sliding at 3 m/s on a frictionless floor runs into a spring (k = 50 N/m). What is the maximum compression of the spring?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.09 m",
+        "rationale": "x² = mv²/k; take the square root."
+      },
+      {
+        "id": "B",
+        "text": "0.6 m",
+        "rationale": "The factors of ½ cancel."
+      },
+      {
+        "id": "C",
+        "text": "0.03 m",
+        "rationale": "Use energy conservation, which involves squares."
+      },
+      {
+        "id": "D",
+        "text": "0.3 m",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "½mv² = ½kx², so x = v√(m/k) = (3)√(0.5/50) = 0.3 m.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "energy",
+      "spring",
+      "family:we_spring"
+    ],
+    "answer_verification": "val=0.3 m"
+  },
+  {
+    "question_id": "apphysics1-phys-energy-conservation-hard-b0013",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "energy_conservation",
+    "lesson_id": "apphysics1-phys-energy-conservation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "energy_conservation",
+    "prompt": "A block attached to a spring moves on a track. The bar chart shows the kinetic energy K, the gravitational potential energy Ug and the spring potential energy Us of the system of the block, the spring and the Earth at two moments, labelled Before and After. The block's mass is 4 kg. What is the block's speed at the moment labelled After?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2.5 m/s",
+        "rationale": "Recheck each factor in the calculation."
+      },
+      {
+        "id": "B",
+        "text": "5 m/s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "12.5 m/s",
+        "rationale": "That is K/m. Use K = ½mv² and take the square root."
+      },
+      {
+        "id": "D",
+        "text": "3 m/s",
+        "rationale": "Recheck each factor in the calculation."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "At that moment K = 50 J. From K = ½mv², v² = 2(50)/4 = 25, so v = 5 m/s.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "energy",
+      "conservation",
+      "speed",
+      "figure",
+      "graph",
+      "fig:pf_energy_bars",
+      "family:pf_energy_graphs"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Energy of a block, a spring and the Earth",
+        "x_label": "",
+        "y_label": "Energy (J)",
+        "y_min": 0,
+        "y_max": 60,
+        "y_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60
+        ],
+        "bars": {
+          "categories": [
+            "K",
+            "Ug",
+            "Us"
+          ],
+          "series": [
+            {
+              "label": "Before",
+              "values": [
+                50,
+                0,
+                40
+              ]
+            },
+            {
+              "label": "After",
+              "values": [
+                50,
+                0,
+                30
+              ]
+            }
+          ]
+        },
+        "alt": "K: Before 50, After 50; Ug: Before 0, After 0; Us: Before 40, After 30. These are the bars of a bar chart. Vertical axis: Energy (J), 0 to 60."
+      }
+    },
+    "answer_verification": "5 m/s"
+  },
+  {
+    "question_id": "apphysics1-phys-energy-conservation-hard-b0014",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "energy_conservation",
+    "lesson_id": "apphysics1-phys-energy-conservation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "energy_dissipation",
+    "prompt": "A 5 kg block starts from rest and slides down a rough ramp, dropping a vertical height of 20 m. Its speed at the bottom is 10 m/s. How much mechanical energy was dissipated by friction? Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1250 J",
+        "rationale": "Subtract the final kinetic energy from the initial potential energy."
+      },
+      {
+        "id": "B",
+        "text": "250 J",
+        "rationale": "That is the final kinetic energy."
+      },
+      {
+        "id": "C",
+        "text": "1000 J",
+        "rationale": "That is the initial potential energy; some became kinetic energy."
+      },
+      {
+        "id": "D",
+        "text": "750 J",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Initial energy = mgh = 1000 J. Final kinetic energy = ½mv² = 250 J. The difference, 750 J, was dissipated.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "energy",
+      "friction",
+      "family:we_conservation"
+    ],
+    "answer_verification": "val=750 J"
+  },
+  {
+    "question_id": "apphysics1-phys-energy-conservation-hard-b0015",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "energy_conservation",
+    "lesson_id": "apphysics1-phys-energy-conservation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "energy_conservation",
+    "prompt": "A block attached to a spring moves on a track. The bar chart shows the kinetic energy K, the gravitational potential energy Ug and the spring potential energy Us of the system of the block, the spring and the Earth at two moments, labelled Before and After. The block's mass is 4 kg, and Ug is zero at the level of the floor. How high above the floor is the block at the moment labelled After? Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.25 m",
+        "rationale": "Use Ug = mgh."
+      },
+      {
+        "id": "B",
+        "text": "0.05 m",
+        "rationale": "Recheck each factor in the calculation."
+      },
+      {
+        "id": "C",
+        "text": "0.5 m",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "0.1 m",
+        "rationale": "Recheck each factor in the calculation."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "At that moment Ug = 20 J. From Ug = mgh, h = 20/((4)(10)) = 0.5 m.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "energy",
+      "conservation",
+      "height",
+      "figure",
+      "graph",
+      "fig:pf_energy_bars",
+      "family:pf_energy_graphs"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Energy of a block, a spring and the Earth",
+        "x_label": "",
+        "y_label": "Energy (J)",
+        "y_min": 0,
+        "y_max": 50,
+        "y_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "bars": {
+          "categories": [
+            "K",
+            "Ug",
+            "Us"
+          ],
+          "series": [
+            {
+              "label": "Before",
+              "values": [
+                20,
+                30,
+                10
+              ]
+            },
+            {
+              "label": "After",
+              "values": [
+                20,
+                20,
+                20
+              ]
+            }
+          ]
+        },
+        "alt": "K: Before 20, After 20; Ug: Before 30, After 20; Us: Before 10, After 20. These are the bars of a bar chart. Vertical axis: Energy (J), 0 to 50."
+      }
+    },
+    "answer_verification": "0.5 m"
   },
   {
     "question_id": "apphysics1-phys-energy-conservation-hard-b0016",
@@ -685,38 +1171,135 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "energy_dissipation",
-    "prompt": "A 4 kg block starts from rest and slides down a rough ramp, dropping a vertical height of 20 m. Its speed at the bottom is 16 m/s. How much mechanical energy was dissipated by friction? Use g = 10 m/s².",
+    "subskill": "energy_conservation",
+    "prompt": "The curve shows the potential energy U of a system as a function of the position x of an object that moves along a line. The dashed line marks the system's total mechanical energy, 10 J, which stays constant. Point P is on the curve at x = 6 m. In which direction is the force on the object when it is at P?",
     "choices": [
       {
         "id": "A",
-        "text": "800 J",
-        "rationale": "That is the initial potential energy; some became kinetic energy."
+        "text": "In the +x direction, because U increases as x increases there",
+        "rationale": "The force points toward lower potential energy, which here is toward smaller x."
       },
       {
         "id": "B",
-        "text": "1312 J",
-        "rationale": "Subtract the final kinetic energy from the initial potential energy."
-      },
-      {
-        "id": "C",
-        "text": "288 J",
+        "text": "In the −x direction, because U increases as x increases there",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "No force acts on it there, because the total energy is constant",
+        "rationale": "A constant total energy does not mean zero force: energy moves between kinetic and potential."
+      },
+      {
         "id": "D",
-        "text": "512 J",
-        "rationale": "That is the final kinetic energy."
+        "text": "In the +x direction, because U decreases as x increases there",
+        "rationale": "At P the curve rises as x increases; it does not fall."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Initial energy = mgh = 800 J. Final kinetic energy = ½mv² = 512 J. The difference, 288 J, was dissipated.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "The force is the negative of the slope of the U curve, so it points toward lower potential energy. At P the curve rises as x increases, so the force is in the −x direction.",
+    "estimated_time_seconds": 90,
     "tags": [
       "energy",
-      "friction",
-      "family:we_conservation"
+      "potential_energy",
+      "force",
+      "figure",
+      "graph",
+      "fig:pf_potential_curve",
+      "family:pf_energy_graphs"
     ],
-    "answer_verification": "val=288 J"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Potential energy of a system",
+        "x_label": "Position x (m)",
+        "y_label": "Energy (J)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": 0,
+        "y_max": 16,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "lines": [
+          {
+            "label": "U",
+            "points": [
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                14
+              ],
+              [
+                2,
+                10
+              ],
+              [
+                3,
+                8
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                7,
+                8
+              ],
+              [
+                8,
+                10
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "points": [
+          {
+            "x": 6,
+            "y": 6,
+            "label": "P"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 10,
+            "label": "E"
+          }
+        ],
+        "alt": "U in joules at x = 0, 1, 2, 3, 4, 5, 6, 7 and 8 m: 16, 14, 10, 8, 4, 2, 6, 8, 10. A smooth curve joins these values. U curves from (0, 16), down to a low point at (5, 2), then up to (8, 10). A dashed horizontal line marks E at 10. Point P is at (6, 6). Horizontal axis: Position x (m), 0 to 8. Vertical axis: Energy (J), 0 to 16."
+      }
+    },
+    "answer_verification": "In the −x direction, because U increases as x increases there"
   }
 ]

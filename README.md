@@ -34,8 +34,10 @@ no network.
     tiers draw on easier forms, and the densest reading passages are left out).
   - AP (topics / lessons / questions): Precalculus 15 / 45 / 1,614; Calculus AB
     20 / 60 / 1,920; Calculus BC 26 / 78 / 2,496 (all three with graphs to
-    read); Statistics 16 / 48 / 1,136
-    (the five-unit course examined from May 2027); Physics 1 17 / 51 / 1,419;
+    read); Statistics 16 / 48 / 1,148
+    (the five-unit course examined from May 2027, with histograms, box plots,
+    normal curves, scatterplots and residual plots to read); Physics 1
+    17 / 51 / 1,428 (with motion graphs, free-body diagrams and lab data);
     Chemistry 19 / 57 / 1,587; Biology 12 / 36 / 864; U.S. History 16 / 48 / 1,056;
     World History 15 / 45 / 1,048; U.S. Government 10 / 30 / 720; Psychology
     13 / 39 / 936; Human Geography 11 / 33 / 792; English Language 10 / 30 / 396

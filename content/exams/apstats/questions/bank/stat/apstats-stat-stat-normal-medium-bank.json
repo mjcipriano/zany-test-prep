@@ -10,39 +10,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "normal_inverse",
-    "prompt": "Scores are normally distributed with mean 100 and standard deviation 15. What score is at the 10th percentile? (The 10th percentile of the standard normal distribution is z = -1.28.)",
+    "subskill": "empirical_rule",
+    "prompt": "A distribution is approximately normal with mean 500 and standard deviation 10. About what percent of the values are between 500 and 510?",
     "choices": [
       {
         "id": "A",
-        "text": "98.72",
-        "rationale": "Multiply z by the standard deviation."
+        "text": "68%",
+        "rationale": "Split the 68% and 95% bands into their halves."
       },
       {
         "id": "B",
-        "text": "119.2",
-        "rationale": "Check the sign of z: above the mean for a percentile over 50."
+        "text": "81.5%",
+        "rationale": "Split the 68% and 95% bands into their halves."
       },
       {
         "id": "C",
-        "text": "80.8",
-        "rationale": "Correct."
+        "text": "47.5%",
+        "rationale": "Split the 68% and 95% bands into their halves."
       },
       {
         "id": "D",
-        "text": "87.2",
-        "rationale": "Use x = mean + z·SD."
+        "text": "34%",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "x = mean + z·SD = 100 + (-1.28)(15) = 80.8.",
+    "correct_choice": "D",
+    "explanation": "Using the 68–95–99.7 rule: half of 68% = 34%.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
-      "family:sn_inverse"
+      "family:sn_empirical"
     ],
-    "answer_verification": "80.8"
+    "answer_verification": "34%"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-b0002",
@@ -55,39 +55,252 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "empirical_rule",
-    "prompt": "A distribution is approximately normal with mean 500 and standard deviation 10. About what percent of the values are between 500 and 510?",
+    "subskill": "normal_probability",
+    "prompt": "The heights of the adult women in a town are approximately normally distributed with mean 165 cm and standard deviation 5 cm. Using the empirical rule (68–95–99.7), about how many of 1,000 randomly chosen women would be expected to have a height greater than 165 cm, the shaded part of the graph?",
     "choices": [
       {
         "id": "A",
-        "text": "34%",
-        "rationale": "Correct."
+        "text": "815",
+        "rationale": "Mark each value as a number of standard deviations from the mean, then use 68% within one and 95% within two."
       },
       {
         "id": "B",
-        "text": "81.5%",
-        "rationale": "Split the 68% and 95% bands into their halves."
+        "text": "500",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "13.5%",
-        "rationale": "Split the 68% and 95% bands into their halves."
+        "text": "840",
+        "rationale": "Mark each value as a number of standard deviations from the mean, then use 68% within one and 95% within two."
       },
       {
         "id": "D",
-        "text": "47.5%",
-        "rationale": "Split the 68% and 95% bands into their halves."
+        "text": "680",
+        "rationale": "Mark each value as a number of standard deviations from the mean, then use 68% within one and 95% within two."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Using the 68–95–99.7 rule: half of 68% = 34%.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "165 cm is the mean. Half of a normal distribution lies on each side of the mean. 50% of 1,000 is 500.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "statistics",
       "normal",
-      "family:sn_empirical"
+      "empirical_rule",
+      "count",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_normal",
+      "family:sf_normal"
     ],
-    "answer_verification": "34%"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Heights of adult women",
+        "x_label": "Height (cm)",
+        "y_label": "",
+        "x_min": 147.5,
+        "x_max": 182.5,
+        "y_min": 0,
+        "y_max": 1.12,
+        "x_ticks": [
+          150,
+          155,
+          160,
+          165,
+          170,
+          175,
+          180
+        ],
+        "y_ticks": [
+          0
+        ],
+        "lines": [
+          {
+            "label": "curve",
+            "points": [
+              [
+                147.5,
+                0.002
+              ],
+              [
+                148.38,
+                0.004
+              ],
+              [
+                149.25,
+                0.007
+              ],
+              [
+                150.12,
+                0.012
+              ],
+              [
+                151,
+                0.02
+              ],
+              [
+                151.88,
+                0.032
+              ],
+              [
+                152.75,
+                0.05
+              ],
+              [
+                153.62,
+                0.075
+              ],
+              [
+                154.5,
+                0.11
+              ],
+              [
+                155.38,
+                0.157
+              ],
+              [
+                156.25,
+                0.216
+              ],
+              [
+                157.12,
+                0.289
+              ],
+              [
+                158,
+                0.375
+              ],
+              [
+                158.88,
+                0.472
+              ],
+              [
+                159.75,
+                0.576
+              ],
+              [
+                160.62,
+                0.682
+              ],
+              [
+                161.5,
+                0.783
+              ],
+              [
+                162.38,
+                0.871
+              ],
+              [
+                163.25,
+                0.941
+              ],
+              [
+                164.12,
+                0.985
+              ],
+              [
+                165,
+                1
+              ],
+              [
+                165.88,
+                0.985
+              ],
+              [
+                166.75,
+                0.941
+              ],
+              [
+                167.62,
+                0.871
+              ],
+              [
+                168.5,
+                0.783
+              ],
+              [
+                169.38,
+                0.682
+              ],
+              [
+                170.25,
+                0.576
+              ],
+              [
+                171.12,
+                0.472
+              ],
+              [
+                172,
+                0.375
+              ],
+              [
+                172.88,
+                0.289
+              ],
+              [
+                173.75,
+                0.216
+              ],
+              [
+                174.62,
+                0.157
+              ],
+              [
+                175.5,
+                0.11
+              ],
+              [
+                176.38,
+                0.075
+              ],
+              [
+                177.25,
+                0.05
+              ],
+              [
+                178.12,
+                0.032
+              ],
+              [
+                179,
+                0.02
+              ],
+              [
+                179.88,
+                0.012
+              ],
+              [
+                180.75,
+                0.007
+              ],
+              [
+                181.62,
+                0.004
+              ],
+              [
+                182.5,
+                0.002
+              ]
+            ],
+            "curve": true,
+            "label_at": "none"
+          }
+        ],
+        "regions": [
+          {
+            "kind": "under",
+            "line": "curve",
+            "from": 165,
+            "to": 182.5
+          }
+        ],
+        "grid": false,
+        "alt": "Bell-shaped curve with its peak above 165; tick marks at 150, 155, 160, 165, 170, 175, 180 on the horizontal axis, Height (cm). The area under the curve is shaded to the right of 165."
+      }
+    },
+    "answer_verification": "500"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-b0003",
@@ -101,38 +314,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "normal_inverse",
-    "prompt": "Scores are normally distributed with mean 500 and standard deviation 6. What score is at the 25th percentile? (The 25th percentile of the standard normal distribution is z = -0.67.)",
+    "prompt": "Scores are normally distributed with mean 100 and standard deviation 15. What score is at the 10th percentile? (The 10th percentile of the standard normal distribution is z = -1.28.)",
     "choices": [
       {
         "id": "A",
-        "text": "499.33",
-        "rationale": "Multiply z by the standard deviation."
+        "text": "119.2",
+        "rationale": "Check the sign of z: above the mean for a percentile over 50."
       },
       {
         "id": "B",
-        "text": "495.98",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "466.5",
+        "text": "87.2",
         "rationale": "Use x = mean + z·SD."
       },
       {
+        "id": "C",
+        "text": "98.72",
+        "rationale": "Multiply z by the standard deviation."
+      },
+      {
         "id": "D",
-        "text": "504.02",
-        "rationale": "Check the sign of z: above the mean for a percentile over 50."
+        "text": "80.8",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x = mean + z·SD = 500 + (-0.67)(6) = 495.98.",
+    "correct_choice": "D",
+    "explanation": "x = mean + z·SD = 100 + (-1.28)(15) = 80.8.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
       "family:sn_inverse"
     ],
-    "answer_verification": "495.98"
+    "answer_verification": "80.8"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-b0004",
@@ -145,39 +358,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "normal_inverse",
-    "prompt": "Scores are normally distributed with mean 70 and standard deviation 100. What score is at the 25th percentile? (The 25th percentile of the standard normal distribution is z = -0.67.)",
+    "subskill": "normal_probability",
+    "prompt": "X is normally distributed with mean 250 and standard deviation 4. What is P(X < 248)? (For a standard normal variable, P(Z < 0.5) = 0.6915.)",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "0.617",
+        "rationale": "That is both tails."
       },
       {
         "id": "B",
-        "text": "69.33",
-        "rationale": "Multiply z by the standard deviation."
+        "text": "0.6915",
+        "rationale": "Use the complement, or symmetry."
       },
       {
         "id": "C",
-        "text": "65.31",
-        "rationale": "Use x = mean + z·SD."
+        "text": "0.3085",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "137",
-        "rationale": "Check the sign of z: above the mean for a percentile over 50."
+        "text": "0.5",
+        "rationale": "That is the z-score."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "x = mean + z·SD = 70 + (-0.67)(100) = 3.",
+    "correct_choice": "C",
+    "explanation": "z = -0.5. By symmetry, the area is 1 − 0.6915 = 0.3085.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
-      "family:sn_inverse"
+      "family:sn_prob"
     ],
-    "answer_verification": "3"
+    "answer_verification": "0.3085"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-b0005",
@@ -190,39 +403,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "normal_inverse",
-    "prompt": "Scores are normally distributed with mean 100 and standard deviation 15. What score is at the 97.5th percentile? (The 97.5th percentile of the standard normal distribution is z = 1.96.)",
+    "subskill": "empirical_rule",
+    "prompt": "A distribution is approximately normal with mean 100 and standard deviation 10. About what percent of the values are between 100 and 110?",
     "choices": [
       {
         "id": "A",
-        "text": "101.96",
-        "rationale": "Multiply z by the standard deviation."
+        "text": "13.5%",
+        "rationale": "Split the 68% and 95% bands into their halves."
       },
       {
         "id": "B",
-        "text": "129.4",
-        "rationale": "Correct."
+        "text": "25.5%",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "C",
-        "text": "70.6",
-        "rationale": "Check the sign of z: above the mean for a percentile over 50."
+        "text": "17%",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "D",
-        "text": "119.6",
-        "rationale": "Use x = mean + z·SD."
+        "text": "34%",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x = mean + z·SD = 100 + (1.96)(15) = 129.4.",
+    "correct_choice": "D",
+    "explanation": "Using the 68–95–99.7 rule: half of 68% = 34%.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
-      "family:sn_inverse"
+      "family:sn_empirical"
     ],
-    "answer_verification": "129.4"
+    "answer_verification": "34%"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-b0006",
@@ -236,38 +449,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "empirical_rule",
-    "prompt": "A distribution is approximately normal with mean 60 and standard deviation 5. About what percent of the values are between 55 and 70?",
+    "prompt": "A distribution is approximately normal with mean 500 and standard deviation 20. About what percent of the values are between 500 and 540?",
     "choices": [
       {
         "id": "A",
-        "text": "47.5%",
-        "rationale": "Split the 68% and 95% bands into their halves."
-      },
-      {
-        "id": "B",
-        "text": "13.5%",
-        "rationale": "Split the 68% and 95% bands into their halves."
-      },
-      {
-        "id": "C",
         "text": "34%",
         "rationale": "Split the 68% and 95% bands into their halves."
       },
       {
-        "id": "D",
-        "text": "81.5%",
+        "id": "B",
+        "text": "23.8%",
+        "rationale": "Recheck the set-up and the arithmetic."
+      },
+      {
+        "id": "C",
+        "text": "47.5%",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "13.5%",
+        "rationale": "Split the 68% and 95% bands into their halves."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Using the 68–95–99.7 rule: 34% + 47.5% = 81.5%.",
+    "correct_choice": "C",
+    "explanation": "Using the 68–95–99.7 rule: half of 95% = 47.5%.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
       "family:sn_empirical"
     ],
-    "answer_verification": "81.5%"
+    "answer_verification": "47.5%"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-b0007",
@@ -280,39 +493,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "normal_inverse",
-    "prompt": "Scores are normally distributed with mean 70 and standard deviation 6. What score is at the 80th percentile? (The 80th percentile of the standard normal distribution is z = 0.84.)",
+    "subskill": "empirical_rule",
+    "prompt": "A distribution is approximately normal with mean 100 and standard deviation 20. About what percent of the values are between 120 and 140?",
     "choices": [
       {
         "id": "A",
-        "text": "75.04",
-        "rationale": "Correct."
+        "text": "81.5%",
+        "rationale": "Split the 68% and 95% bands into their halves."
       },
       {
         "id": "B",
-        "text": "75.88",
-        "rationale": "Use x = mean + z·SD."
+        "text": "47.5%",
+        "rationale": "Split the 68% and 95% bands into their halves."
       },
       {
         "id": "C",
-        "text": "150.08",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "34%",
+        "rationale": "Split the 68% and 95% bands into their halves."
       },
       {
         "id": "D",
-        "text": "112.56",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "13.5%",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "x = mean + z·SD = 70 + (0.84)(6) = 75.04.",
+    "correct_choice": "D",
+    "explanation": "Using the 68–95–99.7 rule: (95% − 68%)/2 = 13.5%.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
-      "family:sn_inverse"
+      "family:sn_empirical"
     ],
-    "answer_verification": "75.04"
+    "answer_verification": "13.5%"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-b0008",
@@ -325,39 +538,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "empirical_rule",
-    "prompt": "A distribution is approximately normal with mean 100 and standard deviation 5. About what percent of the values are between 90 and 105?",
+    "subskill": "normal_probability",
+    "prompt": "X is normally distributed with mean 100 and standard deviation 5. What is P(X < 95)? (For a standard normal variable, P(Z < 1) = 0.8413.)",
     "choices": [
       {
         "id": "A",
-        "text": "34%",
-        "rationale": "Split the 68% and 95% bands into their halves."
+        "text": "0.8413",
+        "rationale": "Use the complement, or symmetry."
       },
       {
         "id": "B",
-        "text": "13.5%",
-        "rationale": "Split the 68% and 95% bands into their halves."
-      },
-      {
-        "id": "C",
-        "text": "81.5%",
+        "text": "0.1587",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "1",
+        "rationale": "That is the z-score."
+      },
+      {
         "id": "D",
-        "text": "47.5%",
-        "rationale": "Split the 68% and 95% bands into their halves."
+        "text": "0.3174",
+        "rationale": "That is both tails."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Using the 68–95–99.7 rule: 47.5% + 34% = 81.5%.",
+    "correct_choice": "B",
+    "explanation": "z = -1. By symmetry, the area is 1 − 0.8413 = 0.1587.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
-      "family:sn_empirical"
+      "family:sn_prob"
     ],
-    "answer_verification": "81.5%"
+    "answer_verification": "0.1587"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-b0009",
@@ -370,39 +583,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "empirical_rule",
-    "prompt": "A distribution is approximately normal with mean 60 and standard deviation 10. About what percent of the values are between 40 and 70?",
+    "subskill": "normal_inverse",
+    "prompt": "Scores are normally distributed with mean 100 and standard deviation 100. What score is at the 75th percentile? (The 75th percentile of the standard normal distribution is z = 0.67.)",
     "choices": [
       {
         "id": "A",
-        "text": "34%",
-        "rationale": "Split the 68% and 95% bands into their halves."
+        "text": "106.7",
+        "rationale": "Use x = mean + z·SD."
       },
       {
         "id": "B",
-        "text": "81.5%",
-        "rationale": "Correct."
+        "text": "33",
+        "rationale": "Check the sign of z: above the mean for a percentile over 50."
       },
       {
         "id": "C",
-        "text": "47.5%",
-        "rationale": "Split the 68% and 95% bands into their halves."
+        "text": "100.67",
+        "rationale": "Multiply z by the standard deviation."
       },
       {
         "id": "D",
-        "text": "13.5%",
-        "rationale": "Split the 68% and 95% bands into their halves."
+        "text": "167",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Using the 68–95–99.7 rule: 47.5% + 34% = 81.5%.",
+    "correct_choice": "D",
+    "explanation": "x = mean + z·SD = 100 + (0.67)(100) = 167.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
-      "family:sn_empirical"
+      "family:sn_inverse"
     ],
-    "answer_verification": "81.5%"
+    "answer_verification": "167"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-b0010",
@@ -415,39 +628,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "normal_probability",
-    "prompt": "X is normally distributed with mean 64 and standard deviation 8. What is P(X < 57.6)? (For a standard normal variable, P(Z < 0.8) = 0.7881.)",
+    "subskill": "normal_inverse",
+    "prompt": "Scores are normally distributed with mean 70 and standard deviation 10. What score is at the 90th percentile? (The 90th percentile of the standard normal distribution is z = 1.28.)",
     "choices": [
       {
         "id": "A",
-        "text": "0.2119",
-        "rationale": "Correct."
+        "text": "71.28",
+        "rationale": "Multiply z by the standard deviation."
       },
       {
         "id": "B",
-        "text": "0.4238",
-        "rationale": "That is both tails."
+        "text": "57.2",
+        "rationale": "Check the sign of z: above the mean for a percentile over 50."
       },
       {
         "id": "C",
-        "text": "0.7881",
-        "rationale": "Use the complement, or symmetry."
+        "text": "78.96",
+        "rationale": "Use x = mean + z·SD."
       },
       {
         "id": "D",
-        "text": "0.8",
-        "rationale": "That is the z-score."
+        "text": "82.8",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "z = -0.8. By symmetry, the area is 1 − 0.7881 = 0.2119.",
+    "correct_choice": "D",
+    "explanation": "x = mean + z·SD = 70 + (1.28)(10) = 82.8.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
-      "family:sn_prob"
+      "family:sn_inverse"
     ],
-    "answer_verification": "0.2119"
+    "answer_verification": "82.8"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-b0011",
@@ -461,38 +674,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "normal_probability",
-    "prompt": "X is normally distributed with mean 250 and standard deviation 4. What is P(X > 256)? (For a standard normal variable, P(Z < 1.5) = 0.9332.)",
+    "prompt": "X is normally distributed with mean 50 and standard deviation 5. What is P(X > 59)? (For a standard normal variable, P(Z < 1.8) = 0.9641.)",
     "choices": [
       {
         "id": "A",
-        "text": "0.1336",
-        "rationale": "That is both tails."
-      },
-      {
-        "id": "B",
-        "text": "1.5",
-        "rationale": "That is the z-score."
-      },
-      {
-        "id": "C",
-        "text": "0.9332",
+        "text": "0.9641",
         "rationale": "Use the complement, or symmetry."
       },
       {
-        "id": "D",
-        "text": "0.0668",
+        "id": "B",
+        "text": "0.0718",
+        "rationale": "That is both tails."
+      },
+      {
+        "id": "C",
+        "text": "0.0359",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "1.8",
+        "rationale": "That is the z-score."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "z = 1.5. By the complement rule, the area is 1 − 0.9332 = 0.0668.",
+    "correct_choice": "C",
+    "explanation": "z = 1.8. By the complement rule, the area is 1 − 0.9641 = 0.0359.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
       "family:sn_prob"
     ],
-    "answer_verification": "0.0668"
+    "answer_verification": "0.0359"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-b0012",
@@ -506,37 +719,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "normal_inverse",
-    "prompt": "Scores are normally distributed with mean 70 and standard deviation 6. What score is at the 2.5th percentile? (The 2.5th percentile of the standard normal distribution is z = -1.96.)",
+    "prompt": "Scores are normally distributed with mean 500 and standard deviation 15. What score is at the 2.5th percentile? (The 2.5th percentile of the standard normal distribution is z = -1.96.)",
     "choices": [
       {
         "id": "A",
-        "text": "29.12",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "529.4",
+        "rationale": "Check the sign of z: above the mean for a percentile over 50."
       },
       {
         "id": "B",
-        "text": "56.28",
-        "rationale": "Use x = mean + z·SD."
-      },
-      {
-        "id": "C",
-        "text": "58.24",
+        "text": "470.6",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "498.04",
+        "rationale": "Multiply z by the standard deviation."
+      },
+      {
         "id": "D",
-        "text": "43.68",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "402",
+        "rationale": "Use x = mean + z·SD."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "x = mean + z·SD = 70 + (-1.96)(6) = 58.24.",
+    "correct_choice": "B",
+    "explanation": "x = mean + z·SD = 500 + (-1.96)(15) = 470.6.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
       "family:sn_inverse"
     ],
-    "answer_verification": "58.24"
+    "answer_verification": "470.6"
   }
 ]

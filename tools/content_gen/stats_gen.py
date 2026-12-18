@@ -1346,18 +1346,24 @@ replication | using enough experimental units in each treatment group to tell re
                              "matched pairs design; double-blind experiment ~ placebo effect"))
 
 
+from . import stats_figures as _sf  # noqa: E402  (graph families; they come last in a list)
+
+# One slot that draws from the three displays of one-variable data, so that a
+# lesson on describing data shows a graph in one question out of four.
+sf_data_displays = _sf.mixed("sf_data_displays", _sf.sf_histogram, _sf.sf_dotplot, _sf.sf_boxplot)
+
 FAMILIES = table_of(
     # Unit 1
-    ("stat_describing", [sd_shape, sd_center, sd_spread]),
+    ("stat_describing", [sd_shape, sd_center, sd_spread, sf_data_displays]),
     ("stat_standardizing", [sz_zscore, sz_transform, sz_percentile]),
-    ("stat_normal", [sn_empirical, sn_prob, sn_inverse]),
+    ("stat_normal", [sn_empirical, sn_prob, sn_inverse, _sf.sf_normal]),
     SAMPLING,
     EXPERIMENTS,
     # Unit 2
     ("stat_probability", [pr_rules, pr_conditional, pr_multiply]),
-    ("stat_random_variables", [rv_expected, rv_linear, rv_combine]),
+    ("stat_random_variables", [rv_expected, rv_linear, rv_combine, _sf.sf_probdist]),
     ("stat_binomial", [bi_setting, bi_prob, bi_normal]),
-    ("stat_sampling_dist", [sm_proportion, sm_mean, sm_concepts]),
+    ("stat_sampling_dist", [sm_proportion, sm_mean, sm_concepts, _sf.sf_simulation]),
     # Unit 3
     ("stat_ci_proportion", [ci_prop, ci_interpret, ci_size]),
     ("stat_test_proportion", [tp_stat, tp_conclude, tp_errors]),
@@ -1366,6 +1372,6 @@ FAMILIES = table_of(
     ("stat_t_intervals", [tm_interval, tm_conditions, tm_width]),
     ("stat_t_tests", [tt_stat, tt_two, tt_conclude]),
     # Unit 5
-    ("stat_correlation", [rc_direction, rc_r2, rc_plot]),
-    ("stat_regression", [rg_predict, rg_slope, rg_line]),
+    ("stat_correlation", [rc_direction, rc_r2, rc_plot, _sf.sf_scatter]),
+    ("stat_regression", [rg_predict, rg_slope, rg_line, _sf.sf_regression]),
 )

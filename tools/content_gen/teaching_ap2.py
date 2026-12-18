@@ -21,7 +21,14 @@ TEACHING_AP2 = {
          "IQR = Q3 − Q1. A value is an outlier if it is more than 1.5 × IQR beyond a quartile.",
          "Skewed data or outliers: use the median and IQR. Symmetric data: the mean and standard deviation."],
         "Five-number summary 12, 20, 26, 32, 50: IQR = 12, so the upper fence is 32 + 18 = 50 and the lower fence is 20 − 18 = 2. "
-        "No value is an outlier."),
+        "No value is an outlier.",
+        ("Reading histograms, dot plots and box plots",
+         "A graph gives the same summaries as a list of data, if you count with care.",
+         ["Histogram: the height of a bar is how many values fall in its interval. To find the interval that holds the median, "
+          "add the heights from the left until you reach the middle value.",
+          "Dot plot: each dot is one value. Count dots in order to find the median and the quartiles.",
+          "Box plot: the box runs from Q1 to Q3 with a line at the median, and the whiskers reach the smallest and largest "
+          "values. Each of its four parts holds about 25% of the values, however long it is."])),
     "stat_standardizing": card(
         "z-Scores, Percentiles & Transformations",
         "A z-score says how many standard deviations a value lies from the mean, which lets you compare values from "
@@ -41,7 +48,13 @@ TEACHING_AP2 = {
          "Area between two values = the larger left-area minus the smaller.",
          "Working backward: value = mean + z × SD."],
         "Heights are normal with mean 170 cm and SD 10 cm. About 95% lie between 150 and 190, so about 2.5% are taller "
-        "than 190 cm."),
+        "than 190 cm.",
+        ("Reading a normal curve",
+         "On the graph of a normal curve the peak is above the mean. When the tick marks are one standard deviation apart, "
+         "the 68–95–99.7 rule can be read straight off the axis.",
+         ["Between the mean and one SD on either side: about 34%. Between one and two SDs: about 13.5%. Beyond two SDs: about 2.5%.",
+          "Add the pieces that make up the part asked about: from 1 SD below the mean to 2 SDs above is 34 + 34 + 13.5 = 81.5%.",
+          "About 16% of the values lie below the mean minus 1 SD and about 84% below the mean plus 1 SD: the 16th and 84th percentiles."])),
     "stat_probability": card(
         "Probability Rules",
         "Probability measures how often an outcome occurs in the long run. A few rules combine the probabilities of events.",
@@ -60,7 +73,12 @@ TEACHING_AP2 = {
          "Means of sums and differences add and subtract.",
          "For independent variables, variances add, for sums and for differences."],
         "X is 0, 10 or 50 dollars with probabilities 0.7, 0.2, 0.1: E(X) = 0 + 2 + 5 = 7 dollars. If the game costs 5 dollars, "
-        "the expected net gain is 2 dollars."),
+        "the expected net gain is 2 dollars.",
+        ("Reading the graph of a probability distribution",
+         "In the graph of a discrete random variable, the height of each bar is the probability of that value.",
+         ["The heights add to 1, so a bar that is missing is 1 minus the others.",
+          "P(X ≥ 2) adds the bars for 2 and above; P(X > 2) leaves out the bar for 2.",
+          "Expected value: multiply each value by the height of its bar and add."])),
     "stat_binomial": card(
         "The Binomial Distribution",
         "A binomial random variable counts the successes in a fixed number of independent trials that each succeed with "
@@ -78,7 +96,13 @@ TEACHING_AP2 = {
          "Sample proportion: mean p, standard deviation √(p(1 − p)/n).",
          "Sample mean: mean μ, standard deviation σ/√n.",
          "Central limit theorem: for large n, the sample mean is approximately normal whatever the population's shape."],
-        "Population SD 12, samples of 36: the sample mean has SD 12/√36 = 2. To halve it to 1, take samples of 144."),
+        "Population SD 12, samples of 36: the sample mean has SD 12/√36 = 2. To halve it to 1, take samples of 144.",
+        ("Simulated results",
+         "When no formula is at hand, simulate: repeat the chance process many times and mark the result of each run on a dot plot.",
+         ["Each dot is one simulated sample, not one person or one toss.",
+          "Estimated probability = (number of dots that extreme) ÷ (number of dots). “15 or more” counts the dots at 15 and beyond.",
+          "If results as extreme as the one observed are rare in the simulation (5% of the dots or fewer, say), chance alone "
+          "is not a convincing explanation."])),
     "stat_ci_proportion": card(
         "Confidence Intervals for a Proportion",
         "A confidence interval gives a range of plausible values for a population proportion: estimate ± margin of error.",
@@ -130,7 +154,12 @@ TEACHING_AP2 = {
          "r measures only linear association, and correlation is not causation.",
          "r² is the share of the variation in the response that the line accounts for."],
         "r = −0.8 between a car's age and its price: a strong, negative linear relationship; r² = 0.64, so about 64% of the "
-        "variation in price is accounted for by age."),
+        "variation in price is accounted for by age.",
+        ("Reading a scatterplot",
+         "Look for direction, form and strength, then for anything that departs from the pattern.",
+         ["Points close to a straight line: r is near 1 or −1. A loose cloud with a drift: r is nearer 0.5 or −0.5.",
+          "A pattern that bends is nonlinear, however strong it is.",
+          "A point is unusual when it lies far from the pattern of the others, not because it sits at one end of it."])),
     "stat_regression": card(
         "Least-Squares Regression",
         "The least-squares line, ŷ = a + bx, predicts the response from the explanatory variable by making the sum of "
@@ -139,7 +168,13 @@ TEACHING_AP2 = {
          "The line passes through (x̄, ȳ), so a = ȳ − b·x̄.",
          "Residual = actual − predicted. A residual plot with no pattern supports a linear model.",
          "Do not extrapolate far beyond the data."],
-        "ŷ = 40 + 5x for score against hours studied. For 6 hours, ŷ = 70; a student who scored 76 has a residual of +6."),
+        "ŷ = 40 + 5x for score against hours studied. For 6 hours, ŷ = 70; a student who scored 76 has a residual of +6.",
+        ("Lines and residual plots",
+         "On a scatterplot with its line, the prediction for a value of x is the height of the line there, and a point's "
+         "residual is how far it lies above (+) or below (−) the line.",
+         ["Slope from the graph: take two points on the line and divide the change in height by the change in x.",
+          "A residual plot shows each residual against x. Scattered above and below zero with no pattern: a line fits.",
+          "A curve in the residual plot means a line is the wrong model. From any residual, observed = predicted + residual."])),
 }
 
 # every concept-table topic brings its own card, and so does each World or European History topic and each

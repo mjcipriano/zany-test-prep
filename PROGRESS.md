@@ -26,7 +26,44 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.6.0)
+## Latest state (v3.7.0)
+
+- **European History checked to the end.** All 90 developments checked against sources
+  and 15 corrected; 20 developments the course description expects were added (110);
+  55 of the 810 wrong causes, effects and descriptions replaced, mostly because
+  historians do give them; all ten source passages checked and five changed; the
+  chronology questions no longer pair developments whose real dates overlap (version
+  1.2.0). Limits of that check are in docs/roadmap.md.
+- **Graphs and diagrams in AP Physics 1.** 28 families in `physics_figures.py`, in 15 of
+  the 17 topics: position, velocity and acceleration against time; free-body diagrams on
+  a floor, on a ramp, with a pull at an angle and in a vertical circle; two blocks on a
+  string; force against position and time; a spring's force line; energy bar charts and
+  a potential-energy curve; carts before and after a collision; a beam on a pivot;
+  angular velocity and angular momentum against time; an oscillator's position and
+  energy; a tank, a floating block, pressure against depth and a narrowing pipe; and
+  best-fit lines through lab data. 16,800 answers worked out a second time from the
+  figure (`tools/audit/physics_figures.py`); one picture of every family looked at and
+  worked from the picture, all 28 agreeing with the key (version 1.3.0). Not done here:
+  the course's unit list was not looked up again on the official page.
+- **Graphs in AP Statistics.** Eight families in `stats_figures.py`, in six topics:
+  histograms, dot plots, box plots, normal curves, the graph of a probability
+  distribution, dot plots of simulated results, scatterplots, and lines of best fit with
+  residual plots; about one question in ten over the course. The kinds of graph follow
+  the course description that starts with the May 2027 exam (read on AP Central through
+  a summarizing fetch, topic by topic): no cumulative graphs, influential points or
+  transformations. A second computation (`tools/audit/stats_figures.py`) reworks every
+  answer from the figure's data with the `statistics` module, numpy and the error
+  function; while it was being written it caught a line that was not the least-squares
+  line of its points, a fifth option that was about right in "about how many" questions,
+  and "no association" plots that happened to bend. Each of the six mini-lessons gained
+  a screen on reading its graph (version 1.3.0).
+- **AP Lit, first 216 answer keys.** Each question was answered from its text with the
+  choices shuffled and the key hidden; all 216 answers agree with the keys. Two
+  questions were reworded: a *Middlemarch* key named a cause (religion) that the excerpt
+  stops short of, and a Yeats question said that several closing rhymes are inexact when
+  one is (version 1.1.0). The explanations were not re-read.
+
+## State at v3.6.0
 
 - **Graphs in Calculus AB, Calculus BC and Precalculus.** 28 graph families in
   `calc_graphs.py` and `precalc_graphs.py`: limits, continuity and differentiability from

@@ -176,38 +176,99 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "constant_acceleration",
-    "prompt": "A runner moving at 0 m/s accelerates uniformly at 4 m/s² for 6 s. What is its final speed?",
+    "subskill": "motion_graphs",
+    "prompt": "The graph shows the position of a robot that moves along a straight track. What is the robot's velocity from t = 1 s to t = 3 s?",
     "choices": [
       {
         "id": "A",
-        "text": "4 m/s",
-        "rationale": "Use v = v₀ + at."
+        "text": "−6 m/s",
+        "rationale": "That is the position at the end of the interval, not a velocity."
       },
       {
         "id": "B",
-        "text": "48 m/s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "−2 m/s",
+        "rationale": "That is the change in position. Divide it by the time taken."
       },
       {
         "id": "C",
-        "text": "24 m/s",
+        "text": "−1 m/s",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "12 m/s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "−4 m/s",
+        "rationale": "That is the slope of a different part of the graph."
       }
     ],
     "correct_choice": "C",
-    "explanation": "v = v₀ + at = 0 + (4)(6) = 24 m/s.",
-    "estimated_time_seconds": 80,
+    "explanation": "Velocity is the slope of the position-time graph: (−6 + 4) m ÷ (3 − 1) s = −1 m/s.",
+    "estimated_time_seconds": 90,
     "tags": [
       "kinematics",
-      "family:kn_accel"
+      "position_time",
+      "figure",
+      "graph",
+      "fig:pf_position_time",
+      "family:pf_motion_graphs"
     ],
-    "answer_verification": "val=24 m/s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Position of a robot",
+        "x_label": "Time (s)",
+        "y_label": "Position (m)",
+        "x_min": 0,
+        "x_max": 7,
+        "y_min": -8,
+        "y_max": 0,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "y_ticks": [
+          -8,
+          -6,
+          -4,
+          -2,
+          0
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -4
+              ],
+              [
+                3,
+                -6
+              ],
+              [
+                6,
+                -6
+              ],
+              [
+                7,
+                -8
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 0) through (1, -4), (3, -6), (6, -6) to (7, -8). Horizontal axis: Time (s), 0 to 7. Vertical axis: Position (m), -8 to 0."
+      }
+    },
+    "answer_verification": "−1 m/s"
   },
   {
     "question_id": "apphysics1-phys-motion-1d-easy-q05",
@@ -220,311 +281,23 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "free_fall",
-    "prompt": "A stone is dropped from rest. Ignoring air resistance, what is its speed after 1 s? Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "20 m/s",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "B",
-        "text": "5 m/s",
-        "rationale": "That is the distance fallen."
-      },
-      {
-        "id": "C",
-        "text": "40 m/s",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "D",
-        "text": "10 m/s",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "v = gt = (10)(1) = 10 m/s.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinematics",
-      "free_fall",
-      "family:kn_freefall"
-    ],
-    "answer_verification": "val=10 m/s"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-easy-q06",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "motion_graphs",
-    "prompt": "The table shows a cart's velocity at one-second intervals. What is the cart's acceleration?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "20 m/s²",
-        "rationale": "That is the total change in velocity over 4 s."
-      },
-      {
-        "id": "B",
-        "text": "21 m/s²",
-        "rationale": "That is the final velocity."
-      },
-      {
-        "id": "C",
-        "text": "5 m/s²",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "−5 m/s²",
-        "rationale": "Check whether the velocity rises or falls."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The velocity changes by 5 m/s each second, so a = Δv/Δt = 5 m/s².",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinematics",
-      "data",
-      "family:kn_graphs"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Velocity of a cart moving along a straight track",
-        "headers": [
-          "Time (s)",
-          "Velocity (m/s)"
-        ],
-        "rows": [
-          [
-            "0",
-            "1"
-          ],
-          [
-            "1",
-            "6"
-          ],
-          [
-            "2",
-            "11"
-          ],
-          [
-            "3",
-            "16"
-          ],
-          [
-            "4",
-            "21"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=5 m/s²"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-easy-q07",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
     "subskill": "constant_acceleration",
-    "prompt": "A cart moving at 7 m/s accelerates uniformly at 5 m/s² for 2 s. What is its final speed?",
+    "prompt": "A car moving at 7 m/s accelerates uniformly at 4 m/s² for 2 s. What is its final speed?",
     "choices": [
       {
         "id": "A",
-        "text": "10 m/s",
-        "rationale": "That is only the change in speed."
-      },
-      {
-        "id": "B",
-        "text": "12 m/s",
-        "rationale": "Multiply the acceleration by the time."
-      },
-      {
-        "id": "C",
-        "text": "17 m/s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "19 m/s",
+        "text": "18 m/s",
         "rationale": "Use v = v₀ + at."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "v = v₀ + at = 7 + (5)(2) = 17 m/s.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinematics",
-      "family:kn_accel"
-    ],
-    "answer_verification": "val=17 m/s"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-easy-q08",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "free_fall",
-    "prompt": "A stone is dropped from rest. Ignoring air resistance, what is its speed after 3 s? Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10 m/s",
-        "rationale": "The speed grows by 10 m/s every second."
       },
       {
         "id": "B",
-        "text": "45 m/s",
-        "rationale": "That is the distance fallen."
+        "text": "8 m/s",
+        "rationale": "That is only the change in speed."
       },
       {
         "id": "C",
         "text": "15 m/s",
-        "rationale": "v = gt, not ½gt."
-      },
-      {
-        "id": "D",
-        "text": "30 m/s",
         "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "v = gt = (10)(3) = 30 m/s.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinematics",
-      "free_fall",
-      "family:kn_freefall"
-    ],
-    "answer_verification": "val=30 m/s"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-easy-q09",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "motion_graphs",
-    "prompt": "The table shows a cart's velocity at one-second intervals. What is the cart's acceleration?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6 m/s²",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "B",
-        "text": "12 m/s²",
-        "rationale": "That is the final velocity."
-      },
-      {
-        "id": "C",
-        "text": "3 m/s²",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "−3 m/s²",
-        "rationale": "Check whether the velocity rises or falls."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The velocity changes by 3 m/s each second, so a = Δv/Δt = 3 m/s².",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinematics",
-      "data",
-      "family:kn_graphs"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Velocity of a cart moving along a straight track",
-        "headers": [
-          "Time (s)",
-          "Velocity (m/s)"
-        ],
-        "rows": [
-          [
-            "0",
-            "0"
-          ],
-          [
-            "1",
-            "3"
-          ],
-          [
-            "2",
-            "6"
-          ],
-          [
-            "3",
-            "9"
-          ],
-          [
-            "4",
-            "12"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=3 m/s²"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-easy-q10",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "constant_acceleration",
-    "prompt": "A runner moving at 6 m/s accelerates uniformly at 5 m/s² for 2 s. What is its final speed?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "17 m/s",
-        "rationale": "Use v = v₀ + at."
-      },
-      {
-        "id": "B",
-        "text": "16 m/s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "10 m/s",
-        "rationale": "That is only the change in speed."
       },
       {
         "id": "D",
@@ -532,17 +305,17 @@
         "rationale": "Multiply the acceleration by the time."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "v = v₀ + at = 6 + (5)(2) = 16 m/s.",
+    "correct_choice": "C",
+    "explanation": "v = v₀ + at = 7 + (4)(2) = 15 m/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinematics",
       "family:kn_accel"
     ],
-    "answer_verification": "val=16 m/s"
+    "answer_verification": "val=15 m/s"
   },
   {
-    "question_id": "apphysics1-phys-motion-1d-easy-q11",
+    "question_id": "apphysics1-phys-motion-1d-easy-q06",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -587,7 +360,7 @@
     "answer_verification": "val=80 m"
   },
   {
-    "question_id": "apphysics1-phys-motion-1d-easy-q12",
+    "question_id": "apphysics1-phys-motion-1d-easy-q07",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -662,5 +435,404 @@
       }
     },
     "answer_verification": "val=4 m/s²"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-easy-q08",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "motion_graphs",
+    "prompt": "A cart starts from rest and rolls down a ramp. Students record its distance from the start at six times and plot the distance against the square of the time. The graph shows their points and the best-fit line. What is the slope of the best-fit line?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3 m/s²",
+        "rationale": "That is the rise of the line across the whole graph. Divide it by the run."
+      },
+      {
+        "id": "B",
+        "text": "0.5 m/s²",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "2 m/s²",
+        "rationale": "Slope is rise over run: the change in the vertical quantity divided by the change in the horizontal one."
+      },
+      {
+        "id": "D",
+        "text": "0.25 m/s²",
+        "rationale": "Divide the rise between two points on the line by the run between the same two points."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The line passes through (0, 0) and (6, 3), so its slope is 3 m ÷ 6 s² = 0.5 m/s².",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "kinematics",
+      "experiment",
+      "best_fit",
+      "figure",
+      "graph",
+      "fig:pf_lab_motion",
+      "family:pf_motion_graphs"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Distance of a cart and the square of the time",
+        "x_label": "Time squared (s²)",
+        "y_label": "Distance (m)",
+        "x_min": 0,
+        "x_max": 6.0,
+        "y_min": 0,
+        "y_max": 3.0,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0.0
+              ],
+              [
+                6.0,
+                3.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 1.0,
+            "y": 0.5,
+            "color": "accent"
+          },
+          {
+            "x": 2.0,
+            "y": 0.8,
+            "color": "accent"
+          },
+          {
+            "x": 3.0,
+            "y": 1.9,
+            "color": "accent"
+          },
+          {
+            "x": 4.0,
+            "y": 1.8,
+            "color": "accent"
+          },
+          {
+            "x": 5.0,
+            "y": 2.5,
+            "color": "accent"
+          },
+          {
+            "x": 6.0,
+            "y": 3.0,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (1, 0.5), (2, 0.8), (3, 1.9), (4, 1.8), (5, 2.5), (6, 3). The line runs from (0, 0) to (6, 3). Horizontal axis: Time squared (s²), 0 to 6. Vertical axis: Distance (m), 0 to 3."
+      }
+    },
+    "answer_verification": "0.5 m/s²"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-easy-q09",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "constant_acceleration",
+    "prompt": "A cyclist moving at 4 m/s accelerates uniformly at 5 m/s² for 5 s. What is its final speed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9 m/s",
+        "rationale": "Multiply the acceleration by the time."
+      },
+      {
+        "id": "B",
+        "text": "25 m/s",
+        "rationale": "That is only the change in speed."
+      },
+      {
+        "id": "C",
+        "text": "29 m/s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "58 m/s",
+        "rationale": "Recheck each factor in the calculation."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "v = v₀ + at = 4 + (5)(5) = 29 m/s.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinematics",
+      "family:kn_accel"
+    ],
+    "answer_verification": "val=29 m/s"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-easy-q10",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "free_fall",
+    "prompt": "A stone is dropped from rest. Ignoring air resistance, what is its speed after 2 s? Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10 m/s",
+        "rationale": "The speed grows by 10 m/s every second."
+      },
+      {
+        "id": "B",
+        "text": "40 m/s",
+        "rationale": "Recheck each factor in the calculation."
+      },
+      {
+        "id": "C",
+        "text": "20 m/s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "80 m/s",
+        "rationale": "Recheck each factor in the calculation."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "v = gt = (10)(2) = 20 m/s.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinematics",
+      "free_fall",
+      "family:kn_freefall"
+    ],
+    "answer_verification": "val=20 m/s"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-easy-q11",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "motion_graphs",
+    "prompt": "The table shows a cart's velocity at one-second intervals. What is the cart's acceleration?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4 m/s²",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−4 m/s²",
+        "rationale": "Check whether the velocity rises or falls."
+      },
+      {
+        "id": "C",
+        "text": "16 m/s²",
+        "rationale": "That is the total change in velocity over 4 s."
+      },
+      {
+        "id": "D",
+        "text": "20 m/s²",
+        "rationale": "That is the final velocity."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The velocity changes by 4 m/s each second, so a = Δv/Δt = 4 m/s².",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinematics",
+      "data",
+      "family:kn_graphs"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Velocity of a cart moving along a straight track",
+        "headers": [
+          "Time (s)",
+          "Velocity (m/s)"
+        ],
+        "rows": [
+          [
+            "0",
+            "4"
+          ],
+          [
+            "1",
+            "8"
+          ],
+          [
+            "2",
+            "12"
+          ],
+          [
+            "3",
+            "16"
+          ],
+          [
+            "4",
+            "20"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=4 m/s²"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-easy-q12",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "motion_graphs",
+    "prompt": "The graph shows the velocity of a robot that moves along a straight track. What is the robot's acceleration from t = 2 s to t = 4 s?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.5 m/s²",
+        "rationale": "Slope is the change in velocity divided by the change in time, not the other way up."
+      },
+      {
+        "id": "B",
+        "text": "2 m/s²",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "1 m/s²",
+        "rationale": "That is the slope of a different part of the graph."
+      },
+      {
+        "id": "D",
+        "text": "−2 m/s²",
+        "rationale": "Check whether the line rises or falls during that interval."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Acceleration is the slope of the velocity-time graph: (2 + 2) m/s ÷ (4 − 2) s = 2 m/s².",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "kinematics",
+      "velocity_time",
+      "figure",
+      "graph",
+      "fig:pf_velocity_time",
+      "family:pf_motion_graphs"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Velocity of a robot",
+        "x_label": "Time (s)",
+        "y_label": "Velocity (m/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -4,
+        "y_max": 8,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                -4
+              ],
+              [
+                2,
+                -2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                6,
+                8
+              ],
+              [
+                8,
+                2
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, -4) through (2, -2), (4, 2), (6, 8) to (8, 2). Horizontal axis: Time (s), 0 to 8. Vertical axis: Velocity (m/s), -4 to 8."
+      }
+    },
+    "answer_verification": "2 m/s²"
   }
 ]

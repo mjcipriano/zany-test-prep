@@ -11,17 +11,17 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "rotational_kinematics",
-    "prompt": "A flywheel spinning at 8 rad/s is brought to rest by a constant angular deceleration of 2 rad/s². Through what angle does it turn while stopping?",
+    "prompt": "A flywheel spinning at 16 rad/s is brought to rest by a constant angular deceleration of 4 rad/s². Through what angle does it turn while stopping?",
     "choices": [
       {
         "id": "A",
-        "text": "16 rad",
-        "rationale": "Correct."
+        "text": "64 rad",
+        "rationale": "The average angular speed while stopping is half the initial value."
       },
       {
         "id": "B",
         "text": "32 rad",
-        "rationale": "The average angular speed while stopping is half the initial value."
+        "rationale": "Correct."
       },
       {
         "id": "C",
@@ -30,19 +30,19 @@
       },
       {
         "id": "D",
-        "text": "8 rad",
+        "text": "16 rad",
         "rationale": "Recheck each factor in the calculation."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "0 = ω₀² − 2αθ, so θ = ω₀²/(2α) = 8²/(2·2) = 16 rad.",
+    "correct_choice": "B",
+    "explanation": "0 = ω₀² − 2αθ, so θ = ω₀²/(2α) = 16²/(2·4) = 32 rad.",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
       "kinematics",
       "family:tr_kinematics"
     ],
-    "answer_verification": "val=16 rad"
+    "answer_verification": "val=32 rad"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-hard-b0002",
@@ -55,39 +55,95 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rotational_kinematics",
-    "prompt": "A flywheel spinning at 25 rad/s is brought to rest by a constant angular deceleration of 5 rad/s². Through what angle does it turn while stopping?",
+    "subskill": "rotational_dynamics",
+    "prompt": "The graph shows the angular velocity of a fan that turns about a fixed axle. The fan's rotational inertia is 4 kg·m². What is the magnitude of the net torque on it from t = 3 s to t = 4 s?",
     "choices": [
       {
         "id": "A",
-        "text": "125 rad",
-        "rationale": "The average angular speed while stopping is half the initial value."
+        "text": "8 N·m",
+        "rationale": "Torque is rotational inertia times angular acceleration, not times angular velocity."
       },
       {
         "id": "B",
-        "text": "31.25 rad",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "24 N·m",
+        "rationale": "Torque is rotational inertia times angular acceleration, not times angular velocity."
       },
       {
         "id": "C",
-        "text": "5 rad",
-        "rationale": "That is the stopping time."
+        "text": "1 N·m",
+        "rationale": "Multiply the rotational inertia by the angular acceleration."
       },
       {
         "id": "D",
-        "text": "62.5 rad",
+        "text": "16 N·m",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "0 = ω₀² − 2αθ, so θ = ω₀²/(2α) = 25²/(2·5) = 62.5 rad.",
-    "estimated_time_seconds": 80,
+    "explanation": "The angular acceleration is the slope, 4 rad/s². Net torque = Iα = (4)(4) = 16 N·m.",
+    "estimated_time_seconds": 90,
     "tags": [
       "rotation",
-      "kinematics",
-      "family:tr_kinematics"
+      "angular_velocity",
+      "torque",
+      "figure",
+      "graph",
+      "fig:pf_omega_time",
+      "family:pf_omega_time"
     ],
-    "answer_verification": "val=62.5 rad"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Angular velocity of a fan",
+        "x_label": "Time (s)",
+        "y_label": "Angular velocity (rad/s)",
+        "x_min": 0,
+        "x_max": 6,
+        "y_min": 0,
+        "y_max": 8,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                6,
+                8
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 2) through (3, 2), (4, 6) to (6, 8). Horizontal axis: Time (s), 0 to 6. Vertical axis: Angular velocity (rad/s), 0 to 8."
+      }
+    },
+    "answer_verification": "16 N·m"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-hard-b0003",
@@ -100,39 +156,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rotational_kinematics",
-    "prompt": "A flywheel spinning at 20 rad/s is brought to rest by a constant angular deceleration of 5 rad/s². Through what angle does it turn while stopping?",
+    "subskill": "rotational_dynamics",
+    "prompt": "A string wrapped around the rim of a uniform solid disk (mass 4 kg, radius 0.25 m, I = ½MR²) is pulled with a constant force of 8 N. The disk is free to spin about its center. What is its angular acceleration?",
     "choices": [
       {
         "id": "A",
-        "text": "40 rad",
-        "rationale": "Correct."
+        "text": "8 rad/s²",
+        "rationale": "Include the factor of ½ in the disk's rotational inertia."
       },
       {
         "id": "B",
-        "text": "4 rad",
-        "rationale": "That is the stopping time."
+        "text": "2 rad/s²",
+        "rationale": "That is the torque; divide by I."
       },
       {
         "id": "C",
-        "text": "80 rad",
-        "rationale": "The average angular speed while stopping is half the initial value."
+        "text": "32 rad/s²",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "D",
-        "text": "20 rad",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "16 rad/s²",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "0 = ω₀² − 2αθ, so θ = ω₀²/(2α) = 20²/(2·5) = 40 rad.",
+    "correct_choice": "D",
+    "explanation": "τ = FR = 2 N·m and I = ½MR² = 0.125 kg·m², so α = τ/I = 16 rad/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
-      "kinematics",
-      "family:tr_kinematics"
+      "dynamics",
+      "family:tr_newton2"
     ],
-    "answer_verification": "val=40 rad"
+    "answer_verification": "val=16 rad/s²"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-hard-b0004",
@@ -145,39 +201,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rotational_kinematics",
-    "prompt": "A flywheel spinning at 6 rad/s is brought to rest by a constant angular deceleration of 2 rad/s². Through what angle does it turn while stopping?",
+    "subskill": "rotational_dynamics",
+    "prompt": "A string wrapped around the rim of a uniform solid disk (mass 4 kg, radius 0.5 m, I = ½MR²) is pulled with a constant force of 20 N. The disk is free to spin about its center. What is its angular acceleration?",
     "choices": [
       {
         "id": "A",
-        "text": "18 rad",
-        "rationale": "The average angular speed while stopping is half the initial value."
+        "text": "10 rad/s²",
+        "rationale": "Include the factor of ½ in the disk's rotational inertia."
       },
       {
         "id": "B",
-        "text": "3 rad",
-        "rationale": "That is the stopping time."
+        "text": "20 rad/s²",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "4.5 rad",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "5 rad/s²",
+        "rationale": "That would be a linear acceleration."
       },
       {
         "id": "D",
-        "text": "9 rad",
-        "rationale": "Correct."
+        "text": "40 rad/s²",
+        "rationale": "Recheck each factor in the calculation."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "0 = ω₀² − 2αθ, so θ = ω₀²/(2α) = 6²/(2·2) = 9 rad.",
+    "correct_choice": "B",
+    "explanation": "τ = FR = 10 N·m and I = ½MR² = 0.5 kg·m², so α = τ/I = 20 rad/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
-      "kinematics",
-      "family:tr_kinematics"
+      "dynamics",
+      "family:tr_newton2"
     ],
-    "answer_verification": "val=9 rad"
+    "answer_verification": "val=20 rad/s²"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-hard-b0005",
@@ -190,39 +246,100 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rotational_kinematics",
-    "prompt": "A flywheel spinning at 12 rad/s is brought to rest by a constant angular deceleration of 4 rad/s². Through what angle does it turn while stopping?",
+    "subskill": "rotational_dynamics",
+    "prompt": "The graph shows the angular velocity of a wheel that turns about a fixed axle. The wheel's rotational inertia is 2.5 kg·m². What is the magnitude of the net torque on it from t = 1 s to t = 3 s?",
     "choices": [
       {
         "id": "A",
-        "text": "3 rad",
-        "rationale": "That is the stopping time."
+        "text": "2 N·m",
+        "rationale": "That is the angular acceleration. Multiply it by the rotational inertia."
       },
       {
         "id": "B",
-        "text": "9 rad",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "10 N·m",
+        "rationale": "Use the angular acceleration, the slope, not the change in angular velocity."
       },
       {
         "id": "C",
-        "text": "18 rad",
+        "text": "5 N·m",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "36 rad",
-        "rationale": "The average angular speed while stopping is half the initial value."
+        "text": "0.8 N·m",
+        "rationale": "Multiply the rotational inertia by the angular acceleration."
       }
     ],
     "correct_choice": "C",
-    "explanation": "0 = ω₀² − 2αθ, so θ = ω₀²/(2α) = 12²/(2·4) = 18 rad.",
-    "estimated_time_seconds": 80,
+    "explanation": "The angular acceleration is the slope, 2 rad/s². Net torque = Iα = (2.5)(2) = 5 N·m.",
+    "estimated_time_seconds": 90,
     "tags": [
       "rotation",
-      "kinematics",
-      "family:tr_kinematics"
+      "angular_velocity",
+      "torque",
+      "figure",
+      "graph",
+      "fig:pf_omega_time",
+      "family:pf_omega_time"
     ],
-    "answer_verification": "val=18 rad"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Angular velocity of a wheel",
+        "x_label": "Time (s)",
+        "y_label": "Angular velocity (rad/s)",
+        "x_min": 0,
+        "x_max": 6,
+        "y_min": 0,
+        "y_max": 10,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                3,
+                8
+              ],
+              [
+                5,
+                8
+              ],
+              [
+                6,
+                10
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 4) through (1, 4), (3, 8), (5, 8) to (6, 10). Horizontal axis: Time (s), 0 to 6. Vertical axis: Angular velocity (rad/s), 0 to 10."
+      }
+    },
+    "answer_verification": "5 N·m"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-hard-b0006",
@@ -236,31 +353,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "rotational_inertia",
-    "prompt": "A net torque of 2 N·m acts on a 2 kg hoop of radius 0.5 m (I = MR²) that is free to spin about its center. What is its angular acceleration?",
+    "prompt": "A net torque of 6 N·m acts on a 2 kg hoop of radius 1 m (I = MR²) that is free to spin about its center. What is its angular acceleration?",
     "choices": [
       {
         "id": "A",
-        "text": "4 rad/s²",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2 rad/s²",
-        "rationale": "The radius is squared in the rotational inertia."
-      },
-      {
-        "id": "C",
-        "text": "1 rad/s²",
+        "text": "12 rad/s²",
         "rationale": "α = τ/I."
       },
       {
-        "id": "D",
-        "text": "8 rad/s²",
+        "id": "B",
+        "text": "3 rad/s²",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "6 rad/s²",
         "rationale": "Use the rotational inertia for this shape."
+      },
+      {
+        "id": "D",
+        "text": "1.5 rad/s²",
+        "rationale": "Recheck each factor in the calculation."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "I = MR² = 0.5 kg·m², so α = τ/I = 2/0.5 = 4 rad/s².",
+    "correct_choice": "B",
+    "explanation": "I = MR² = 2 kg·m², so α = τ/I = 6/2 = 3 rad/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
@@ -268,7 +385,7 @@
       "dynamics",
       "family:tr_inertia"
     ],
-    "answer_verification": "val=4 rad/s²"
+    "answer_verification": "val=3 rad/s²"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-hard-b0007",
@@ -282,38 +399,102 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "rotational_dynamics",
-    "prompt": "A string wrapped around the rim of a uniform solid disk (mass 2 kg, radius 0.2 m, I = ½MR²) is pulled with a constant force of 4 N. The disk is free to spin about its center. What is its angular acceleration?",
+    "prompt": "The graph shows the angular velocity of a turntable that turns about a fixed axle. The turntable's rotational inertia is 5 kg·m². What is the magnitude of the net torque on it from t = 0 s to t = 2 s?",
     "choices": [
       {
         "id": "A",
-        "text": "2 rad/s²",
-        "rationale": "That would be a linear acceleration."
+        "text": "0.4 N·m",
+        "rationale": "Multiply the rotational inertia by the angular acceleration."
       },
       {
         "id": "B",
-        "text": "20 rad/s²",
-        "rationale": "Correct."
+        "text": "2 N·m",
+        "rationale": "That is the angular acceleration. Multiply it by the rotational inertia."
       },
       {
         "id": "C",
-        "text": "10 rad/s²",
-        "rationale": "Include the factor of ½ in the disk's rotational inertia."
+        "text": "10 N·m",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.8 rad/s²",
-        "rationale": "That is the torque; divide by I."
+        "text": "20 N·m",
+        "rationale": "Use the angular acceleration, the slope, not the change in angular velocity."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "τ = FR = 0.8 N·m and I = ½MR² = 0.04 kg·m², so α = τ/I = 20 rad/s².",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "The angular acceleration is the slope, 2 rad/s². Net torque = Iα = (5)(2) = 10 N·m.",
+    "estimated_time_seconds": 90,
     "tags": [
       "rotation",
-      "dynamics",
-      "family:tr_newton2"
+      "angular_velocity",
+      "torque",
+      "figure",
+      "graph",
+      "fig:pf_omega_time",
+      "family:pf_omega_time"
     ],
-    "answer_verification": "val=20 rad/s²"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Angular velocity of a turntable",
+        "x_label": "Time (s)",
+        "y_label": "Angular velocity (rad/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": 0,
+        "y_max": 12,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                4,
+                12
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                8,
+                6
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 2) through (2, 6), (4, 12), (6, 6) to (8, 6). Horizontal axis: Time (s), 0 to 8. Vertical axis: Angular velocity (rad/s), 0 to 12."
+      }
+    },
+    "answer_verification": "10 N·m"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-hard-b0008",
@@ -326,39 +507,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rotational_dynamics",
-    "prompt": "A string wrapped around the rim of a uniform solid disk (mass 2 kg, radius 0.5 m, I = ½MR²) is pulled with a constant force of 10 N. The disk is free to spin about its center. What is its angular acceleration?",
+    "subskill": "rotational_inertia",
+    "prompt": "A net torque of 2 N·m acts on a 2 kg solid disk of radius 0.5 m (I = ½MR²) that is free to spin about its center. What is its angular acceleration?",
     "choices": [
       {
         "id": "A",
-        "text": "40 rad/s²",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "2 rad/s²",
+        "rationale": "The radius is squared in the rotational inertia."
       },
       {
         "id": "B",
-        "text": "10 rad/s²",
-        "rationale": "Include the factor of ½ in the disk's rotational inertia."
+        "text": "0.5 rad/s²",
+        "rationale": "α = τ/I."
       },
       {
         "id": "C",
-        "text": "5 rad/s²",
-        "rationale": "That is the torque; divide by I."
+        "text": "4 rad/s²",
+        "rationale": "Use the rotational inertia for this shape."
       },
       {
         "id": "D",
-        "text": "20 rad/s²",
+        "text": "8 rad/s²",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "τ = FR = 5 N·m and I = ½MR² = 0.25 kg·m², so α = τ/I = 20 rad/s².",
+    "explanation": "I = ½MR² = 0.25 kg·m², so α = τ/I = 2/0.25 = 8 rad/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
+      "inertia",
       "dynamics",
-      "family:tr_newton2"
+      "family:tr_inertia"
     ],
-    "answer_verification": "val=20 rad/s²"
+    "answer_verification": "val=8 rad/s²"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-hard-b0009",
@@ -376,26 +558,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "10 rad/s²",
-        "rationale": "Correct."
+        "text": "4 rad/s²",
+        "rationale": "That is the torque; divide by I."
       },
       {
         "id": "B",
-        "text": "5 rad/s²",
-        "rationale": "Include the factor of ½ in the disk's rotational inertia."
-      },
-      {
-        "id": "C",
         "text": "2 rad/s²",
         "rationale": "That would be a linear acceleration."
       },
       {
+        "id": "C",
+        "text": "5 rad/s²",
+        "rationale": "Include the factor of ½ in the disk's rotational inertia."
+      },
+      {
         "id": "D",
-        "text": "4 rad/s²",
-        "rationale": "That is the torque; divide by I."
+        "text": "10 rad/s²",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "D",
     "explanation": "τ = FR = 4 N·m and I = ½MR² = 0.4 kg·m², so α = τ/I = 10 rad/s².",
     "estimated_time_seconds": 80,
     "tags": [
@@ -416,40 +598,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rotational_inertia",
-    "prompt": "A net torque of 2 N·m acts on a 10 kg solid disk of radius 0.2 m (I = ½MR²) that is free to spin about its center. What is its angular acceleration?",
+    "subskill": "rotational_kinematics",
+    "prompt": "A flywheel spinning at 8 rad/s is brought to rest by a constant angular deceleration of 4 rad/s². Through what angle does it turn while stopping?",
     "choices": [
       {
         "id": "A",
-        "text": "5 rad/s²",
-        "rationale": "Use the rotational inertia for this shape."
-      },
-      {
-        "id": "B",
-        "text": "0.4 rad/s²",
-        "rationale": "α = τ/I."
-      },
-      {
-        "id": "C",
-        "text": "10 rad/s²",
+        "text": "8 rad",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "4 rad",
+        "rationale": "Recheck each factor in the calculation."
+      },
+      {
+        "id": "C",
+        "text": "16 rad",
+        "rationale": "The average angular speed while stopping is half the initial value."
+      },
+      {
         "id": "D",
-        "text": "1 rad/s²",
-        "rationale": "The radius is squared in the rotational inertia."
+        "text": "2 rad",
+        "rationale": "That is the stopping time."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "I = ½MR² = 0.2 kg·m², so α = τ/I = 2/0.2 = 10 rad/s².",
+    "correct_choice": "A",
+    "explanation": "0 = ω₀² − 2αθ, so θ = ω₀²/(2α) = 8²/(2·4) = 8 rad.",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
-      "inertia",
-      "dynamics",
-      "family:tr_inertia"
+      "kinematics",
+      "family:tr_kinematics"
     ],
-    "answer_verification": "val=10 rad/s²"
+    "answer_verification": "val=8 rad"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-hard-b0011",
@@ -462,135 +643,42 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rotational_inertia",
-    "prompt": "A net torque of 6 N·m acts on a 2 kg hoop of radius 1 m (I = MR²) that is free to spin about its center. What is its angular acceleration?",
+    "subskill": "rotational_kinematics",
+    "prompt": "A flywheel spinning at 10 rad/s is brought to rest by a constant angular deceleration of 2 rad/s². Through what angle does it turn while stopping?",
     "choices": [
       {
         "id": "A",
-        "text": "1.5 rad/s²",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "5 rad",
+        "rationale": "That is the stopping time."
       },
       {
         "id": "B",
-        "text": "3 rad/s²",
-        "rationale": "Correct."
+        "text": "12.5 rad",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "C",
-        "text": "12 rad/s²",
-        "rationale": "α = τ/I."
+        "text": "25 rad",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "6 rad/s²",
-        "rationale": "Use the rotational inertia for this shape."
+        "text": "50 rad",
+        "rationale": "The average angular speed while stopping is half the initial value."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "I = MR² = 2 kg·m², so α = τ/I = 6/2 = 3 rad/s².",
+    "correct_choice": "C",
+    "explanation": "0 = ω₀² − 2αθ, so θ = ω₀²/(2α) = 10²/(2·2) = 25 rad.",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
-      "inertia",
-      "dynamics",
-      "family:tr_inertia"
+      "kinematics",
+      "family:tr_kinematics"
     ],
-    "answer_verification": "val=3 rad/s²"
+    "answer_verification": "val=25 rad"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-hard-b0012",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "torque",
-    "skill": "rotational_dynamics",
-    "lesson_id": "apphysics1-phys-rotational-dynamics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "rotational_inertia",
-    "prompt": "A net torque of 8 N·m acts on a 5 kg solid disk of radius 0.4 m (I = ½MR²) that is free to spin about its center. What is its angular acceleration?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10 rad/s²",
-        "rationale": "Use the rotational inertia for this shape."
-      },
-      {
-        "id": "B",
-        "text": "3.2 rad/s²",
-        "rationale": "α = τ/I."
-      },
-      {
-        "id": "C",
-        "text": "4 rad/s²",
-        "rationale": "The radius is squared in the rotational inertia."
-      },
-      {
-        "id": "D",
-        "text": "20 rad/s²",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "I = ½MR² = 0.4 kg·m², so α = τ/I = 8/0.4 = 20 rad/s².",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rotation",
-      "inertia",
-      "dynamics",
-      "family:tr_inertia"
-    ],
-    "answer_verification": "val=20 rad/s²"
-  },
-  {
-    "question_id": "apphysics1-phys-rotational-dynamics-hard-b0013",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "torque",
-    "skill": "rotational_dynamics",
-    "lesson_id": "apphysics1-phys-rotational-dynamics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "rotational_inertia",
-    "prompt": "A net torque of 4 N·m acts on a 4 kg hoop of radius 0.5 m (I = MR²) that is free to spin about its center. What is its angular acceleration?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4 rad/s²",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "16 rad/s²",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "C",
-        "text": "8 rad/s²",
-        "rationale": "Use the rotational inertia for this shape."
-      },
-      {
-        "id": "D",
-        "text": "2 rad/s²",
-        "rationale": "The radius is squared in the rotational inertia."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "I = MR² = 1 kg·m², so α = τ/I = 4/1 = 4 rad/s².",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rotation",
-      "inertia",
-      "dynamics",
-      "family:tr_inertia"
-    ],
-    "answer_verification": "val=4 rad/s²"
-  },
-  {
-    "question_id": "apphysics1-phys-rotational-dynamics-hard-b0014",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -605,26 +693,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "12 rad/s²",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "6 rad/s²",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "3 rad/s²",
-        "rationale": "Use the rotational inertia for this shape."
-      },
-      {
-        "id": "C",
         "text": "24 rad/s²",
         "rationale": "Recheck each factor in the calculation."
       },
       {
+        "id": "C",
+        "text": "3 rad/s²",
+        "rationale": "Use the rotational inertia for this shape."
+      },
+      {
         "id": "D",
-        "text": "6 rad/s²",
-        "rationale": "Correct."
+        "text": "12 rad/s²",
+        "rationale": "Recheck each factor in the calculation."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "A",
     "explanation": "I = ½MR² = 1 kg·m², so α = τ/I = 6/1 = 6 rad/s².",
     "estimated_time_seconds": 80,
     "tags": [
@@ -634,6 +722,218 @@
       "family:tr_inertia"
     ],
     "answer_verification": "val=6 rad/s²"
+  },
+  {
+    "question_id": "apphysics1-phys-rotational-dynamics-hard-b0013",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "torque",
+    "skill": "rotational_dynamics",
+    "lesson_id": "apphysics1-phys-rotational-dynamics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rotational_dynamics",
+    "prompt": "The graph shows the angular velocity of a wheel that turns about a fixed axle. The wheel's rotational inertia is 0.5 kg·m². What is the magnitude of the net torque on it from t = 7 s to t = 8 s?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10 N·m",
+        "rationale": "That is ten times too large: check the decimal point."
+      },
+      {
+        "id": "B",
+        "text": "4 N·m",
+        "rationale": "Multiply the rotational inertia by the angular acceleration."
+      },
+      {
+        "id": "C",
+        "text": "1 N·m",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "2 N·m",
+        "rationale": "Torque is rotational inertia times angular acceleration, not times angular velocity."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The angular acceleration is the slope, −2 rad/s². Net torque = Iα = (0.5)(2) = 1 N·m.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "rotation",
+      "angular_velocity",
+      "torque",
+      "figure",
+      "graph",
+      "fig:pf_omega_time",
+      "family:pf_omega_time"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Angular velocity of a wheel",
+        "x_label": "Time (s)",
+        "y_label": "Angular velocity (rad/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": 0,
+        "y_max": 12,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                12
+              ],
+              [
+                7,
+                4
+              ],
+              [
+                8,
+                2
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 4) through (3, 4), (5, 12), (7, 4) to (8, 2). Horizontal axis: Time (s), 0 to 8. Vertical axis: Angular velocity (rad/s), 0 to 12."
+      }
+    },
+    "answer_verification": "1 N·m"
+  },
+  {
+    "question_id": "apphysics1-phys-rotational-dynamics-hard-b0014",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "torque",
+    "skill": "rotational_dynamics",
+    "lesson_id": "apphysics1-phys-rotational-dynamics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rotational_dynamics",
+    "prompt": "The graph shows the angular velocity of a flywheel that turns about a fixed axle. The flywheel's rotational inertia is 3 kg·m². What is the magnitude of the net torque on it from t = 2 s to t = 5 s?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3 N·m",
+        "rationale": "Net torque = Iα, with α the slope of the graph."
+      },
+      {
+        "id": "B",
+        "text": "0.667 N·m",
+        "rationale": "Multiply the rotational inertia by the angular acceleration."
+      },
+      {
+        "id": "C",
+        "text": "2 N·m",
+        "rationale": "That is the angular acceleration. Multiply it by the rotational inertia."
+      },
+      {
+        "id": "D",
+        "text": "6 N·m",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The angular acceleration is the slope, 2 rad/s². Net torque = Iα = (3)(2) = 6 N·m.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "rotation",
+      "angular_velocity",
+      "torque",
+      "figure",
+      "graph",
+      "fig:pf_omega_time",
+      "family:pf_omega_time"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Angular velocity of a flywheel",
+        "x_label": "Time (s)",
+        "y_label": "Angular velocity (rad/s)",
+        "x_min": 0,
+        "x_max": 7,
+        "y_min": 0,
+        "y_max": 10,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                8
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                5,
+                10
+              ],
+              [
+                7,
+                6
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 8) through (2, 4), (5, 10) to (7, 6). Horizontal axis: Time (s), 0 to 7. Vertical axis: Angular velocity (rad/s), 0 to 10."
+      }
+    },
+    "answer_verification": "6 N·m"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-hard-b0015",
@@ -646,39 +946,103 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rotational_kinematics",
-    "prompt": "A flywheel spinning at 10 rad/s is brought to rest by a constant angular deceleration of 5 rad/s². Through what angle does it turn while stopping?",
+    "subskill": "rotational_dynamics",
+    "prompt": "The graph shows the angular velocity of a flywheel that turns about a fixed axle. The flywheel's rotational inertia is 0.5 kg·m². What is the magnitude of the net torque on it from t = 3 s to t = 6 s?",
     "choices": [
       {
         "id": "A",
-        "text": "20 rad",
-        "rationale": "The average angular speed while stopping is half the initial value."
+        "text": "1 N·m",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "2 rad",
-        "rationale": "That is the stopping time."
+        "text": "6 N·m",
+        "rationale": "Torque is rotational inertia times angular acceleration, not times angular velocity."
       },
       {
         "id": "C",
-        "text": "5 rad",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "3 N·m",
+        "rationale": "Use the angular acceleration, the slope, not the change in angular velocity."
       },
       {
         "id": "D",
-        "text": "10 rad",
-        "rationale": "Correct."
+        "text": "4 N·m",
+        "rationale": "Multiply the rotational inertia by the angular acceleration."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "0 = ω₀² − 2αθ, so θ = ω₀²/(2α) = 10²/(2·5) = 10 rad.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The angular acceleration is the slope, 2 rad/s². Net torque = Iα = (0.5)(2) = 1 N·m.",
+    "estimated_time_seconds": 90,
     "tags": [
       "rotation",
-      "kinematics",
-      "family:tr_kinematics"
+      "angular_velocity",
+      "torque",
+      "figure",
+      "graph",
+      "fig:pf_omega_time",
+      "family:pf_omega_time"
     ],
-    "answer_verification": "val=10 rad"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Angular velocity of a flywheel",
+        "x_label": "Time (s)",
+        "y_label": "Angular velocity (rad/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": 0,
+        "y_max": 12,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                12
+              ],
+              [
+                8,
+                12
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 2) through (2, 6), (3, 6), (6, 12) to (8, 12). Horizontal axis: Time (s), 0 to 8. Vertical axis: Angular velocity (rad/s), 0 to 12."
+      }
+    },
+    "answer_verification": "1 N·m"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-hard-b0016",
@@ -691,38 +1055,101 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rotational_kinematics",
-    "prompt": "A flywheel spinning at 15 rad/s is brought to rest by a constant angular deceleration of 5 rad/s². Through what angle does it turn while stopping?",
+    "subskill": "rotational_dynamics",
+    "prompt": "The graph shows the angular velocity of a wheel that turns about a fixed axle. The wheel's rotational inertia is 3 kg·m². What is the magnitude of the net torque on it from t = 6 s to t = 8 s?",
     "choices": [
       {
         "id": "A",
-        "text": "11.25 rad",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "18 N·m",
+        "rationale": "Use the angular acceleration, the slope, not the change in angular velocity."
       },
       {
         "id": "B",
-        "text": "3 rad",
-        "rationale": "That is the stopping time."
+        "text": "90 N·m",
+        "rationale": "That is ten times too large: check the decimal point."
       },
       {
         "id": "C",
-        "text": "22.5 rad",
+        "text": "9 N·m",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "45 rad",
-        "rationale": "The average angular speed while stopping is half the initial value."
+        "text": "24 N·m",
+        "rationale": "Torque is rotational inertia times angular acceleration, not times angular velocity."
       }
     ],
     "correct_choice": "C",
-    "explanation": "0 = ω₀² − 2αθ, so θ = ω₀²/(2α) = 15²/(2·5) = 22.5 rad.",
-    "estimated_time_seconds": 80,
+    "explanation": "The angular acceleration is the slope, −3 rad/s². Net torque = Iα = (3)(3) = 9 N·m.",
+    "estimated_time_seconds": 90,
     "tags": [
       "rotation",
-      "kinematics",
-      "family:tr_kinematics"
+      "angular_velocity",
+      "torque",
+      "figure",
+      "graph",
+      "fig:pf_omega_time",
+      "family:pf_omega_time"
     ],
-    "answer_verification": "val=22.5 rad"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Angular velocity of a wheel",
+        "x_label": "Time (s)",
+        "y_label": "Angular velocity (rad/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": 0,
+        "y_max": 10,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                6
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                4,
+                10
+              ],
+              [
+                6,
+                8
+              ],
+              [
+                8,
+                2
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 6) through (2, 2), (4, 10), (6, 8) to (8, 2). Horizontal axis: Time (s), 0 to 8. Vertical axis: Angular velocity (rad/s), 0 to 10."
+      }
+    },
+    "answer_verification": "9 N·m"
   }
 ]

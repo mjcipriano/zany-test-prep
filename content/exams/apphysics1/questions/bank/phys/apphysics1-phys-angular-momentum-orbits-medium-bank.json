@@ -10,39 +10,101 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "angular_impulse",
-    "prompt": "A constant net torque of 4 N·m acts for 6 s on a wheel (I = 10 kg·m²) that starts at rest. What is its final angular speed?",
+    "subskill": "angular_momentum",
+    "prompt": "The graph shows the angular momentum of a disk that turns about a fixed axle. During which interval is the magnitude of the net torque on the disk greatest?",
     "choices": [
       {
         "id": "A",
-        "text": "240 rad/s",
-        "rationale": "ω = ΔL/I."
+        "text": "From t = 1 s to t = 3 s",
+        "rationale": "There the slope is 1 N·m."
       },
       {
         "id": "B",
-        "text": "24 rad/s",
-        "rationale": "That is the angular momentum; divide by I."
+        "text": "From t = 3 s to t = 4 s",
+        "rationale": "There the line is level, so the net torque is zero."
       },
       {
         "id": "C",
-        "text": "2.4 rad/s",
+        "text": "From t = 4 s to t = 6 s",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.4 rad/s",
-        "rationale": "That is the angular acceleration; multiply by the time."
+        "text": "From t = 0 s to t = 1 s",
+        "rationale": "There the line is level, so the net torque is zero."
       }
     ],
     "correct_choice": "C",
-    "explanation": "ΔL = τΔt = 24 kg·m²/s, and ω = L/I = 24/10 = 2.4 rad/s.",
-    "estimated_time_seconds": 80,
+    "explanation": "Net torque is the slope of the angular momentum-time graph. The steepest part is from t = 4 s to t = 6 s, where the slope is 4 N·m.",
+    "estimated_time_seconds": 90,
     "tags": [
       "rotation",
       "angular_momentum",
-      "family:re_angular_impulse"
+      "torque",
+      "figure",
+      "graph",
+      "fig:pf_angular_momentum_graph",
+      "family:pf_angular_momentum_graph"
     ],
-    "answer_verification": "val=2.4 rad/s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Angular momentum of a disk",
+        "x_label": "Time (s)",
+        "y_label": "Angular momentum (kg·m²/s)",
+        "x_min": 0,
+        "x_max": 6,
+        "y_min": 0,
+        "y_max": 12,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                6,
+                12
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 2) through (1, 2), (3, 4), (4, 4) to (6, 12). Horizontal axis: Time (s), 0 to 6. Vertical axis: Angular momentum (kg·m²/s), 0 to 12."
+      }
+    },
+    "answer_verification": "From t = 4 s to t = 6 s"
   },
   {
     "question_id": "apphysics1-phys-angular-momentum-orbits-medium-b0002",
@@ -55,133 +117,42 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "angular_momentum",
-    "prompt": "A skater spins at 3 rad/s with rotational inertia 4 kg·m². She changes her arm position so that her rotational inertia becomes 2 kg·m². Ignoring friction, what is her new angular speed?",
+    "subskill": "angular_impulse",
+    "prompt": "A constant net torque of 2 N·m acts for 3 s on a wheel (I = 2 kg·m²) that starts at rest. What is its final angular speed?",
     "choices": [
       {
         "id": "A",
-        "text": "1.5 rad/s",
-        "rationale": "A smaller rotational inertia means a larger angular speed, and vice versa."
+        "text": "12 rad/s",
+        "rationale": "ω = ΔL/I."
       },
       {
         "id": "B",
-        "text": "4.24 rad/s",
-        "rationale": "Angular momentum Iω is conserved, not ½Iω²."
+        "text": "1 rad/s",
+        "rationale": "That is the angular acceleration; multiply by the time."
       },
       {
         "id": "C",
         "text": "6 rad/s",
-        "rationale": "Correct."
+        "rationale": "That is the angular momentum; divide by I."
       },
       {
         "id": "D",
         "text": "3 rad/s",
-        "rationale": "Her angular momentum, not her angular speed, stays constant."
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "I₁ω₁ = I₂ω₂, so ω₂ = (4)(3)/2 = 6 rad/s.",
+    "correct_choice": "D",
+    "explanation": "ΔL = τΔt = 6 kg·m²/s, and ω = L/I = 6/2 = 3 rad/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
       "angular_momentum",
-      "conservation",
-      "family:re_angular_momentum"
+      "family:re_angular_impulse"
     ],
-    "answer_verification": "val=6 rad/s"
+    "answer_verification": "val=3 rad/s"
   },
   {
     "question_id": "apphysics1-phys-angular-momentum-orbits-medium-b0003",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "rotating_systems",
-    "skill": "angular_momentum_orbits",
-    "lesson_id": "apphysics1-phys-angular-momentum-orbits-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "angular_impulse",
-    "prompt": "A constant net torque of 6 N·m acts for 2 s on a wheel (I = 10 kg·m²) that starts at rest. What is its final angular speed?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.6 rad/s",
-        "rationale": "That is the angular acceleration; multiply by the time."
-      },
-      {
-        "id": "B",
-        "text": "120 rad/s",
-        "rationale": "ω = ΔL/I."
-      },
-      {
-        "id": "C",
-        "text": "1.2 rad/s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "12 rad/s",
-        "rationale": "That is the angular momentum; divide by I."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "ΔL = τΔt = 12 kg·m²/s, and ω = L/I = 12/10 = 1.2 rad/s.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rotation",
-      "angular_momentum",
-      "family:re_angular_impulse"
-    ],
-    "answer_verification": "val=1.2 rad/s"
-  },
-  {
-    "question_id": "apphysics1-phys-angular-momentum-orbits-medium-b0004",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "rotating_systems",
-    "skill": "angular_momentum_orbits",
-    "lesson_id": "apphysics1-phys-angular-momentum-orbits-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "angular_impulse",
-    "prompt": "A constant net torque of 2 N·m acts for 3 s on a wheel (I = 10 kg·m²) that starts at rest. What is its final angular speed?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "60 rad/s",
-        "rationale": "ω = ΔL/I."
-      },
-      {
-        "id": "B",
-        "text": "6 rad/s",
-        "rationale": "That is the angular momentum; divide by I."
-      },
-      {
-        "id": "C",
-        "text": "0.6 rad/s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.2 rad/s",
-        "rationale": "That is the angular acceleration; multiply by the time."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "ΔL = τΔt = 6 kg·m²/s, and ω = L/I = 6/10 = 0.6 rad/s.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rotation",
-      "angular_momentum",
-      "family:re_angular_impulse"
-    ],
-    "answer_verification": "val=0.6 rad/s"
-  },
-  {
-    "question_id": "apphysics1-phys-angular-momentum-orbits-medium-b0005",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -196,18 +167,18 @@
     "choices": [
       {
         "id": "A",
+        "text": "3.46 rad/s",
+        "rationale": "Angular momentum Iω is conserved, not ½Iω²."
+      },
+      {
+        "id": "B",
         "text": "2 rad/s",
         "rationale": "Her angular momentum, not her angular speed, stays constant."
       },
       {
-        "id": "B",
+        "id": "C",
         "text": "0.667 rad/s",
         "rationale": "A smaller rotational inertia means a larger angular speed, and vice versa."
-      },
-      {
-        "id": "C",
-        "text": "3.46 rad/s",
-        "rationale": "Angular momentum Iω is conserved, not ½Iω²."
       },
       {
         "id": "D",
@@ -227,6 +198,221 @@
     "answer_verification": "val=6 rad/s"
   },
   {
+    "question_id": "apphysics1-phys-angular-momentum-orbits-medium-b0004",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "rotating_systems",
+    "skill": "angular_momentum_orbits",
+    "lesson_id": "apphysics1-phys-angular-momentum-orbits-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "angular_momentum",
+    "prompt": "The graph shows the angular momentum of a wheel that turns about a fixed axle. During which interval is the net torque on the wheel zero?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "From t = 5 s to t = 7 s",
+        "rationale": "There the slope is 3 N·m."
+      },
+      {
+        "id": "B",
+        "text": "From t = 3 s to t = 5 s",
+        "rationale": "There the slope is 1 N·m."
+      },
+      {
+        "id": "C",
+        "text": "From t = 0 s to t = 2 s",
+        "rationale": "There the slope is −1 N·m."
+      },
+      {
+        "id": "D",
+        "text": "From t = 2 s to t = 3 s",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Net torque is the slope of the angular momentum-time graph. The line is level from t = 2 s to t = 3 s, so the net torque is zero there.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "rotation",
+      "angular_momentum",
+      "torque",
+      "figure",
+      "graph",
+      "fig:pf_angular_momentum_graph",
+      "family:pf_angular_momentum_graph"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Angular momentum of a wheel",
+        "x_label": "Time (s)",
+        "y_label": "Angular momentum (kg·m²/s)",
+        "x_min": 0,
+        "x_max": 7,
+        "y_min": 0,
+        "y_max": 10,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                7,
+                10
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 4) through (2, 2), (3, 2), (5, 4) to (7, 10). Horizontal axis: Time (s), 0 to 7. Vertical axis: Angular momentum (kg·m²/s), 0 to 10."
+      }
+    },
+    "answer_verification": "From t = 2 s to t = 3 s"
+  },
+  {
+    "question_id": "apphysics1-phys-angular-momentum-orbits-medium-b0005",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "rotating_systems",
+    "skill": "angular_momentum_orbits",
+    "lesson_id": "apphysics1-phys-angular-momentum-orbits-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "angular_momentum",
+    "prompt": "The graph shows the angular momentum of a wheel that turns about a fixed axle. During which interval is the magnitude of the net torque on the wheel greatest?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "From t = 4 s to t = 6 s",
+        "rationale": "There the slope is −2 N·m."
+      },
+      {
+        "id": "B",
+        "text": "From t = 6 s to t = 8 s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "From t = 0 s to t = 2 s",
+        "rationale": "There the slope is −1 N·m."
+      },
+      {
+        "id": "D",
+        "text": "From t = 2 s to t = 4 s",
+        "rationale": "There the line is level, so the net torque is zero."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Net torque is the slope of the angular momentum-time graph. The steepest part is from t = 6 s to t = 8 s, where the slope is 4 N·m.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "rotation",
+      "angular_momentum",
+      "torque",
+      "figure",
+      "graph",
+      "fig:pf_angular_momentum_graph",
+      "family:pf_angular_momentum_graph"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Angular momentum of a wheel",
+        "x_label": "Time (s)",
+        "y_label": "Angular momentum (kg·m²/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": 0,
+        "y_max": 10,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                8
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                8,
+                10
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 8) through (2, 6), (4, 6), (6, 2) to (8, 10). Horizontal axis: Time (s), 0 to 8. Vertical axis: Angular momentum (kg·m²/s), 0 to 10."
+      }
+    },
+    "answer_verification": "From t = 6 s to t = 8 s"
+  },
+  {
     "question_id": "apphysics1-phys-angular-momentum-orbits-medium-b0006",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
@@ -238,7 +424,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "angular_impulse",
-    "prompt": "A constant net torque of 6 N·m acts for 2 s on a wheel (I = 2 kg·m²) that starts at rest. What is its final angular speed?",
+    "prompt": "A constant net torque of 6 N·m acts for 2 s on a wheel (I = 5 kg·m²) that starts at rest. What is its final angular speed?",
     "choices": [
       {
         "id": "A",
@@ -247,29 +433,29 @@
       },
       {
         "id": "B",
-        "text": "6 rad/s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "24 rad/s",
+        "text": "60 rad/s",
         "rationale": "ω = ΔL/I."
       },
       {
-        "id": "D",
-        "text": "3 rad/s",
+        "id": "C",
+        "text": "1.2 rad/s",
         "rationale": "That is the angular acceleration; multiply by the time."
+      },
+      {
+        "id": "D",
+        "text": "2.4 rad/s",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "ΔL = τΔt = 12 kg·m²/s, and ω = L/I = 12/2 = 6 rad/s.",
+    "correct_choice": "D",
+    "explanation": "ΔL = τΔt = 12 kg·m²/s, and ω = L/I = 12/5 = 2.4 rad/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
       "angular_momentum",
       "family:re_angular_impulse"
     ],
-    "answer_verification": "val=6 rad/s"
+    "answer_verification": "val=2.4 rad/s"
   },
   {
     "question_id": "apphysics1-phys-angular-momentum-orbits-medium-b0007",
@@ -282,39 +468,101 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "angular_impulse",
-    "prompt": "A constant net torque of 4 N·m acts for 5 s on a wheel (I = 2 kg·m²) that starts at rest. What is its final angular speed?",
+    "subskill": "angular_momentum",
+    "prompt": "The graph shows the angular momentum of a wheel that turns about a fixed axle. During which interval is the magnitude of the net torque on the wheel greatest?",
     "choices": [
       {
         "id": "A",
-        "text": "10 rad/s",
-        "rationale": "Correct."
+        "text": "From t = 6 s to t = 8 s",
+        "rationale": "There the line is level, so the net torque is zero."
       },
       {
         "id": "B",
-        "text": "40 rad/s",
-        "rationale": "ω = ΔL/I."
+        "text": "From t = 0 s to t = 2 s",
+        "rationale": "There the line is level, so the net torque is zero."
       },
       {
         "id": "C",
-        "text": "20 rad/s",
-        "rationale": "That is the angular momentum; divide by I."
+        "text": "From t = 2 s to t = 4 s",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "2 rad/s",
-        "rationale": "That is the angular acceleration; multiply by the time."
+        "text": "From t = 4 s to t = 6 s",
+        "rationale": "There the slope is 1 N·m."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "ΔL = τΔt = 20 kg·m²/s, and ω = L/I = 20/2 = 10 rad/s.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Net torque is the slope of the angular momentum-time graph. The steepest part is from t = 2 s to t = 4 s, where the slope is −2 N·m.",
+    "estimated_time_seconds": 90,
     "tags": [
       "rotation",
       "angular_momentum",
-      "family:re_angular_impulse"
+      "torque",
+      "figure",
+      "graph",
+      "fig:pf_angular_momentum_graph",
+      "family:pf_angular_momentum_graph"
     ],
-    "answer_verification": "val=10 rad/s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Angular momentum of a wheel",
+        "x_label": "Time (s)",
+        "y_label": "Angular momentum (kg·m²/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": 0,
+        "y_max": 8,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                8
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                8,
+                6
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 8) through (2, 8), (4, 4), (6, 6) to (8, 6). Horizontal axis: Time (s), 0 to 8. Vertical axis: Angular momentum (kg·m²/s), 0 to 8."
+      }
+    },
+    "answer_verification": "From t = 2 s to t = 4 s"
   },
   {
     "question_id": "apphysics1-phys-angular-momentum-orbits-medium-b0008",
@@ -332,26 +580,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "3 rad/s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "12 rad/s",
-        "rationale": "A smaller rotational inertia means a larger angular speed, and vice versa."
-      },
-      {
-        "id": "C",
         "text": "4.24 rad/s",
         "rationale": "Angular momentum Iω is conserved, not ½Iω²."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "6 rad/s",
         "rationale": "Her angular momentum, not her angular speed, stays constant."
+      },
+      {
+        "id": "C",
+        "text": "12 rad/s",
+        "rationale": "A smaller rotational inertia means a larger angular speed, and vice versa."
+      },
+      {
+        "id": "D",
+        "text": "3 rad/s",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "D",
     "explanation": "I₁ω₁ = I₂ω₂, so ω₂ = (2)(6)/4 = 3 rad/s.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -373,39 +621,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "angular_impulse",
-    "prompt": "A constant net torque of 10 N·m acts for 2 s on a wheel (I = 2 kg·m²) that starts at rest. What is its final angular speed?",
+    "subskill": "angular_momentum",
+    "prompt": "A skater spins at 3 rad/s with rotational inertia 4 kg·m². She changes her arm position so that her rotational inertia becomes 2 kg·m². Ignoring friction, what is her new angular speed?",
     "choices": [
       {
         "id": "A",
-        "text": "20 rad/s",
-        "rationale": "That is the angular momentum; divide by I."
+        "text": "4.24 rad/s",
+        "rationale": "Angular momentum Iω is conserved, not ½Iω²."
       },
       {
         "id": "B",
-        "text": "5 rad/s",
-        "rationale": "That is the angular acceleration; multiply by the time."
+        "text": "3 rad/s",
+        "rationale": "Her angular momentum, not her angular speed, stays constant."
       },
       {
         "id": "C",
-        "text": "10 rad/s",
-        "rationale": "Correct."
+        "text": "1.5 rad/s",
+        "rationale": "A smaller rotational inertia means a larger angular speed, and vice versa."
       },
       {
         "id": "D",
-        "text": "40 rad/s",
-        "rationale": "ω = ΔL/I."
+        "text": "6 rad/s",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "ΔL = τΔt = 20 kg·m²/s, and ω = L/I = 20/2 = 10 rad/s.",
+    "correct_choice": "D",
+    "explanation": "I₁ω₁ = I₂ω₂, so ω₂ = (4)(3)/2 = 6 rad/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
       "angular_momentum",
-      "family:re_angular_impulse"
+      "conservation",
+      "family:re_angular_momentum"
     ],
-    "answer_verification": "val=10 rad/s"
+    "answer_verification": "val=6 rad/s"
   },
   {
     "question_id": "apphysics1-phys-angular-momentum-orbits-medium-b0010",
@@ -418,39 +667,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "angular_impulse",
-    "prompt": "A constant net torque of 5 N·m acts for 5 s on a wheel (I = 2 kg·m²) that starts at rest. What is its final angular speed?",
+    "subskill": "angular_momentum",
+    "prompt": "A skater spins at 2 rad/s with rotational inertia 4 kg·m². She changes her arm position so that her rotational inertia becomes 1 kg·m². Ignoring friction, what is her new angular speed?",
     "choices": [
       {
         "id": "A",
-        "text": "2.5 rad/s",
-        "rationale": "That is the angular acceleration; multiply by the time."
-      },
-      {
-        "id": "B",
-        "text": "25 rad/s",
-        "rationale": "That is the angular momentum; divide by I."
-      },
-      {
-        "id": "C",
-        "text": "12.5 rad/s",
+        "text": "8 rad/s",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "4 rad/s",
+        "rationale": "Angular momentum Iω is conserved, not ½Iω²."
+      },
+      {
+        "id": "C",
+        "text": "2 rad/s",
+        "rationale": "Her angular momentum, not her angular speed, stays constant."
+      },
+      {
         "id": "D",
-        "text": "50 rad/s",
-        "rationale": "ω = ΔL/I."
+        "text": "0.5 rad/s",
+        "rationale": "A smaller rotational inertia means a larger angular speed, and vice versa."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "ΔL = τΔt = 25 kg·m²/s, and ω = L/I = 25/2 = 12.5 rad/s.",
+    "correct_choice": "A",
+    "explanation": "I₁ω₁ = I₂ω₂, so ω₂ = (4)(2)/1 = 8 rad/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
       "angular_momentum",
-      "family:re_angular_impulse"
+      "conservation",
+      "family:re_angular_momentum"
     ],
-    "answer_verification": "val=12.5 rad/s"
+    "answer_verification": "val=8 rad/s"
   },
   {
     "question_id": "apphysics1-phys-angular-momentum-orbits-medium-b0011",
@@ -468,26 +718,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "10 rad/s",
-        "rationale": "That is the angular momentum; divide by I."
+        "text": "2 rad/s",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "B",
-        "text": "100 rad/s",
-        "rationale": "ω = ΔL/I."
-      },
-      {
-        "id": "C",
         "text": "1 rad/s",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "10 rad/s",
+        "rationale": "That is the angular momentum; divide by I."
+      },
+      {
         "id": "D",
-        "text": "2 rad/s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "100 rad/s",
+        "rationale": "ω = ΔL/I."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "B",
     "explanation": "ΔL = τΔt = 10 kg·m²/s, and ω = L/I = 10/10 = 1 rad/s.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -509,38 +759,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "angular_impulse",
-    "prompt": "A constant net torque of 2 N·m acts for 2 s on a wheel (I = 2 kg·m²) that starts at rest. What is its final angular speed?",
+    "prompt": "A constant net torque of 5 N·m acts for 4 s on a wheel (I = 2 kg·m²) that starts at rest. What is its final angular speed?",
     "choices": [
       {
         "id": "A",
-        "text": "4 rad/s",
-        "rationale": "That is the angular momentum; divide by I."
-      },
-      {
-        "id": "B",
-        "text": "2 rad/s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "1 rad/s",
+        "text": "2.5 rad/s",
         "rationale": "That is the angular acceleration; multiply by the time."
       },
       {
-        "id": "D",
-        "text": "8 rad/s",
+        "id": "B",
+        "text": "40 rad/s",
         "rationale": "ω = ΔL/I."
+      },
+      {
+        "id": "C",
+        "text": "10 rad/s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "20 rad/s",
+        "rationale": "That is the angular momentum; divide by I."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "ΔL = τΔt = 4 kg·m²/s, and ω = L/I = 4/2 = 2 rad/s.",
+    "correct_choice": "C",
+    "explanation": "ΔL = τΔt = 20 kg·m²/s, and ω = L/I = 20/2 = 10 rad/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
       "angular_momentum",
       "family:re_angular_impulse"
     ],
-    "answer_verification": "val=2 rad/s"
+    "answer_verification": "val=10 rad/s"
   },
   {
     "question_id": "apphysics1-phys-angular-momentum-orbits-medium-b0013",
@@ -553,39 +803,102 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "angular_impulse",
-    "prompt": "A constant net torque of 2 N·m acts for 3 s on a wheel (I = 4 kg·m²) that starts at rest. What is its final angular speed?",
+    "subskill": "angular_momentum",
+    "prompt": "The graph shows the angular momentum of a disk that turns about a fixed axle. During which interval is the magnitude of the net torque on the disk greatest?",
     "choices": [
       {
         "id": "A",
-        "text": "1.5 rad/s",
-        "rationale": "Correct."
+        "text": "From t = 3 s to t = 5 s",
+        "rationale": "There the slope is 3 N·m."
       },
       {
         "id": "B",
-        "text": "0.5 rad/s",
-        "rationale": "That is the angular acceleration; multiply by the time."
+        "text": "From t = 5 s to t = 7 s",
+        "rationale": "There the slope is 2 N·m."
       },
       {
         "id": "C",
-        "text": "6 rad/s",
-        "rationale": "That is the angular momentum; divide by I."
+        "text": "From t = 1 s to t = 3 s",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "24 rad/s",
-        "rationale": "ω = ΔL/I."
+        "text": "From t = 0 s to t = 1 s",
+        "rationale": "There the slope is 2 N·m."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "ΔL = τΔt = 6 kg·m²/s, and ω = L/I = 6/4 = 1.5 rad/s.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Net torque is the slope of the angular momentum-time graph. The steepest part is from t = 1 s to t = 3 s, where the slope is −4 N·m.",
+    "estimated_time_seconds": 90,
     "tags": [
       "rotation",
       "angular_momentum",
-      "family:re_angular_impulse"
+      "torque",
+      "figure",
+      "graph",
+      "fig:pf_angular_momentum_graph",
+      "family:pf_angular_momentum_graph"
     ],
-    "answer_verification": "val=1.5 rad/s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Angular momentum of a disk",
+        "x_label": "Time (s)",
+        "y_label": "Angular momentum (kg·m²/s)",
+        "x_min": 0,
+        "x_max": 7,
+        "y_min": 0,
+        "y_max": 12,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                8
+              ],
+              [
+                1,
+                10
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                8
+              ],
+              [
+                7,
+                12
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 8) through (1, 10), (3, 2), (5, 8) to (7, 12). Horizontal axis: Time (s), 0 to 7. Vertical axis: Angular momentum (kg·m²/s), 0 to 12."
+      }
+    },
+    "answer_verification": "From t = 1 s to t = 3 s"
   },
   {
     "question_id": "apphysics1-phys-angular-momentum-orbits-medium-b0014",
@@ -599,38 +912,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "angular_impulse",
-    "prompt": "A constant net torque of 10 N·m acts for 5 s on a wheel (I = 10 kg·m²) that starts at rest. What is its final angular speed?",
+    "prompt": "A constant net torque of 6 N·m acts for 3 s on a wheel (I = 5 kg·m²) that starts at rest. What is its final angular speed?",
     "choices": [
       {
         "id": "A",
-        "text": "5 rad/s",
-        "rationale": "Correct."
+        "text": "90 rad/s",
+        "rationale": "ω = ΔL/I."
       },
       {
         "id": "B",
-        "text": "1 rad/s",
-        "rationale": "That is the angular acceleration; multiply by the time."
+        "text": "3.6 rad/s",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "50 rad/s",
+        "text": "18 rad/s",
         "rationale": "That is the angular momentum; divide by I."
       },
       {
         "id": "D",
-        "text": "500 rad/s",
-        "rationale": "ω = ΔL/I."
+        "text": "1.2 rad/s",
+        "rationale": "That is the angular acceleration; multiply by the time."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "ΔL = τΔt = 50 kg·m²/s, and ω = L/I = 50/10 = 5 rad/s.",
+    "correct_choice": "B",
+    "explanation": "ΔL = τΔt = 18 kg·m²/s, and ω = L/I = 18/5 = 3.6 rad/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
       "angular_momentum",
       "family:re_angular_impulse"
     ],
-    "answer_verification": "val=5 rad/s"
+    "answer_verification": "val=3.6 rad/s"
   },
   {
     "question_id": "apphysics1-phys-angular-momentum-orbits-medium-b0015",
@@ -643,39 +956,103 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "angular_impulse",
-    "prompt": "A constant net torque of 10 N·m acts for 2 s on a wheel (I = 10 kg·m²) that starts at rest. What is its final angular speed?",
+    "subskill": "angular_momentum",
+    "prompt": "The graph shows the angular momentum of a wheel that turns about a fixed axle. During which interval is the net torque on the wheel zero?",
     "choices": [
       {
         "id": "A",
-        "text": "20 rad/s",
-        "rationale": "That is the angular momentum; divide by I."
-      },
-      {
-        "id": "B",
-        "text": "1 rad/s",
-        "rationale": "That is the angular acceleration; multiply by the time."
-      },
-      {
-        "id": "C",
-        "text": "2 rad/s",
+        "text": "From t = 6 s to t = 8 s",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "From t = 2 s to t = 4 s",
+        "rationale": "There the slope is 1 N·m."
+      },
+      {
+        "id": "C",
+        "text": "From t = 4 s to t = 6 s",
+        "rationale": "There the slope is −4 N·m."
+      },
+      {
         "id": "D",
-        "text": "200 rad/s",
-        "rationale": "ω = ΔL/I."
+        "text": "From t = 0 s to t = 2 s",
+        "rationale": "There the slope is 3 N·m."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "ΔL = τΔt = 20 kg·m²/s, and ω = L/I = 20/10 = 2 rad/s.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Net torque is the slope of the angular momentum-time graph. The line is level from t = 6 s to t = 8 s, so the net torque is zero there.",
+    "estimated_time_seconds": 90,
     "tags": [
       "rotation",
       "angular_momentum",
-      "family:re_angular_impulse"
+      "torque",
+      "figure",
+      "graph",
+      "fig:pf_angular_momentum_graph",
+      "family:pf_angular_momentum_graph"
     ],
-    "answer_verification": "val=2 rad/s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Angular momentum of a wheel",
+        "x_label": "Time (s)",
+        "y_label": "Angular momentum (kg·m²/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": 0,
+        "y_max": 12,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                10
+              ],
+              [
+                4,
+                12
+              ],
+              [
+                6,
+                4
+              ],
+              [
+                8,
+                4
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 4) through (2, 10), (4, 12), (6, 4) to (8, 4). Horizontal axis: Time (s), 0 to 8. Vertical axis: Angular momentum (kg·m²/s), 0 to 12."
+      }
+    },
+    "answer_verification": "From t = 6 s to t = 8 s"
   },
   {
     "question_id": "apphysics1-phys-angular-momentum-orbits-medium-b0016",
@@ -688,38 +1065,100 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "angular_impulse",
-    "prompt": "A constant net torque of 2 N·m acts for 2 s on a wheel (I = 4 kg·m²) that starts at rest. What is its final angular speed?",
+    "subskill": "angular_momentum",
+    "prompt": "The graph shows the angular momentum of a turntable that turns about a fixed axle. During which interval is the net torque on the turntable zero?",
     "choices": [
       {
         "id": "A",
-        "text": "1 rad/s",
+        "text": "From t = 2 s to t = 3 s",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.5 rad/s",
-        "rationale": "That is the angular acceleration; multiply by the time."
+        "text": "From t = 0 s to t = 2 s",
+        "rationale": "There the slope is −2 N·m."
       },
       {
         "id": "C",
-        "text": "16 rad/s",
-        "rationale": "ω = ΔL/I."
+        "text": "From t = 5 s to t = 7 s",
+        "rationale": "There the slope is −1 N·m."
       },
       {
         "id": "D",
-        "text": "4 rad/s",
-        "rationale": "That is the angular momentum; divide by I."
+        "text": "From t = 3 s to t = 5 s",
+        "rationale": "There the slope is 3 N·m."
       }
     ],
     "correct_choice": "A",
-    "explanation": "ΔL = τΔt = 4 kg·m²/s, and ω = L/I = 4/4 = 1 rad/s.",
-    "estimated_time_seconds": 80,
+    "explanation": "Net torque is the slope of the angular momentum-time graph. The line is level from t = 2 s to t = 3 s, so the net torque is zero there.",
+    "estimated_time_seconds": 90,
     "tags": [
       "rotation",
       "angular_momentum",
-      "family:re_angular_impulse"
+      "torque",
+      "figure",
+      "graph",
+      "fig:pf_angular_momentum_graph",
+      "family:pf_angular_momentum_graph"
     ],
-    "answer_verification": "val=1 rad/s"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Angular momentum of a turntable",
+        "x_label": "Time (s)",
+        "y_label": "Angular momentum (kg·m²/s)",
+        "x_min": 0,
+        "x_max": 7,
+        "y_min": 0,
+        "y_max": 10,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                8
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                10
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 8) through (2, 4), (3, 4), (5, 10) to (7, 8). Horizontal axis: Time (s), 0 to 7. Vertical axis: Angular momentum (kg·m²/s), 0 to 10."
+      }
+    },
+    "answer_verification": "From t = 2 s to t = 3 s"
   }
 ]

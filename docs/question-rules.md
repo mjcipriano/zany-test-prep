@@ -76,6 +76,16 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - A family whose numbers can make two answers equal must redraw (`ap_core.retrying`),
   and is tested with hundreds of draws per tier, not a handful. Rare collisions do not
   show up in twenty.
+- `by_rank` fills a short side with the answer doubled, halved, moved a decimal place or
+  one step away. Three things follow. A question that asks "about how many" or "about
+  what percent" must not be left with a filler close enough to be about right (5 beside
+  4 when the exact figure is 4.6): redraw (`stats_figures._apart`). A probability must
+  not be offered above 1, or a count above the number of trials (`_capped`). And where
+  the answer is one of a few small whole numbers, write wrong answers on both sides of
+  it, or it will usually be the smallest choice.
+- When the choices are labelled things in the figure (Point A to Point D), every label
+  must be able to be the answer. Labelling the two ends of a pattern as A and D left the
+  answer always B or C.
 
 ## 4. Easy, medium and hard are different
 
@@ -144,6 +154,12 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   app's font. A new kind of screen is looked at as a rendered screenshot before it is
   called done: the graph labels were black boxes in the first render, and a program
   line cut off at the card's edge looked complete until a scroll bar was added.
+- Before adding a kind of graph or question to a course, read the current course
+  description for it. The Statistics course that starts with the May 2027 exam dropped
+  cumulative frequency graphs, influential points and transformations, so none of the
+  Statistics graphs ask for them.
+- A right answer names only what its passage shows. "Rank, economy, religion" was keyed
+  for an excerpt of *Middlemarch* that stops before the novel turns to religion.
 - A fact stated in a passage written for the app is checked against a source when it
   carries a number or a date. Where historians disagree, the passage says so or takes
   the better-supported figure.

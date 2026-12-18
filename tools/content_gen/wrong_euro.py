@@ -52,7 +52,7 @@ c: The strengthening of the nobility by the invention of gunpowder weapons | The
 e: Power in western Europe passed from kings to independent towns | The nobility regained the private armies it had lost | Feudal lords again became the main source of law and justice
 
 # the posting of the Ninety-five Theses
-d: Martin Luther publicly called for the abolition of the papacy and of all bishops | John Calvin published a systematic account of Protestant belief in Geneva | Erasmus mocked the ignorance of monks and the greed of the clergy in a popular satire
+d: Martin Luther publicly called for the abolition of the papacy and of all bishops | Ulrich Zwingli persuaded the city council of Zurich to abolish the Mass | Martin Luther burned the papal bull that threatened him with excommunication
 c: Anger at the pope's refusal to allow the Bible to be read aloud in Latin during the Mass in German churches | Luther's excommunication by the pope at the Diet of Worms | The emperor's attempt to tax the German clergy
 e: The sale of indulgences was immediately ended throughout Europe | The pope called a council that accepted most of Luther's views | The German princes united behind the emperor against the reformers
 
@@ -152,7 +152,7 @@ c: Galileo's claim that the planets move in ellipses | Galileo's refusal to dedi
 e: Galileo's works were adopted for teaching in Catholic universities, and the church endorsed his method | Scientific inquiry came to an end in Catholic Europe | The pope accepted the Copernican system within Galileo's lifetime
 
 # the publication of Newton's Principia
-d: Newton explained that the planets are carried around the sun by whirlpools of invisible matter | Newton described the circulation of the blood through the heart and vessels | Bacon argued that knowledge must be built up from observation and experiment
+d: Newton explained that the planets are carried around the sun by whirlpools of invisible matter | Newton described the circulation of the blood through the heart and vessels | Descartes argued that certain knowledge must be deduced from clear first principles
 c: The church's request for a new calendar | The work of Aristotle, Ptolemy and Descartes showing that the Earth stands at the center of the universe | The Royal Society's demand that Newton defend Descartes's theory of vortices
 e: Natural philosophers concluded that the universe cannot be understood by reason | The church condemned the theory of gravitation as heresy | Mathematics lost its place in the study of nature
 
@@ -162,7 +162,7 @@ c: The execution of Louis XVI by the French republic | Locke's wish to defend th
 e: Later rulers cited Locke to justify absolute monarchy | Parliament gave up its claim to limit the crown | Later thinkers abandoned the idea of natural rights and returned to the divine right of kings
 
 # the publication of The Spirit of the Laws
-d: Montesquieu argued that liberty is safest when all power rests with a single assembly elected by the people | Montesquieu argued that the best government is the rule of an enlightened king | Voltaire attacked religious intolerance and praised English liberty
+d: Montesquieu argued that liberty is safest when all power rests with a single assembly elected by the people | Montesquieu argued that the best government is the rule of an enlightened king | Beccaria argued that torture and the death penalty should be abolished
 c: Admiration for the absolute monarchy of Louis XIV | The outbreak of revolution in France | The American colonies' adoption of a written constitution that divided power among three branches
 e: Later constitutions concentrated power in a single body | French kings agreed to share power with the courts | Enlightenment writers rejected the idea of limited government
 
@@ -265,7 +265,7 @@ c: Britain's fear that Germany had overtaken it in manufacturing | Parliament's 
 e: Britain's manufacturers lost their markets to foreign rivals | Foreign visitors concluded that British industry was in decline | Parliament imposed new tariffs on imported machinery
 
 # the growth of industrial cities
-d: Towns such as Manchester lost population as factories moved to the countryside in search of water power | Capital cities such as Paris were rebuilt with wide boulevards and parks | Port cities such as Liverpool grew rich on the trade in enslaved people
+d: Towns such as Manchester lost population as factories moved to the countryside in search of water power | Capital cities such as Paris were rebuilt with wide boulevards and parks | Old cathedral towns grew fastest as nobles moved in from their country estates
 c: Laws that required factory owners to build only in existing market towns | A government program to resettle the rural poor in towns | The fall in the birth rate among farm families
 e: Death rates in cities fell below those in the countryside at once | Governments left housing and sanitation entirely to private builders | Workers returned to the villages as city rents rose
 
@@ -280,7 +280,7 @@ c: The invention of the spinning jenny and the water frame | The exhaustion of E
 e: Britain increased its lead over every industrial rival, including Germany | Industry returned to small workshops and hand tools | Russia became the world's leading industrial power
 
 # the revolutions of 1848
-d: Uprisings across France, the German states, Italy and the Austrian Empire demanded the restoration of absolute monarchy | Uprisings in Greece and Serbia won independence from the Ottoman Empire | Uprisings in Russia forced the tsar to grant a parliament
+d: Uprisings across France, the German states, Italy and the Austrian Empire demanded the restoration of absolute monarchy | Uprisings in Greece and Serbia won independence from the Ottoman Empire | Uprisings in Poland against Russian rule were crushed by the tsar's army
 c: The prosperity and good harvests of the preceding years | The demands of conservatives for a return to the old order | The example of the Bolshevik Revolution in Russia
 e: Germany and Italy were united under liberal constitutions | Monarchy was abolished throughout central Europe | Most of the revolts succeeded: the Austrian Empire broke into nation-states, and Germany was united under a liberal constitution
 
@@ -332,7 +332,7 @@ e: Austria and Serbia settled their dispute through the great powers | Russia ab
 # the Battle of the Somme
 d: German forces attacked the French fortress city of Verdun in order to bleed the French army | British and French forces broke through the German lines and ended the war | Russian forces were surrounded and destroyed by a German army in East Prussia
 c: The Allies' wish to capture the German submarine bases on the Belgian coast | The collapse of the German army's morale | The entry of the United States into the war
-e: The German army was forced to retreat from France | The war of movement returned to the Western Front | Generals abandoned large infantry attacks for the rest of the war
+e: The German army was driven out of France and Belgium before the year ended | The war of movement returned to the Western Front | Generals abandoned large infantry attacks for the rest of the war
 
 # the Bolshevik Revolution
 d: The tsar abdicated, and a Provisional Government took power in Russia | Stalin's supporters seized power in Russia after Lenin's death | Workers' councils seized power in Germany at the end of the war
@@ -340,38 +340,38 @@ c: Russia's victories against Germany on the Eastern Front | The tsar's refusal 
 e: Russia stayed in the war until Germany's defeat | A liberal parliamentary government was established in Russia | The tsar was restored to his throne after a civil war
 
 # the Treaty of Versailles
-d: The peace settlement divided Germany into zones occupied by the victors | The peace settlement restored Germany's prewar borders, required no payments and admitted it to the League | The peace settlement dissolved the Austrian and Ottoman empires
+d: The peace settlement dissolved Germany into the separate kingdoms that had existed before 1871 | The peace settlement restored Germany's prewar borders, required no payments and admitted it to the League | The peace settlement let Germany keep its colonies and its fleet in return for reparations
 c: Wilson's insistence that Germany be treated as an equal | Germany's unconditional surrender after an Allied invasion | The German government's offer to pay for the war
 e: Germany was reconciled to its neighbors and joined the Allies | Germany was permanently disarmed and occupied | France felt secure and reduced its army
 
 # the founding of the League of Nations
-d: A military alliance was created to defend western Europe against the Soviet Union | An international body was created with an army of its own to enforce the peace | An international court was created to try those accused of starting the war
+d: A permanent alliance of the victors was created to occupy and police Germany | An international body was created with an army of its own to enforce the peace | An international court was created to try those accused of starting the war
 c: The Soviet Union's call for a world revolution | Germany's request for protection from France | The United States Senate's demand for a world government
 e: The United States became the League's leading member | The League's army halted the invasions of the following decade | Germany and the Soviet Union were barred from ever joining
 
 # the March on Rome
 d: Mussolini's Fascists won a majority in a free election, and the king then abdicated in his favor | Italian communists seized the factories of the northern cities | Hitler's followers tried and failed to seize power in Munich
-c: Italy's satisfaction with its gains at the peace conference and the strength of its parliamentary parties | The strength of the Italian parliament and its parties | The king's request that the socialists form a government
+c: Italy's satisfaction with its gains at the peace conference and the strength of its parliamentary parties | A landslide victory for the Fascists in the parliamentary elections of 1921 | The king's request that the socialists form a government
 e: Italy became a socialist republic | The Italian king was deposed and exiled | Parliamentary democracy in Italy was strengthened
 
 # the German hyperinflation
-d: German prices and wages fell sharply, and millions lost their jobs | The German government refused to print money and cut its spending | The German currency was replaced by the French franc in the Rhineland
+d: The German currency rose so fast in value that exports collapsed and factories closed | The German government refused to print money and cut its spending | The German currency was replaced by the French franc in the Rhineland
 c: The collapse of the New York stock market | Germany's decision to pay reparations in full and on time by raising taxes sharply | A general strike called by the Nazi Party
 e: The middle class grew richer as the value of its savings rose, and support for the Republic grew | Germany stopped paying reparations for good | The Nazi Party took power within the year
 
 # the Great Depression
-d: Prices rose so fast that money became almost worthless | A worldwide economic boom brought full employment | Governments across Europe nationalized their banks and industries
-c: The reparations imposed on France after the war and the collapse of the British pound | A sudden rise in world trade and farm prices | Governments' heavy spending on public works
+d: A banking collapse confined to the United States left the economies of Europe untouched | A worldwide economic boom brought full employment | Governments across Europe nationalized their banks and industries
+c: The reparations imposed on France after the war and a sharp cut in American tariffs | A sudden rise in world trade and farm prices | Governments' heavy spending on public works
 e: Support for parliamentary parties of the center grew | International trade expanded as tariffs fell | Germany's government cut unemployment by lowering taxes
 
 # the collectivization of Soviet agriculture
-d: Lenin allowed peasants to sell their surplus grain on the open market | Stalin divided the great estates among the peasants as private property | Khrushchev opened new farmland in Central Asia to grow grain
+d: Stalin let peasants leave the collective farms and sell their grain abroad | Stalin divided the great estates among the peasants as private property | Khrushchev opened new farmland in Central Asia to grow grain
 c: The peasants' own demand for an end to private farming after years of poor harvests | Lenin's New Economic Policy, which required it | A string of record harvests that made reform safe
 e: Peasants prospered, and farm output rose sharply | The Soviet Union began to import most of its industrial goods | Private farming became the basis of the Soviet economy
 
 # the appointment of Hitler as chancellor
-d: The leader of the Nazi Party seized power in a failed uprising in Munich | The leader of the Nazi Party won an absolute majority in a free election | The German president dissolved the Nazi Party and arrested its leaders
-c: The prosperity of the late 1920s in Germany | The communists' support for a Nazi government | The Allied powers' insistence on a strong German leader, the prosperity of the 1920s, and the army's seizure of Berlin
+d: The leader of the Nazi Party tried to seize power by an armed rising in Munich | The leader of the Nazi Party won an absolute majority in a free election | The German president dissolved the Nazi Party and arrested its leaders
+c: The prosperity of the late 1920s in Germany | The communists' support for a Nazi government | The Allied powers' insistence on a strong German leader and the army's seizure of Berlin
 e: Germany returned to stable parliamentary government | The Nazi Party lost support and split into factions | The army removed Hitler from office within a year
 
 # the Nuremberg Laws
@@ -381,11 +381,11 @@ e: Most German Jews were protected by their status as citizens | Persecution of 
 
 # the Spanish Civil War
 d: Republican forces defeated a military revolt and preserved Spain's elected government | Nationalist forces under Franco fought and defeated an invasion by France | Communist forces seized power in Spain with Soviet help
-c: The Spanish king's attempt to abolish the constitution with the backing of Britain and France | An invasion of Spain by Italian and German armies | Britain and France's military support for the Republic
+c: The Spanish king's attempt to abolish the constitution with the backing of Britain and France | An invasion of Spain by French troops sent to defend the Republic | Britain and France's military support for the Republic
 e: Spain joined Germany and Italy in the Second World War | Spain became a parliamentary democracy | Spain became a Soviet satellite state
 
 # the Munich Agreement
-d: Britain and France guaranteed the borders of Czechoslovakia against Germany | Britain and France allowed Germany to annex Austria | Germany and the Soviet Union agreed to divide Poland between them
+d: Britain and France guaranteed the borders of Czechoslovakia against Germany | Britain and France allowed Germany to annex Austria | Britain and France agreed to give Germany back the colonies it had lost in 1919
 c: Britain and France's confidence in their military strength | The Soviet Union's refusal to oppose Germany | Czechoslovakia's request to join Germany
 e: Hitler abandoned his demands for more territory | Britain and France declared war on Germany at once | Czechoslovakia's independence was secured for a decade, and Hitler made no further demands
 
@@ -396,7 +396,7 @@ e: Germany attacked the Soviet Union at once | Britain and France abandoned thei
 
 # the Wannsee Conference
 d: Allied leaders agreed to try Nazi leaders for crimes against humanity | Nazi officials planned the forced emigration of Jews to Palestine | Nazi officials agreed to close the concentration camps for the duration of the war
-c: The Allies' discovery of the camps in Poland | Germany's need for Jewish labor in its war industries after the losses of the first winter in Russia | The surrender of the German army at Stalingrad
+c: The Allies' discovery of the camps in Poland | Pressure from Germany's allies Italy and Hungary to hand over their Jews at once | The surrender of the German army at Stalingrad
 e: The killing of Jews was halted until the end of the war | Jews in occupied Europe were allowed to emigrate | The camps were handed over to the Red Cross
 
 # the Battle of Stalingrad
@@ -416,7 +416,7 @@ e: Free elections were held throughout eastern Europe | Germany was left united 
 
 # the Marshall Plan
 d: The United States stationed troops permanently in western Europe | The United States lent money to Germany so that it could pay reparations to Britain and France | The Soviet Union gave aid to rebuild the economies of eastern Europe
-c: Western Europe's rapid recovery in the first two years of peace | The Soviet Union's request for American aid | The need to rearm West Germany
+c: Western Europe's request to join the Soviet trading bloc | The Soviet Union's request for American aid | The need to rearm West Germany
 e: Western Europe turned toward the Soviet Union for trade | Communist parties won power in France and Italy | Eastern European states accepted the aid, left the Soviet bloc, and joined the Western alliance
 
 # the founding of NATO
@@ -425,22 +425,22 @@ c: The Soviet Union's test of its first hydrogen bomb | The outbreak of war in K
 e: American forces withdrew from Europe | The Soviet Union withdrew from eastern Germany | Western European states gave up their own armies
 
 # the Hungarian uprising
-d: Czechoslovaks tried to reform communism, and Soviet tanks ended the attempt | Hungarians voted out their communist government in a free election | East German workers rose against higher work quotas, and Soviet tanks crushed the revolt
+d: Hungarians demanded reform, and Soviet leaders let the country leave the Warsaw Pact | Hungarians voted out their communist government in a free election | East German workers rose against higher work quotas, and Soviet tanks crushed the revolt
 c: Stalin's promise of free elections in eastern Europe | NATO's promise to send troops to Hungary | The opening of Hungary's border with Austria
 e: Hungary left the Soviet bloc and joined NATO | The Soviet Union allowed free elections across eastern Europe | Western powers sent troops to defend the Hungarian government
 
 # the Treaty of Rome
-d: Six western European states created a common army under a single command | Twelve western European states adopted a single currency | Western European states and the United States formed a military alliance
+d: Six western European states created a common army under a single command | Six western European states agreed to merge their parliaments into a single federal government | Six western European states pooled their coal and steel under a common authority
 c: The Soviet Union's offer to join a European market | Britain's leadership of the movement for European unity and its wish to share its empire's markets | The wish to keep West Germany out of European affairs
 e: Tariffs among the member states rose | West Germany was barred from European trade until it agreed to remain disarmed | Britain became the leading member at once
 
 # the building of the Berlin Wall
-d: The Soviet Union cut off all land routes into West Berlin | West Germany sealed its border to keep out refugees from the East | East Germany opened its border with West Berlin
+d: The Soviet Union cut off all land routes into West Berlin | West Germany sealed its border to keep out refugees from the East | East Germany expelled the troops of the western Allies from West Berlin
 c: The West's plan to invade East Germany | A wave of West Germans moving to the East | The Soviet Union's withdrawal from East Germany
 e: East Germans gained the right to travel to the West | West Berlin was absorbed into East Germany | The division of Germany was ended
 
 # the Prague Spring
-d: Czechoslovak leaders tried to leave the Warsaw Pact and join NATO before a Soviet-led invasion removed them | Czechoslovak crowds brought down communist rule without violence | Polish workers formed an independent trade union
+d: Czechoslovak leaders tried to leave the Warsaw Pact and join NATO before a Soviet-led invasion removed them | Czechoslovak crowds brought down communist rule without violence | Czechoslovak workers called a general strike that forced Soviet troops to withdraw
 c: The Soviet Union's decision to withdraw its troops | Economic prosperity under hard-line communist leaders, which made reform seem safe to Moscow | An invitation from NATO to join the Western alliance
 e: Czechoslovakia became a multiparty democracy | The Soviet Union accepted reform throughout eastern Europe and withdrew its troops | The Warsaw Pact was dissolved
 
@@ -458,5 +458,108 @@ e: The Soviet Union sent troops to restore communist rule, and Germany remained 
 d: Six western European states created a common market for coal and steel | Members of the European Community agreed to admit the states of eastern Europe at once | Members of the European Community created a single European army
 c: The outbreak of the Cold War | The outbreak of war in Yugoslavia and the wish to exclude a reunified Germany from Europe | Britain's demand for a single currency
 e: The member states restored controls at their shared borders | The Union was limited to its twelve existing members | National currencies were retained by every member
+
+"""))
+
+WRONG.update(history("""
+# the Northern Renaissance
+d: Humanist learning spread north of the Alps, where scholars such as Erasmus used it to defend the scholastic theologians against reform | Scholars north of the Alps rejected the study of Greek and Latin authors as a danger to Christian faith | Painters in the Low Countries gave up religious subjects and painted only scenes from Greek and Roman myth
+c: The flight of Italian humanists from the Inquisition to the Protestant cities of Germany and Switzerland | An order of the Holy Roman Emperor that every university teach in Greek | The closing of the Italian universities to students from north of the Alps
+e: The northern universities gave up the study of the Bible for the study of Roman law | Interest in the reform of the church faded among educated people in northern Europe | Italian scholars adopted the Gothic style and abandoned the classics
+
+# the Atlantic slave trade
+d: European ships carried some twelve million enslaved Africans to work on estates in Spain, Portugal and Italy | African kingdoms sent their own fleets across the Atlantic to sell captives in the ports of the Americas | European servants bound by contract for a term of years supplied most of the labor on American sugar plantations
+c: A surplus of European laborers who refused to work alongside Indigenous peoples | The pope's ban on the employment of Europeans in the colonies | The collapse of the sugar market, which forced planters to look for cheaper workers than the Europeans they had hired
+e: Plantation owners in the Americas turned from sugar to crops that needed little labor | The population of West Africa grew rapidly as the trade brought wealth to every region | European merchants gave up the Atlantic trade as unprofitable within a few decades
+
+# Calvin's reform of Geneva
+d: John Calvin returned to Geneva and placed its church under the authority of the bishop and the duke of Savoy | John Calvin persuaded Geneva to tolerate every Christian creed, including those that denied the Trinity | Anabaptists seized the city of Münster and held all goods in common
+c: The emperor's order that every imperial city adopt a single Protestant creed | Luther's request that Calvin take charge of the churches of Switzerland and southern Germany | A vote of Geneva's citizens to return to the Catholic Church
+e: Geneva returned to the Catholic Church soon after Calvin's death | Calvin's teaching stayed within the walls of Geneva and won few followers in the rest of Europe | The Lutheran and Calvinist churches merged under a single confession
+
+# the Thirty Years' War
+d: A Bohemian revolt against the Habsburg emperor was crushed within a year and never spread beyond Prague | A Dutch revolt against the king of Spain grew into a European war fought largely on English soil | A French civil war between Catholic and Huguenot nobles drew in the armies of Spain
+c: The emperor's conversion to Calvinism and his attempt to impose that faith on the Catholic princes of the empire | An Ottoman invasion that divided the German princes over how to respond | The pope's decision to recognize Lutheranism, which angered the Catholic League
+e: The emperor imposed Catholic worship on every German state | France and the Habsburgs fought as allies against the Protestant powers until the peace | The German lands gained in population and trade as the armies spent their pay there
+
+# the European witch hunts
+d: Courts across Europe tried about 100,000 people for witchcraft, nearly all of them in Spain and Portugal | Courts across Europe tried about 100,000 people for witchcraft, most of them wealthy men accused by their heirs | Mobs across Europe killed thousands of accused witches because the courts refused to hear such cases
+c: The teaching of the new science that a witch could be detected by weighing, measuring and repeated experiment | A papal ruling that only Protestants could be guilty of witchcraft | Laws that barred courts from using torture or hearsay in capital cases
+e: Trials multiplied through the eighteenth century as Enlightenment writers called for sterner laws against witches | Witchcraft trials ended at once when the Peace of Augsburg was signed | Catholic lands went on holding trials, and Protestant lands never held any
+
+# the Agricultural Revolution
+d: Farmers in Britain and the Low Countries raised output by leaving a third of their land fallow each year | Landlords in eastern Europe freed their serfs and divided the great estates into small family farms that grew food for the market | Farmers in Britain gave up livestock and grew only wheat on open, unfenced fields
+c: A fall in the demand for food as the population of the towns declined | Laws that forbade landowners to enclose, drain or otherwise improve the common fields of their villages | The invention of chemical fertilizers and the steam tractor
+e: Food grew scarcer, and the population of Britain fell | Villagers gained new common rights over field and forest, and migration to the towns came to a stop | The number of farm laborers needed to feed the country rose sharply
+
+# the partitions of Poland
+d: Russia, Prussia and Austria placed a Habsburg prince on the Polish throne and guaranteed the kingdom's borders | Sweden and the Ottoman Empire divided the Polish-Lithuanian Commonwealth between them after a long war | Polish nobles voted to unite their kingdom with Russia under a shared parliament
+c: A powerful Polish monarchy that threatened to conquer Prussia and Austria | A peasant revolution that overthrew the Polish nobility and alarmed the kings of the neighboring states | The Polish king's conversion to the Orthodox faith
+e: Poland became a strong centralized monarchy under a Prussian king | Poland regained all its lost lands within a decade with the help of revolutionary France | Russia withdrew from European affairs for a generation
+
+# the publication of Bacon's Novum Organum
+d: Francis Bacon argued that certain knowledge must be deduced by reason alone from self-evident first principles | Francis Bacon argued that the ancient authorities had already discovered all that can be known of nature | Francis Bacon reported his discovery of the laws that govern falling bodies
+c: The Royal Society's request for a statement of its methods | Newton's proof that mathematics alone can explain the motion of the heavens | The church's demand that natural philosophers return to the study of Aristotle and Ptolemy
+e: Natural philosophers gave up experiment and returned to the study of ancient texts | The universities banned the teaching of Aristotle at once | Bacon's own experiments overturned the astronomy of Copernicus
+
+# Voltaire's campaign for toleration
+d: Voltaire defended the right of the Catholic Church to punish heresy and urged the kings of Europe to enforce its rulings with the sword | Voltaire argued that belief in God is a superstition and called for every church to be closed | Voltaire called for an elected republic in France and the vote for every man
+c: The French crown's grant of full civil rights to Protestants | Voltaire's conversion to Calvinism during his years near Geneva | A papal decree ordering Catholic rulers to tolerate every faith
+e: The French courts made heresy a capital crime once again | Voltaire was tried for atheism and executed in Paris | The philosophes gave up criticism of the church as too dangerous and turned to natural science alone
+
+# the rise of Romanticism
+d: Writers and artists turned from emotion and imagination to the strict imitation of Greek and Roman models | Writers and artists set out to record the lives of workers and peasants exactly as they were, without sentiment | Painters broke objects into geometric planes and gave up any likeness to nature
+c: The triumph of Enlightenment rationalism, which artists set out to celebrate | Governments' orders that art should serve the needs of industry | The invention of photography, which freed painters from the need to copy the visible world exactly
+e: Artists lost interest in the national past and wrote only in Latin | Writers agreed that reason alone should guide art and politics | Folk songs and tales were dismissed as unworthy of a serious writer's attention
+
+# the Continental System
+d: Napoleon forbade the lands under French control to trade with one another and taxed goods at every border | Britain forbade its merchants to trade with any port in the Americas | Napoleon opened the ports of Europe to British goods in return for peace
+c: Britain's surrender of most of its navy to France under the terms of the Peace of Amiens | Napoleon's wish to protect British manufacturers from French competition | Russia's demand that France close its ports to the United States
+e: Britain's trade collapsed, and its government sued for peace within a year | Smuggling ceased, and the ports of France grew rich on the ban | Spain and Russia enforced the ban so strictly that Napoleon could reduce the size of his army
+
+# the Concert of Europe
+d: The great powers met in congresses and agreed to support liberal constitutions and national independence across Europe | The great powers formed a customs union that abolished tariffs among their states | The great powers created a standing international army under British command
+c: Demands from liberals and nationalists for a league of free peoples | Britain's wish to restore Napoleon's family to the French throne | The spread of industry, which required a single European market and a common currency
+e: The powers recognized every revolutionary government that took power in Italy, Spain and Germany in the 1820s | Britain led the powers in sending armies against the liberals of Spain and Naples | Europe's borders were redrawn along national lines by 1830
+
+# the Chartist movement
+d: British workers petitioned Parliament for the vote for all men and women and the abolition of the House of Lords | British workers smashed the machines that threatened their trades | British workers founded cooperative shops and gave up all demands on Parliament
+c: Gratitude for the Reform Act of 1832, which had given every working man the vote | A long boom in wages and employment in the industrial towns | The government's offer to pay members of Parliament
+e: Parliament accepted the Charter in full in 1848 | Parliament rejected the petitions, and not one of the Charter's six demands was ever adopted in Britain | The Chartists seized London and held it for a month
+
+# the Russian Revolution of 1905
+d: Strikes, mutinies and peasant risings overthrew Tsar Nicholas II and brought a provisional government to power | Army officers demanded a constitution on the death of Alexander I and were crushed in a day | Strikes, mutinies and peasant risings forced the tsar to free the serfs and give them the land
+c: Russia's victory over Japan, which emboldened the army's officers to demand political reform | The tsar's decision to abolish the Duma | Lenin's seizure of power in Petrograd
+e: The tsar abdicated, and Russia became a republic | The Duma took control of the army, the ministers and the appointment of provincial governors | Russia withdrew from its European alliances until 1917
+
+# the campaign for women's suffrage
+d: Women organized to oppose the vote for working men, fearing it would end their influence | Women won the vote in every European state at the same moment through a single international treaty signed before 1900 | Women organized to demand the vote but refused to hold meetings, march or petition
+c: A law of 1832 that had given the vote to women who owned property | The decision of every major party in Europe to back votes for women from the 1860s onward | The Catholic Church's campaign for women's political rights
+e: Britain gave the vote to all women in 1903, before any man without property had it | Parliament barred women from voting in local as well as national elections until after the Second World War | Britain gave the vote to women in 1918 on exactly the same terms as men
+
+# the New Economic Policy
+d: Lenin abolished money and private trade and sent armed squads to seize the peasants' grain | Lenin returned the factories, banks and railways to their former owners | Stalin set production targets for every branch of industry in a series of plans that each lasted five years
+c: The success of War Communism in feeding the cities | Pressure from foreign investors who had bought Russian factories and wanted to export their profits | Stalin's demand for faster industrial growth
+e: Output fell further, and famine spread until 1928 | Private trade was abolished for good in 1921 | The Communist Party gave up its monopoly of political power and allowed rival parties
+
+# the Great Purge
+d: Stalin's secret police arrested thousands of foreign spies and expelled them without trial | Bolshevik guards shot the former tsar and his family during the civil war | Stalin retired the Old Bolsheviks on generous pensions and promoted the senior commanders of the army to the party's highest offices
+c: A military coup that briefly removed Stalin from power | Trotsky's return to Moscow at the head of an opposition party | Demands from Britain and France that Stalin remove communists from the army before they would sign an alliance
+e: The Red Army entered the war in 1941 with all its experienced commanders still in place | Stalin shared power with a committee of surviving Old Bolsheviks | The secret police was abolished and its prisoners freed in 1938
+
+# the fall of France
+d: German armored forces were halted at the Maginot Line and settled into four years of trench warfare | German airmen bombed British cities for months but failed to win control of the air | Italian armies broke through the Alps and captured Paris
+c: France's decision to attack Germany through the Ardennes | The refusal of Britain to send any troops or aircraft to the Continent before the attack | A shortage of French tanks and guns, of which Germany had far more
+e: The French government moved to Algiers and kept its whole army and fleet in the war beside Britain | Germany annexed all of France and abolished the French state | Britain made peace with Germany before the year ended
+
+# the independence of Algeria
+d: France gave up Algeria peacefully in 1945 as a reward for the service of its soldiers in the Second World War | Britain gave up India, which was divided into two states at independence | France defeated the Algerian nationalists and kept Algeria as an overseas department
+c: A vote of the French settlers in Algeria to leave France | An American ultimatum that threatened France with expulsion from NATO unless it left North Africa | The landing of a Soviet army in North Africa
+e: Most European settlers stayed and took Algerian citizenship | The Fourth Republic was strengthened and lasted another thirty years | Algeria rejoined France after a referendum in 1970
+
+# the dissolution of the Soviet Union
+d: The Soviet Union was conquered and divided into zones of occupation by NATO | The Soviet Union expelled the Baltic republics and tightened its control over the rest | The Warsaw Pact states merged with the Soviet Union into a single federation
+c: A NATO invasion that reached Moscow | Rapid economic growth that made the republics want to go their own way | Gorbachev's decision to end his reforms, restore Stalin's methods and close the borders of the republics
+e: The Cold War intensified as Russia rearmed | The Communist Party kept power in all fifteen new states | The republics reunited under a new federal constitution within a year of the breakup
 
 """))

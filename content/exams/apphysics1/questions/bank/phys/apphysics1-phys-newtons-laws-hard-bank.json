@@ -10,39 +10,102 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "systems",
-    "prompt": "Masses of 9 kg and 1 kg hang from the ends of a light string that passes over a frictionless, massless pulley. What is the magnitude of their acceleration? Use g = 10 m/s².",
+    "subskill": "newtons_second_law",
+    "prompt": "A puck slides on a level sheet of ice with negligible friction. The diagram shows the puck from above, with every horizontal force on it; each arrow is labelled with the size of its force. Is the puck in equilibrium?",
     "choices": [
       {
         "id": "A",
-        "text": "10 m/s²",
-        "rationale": "The lighter mass holds the heavier one back."
+        "text": "No: the net force on it is 45 N",
+        "rationale": "Compare each force with the one opposite to it, not with the one beside it."
       },
       {
         "id": "B",
-        "text": "8 m/s²",
-        "rationale": "Correct."
+        "text": "No: the net force on it is 180 N",
+        "rationale": "Forces in opposite directions cancel; they are not all added together."
       },
       {
         "id": "C",
-        "text": "1.11 m/s²",
-        "rationale": "Net force is (m₁ − m₂)g."
+        "text": "Yes: the net force on it is zero",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4 m/s²",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "No: the net force on it is 90 N",
+        "rationale": "The two forces along that line point in opposite directions, so they cancel."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "a = (m₁ − m₂)g/(m₁ + m₂) = (8)(10)/10 = 8 m/s².",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Each force is cancelled by an equal force in the opposite direction (45 N with 45 N, and 45 N with 45 N), so the net force is zero and the puck is in equilibrium.",
+    "estimated_time_seconds": 90,
     "tags": [
       "forces",
-      "pulley",
-      "family:fd_systems"
+      "net_force",
+      "equilibrium",
+      "figure",
+      "diagram",
+      "fig:pf_fbd_net",
+      "family:pf_force_diagrams"
     ],
-    "answer_verification": "val=8 m/s²"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "width": 300,
+        "height": 224,
+        "elements": [
+          {
+            "type": "circle",
+            "cx": 150.0,
+            "cy": 112.0,
+            "r": 5,
+            "fill": "ink",
+            "solid": true
+          },
+          {
+            "type": "force",
+            "from": [
+              150,
+              107
+            ],
+            "angle": 90,
+            "length": 70,
+            "label": "45 N"
+          },
+          {
+            "type": "force",
+            "from": [
+              150,
+              117
+            ],
+            "angle": 270,
+            "length": 70,
+            "label": "45 N"
+          },
+          {
+            "type": "force",
+            "from": [
+              155,
+              112
+            ],
+            "angle": 0,
+            "length": 70,
+            "label": "45 N"
+          },
+          {
+            "type": "force",
+            "from": [
+              145,
+              112
+            ],
+            "angle": 180,
+            "length": 70,
+            "label": "45 N"
+          }
+        ],
+        "alt": "45 N points straight up; 45 N points straight down; 45 N points to the right; 45 N points to the left. These are the forces on an object, drawn as arrows from it. All the arrows are the same length."
+      }
+    },
+    "answer_verification": "Yes: the net force on it is zero"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-hard-b0002",
@@ -55,39 +118,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "newtons_second_law",
-    "prompt": "A 4 kg box on a frictionless floor is pulled by a rope with a force of 40 N directed 37° above the horizontal. What is its acceleration? (sin 37° = 0.6, cos 37° = 0.8)",
+    "subskill": "force_concepts",
+    "prompt": "A satellite orbits a planet in a circle. If the satellite's mass were doubled while its orbital radius stayed the same, what would happen to its orbital speed?",
     "choices": [
       {
         "id": "A",
-        "text": "8 m/s²",
-        "rationale": "Correct."
+        "text": "It would increase by a factor of √2",
+        "rationale": "Only the planet's mass and the radius set the speed."
       },
       {
         "id": "B",
-        "text": "6 m/s²",
-        "rationale": "The horizontal component uses cos 37°."
+        "text": "It would halve",
+        "rationale": "Orbital speed does not depend on the satellite's mass."
       },
       {
         "id": "C",
-        "text": "32 m/s²",
-        "rationale": "That is the horizontal force; divide by the mass."
+        "text": "It would stay the same",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "10 m/s²",
-        "rationale": "Only the horizontal component of the pull accelerates it."
+        "text": "It would double",
+        "rationale": "The satellite's mass cancels in GMm/r² = mv²/r."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Horizontal force = 40 cos 37° = 32 N, so a = 32/4 = 8 m/s².",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Setting gravity equal to the centripetal force gives v = √(GM/r), independent of the satellite's mass.",
+    "estimated_time_seconds": 60,
     "tags": [
       "forces",
-      "components",
-      "family:fd_newton2"
+      "concept",
+      "family:fd_concepts"
     ],
-    "answer_verification": "val=8 m/s²"
+    "answer_verification": "It would stay the same"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-hard-b0003",
@@ -101,17 +164,17 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "newtons_second_law",
-    "prompt": "A 4 kg block on a frictionless floor is pulled by a rope with a force of 40 N directed 37° above the horizontal. What is its acceleration? (sin 37° = 0.6, cos 37° = 0.8)",
+    "prompt": "A 10 kg cart on a frictionless floor is pulled by a rope with a force of 100 N directed 37° above the horizontal. What is its acceleration? (sin 37° = 0.6, cos 37° = 0.8)",
     "choices": [
       {
         "id": "A",
-        "text": "32 m/s²",
-        "rationale": "That is the horizontal force; divide by the mass."
+        "text": "8 m/s²",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "10 m/s²",
-        "rationale": "Only the horizontal component of the pull accelerates it."
+        "text": "80 m/s²",
+        "rationale": "That is the horizontal force; divide by the mass."
       },
       {
         "id": "C",
@@ -120,12 +183,12 @@
       },
       {
         "id": "D",
-        "text": "8 m/s²",
-        "rationale": "Correct."
+        "text": "10 m/s²",
+        "rationale": "Only the horizontal component of the pull accelerates it."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Horizontal force = 40 cos 37° = 32 N, so a = 32/4 = 8 m/s².",
+    "correct_choice": "A",
+    "explanation": "Horizontal force = 100 cos 37° = 80 N, so a = 80/10 = 8 m/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
@@ -146,38 +209,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "systems",
-    "prompt": "Masses of 4 kg and 1 kg hang from the ends of a light string that passes over a frictionless, massless pulley. What is the tension in the string while they move? Use g = 10 m/s².",
+    "prompt": "Masses of 3 kg and 2 kg hang from the ends of a light string that passes over a frictionless, massless pulley. What is the tension in the string while they move? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "40 N",
-        "rationale": "The heavier mass accelerates downward, so the tension is less than its weight."
+        "text": "10 N",
+        "rationale": "That is the net force on the system."
       },
       {
         "id": "B",
-        "text": "16 N",
-        "rationale": "Correct."
+        "text": "30 N",
+        "rationale": "The heavier mass accelerates downward, so the tension is less than its weight."
       },
       {
         "id": "C",
-        "text": "10 N",
+        "text": "20 N",
         "rationale": "The lighter mass accelerates upward, so the tension exceeds its weight."
       },
       {
         "id": "D",
-        "text": "30 N",
-        "rationale": "That is the net force on the system."
+        "text": "24 N",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "a = 6 m/s². For the 1 kg mass, T − m₂g = m₂a, so T = 1(10 + 6) = 16 N.",
+    "correct_choice": "D",
+    "explanation": "a = 2 m/s². For the 2 kg mass, T − m₂g = m₂a, so T = 2(10 + 2) = 24 N.",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
       "pulley",
       "family:fd_systems"
     ],
-    "answer_verification": "val=16 N"
+    "answer_verification": "val=24 N"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-hard-b0005",
@@ -190,39 +253,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "systems",
-    "prompt": "Masses of 7 kg and 3 kg hang from the ends of a light string that passes over a frictionless, massless pulley. What is the magnitude of their acceleration? Use g = 10 m/s².",
+    "subskill": "newtons_second_law",
+    "prompt": "A 5 kg sled on a frictionless floor is pulled by a rope with a force of 50 N directed 37° above the horizontal. What is its acceleration? (sin 37° = 0.6, cos 37° = 0.8)",
     "choices": [
       {
         "id": "A",
-        "text": "4.29 m/s²",
-        "rationale": "Net force is (m₁ − m₂)g."
+        "text": "10 m/s²",
+        "rationale": "Only the horizontal component of the pull accelerates it."
       },
       {
         "id": "B",
-        "text": "10 m/s²",
-        "rationale": "The lighter mass holds the heavier one back."
+        "text": "8 m/s²",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "5.71 m/s²",
-        "rationale": "The net force accelerates both masses."
+        "text": "40 m/s²",
+        "rationale": "That is the horizontal force; divide by the mass."
       },
       {
         "id": "D",
-        "text": "4 m/s²",
-        "rationale": "Correct."
+        "text": "6 m/s²",
+        "rationale": "The horizontal component uses cos 37°."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "a = (m₁ − m₂)g/(m₁ + m₂) = (4)(10)/10 = 4 m/s².",
+    "correct_choice": "B",
+    "explanation": "Horizontal force = 50 cos 37° = 40 N, so a = 40/5 = 8 m/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
-      "pulley",
-      "family:fd_systems"
+      "components",
+      "family:fd_newton2"
     ],
-    "answer_verification": "val=4 m/s²"
+    "answer_verification": "val=8 m/s²"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-hard-b0006",
@@ -236,11 +299,11 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "newtons_second_law",
-    "prompt": "A 10 kg cart on a frictionless floor is pulled by a rope with a force of 100 N directed 37° above the horizontal. What is its acceleration? (sin 37° = 0.6, cos 37° = 0.8)",
+    "prompt": "A 4 kg cart on a frictionless floor is pulled by a rope with a force of 40 N directed 37° above the horizontal. What is its acceleration? (sin 37° = 0.6, cos 37° = 0.8)",
     "choices": [
       {
         "id": "A",
-        "text": "80 m/s²",
+        "text": "32 m/s²",
         "rationale": "That is the horizontal force; divide by the mass."
       },
       {
@@ -250,17 +313,17 @@
       },
       {
         "id": "C",
-        "text": "6 m/s²",
-        "rationale": "The horizontal component uses cos 37°."
+        "text": "8 m/s²",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "8 m/s²",
-        "rationale": "Correct."
+        "text": "6 m/s²",
+        "rationale": "The horizontal component uses cos 37°."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Horizontal force = 100 cos 37° = 80 N, so a = 80/10 = 8 m/s².",
+    "correct_choice": "C",
+    "explanation": "Horizontal force = 40 cos 37° = 32 N, so a = 32/4 = 8 m/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
@@ -280,39 +343,154 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "newtons_second_law",
-    "prompt": "A 4 kg box on a frictionless floor is pulled by a rope with a force of 20 N directed 37° above the horizontal. What is its acceleration? (sin 37° = 0.6, cos 37° = 0.8)",
+    "subskill": "systems",
+    "prompt": "A block on a level table is joined by a light string over a light pulley that turns freely to a hanging block, as the diagram shows. The arrow shows the friction force on the block on the table. What is the magnitude of the acceleration of the blocks? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "4 m/s²",
-        "rationale": "Correct."
+        "text": "1 m/s²",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "B",
         "text": "3 m/s²",
-        "rationale": "The horizontal component uses cos 37°."
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "16 m/s²",
-        "rationale": "That is the horizontal force; divide by the mass."
+        "text": "10 m/s²",
+        "rationale": "The hanging block is not in free fall: the string holds it back."
       },
       {
         "id": "D",
-        "text": "5 m/s²",
-        "rationale": "Only the horizontal component of the pull accelerates it."
+        "text": "12 m/s²",
+        "rationale": "The net force accelerates both blocks; divide by the total mass."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Horizontal force = 20 cos 37° = 16 N, so a = 16/4 = 4 m/s².",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Treat the two blocks as one system. The net force along the string is (6)(10) − 36 = 24 N, and it accelerates 2 + 6 = 8 kg: a = 3 m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "forces",
-      "components",
-      "family:fd_newton2"
+      "systems",
+      "figure",
+      "diagram",
+      "fig:pf_fbd_two_block",
+      "family:pf_force_diagrams"
     ],
-    "answer_verification": "val=4 m/s²"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "width": 300,
+        "height": 156,
+        "elements": [
+          {
+            "type": "line",
+            "from": [
+              20,
+              80
+            ],
+            "to": [
+              196,
+              80
+            ],
+            "line_width": 2.2
+          },
+          {
+            "type": "line",
+            "from": [
+              36,
+              80
+            ],
+            "to": [
+              36,
+              150
+            ]
+          },
+          {
+            "type": "line",
+            "from": [
+              196,
+              80
+            ],
+            "to": [
+              196,
+              150
+            ]
+          },
+          {
+            "type": "rect",
+            "x": 64,
+            "y": 50,
+            "w": 56,
+            "h": 30,
+            "label": "2 kg",
+            "fill": "muted"
+          },
+          {
+            "type": "line",
+            "from": [
+              120,
+              65
+            ],
+            "to": [
+              204,
+              65
+            ]
+          },
+          {
+            "type": "circle",
+            "cx": 204,
+            "cy": 73,
+            "r": 8
+          },
+          {
+            "type": "line",
+            "from": [
+              196,
+              80
+            ],
+            "to": [
+              204,
+              73
+            ]
+          },
+          {
+            "type": "line",
+            "from": [
+              212,
+              73
+            ],
+            "to": [
+              212,
+              108
+            ]
+          },
+          {
+            "type": "rect",
+            "x": 190,
+            "y": 108,
+            "w": 44,
+            "h": 30,
+            "label": "6 kg",
+            "fill": "muted"
+          },
+          {
+            "type": "force",
+            "from": [
+              64,
+              65
+            ],
+            "angle": 180,
+            "length": 30,
+            "label": "36 N"
+          }
+        ],
+        "alt": "2 kg block on a level table, with an arrow labelled 36 N pointing left on it, 6 kg block hanging: a string runs level from the block on the table to a pulley at the table's edge and then straight down to the hanging block."
+      }
+    },
+    "answer_verification": "3 m/s²"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-hard-b0008",
@@ -326,38 +504,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "newtons_second_law",
-    "prompt": "A 5 kg sled on a frictionless floor is pulled by a rope with a force of 25 N directed 37° above the horizontal. What is its acceleration? (sin 37° = 0.6, cos 37° = 0.8)",
+    "prompt": "A 5 kg block on a frictionless floor is pulled by a rope with a force of 50 N directed 37° above the horizontal. What is its acceleration? (sin 37° = 0.6, cos 37° = 0.8)",
     "choices": [
       {
         "id": "A",
-        "text": "3 m/s²",
+        "text": "6 m/s²",
         "rationale": "The horizontal component uses cos 37°."
       },
       {
         "id": "B",
-        "text": "4 m/s²",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "5 m/s²",
+        "text": "10 m/s²",
         "rationale": "Only the horizontal component of the pull accelerates it."
       },
       {
-        "id": "D",
-        "text": "20 m/s²",
+        "id": "C",
+        "text": "40 m/s²",
         "rationale": "That is the horizontal force; divide by the mass."
+      },
+      {
+        "id": "D",
+        "text": "8 m/s²",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Horizontal force = 25 cos 37° = 20 N, so a = 20/5 = 4 m/s².",
+    "correct_choice": "D",
+    "explanation": "Horizontal force = 50 cos 37° = 40 N, so a = 40/5 = 8 m/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
       "components",
       "family:fd_newton2"
     ],
-    "answer_verification": "val=4 m/s²"
+    "answer_verification": "val=8 m/s²"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-hard-b0009",
@@ -371,38 +549,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "systems",
-    "prompt": "Masses of 3 kg and 1 kg hang from the ends of a light string that passes over a frictionless, massless pulley. What is the magnitude of their acceleration? Use g = 10 m/s².",
+    "prompt": "Masses of 4 kg and 1 kg hang from the ends of a light string that passes over a frictionless, massless pulley. What is the magnitude of their acceleration? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "5 m/s²",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "3.33 m/s²",
+        "text": "2.5 m/s²",
         "rationale": "Net force is (m₁ − m₂)g."
       },
       {
+        "id": "B",
+        "text": "6 m/s²",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "10 m/s²",
-        "rationale": "The lighter mass holds the heavier one back."
+        "text": "3 m/s²",
+        "rationale": "Recheck each factor in the calculation."
       },
       {
         "id": "D",
-        "text": "6.67 m/s²",
-        "rationale": "The net force accelerates both masses."
+        "text": "10 m/s²",
+        "rationale": "The lighter mass holds the heavier one back."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "a = (m₁ − m₂)g/(m₁ + m₂) = (2)(10)/4 = 5 m/s².",
+    "correct_choice": "B",
+    "explanation": "a = (m₁ − m₂)g/(m₁ + m₂) = (3)(10)/5 = 6 m/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
       "pulley",
       "family:fd_systems"
     ],
-    "answer_verification": "val=5 m/s²"
+    "answer_verification": "val=6 m/s²"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-hard-b0010",
@@ -416,17 +594,17 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "newtons_second_law",
-    "prompt": "A 4 kg cart on a frictionless floor is pulled by a rope with a force of 20 N directed 37° above the horizontal. What is its acceleration? (sin 37° = 0.6, cos 37° = 0.8)",
+    "prompt": "A 2 kg sled on a frictionless floor is pulled by a rope with a force of 10 N directed 37° above the horizontal. What is its acceleration? (sin 37° = 0.6, cos 37° = 0.8)",
     "choices": [
       {
         "id": "A",
-        "text": "16 m/s²",
-        "rationale": "That is the horizontal force; divide by the mass."
+        "text": "3 m/s²",
+        "rationale": "The horizontal component uses cos 37°."
       },
       {
         "id": "B",
-        "text": "3 m/s²",
-        "rationale": "The horizontal component uses cos 37°."
+        "text": "8 m/s²",
+        "rationale": "That is the horizontal force; divide by the mass."
       },
       {
         "id": "C",
@@ -440,7 +618,7 @@
       }
     ],
     "correct_choice": "C",
-    "explanation": "Horizontal force = 20 cos 37° = 16 N, so a = 16/4 = 4 m/s².",
+    "explanation": "Horizontal force = 10 cos 37° = 8 N, so a = 8/2 = 4 m/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
@@ -461,38 +639,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "systems",
-    "prompt": "Masses of 7 kg and 3 kg hang from the ends of a light string that passes over a frictionless, massless pulley. What is the tension in the string while they move? Use g = 10 m/s².",
+    "prompt": "Masses of 8 kg and 2 kg hang from the ends of a light string that passes over a frictionless, massless pulley. What is the magnitude of their acceleration? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "40 N",
-        "rationale": "That is the net force on the system."
-      },
-      {
-        "id": "B",
-        "text": "70 N",
-        "rationale": "The heavier mass accelerates downward, so the tension is less than its weight."
-      },
-      {
-        "id": "C",
-        "text": "42 N",
+        "text": "6 m/s²",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "2.5 m/s²",
+        "rationale": "Net force is (m₁ − m₂)g."
+      },
+      {
+        "id": "C",
+        "text": "10 m/s²",
+        "rationale": "The lighter mass holds the heavier one back."
+      },
+      {
         "id": "D",
-        "text": "30 N",
-        "rationale": "The lighter mass accelerates upward, so the tension exceeds its weight."
+        "text": "3 m/s²",
+        "rationale": "Recheck each factor in the calculation."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "a = 4 m/s². For the 3 kg mass, T − m₂g = m₂a, so T = 3(10 + 4) = 42 N.",
+    "correct_choice": "A",
+    "explanation": "a = (m₁ − m₂)g/(m₁ + m₂) = (6)(10)/10 = 6 m/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
       "pulley",
       "family:fd_systems"
     ],
-    "answer_verification": "val=42 N"
+    "answer_verification": "val=6 m/s²"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-hard-b0012",
@@ -506,38 +684,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "systems",
-    "prompt": "Masses of 6 kg and 2 kg hang from the ends of a light string that passes over a frictionless, massless pulley. What is the tension in the string while they move? Use g = 10 m/s².",
+    "prompt": "Masses of 6 kg and 4 kg hang from the ends of a light string that passes over a frictionless, massless pulley. What is the tension in the string while they move? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "30 N",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
         "text": "60 N",
         "rationale": "The heavier mass accelerates downward, so the tension is less than its weight."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "20 N",
-        "rationale": "The lighter mass accelerates upward, so the tension exceeds its weight."
+        "rationale": "That is the net force on the system."
+      },
+      {
+        "id": "C",
+        "text": "48 N",
+        "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "40 N",
-        "rationale": "That is the net force on the system."
+        "rationale": "The lighter mass accelerates upward, so the tension exceeds its weight."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "a = 5 m/s². For the 2 kg mass, T − m₂g = m₂a, so T = 2(10 + 5) = 30 N.",
+    "correct_choice": "C",
+    "explanation": "a = 2 m/s². For the 4 kg mass, T − m₂g = m₂a, so T = 4(10 + 2) = 48 N.",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
       "pulley",
       "family:fd_systems"
     ],
-    "answer_verification": "val=30 N"
+    "answer_verification": "val=48 N"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-hard-b0013",
@@ -550,39 +728,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "newtons_second_law",
-    "prompt": "An 8 kg cart on a frictionless floor is pulled by a rope with a force of 80 N directed 37° above the horizontal. What is its acceleration? (sin 37° = 0.6, cos 37° = 0.8)",
+    "subskill": "systems",
+    "prompt": "Masses of 4 kg and 1 kg hang from the ends of a light string that passes over a frictionless, massless pulley. What is the tension in the string while they move? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "8 m/s²",
-        "rationale": "Correct."
+        "text": "10 N",
+        "rationale": "The lighter mass accelerates upward, so the tension exceeds its weight."
       },
       {
         "id": "B",
-        "text": "6 m/s²",
-        "rationale": "The horizontal component uses cos 37°."
+        "text": "30 N",
+        "rationale": "That is the net force on the system."
       },
       {
         "id": "C",
-        "text": "64 m/s²",
-        "rationale": "That is the horizontal force; divide by the mass."
+        "text": "16 N",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "10 m/s²",
-        "rationale": "Only the horizontal component of the pull accelerates it."
+        "text": "40 N",
+        "rationale": "The heavier mass accelerates downward, so the tension is less than its weight."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Horizontal force = 80 cos 37° = 64 N, so a = 64/8 = 8 m/s².",
+    "correct_choice": "C",
+    "explanation": "a = 6 m/s². For the 1 kg mass, T − m₂g = m₂a, so T = 1(10 + 6) = 16 N.",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
-      "components",
-      "family:fd_newton2"
+      "pulley",
+      "family:fd_systems"
     ],
-    "answer_verification": "val=8 m/s²"
+    "answer_verification": "val=16 N"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-hard-b0014",
@@ -596,31 +774,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "newtons_second_law",
-    "prompt": "A 4 kg block on a frictionless floor is pulled by a rope with a force of 20 N directed 37° above the horizontal. What is its acceleration? (sin 37° = 0.6, cos 37° = 0.8)",
+    "prompt": "A 2 kg box on a frictionless floor is pulled by a rope with a force of 10 N directed 37° above the horizontal. What is its acceleration? (sin 37° = 0.6, cos 37° = 0.8)",
     "choices": [
       {
         "id": "A",
-        "text": "16 m/s²",
-        "rationale": "That is the horizontal force; divide by the mass."
-      },
-      {
-        "id": "B",
-        "text": "4 m/s²",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "5 m/s²",
         "rationale": "Only the horizontal component of the pull accelerates it."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "3 m/s²",
         "rationale": "The horizontal component uses cos 37°."
+      },
+      {
+        "id": "C",
+        "text": "4 m/s²",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "8 m/s²",
+        "rationale": "That is the horizontal force; divide by the mass."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Horizontal force = 20 cos 37° = 16 N, so a = 16/4 = 4 m/s².",
+    "correct_choice": "C",
+    "explanation": "Horizontal force = 10 cos 37° = 8 N, so a = 8/2 = 4 m/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
@@ -640,39 +818,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "newtons_second_law",
-    "prompt": "An 8 kg sled on a frictionless floor is pulled by a rope with a force of 40 N directed 37° above the horizontal. What is its acceleration? (sin 37° = 0.6, cos 37° = 0.8)",
+    "subskill": "systems",
+    "prompt": "Masses of 9 kg and 1 kg hang from the ends of a light string that passes over a frictionless, massless pulley. What is the tension in the string while they move? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "3 m/s²",
-        "rationale": "The horizontal component uses cos 37°."
+        "text": "10 N",
+        "rationale": "The lighter mass accelerates upward, so the tension exceeds its weight."
       },
       {
         "id": "B",
-        "text": "5 m/s²",
-        "rationale": "Only the horizontal component of the pull accelerates it."
+        "text": "90 N",
+        "rationale": "The heavier mass accelerates downward, so the tension is less than its weight."
       },
       {
         "id": "C",
-        "text": "32 m/s²",
-        "rationale": "That is the horizontal force; divide by the mass."
+        "text": "80 N",
+        "rationale": "That is the net force on the system."
       },
       {
         "id": "D",
-        "text": "4 m/s²",
+        "text": "18 N",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Horizontal force = 40 cos 37° = 32 N, so a = 32/8 = 4 m/s².",
+    "explanation": "a = 8 m/s². For the 1 kg mass, T − m₂g = m₂a, so T = 1(10 + 8) = 18 N.",
     "estimated_time_seconds": 80,
     "tags": [
       "forces",
-      "components",
-      "family:fd_newton2"
+      "pulley",
+      "family:fd_systems"
     ],
-    "answer_verification": "val=4 m/s²"
+    "answer_verification": "val=18 N"
   },
   {
     "question_id": "apphysics1-phys-newtons-laws-hard-b0016",
@@ -685,38 +863,153 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "newtons_second_law",
-    "prompt": "A 5 kg block on a frictionless floor is pulled by a rope with a force of 50 N directed 37° above the horizontal. What is its acceleration? (sin 37° = 0.6, cos 37° = 0.8)",
+    "subskill": "systems",
+    "prompt": "A block on a level table is joined by a light string over a light pulley that turns freely to a hanging block, as the diagram shows. The arrow shows the friction force on the block on the table. What is the magnitude of the acceleration of the blocks? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "40 m/s²",
-        "rationale": "That is the horizontal force; divide by the mass."
+        "text": "10 m/s²",
+        "rationale": "The hanging block is not in free fall: the string holds it back."
       },
       {
         "id": "B",
-        "text": "8 m/s²",
+        "text": "4 m/s²",
         "rationale": "Correct."
       },
       {
         "id": "C",
         "text": "6 m/s²",
-        "rationale": "The horizontal component uses cos 37°."
+        "rationale": "Subtract the friction force from the hanging block's weight."
       },
       {
         "id": "D",
-        "text": "10 m/s²",
-        "rationale": "Only the horizontal component of the pull accelerates it."
+        "text": "2 m/s²",
+        "rationale": "The block on the table does not pull against the hanging block with its weight."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Horizontal force = 50 cos 37° = 40 N, so a = 40/5 = 8 m/s².",
-    "estimated_time_seconds": 80,
+    "explanation": "Treat the two blocks as one system. The net force along the string is (6)(10) − 20 = 40 N, and it accelerates 4 + 6 = 10 kg: a = 4 m/s².",
+    "estimated_time_seconds": 90,
     "tags": [
       "forces",
-      "components",
-      "family:fd_newton2"
+      "systems",
+      "figure",
+      "diagram",
+      "fig:pf_fbd_two_block",
+      "family:pf_force_diagrams"
     ],
-    "answer_verification": "val=8 m/s²"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "width": 300,
+        "height": 156,
+        "elements": [
+          {
+            "type": "line",
+            "from": [
+              20,
+              80
+            ],
+            "to": [
+              196,
+              80
+            ],
+            "line_width": 2.2
+          },
+          {
+            "type": "line",
+            "from": [
+              36,
+              80
+            ],
+            "to": [
+              36,
+              150
+            ]
+          },
+          {
+            "type": "line",
+            "from": [
+              196,
+              80
+            ],
+            "to": [
+              196,
+              150
+            ]
+          },
+          {
+            "type": "rect",
+            "x": 64,
+            "y": 50,
+            "w": 56,
+            "h": 30,
+            "label": "4 kg",
+            "fill": "muted"
+          },
+          {
+            "type": "line",
+            "from": [
+              120,
+              65
+            ],
+            "to": [
+              204,
+              65
+            ]
+          },
+          {
+            "type": "circle",
+            "cx": 204,
+            "cy": 73,
+            "r": 8
+          },
+          {
+            "type": "line",
+            "from": [
+              196,
+              80
+            ],
+            "to": [
+              204,
+              73
+            ]
+          },
+          {
+            "type": "line",
+            "from": [
+              212,
+              73
+            ],
+            "to": [
+              212,
+              108
+            ]
+          },
+          {
+            "type": "rect",
+            "x": 190,
+            "y": 108,
+            "w": 44,
+            "h": 30,
+            "label": "6 kg",
+            "fill": "muted"
+          },
+          {
+            "type": "force",
+            "from": [
+              64,
+              65
+            ],
+            "angle": 180,
+            "length": 30,
+            "label": "20 N"
+          }
+        ],
+        "alt": "4 kg block on a level table, with an arrow labelled 20 N pointing left on it, 6 kg block hanging: a string runs level from the block on the table to a pulley at the table's edge and then straight down to the hanging block."
+      }
+    },
+    "answer_verification": "4 m/s²"
   }
 ]
