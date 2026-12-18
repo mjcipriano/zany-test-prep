@@ -60,7 +60,8 @@ class StressTests(unittest.TestCase):
                         self.assertEqual(fig["kind"], "diagram")
                         self.assertGreaterEqual(len(fig["alt"]), 60)
                         self.assertNotIn("−", fig["alt"])               # ASCII minus: the duplicate check counts others as six characters
-                        for tag in ("human_geography", "figure", "diagram", "map", "fig:" + name):
+                        course = {"mf_union_1861": "apush", "mf_eu_growth": "european_history"}.get(name, "human_geography")
+                        for tag in (course, "figure", "diagram", "map", "fig:" + name):
                             self.assertIn(tag, body["tags"])
                         self.assertEqual(body["subskill"], "maps")
                         try:
@@ -186,13 +187,15 @@ class RealPlaceTests(unittest.TestCase):
 
     def test_the_two_lists_of_members_agree_and_have_the_official_counts(self):
         # typed twice from the organizations' own pages, once for the questions and once for the check
-        for key, members in (("EU", map_figures.EU), ("NATO", map_figures.NATO), ("ASEAN", map_figures.ASEAN), ("AU", map_figures.AU)):
+        for key, members in (("EU", map_figures.EU), ("NATO", map_figures.NATO), ("ASEAN", map_figures.ASEAN), ("AU", map_figures.AU),
+                             ("ARCTIC", map_figures.ARCTIC)):
             self.assertEqual(members, audit.MEMBERS[key], key)
-        self.assertEqual([len(audit.MEMBERS[k]) for k in ("EU", "NATO", "ASEAN", "AU")], [27, 32, 11, 55])
+        self.assertEqual([len(audit.MEMBERS[k]) for k in ("EU", "NATO", "ASEAN", "AU", "ARCTIC")], [27, 32, 11, 55, 8])
 
     def test_the_outlines_hold_every_member_but_those_too_small_or_out_of_frame(self):
         missing = {"europe": {"EU": {"Malta"}, "NATO": {"Canada", "Iceland", "United States"}}, "southeast_asia": {"ASEAN": {"Singapore"}},
-                   "africa": {"AU": {"Cabo Verde", "Comoros", "Mauritius", "São Tomé and Príncipe", "Seychelles"}}}
+                   "africa": {"AU": {"Cabo Verde", "Comoros", "Mauritius", "São Tomé and Príncipe", "Seychelles"}},
+                   "arctic": {"ARCTIC": set()}}
         for region, orgs in missing.items():
             drawn = set(audit.OUTLINES[region]["countries"])
             for key, hidden in orgs.items():
@@ -208,8 +211,10 @@ class RealPlaceTests(unittest.TestCase):
         self.assertEqual(figures.validate(fig), [])
 
     def test_every_letter_stands_inside_its_state(self):
-        for region, table in map_figures._ANCHOR.items():
-            for name in table:
+        for region in audit.OUTLINES:
+            if region == "africa":
+                continue                                             # no question letters a state of Africa
+            for name in map_figures._anchored(region):
                 fig = map_figures._real_map(region, set(), [("A", name)])
                 body = {"stimulus": {"figure": fig}, "prompt": "", "choices": [], "correct_choice": ""}
                 _, _, letters = audit.read_real_map(body)
@@ -249,6 +254,50 @@ class RealPlaceTests(unittest.TestCase):
             self.assertLess(len(json.dumps(fig, separators=(",", ":"))), 26000, region)
 
 
+class HistoryMapTests(unittest.TestCase):
+    """The two maps of the history courses: the states of 1861 and the growth of the European Union."""
+
+    def test_the_two_copies_of_the_facts_agree(self):
+        month = {1: "January", 2: "February", 4: "April", 5: "May", 6: "June", 12: "December"}
+        self.assertEqual(map_figures.CONFEDERACY, {n: f"{month[m]} {y}" for n, (y, m) in audit.SECEDED.items()})
+        self.assertEqual(map_figures.BORDER_STATES, audit.STAYED_WITH_SLAVERY)
+        self.assertEqual(map_figures.AFTER_SUMTER, {n for n, when in audit.SECEDED.items() if when >= audit.SUMTER})
+        self.assertEqual(map_figures.EU_JOINED, audit.JOINED)
+        self.assertEqual(set(audit.JOINED), audit.MEMBERS["EU"])
+
+    def test_the_map_of_1861_has_the_states_of_1861_and_no_later_border(self):
+        drawn = set(audit.OUTLINES["usa_1861"]["countries"])
+        self.assertEqual(len(drawn), 35)                                        # 34 states and the territories
+        later = {"West Virginia", "Nevada", "Colorado", "Nebraska", "North Dakota", "South Dakota", "Montana", "Washington", "Idaho",
+                 "Wyoming", "Utah", "Oklahoma", "New Mexico", "Arizona", "District of Columbia", "Alaska", "Hawaii"}
+        self.assertFalse(drawn & later)
+        self.assertLessEqual(set(audit.SECEDED) | audit.STAYED_WITH_SLAVERY | {"Kansas", "Territories"}, drawn)
+        self.assertEqual(len(audit.OUTLINES["usa_1861"]["countries"]["Territories"]), 1, "one outline, with none of the later borders inside it")
+        free = drawn - set(audit.SECEDED) - audit.STAYED_WITH_SLAVERY - {"Territories"}
+        self.assertEqual(len(free), 19)
+
+    def test_history_maps_carry_their_course_tags_and_not_another_course(self):
+        for name, course in (("mf_union_1861", "apush"), ("mf_eu_growth", "european_history")):
+            for body in draws(FAMILIES[name], "medium", 20, seed=2):
+                self.assertIn(course, body["tags"])
+                self.assertNotIn("human_geography", body["tags"])
+
+    def test_each_history_map_is_in_its_topic_and_shown_in_moderation(self):
+        for exam, skill, tag in (("apush", "apush_p5_civil_war", "fig:mf_union_1861"), ("apeuro", "eu_coldwar", "fig:mf_eu_growth")):
+            path = ROOT / "content" / "exams" / exam / "questions"
+            if not path.exists():
+                self.skipTest("content not generated")
+            n = maps = 0
+            for file in sorted(path.rglob("*.json")):
+                data = json.loads(file.read_text(encoding="utf-8"))
+                for q in (data if isinstance(data, list) else data.get("questions", [data])):
+                    if tag in q["tags"]:
+                        self.assertEqual(q["skill"], skill)
+                        maps += 1
+                    n += q["skill"] == skill
+            self.assertTrue(5 <= maps <= 0.2 * n, f"{exam}: {maps} of {n} questions in the topic show the map")
+
+
 class RegistrationTests(unittest.TestCase):
     SLOTS = ("mf_reading_maps", "mf_kinds_of_map")
 
@@ -271,7 +320,7 @@ class RegistrationTests(unittest.TestCase):
                 self.assertLessEqual(len(maps) / len(names), 0.4)
                 for n in maps:
                     used |= {registry.family_name(p) for p in getattr(hug_gen, n).parts}
-        self.assertEqual(used, set(FAMILIES), "every map family is in the course")
+        self.assertEqual(used, set(FAMILIES) - {"mf_union_1861", "mf_eu_growth"}, "every map family of the course is in it")
 
     def test_a_mixed_slot_draws_from_each_of_its_families(self):
         for fn in (hug_gen.mf_reading_maps, hug_gen.mf_kinds_of_map):
@@ -301,7 +350,7 @@ class RegistrationTests(unittest.TestCase):
                 else:
                     self.assertFalse(found, q["skill"])
         self.assertTrue(0.2 <= maps / n <= 0.45, f"{maps} of {n} questions in Unit 1 show a map")
-        self.assertEqual(len(kinds), len(FAMILIES) - 1)
+        self.assertEqual(len(kinds), len(FAMILIES) - 3)          # the map of members is in Unit 4, two more in the history courses
         self.assertTrue(12 <= real <= 24, f"{real} questions show a map of real states")
 
     def test_the_lesson_has_a_screen_on_reading_maps(self):

@@ -646,6 +646,15 @@ for _skill in TOPICS:
     _fns = _make(_skill) + ([SOURCES[_skill]] if _skill in SOURCES else [])
     FAMILIES[_skill] = {d: list(_fns) for d in ("easy", "medium", "hard")}
 
+# One map of real places: the European Union's growth, on Europe's borders since 1993, which the outlines have.
+# Maps of earlier Europe need borders the data lacks (map_figures.py).
+from . import map_figures as _mf  # noqa: E402
+
+# The map shares a place with the topic's first family, so that about one question in nine of the topic shows it.
+mf_union_grows = _mf.mixed("mf_union_grows", _mf.mf_eu_growth, FAMILIES["eu_coldwar"]["easy"][0])
+for _d in ("easy", "medium", "hard"):
+    FAMILIES["eu_coldwar"][_d].append(mf_union_grows)
+
 _UNIT_NAMES = {1: "Renaissance & Exploration, c. 1450–1648", 2: "Age of Reformation, c. 1450–1648",
                3: "Absolutism & Constitutionalism, c. 1648–1815", 4: "Scientific, Philosophical & Political Developments",
                5: "Conflict, Crisis & Reaction in the Late 18th Century", 6: "Industrialization & Its Effects",

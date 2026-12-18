@@ -56,17 +56,32 @@ MEMBERS = {
           "Nigeria Rwanda Western_Sahara São_Tomé_and_Príncipe Senegal Seychelles Sierra_Leone Somalia South_Africa South_Sudan Sudan "
           "Tanzania Togo Tunisia Uganda Zambia Zimbabwe".split(),
 }
+MEMBERS["ARCTIC"] = "Canada Denmark Finland Iceland Norway Russia Sweden United_States".split()      # arctic-council.org
 MEMBERS = {k: {n.replace("_", " ") for n in v} for k, v in MEMBERS.items()}
 ORG_NAME = {"EU": "European Union", "NATO": "North Atlantic Treaty Organization", "ASEAN": "Association of Southeast Asian Nations",
-            "AU": "African Union"}
-ORG_KIND = {"EU": "single market", "NATO": "military alliance", "ASEAN": "Southeast Asia", "AU": "states of Africa"}
+            "AU": "African Union", "ARCTIC": "Arctic Council"}
+ORG_KIND = {"EU": "single market", "NATO": "military alliance", "ASEAN": "Southeast Asia", "AU": "states of Africa",
+            "ARCTIC": "land in the Arctic"}
+
+# The United States in 1861 (National Park Service, Library of Congress): the eleven states that seceded, with the
+# month, and the four slave states that did not. This file's own copy.
+SECEDED = {"South Carolina": (1860, 12), "Mississippi": (1861, 1), "Florida": (1861, 1), "Alabama": (1861, 1), "Georgia": (1861, 1),
+           "Louisiana": (1861, 1), "Texas": (1861, 2), "Virginia": (1861, 4), "Arkansas": (1861, 5), "North Carolina": (1861, 5),
+           "Tennessee": (1861, 6)}
+STAYED_WITH_SLAVERY = {"Delaware", "Kentucky", "Maryland", "Missouri"}
+SUMTER, INAUGURATION = (1861, 4), (1861, 3)               # the attack of April 12; Lincoln took office on March 4
+# Year each present member joined the European Union or its forerunners (Council of the EU's timeline). Own copy.
+JOINED = {1958: "Belgium France Germany Italy Luxembourg Netherlands", 1973: "Denmark Ireland", 1981: "Greece", 1986: "Portugal Spain",
+          1995: "Austria Finland Sweden", 2004: "Cyprus Czechia Estonia Hungary Latvia Lithuania Malta Poland Slovakia Slovenia",
+          2007: "Bulgaria Romania", 2013: "Croatia"}
+JOINED = {name: year for year, names in JOINED.items() for name in names.split()}
 OUTLINES = json.loads((ROOT / "tools" / "content_gen" / "data" / "map_outlines.json").read_text(encoding="utf-8"))["regions"]
 COMPASS = {(0, -1): "North", (1, -1): "Northeast", (1, 0): "East", (1, 1): "Southeast", (0, 1): "South", (-1, 1): "Southwest",
            (-1, 0): "West", (-1, -1): "Northwest"}
 
 
 def families():
-    return {registry.family_name(fn): fn for fn in map_figures.FIGURE_FAMILIES + map_figures.REAL_FAMILIES}
+    return {registry.family_name(fn): fn for fn in map_figures.FIGURE_FAMILIES + map_figures.REAL_FAMILIES + map_figures.HISTORY_FAMILIES}
 
 
 def within(p, corners):
@@ -193,6 +208,9 @@ class Check:
             expect(sum(words in c["text"] for words in table.values()) == 1, body, f"cannot place {c['text']!r}")
 
 
+LEVELS = {}        # id(body) -> {state: 0 unshaded, 1 lightly shaded, 2 strongly shaded}, filled by read_real_map
+
+
 def read_real_map(body):
     """(region, {state: shaded?}, {letter: state}) from the drawing.
 
@@ -207,19 +225,21 @@ def read_real_map(body):
             break
     else:
         raise Mismatch("the outlines drawn are not those of any region in the data")
-    shaded = {}
+    shaded, LEVELS[id(body)] = {}, {}
     for e, (name, _) in zip(polys, order):
         dark = e.get("fill") != "surface"
         expect(shaded.setdefault(name, dark) == dark, body, f"{name} is shaded in one outline and not in another")
+        LEVELS[id(body)][name] = 0 if not dark else 2 if e.get("solid") else 1
     letters = {}
     for e in fig["elements"]:
         if e["type"] == "text" and e["text"] in "ABCD" and len(e["text"]) == 1:
             home = {name for q, (name, _) in zip(polys, order) if within((e["x"], e["y"]), [tuple(p) for p in q["points"]])}
             expect(len(home) == 1, body, f"letter {e['text']} is on {sorted(home) or 'no state'}")
             letters[e["text"]] = home.pop()
-            expect(f"{e['text']} marks {letters[e['text']]} " in fig["alt"], body, f"the description misplaces letter {e['text']}")
+            expect(re.search(rf"\b{e['text']} marks {re.escape(letters[e['text']])}\b", fig["alt"]), body, f"the description misplaces letter {e['text']}")
     drawn = sorted(n for n, dark in shaded.items() if dark)
-    expect("Shaded: " + ", ".join(drawn) + "." in fig["alt"], body, "the description lists other shaded states than the drawing")
+    if "Shaded: " in fig["alt"]:
+        expect("Shaded: " + ", ".join(drawn) + "." in fig["alt"], body, "the description lists other shaded states than the drawing")
     return region, shaded, letters
 
 
@@ -234,7 +254,7 @@ def mf_org_map(self, body, tier):
     region, shaded, letters = read_real_map(body)
     org = org_of(body, shaded)
     p = body["prompt"]
-    for key, name in (("EU", "European Union"), ("NATO", "NATO"), ("ASEAN", "ASEAN")):
+    for key, name in (("EU", "European Union"), ("NATO", "NATO"), ("ASEAN", "ASEAN"), ("ARCTIC", "Arctic Council")):
         if f"shades the members of the {name}" in p or f"shades the members of {name}" in p or f"European members of {name}" in p:
             expect(org == key, body, f"the prompt says {name}; the shading is {org}'s")
     if "members of which organization" in p or "Which organization is it" in p:
@@ -256,11 +276,97 @@ def mf_org_map(self, body, tier):
 Check.mf_org_map = mf_org_map
 
 
+def key_of(body):
+    """{level: words} from the key under a map of three shadings."""
+    els = fig_of(body)["elements"]
+    out = {}
+    for i, e in enumerate(els):
+        if e["type"] == "rect" and e["w"] == 16:
+            out[0 if e.get("fill") == "surface" else 2 if e.get("solid") else 1] = els[i + 1]["text"]
+    return out
+
+
+def mf_union_1861(self, body, tier):
+    region, shaded, letters = read_real_map(body)
+    level, p = LEVELS[id(body)], body["prompt"]
+    expect(region == "usa_1861" and len(level) == 35, body, "the 34 states of 1861 and the territories")
+    kind = lambda n: "seceded" if n in SECEDED else "stayed" if n in STAYED_WITH_SLAVERY else "free"
+    if any(level.values()):                                  # a shaded map: its shading must be the history
+        key = key_of(body)
+        expect("Seceded" in key[2] and "did not" in key[1] and "Free" in key[0], body, f"cannot read the key {key}")
+        for name, lv in level.items():
+            want = 0 if name == "Territories" else {"seceded": 2, "stayed": 1, "free": 0}[kind(name)]
+            expect(lv == want, body, f"{name} is drawn at shading {lv}")
+    else:
+        expect("without shading" in p, body, "an unshaded map must say so")
+    if "What is true of the" in p:
+        phrase = {"strongly": "formed the Confederacy", "lightly": "allowed slavery but did not leave"}[re.search(r"of the (\w+) shaded", p).group(1)]
+        return only(body, lambda t: phrase in t, phrase)
+    expect(len(letters) == 4 and "Territories" not in letters.values(), body, "four lettered states")
+    if "which lettered state seceded?" in p:
+        return only(body, lambda t: kind(letters[t]) == "seceded", "the state that seceded")
+    if "was a free state?" in p:
+        return only(body, lambda t: kind(letters[t]) == "free", "the free state")
+    if "allowed slavery but stayed" in p:
+        return only(body, lambda t: kind(letters[t]) == "stayed", "the slave state that stayed")
+    expect(all(n in SECEDED for n in letters.values()), body, "the prompt says all four joined the Confederacy")
+    if "only after the attack on Fort Sumter" in p:
+        return only(body, lambda t: SECEDED[letters[t]] >= SUMTER, "seceded in or after April 1861")
+    expect("before Abraham Lincoln took office" in p, body, "cannot read the question")
+    only(body, lambda t: SECEDED[letters[t]] < INAUGURATION, "seceded before March 1861")
+
+
+def mf_eu_growth(self, body, tier):
+    region, shaded, letters = read_real_map(body)
+    level, p = LEVELS[id(body)], body["prompt"]
+    expect(region == "europe", body, "a map of Europe")
+    key = key_of(body)
+    two = 2 in key
+    for name, lv in level.items():
+        want = 0 if name not in JOINED else (2 if JOINED[name] >= 2004 else 1) if two else 1
+        expect(lv == want, body, f"{name} is drawn at shading {lv}; it joined in {JOINED.get(name)}")
+    expect(set(JOINED) - set(level) == {"Malta"}, body, "every member but Malta is drawn")
+    if two:
+        expect("before 2004" in key[1] and "2004" in key[2] and "Not" in key[0], body, f"cannot read the key {key}")
+    if "best explains why the strongly shaded states joined" in p:
+        east = "Bulgaria Croatia Czechia Estonia Hungary Latvia Lithuania Poland Romania Slovakia Slovenia".split()     # communist-ruled until 1989-91
+        late = [n for n, y in JOINED.items() if y >= 2004]
+        expect(two and all(n in late for n in east) and len(east) > len(late) / 2, body, "most of the later members")
+        return only(body, lambda t: "communist states until" in t, "they had been communist states")
+    expect(len(letters) == 4, body, "four lettered states")
+    name = lambda t: letters[t]
+    if "joined between 2004 and 2013?" in p:
+        return only(body, lambda t: JOINED.get(name(t), 0) >= 2004, "joined from 2004")
+    if "was a member before 2004?" in p:
+        return only(body, lambda t: 0 < JOINED.get(name(t), 0) < 2004, "a member before 2004")
+    if "joined in 1973 and left in 2020" in p:
+        expect(not any(n in JOINED for n in letters.values()), body, "none of the four is a member now")
+        return only(body, lambda t: name(t) == "United Kingdom", "the United Kingdom")
+    expect(all(n in JOINED for n in letters.values()), body, "the prompt says all four are members")
+    if "founded the European Economic Community" in p:
+        return only(body, lambda t: JOINED[name(t)] == 1958, "a founder")
+    if "joined in 1995" in p:
+        return only(body, lambda t: JOINED[name(t)] == 1995, "joined in 1995")
+    if "communist government until 1989" in p:
+        return only(body, lambda t: JOINED[name(t)] in (2004, 2007), "joined in 2004 or 2007")
+    years = sorted(JOINED[n] for n in letters.values())
+    expect(len(set(years)) == 4, body, "four different years")
+    if "joined most recently" in p:
+        return only(body, lambda t: JOINED[name(t)] == years[-1], "the latest")
+    expect("joined first" in p, body, "cannot read the question")
+    only(body, lambda t: JOINED[name(t)] == years[0], "the earliest")
+
+
+Check.mf_union_1861 = mf_union_1861
+Check.mf_eu_growth = mf_eu_growth
+
+
 def recompute(name, body, tier):
     getattr(Check(), name)(body, tier)
 
 
-PREVIEW_TIER = {"mf_choropleth": "hard", "mf_scale": "hard", "mf_dot_map": "medium", "mf_map_type": "easy", "mf_org_map": "hard"}
+PREVIEW_TIER = {"mf_choropleth": "hard", "mf_scale": "hard", "mf_dot_map": "medium", "mf_map_type": "easy", "mf_org_map": "hard",
+                "mf_union_1861": "medium", "mf_eu_growth": "hard"}
 PREVIEW_SEED = {}
 PREVIEW_MORE = [("mf_scale", "easy", 3, "mf_scale_direction"), ("mf_scale", "medium", 5, "mf_scale_along"), ("mf_dot_map", "hard", 4, "mf_dot_map_share"),
                 ("mf_dot_map", "easy", 6, "mf_dot_map_easy"), ("mf_choropleth", "easy", 2, "mf_choropleth_easy"), ("mf_choropleth", "medium", 7, "mf_choropleth_count")]
@@ -286,10 +392,17 @@ def fixture():
                 b = P.typical(families()["mf_org_map"], tier, seed)
                 region, shaded, _ = read_real_map(b)
                 key = (region, org_of(b, shaded))
-                if phrase in b["prompt"] and key not in seen and hits < (4 if "which organization" in phrase else 2 if "description" in phrase else 1):
+                if phrase in b["prompt"] and key not in seen and hits < (5 if "which organization" in phrase else 2 if "description" in phrase else 1):
                     seen.add(key)
                     hits += 1
                     out.append({"name": f"mf_org_map_{tier}_{len(out)}", "tier": tier, "prompt": b["prompt"], "answer": right_of(b), "figure": fig_of(b)})
+    # the history maps: one of each kind of question
+    for name, tier, phrases in (("mf_union_1861", "easy", ["What is true of", "which lettered state seceded"]),
+                                ("mf_union_1861", "hard", ["Fort Sumter"]), ("mf_eu_growth", "easy", ["between 2004 and 2013"]),
+                                ("mf_eu_growth", "medium", ["founded", "joined in 1995"]), ("mf_eu_growth", "hard", ["best explains", "left in 2020"])):
+        for phrase in phrases:
+            b = next(b for b in (P.typical(families()[name], tier, seed) for seed in range(1, 200)) if phrase in b["prompt"])
+            out.append({"name": f"{name}_{tier}_{len(out)}", "tier": tier, "prompt": b["prompt"], "answer": right_of(b), "figure": fig_of(b)})
     return out
 
 
