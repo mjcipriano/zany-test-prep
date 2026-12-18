@@ -231,5 +231,46 @@ class SpellingTests(unittest.TestCase):
                     self.assertIsNone(british.search(blob), blob)
 
 
+class PracticeTestShareTests(unittest.TestCase):
+    """The practice test of each exam is dealt by the official weights (gap report, A)."""
+
+    def test_every_share_names_a_section_of_its_module_and_none_is_left_out(self):
+        import yaml
+        seen = 0
+        for exam_dir in sorted((helpers.ROOT / "content" / "exams").iterdir()):
+            exam = yaml.safe_load((exam_dir / "exam.yaml").read_text())
+            skills = yaml.safe_load((exam_dir / "skills.yaml").read_text())
+            sections = {d["id"]: {s["id"] for s in d["sections"]} for d in skills["domains"]}
+            for module in exam["timed_test"]["modules"]:
+                shares = module.get("shares")
+                if exam_dir.name in ("aplang", "aplit") or (exam_dir.name == "act" and module["domain"] == "reading"):
+                    self.assertIsNone(shares, f"{exam_dir.name}: dealt by passage set")
+                    continue
+                self.assertTrue(shares, f"{exam_dir.name} {module['name']}: no shares")
+                self.assertEqual(set(shares), sections[module["domain"]], f"{exam_dir.name} {module['name']}")
+                self.assertTrue(all(v > 0 for v in shares.values()))
+                self.assertAlmostEqual(sum(shares.values()), 100, delta=20, msg=exam_dir.name)
+                seen += 1
+        self.assertGreater(seen, 30)
+
+    def test_the_bank_can_fill_each_share_of_one_test(self):
+        """Each section holds at least as many questions as one practice test asks of it."""
+        import yaml
+        for exam_dir in sorted((helpers.ROOT / "content" / "exams").iterdir()):
+            exam = yaml.safe_load((exam_dir / "exam.yaml").read_text())
+            have = collections.Counter()
+            for path in exam_dir.glob("questions/**/*.json"):
+                for q in json.loads(path.read_text()):
+                    have[(q["domain"], q["section"])] += 1
+            need = collections.Counter()
+            for module in exam["timed_test"]["modules"]:
+                shares = module.get("shares") or {}
+                total = sum(shares.values())
+                for section, weight in shares.items():
+                    need[(module["domain"], section)] += module["count"] * weight / total
+            for key, n in need.items():
+                self.assertGreaterEqual(have[key], n, f"{exam_dir.name}: {key}")
+
+
 if __name__ == "__main__":
     unittest.main()
