@@ -527,7 +527,7 @@ _p("medium", "prose", "bracknell", "from The Importance of Being Earnest", "Osca
     ("fc", "Lady Bracknell's questions are meant to find out whether Jack",
      "meets her social standards for a son-in-law",
      ["sincerely loves her daughter Gwendolen", "has ever been in trouble with the law", "shares her daughter's tastes, habits and interests"],
-     "She has a “list of eligible young men” and asks about income, property, address and politics."),
+     "She has a “list of eligible young men” and asks about his habits, his income, his property and his address."),
     ("fc", "Lady Bracknell's approval when Jack says that he smokes and that he knows nothing shows that she values",
      "fitting the habits of her class over any real merit",
      ["plain honesty in a man above his wealth and position", "hard work and useful knowledge in a man", "her daughter's wishes above her own"],

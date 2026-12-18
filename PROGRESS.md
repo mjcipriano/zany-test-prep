@@ -76,11 +76,31 @@ Everything below is on the branch and waits for the owner's word before a merge 
   wrong choices that are another question's answer 0.40 of statements and 0.88 of names
   (0.41 and 0.93 at 3.7.0: the concept tables, as before). Environmental Science: 0.02
   and 0.43 (0.02 and 0.48). The Flutter tests ran in CI on each push.
-- **A warning that is not new.** `validate_content.py` warns that in Statistics the right
-  answer is the longest option 46% of the time. It has done so since 3.7.0 (44% at
-  3.6.0): the graph questions offer four numbers of equal length, and the validator
-  counts a tie as "longest". With ties shared out, the figure is 21 to 34% by unit. Not
-  changed here.
+- **Gaps filled after the first report** (the owner asked for them before a release):
+  - *The Statistics warning.* It was the validator's count, not the questions: a four-way
+    tie for longest counted as "longest". The validator now gives a k-way tie 1/k and
+    warns at a third (chance is a quarter); every course is at 0.29 or below, Statistics
+    0.25. The old figure is still recorded.
+  - *Official pages read in full, not as search snippets.* Physics 1: the eight units on
+    AP Central match the course's. Human Geography course description: Topic 1.1 names
+    reference and thematic maps and the patterns maps show (absolute and relative distance
+    and direction, clustering, dispersal, elevation); it does not list kinds of thematic
+    map, which come from the usual teaching of the topic. Unit 4 names the UN, NATO, the
+    EU, ASEAN, the Arctic Council and the African Union; no shapes of states. About 30 to
+    40% of exam questions use a stimulus. Its world-region maps are pictures the reader
+    could not get text from. Environmental Science figures: layers of the atmosphere
+    (UCAR), master soil horizons (FAO), the nitrogen cycle (University of Minnesota), each
+    read as a whole page; nothing needed changing.
+  - *European History.* The seven claims the earlier session could not confirm are listed
+    only in that session, which this one cannot read. Instead all 110 developments were
+    read again by a reader that did not write them, and the four number-heavy ones were
+    looked up (witch trials, the Index and Galileo, the recovery under the New Economic
+    Policy, the settlers who left Algeria). One changed: "some 900,000 within months"
+    is now "about 800,000 within the year".
+  - *AP Lit explanations.* All 216 explanations of the first eighteen texts re-read
+    against text and key. A program checked the 134 quotations in them against the texts
+    (all present; a test keeps it so). One explanation named something its passage stops
+    short of (politics, in the scene from Wilde) and was corrected.
 
 ## Latest state (v3.7.0)
 
