@@ -11,38 +11,112 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "In a poll of 800 voters, 54% favor a measure. Is the value 54% a parameter or a statistic?",
+    "prompt": "A student suspects that a coin lands heads more than half the time. In 20 tosses it lands heads 12 times. To see what chance alone would do, the result of 20 tosses of a fair coin is simulated 40 times. The dot plot shows the number of heads in each of the 40 simulated sets. In how many of the 40 simulated sets was the number of heads 12 or more?",
     "choices": [
       {
         "id": "A",
-        "text": "A statistic",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "That is the number of sets with exactly 12. Count the sets with 12 or more."
       },
       {
         "id": "B",
-        "text": "A standard error",
-        "rationale": "It is a mean or a proportion."
+        "text": "15",
+        "rationale": "Start counting at 12, not at 11."
       },
       {
         "id": "C",
-        "text": "A parameter",
-        "rationale": "Ask whether it describes the whole population or a sample."
+        "text": "30",
+        "rationale": "That counts the sets on the other side of 12."
       },
       {
         "id": "D",
-        "text": "A random variable",
-        "rationale": "The stated value is a fixed number."
+        "text": "10",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "A parameter describes a population; a statistic describes a sample.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "Count the dots at 12 and to its right: there are 10.",
+    "estimated_time_seconds": 90,
     "tags": [
+      "simulation",
+      "counting",
       "statistics",
-      "parameter_statistic",
-      "family:sm_concepts"
+      "figure",
+      "graph",
+      "fig:sf_simulation",
+      "family:sf_simulation"
     ],
-    "answer_verification": "A statistic"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Heads in simulated sets of 20 tosses",
+        "x_label": "Number of heads in 20 tosses",
+        "x_min": 5,
+        "x_max": 17,
+        "x_ticks": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "dots": {
+          "values": [
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              9
+            ],
+            [
+              11,
+              5
+            ],
+            [
+              12,
+              2
+            ],
+            [
+              13,
+              5
+            ],
+            [
+              14,
+              2
+            ],
+            [
+              16,
+              1
+            ]
+          ]
+        },
+        "alt": "1 dot at 6, 5 dots at 7, 6 dots at 8, 4 dots at 9, 9 dots at 10, 5 dots at 11, 2 dots at 12, 5 dots at 13, 2 dots at 14 and 1 dot at 16, stacked above a number line (a dot plot). Horizontal axis: Number of heads in 20 tosses, 5 to 17."
+      }
+    },
+    "answer_verification": "10"
   },
   {
     "question_id": "apstats-stat-stat-sampling-dist-easy-b0002",
@@ -56,38 +130,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "In a large population, 30% have a certain trait. For random samples of size 2100, what is the mean of the sampling distribution of the sample proportion?",
+    "prompt": "A population has mean 250 and standard deviation 40. For random samples of size 64, what is the standard deviation of the sample mean?",
     "choices": [
       {
         "id": "A",
-        "text": "0.01",
-        "rationale": "That is the standard deviation."
+        "text": "2.5",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "B",
-        "text": "630",
-        "rationale": "That is the expected count."
+        "text": "5",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.7",
-        "rationale": "The mean equals the population proportion."
+        "text": "3.75",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "D",
-        "text": "0.3",
-        "rationale": "Correct."
+        "text": "0.62",
+        "rationale": "Divide by the square root of n."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The sample proportion is unbiased: its mean is p = 0.3.",
+    "correct_choice": "B",
+    "explanation": "σ/√n = 40/√64 = 5.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "proportion",
-      "family:sm_proportion"
+      "mean",
+      "family:sm_mean"
     ],
-    "answer_verification": "0.3"
+    "answer_verification": "5"
   },
   {
     "question_id": "apstats-stat-stat-sampling-dist-easy-b0003",
@@ -101,31 +175,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "A population has mean 20 and standard deviation 6. For random samples of size 9, what is the standard deviation of the sample mean?",
+    "prompt": "A population has mean 70 and standard deviation 12. For random samples of size 36, what is the standard deviation of the sample mean?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "Averages vary less than individuals."
-      },
-      {
-        "id": "B",
         "text": "2",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "12",
+        "rationale": "Averages vary less than individuals."
+      },
+      {
         "id": "C",
-        "text": "0.67",
-        "rationale": "Divide by the square root of n."
+        "text": "72",
+        "rationale": "Divide, do not multiply."
       },
       {
         "id": "D",
-        "text": "18",
-        "rationale": "Divide, do not multiply."
+        "text": "0.33",
+        "rationale": "Divide by the square root of n."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "σ/√n = 6/√9 = 2.",
+    "correct_choice": "A",
+    "explanation": "σ/√n = 12/√36 = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -146,31 +220,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "A student suspects that a coin lands heads more than half the time. In 20 tosses it lands heads 13 times. To see what chance alone would do, the result of 20 tosses of a fair coin is simulated 40 times. The dot plot shows the number of heads in each of the 40 simulated sets. In how many of the 40 simulated sets was the number of heads 13 or more?",
+    "prompt": "A player suspects that a die shows a six more often than one roll in six. In 30 rolls it shows a six 7 times. To see what chance alone would do, the result of 30 rolls of a fair die is simulated 40 times. The dot plot shows the number of sixes in each of the 40 simulated sets. In how many of the 40 simulated sets was the number of sixes 7 or more?",
     "choices": [
       {
         "id": "A",
         "text": "5",
-        "rationale": "Count the dots again: one has been missed."
+        "rationale": "That is the number of sets with exactly 7. Count the sets with 7 or more."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "Start counting at 7, not at 9."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "Include the sets with exactly 13."
+        "text": "7",
+        "rationale": "Include the sets with exactly 7."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "That is the number of sets with exactly 13. Count the sets with 13 or more."
+        "text": "12",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Count the dots at 13 and to its right: there are 6.",
+    "correct_choice": "D",
+    "explanation": "Count the dots at 7 and to its right: there are 12.",
     "estimated_time_seconds": 90,
     "tags": [
       "simulation",
@@ -185,67 +259,72 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Heads in simulated sets of 20 tosses",
-        "x_label": "Number of heads in 20 tosses",
-        "x_min": 5,
-        "x_max": 15,
+        "caption": "Sixes in simulated sets of 30 rolls",
+        "x_label": "Number of sixes in 30 rolls",
+        "x_min": 0,
+        "x_max": 11,
         "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
           5,
           6,
           7,
           8,
           9,
           10,
-          11,
-          12,
-          13,
-          14,
-          15
+          11
         ],
         "dots": {
           "values": [
             [
-              6,
+              1,
               1
             ],
             [
-              7,
-              2
-            ],
-            [
-              8,
-              5
-            ],
-            [
-              9,
-              7
-            ],
-            [
-              10,
-              6
-            ],
-            [
-              11,
-              6
-            ],
-            [
-              12,
-              7
-            ],
-            [
-              13,
+              2,
               4
             ],
             [
-              14,
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              9,
               2
+            ],
+            [
+              10,
+              1
             ]
           ]
         },
-        "alt": "1 dot at 6, 2 dots at 7, 5 dots at 8, 7 dots at 9, 6 dots at 10, 6 dots at 11, 7 dots at 12, 4 dots at 13 and 2 dots at 14, stacked above a number line (a dot plot). Horizontal axis: Number of heads in 20 tosses, 5 to 15."
+        "alt": "1 dot at 1, 4 dots at 2, 5 dots at 3, 5 dots at 4, 7 dots at 5, 6 dots at 6, 5 dots at 7, 4 dots at 8, 2 dots at 9 and 1 dot at 10, stacked above a number line (a dot plot). Horizontal axis: Number of sixes in 30 rolls, 0 to 11."
       }
     },
-    "answer_verification": "6"
+    "answer_verification": "12"
   },
   {
     "question_id": "apstats-stat-stat-sampling-dist-easy-b0005",
@@ -259,112 +338,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "A seed company says that 40% of a wildflower's seeds sprout. A gardener suspects that the true figure is higher. Of 20 seeds the gardener plants, 12 sprout. To see what chance alone would do, the result of 20 seeds when 40% of all seeds sprout is simulated 40 times. The dot plot shows the number of sprouting seeds in each of the 40 simulated sets. In how many of the 40 simulated sets was the number of sprouting seeds 12 or more?",
+    "prompt": "In a large population, 36% have a certain trait. For random samples of size 144, what is the mean of the sampling distribution of the sample proportion?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Count the dots again: one has been missed."
-      },
-      {
-        "id": "B",
-        "text": "3",
+        "text": "0.36",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "0.72",
+        "rationale": "Recheck the set-up and the arithmetic."
+      },
+      {
         "id": "C",
-        "text": "1",
-        "rationale": "Close, but not what the numbers give: work the last step again."
+        "text": "0.64",
+        "rationale": "The mean equals the population proportion."
       },
       {
         "id": "D",
-        "text": "37",
-        "rationale": "That counts the sets on the other side of 12."
+        "text": "0.54",
+        "rationale": "Recheck the set-up and the arithmetic."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Count the dots at 12 and to its right: there are 3.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "The sample proportion is unbiased: its mean is p = 0.36.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "simulation",
-      "counting",
       "statistics",
-      "figure",
-      "graph",
-      "fig:sf_simulation",
-      "family:sf_simulation"
+      "proportion",
+      "family:sm_proportion"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Sprouting seeds in simulated sets of 20",
-        "x_label": "Number of seeds that sprout out of 20",
-        "x_min": 1,
-        "x_max": 13,
-        "x_ticks": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13
-        ],
-        "dots": {
-          "values": [
-            [
-              2,
-              1
-            ],
-            [
-              4,
-              2
-            ],
-            [
-              5,
-              1
-            ],
-            [
-              6,
-              2
-            ],
-            [
-              7,
-              10
-            ],
-            [
-              8,
-              7
-            ],
-            [
-              9,
-              7
-            ],
-            [
-              10,
-              2
-            ],
-            [
-              11,
-              5
-            ],
-            [
-              12,
-              3
-            ]
-          ]
-        },
-        "alt": "1 dot at 2, 2 dots at 4, 1 dot at 5, 2 dots at 6, 10 dots at 7, 7 dots at 8, 7 dots at 9, 2 dots at 10, 5 dots at 11 and 3 dots at 12, stacked above a number line (a dot plot). Horizontal axis: Number of seeds that sprout out of 20, 1 to 13."
-      }
-    },
-    "answer_verification": "3"
+    "answer_verification": "0.36"
   },
   {
     "question_id": "apstats-stat-stat-sampling-dist-easy-b0006",
@@ -378,7 +383,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "In a large population, 10% have a certain trait. For random samples of size 900, what is the mean of the sampling distribution of the sample proportion?",
+    "prompt": "In a large population, 30% have a certain trait. For random samples of size 2100, what is the mean of the sampling distribution of the sample proportion?",
     "choices": [
       {
         "id": "A",
@@ -387,29 +392,29 @@
       },
       {
         "id": "B",
-        "text": "90",
-        "rationale": "That is the expected count."
-      },
-      {
-        "id": "C",
-        "text": "0.9",
+        "text": "0.7",
         "rationale": "The mean equals the population proportion."
       },
       {
-        "id": "D",
-        "text": "0.1",
+        "id": "C",
+        "text": "0.3",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "630",
+        "rationale": "That is the expected count."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The sample proportion is unbiased: its mean is p = 0.1.",
+    "correct_choice": "C",
+    "explanation": "The sample proportion is unbiased: its mean is p = 0.3.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "proportion",
       "family:sm_proportion"
     ],
-    "answer_verification": "0.1"
+    "answer_verification": "0.3"
   },
   {
     "question_id": "apstats-stat-stat-sampling-dist-easy-b0007",
@@ -423,22 +428,22 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "A population has mean 50 and standard deviation 8. For random samples of size 16, what is the standard deviation of the sample mean?",
+    "prompt": "A population has mean 20 and standard deviation 6. For random samples of size 9, what is the standard deviation of the sample mean?",
     "choices": [
       {
         "id": "A",
-        "text": "32",
-        "rationale": "Divide, do not multiply."
+        "text": "6",
+        "rationale": "Averages vary less than individuals."
       },
       {
         "id": "B",
-        "text": "0.5",
+        "text": "0.67",
         "rationale": "Divide by the square root of n."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "Averages vary less than individuals."
+        "text": "18",
+        "rationale": "Divide, do not multiply."
       },
       {
         "id": "D",
@@ -447,7 +452,7 @@
       }
     ],
     "correct_choice": "D",
-    "explanation": "σ/√n = 8/√16 = 2.",
+    "explanation": "σ/√n = 6/√9 = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -468,31 +473,121 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "A basketball player has made 60% of her free throws. She changes her technique and wants to know whether she has improved. She then makes 14 of 20 free throws. To see what chance alone would do, the result of 20 free throws by a player who makes 60% of them is simulated 40 times. The dot plot shows the number of shots made in each of the 40 simulated sets. In how many of the 40 simulated sets was the number of shots made 14 or more?",
+    "prompt": "In a large population, 10% have a certain trait. For random samples of size 900, what is the mean of the sampling distribution of the sample proportion?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "Include the sets with exactly 14."
+        "text": "0.1",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "Start counting at 14, not at 16."
+        "text": "0.9",
+        "rationale": "The mean equals the population proportion."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "That is the number of sets with exactly 14. Count the sets with 14 or more."
+        "text": "90",
+        "rationale": "That is the expected count."
       },
       {
         "id": "D",
-        "text": "11",
+        "text": "0.01",
+        "rationale": "That is the standard deviation."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The sample proportion is unbiased: its mean is p = 0.1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "proportion",
+      "family:sm_proportion"
+    ],
+    "answer_verification": "0.1"
+  },
+  {
+    "question_id": "apstats-stat-stat-sampling-dist-easy-b0009",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_sampling_dist",
+    "lesson_id": "apstats-stat-stat-sampling-dist-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sampling_distributions",
+    "prompt": "The mean height of all students at a school is 165 cm. Is the value 165 cm a parameter or a statistic?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "A statistic",
+        "rationale": "Ask whether it describes the whole population or a sample."
+      },
+      {
+        "id": "B",
+        "text": "A random variable",
+        "rationale": "The stated value is a fixed number."
+      },
+      {
+        "id": "C",
+        "text": "A standard error",
+        "rationale": "It is a mean or a proportion."
+      },
+      {
+        "id": "D",
+        "text": "A parameter",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Count the dots at 14 and to its right: there are 11.",
+    "explanation": "A parameter describes a population; a statistic describes a sample.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "parameter_statistic",
+      "family:sm_concepts"
+    ],
+    "answer_verification": "A parameter"
+  },
+  {
+    "question_id": "apstats-stat-stat-sampling-dist-easy-b0010",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_sampling_dist",
+    "lesson_id": "apstats-stat-stat-sampling-dist-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sampling_distributions",
+    "prompt": "A player suspects that a die shows a six more often than one roll in six. In 30 rolls it shows a six 8 times. To see what chance alone would do, the result of 30 rolls of a fair die is simulated 50 times. The dot plot shows the number of sixes in each of the 50 simulated sets. In how many of the 50 simulated sets was the number of sixes 8 or more?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "That is the number of sets with exactly 8. Count the sets with 8 or more."
+      },
+      {
+        "id": "B",
+        "text": "7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "Count the dots again: one has been missed."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Include the sets with exactly 8."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Count the dots at 8 and to its right: there are 7.",
     "estimated_time_seconds": 90,
     "tags": [
       "simulation",
@@ -507,71 +602,75 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Shots made in simulated sets of 20",
-        "x_label": "Number of shots made out of 20",
-        "x_min": 6,
-        "x_max": 17,
+        "caption": "Sixes in simulated sets of 30 rolls",
+        "x_label": "Number of sixes in 30 rolls",
+        "x_min": 0,
+        "x_max": 11,
         "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
           6,
           7,
           8,
           9,
           10,
-          11,
-          12,
-          13,
-          14,
-          15,
-          16,
-          17
+          11
         ],
         "dots": {
           "values": [
             [
-              7,
+              1,
               1
             ],
             [
-              9,
-              3
+              2,
+              2
             ],
             [
-              10,
-              7
+              3,
+              6
             ],
             [
-              11,
-              7
-            ],
-            [
-              12,
+              4,
               8
             ],
             [
-              13,
+              5,
+              12
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              8,
               3
             ],
             [
-              14,
-              5
+              9,
+              1
             ],
             [
-              15,
-              4
-            ],
-            [
-              16,
-              2
+              10,
+              3
             ]
           ]
         },
-        "alt": "1 dot at 7, 3 dots at 9, 7 dots at 10, 7 dots at 11, 8 dots at 12, 3 dots at 13, 5 dots at 14, 4 dots at 15 and 2 dots at 16, stacked above a number line (a dot plot). Horizontal axis: Number of shots made out of 20, 6 to 17."
+        "alt": "1 dot at 1, 2 dots at 2, 6 dots at 3, 8 dots at 4, 12 dots at 5, 8 dots at 6, 6 dots at 7, 3 dots at 8, 1 dot at 9 and 3 dots at 10, stacked above a number line (a dot plot). Horizontal axis: Number of sixes in 30 rolls, 0 to 11."
       }
     },
-    "answer_verification": "11"
+    "answer_verification": "7"
   },
   {
-    "question_id": "apstats-stat-stat-sampling-dist-easy-b0009",
+    "question_id": "apstats-stat-stat-sampling-dist-easy-b0011",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -586,8 +685,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "A parameter",
-        "rationale": "Ask whether it describes the whole population or a sample."
+        "text": "A standard error",
+        "rationale": "It is a mean or a proportion."
       },
       {
         "id": "B",
@@ -596,8 +695,8 @@
       },
       {
         "id": "C",
-        "text": "A standard error",
-        "rationale": "It is a mean or a proportion."
+        "text": "A parameter",
+        "rationale": "Ask whether it describes the whole population or a sample."
       },
       {
         "id": "D",
@@ -616,96 +715,6 @@
     "answer_verification": "A statistic"
   },
   {
-    "question_id": "apstats-stat-stat-sampling-dist-easy-b0010",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_sampling_dist",
-    "lesson_id": "apstats-stat-stat-sampling-dist-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sampling_distributions",
-    "prompt": "A population has mean 70 and standard deviation 12. For random samples of size 36, what is the standard deviation of the sample mean?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.33",
-        "rationale": "Divide by the square root of n."
-      },
-      {
-        "id": "B",
-        "text": "72",
-        "rationale": "Divide, do not multiply."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "12",
-        "rationale": "Averages vary less than individuals."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "σ/√n = 12/√36 = 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "mean",
-      "family:sm_mean"
-    ],
-    "answer_verification": "2"
-  },
-  {
-    "question_id": "apstats-stat-stat-sampling-dist-easy-b0011",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_sampling_dist",
-    "lesson_id": "apstats-stat-stat-sampling-dist-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sampling_distributions",
-    "prompt": "In a large population, 36% have a certain trait. For random samples of size 144, what is the mean of the sampling distribution of the sample proportion?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.36",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "51.84",
-        "rationale": "That is the expected count."
-      },
-      {
-        "id": "C",
-        "text": "0.04",
-        "rationale": "That is the standard deviation."
-      },
-      {
-        "id": "D",
-        "text": "0.64",
-        "rationale": "The mean equals the population proportion."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The sample proportion is unbiased: its mean is p = 0.36.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "proportion",
-      "family:sm_proportion"
-    ],
-    "answer_verification": "0.36"
-  },
-  {
     "question_id": "apstats-stat-stat-sampling-dist-easy-b0012",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
@@ -717,37 +726,105 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "A population has mean 250 and standard deviation 40. For random samples of size 64, what is the standard deviation of the sample mean?",
+    "prompt": "A company says that 30% of its scratch-off cards win a prize. A customer suspects that the true figure is lower. Of 20 cards the customer buys, 3 win. To see what chance alone would do, the result of 20 cards when 30% of all cards win is simulated 50 times. The dot plot shows the number of winning cards in each of the 50 simulated sets. In how many of the 50 simulated sets was the number of winning cards 3 or fewer?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Correct."
+        "text": "10",
+        "rationale": "Start counting at 3, not at 4."
       },
       {
         "id": "B",
-        "text": "320",
-        "rationale": "Divide, do not multiply."
+        "text": "46",
+        "rationale": "That counts the sets on the other side of 3."
       },
       {
         "id": "C",
-        "text": "0.62",
-        "rationale": "Divide by the square root of n."
+        "text": "4",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "40",
-        "rationale": "Averages vary less than individuals."
+        "text": "5",
+        "rationale": "Count the dots again: one has been counted twice."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "σ/√n = 40/√64 = 5.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Count the dots at 3 and to its left: there are 4.",
+    "estimated_time_seconds": 90,
     "tags": [
+      "simulation",
+      "counting",
       "statistics",
-      "mean",
-      "family:sm_mean"
+      "figure",
+      "graph",
+      "fig:sf_simulation",
+      "family:sf_simulation"
     ],
-    "answer_verification": "5"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Winning cards in simulated sets of 20",
+        "x_label": "Number of winning cards out of 20",
+        "x_min": 1,
+        "x_max": 11,
+        "x_ticks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "dots": {
+          "values": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              10,
+              1
+            ]
+          ]
+        },
+        "alt": "2 dots at 2, 2 dots at 3, 6 dots at 4, 7 dots at 5, 10 dots at 6, 11 dots at 7, 6 dots at 8, 5 dots at 9 and 1 dot at 10, stacked above a number line (a dot plot). Horizontal axis: Number of winning cards out of 20, 1 to 11."
+      }
+    },
+    "answer_verification": "4"
   }
 ]

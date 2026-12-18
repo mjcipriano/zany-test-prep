@@ -11,11 +11,11 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "Counting how many of 15 randomly dialed households answer, when each answers with probability 0.3. Is this a binomial setting?",
+    "prompt": "Counting defective items among 8 chosen from a box of 10 without replacement. Is this a binomial setting?",
     "choices": [
       {
         "id": "A",
-        "text": "No: the trials are not independent",
+        "text": "No: each trial has more than two outcomes of interest",
         "rationale": "Check: fixed number of trials, independence, two outcomes, constant probability."
       },
       {
@@ -26,23 +26,23 @@
       {
         "id": "C",
         "text": "Yes",
-        "rationale": "Correct."
+        "rationale": "Check: fixed number of trials, independence, two outcomes, constant probability."
       },
       {
         "id": "D",
-        "text": "No: each trial has more than two outcomes of interest",
-        "rationale": "Check: fixed number of trials, independence, two outcomes, constant probability."
+        "text": "No: the trials are not independent",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Fixed number of independent trials with the same success probability.",
+    "correct_choice": "D",
+    "explanation": "Sampling a large share of a small population without replacement breaks independence.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
       "family:bi_setting"
     ],
-    "answer_verification": "Yes"
+    "answer_verification": "No: the trials are not independent"
   },
   {
     "question_id": "apstats-stat-stat-binomial-easy-q02",
@@ -56,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "A spinner lands on red with probability 0.4. In 4 independent spins, what is the probability that it lands on red every time?",
+    "prompt": "A spinner lands on red with probability 0.5. In 5 independent spins, what is the probability that it lands on red every time?",
     "choices": [
       {
         "id": "A",
-        "text": "0.4",
-        "rationale": "Include every spin."
-      },
-      {
-        "id": "B",
-        "text": "1.6",
-        "rationale": "Multiply the probabilities."
-      },
-      {
-        "id": "C",
-        "text": "0.0256",
+        "text": "0.0312",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "0.0625",
+        "rationale": "Recheck the set-up and the arithmetic."
+      },
+      {
+        "id": "C",
+        "text": "2.5",
+        "rationale": "Multiply the probabilities."
+      },
+      {
         "id": "D",
-        "text": "0.1296",
-        "rationale": "That is the probability of no reds."
+        "text": "0.5",
+        "rationale": "Include every spin."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "(0.4)^4 = 0.0256.",
+    "correct_choice": "A",
+    "explanation": "(0.5)^5 = 0.0312.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
       "family:bi_prob"
     ],
-    "answer_verification": "0.0256"
+    "answer_verification": "0.0312"
   },
   {
     "question_id": "apstats-stat-stat-binomial-easy-q03",
@@ -101,31 +101,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "In a binomial setting with n = 500 and p = 0.3, what is the expected number of failures?",
+    "prompt": "In a binomial setting with n = 400 and p = 0.02, what is the expected number of failures?",
     "choices": [
       {
         "id": "A",
-        "text": "350",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "700",
+        "text": "784",
         "rationale": "Recheck the set-up and the arithmetic."
       },
       {
-        "id": "C",
-        "text": "150",
+        "id": "B",
+        "text": "8",
         "rationale": "That is the expected number of successes."
       },
       {
+        "id": "C",
+        "text": "392",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "500",
+        "text": "400",
         "rationale": "Multiply by 1 − p."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "n(1 − p) = (500)(0.7) = 350.",
+    "correct_choice": "C",
+    "explanation": "n(1 − p) = (400)(0.98) = 392.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -133,7 +133,7 @@
       "large_counts",
       "family:bi_normal"
     ],
-    "answer_verification": "350"
+    "answer_verification": "392"
   },
   {
     "question_id": "apstats-stat-stat-binomial-easy-q04",

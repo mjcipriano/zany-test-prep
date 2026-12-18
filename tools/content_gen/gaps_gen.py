@@ -62,7 +62,9 @@ def ne_radical(rng, d):
                    sub="radical_equations", tags=["radical-equation"], why=f"Squaring gives x {sg(a)} = {b * b}, so x = {m(val)}.")
     # √(x + k) = x − c with roots r (valid, r ≥ c) and s (extraneous, s < c)
     c = rng.randint(1, 5)
-    r = c + rng.randint(1, 4)
+    # r is at least two above c. One above would make s = c, and x = c is a real
+    # solution (both sides are 0), so the equation would have two.
+    r = c + 1 + rng.randint(1, 4)
     # (x − c)² = x + k must hold at r and s: sum of roots = 2c + 1 -> s = 2c + 1 − r
     s = 2 * c + 1 - r
     k = (r - c) ** 2 - r
@@ -116,10 +118,10 @@ def ne_expressions(rng, d):
     a, b = rng.sample([v for v in range(-7, 8) if v], 2)
     if d == "easy":
         return text(rng, f"Which expression is equivalent to (x² − {a * a}) / (x {sg(-a)}) for x ≠ {m(a)}?", f"x {sg(a)}",
-                    [(f"x {sg(-a)}", "The difference of squares factors as (x − a)(x + a); the other factor remains."), (f"x − {a * a}", "Factor the numerator before cancelling."),
-                     (f"x² {sg(a)}", "The numerator's degree drops by one after cancelling."), (f"x {sg(a * a)}", "Use a, not a².")],
+                    [(f"x {sg(-a)}", "The difference of squares factors as (x − a)(x + a); the other factor remains."), (f"x − {a * a}", "Factor the numerator before canceling."),
+                     (f"x² {sg(a)}", "The numerator's degree drops by one after canceling."), (f"x {sg(a * a)}", "Use a, not a².")],
                     sub="rational_expressions", tags=["rational-expression"],
-                    why=f"x² − {a * a} = (x {sg(-a)})(x {sg(a)}); cancelling leaves x {sg(a)}.")
+                    why=f"x² − {a * a} = (x {sg(-a)})(x {sg(a)}); canceling leaves x {sg(a)}.")
     if d == "medium":
         return text(rng, f"Which expression is equivalent to 1/(x {sg(a)}) + 1/(x {sg(b)})?",
                     f"({poly([2, a + b])}) / ((x {sg(a)})(x {sg(b)}))",
@@ -187,7 +189,7 @@ def si_margin(rng, d):
         return text(rng, f"{base} Which is the most plausible range for the percentage of all the {poss} who "
                          f"{topic}?", f"Between {p - me}% and {p + me}%",
                     [(f"Between {p}% and {p + me}%", "The margin of error extends on both sides of the estimate."),
-                     (f"Between {p - 2 * me}% and {p}%", "The interval is centred on the estimate."),
+                     (f"Between {p - 2 * me}% and {p}%", "The interval is centered on the estimate."),
                      (f"Exactly {p}%", "A sample gives an estimate, not the exact population value."),
                      (f"Between {me}% and {p}%", "Add and subtract the margin of error from the estimate.")],
                     sub="margin_of_error", tags=["inference", "margin-of-error"],

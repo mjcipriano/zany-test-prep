@@ -629,7 +629,7 @@ SOURCES = dict([
           "The author calls the bargain practical and lists what each country gained."),
          ("The arrangement for pooling two industries described in the passage was",
           "the European Coal and Steel Community",
-          [("the Organisation for European Economic Co-operation", "That body shared out Marshall aid; it pooled no industries."),
+          [("the Organization for European Economic Co-operation", "That body shared out Marshall aid; it pooled no industries."),
            ("the Warsaw Pact", "That was the Soviet bloc's military alliance."),
            ("Comecon", "That was the Soviet bloc's economic organization.")],
           "The Schuman Plan of 1950 led to the Coal and Steel Community of six states."),

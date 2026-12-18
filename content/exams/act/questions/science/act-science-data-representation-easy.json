@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "table_lookup",
-    "prompt": "Based on Table 1, the activity of the enzyme recorded at pH 4 was:",
+    "prompt": "According to Table 1, when the mass of sugar was 2 g, the volume of carbon dioxide produced was:",
     "choices": [
       {
         "id": "A",
-        "text": "1 µmol/min",
-        "rationale": "Correct. Find the row for pH 4 and read across to the Enzyme activity (µmol/min) column."
+        "text": "39 mL",
+        "rationale": "This is the value for 6 g, a different row."
       },
       {
         "id": "B",
-        "text": "6 µmol/min",
-        "rationale": "This is the value in the row below, for pH 5."
+        "text": "27.0 mL",
+        "rationale": "This averages the row for 2 g with its neighbor at 4 g instead of reading the row itself."
       },
       {
         "id": "C",
-        "text": "3.5 µmol/min",
-        "rationale": "This averages the row for pH 4 with its neighbour at pH 5 instead of reading the row itself."
+        "text": "22 mL",
+        "rationale": "Correct. Find the row for 2 g and read across to the CO₂ produced (mL) column."
       },
       {
         "id": "D",
-        "text": "26 µmol/min",
-        "rationale": "This is the value for pH 6, a different row."
+        "text": "32 mL",
+        "rationale": "This is the value in the row below, for 4 g."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Locate pH 4 in the pH column, then read the Enzyme activity (µmol/min) entry in that row: 1 µmol/min.",
+    "correct_choice": "C",
+    "explanation": "Locate 2 g in the Sugar (g) column, then read the CO₂ produced (mL) entry in that row: 22 mL.",
     "estimated_time_seconds": 40,
     "tags": [
       "science",
@@ -45,38 +45,34 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Enzyme Activity and pH",
+      "title": "Sugar and Yeast Fermentation",
       "table": {
-        "caption": "Table 1. Activity of an enzyme in solutions of several pH values.",
+        "caption": "Table 1. Volume of carbon dioxide produced in 30 minutes by yeast given several amounts of sugar.",
         "headers": [
-          "pH",
-          "Enzyme activity (µmol/min)"
+          "Sugar (g)",
+          "CO₂ produced (mL)"
         ],
         "rows": [
           [
-            "4",
-            "1"
+            "2",
+            "22"
           ],
           [
-            "5",
-            "6"
+            "4",
+            "32"
           ],
           [
             "6",
-            "26"
-          ],
-          [
-            "7",
-            "50"
+            "39"
           ],
           [
             "8",
-            "42"
+            "44"
           ]
         ]
       }
     },
-    "answer_verification": "science:lookup;x=4;col=1"
+    "answer_verification": "science:lookup;x=2;col=1"
   },
   {
     "question_id": "act-science-data-representation-easy-q02",
@@ -90,31 +86,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_direction",
-    "prompt": "Which of the following best describes how the water temperature changed as the depth below the surface increased from 6 m to 12 m?",
+    "prompt": "According to Table 1, as the length of the string increased from 40 cm to 120 cm, the period of the pendulum:",
     "choices": [
       {
         "id": "A",
-        "text": "decreased, then increased",
-        "rationale": "The values keep falling to the last row; they never turn upward."
+        "text": "increased, then decreased",
+        "rationale": "The values keep rising to the last row; they never turn downward."
       },
       {
         "id": "B",
-        "text": "decreased only",
-        "rationale": "Correct. Reading down the column, each value is less than the one before it."
+        "text": "remained the same",
+        "rationale": "The values change from row to row, so they did not remain the same."
       },
       {
         "id": "C",
-        "text": "increased, then decreased",
-        "rationale": "The values rise to a maximum and then fall, which the table does not show."
+        "text": "increased only",
+        "rationale": "Correct. Reading down the column, each value is greater than the one before it."
       },
       {
         "id": "D",
-        "text": "remained the same",
-        "rationale": "The values change from row to row, so they did not remain the same."
+        "text": "decreased only",
+        "rationale": "Every value is smaller than the one above it; the values never rise."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Compare each value with the one above it: the water temperature decreased.",
+    "correct_choice": "C",
+    "explanation": "Compare each value with the one above it: the period of the pendulum increased.",
     "estimated_time_seconds": 45,
     "tags": [
       "science",
@@ -124,34 +120,38 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Lake Temperature and Depth",
+      "title": "Pendulum Period",
       "table": {
-        "caption": "Table 1. Water temperature of a lake measured at several depths.",
+        "caption": "Table 1. Period of a pendulum measured at several string lengths.",
         "headers": [
-          "Depth (m)",
-          "Water temperature (°C)"
+          "Length of string (cm)",
+          "Period (s)"
         ],
         "rows": [
           [
-            "6",
-            "12.0"
+            "40",
+            "1.25"
           ],
           [
-            "8",
-            "10.7"
+            "60",
+            "1.53"
           ],
           [
-            "10",
-            "9.9"
+            "80",
+            "1.77"
           ],
           [
-            "12",
-            "9.4"
+            "100",
+            "1.98"
+          ],
+          [
+            "120",
+            "2.16"
           ]
         ]
       }
     },
-    "answer_verification": "science:trend;col=1;expect=dec"
+    "answer_verification": "science:trend;col=1;expect=inc"
   },
   {
     "question_id": "act-science-data-representation-easy-q03",
@@ -165,31 +165,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "extreme_value",
-    "prompt": "For which value of depth in Table 1 was the salinity of the water the least?",
+    "prompt": "For which value of launch angle in Table 1 was the horizontal distance the ball traveled the least?",
     "choices": [
       {
         "id": "A",
-        "text": "500 m",
-        "rationale": "This is where the salinity of the water was greatest, the opposite extreme."
+        "text": "40°",
+        "rationale": "This is where the horizontal distance the ball traveled was greatest, the opposite extreme."
       },
       {
         "id": "B",
-        "text": "200 m",
-        "rationale": "Correct. The least value in the Salinity (g/kg) column is 34.13 g/kg, in the row for 200 m."
+        "text": "60°",
+        "rationale": "Correct. The least value in the Range (m) column is 26.1 m, in the row for 60°."
       },
       {
         "id": "C",
-        "text": "300 m",
-        "rationale": "The value here, 34.56 g/kg, is not the least in the column."
+        "text": "30° and 50°, which are tied",
+        "rationale": "The values there (28.3 and 30.4) are neither equal nor the least."
       },
       {
         "id": "D",
-        "text": "300 m and 400 m, which are tied",
-        "rationale": "The values there (34.56 and 34.84) are neither equal nor the least."
+        "text": "50°",
+        "rationale": "The value here, 30.4 m, is not the least in the column."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Scan the Salinity (g/kg) column for the least value, 34.13 g/kg, and read the depth in that row.",
+    "explanation": "Scan the Range (m) column for the least value, 26.1 m, and read the launch angle in that row.",
     "estimated_time_seconds": 40,
     "tags": [
       "science",
@@ -199,29 +199,29 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Ocean Salinity and Depth",
+      "title": "Launch Angle and Range",
       "table": {
-        "caption": "Table 1. Salinity of seawater measured at several depths at one station.",
+        "caption": "Table 1. Horizontal distance traveled by a ball launched at several angles.",
         "headers": [
-          "Depth (m)",
-          "Salinity (g/kg)"
+          "Launch angle (°)",
+          "Range (m)"
         ],
         "rows": [
           [
-            "200",
-            "34.13"
+            "30",
+            "28.3"
           ],
           [
-            "300",
-            "34.56"
+            "40",
+            "31.3"
           ],
           [
-            "400",
-            "34.84"
+            "50",
+            "30.4"
           ],
           [
-            "500",
-            "35.01"
+            "60",
+            "26.1"
           ]
         ]
       }
@@ -240,265 +240,37 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "table_lookup",
-    "prompt": "Based on Table 1, which pH produced a enzyme activity of 36 µmol/min?",
+    "prompt": "In Table 1, a value of 161 beats/min for the heart rate corresponds to which speed?",
     "choices": [
       {
         "id": "A",
-        "text": "pH 7",
-        "rationale": "At pH 7 the table lists 65 µmol/min, not 36 µmol/min."
+        "text": "12 km/h",
+        "rationale": "At 12 km/h the table lists 179 beats/min, not 161 beats/min."
       },
       {
         "id": "B",
-        "text": "pH 8",
-        "rationale": "At pH 8 the table lists 56 µmol/min, not 36 µmol/min."
+        "text": "6 km/h",
+        "rationale": "At 6 km/h the table lists 123 beats/min, not 161 beats/min."
       },
       {
         "id": "C",
-        "text": "pH 6",
-        "rationale": "Correct. Find 36 µmol/min in the Enzyme activity (µmol/min) column and read the pH in the same row."
+        "text": "10 km/h",
+        "rationale": "Correct. Find 161 beats/min in the Heart rate (beats/min) column and read the speed in the same row."
       },
       {
         "id": "D",
-        "text": "pH 5",
-        "rationale": "At pH 5 the table lists 9 µmol/min, not 36 µmol/min."
+        "text": "8 km/h",
+        "rationale": "At 8 km/h the table lists 142 beats/min, not 161 beats/min."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Search the Enzyme activity (µmol/min) column for 36 µmol/min; it appears in the row where pH is pH 6.",
+    "explanation": "Search the Heart rate (beats/min) column for 161 beats/min; it appears in the row where speed is 10 km/h.",
     "estimated_time_seconds": 40,
     "tags": [
       "science",
       "data-representation",
       "lookup",
       "family:dr_inverse_lookup"
-    ],
-    "stimulus": {
-      "type": "table",
-      "title": "Enzyme Activity and pH",
-      "table": {
-        "caption": "Table 1. Activity of an enzyme in solutions of several pH values.",
-        "headers": [
-          "pH",
-          "Enzyme activity (µmol/min)"
-        ],
-        "rows": [
-          [
-            "5",
-            "9"
-          ],
-          [
-            "6",
-            "36"
-          ],
-          [
-            "7",
-            "65"
-          ],
-          [
-            "8",
-            "56"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "science:invlookup;v=36;col=1"
-  },
-  {
-    "question_id": "act-science-data-representation-easy-q05",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "science",
-    "section": "interpretation_of_data",
-    "skill": "data_representation",
-    "lesson_id": "act-science-data-representation-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "figure_reading",
-    "prompt": "Based on Figure 1, the boiling point of the water at an altitude of 1500 m was approximately:",
-    "choices": [
-      {
-        "id": "A",
-        "text": "96.10 °C",
-        "rationale": "This is halfway between the point at 1500 m and its neighbour at 1000 m, not the height of the point itself."
-      },
-      {
-        "id": "B",
-        "text": "98.4 °C",
-        "rationale": "This is the height of the point at 500 m, a different position on the horizontal axis."
-      },
-      {
-        "id": "C",
-        "text": "95.3 °C",
-        "rationale": "Correct. The point plotted at 1500 m on the horizontal axis sits at about 95.3 °C on the vertical axis."
-      },
-      {
-        "id": "D",
-        "text": "96.9 °C",
-        "rationale": "This is the height of the point at 1000 m, a different position on the horizontal axis."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Find 1500 m on the horizontal axis, move up to the plotted point, and read its height on the vertical axis: about 95.3 °C.",
-    "estimated_time_seconds": 45,
-    "tags": [
-      "science",
-      "data-representation",
-      "figure",
-      "family:dr_figure_read"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "title": "Altitude and Boiling Point",
-      "figure": {
-        "kind": "scatter",
-        "points": [
-          [
-            0.0,
-            100.0
-          ],
-          [
-            500.0,
-            98.4
-          ],
-          [
-            1000.0,
-            96.9
-          ],
-          [
-            1500.0,
-            95.3
-          ]
-        ],
-        "xlabel": "Altitude (m)",
-        "ylabel": "Boiling point (°C)",
-        "caption": "Figure 1. Boiling point (°C) (vertical axis) versus Altitude (m) (horizontal axis). Each point is one trial."
-      }
-    },
-    "answer_verification": "science:fig_lookup;x=1500"
-  },
-  {
-    "question_id": "act-science-data-representation-easy-q06",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "science",
-    "section": "interpretation_of_data",
-    "skill": "data_representation",
-    "lesson_id": "act-science-data-representation-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "table_lookup",
-    "prompt": "According to Table 1, the volume of base needed at 0.1 mol/L, expressed in L, was:",
-    "choices": [
-      {
-        "id": "A",
-        "text": "17300 L",
-        "rationale": "This converts in the wrong direction (divides instead of multiplying, or the reverse)."
-      },
-      {
-        "id": "B",
-        "text": "0.0173 L",
-        "rationale": "Correct. 17.3 mL × 0.001 = 0.0173 L."
-      },
-      {
-        "id": "C",
-        "text": "17.3 L",
-        "rationale": "This keeps the number from the table but changes only the unit label; mL must be converted to L."
-      },
-      {
-        "id": "D",
-        "text": "0.173 L",
-        "rationale": "This is off by a factor of 10; recheck the conversion factor."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Read 17.3 mL from the table, then convert: 1 mL = 0.001 L, so 17.3 × 0.001 = 0.0173 L.",
-    "estimated_time_seconds": 55,
-    "tags": [
-      "science",
-      "data-representation",
-      "units",
-      "family:dr_unit_convert"
-    ],
-    "stimulus": {
-      "type": "table",
-      "title": "Acid Concentration and Titration",
-      "table": {
-        "caption": "Table 1. Volume of base solution needed to neutralize 25 mL of acid at several acid concentrations.",
-        "headers": [
-          "Acid concentration (mol/L)",
-          "Volume of base (mL)"
-        ],
-        "rows": [
-          [
-            "0.05",
-            "8.6"
-          ],
-          [
-            "0.1",
-            "17.3"
-          ],
-          [
-            "0.15",
-            "25.9"
-          ],
-          [
-            "0.2",
-            "34.5"
-          ],
-          [
-            "0.25",
-            "43.2"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "science:convert;x=0.1;col=1;mult=0.001"
-  },
-  {
-    "question_id": "act-science-data-representation-easy-q07",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "science",
-    "section": "interpretation_of_data",
-    "skill": "data_representation",
-    "lesson_id": "act-science-data-representation-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "figure_reading",
-    "prompt": "Which description best matches a graph of heart rate versus speed drawn from Table 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "a curve rising from left to right that becomes less steep",
-        "rationale": "The sizes of the row-to-row changes do not fit this shape."
-      },
-      {
-        "id": "B",
-        "text": "a curve rising from left to right that becomes steeper and steeper",
-        "rationale": "The sizes of the row-to-row changes do not fit this shape."
-      },
-      {
-        "id": "C",
-        "text": "a straight line rising from left to right",
-        "rationale": "Correct. The row-to-row changes (21, 21, 21) give exactly this shape."
-      },
-      {
-        "id": "D",
-        "text": "a curve falling from left to right that flattens out",
-        "rationale": "The values would have to fall; they rise."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The changes between consecutive rows are 21, 21, 21; plotted, the heart rate forms a straight line rising from left to right.",
-    "estimated_time_seconds": 60,
-    "tags": [
-      "science",
-      "data-representation",
-      "graph-shape",
-      "family:dr_graph_shape"
     ],
     "stimulus": {
       "type": "table",
@@ -512,24 +284,252 @@
         "rows": [
           [
             "6",
-            "131"
+            "123"
           ],
           [
             "8",
-            "152"
+            "142"
           ],
           [
             "10",
-            "173"
+            "161"
           ],
           [
             "12",
-            "194"
+            "179"
           ]
         ]
       }
     },
-    "answer_verification": "science:shape;col=1;expect=inc_const"
+    "answer_verification": "science:invlookup;v=161;col=1"
+  },
+  {
+    "question_id": "act-science-data-representation-easy-q05",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "science",
+    "section": "interpretation_of_data",
+    "skill": "data_representation",
+    "lesson_id": "act-science-data-representation-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "figure_reading",
+    "prompt": "Based on Figure 1, the rate of photosynthesis at a light intensity of 500 µmol/m²/s was approximately:",
+    "choices": [
+      {
+        "id": "A",
+        "text": "29.6 bubbles/min",
+        "rationale": "This is the height of the point at 600 µmol/m²/s, a different position on the horizontal axis."
+      },
+      {
+        "id": "B",
+        "text": "28.8 bubbles/min",
+        "rationale": "Correct. The point plotted at 500 µmol/m²/s on the horizontal axis sits at about 28.8 bubbles/min on the vertical axis."
+      },
+      {
+        "id": "C",
+        "text": "28.25 bubbles/min",
+        "rationale": "This is halfway between the point at 500 µmol/m²/s and its neighbor at 400 µmol/m²/s, not the height of the point itself."
+      },
+      {
+        "id": "D",
+        "text": "27.7 bubbles/min",
+        "rationale": "This is the height of the point at 400 µmol/m²/s, a different position on the horizontal axis."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Find 500 µmol/m²/s on the horizontal axis, move up to the plotted point, and read its height on the vertical axis: about 28.8 bubbles/min.",
+    "estimated_time_seconds": 45,
+    "tags": [
+      "science",
+      "data-representation",
+      "figure",
+      "family:dr_figure_read"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "title": "Light and Photosynthesis",
+      "figure": {
+        "kind": "scatter",
+        "points": [
+          [
+            200.0,
+            23.2
+          ],
+          [
+            300.0,
+            26.0
+          ],
+          [
+            400.0,
+            27.7
+          ],
+          [
+            500.0,
+            28.8
+          ],
+          [
+            600.0,
+            29.6
+          ]
+        ],
+        "xlabel": "Light intensity (µmol/m²/s)",
+        "ylabel": "Bubbles per minute (bubbles/min)",
+        "caption": "Figure 1. Bubbles per minute (bubbles/min) (vertical axis) versus Light intensity (µmol/m²/s) (horizontal axis). Each point is one trial."
+      }
+    },
+    "answer_verification": "science:fig_lookup;x=500"
+  },
+  {
+    "question_id": "act-science-data-representation-easy-q06",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "science",
+    "section": "interpretation_of_data",
+    "skill": "data_representation",
+    "lesson_id": "act-science-data-representation-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "table_lookup",
+    "prompt": "According to Table 1, the tire pressure at 30 °C, expressed in Pa, was:",
+    "choices": [
+      {
+        "id": "A",
+        "text": "223.4 Pa",
+        "rationale": "This keeps the number from the table but changes only the unit label; kPa must be converted to Pa."
+      },
+      {
+        "id": "B",
+        "text": "223400 Pa",
+        "rationale": "Correct. 223.4 kPa × 1000 = 223400 Pa."
+      },
+      {
+        "id": "C",
+        "text": "0.2234 Pa",
+        "rationale": "This converts in the wrong direction (divides instead of multiplying, or the reverse)."
+      },
+      {
+        "id": "D",
+        "text": "2234000 Pa",
+        "rationale": "This is off by a factor of 10; recheck the conversion factor."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Read 223.4 kPa from the table, then convert: 1 kPa = 1000 Pa, so 223.4 × 1000 = 223400 Pa.",
+    "estimated_time_seconds": 55,
+    "tags": [
+      "science",
+      "data-representation",
+      "units",
+      "family:dr_unit_convert"
+    ],
+    "stimulus": {
+      "type": "table",
+      "title": "Temperature and Tire Pressure",
+      "table": {
+        "caption": "Table 1. Pressure in a sealed tire at several air temperatures.",
+        "headers": [
+          "Air temperature (°C)",
+          "Pressure (kPa)"
+        ],
+        "rows": [
+          [
+            "0",
+            "201.3"
+          ],
+          [
+            "10",
+            "208.7"
+          ],
+          [
+            "20",
+            "216.1"
+          ],
+          [
+            "30",
+            "223.4"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "science:convert;x=30;col=1;mult=1000"
+  },
+  {
+    "question_id": "act-science-data-representation-easy-q07",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "science",
+    "section": "interpretation_of_data",
+    "skill": "data_representation",
+    "lesson_id": "act-science-data-representation-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "figure_reading",
+    "prompt": "Which description best matches a graph of colony count versus antibiotic concentration drawn from Table 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "a curve falling from left to right that becomes steeper and steeper",
+        "rationale": "The sizes of the row-to-row changes do not fit this shape."
+      },
+      {
+        "id": "B",
+        "text": "a curve falling from left to right that flattens out",
+        "rationale": "Correct. The row-to-row changes (−194, −94, −46) give exactly this shape."
+      },
+      {
+        "id": "C",
+        "text": "a straight line falling from left to right",
+        "rationale": "The sizes of the row-to-row changes do not fit this shape."
+      },
+      {
+        "id": "D",
+        "text": "a curve rising from left to right that becomes less steep",
+        "rationale": "The values would have to rise; they fall."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The changes between consecutive rows are −194, −94, −46; plotted, the number of colonies forms a curve falling from left to right that flattens out.",
+    "estimated_time_seconds": 60,
+    "tags": [
+      "science",
+      "data-representation",
+      "graph-shape",
+      "family:dr_graph_shape"
+    ],
+    "stimulus": {
+      "type": "table",
+      "title": "Antibiotic Dose and Bacterial Growth",
+      "table": {
+        "caption": "Table 1. Number of bacterial colonies on plates with several antibiotic concentrations.",
+        "headers": [
+          "Antibiotic concentration (µg/mL)",
+          "Colony count (colonies)"
+        ],
+        "rows": [
+          [
+            "0",
+            "377"
+          ],
+          [
+            "5",
+            "183"
+          ],
+          [
+            "10",
+            "89"
+          ],
+          [
+            "15",
+            "43"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "science:shape;col=1;expect=dec_slow"
   },
   {
     "question_id": "act-science-data-representation-easy-q08",
@@ -543,31 +543,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "table_lookup",
-    "prompt": "Based on Table 1, the percent of seeds that sprouted recorded at a soaking time of 20 h was:",
+    "prompt": "In Table 1, which of the following is the time for the reaction to finish at a catalyst mass of 6 mg?",
     "choices": [
       {
         "id": "A",
-        "text": "31%",
-        "rationale": "Correct. Find the row for 20 h and read across to the Seeds sprouted (%) column."
+        "text": "115 s",
+        "rationale": "This is the value in the row above, for 4 mg."
       },
       {
         "id": "B",
-        "text": "58%",
-        "rationale": "This is the value for 12 h, a different row."
+        "text": "178 s",
+        "rationale": "This is the value for 2 mg, a different row."
       },
       {
         "id": "C",
-        "text": "38.5%",
-        "rationale": "This averages the row for 20 h with its neighbour at 16 h instead of reading the row itself."
+        "text": "96.0 s",
+        "rationale": "This averages the row for 6 mg with its neighbor at 4 mg instead of reading the row itself."
       },
       {
         "id": "D",
-        "text": "46%",
-        "rationale": "This is the value in the row above, for 16 h."
+        "text": "77 s",
+        "rationale": "Correct. Find the row for 6 mg and read across to the Reaction time (s) column."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Locate 20 h in the Soaking time (h) column, then read the Seeds sprouted (%) entry in that row: 31%.",
+    "correct_choice": "D",
+    "explanation": "Locate 6 mg in the Mass of catalyst (mg) column, then read the Reaction time (s) entry in that row: 77 s.",
     "estimated_time_seconds": 40,
     "tags": [
       "science",
@@ -577,34 +577,34 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Seed Soaking and Germination",
+      "title": "Catalyst and Reaction Time",
       "table": {
-        "caption": "Table 1. Percent of radish seeds that sprouted after soaking for several lengths of time.",
+        "caption": "Table 1. Time for a reaction to finish with several masses of catalyst.",
         "headers": [
-          "Soaking time (h)",
-          "Seeds sprouted (%)"
+          "Mass of catalyst (mg)",
+          "Reaction time (s)"
         ],
         "rows": [
           [
-            "8",
-            "53"
+            "0",
+            "284"
           ],
           [
-            "12",
-            "58"
+            "2",
+            "178"
           ],
           [
-            "16",
-            "46"
+            "4",
+            "115"
           ],
           [
-            "20",
-            "31"
+            "6",
+            "77"
           ]
         ]
       }
     },
-    "answer_verification": "science:lookup;x=20;col=1"
+    "answer_verification": "science:lookup;x=6;col=1"
   },
   {
     "question_id": "act-science-data-representation-easy-q09",
@@ -618,7 +618,7 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_direction",
-    "prompt": "Which of the following best describes how the chirping rate changed as the air temperature increased from 15 °C to 27 °C?",
+    "prompt": "Which of the following best describes how the period of the pendulum changed as the length of the string increased from 20 cm to 100 cm?",
     "choices": [
       {
         "id": "A",
@@ -627,13 +627,13 @@
       },
       {
         "id": "B",
-        "text": "remained the same",
-        "rationale": "The values change from row to row, so they did not remain the same."
+        "text": "decreased only",
+        "rationale": "Every value is smaller than the one above it; the values never rise."
       },
       {
         "id": "C",
-        "text": "decreased only",
-        "rationale": "Every value is smaller than the one above it; the values never rise."
+        "text": "decreased, then increased",
+        "rationale": "The values would have to fall and then rise, which the table does not show."
       },
       {
         "id": "D",
@@ -642,7 +642,7 @@
       }
     ],
     "correct_choice": "A",
-    "explanation": "Compare each value with the one above it: the chirping rate increased.",
+    "explanation": "Compare each value with the one above it: the period of the pendulum increased.",
     "estimated_time_seconds": 45,
     "tags": [
       "science",
@@ -652,33 +652,33 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Temperature and Cricket Chirps",
+      "title": "Pendulum Period",
       "table": {
-        "caption": "Table 1. Number of chirps per minute made by a cricket at several air temperatures.",
+        "caption": "Table 1. Period of a pendulum measured at several string lengths.",
         "headers": [
-          "Air temperature (°C)",
-          "Chirps per minute (chirps/min)"
+          "Length of string (cm)",
+          "Period (s)"
         ],
         "rows": [
           [
-            "15",
-            "83"
+            "20",
+            "0.89"
           ],
           [
-            "18",
-            "106"
+            "40",
+            "1.26"
           ],
           [
-            "21",
-            "129"
+            "60",
+            "1.54"
           ],
           [
-            "24",
-            "152"
+            "80",
+            "1.78"
           ],
           [
-            "27",
-            "175"
+            "100",
+            "1.99"
           ]
         ]
       }
@@ -697,31 +697,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "extreme_value",
-    "prompt": "For which value of altitude in Table 1 was the boiling point of the water the least?",
+    "prompt": "Based on Table 1, at which time was the voltage of the battery greatest?",
     "choices": [
       {
         "id": "A",
-        "text": "1500 m",
-        "rationale": "The value here, 94.8 °C, is not the least in the column."
+        "text": "10 h",
+        "rationale": "This is where the voltage of the battery was least, the opposite extreme."
       },
       {
         "id": "B",
-        "text": "1000 m and 1500 m, which are tied",
-        "rationale": "The values there (96.5 and 94.8) are neither equal nor the least."
+        "text": "6 h and 8 h, which are tied",
+        "rationale": "The values there (1.24 and 1.10) are neither equal nor the greatest."
       },
       {
         "id": "C",
-        "text": "500 m",
-        "rationale": "This is where the boiling point of the water was greatest, the opposite extreme."
+        "text": "4 h",
+        "rationale": "Correct. The greatest value in the Voltage (V) column is 1.35 V, in the row for 4 h."
       },
       {
         "id": "D",
-        "text": "2000 m",
-        "rationale": "Correct. The least value in the Boiling point (°C) column is 93.0 °C, in the row for 2000 m."
+        "text": "6 h",
+        "rationale": "The value here, 1.24 V, is not the greatest in the column."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Scan the Boiling point (°C) column for the least value, 93.0 °C, and read the altitude in that row.",
+    "correct_choice": "C",
+    "explanation": "Scan the Voltage (V) column for the greatest value, 1.35 V, and read the time in that row.",
     "estimated_time_seconds": 40,
     "tags": [
       "science",
@@ -731,34 +731,34 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Altitude and Boiling Point",
+      "title": "Battery Voltage Over Time",
       "table": {
-        "caption": "Table 1. Boiling point of water measured at several altitudes.",
+        "caption": "Table 1. Voltage of a battery after several hours of powering a lamp.",
         "headers": [
-          "Altitude (m)",
-          "Boiling point (°C)"
+          "Time (h)",
+          "Voltage (V)"
         ],
         "rows": [
           [
-            "500",
-            "98.3"
+            "4",
+            "1.35"
           ],
           [
-            "1000",
-            "96.5"
+            "6",
+            "1.24"
           ],
           [
-            "1500",
-            "94.8"
+            "8",
+            "1.10"
           ],
           [
-            "2000",
-            "93.0"
+            "10",
+            "0.93"
           ]
         ]
       }
     },
-    "answer_verification": "science:extreme;mode=min;col=1"
+    "answer_verification": "science:extreme;mode=max;col=1"
   },
   {
     "question_id": "act-science-data-representation-easy-q11",
@@ -772,31 +772,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "table_lookup",
-    "prompt": "According to Table 1, the temperature of the water was 38.1 °C when the time since pouring was:",
+    "prompt": "Based on Table 1, which speed produced a stopping distance of 63.8 m?",
     "choices": [
       {
         "id": "A",
-        "text": "15 min",
-        "rationale": "At 15 min the table lists 51.2 °C, not 38.1 °C."
+        "text": "100 km/h",
+        "rationale": "At 100 km/h the table lists 92.7 m, not 63.8 m."
       },
       {
         "id": "B",
-        "text": "20 min",
-        "rationale": "At 20 min the table lists 43.8 °C, not 38.1 °C."
+        "text": "60 km/h",
+        "rationale": "At 60 km/h the table lists 40.1 m, not 63.8 m."
       },
       {
         "id": "C",
-        "text": "25 min",
-        "rationale": "Correct. Find 38.1 °C in the Water temperature (°C) column and read the time in the same row."
+        "text": "80 km/h",
+        "rationale": "Correct. Find 63.8 m in the Stopping distance (m) column and read the speed in the same row."
       },
       {
         "id": "D",
-        "text": "10 min",
-        "rationale": "At 10 min the table lists 60.9 °C, not 38.1 °C."
+        "text": "40 km/h",
+        "rationale": "At 40 km/h the table lists 21.5 m, not 63.8 m."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Search the Water temperature (°C) column for 38.1 °C; it appears in the row where time is 25 min.",
+    "explanation": "Search the Stopping distance (m) column for 63.8 m; it appears in the row where speed is 80 km/h.",
     "estimated_time_seconds": 40,
     "tags": [
       "science",
@@ -806,38 +806,38 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Cooling Curve",
+      "title": "Speed and Stopping Distance",
       "table": {
-        "caption": "Table 1. Temperature of hot water in an open cup at several times after pouring.",
+        "caption": "Table 1. Distance needed for a car to stop from several speeds.",
         "headers": [
-          "Time since pouring (min)",
-          "Water temperature (°C)"
+          "Speed (km/h)",
+          "Stopping distance (m)"
         ],
         "rows": [
           [
-            "5",
-            "73.7"
+            "40",
+            "21.5"
           ],
           [
-            "10",
-            "60.9"
+            "60",
+            "40.1"
           ],
           [
-            "15",
-            "51.2"
+            "80",
+            "63.8"
           ],
           [
-            "20",
-            "43.8"
+            "100",
+            "92.7"
           ],
           [
-            "25",
-            "38.1"
+            "120",
+            "126.8"
           ]
         ]
       }
     },
-    "answer_verification": "science:invlookup;v=38.1;col=1"
+    "answer_verification": "science:invlookup;v=63.8;col=1"
   },
   {
     "question_id": "act-science-data-representation-easy-q12",
@@ -851,31 +851,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "figure_reading",
-    "prompt": "Based on Figure 1, the heart rate at a speed of 12 km/h was approximately:",
+    "prompt": "Based on Figure 1, the length of the glacier in 2009 was approximately:",
     "choices": [
       {
         "id": "A",
-        "text": "150 beats/min",
-        "rationale": "This is the height of the point at 8 km/h, a different position on the horizontal axis."
+        "text": "8.98 km",
+        "rationale": "Correct. The point plotted at 2009 on the horizontal axis sits at about 8.98 km on the vertical axis."
       },
       {
         "id": "B",
-        "text": "193 beats/min",
-        "rationale": "Correct. The point plotted at 12 km/h on the horizontal axis sits at about 193 beats/min on the vertical axis."
+        "text": "8.79 km",
+        "rationale": "This is the height of the point at 2011, a different position on the horizontal axis."
       },
       {
         "id": "C",
-        "text": "182.5 beats/min",
-        "rationale": "This is halfway between the point at 12 km/h and its neighbour at 10 km/h, not the height of the point itself."
+        "text": "9.15 km",
+        "rationale": "This is the height of the point at 2007, a different position on the horizontal axis."
       },
       {
         "id": "D",
-        "text": "172 beats/min",
-        "rationale": "This is the height of the point at 10 km/h, a different position on the horizontal axis."
+        "text": "9.065 km",
+        "rationale": "This is halfway between the point at 2009 and its neighbor at 2007, not the height of the point itself."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Find 12 km/h on the horizontal axis, move up to the plotted point, and read its height on the vertical axis: about 193 beats/min.",
+    "correct_choice": "A",
+    "explanation": "Find 2009 on the horizontal axis, move up to the plotted point, and read its height on the vertical axis: about 8.98 km.",
     "estimated_time_seconds": 45,
     "tags": [
       "science",
@@ -885,36 +885,36 @@
     ],
     "stimulus": {
       "type": "figure",
-      "title": "Exercise Intensity and Heart Rate",
+      "title": "Glacier Length Over Time",
       "figure": {
         "kind": "scatter",
         "points": [
           [
-            4.0,
-            108.0
+            2005.0,
+            9.28
           ],
           [
-            6.0,
-            129.0
+            2007.0,
+            9.15
           ],
           [
-            8.0,
-            150.0
+            2009.0,
+            8.98
           ],
           [
-            10.0,
-            172.0
+            2011.0,
+            8.79
           ],
           [
-            12.0,
-            193.0
+            2013.0,
+            8.58
           ]
         ],
-        "xlabel": "Treadmill speed (km/h)",
-        "ylabel": "Heart rate (beats/min)",
-        "caption": "Figure 1. Heart rate (beats/min) (vertical axis) versus Treadmill speed (km/h) (horizontal axis). Each point is one trial."
+        "xlabel": "Year",
+        "ylabel": "Glacier length (km)",
+        "caption": "Figure 1. Glacier length (km) (vertical axis) versus Year (horizontal axis). Each point is one trial."
       }
     },
-    "answer_verification": "science:fig_lookup;x=12"
+    "answer_verification": "science:fig_lookup;x=2009"
   }
 ]

@@ -440,7 +440,7 @@ verification).
 | `verify_math_questions.md` | Check math answer correctness. |
 | `verify_rw_questions.md` | Check grammar/reading question correctness. |
 | `convert_to_schema.md` | Convert drafted content into schema-exact JSON/YAML. |
-| `generate_act_math_questions.md` | ACT Math (5 choices, no grid-ins, ACT skill map). |
+| `generate_act_math_questions.md` | ACT Math (4 choices since the 2025 enhancements, no grid-ins, ACT skill map). |
 | `generate_act_english_questions.md` | ACT English in the bracketed-portion / NO CHANGE format. |
 | `generate_act_science_questions.md` | ACT Science (data, research summaries, conflicting viewpoints). |
 

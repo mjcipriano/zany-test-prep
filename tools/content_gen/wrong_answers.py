@@ -3,7 +3,7 @@
 The history and concept generators used to fill a question's wrong options
 with the right answers of other questions (another development's cause,
 another term's definition). A student could then rule options out by
-recognising where they belonged instead of by knowing the material. The
+recognizing where they belonged instead of by knowing the material. The
 tables parsed here hold wrong answers written about the development or term
 the question asks about: a changed detail, a reversed outcome, a common
 mix-up.

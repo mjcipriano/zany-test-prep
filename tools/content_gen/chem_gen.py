@@ -13,7 +13,7 @@ from .physics_gen import q
 
 def count(rng, prompt, val, wrong, **kw):
     """Multiple choice whose answer is a whole-number count; spare options are
-    neighbouring whole numbers."""
+    neighboring whole numbers."""
     spare = [(v, "Recount carefully.") for v in (val + 1, val + 2, max(val - 1, 0), val + 3, val + 4)]
     return num(rng, prompt, val, list(wrong) + spare, fmt=lambda v: str(int(v)), **kw)
 
@@ -1014,7 +1014,7 @@ def rx_types(rng, d):
                     [(SPECTATOR_EQ[m], "Those ions stay dissolved; they are spectators.")]
                     + [(o, "Use the ions actually present in these two reactants.") for o in others[:3]],
                     sub="net_ionic", tags=["reactions", "net_ionic"],
-                    why=f"Strong electrolytes are written as ions; cancelling the spectator ions ({s}) leaves {n}.")
+                    why=f"Strong electrolytes are written as ions; canceling the spectator ions ({s}) leaves {n}.")
     return classify(rng, [(m, s, f"The net ionic equation is {n}; the ions left unchanged are {s}.") for m, _, n, s in MIXES],
                     "Which are the spectator ions when {x} are combined?", sub="net_ionic", tags=["reactions", "net_ionic"],
                     labels=["H⁺ and OH⁻", "Ag⁺ and Cl⁻"],
@@ -1107,7 +1107,7 @@ def ki_order(rng, d):
 
 
 def ki_half_life(rng, d):
-    """First-order decay and recognising reaction order."""
+    """First-order decay and recognizing reaction order."""
     half, n = rng.choice([5, 8, 10, 12, 20, 30]), rng.randint(2, 4)
     m0 = rng.choice([80, 160, 240, 400, 64])
     unit = rng.choice(["min", "s", "days", "h"])
@@ -2544,7 +2544,7 @@ def ki_mechanism(rng, d):
     return text(rng, mech + "What is the overall balanced equation for the reaction?", overall,
                 [(w, "Add the steps and cancel any species that appears on both sides.") for w in wrong_overall],
                 sub="mechanisms", tags=["kinetics", "mechanism"],
-                why=f"Adding the two steps and cancelling the intermediate {inter} gives {overall}.")
+                why=f"Adding the two steps and canceling the intermediate {inter} gives {overall}.")
 
 
 PHASES = [("water", "H₂O", 18, 6.0, 41), ("ethanol", "C₂H₅OH", 46, 5.0, 39), ("benzene", "C₆H₆", 78, 10, 31), ("ammonia", "NH₃", 17, 5.7, 23)]

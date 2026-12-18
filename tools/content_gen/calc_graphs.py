@@ -243,7 +243,7 @@ class Features:
             if nd["kind"] in ("cusp", "vtan") and min(abs(d1), abs(d2)) < 0.5:
                 return False
             # A piece that ends in a cusp or a vertical tangent is drawn from a power curve, whose slope at its
-            # other end cannot be chosen: a neighbour that needs a set slope there (a smooth turn, a corner of a
+            # other end cannot be chosen: a neighbor that needs a set slope there (a smooth turn, a corner of a
             # given sharpness) or is itself such a piece is not allowed.
             if nd["kind"] in ("cusp", "vtan") and any(0 <= j < len(nodes) and nodes[j]["kind"] in ("cusp", "vtan", "smooth", "corner")
                                                       for j in (i - 1, i + 1)):
@@ -610,10 +610,10 @@ class Cubic:
         return (f"a {hi} point at {pt((self.x(-1), self.c + self.A))} and a {lo} point at {pt((self.x(1), self.c - self.A))}, "
                 f"changing the way it bends at {pt((self.mid, self.c))}")
 
-    def fig(self, labelled, caption="Graph of f"):
+    def fig(self, labeled, caption="Graph of f"):
         """The curve with named points ``[(name, x)]`` marked on it."""
-        pts = [G.point(round(x, 3), round(self.f(x), 3), name) for name, x in labelled]
-        where = ", ".join(f"{name} at {pt((round(x, 2), round(self.f(x), 2)))}" for name, x in labelled)
+        pts = [G.point(round(x, 3), round(self.f(x), 3), name) for name, x in labeled]
+        where = ", ".join(f"{name} at {pt((round(x, 2), round(self.f(x), 2)))}" for name, x in labeled)
         alt = (f"Points marked on the curve: {where}. The curve {'rises' if self.A > 0 else 'falls'} from the lower left "
                f"edge of the grid, has {self.shape()}, and leaves through the {'upper' if self.A > 0 else 'lower'} right. "
                if self.A > 0 else
@@ -628,9 +628,9 @@ _NAMES = "PQRS"
 
 @retrying
 def gd_slope_signs(rng, d):
-    """The sign and size of f′ and f″ at labelled points of the graph of f."""
+    """The sign and size of f′ and f″ at labeled points of the graph of f."""
     cu = Cubic(rng)
-    intro = "The graph of the function f is shown, with labelled points on it. "
+    intro = "The graph of the function f is shown, with labeled points on it. "
     sign = lambda v: "positive" if v > 0 else "negative"
     if d == "easy":
         vs = rng.choice([[-1.6, -1, 0, 1], [-1, 0, 1, 1.6]])
@@ -1546,8 +1546,8 @@ def gb_area_between(rng, d):
     alt = (f"Line {names[0]} through {pt((p, line(p)))} and {pt((q, line(q)))}; parabola {names[1]} opening "
            f"{'up' if a > 0 else 'down'} with vertex {pt((h, v))}, through the same two points. Between x = {n_(p)} and "
            f"x = {n_(q)} the {'line' if a > 0 else 'parabola'} is on top and the region between the graphs is shaded and "
-           f"labelled R." + (f" Between x = {n_(q)} and x = {n_(r)} the {'parabola' if a > 0 else 'line'} is on top and the "
-                             f"region between the graphs is hatched and labelled S." if d == "medium" else "")
+           f"labeled R." + (f" Between x = {n_(q)} and x = {n_(r)} the {'parabola' if a > 0 else 'line'} is on top and the "
+                             f"region between the graphs is hatched and labeled S." if d == "medium" else "")
            + " " + axis_words(xr, yr))
     fig = G.graph("Graphs of f and g", "x", "y", xr, yr,
                   lines=[G.fn(names[0], line, xr[0], xr[1], n=2, color="ink"), G.fn(names[1], para, xr[0], xr[1], n=40, color="accent")],
@@ -1720,7 +1720,7 @@ def gb_logistic(rng, d):
     xr, yr = axes(0, T), axes(0, 5 * L // 4, L // 4)
     thing, unit = rng.choice([("fish in a lake", "fish"), ("deer in a forest", "deer"), ("bacteria in a dish, in thousands", "thousand bacteria"),
                               ("rabbits on an island", "rabbits"), ("trout in a pond", "trout")])
-    alt = (f"S-shaped curve from {pt((0, p0))} through {pt((ts, L // 2))}, levelling off just below a dashed horizontal line at "
+    alt = (f"S-shaped curve from {pt((0, p0))} through {pt((ts, L // 2))}, leveling off just below a dashed horizontal line at "
            f"{L}. It bends upward until {pt((ts, L // 2))}, where it is steepest, and bends downward after that. "
            + axis_words(xr, yr, "t (years)", "P"))
     fig = G.graph(f"Population of {thing.split(',')[0]}", "t (years)", "P", xr, yr,
@@ -1738,7 +1738,7 @@ def gb_logistic(rng, d):
     if d == "medium":
         if rng.random() < 0.5:
             return asknum(rng, fig, intro + "At what time t, in years, is the population growing fastest?", ts,
-                          [(0, "Growth is slow at the start, when the population is small."), (T, "By then the curve has nearly levelled off."),
+                          [(0, "Growth is slow at the start, when the population is small."), (T, "By then the curve has nearly leveled off."),
                            (2 * ts, "Growth is fastest where the curve is steepest, at half the carrying capacity."),
                            (Fraction(ts, 2), "Find where the population is half the carrying capacity."), (ts + 1, "Find where the curve is steepest."),
                            (ts - 1, "Find where the curve is steepest."), (ts + 2, "Find where the curve is steepest.")],
@@ -1840,10 +1840,10 @@ def _ellipse(rng, ccw, *, marks=(), start=None):
     alt = (f"Oval through ({a}, 0) and (0, {b}), arrowheads {'counter-clockwise' if ccw else 'clockwise'}"
            + "".join(f", {name} at {pt(tuple(round(v, 2) for v in xy(deg)))}" for name, deg in marks)
            + (f", start at {pt(tuple(round(v) for v in xy(start)))}" if start is not None else "") + ". "
-           f"Oval curve centred at the origin through ({a}, 0), (0, {b}), (−{a}, 0) and (0, −{b}), with arrowheads pointing "
+           f"Oval curve centered at the origin through ({a}, 0), (0, {b}), (−{a}, 0) and (0, −{b}), with arrowheads pointing "
            f"{'counter-clockwise' if ccw else 'clockwise'} around it. "
            + (f"Marked points: {', '.join(said)}. " if said else "")
-           + (f"The point labelled t = 0 is at {pt(tuple(round(v) for v in xy(start)))}. " if start is not None else "")
+           + (f"The point labeled t = 0 is at {pt(tuple(round(v) for v in xy(start)))}. " if start is not None else "")
            + f"Grid lines every 1 unit, from −{pl.half} to {pl.half} on both axes.")
     return a, b, pl.figure(els, alt, "A curve traced by a moving particle"), xy
 
@@ -1875,7 +1875,7 @@ def gp_parametric(rng, d):
         note = lambda deg: ("There the particle is moving straight up or down: the tangent is vertical." if deg % 180 == 0 else
                             "There the particle is moving straight left or right: the tangent is horizontal." if deg % 180 == 90 else
                             "There x and y are both changing, so the tangent is slanted.")
-        return ask(rng, fig, intro + f"At which of the labelled points is the line tangent to the curve {want}?", hit,
+        return ask(rng, fig, intro + f"At which of the labeled points is the line tangent to the curve {want}?", hit,
                    [(nm, note(deg)) for nm, deg in marks if nm != hit],
                    sub="parametric_derivatives", tags=["parametric", "tangent"],
                    why=f"The tangent is {want} where {'dx/dt = 0 and dy/dt ≠ 0' if want == 'vertical' else 'dy/dt = 0 and dx/dt ≠ 0'}: "
@@ -1889,7 +1889,7 @@ def gp_parametric(rng, d):
     wrong.append((eqs[(start, ccw)].format(a=b, b=a), f"The curve reaches {a} units left and right and {b} units up and down, not the reverse."))
     rng.shuffle(wrong)
     return ask(rng, fig, "A particle moves once around the curve shown, in the direction of the arrowheads, starting at the point "
-                         "labelled t = 0. Which parametric equations, for 0 ≤ t ≤ 2π, describe its motion?", right, wrong,
+                         "labeled t = 0. Which parametric equations, for 0 ≤ t ≤ 2π, describe its motion?", right, wrong,
                sub="parametric_derivatives", tags=["parametric", "equations"], est=110,
                why=f"At t = 0 the equations must give {pt(tuple(round(v) for v in xy(start)))}, and just after t = 0 the particle must move "
                    f"{'counter-clockwise' if ccw else 'clockwise'}. The curve reaches x = ±{a} and y = ±{b}. Only {right} does all of this.")
@@ -1954,9 +1954,9 @@ class PolarCurve:
 
     def words(self):
         if self.kind == "circle0":
-            return f"Circle of radius {self.a} centred at the pole"
+            return f"Circle of radius {self.a} centered at the pole"
         if self.kind == "circle":
-            return (f"Circle of diameter {self.a} that passes through the pole, with its centre on the ray θ = {_pi(self.axis)}, "
+            return (f"Circle of diameter {self.a} that passes through the pole, with its center on the ray θ = {_pi(self.axis)}, "
                     f"{n_(Fraction(self.a, 2))} unit{'s' if self.a != 2 else ''} from the pole")
         if self.kind == "rose":
             petals = self.n if self.n % 2 else 2 * self.n
@@ -2004,7 +2004,7 @@ def polar_plot(curves, *, shade=None, marks=(), caption="Polar graph", alt, rmax
         els.append(G.circle(x, y, 3.2, fill="ink", solid=True, stroke="ink"))
         els.append(G.text(x + round(15 * math.cos(t), 1), y - round(15 * math.sin(t), 1), name, size="m", halo=True))
     alt += (f" The grid has circles at every whole-number distance from the pole up to {rmax} and rays every π/6; the rays "
-            f"θ = 0, π/2, π and 3π/2 are labelled.")
+            f"θ = 0, π/2, π and 3π/2 are labeled.")
     return G.diagram(els, alt=plain(alt), height=300, width=300, caption=caption)
 
 
@@ -2028,10 +2028,10 @@ def polar_rivals(rng, cu):
     other = "sin" if cu.fn == "cos" else "cos"
     P = PolarCurve
     if cu.kind == "circle":
-        out = [(P("circle", cu.a, fn=other, sign=cu.sign), "That circle has its centre on a different ray: check which axis the circle sits on."),
+        out = [(P("circle", cu.a, fn=other, sign=cu.sign), "That circle has its center on a different ray: check which axis the circle sits on."),
                (P("circle", cu.a, fn=cu.fn, sign=-cu.sign), "That circle lies on the opposite side of the pole."),
                (P("circle", cu.a * 2, fn=cu.fn, sign=cu.sign), f"That circle has diameter {cu.a * 2}; read the farthest point from the pole."),
-               (P("circle0", cu.a), "That circle is centred at the pole; this one passes through it.")]
+               (P("circle0", cu.a), "That circle is centered at the pole; this one passes through it.")]
     elif cu.kind == "rose":
         out = [(P("rose", cu.a, n=cu.n, fn=other), "That rose is rotated: check whether a petal lies along the ray θ = 0."),
                (P("rose", cu.a, n=5 - cu.n, fn=cu.fn), "Count the petals: n petals when n is odd, 2n when n is even."),

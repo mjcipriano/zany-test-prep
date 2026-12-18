@@ -1,7 +1,7 @@
 """Original SAT/ACT-style Math question generators (item families).
 
 Every skill exposes several *families* per difficulty in ``FAMILIES`` (see
-``registry.py`` for the contract). A family is one recognisable question form;
+``registry.py`` for the contract). A family is one recognizable question form;
 the lesson builder round-robins across families so a lesson reads like a real
 test section instead of one template with new numbers.
 
@@ -3556,7 +3556,7 @@ def st_spread(rng, d):
     wide = sorted(center + rng.choice([-15, -10, -6, 6, 10, 15]) for _ in range(6))
     if d == "medium":
         # Labels always read A then B; randomise which data set is which. (The
-        # old code swapped the labelled pairs and then named the wide set by
+        # old code swapped the labeled pairs and then named the wide set by
         # position, so half the items keyed the tighter set as more spread.)
         wide_name = rng.choice("AB")
         tight_name = "B" if wide_name == "A" else "A"
@@ -3816,9 +3816,9 @@ def pb_single(rng, d):
         prompt = f"{bag} If one of the {thing} is chosen at random, what is the probability that it is {c}?"
         expl = f"{counts[c]} of the {total} {thing} are {c}: {counts[c]}/{total} = {num_str(val)}."
         ds = [(Fraction(counts[c], total - counts[c]), "Use the total count in the denominator, not the rest."),
-              (Fraction(total - counts[c], total), "This is the probability of NOT drawing that colour."),
-              (Fraction(counts[c] + 1, total), "Recount the favourable outcomes."),
-              (Fraction(1, 3), "The colours are not equally likely; use the counts.")]
+              (Fraction(total - counts[c], total), "This is the probability of NOT drawing that color."),
+              (Fraction(counts[c] + 1, total), "Recount the favorable outcomes."),
+              (Fraction(1, 3), "The colors are not equally likely; use the counts.")]
     elif d == "medium":
         if rng.random() < 0.5:
             c = rng.choice(colors)
@@ -3827,8 +3827,8 @@ def pb_single(rng, d):
             expl = f"P(not {c}) = 1 − {counts[c]}/{total} = {num_str(val)}."
             ds = [(Fraction(counts[c], total), f"This is the probability of drawing {c}."),
                   (Fraction(total - counts[c], counts[c]), "Keep the total in the denominator."),
-                  (Fraction(counts[c], total - counts[c]), "Compare favourable to total, not to the rest."),
-                  (Fraction(2, 3), "The colours are not equally likely.")]
+                  (Fraction(counts[c], total - counts[c]), "Compare favorable to total, not to the rest."),
+                  (Fraction(2, 3), "The colors are not equally likely.")]
         else:
             c1, c2 = rng.sample(colors, 2)
             k = counts[c1] + counts[c2]
@@ -3836,7 +3836,7 @@ def pb_single(rng, d):
             prompt = f"{bag} If one of the {thing} is selected at random, what is the probability that it is {c1} or {c2}?"
             expl = f"P({c1} or {c2}) = ({counts[c1]} + {counts[c2]})/{total} = {num_str(val)}."
             ds = [(Fraction(counts[c1], total), f"This counts only the {c1} {thing}."),
-                  (Fraction(total - k, total), "This is the probability of the third colour."),
+                  (Fraction(total - k, total), "This is the probability of the third color."),
                   (Fraction(counts[c1], total) * Fraction(counts[c2], total), "'Or' with disjoint outcomes adds probabilities; it doesn't multiply."),
                   (Fraction(k, total - k), "Use the total in the denominator.")]
     else:
@@ -3872,7 +3872,7 @@ def pb_compound(rng, d):
             expl = f"{ev[1]} of the 6 equally likely outcomes satisfy the condition: {ev[1]}/6 = {num_str(val)}."
             ds = [(Fraction(ev[1], 5), "The die has 6 outcomes, not 5."),
                   (Fraction(6 - ev[1], 6), "That is the probability of the complement."),
-                  (Fraction(ev[1] + 1, 6), "Recount the favourable outcomes."),
+                  (Fraction(ev[1] + 1, 6), "Recount the favorable outcomes."),
                   (Fraction(1, 6), "More than one outcome satisfies the condition.")]
         elif kind == "spinner":
             n = rng.randint(5, 12)
@@ -3926,7 +3926,7 @@ def pb_compound(rng, d):
         ds = [(Fraction(k, total) ** 2, "Without replacement, the second draw has one fewer {0} and one fewer total.".format(c)),
               (Fraction(k, total), "This is the probability for a single draw."),
               (Fraction(k * (k - 1), total * total), "Reduce the total by one on the second draw as well."),
-              (Fraction(2 * k, total), "Two draws of the same colour multiply, not add.")]
+              (Fraction(2 * k, total), "Two draws of the same color multiply, not add.")]
     else:
         c1, c2 = rng.sample(colors, 2)
         val = Fraction(counts[c1] * counts[c2], total * (total - 1))
@@ -5935,7 +5935,9 @@ def da_two_series(rng, d):
     elif d == "medium":
         diffs = [a - b for a, b in zip(vals, vals2)]
         i = max(range(n), key=lambda k: diffs[k])
-        if sorted(diffs)[-1] == sorted(diffs)[-2]:
+        # Draw again on a tie, and when no row's first column is the larger: "exceeds by
+        # the greatest amount" has no answer if nothing exceeds.
+        if sorted(diffs)[-1] == sorted(diffs)[-2] or max(diffs) <= 0:
             return da_two_series(rng, d)
         prompt = f"The table shows {unit} for {n} {cat.lower()}s split into {col1.lower()} and {col2.lower()} ({sum(totals)} in all). For which {cat.lower()} does {col1.lower()} exceed {col2.lower()} by the greatest amount?"
         correct = labs[i]

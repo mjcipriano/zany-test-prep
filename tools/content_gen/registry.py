@@ -1,6 +1,6 @@
 """Item-family registry shared by every content generator.
 
-A *family* is one recognisable question form for a skill ("solve ax+b=c",
+A *family* is one recognizable question form for a skill ("solve ax+b=c",
 "interpret the slope in context", "which equation models the situation", ...).
 Real SAT/ACT sections mix many forms of the same skill, so every skill exposes
 several families per difficulty and the lesson builder round-robins across

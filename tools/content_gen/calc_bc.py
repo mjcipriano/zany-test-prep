@@ -72,11 +72,15 @@ def bi_partial(rng, d):
                    why=f"Multiply by (x {sg(-a)}) and set x = {m(a)}: A = {c}/({m(a)} − ({m(b)})) = {m(val)}.")
     if d == "medium":
         k = F(c, a - b)
+
+        def co(v):
+            # a whole coefficient is written bare, so that "(6)·ln" and "6·ln" cannot both appear
+            return m(v) if v.denominator == 1 else f"({m(v)})"
         return text(rng, f"Which is the indefinite integral of {c}/({den}) with respect to x?",
-                    f"({m(k)})·ln|(x {sg(-a)})/(x {sg(-b)})| + C",
-                    [(f"({m(k)})·ln|(x {sg(-a)})(x {sg(-b)})| + C", "The two logarithms have opposite signs, giving a quotient."),
+                    f"{co(k)}·ln|(x {sg(-a)})/(x {sg(-b)})| + C",
+                    [(f"{co(k)}·ln|(x {sg(-a)})(x {sg(-b)})| + C", "The two logarithms have opposite signs, giving a quotient."),
                      (f"{c}·ln|{den}| + C", "Decompose into partial fractions before integrating."),
-                     (f"({m(-k)})·ln|(x {sg(-a)})/(x {sg(-b)})| + C", "Check which factor carries the positive coefficient."),
+                     (f"{co(-k)}·ln|(x {sg(-a)})/(x {sg(-b)})| + C", "Check which factor carries the positive coefficient."),
                      (f"−{c}/({den})² + C", "This is not a power-rule integral.")],
                     sub="partial_fractions", tags=["partial-fractions"],
                     why=f"The integrand is ({m(k)})(1/(x {sg(-a)}) − 1/(x {sg(-b)})); integrating gives a "
@@ -121,8 +125,8 @@ def bi_improper(rng, d):
                               ("1/√x", "The antiderivative 2√x grows without bound."),
                               ("1/(x + 1)", "The antiderivative ln(x + 1) grows without bound.")])
         return text(rng, f"What is the value of the integral of {fn} from x = 1 to ∞?", DIV,
-                    [("1", "Check the antiderivative's behaviour at infinity."), ("0", "The integrand tending to 0 is not enough for convergence."),
-                     ("2", "Check the antiderivative's behaviour at infinity."), ("ln 2", "The upper limit is infinity.")],
+                    [("1", "Check the antiderivative's behavior at infinity."), ("0", "The integrand tending to 0 is not enough for convergence."),
+                     ("2", "Check the antiderivative's behavior at infinity."), ("ln 2", "The upper limit is infinity.")],
                     sub="improper_integrals", tags=["improper"], why=why + " The integral diverges.")
     q, name = rng.choice([(F(1, 2), "1/√x"), (F(1, 3), "1/x^(1/3)"), (F(2, 3), "1/x^(2/3)"), (F(1, 1), "1/x"), (F(2, 1), "1/x²")])
     if q < 1:
@@ -224,7 +228,7 @@ def pp_slope(rng, d):
 
 
 def pp_speed(rng, d):
-    """Velocity vectors, speed and distance travelled."""
+    """Velocity vectors, speed and distance traveled."""
     p, q, h = rng.choice([(3, 4, 5), (4, 3, 5), (5, 12, 13), (12, 5, 13), (6, 8, 10), (8, 15, 17)])
     c = rng.randint(1, 3)
     t = rng.randint(1, 4)
@@ -484,7 +488,7 @@ def se_radius(rng, d):
     xc = f"(x {sg(-c)})"
     if d == "easy":
         return num(rng, f"What is the radius of convergence of the power series ∑ {xc}ⁿ/{b}ⁿ?", b,
-                   [(F(1, b), "The ratio test gives |x − c|/b < 1."), (abs(c) if abs(c) != b else b + 1, "That is the centre, not the radius."),
+                   [(F(1, b), "The ratio test gives |x − c|/b < 1."), (abs(c) if abs(c) != b else b + 1, "That is the center, not the radius."),
                     (b * b, "Solve |x − c|/b < 1 for |x − c|.")],
                    sub="power_series", tags=["series", "radius"],
                    why=f"The series is geometric with ratio {xc}/{b}; it converges when |x {sg(-c)}| < {b}.")
@@ -503,7 +507,7 @@ def se_radius(rng, d):
                 [(f"{m(lo)} < x < {m(hi)}", "At the left endpoint the series is the convergent alternating harmonic series."),
                  (f"{m(lo)} ≤ x ≤ {m(hi)}", "At the right endpoint the series is the divergent harmonic series."),
                  (f"{m(lo)} < x ≤ {m(hi)}", "Check each endpoint: the alternating one converges."),
-                 (f"{m(-b)} < x < {m(b)}", "The interval is centred at the series' centre.")],
+                 (f"{m(-b)} < x < {m(b)}", "The interval is centered at the series' center.")],
                 sub="power_series", tags=["series", "interval"],
                 why=f"The ratio test gives |x {sg(-c)}| < {b}. At x = {m(lo)} the series is alternating harmonic "
                     f"(converges); at x = {m(hi)} it is harmonic (diverges).")
@@ -543,7 +547,7 @@ def se_error(rng, d):
 
 
 def se_identify(rng, d):
-    """Recognise a function from its Maclaurin series (and vice versa)."""
+    """Recognize a function from its Maclaurin series (and vice versa)."""
     k = rng.randint(2, 6)
     forms = {
         f"{ekx(k)}": f"1 + {k}x + {k * k}x²/2! + {k ** 3}x³/3! + …",

@@ -16,6 +16,23 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   last edit; generated questions are read in samples from every family and tier.
 - Every question has an explanation of the right answer and a reason for each wrong one.
   A quotation in a question or explanation must appear in its passage word for word.
+- An equation that is solved by squaring is checked at every candidate, the boundary
+  included. √(x + k) = x − c was keyed as having one solution when x = c (both sides 0)
+  was a second. Draw the numbers so the rejected root is strictly on the wrong side.
+- A table that is called linear, quadratic or exponential is built from one rule. A
+  slope drawn afresh for every row gave "linear" tables with no constant difference.
+- Two options must not be one value written two ways: "6e¹" beside "6e", "(6)·ln" beside
+  "6·ln", √(1 + e²ˣ) beside √(1 + (eˣ)²). Write a power of e with `ep()`, a whole
+  coefficient without brackets, and watch for a wrong-answer recipe that happens to give
+  the right answer for one function (y = eˣ is its own derivative).
+- A number that decides the answer is compared as it is printed. An interval end that
+  rounds to 0 cannot be called above or below zero: draw again.
+- "Which exceeds the other by the most" needs something that exceeds: draw again when no
+  difference is positive.
+- When the answer is a probability, every option lies between 0 and 1 (`prob=True` in
+  the statistics helper).
+- Each of these has a test in `tools/tests/test_report_fixes.py` that works the answer
+  out again from what the question shows.
 
 ## 2. Wrong answers are written for their own question
 
@@ -86,6 +103,12 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - When the choices are labelled things in the figure (Point A to Point D), every label
   must be able to be the answer. Labelling the two ends of a pattern as A and D left the
   answer always B or C.
+- When each option has two parts (Situation 1 is X; Situation 2 is Y), lay the options
+  out as a two-by-two grid, so every name appears twice in its place. Changing one part
+  per wrong option made the key the option whose parts recurred most: all 673 such
+  questions could be answered without reading them.
+- Text the app writes is in American spelling (labeled, canceled, centered, color).
+  Quotations from British authors keep theirs.
 
 ## 4. Easy, medium and hard are different
 

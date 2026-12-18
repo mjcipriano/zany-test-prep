@@ -608,7 +608,7 @@ This room is their answer. We have given it four walls and three hundred volumes
 ])
 
 _p("hard", "On the Confidence of Maps", "an essay from a collection of travel writing", """
-There is no liar so courteous as a map. It tells you, in a clear hand and four colours, that the road runs from the village to the pass, and it tells you nothing of the washout at the third bend, the dog at the second farm, or the fact that the pass has been closed since October. It does not hesitate. A man who gave directions with such assurance would be asked how lately he had been there.
+There is no liar so courteous as a map. It tells you, in a clear hand and four colors, that the road runs from the village to the pass, and it tells you nothing of the washout at the third bend, the dog at the second farm, or the fact that the pass has been closed since October. It does not hesitate. A man who gave directions with such assurance would be asked how lately he had been there.
 
 I do not complain of this. A map that confessed its doubts would be of no use to anyone; we should stand at the crossroads reading footnotes until dark. The map's confidence is not a vice in the map. It is a bargain: we are given the whole country at a glance, and in exchange we agree to forget that a glance is all it is.
 
@@ -739,7 +739,7 @@ I shall write to the magistrate on Thursday. I do not ask you to sign. I ask onl
      "showing that the friend's rule, applied generally, leads to results no one could accept",
      ["appealing to the authority of the magistrate",
       "offering new facts about the footpath",
-      "comparing this landowner with others in neighbouring parishes who have closed paths"],
+      "comparing this landowner with others in neighboring parishes who have closed paths"],
      "“But consider what follows” introduces the consequences of measuring wrongs by size and duty by safety."),
     ("rea", "The phrase “by inches” contributes to the argument by suggesting that",
      "a great injustice can be carried out as a series of small steps",

@@ -46,7 +46,10 @@ def rc_function_type(rng, d):
     xs = list(range(0, 5))
     kind = pick(rng, d, ["linear", "quadratic"], ["linear", "quadratic", "exponential"], ["quadratic", "exponential"])
     if kind == "linear":
-        ys = [nz(rng, -4, 5) * x + rng.randint(-6, 6) for x in xs]
+        # One slope and one intercept for the whole table. (Five pairs are still drawn,
+        # so the questions that follow in the course keep their values.)
+        slope, start = [(nz(rng, -4, 5), rng.randint(-6, 6)) for _ in xs][0]
+        ys = [slope * x + start for x in xs]
         why = "The outputs change by a constant amount over equal input intervals."
     elif kind == "quadratic":
         a, b, c = nz(rng, -2, 3), nz(rng, -4, 4), rng.randint(-5, 5)
@@ -161,11 +164,11 @@ def rc_context(rng, d):
                  (f"The graph of P is a line on the interval.", "Many curves share the same average rate of change.")],
                 sub="average_rate", tags=["rate-of-change", "interpretation"],
                 why="An average rate of change is the net change divided by the length of the interval; it says "
-                    "nothing about the behaviour inside the interval.")
+                    "nothing about the behavior inside the interval.")
 
 
 # --------------------------------------------------------------------------- #
-# rational_functions (and polynomial behaviour)
+# rational_functions (and polynomial behavior)
 # --------------------------------------------------------------------------- #
 def rf_asymptote(rng, d):
     """Vertical asymptotes and holes."""
@@ -189,11 +192,11 @@ def rf_asymptote(rng, d):
                [(0, "Evaluate the simplified function at the hole's x-value."), (a, "That is the hole's x-coordinate."),
                 (F(a - c, a + b) if a + b else 1, "Keep the numerator's factor on top.")],
                sub="asymptotes_holes", tags=["rational", "hole"],
-               why=f"After cancelling, f(x) = (x {sg(b)})/(x {sg(-c)}); at x = {m(a)} that is {m(val)}.")
+               why=f"After canceling, f(x) = (x {sg(b)})/(x {sg(-c)}); at x = {m(a)} that is {m(val)}.")
 
 
 def rf_end_behavior(rng, d):
-    """End behaviour of rational and polynomial functions."""
+    """End behavior of rational and polynomial functions."""
     p, q = nz(rng, -6, 6), nz(rng, 2, 7)
     if d == "easy":
         n = rng.choice([2, 3, 4, 5])

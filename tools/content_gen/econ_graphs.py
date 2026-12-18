@@ -17,7 +17,7 @@ TAGS = ["graph"]
 
 def graph(caption, x_label, y_label, x_max, y_max, lines, *, x_step, y_step, points=(), guides=(), hlines=(),
           vlines=(), y_min=0):
-    """A figure of labelled straight lines on numbered axes. ``lines`` are
+    """A figure of labeled straight lines on numbered axes. ``lines`` are
     (label, [(x, y), ...]) or (label, points, {"dashed": True}). The alt text
     says where each line runs, for readers who cannot see the figure."""
     drawn, said = [], []

@@ -9,25 +9,40 @@
     "lesson_id": "psat89-math-statistics-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "What is the median of the data set 34, 21, 19, 15, 6, 5?",
-    "answer": {
-      "type": "numeric",
-      "value": 17,
-      "accepted": [
-        "17"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Ordered: 5, 6, 15, 19, 21, 34; the median is the average of 15 and 19: 17.",
-    "estimated_time_seconds": 80,
+    "prompt": "The data set 18, 19, 25, 28, 29, 29, 34 has mean 26. If the value 84 is added, by how much does the mean increase? (Round to the nearest hundredth.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7.25",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "58",
+        "rationale": "The outlier's excess is shared among all 8 values."
+      },
+      {
+        "id": "C",
+        "text": "10.5",
+        "rationale": "Compute the new mean, then subtract the old mean."
+      },
+      {
+        "id": "D",
+        "text": "33.25",
+        "rationale": "That is the new mean, not the increase."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "New mean = (182 + 84)/8 = 133/4; increase = 133/4 − 26 = 29/4. ≈ 7.25.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "grid-in",
-      "family:st_gridin"
+      "outlier",
+      "family:st_outlier_effect"
     ],
-    "answer_verification": "val=17"
+    "answer_verification": "inc=29/4"
   },
   {
     "question_id": "psat89-math-statistics-medium-b0002",
@@ -39,78 +54,33 @@
     "lesson_id": "psat89-math-statistics-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The ages of 5 volunteers are 20, 25, 22, 17, 16. What is the median age?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "9",
-        "rationale": "This is the range, not the median."
-      },
-      {
-        "id": "C",
-        "text": "16",
-        "rationale": "The median is the middle value of the ordered data, not the smallest."
-      },
-      {
-        "id": "D",
-        "text": "22",
-        "rationale": "Order the data first; the middle is the third value."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Order the data: 16, 17, 20, 22, 25. The middle value is 20.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "statistics",
-      "median",
-      "family:st_center_list"
-    ],
-    "answer_verification": "median=20"
-  },
-  {
-    "question_id": "psat89-math-statistics-medium-b0003",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat89-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "spread",
-    "prompt": "The table shows how many responses in two groups took each value (Group A: 16 responses, Group B: 17). Which statement about the means and standard deviations is true?",
+    "prompt": "The table shows how many responses in two groups took each value (Group A: 16 responses, Group B: 17). Which group's data has the greater standard deviation?",
     "choices": [
       {
         "id": "A",
-        "text": "The mean of Group A is greater than the mean of Group B, and Group B has the larger standard deviation.",
-        "rationale": "Group B's data clusters near the center, so its standard deviation is smaller."
+        "text": "Group B, because its responses cluster near the center.",
+        "rationale": "Clustering near the center means a SMALLER standard deviation."
       },
       {
         "id": "B",
-        "text": "The mean of Group A is less than the mean of Group B, and Group A has the larger standard deviation.",
-        "rationale": "Mean A = 2.88, mean B = 2.82."
+        "text": "Group B, because it has more responses at a single value.",
+        "rationale": "A tall peak at the center indicates less spread."
       },
       {
         "id": "C",
-        "text": "The mean of Group A is greater than the mean of Group B, and Group A has the larger standard deviation.",
+        "text": "Group A, because its responses are spread farther from the center.",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The two groups have the same mean and the same standard deviation.",
-        "rationale": "At least the spreads differ: one group clusters, the other does not."
+        "text": "The groups have the same standard deviation, because they have the same values.",
+        "rationale": "The frequencies differ, so the spreads differ."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Mean A = 2.88, mean B = 2.82; Group A's responses sit far from the center, so its standard deviation is larger.",
+    "explanation": "Group A has many responses at the extreme values and few in the middle, so its spread (standard deviation) is larger.",
     "estimated_time_seconds": 90,
     "tags": [
       "statistics",
@@ -159,7 +129,7 @@
     "answer_verification": "wide=A"
   },
   {
-    "question_id": "psat89-math-statistics-medium-b0004",
+    "question_id": "psat89-math-statistics-medium-b0003",
     "exam_id": "psat89",
     "exam_name": "PSAT 8/9",
     "domain": "math",
@@ -170,31 +140,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "spread",
-    "prompt": "What is the first quartile of the data set 39, 12, 8, 43, 17, 60, 49, 53?",
+    "prompt": "What is the interquartile range of the data set 39, 12, 8, 43, 17, 60, 49, 53?",
     "choices": [
       {
         "id": "A",
-        "text": "29/2",
-        "rationale": "Correct."
+        "text": "51",
+        "rationale": "Subtract Q1 from Q3."
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "That is the minimum/maximum, not a quartile."
+        "text": "52",
+        "rationale": "That is the range, not the interquartile range."
       },
       {
         "id": "C",
-        "text": "51",
-        "rationale": "That is the third quartile."
+        "text": "41",
+        "rationale": "That is the median."
       },
       {
         "id": "D",
-        "text": "41",
-        "rationale": "That is the median (second quartile)."
+        "text": "73/2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Order the data: 8, 12, 17, 39, 43, 49, 53, 60. The median is 41; the first quartile is the median of the lower half: 29/2.",
+    "correct_choice": "D",
+    "explanation": "Ordered: 8, 12, 17, 39, 43, 49, 53, 60. Q1 = 29/2, Q3 = 51; IQR = 51 − 29/2 = 73/2.",
     "estimated_time_seconds": 85,
     "tags": [
       "statistics",
@@ -202,6 +172,51 @@
       "family:st_quartiles"
     ],
     "answer_verification": "q1=29/2,q3=51"
+  },
+  {
+    "question_id": "psat89-math-statistics-medium-b0004",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat89-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "The data set 11, 11, 19, 19, 21, 22, 30 has mean 19 and median 19. If the value 91 is added to the set, which statistic changes by more?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Both change by the same amount.",
+        "rationale": "The mean is pulled by the outlier much more than the median."
+      },
+      {
+        "id": "B",
+        "text": "The median, which increases from 19 to 20.",
+        "rationale": "The median moves only to 20; the mean moves to 28."
+      },
+      {
+        "id": "C",
+        "text": "Neither changes, because one value cannot affect a summary statistic.",
+        "rationale": "Every value affects the mean."
+      },
+      {
+        "id": "D",
+        "text": "The mean, which increases from 19 to 28.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "New mean = (133 + 91)/8 = 28; new median = 20. The mean changes far more.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "statistics",
+      "outlier",
+      "family:st_outlier_effect"
+    ],
+    "answer_verification": "mean 19->28, median 19->20"
   },
   {
     "question_id": "psat89-math-statistics-medium-b0005",
@@ -214,40 +229,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "A data set consists of 6, 6, 27, 28, 38. If the value 59 is added to the set, what is the mean of the new data set? (Round to the nearest hundredth.)",
+    "subskill": "spread",
+    "prompt": "Data set A: 55, 55, 56, 57, 59, 59\nData set B: 42, 42, 47, 51, 51, 63\nWhich statement about the standard deviations of the two data sets is true?",
     "choices": [
       {
         "id": "A",
-        "text": "21",
-        "rationale": "That is the old mean."
+        "text": "The standard deviation of data set A is greater than that of data set B.",
+        "rationale": "Set A's values cluster tightly around 57; set B's are spread out."
       },
       {
         "id": "B",
-        "text": "164/5",
-        "rationale": "The count increases to 6 as well."
+        "text": "The two data sets have the same standard deviation.",
+        "rationale": "The spreads clearly differ."
       },
       {
         "id": "C",
-        "text": "59",
-        "rationale": "The mean is not the added value."
+        "text": "The standard deviation of data set B is greater than that of data set A.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "27.33",
-        "rationale": "Correct."
+        "text": "The standard deviation of data set A is greater because its values are larger.",
+        "rationale": "Standard deviation measures spread, not size."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "New total = 105 + 59 = 164; new count = 6; mean = 82/3. ≈ 27.33.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "Set B's values are far from the center; set A's are within 2 of it. Larger spread means larger standard deviation.",
+    "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "mean",
-      "change",
-      "family:st_change_effect"
+      "standard-deviation",
+      "family:st_spread"
     ],
-    "answer_verification": "val=82/3"
+    "answer_verification": "wide=B"
   },
   {
     "question_id": "psat89-math-statistics-medium-b0006",
@@ -260,39 +274,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "What is the range of the data set 39, 2, 7, 38, 17, 21, 35?",
+    "subskill": "mean_median_mode",
+    "prompt": "The mean of four numbers is 17. Three of the numbers are 9, 9, 21. What is the fourth number?",
     "choices": [
       {
         "id": "A",
-        "text": "21",
-        "rationale": "This is the median, not the range."
+        "text": "29",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "159/7",
-        "rationale": "This is the mean, not the range."
+        "text": "17",
+        "rationale": "That is the mean itself, not the missing number."
       },
       {
         "id": "C",
         "text": "39",
-        "rationale": "This is the greatest value, not the range."
+        "rationale": "That is the sum of the three known numbers."
       },
       {
         "id": "D",
-        "text": "37",
-        "rationale": "Correct."
+        "text": "68",
+        "rationale": "That is the total of all four; subtract the three shown."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Range = greatest − least = 39 − 2 = 37.",
-    "estimated_time_seconds": 65,
+    "correct_choice": "A",
+    "explanation": "The four numbers total 17×4 = 68; 68 − 39 = 29.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "range",
-      "family:st_spread"
+      "mean",
+      "family:st_missing_value"
     ],
-    "answer_verification": "range=37"
+    "answer_verification": "missing=29"
   },
   {
     "question_id": "psat89-math-statistics-medium-b0007",
@@ -305,39 +319,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "Arjun's scores on the first 5 quizzes were 9, 12, 38, 13, 39. What score does Arjun need on the sixth quiz for the mean of all 6 scores to be exactly 21?",
+    "subskill": "spread",
+    "prompt": "Data set A: 48, 48, 48, 50, 51, 52\nData set B: 44, 44, 56, 56, 60, 60\nWhich statement about the standard deviations of the two data sets is true?",
     "choices": [
       {
         "id": "A",
-        "text": "126",
-        "rationale": "That is the required total, not the last score."
+        "text": "The two data sets have the same standard deviation.",
+        "rationale": "The spreads clearly differ."
       },
       {
         "id": "B",
-        "text": "21",
-        "rationale": "The missing score must balance the others; it isn't simply the target mean."
+        "text": "The standard deviation of data set A is greater because its values are larger.",
+        "rationale": "Standard deviation measures spread, not size."
       },
       {
         "id": "C",
-        "text": "18",
-        "rationale": "Arithmetic slip."
+        "text": "The standard deviation of data set B is greater than that of data set A.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "15",
-        "rationale": "Correct."
+        "text": "The standard deviation of data set A is greater than that of data set B.",
+        "rationale": "Set A's values cluster tightly around 50; set B's are spread out."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Required total = 21 × 6 = 126; 126 − 111 = 15.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "Set B's values are far from the center; set A's are within 2 of it. Larger spread means larger standard deviation.",
+    "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "mean",
-      "family:st_missing_value"
+      "standard-deviation",
+      "family:st_spread"
     ],
-    "answer_verification": "missing=15"
+    "answer_verification": "wide=B"
   },
   {
     "question_id": "psat89-math-statistics-medium-b0008",
@@ -349,25 +363,40 @@
     "lesson_id": "psat89-math-statistics-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "What is the mean of the data set 24, 4, 17, 2, 28?",
-    "answer": {
-      "type": "numeric",
-      "value": 15,
-      "accepted": [
-        "15"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "75 ÷ 5 = 15.",
-    "estimated_time_seconds": 80,
+    "prompt": "The data set 10, 11, 14, 15, 17, 30, 36 has mean 19 and median 15. If the value 71 is added to the set, which statistic changes by more?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The mean, which increases from 19 to 51/2.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "The median, which increases from 15 to 16.",
+        "rationale": "The median moves only to 16; the mean moves to 51/2."
+      },
+      {
+        "id": "C",
+        "text": "Neither changes, because one value cannot affect a summary statistic.",
+        "rationale": "Every value affects the mean."
+      },
+      {
+        "id": "D",
+        "text": "Both change by the same amount.",
+        "rationale": "The mean is pulled by the outlier much more than the median."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "New mean = (133 + 71)/8 = 51/2; new median = 16. The mean changes far more.",
+    "estimated_time_seconds": 85,
     "tags": [
       "statistics",
-      "grid-in",
-      "family:st_gridin"
+      "outlier",
+      "family:st_outlier_effect"
     ],
-    "answer_verification": "val=15"
+    "answer_verification": "mean 19->51/2, median 15->16"
   },
   {
     "question_id": "psat89-math-statistics-medium-b0009",
@@ -380,39 +409,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "Data set A: 29, 45, 45, 49, 49, 49\nData set B: 37, 39, 39, 40, 40, 41\nWhich statement about the standard deviations of the two data sets is true?",
+    "subskill": "mean_median_mode",
+    "prompt": "What is the mean (average) of the data set 3, 30, 15, 26, 12, 27, 42, 21?",
     "choices": [
       {
         "id": "A",
-        "text": "The standard deviation of data set A is greater than that of data set B.",
-        "rationale": "Correct."
+        "text": "39",
+        "rationale": "This is the range, not the mean."
       },
       {
         "id": "B",
-        "text": "The standard deviation of data set B is greater because its values are larger.",
-        "rationale": "Standard deviation measures spread, not size."
+        "text": "47/2",
+        "rationale": "This is the median, not the mean."
       },
       {
         "id": "C",
-        "text": "The standard deviation of data set B is greater than that of data set A.",
-        "rationale": "Set B's values cluster tightly around 39; set A's are spread out."
+        "text": "22",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The two data sets have the same standard deviation.",
-        "rationale": "The spreads clearly differ."
+        "text": "23",
+        "rationale": "Recheck the sum before dividing."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Set A's values are far from the center; set B's are within 2 of it. Larger spread means larger standard deviation.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Mean = sum ÷ count = 176 ÷ 8 = 22.",
+    "estimated_time_seconds": 75,
     "tags": [
       "statistics",
-      "standard-deviation",
-      "family:st_spread"
+      "mean",
+      "family:st_center_list"
     ],
-    "answer_verification": "wide=A"
+    "answer_verification": "mean=22"
   },
   {
     "question_id": "psat89-math-statistics-medium-b0010",
@@ -424,40 +453,25 @@
     "lesson_id": "psat89-math-statistics-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "A sample of 5 packages had weights, in pounds, of 7, 25, 3, 6, 9. What is the mean weight?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "11",
-        "rationale": "Recheck the sum before dividing."
-      },
-      {
-        "id": "B",
-        "text": "7",
-        "rationale": "This is the median, not the mean."
-      },
-      {
-        "id": "C",
-        "text": "10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "22",
-        "rationale": "This is the range, not the mean."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Mean = sum ÷ count = 50 ÷ 5 = 10.",
-    "estimated_time_seconds": 75,
+    "prompt": "What is the mean of the data set 13, 17, 14, 23, 3?",
+    "answer": {
+      "type": "numeric",
+      "value": 14,
+      "accepted": [
+        "14"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "70 ÷ 5 = 14.",
+    "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "mean",
-      "family:st_center_list"
+      "grid-in",
+      "family:st_gridin"
     ],
-    "answer_verification": "mean=10"
+    "answer_verification": "val=14"
   },
   {
     "question_id": "psat89-math-statistics-medium-b0011",
@@ -470,39 +484,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The daily high temperatures, in °F, over 8 days were 37, 18, 12, 27, 12, 10, 4, 17. What was the median high temperature?",
+    "subskill": "spread",
+    "prompt": "What is the interquartile range of the data set 39, 29, 59, 17, 51, 47, 60, 58?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "The median is the middle value of the ordered data, not the smallest."
+        "text": "117/2",
+        "rationale": "Subtract Q1 from Q3."
       },
       {
         "id": "B",
-        "text": "33",
-        "rationale": "This is the range, not the median."
+        "text": "49",
+        "rationale": "That is the median."
       },
       {
         "id": "C",
-        "text": "29/2",
+        "text": "49/2",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "137/8",
-        "rationale": "This is the mean, not the median."
+        "text": "43",
+        "rationale": "That is the range, not the interquartile range."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Order the data: 4, 10, 12, 12, 17, 18, 27, 37. The two middle values are 12 and 17; their average is 29/2.",
-    "estimated_time_seconds": 75,
+    "explanation": "Ordered: 17, 29, 39, 47, 51, 58, 59, 60. Q1 = 34, Q3 = 117/2; IQR = 117/2 − 34 = 49/2.",
+    "estimated_time_seconds": 85,
     "tags": [
       "statistics",
-      "median",
-      "family:st_center_list"
+      "quartiles",
+      "family:st_quartiles"
     ],
-    "answer_verification": "median=29/2"
+    "answer_verification": "q1=34,q3=117/2"
   },
   {
     "question_id": "psat89-math-statistics-medium-b0012",
@@ -515,39 +529,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "The scores on a quiz were 5, 4, 28, 11, 14. What is the range of the scores?",
+    "subskill": "mean_median_mode",
+    "prompt": "What is the median of the data set 14, 9, 14, 17, 15?",
     "choices": [
       {
         "id": "A",
-        "text": "62/5",
-        "rationale": "This is the mean, not the range."
+        "text": "8",
+        "rationale": "This is the range, not the median."
       },
       {
         "id": "B",
-        "text": "28",
-        "rationale": "This is the greatest value, not the range."
+        "text": "9",
+        "rationale": "The median is the middle value of the ordered data, not the smallest."
       },
       {
         "id": "C",
-        "text": "24",
-        "rationale": "Correct."
+        "text": "69/5",
+        "rationale": "This is the mean, not the median."
       },
       {
         "id": "D",
-        "text": "11",
-        "rationale": "This is the median, not the range."
+        "text": "14",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Range = greatest − least = 28 − 4 = 24.",
-    "estimated_time_seconds": 65,
+    "correct_choice": "D",
+    "explanation": "Order the data: 9, 14, 14, 15, 17. The middle value is 14.",
+    "estimated_time_seconds": 75,
     "tags": [
       "statistics",
-      "range",
-      "family:st_spread"
+      "median",
+      "family:st_center_list"
     ],
-    "answer_verification": "range=24"
+    "answer_verification": "median=14"
   },
   {
     "question_id": "psat89-math-statistics-medium-b0013",
@@ -560,39 +574,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The data set 10, 16, 20, 20, 22, 31, 35 has mean 22. If the value 79 is added, by how much does the mean increase? (Round to the nearest hundredth.)",
+    "subskill": "spread",
+    "prompt": "What is the interquartile range of the data set 6, 53, 54, 28, 16, 58, 11, 60?",
     "choices": [
       {
         "id": "A",
-        "text": "9.88",
-        "rationale": "Compute the new mean, then subtract the old mean."
+        "text": "56",
+        "rationale": "Subtract Q1 from Q3."
       },
       {
         "id": "B",
-        "text": "29.12",
-        "rationale": "That is the new mean, not the increase."
+        "text": "85/2",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "57",
-        "rationale": "The outlier's excess is shared among all 8 values."
+        "text": "54",
+        "rationale": "That is the range, not the interquartile range."
       },
       {
         "id": "D",
-        "text": "7.12",
-        "rationale": "Correct."
+        "text": "81/2",
+        "rationale": "That is the median."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "New mean = (154 + 79)/8 = 233/8; increase = 233/8 − 22 = 57/8. ≈ 7.12.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "Ordered: 6, 11, 16, 28, 53, 54, 58, 60. Q1 = 27/2, Q3 = 56; IQR = 56 − 27/2 = 85/2.",
+    "estimated_time_seconds": 85,
     "tags": [
       "statistics",
-      "outlier",
-      "family:st_outlier_effect"
+      "quartiles",
+      "family:st_quartiles"
     ],
-    "answer_verification": "inc=57/8"
+    "answer_verification": "q1=27/2,q3=56"
   },
   {
     "question_id": "psat89-math-statistics-medium-b0014",
@@ -605,39 +619,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "What is the first quartile of the data set 6, 53, 54, 28, 16, 58, 11, 60?",
+    "subskill": "mean_median_mode",
+    "prompt": "The mean of the data set 4, 13, 24, 35, 39 is 23. If 5 is added to every value, what is the new mean?",
     "choices": [
       {
         "id": "A",
-        "text": "81/2",
-        "rationale": "That is the median (second quartile)."
+        "text": "115",
+        "rationale": "The values are shifted, not multiplied."
       },
       {
         "id": "B",
-        "text": "56",
-        "rationale": "That is the third quartile."
-      },
-      {
-        "id": "C",
-        "text": "27/2",
+        "text": "28",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "24",
+        "rationale": "Every value increases by 5, so the mean does too (not by 5/5)."
+      },
+      {
         "id": "D",
-        "text": "6",
-        "rationale": "That is the minimum/maximum, not a quartile."
+        "text": "23",
+        "rationale": "The mean shifts by the same amount as the data."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Order the data: 6, 11, 16, 28, 53, 54, 58, 60. The median is 81/2; the first quartile is the median of the lower half: 27/2.",
+    "correct_choice": "B",
+    "explanation": "Adding 5 to every value adds 5 to the mean: 23 + 5 = 28.",
     "estimated_time_seconds": 85,
     "tags": [
       "statistics",
-      "quartiles",
-      "family:st_quartiles"
+      "mean",
+      "change",
+      "family:st_change_effect"
     ],
-    "answer_verification": "q1=27/2,q3=56"
+    "answer_verification": "val=28"
   },
   {
     "question_id": "psat89-math-statistics-medium-b0015",
@@ -651,38 +666,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "Aria's scores on the first 4 quizzes were 14, 9, 23, 40. What score does Aria need on the fifth quiz for the mean of all 5 scores to be exactly 21?",
+    "prompt": "A sample of 8 packages had weights, in pounds, of 18, 18, 29, 9, 11, 14, 33, 4. What is the mean weight?",
     "choices": [
       {
         "id": "A",
-        "text": "105",
-        "rationale": "That is the required total, not the last score."
+        "text": "29",
+        "rationale": "This is the range, not the mean."
       },
       {
         "id": "B",
-        "text": "19",
-        "rationale": "Correct."
+        "text": "18",
+        "rationale": "Recheck the sum before dividing."
       },
       {
         "id": "C",
-        "text": "22",
-        "rationale": "Arithmetic slip."
+        "text": "16",
+        "rationale": "This is the median, not the mean."
       },
       {
         "id": "D",
-        "text": "21",
-        "rationale": "The missing score must balance the others; it isn't simply the target mean."
+        "text": "17",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Required total = 21 × 5 = 105; 105 − 86 = 19.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "Mean = sum ÷ count = 136 ÷ 8 = 17.",
+    "estimated_time_seconds": 75,
     "tags": [
       "statistics",
       "mean",
-      "family:st_missing_value"
+      "family:st_center_list"
     ],
-    "answer_verification": "missing=19"
+    "answer_verification": "mean=17"
   },
   {
     "question_id": "psat89-math-statistics-medium-b0016",
@@ -696,38 +711,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "What is the median of the data set 19, 4, 4, 17, 20?",
+    "prompt": "The mean of four numbers is 15. Three of the numbers are 29, 3, 26. What is the fourth number?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "The median is the middle value of the ordered data, not the smallest."
+        "text": "15",
+        "rationale": "That is the mean itself, not the missing number."
       },
       {
         "id": "B",
-        "text": "17",
+        "text": "2",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "64/5",
-        "rationale": "This is the mean, not the median."
+        "text": "58",
+        "rationale": "That is the sum of the three known numbers."
       },
       {
         "id": "D",
-        "text": "16",
-        "rationale": "This is the range, not the median."
+        "text": "60",
+        "rationale": "That is the total of all four; subtract the three shown."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Order the data: 4, 4, 17, 19, 20. The middle value is 17.",
-    "estimated_time_seconds": 75,
+    "explanation": "The four numbers total 15×4 = 60; 60 − 58 = 2.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "median",
-      "family:st_center_list"
+      "mean",
+      "family:st_missing_value"
     ],
-    "answer_verification": "median=17"
+    "answer_verification": "missing=2"
   },
   {
     "question_id": "psat89-math-statistics-medium-b0017",

@@ -428,6 +428,12 @@ Citizens United v. FEC :: the decision that limits on contributions to candidate
 free-rider problem :: the tendency of groups to form around narrow economic interests | the tendency of members to leave a group once it has won its goals
 lobbying :: attempts to win office by campaigning | contributions made to candidates' campaigns
 horse-race journalism :: news coverage that investigates wrongdoing by officials | news coverage that favors one party's point of view
+Declaration of Independence :: the 1787 document that set up the three branches of the national government | the 1777 document that joined the states in a loose league with a weak Congress
+Gettysburg Address :: Lincoln's 1863 order that declared enslaved people in the rebelling states to be free | Lincoln's 1865 speech that called for reunion "with malice toward none" as the war ended
+Federalist No. 39 :: the essay arguing that only a large republic can keep any single faction from taking control | the essay arguing that the Constitution would erase the states and set up one consolidated government
+Emancipation Proclamation :: the 1865 amendment to the Constitution that abolished slavery throughout the United States | Lincoln's 1863 speech at a battlefield cemetery on equality and government by the people
+free enterprise :: an economic system in which the government owns the largest industries and sets most prices | an economic system in which government spending is raised and lowered to steady the business cycle
+The Wealth of Nations :: John Maynard Keynes's 1936 book arguing that government should spend more when the economy slumps | Adam Smith's 1776 book arguing that a nation grows rich by limiting imports and storing up gold
 """)
 
 WRONG["bio"] = concepts("""

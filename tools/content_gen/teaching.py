@@ -1321,7 +1321,7 @@ TEACHING_SCREENS = {
     "probability": [
         {"title": "Favorable over total",
          "body": ("The probability of an event is (favorable outcomes) ÷ (total outcomes). "
-                  "For one marble from a bag, it's (that colour) ÷ (all marbles). Keep the "
+                  "For one marble from a bag, it's (that color) ÷ (all marbles). Keep the "
                   "TOTAL in the denominator."),
          "key_points": ["P = favorable ÷ total.",
                         "The denominator is the total number of outcomes."]},

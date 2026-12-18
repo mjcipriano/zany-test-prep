@@ -14,8 +14,9 @@ from .concept_gen import topic
 T = ["statistics"]
 
 
-def nq(rng, prompt, val, wrong, *, places=2, unit="", sub, why, tags=(), stim=None, pre=""):
-    """Numeric multiple choice with a fixed number of decimal places."""
+def nq(rng, prompt, val, wrong, *, places=2, unit="", sub, why, tags=(), stim=None, pre="", prob=False):
+    """Numeric multiple choice with a fixed number of decimal places. With ``prob``, the
+    answer is a probability and every option offered lies between 0 and 1."""
     def fmt(v):
         if pre == "$":
             return f"{'−' if round(v, 2) < 0 else ''}${abs(v):.2f}"
@@ -24,6 +25,10 @@ def nq(rng, prompt, val, wrong, *, places=2, unit="", sub, why, tags=(), stim=No
     seen.add(right)
     spare = [(val * k, "Recheck the set-up and the arithmetic.") for k in (2, 0.5, 1.5, 0.75, 3, 1.25)]
     spare += [(val + k, "Recheck the set-up and the arithmetic.") for k in (1, -1, 2, 10)]
+    if prob:
+        wrong = [(v, note) for v, note in wrong if 0 < v < 1]
+        spare = [(v, "Recheck which values of the variable qualify.") for v in
+                 (val / 2, (1 + val) / 2, val * 0.75, 1 - val, val * 1.25, val * 0.6, (2 + val) / 3) if 0 < v < 1]
     cands = list(wrong) + spare
     # Wrong answers fall on both sides of the right one, so left alone it is
     # rarely the largest or the smallest choice. Now and then, use only the
@@ -444,45 +449,116 @@ def rv_expected(rng, d):
               why=f"E(X) = {dec(ev)}. Variance = Σ(x − {dec(ev)})²·P(x) = {dec(var, 3)}, so SD = {dec(math.sqrt(var))}.")
 
 
-def rv_linear(rng, d):
-    """Linear transformations of a random variable."""
-    mu, sd = rng.randint(10, 40), rng.randint(2, 8)
-    a, b = rng.choice([2, 3, 4, 5]), rng.choice([5, 10, 20])
-    if d == "easy":
-        return nq(rng, f"X has mean {mu} and standard deviation {sd}. What is the mean of Y = {a}X + {b}?", a * mu + b,
-                  [(a * mu, "Add the constant."), (mu + b, "Multiply by the coefficient."), (a * (mu + b), "Multiply first, then add.")],
-                  sub="combining", tags=["linear_transformation"], why=f"E(Y) = {a}({mu}) + {b} = {a * mu + b}.")
-    if d == "medium":
-        return nq(rng, f"X has mean {mu} and standard deviation {sd}. What is the standard deviation of Y = {a}X + {b}?", a * sd,
-                  [(a * sd + b, "Adding a constant does not change spread."), (sd, "Multiplying rescales the spread."), (a * a * sd, "The variance, not the SD, is multiplied by the square.")],
-                  sub="combining", tags=["linear_transformation"], why=f"SD(Y) = {a}·SD(X) = {a * sd}; the constant {b} only shifts.")
-    s1, s2 = rng.choice([(3, 4), (6, 8), (5, 12), (8, 15), (9, 12)])
-    diff = rng.random() < 0.5
-    return nq(rng, f"X and Y are independent, with standard deviations {s1} and {s2}. What is the standard deviation of "
-                   f"X {'−' if diff else '+'} Y?", math.hypot(s1, s2),
-              [(s1 + s2, "Add variances, not standard deviations."), (abs(s1 - s2), "Variances add even for a difference."),
-               (s1 * s1 + s2 * s2, "Take the square root of the summed variances.")], sub="combining", tags=["independent"],
-              why=f"Variances add: {s1}² + {s2}² = {s1 * s1 + s2 * s2}, so the SD is {dec(math.hypot(s1, s2))}.")
+_RV_COUNTS = [("the number of customers in line at a bakery when a shopper arrives", "customers in line"),
+              ("the number of goals a team scores in a match", "goals"),
+              ("the number of defective bulbs in a box of four", "defective bulbs"),
+              ("the number of calls a help desk receives in one minute", "calls"),
+              ("the number of cars a randomly chosen household owns", "cars"),
+              ("the number of free throws a player makes in four attempts", "free throws made")]
+_RV_PROBS = [(0.1, 0.2, 0.4, 0.2, 0.1), (0.05, 0.25, 0.35, 0.25, 0.1), (0.3, 0.3, 0.2, 0.15, 0.05),
+             (0.15, 0.35, 0.25, 0.15, 0.1), (0.2, 0.25, 0.3, 0.15, 0.1), (0.4, 0.25, 0.2, 0.1, 0.05)]
 
 
-def rv_combine(rng, d):
-    """Means of sums and differences."""
-    m1, m2 = rng.randint(20, 60), rng.randint(5, 19)
-    n = rng.choice([3, 4, 5])
+def rv_table_prob(rng, d):
+    """Probabilities read from the distribution of a discrete random variable (Topic 2.8 of the revised course).
+    This and ``rv_meaning`` took the place of linear transformations and sums of random variables, which the
+    revision for 2026-27 removed."""
+    what, noun = rng.choice(_RV_COUNTS)
+    probs = rng.choice(_RV_PROBS)
+
+    def stim(hide=None):
+        return table(f"Probability distribution of X, {what}", ["x"] + [str(x) for x in range(5)],
+                     [["P(X = x)"] + ["?" if i == hide else dec(p) for i, p in enumerate(probs)]])
     if d == "easy":
-        return nq(rng, f"A commute has two parts with mean times {m1} and {m2} minutes. What is the mean total time?", m1 + m2,
-                  [(m1 - m2, "Add the means."), ((m1 + m2) / 2, "The total, not the average.")], unit=" minutes", sub="combining", tags=["sum"],
-                  why=f"Means add: {m1} + {m2} = {m1 + m2}.")
+        k = rng.randrange(5)
+        return nq(rng, f"X is {what}. One probability is missing from the table. What is P(X = {k})?", probs[k],
+                  [(1 - probs[k], "That is the sum of the other four. Subtract it from 1."),
+                   (0.2, "The five values need not be equally likely."),
+                   (min(p for i, p in enumerate(probs) if i != k) / 2, "The five probabilities must add to 1.")],
+                  prob=True, sub="probability_distributions", tags=["random_variable", "table"], stim=stim(k),
+                  why="The probabilities add to 1: 1 − (" + " + ".join(dec(p) for i, p in enumerate(probs) if i != k)
+                      + f") = {dec(probs[k])}.")
     if d == "medium":
-        return nq(rng, f"The weight of one apple has mean {m1 * 5} g. What is the mean total weight of {n} randomly chosen apples?",
-                  m1 * 5 * n, [(m1 * 5, "Add the mean once for each apple."), (m1 * 5 * math.sqrt(n), "The square root applies to standard deviations.")],
-                  unit=" g", sub="combining", tags=["sum"], why=f"{n} × {m1 * 5} = {m1 * 5 * n} g.")
-    sd = rng.choice([4, 6, 10])
-    return nq(rng, f"The weight of one apple has standard deviation {sd} g. For {n * n} apples chosen independently, what is the "
-                   f"standard deviation of the total weight?", sd * n,
-              [(sd * n * n, "Variances add; standard deviations do not."), (sd / n, "That is the SD of the mean weight."), (sd, "The total varies more than one apple.")],
-              unit=" g", sub="combining", tags=["sum", "independent"],
-              why=f"Variance of the total = {n * n}({sd}²), so SD = {sd}√{n * n} = {sd * n} g.")
+        k = rng.choice([1, 2, 3])
+        if rng.random() < 0.5:
+            val, words = sum(probs[k:]), f"at least {k}"
+            other = (sum(probs[k + 1:]), f"“At least {k}” includes {k} itself.")
+            why = " + ".join(dec(p) for p in probs[k:])
+        else:
+            val, words = sum(probs[:k + 1]), f"at most {k}"
+            other = (sum(probs[:k]), f"“At most {k}” includes {k} itself.")
+            why = " + ".join(dec(p) for p in probs[:k + 1])
+        return nq(rng, f"X is {what}. What is the probability that X is {words}?", val,
+                  [other, (probs[k], f"Add the probability of every value that is {words}."),
+                   (1 - val, "That is the probability of the other values.")],
+                  prob=True, sub="probability_distributions", tags=["random_variable", "table"], stim=stim(),
+                  why=f"P(X is {words}) = {why} = {dec(val)}.")
+    if rng.random() < 0.5:
+        a = rng.choice([0, 1])
+        b = a + 2
+        val = sum(probs[a + 1:b + 1])
+        return nq(rng, f"X is {what}. What is the probability that X is more than {a} but no more than {b}?", val,
+                  [(sum(probs[a:b + 1]), f"“More than {a}” leaves out {a}."), (sum(probs[a + 1:b]), f"“No more than {b}” includes {b}."),
+                   (1 - val, "That is the probability of the other values.")],
+                  prob=True, sub="probability_distributions", tags=["random_variable", "table"], stim=stim(),
+                  why=f"The values {a + 1} and {b} qualify: {dec(probs[a + 1])} + {dec(probs[b])} = {dec(val)}.")
+    k = rng.choice([2, 3])
+    top, bottom = sum(probs[k:]), 1 - probs[0]
+    return nq(rng, f"X is {what}. Given that X is at least 1, what is the probability that X is at least {k}?", top / bottom,
+              [(top, "Divide by the probability of the condition, P(X ≥ 1)."), (top * bottom, "Divide by P(X ≥ 1); do not multiply."),
+               (sum(probs[k + 1:]) / bottom, f"“At least {k}” includes {k} itself.")],
+              places=3, prob=True, sub="probability_distributions", tags=["random_variable", "table", "conditional"], stim=stim(),
+              why=f"P(X ≥ {k} | X ≥ 1) = P(X ≥ {k}) ÷ P(X ≥ 1) = {dec(top)} ÷ {dec(bottom)} = {dec(top / bottom, 3)}.")
+
+
+_RV_MEANING = [("the number of customers who come to a food truck in an hour", "12.4", "3.1", "customers", "hour"),
+               ("the number of points a player scores in a game", "18.6", "5.2", "points", "game"),
+               ("the number of emails a clerk receives in a day", "46.5", "8.3", "emails", "day"),
+               ("the number of eggs a flock lays in a day", "21.3", "2.4", "eggs", "day"),
+               ("the number of minutes a bus runs late on a trip", "6.8", "4.5", "minutes", "trip")]
+
+
+def rv_meaning(rng, d):
+    """What the mean and standard deviation of a random variable say in context (Topic 2.9)."""
+    what, mu, sd, unit, per = rng.choice(_RV_MEANING)
+    lead = f"X is {what}. "
+    if d == "easy":
+        return text(rng, lead + f"The expected value of X is {mu}. Which interpretation is correct?",
+                    f"Over a great many {per}s, X would average about {mu} {unit}",
+                    [(f"In the next {per}, X will be {mu} {unit}", "An expected value describes the long run, not one outcome."),
+                     (f"{mu} {unit} is the single most likely value of X in any one {per}", "The most likely value is the mode; the expected value is an average."),
+                     (f"X is above {mu} in half of all {per}s", "That describes a median."),
+                     (f"X stays close to {mu} {unit} in every {per}", "The mean says nothing about how much X varies.")],
+                    sub="interpretation", tags=["random_variable", "interpretation"],
+                    why="The expected value of a random variable is its mean: the long-run average over many repetitions.")
+    if d == "medium":
+        return text(rng, lead + f"X has mean {mu} and standard deviation {sd}. Which interpretation of the standard deviation is correct?",
+                    f"X typically differs from {mu} by about {sd} {unit}",
+                    [(f"X is never more than {sd} {unit} away from {mu}", "A standard deviation is a typical distance, not a limit."),
+                     (f"The largest and smallest possible values of X are {sd} {unit} apart", "That would be the range."),
+                     (f"The mean of X changes by {sd} {unit} from one {per} to the next", "The mean of X is fixed; X itself varies."),
+                     (f"In {sd}% of {per}s, X is exactly {mu}", "A standard deviation is in the units of X, not a percent.")],
+                    sub="interpretation", tags=["random_variable", "interpretation", "sd"],
+                    why="The standard deviation is the typical distance between a value of X and the mean.")
+    if rng.random() < 0.5:
+        return text(rng, lead + f"The expected value of X is {mu}. A student objects that X is always a whole number, so "
+                                f"{mu} must be a mistake. Which reply is correct?",
+                    "An expected value is a long-run average, so it need not be a value X can take",
+                    [("The student is right: an expected value must be one of the possible values", "An average of whole numbers need not be whole."),
+                     (f"The expected value should be rounded to the nearest whole number of {unit} before it is reported", "Rounding would misstate the long-run average."),
+                     ("The probabilities in the distribution must not add to 1", "A fractional mean says nothing about the probabilities."),
+                     ("X must be a continuous random variable", "Counts are discrete; their mean can still be a fraction.")],
+                    sub="interpretation", tags=["random_variable", "interpretation"],
+                    why="The mean of a discrete random variable is a weighted average of its values, which is often not one of them.")
+    return text(rng, f"Y is another random variable with the same mean as X, {mu}, and a larger standard deviation. " + lead
+                     + "What does this say about Y?",
+                f"Single values of Y tend to fall farther from {mu} than single values of X do",
+                [("Over the long run, Y averages more than X", "The means are equal, so the long-run averages are equal."),
+                 (f"Y is above {mu} more often than X is", "A larger spread does not make values above the mean more common."),
+                 ("Y takes more distinct values than X", "Spread measures distance from the mean, not the number of values."),
+                 (f"Y cannot be a count of {unit}", "Any random variable has a standard deviation.")],
+                sub="interpretation", tags=["random_variable", "interpretation", "sd"],
+                why="Equal means give equal long-run averages; the larger standard deviation means values lie farther from the mean.")
 
 
 BINOM_SETTINGS = [
@@ -502,7 +578,7 @@ BINOM_SETTINGS = [
 
 
 def bi_setting(rng, d):
-    """Recognising a binomial setting; mean and SD of a count."""
+    """Recognizing a binomial setting; mean and SD of a count."""
     if d == "easy":
         return pick(rng, BINOM_SETTINGS, "{x}. Is this a binomial setting?", sub="binomial", tags=["binomial"],
                     note="Check: fixed number of trials, independence, two outcomes, constant probability.")
@@ -876,6 +952,9 @@ def p2_interval(rng, d):
     me = 1.96 * se
     lo, hi = p1 - p2 - me, p1 - p2 + me
     covers = lo < 0 < hi
+    if round(lo, 3) == 0 or round(hi, 3) == 0:
+        # An end that prints as 0 cannot be called above or below zero: draw again.
+        return p2_interval(rng, d)
     return text(rng, base + f"The 95% confidence interval for the difference in population proportions (urban − rural) is "
                             f"{dec(lo, 3)} to {dec(hi, 3)}. What does it suggest?",
                 ("Zero is in the interval, so a difference between the groups is not clearly shown" if covers else
@@ -1319,7 +1398,7 @@ convenience sample | a sample made up of the individuals who are easiest to reac
 voluntary response sample | a sample of people who choose themselves by responding to a general invitation | A website posts a poll and counts whoever clicks to vote. | A radio host asks listeners to call in with their opinion. | biased
 undercoverage | a flaw in which some part of the population has little or no chance of being chosen | A telephone survey of landlines cannot reach households that have only mobile phones. | A survey sent only to email addresses misses residents without internet access. | error
 nonresponse bias | bias that arises when selected individuals cannot be reached or refuse to take part | Of 1,000 randomly chosen households mailed a survey, only 150 return it. | Many of the randomly selected employees ignore repeated requests to complete a questionnaire. | error
-response bias | bias that arises when the wording of a question or the interview setting leads people to give inaccurate answers | A survey asks, "Do you agree that the wasteful new stadium should be cancelled?" | Students are asked by their own teacher, face to face, whether they have ever cheated. | error
+response bias | bias that arises when the wording of a question or the interview setting leads people to give inaccurate answers | A survey asks, "Do you agree that the wasteful new stadium should be canceled?" | Students are asked by their own teacher, face to face, whether they have ever cheated. | error
 census | a study that collects data from every individual in the population | A principal records the grade point average of every student in the school. | A small company asks all 42 of its employees about their commute. | other
 """, prefix="st_samp", tags=["collecting_data"])
 # (no overlaps: each sampling method and each kind of bias is distinct)
@@ -1358,7 +1437,7 @@ FAMILIES = table_of(
     EXPERIMENTS,
     # Unit 2
     ("stat_probability", [pr_rules, pr_conditional, pr_multiply]),
-    ("stat_random_variables", [rv_expected, rv_linear, rv_combine, _sf.sf_probdist]),
+    ("stat_random_variables", [rv_expected, rv_table_prob, rv_meaning, _sf.sf_probdist]),
     ("stat_binomial", [bi_setting, bi_prob, bi_normal]),
     ("stat_sampling_dist", [sm_proportion, sm_mean, sm_concepts, _sf.sf_simulation]),
     # Unit 3

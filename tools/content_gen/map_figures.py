@@ -507,7 +507,7 @@ def _isolines(rng):
         els.append(F.text(cx, cy + (ry if i % 2 else -ry), f"{value:,}", size="s", halo=True))   # by turns above and below: side by side they run together
         said.append(f"{value:,}")
     els.append(F.text(150, 176, f"Lines join places with the same value ({unit})", size="s", weight="normal"))
-    alt = ("Closed lines labelled " + ", ".join(said) + f", one inside another, rising toward a high point in the {where} of the map; each "
+    alt = ("Closed lines labeled " + ", ".join(said) + f", one inside another, rising toward a high point in the {where} of the map; each "
            f"joins places with the same value ({unit}).")
     return F.diagram(els, alt=alt, height=190, caption=f"{'Rainfall' if base >= 200 else 'July temperature'} in a region")
 
@@ -672,7 +672,7 @@ def mf_org_map(rng, d):
     lettered state is in it; tell the EU's map from NATO's, say what the organization is for, or find the state
     that left; find the state that is in one of the two European organizations and not in the other."""
     tags = ["supranational", "real_map"]
-    labelled = lambda region, pool: [n for n in _anchored(region) if n in pool]
+    labeled = lambda region, pool: [n for n in _anchored(region) if n in pool]
     if d == "easy":
         if rng.random() < 0.45:
             key = rng.choice(list(_ORGS))
@@ -687,7 +687,7 @@ def mf_org_map(rng, d):
         key = rng.choice(["EU", "NATO", "ASEAN", "ARCTIC"])
         name, short, region, members, _, _ = _ORGS[key]
         small = {"Switzerland", "Serbia", "Austria", "Ireland", "Iceland"}     # a letter all but covers these: not for a question read off the shading
-        ins, outs = labelled(region, members - small), labelled(region, set(_anchored(region)) - members - small)
+        ins, outs = labeled(region, members - small), labeled(region, set(_anchored(region)) - members - small)
         want_member = rng.random() < 0.5 and len(outs) >= 3         # NATO leaves only two large states of Europe outside it
         picks = [rng.choice(ins)] + rng.sample(outs, 3) if want_member else rng.sample(ins, 3) + [rng.choice(outs)]
         letters = _lettered(rng, picks)
@@ -794,8 +794,8 @@ def _class_map(region, levels, key, caption, letters=(), names=()):
                 F.text(x + 21, y, words, anchor="start", size="s", weight="normal")]
         x = round(x + wide + 18, 1)
     lead = "; ".join(f"{letter} marks {name}" for letter, name in letters)
-    parts = [f"{_LEVEL_WORD[lv]} ({words}): " + ", ".join(sorted(n for n in R["countries"] if levels.get(n, 0) == lv)) for lv, words in key]
-    alt = (lead + ". " if lead else "") + ". ".join(parts) + "." + ("".join(f" The area named {n} on the map is not shaded." for n in names))
+    parts = [f"{_LEVEL_WORD[lv]} ({words}): " + ", ".join(sorted(n for n in R["countries"] if levels.get(n, 0) == lv and n not in names)) for lv, words in key]
+    alt = (lead + ". " if lead else "") + ". ".join(parts) + "." + ("".join(f" The area named {n} on the map is not shaded and belongs to none of the key's groups." for n in names))
     return F.diagram(els, alt=alt, height=y + 12, caption=caption)
 
 

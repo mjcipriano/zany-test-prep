@@ -278,7 +278,7 @@ class BundleTellTests(unittest.TestCase):
         for exam in quality_report.exams():
             m = quality_report.measure(exam)
             own = [sum(o.values()) / len(o) for _, o in m["tiers"]]
-            # The PSAT 8/9 builds each tier from two neighbouring levels on
+            # The PSAT 8/9 builds each tier from two neighboring levels on
             # purpose (exam_plans.tier_levels), so its tiers overlap by design.
             floor = 0.45 if exam_plans.PLANS[exam].tier_levels else 0.7
             self.assertGreater(sum(own) / len(own), floor, exam)

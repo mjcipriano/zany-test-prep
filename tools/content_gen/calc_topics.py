@@ -636,7 +636,7 @@ def _fx(fr, sym):
 
 
 def in_antideriv_forms(rng, d):
-    """Recognising standard antiderivatives."""
+    """Recognizing standard antiderivatives."""
     k, a = rng.randint(2, 9), rng.randint(2, 6)
     frac = m(F(k, a))
     if d == "easy":
@@ -783,6 +783,8 @@ def bi_arc_length(rng, d):
         return text(rng, f"Which integral gives the length of the curve y = {fx} from x = {a} to x = {b}?", right,
                     [(f"The integral from {a} to {b} of √(1 + {dfx.lstrip('−')}) dx", "Square the derivative inside the root."),
                      (f"The integral from {a} to {b} of (1 + {sq}) dx", "Take the square root of 1 + (y′)²."),
+                     # y = eˣ is its own derivative, so "used y, not y′" would equal the key there
+                     (f"The integral from {a} to {b} of √({sq}) dx", "Keep the 1 under the root: √(1 + (y′)²).") if fx == dfx else
                      (f"The integral from {a} to {b} of √(1 + ({fx})²) dx", "Use the derivative of y, not y itself.")],
                     sub="arc_length", tags=["integration", "arc-length"],
                     why=f"Arc length is ∫ √(1 + (y′)²) dx. Here y′ = {dfx}, so (y′)² = {sq}.")

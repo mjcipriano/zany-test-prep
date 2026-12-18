@@ -1,0 +1,235 @@
+"""The errors that the gap report of December 2026 found (docs/gap-report.md,
+"Errors found"), each tested by working the answer out again from what the
+question shows. None of it calls the family's own helpers.
+
+Run from the repo root:  python3 -m unittest tools.tests.test_report_fixes
+"""
+from __future__ import annotations
+
+import collections
+import json
+import re
+import unittest
+from fractions import Fraction
+
+from tools.tests import helpers
+from content_gen import calc_bc, calc_gen, calc_topics, gaps_gen, map_figures, math_gen, precalc_gen, stats_gen, util
+
+TIERS = helpers.DIFFICULTIES
+
+
+def draws(fn, tier, n, seed, options=4):
+    util.set_option_count(options)
+    return helpers.sample_family(fn, tier, n, seed=seed)
+
+
+def right(body):
+    return next(c["text"] for c in body["choices"] if c["id"] == body["correct_choice"])
+
+
+def number(text):
+    return float(Fraction(text.replace("−", "-").replace(",", "")))
+
+
+class RadicalEquationTests(unittest.TestCase):
+    """E1: √(x + k) = x − c was keyed as having one solution when x = c also worked."""
+
+    def solutions(self, prompt):
+        sign, k, c = re.search(r"√\(x ([+−]) (\d+)\) = x − (\d+)", prompt).groups()
+        k, c = int(k) * (1 if sign == "+" else -1), int(c)
+        return [x for x in range(-60, 80) if x + k >= 0 and x - c >= 0 and (x - c) ** 2 == x + k]
+
+    def test_the_equation_has_exactly_the_one_keyed_solution(self):
+        for options in (4, 5):
+            for body in draws(gaps_gen.ne_radical, "medium", 150, 11, options):
+                roots = self.solutions(body["prompt"])
+                self.assertEqual(len(roots), 1, body["prompt"])
+                self.assertEqual(number(right(body)), roots[0], body["prompt"])
+                for c in body["choices"]:
+                    if c["id"] != body["correct_choice"]:
+                        self.assertNotIn(number(c["text"]), roots, body["prompt"])
+
+    def test_counted_solutions_are_one(self):
+        for body in draws(gaps_gen.ne_radical, "hard", 150, 12):
+            self.assertEqual(len(self.solutions(body["prompt"])), 1, body["prompt"])
+            self.assertEqual(right(body), "Exactly one")
+
+
+class FunctionTypeTests(unittest.TestCase):
+    """E2: a table keyed "Linear" had a new slope at every x."""
+
+    def kind(self, ys):
+        first = [b - a for a, b in zip(ys, ys[1:])]
+        second = [b - a for a, b in zip(first, first[1:])]
+        if len(set(first)) == 1:
+            return "Linear"
+        if len(set(second)) == 1:
+            return "Quadratic"
+        if all(ys) and len({Fraction(b, a) for a, b in zip(ys, ys[1:])}) == 1:
+            return "Exponential"
+        return None
+
+    def outputs(self, table):
+        cells = table["rows"][0][1:] if len(table["rows"]) == 1 else [r[1] for r in table["rows"]]
+        return [int(str(c).replace("−", "-")) for c in cells]
+
+    def test_the_table_is_of_the_keyed_type_and_of_no_other(self):
+        seen = collections.Counter()
+        for tier in ("easy", "medium"):
+            for body in draws(precalc_gen.rc_function_type, tier, 200, 21):
+                ys = self.outputs(body["stimulus"]["table"])
+                self.assertEqual(self.kind(ys), right(body), (ys, right(body)))
+                seen[right(body)] += 1
+        self.assertGreater(seen["Linear"], 20)
+
+
+def canon(text):
+    """An option with its notation reduced, so that equal values written two ways compare equal."""
+    s = text.replace("e¹", "e").replace("(eˣ)²", "e²ˣ")
+    s = re.sub(r"(?<![\d⁰¹²³⁴-⁹.])1e(?![⁰¹²³⁴-⁹a-zA-Z])", "e", s)
+    s = re.sub(r"\((−?\d+)\)·", r"\1·", s)
+    return s.replace(" ", "")
+
+
+class EqualOptionTests(unittest.TestCase):
+    """E3: "6e¹" beside "6e"; "(6)·ln" beside "6·ln"; √(1 + e²ˣ) beside √(1 + (eˣ)²)."""
+
+    FAMILIES = [calc_gen.dv_transcendental, calc_gen.ch_exp_log, calc_gen.in_substitution,
+                calc_topics.bi_arc_length, calc_bc.bi_partial]
+
+    def test_no_two_options_are_one_value_written_two_ways(self):
+        for fn in self.FAMILIES:
+            for tier in TIERS:
+                for body in draws(fn, tier, 120, 31):
+                    forms = [canon(c["text"]) for c in body["choices"]]
+                    self.assertEqual(len(set(forms)), len(forms), (fn.__name__, [c["text"] for c in body["choices"]]))
+                    for c in body["choices"]:
+                        self.assertNotIn("e¹", re.sub(r"e¹[⁰¹²³⁴-⁹]", "", c["text"]), c["text"])
+
+    def test_the_product_rule_answer_at_one(self):
+        """f(x) = a·x·eˣ gives f′(1) = 2a·e, written without a power."""
+        hits = 0
+        for body in draws(calc_gen.dv_transcendental, "hard", 300, 32):
+            m = re.fullmatch(r"If f\(x\) = (−?\d*)xeˣ, what is f′\((\d)\)\?", body["prompt"])
+            if not m:
+                continue
+            a = {"": 1, "−": -1}.get(m.group(1), None)
+            a = int(m.group(1).replace("−", "-")) if a is None else a
+            k = int(m.group(2))
+            coef = a * (k + 1)
+            want = ({1: "", -1: "−"}.get(coef, str(coef).replace("-", "−"))) + ("e" if k == 1 else "e" + str(k).translate(str.maketrans("234", "²³⁴")))
+            self.assertEqual(right(body), want, body["prompt"])
+            hits += 1
+        self.assertGreater(hits, 50)
+
+
+class IntervalTests(unittest.TestCase):
+    """E4: an interval that printed "0 to 0.2" was keyed "entirely above zero"."""
+
+    def test_neither_end_prints_as_zero_and_the_key_follows_the_printed_ends(self):
+        for body in draws(stats_gen.p2_interval, "hard", 300, 41):
+            lo, hi = re.search(r"is ([−-]?[\d.]+) to ([−-]?[\d.]+)\. What does it suggest", body["prompt"]).groups()
+            lo, hi = number(lo), number(hi)
+            self.assertNotEqual(lo, 0, body["prompt"])
+            self.assertNotEqual(hi, 0, body["prompt"])
+            self.assertEqual(right(body).startswith("Zero is in the interval"), lo < 0 < hi, body["prompt"])
+
+
+class TwoColumnTableTests(unittest.TestCase):
+    """E5: "exceed by the greatest amount" when no row's first column was larger."""
+
+    def test_the_keyed_row_has_the_largest_difference_and_it_is_positive(self):
+        for options in (4, 5):
+            for body in draws(math_gen.da_two_series, "medium", 400, 51, options):
+                rows = body["stimulus"]["table"]["rows"]
+                diff = {r[0]: number(str(r[1])) - number(str(r[2])) for r in rows}
+                best = max(diff.values())
+                self.assertGreater(best, 0, body["prompt"])
+                self.assertEqual([k for k, v in diff.items() if v == best], [right(body)], body["prompt"])
+
+
+class TwoSituationTests(unittest.TestCase):
+    """E6: the key was the option whose two parts recurred most among the options.
+    Read from the generated courses, where the form is used by eleven of them."""
+
+    def test_every_name_appears_twice_in_its_place(self):
+        seen = 0
+        for path in sorted((helpers.ROOT / "content" / "exams").glob("*/questions/**/*.json")):
+            for q in json.loads(path.read_text()):
+                choices = q.get("choices") or []
+                if len(choices) != 4 or not all(c["text"].startswith("Situation 1:") for c in choices):
+                    continue
+                parts = [re.fullmatch(r"Situation 1: (.*); Situation 2: (.*)", c["text"]).groups() for c in choices]
+                first, second = collections.Counter(p[0] for p in parts), collections.Counter(p[1] for p in parts)
+                self.assertEqual(sorted(first.values()), [2, 2], q["question_id"])
+                self.assertEqual(sorted(second.values()), [2, 2], q["question_id"])
+                self.assertEqual(len(set(parts)), 4, q["question_id"])
+                seen += 1
+        self.assertGreater(seen, 600)
+
+
+class RandomVariableTests(unittest.TestCase):
+    """The two families that replaced content removed from AP Statistics for 2026-27."""
+
+    def table(self, body):
+        cells = body["stimulus"]["table"]["rows"][0][1:]
+        return [None if c == "?" else number(c) for c in cells]
+
+    def test_probabilities_read_from_the_table(self):
+        for tier in TIERS:
+            for body in draws(stats_gen.rv_table_prob, tier, 200, 71):
+                p, prompt = self.table(body), body["prompt"]
+                if None in p:
+                    k = p.index(None)
+                    self.assertEqual(int(re.search(r"P\(X = (\d)\)", prompt).group(1)), k)
+                    want = 1 - sum(v for v in p if v is not None)
+                elif "Given that" in prompt:
+                    k = int(re.search(r"X is at least (\d)\?", prompt).group(1))
+                    want = sum(p[k:]) / sum(p[1:])
+                elif "more than" in prompt:
+                    a, b = map(int, re.search(r"more than (\d) but no more than (\d)", prompt).groups())
+                    want = sum(v for x, v in enumerate(p) if a < x <= b)
+                elif "at least" in prompt:
+                    want = sum(p[int(re.search(r"at least (\d)", prompt).group(1)):])
+                else:
+                    want = sum(p[:int(re.search(r"at most (\d)", prompt).group(1)) + 1])
+                if None not in p:
+                    self.assertAlmostEqual(sum(p), 1, places=9)
+                self.assertAlmostEqual(number(right(body)), want, delta=0.0006, msg=prompt)
+                values = [number(c["text"]) for c in body["choices"]]
+                self.assertEqual(len(set(values)), len(values), prompt)
+                self.assertTrue(all(0 < v < 1 for v in values), (prompt, values))
+
+    def test_meaning_questions_have_four_distinct_options(self):
+        for tier in TIERS:
+            for body in draws(stats_gen.rv_meaning, tier, 60, 72):
+                self.assertEqual(len({c["text"] for c in body["choices"]}), 4)
+
+
+class MapDescriptionTests(unittest.TestCase):
+    """E9: the 1861 map's description listed the territories among the free states."""
+
+    def test_territories_are_in_no_group_of_states(self):
+        for tier in TIERS:
+            for body in draws(map_figures.mf_union_1861, tier, 30, 81):
+                alt = body["stimulus"]["figure"]["alt"]
+                for group in re.findall(r"shaded \([^)]*\): ([^.]*)\.", alt):
+                    self.assertNotIn("Territories", group, alt)
+
+
+class SpellingTests(unittest.TestCase):
+    """E10: American spelling in what the generators write."""
+
+    def test_sampled_questions(self):
+        british = re.compile(r"\b(labelled|cancell(ed|ing)|centred?|colours?|favourable|neighbour\w*|levelling|maximise|behaviour|modelling)\b", re.I)
+        for fn in (gaps_gen.ne_radical, precalc_gen.rc_function_type, calc_gen.dv_transcendental, stats_gen.p2_interval,
+                   math_gen.da_two_series):
+            for tier in TIERS:
+                for body in draws(fn, tier, 40, 91):
+                    blob = " ".join([body["prompt"], body.get("explanation", "")]
+                                    + [c["text"] + " " + str(c.get("rationale", "")) for c in body["choices"]])
+                    self.assertIsNone(british.search(blob), blob)
+
+
+if __name__ == "__main__":
+    unittest.main()

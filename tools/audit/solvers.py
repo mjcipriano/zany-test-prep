@@ -3,7 +3,7 @@
 Each solver reads ONLY what a student sees (prompt + choice texts; never the
 explanation, rationales, family tag or answer_verification) and returns an
 :class:`Expect` describing the right answer, or None when the stem is not a
-form it recognises. Solvers are keyed on the wording of the stem, not on the
+form it recognizes. Solvers are keyed on the wording of the stem, not on the
 generator family, so they stay an independent check on the generators.
 
 ``Expect`` comes in two shapes:
@@ -1103,7 +1103,7 @@ SOLVERS = [
 
 
 def expectation(q) -> Optional[Expect]:
-    """The first solver that recognises the stem (None if none does)."""
+    """The first solver that recognizes the stem (None if none does)."""
     for fn in SOLVERS:
         try:
             exp = fn(q)

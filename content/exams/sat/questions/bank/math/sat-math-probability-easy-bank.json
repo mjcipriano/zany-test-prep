@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 9 red, 2 orange, and 3 green marbles. If one of the marbles is chosen at random, what is the probability that it is red?",
+    "prompt": "A jar holds 28 tickets numbered 1 through 28. If one ticket is drawn at random, what is the probability its number is at most 4?",
     "choices": [
       {
         "id": "A",
-        "text": "5/14",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "text": "3/28",
+        "rationale": "'At most 4' includes 4."
       },
       {
         "id": "B",
-        "text": "9/14",
+        "text": "1/7",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "9/5",
-        "rationale": "Use the total count in the denominator, not the rest."
+        "text": "4/27",
+        "rationale": "There are 28 tickets in all."
       },
       {
         "id": "D",
-        "text": "5/7",
-        "rationale": "Recount the favourable outcomes."
+        "text": "6/7",
+        "rationale": "That is the probability of a number greater than 4."
       }
     ],
     "correct_choice": "B",
-    "explanation": "9 of the 14 marbles are red: 9/14 = 9/14.",
-    "estimated_time_seconds": 75,
+    "explanation": "4 of the 28 tickets have numbers from 1 to 4: 4/28 = 1/7.",
+    "estimated_time_seconds": 70,
     "tags": [
       "probability",
-      "family:pb_single"
+      "family:pb_compound"
     ],
-    "answer_verification": "P=9/14"
+    "answer_verification": "P=1/7"
   },
   {
     "question_id": "sat-math-probability-easy-b0002",
@@ -55,37 +55,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 5 purple, 12 black, and 9 green marbles. If one of the marbles is chosen at random, what is the probability that it is black?",
+    "prompt": "A bag contains 2 green, 12 blue, and 3 white beads. If one of the beads is chosen at random, what is the probability that it is white?",
     "choices": [
       {
         "id": "A",
-        "text": "7/13",
-        "rationale": "This is the probability of NOT drawing that colour."
-      },
-      {
-        "id": "B",
-        "text": "6/7",
+        "text": "3/14",
         "rationale": "Use the total count in the denominator, not the rest."
       },
       {
+        "id": "B",
+        "text": "3/17",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "1/2",
-        "rationale": "Recount the favourable outcomes."
+        "text": "4/17",
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "D",
-        "text": "6/13",
-        "rationale": "Correct."
+        "text": "14/17",
+        "rationale": "This is the probability of NOT drawing that color."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "12 of the 26 marbles are black: 12/26 = 6/13.",
+    "correct_choice": "B",
+    "explanation": "3 of the 17 beads are white: 3/17 = 3/17.",
     "estimated_time_seconds": 75,
     "tags": [
       "probability",
       "family:pb_single"
     ],
-    "answer_verification": "P=6/13"
+    "answer_verification": "P=3/17"
   },
   {
     "question_id": "sat-math-probability-easy-b0003",
@@ -97,41 +97,72 @@
     "lesson_id": "sat-math-probability-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "simple_probability",
-    "prompt": "In a group of 80 customers, 37 bought coffee, 12 bought a pastry, and 8 do both. If one of the customers who bought coffee is chosen at random, what is the probability that this person also bought a pastry?",
+    "question_type": "data_interpretation",
+    "subskill": "two_way_tables",
+    "prompt": "The table summarizes 89 responses. If one response is chosen at random, what is the probability that it is from the Adults group?",
     "choices": [
       {
         "id": "A",
-        "text": "2/3",
-        "rationale": "Condition on those who bought coffee, not those who bought a pastry."
+        "text": "49/40",
+        "rationale": "Divide by the grand total, not the other row."
       },
       {
         "id": "B",
-        "text": "8/37",
+        "text": "49/89",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "1/10",
-        "rationale": "Condition on the group who bought coffee, not everyone."
+        "text": "37/89",
+        "rationale": "That uses only one cell (37), not the whole row."
       },
       {
         "id": "D",
-        "text": "37/80",
-        "rationale": "That is the probability of the condition itself."
+        "text": "40/89",
+        "rationale": "That is the probability of the Children row."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Restrict to the 37 who bought coffee; 8 of them also bought a pastry: 8/37.",
-    "estimated_time_seconds": 95,
+    "explanation": "The Adults row totals 49 of 89: 49/89.",
+    "estimated_time_seconds": 90,
     "tags": [
       "probability",
-      "conditional",
-      "word-problem",
-      "family:pb_conditional_words"
+      "table",
+      "family:pb_table"
     ],
-    "answer_verification": "total=80,a=37,b=12,both=8"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey results",
+        "headers": [
+          "",
+          "Passed",
+          "Failed",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Adults",
+            "37",
+            "12",
+            "49"
+          ],
+          [
+            "Children",
+            "23",
+            "17",
+            "40"
+          ],
+          [
+            "Total",
+            "60",
+            "29",
+            "89"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "P=49/89"
   },
   {
     "question_id": "sat-math-probability-easy-b0004",
@@ -145,37 +176,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A spinner has 12 equal sections numbered 1 through 12. What is the probability that the spinner lands on a number less than or equal to 5?",
+    "prompt": "A bag contains 14 blue, 8 white, and 13 orange tokens. If one of the tokens is chosen at random, what is the probability that it is orange?",
     "choices": [
       {
         "id": "A",
-        "text": "5/11",
-        "rationale": "The spinner has 12 sections."
+        "text": "13/22",
+        "rationale": "Use the total count in the denominator, not the rest."
       },
       {
         "id": "B",
-        "text": "5/12",
-        "rationale": "Correct."
+        "text": "22/35",
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "C",
-        "text": "1/3",
-        "rationale": "'Less than or equal to' includes 5 itself."
+        "text": "2/5",
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "D",
-        "text": "7/12",
-        "rationale": "That is the probability of a number greater than 5."
+        "text": "13/35",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "5 of the 12 equal sections qualify: 5/12 = 5/12.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "D",
+    "explanation": "13 of the 35 tokens are orange: 13/35 = 13/35.",
+    "estimated_time_seconds": 75,
     "tags": [
       "probability",
-      "family:pb_compound"
+      "family:pb_single"
     ],
-    "answer_verification": "P=5/12"
+    "answer_verification": "P=13/35"
   },
   {
     "question_id": "sat-math-probability-easy-b0005",
@@ -187,26 +218,40 @@
     "lesson_id": "sat-math-probability-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 11 yellow, 11 white, and 3 red marbles. If one of the marbles is chosen at random, what is the probability that it is white?",
-    "answer": {
-      "type": "numeric",
-      "value": 0.44,
-      "accepted": [
-        "11/25",
-        "0.44"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "11/25 = 11/25.",
-    "estimated_time_seconds": 80,
+    "prompt": "Aria can choose from 2 appetizers and 4 entrees. How many different combinations of one of each are possible?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "16",
+        "rationale": "Each combination is one of each; no doubling."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "Multiply the numbers of choices; don't add."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Multiply the choices: 2 × 4 = 8.",
+    "estimated_time_seconds": 75,
     "tags": [
       "probability",
-      "grid-in",
-      "family:pb_gridin"
+      "counting",
+      "family:pb_counting"
     ],
-    "answer_verification": "val=11/25"
+    "answer_verification": "val=8"
   },
   {
     "question_id": "sat-math-probability-easy-b0006",
@@ -218,40 +263,25 @@
     "lesson_id": "sat-math-probability-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "A survey found that 18% of a town's residents use public transit. If 500 residents are selected at random, about how many would be expected to use public transit?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9000",
-        "rationale": "Divide by 100 when using a percent."
-      },
-      {
-        "id": "B",
-        "text": "90",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "18",
-        "rationale": "Multiply the percent by the sample size."
-      },
-      {
-        "id": "D",
-        "text": "410",
-        "rationale": "That is the expected number who do NOT use transit."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Expected count = probability × sample size = 18/100 × 500 = 90.",
+    "prompt": "A bag contains 14 yellow, 4 orange, and 10 blue balls. If one of the balls is chosen at random, what is the probability that it is blue?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.35714285714285715,
+      "accepted": [
+        "5/14"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "10/28 = 5/14.",
     "estimated_time_seconds": 80,
     "tags": [
       "probability",
-      "expected",
-      "family:pb_expected"
+      "grid-in",
+      "family:pb_gridin"
     ],
-    "answer_verification": "val=90"
+    "answer_verification": "val=5/14"
   },
   {
     "question_id": "sat-math-probability-easy-b0007",
@@ -263,168 +293,33 @@
     "lesson_id": "sat-math-probability-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A spinner has 7 equal sections numbered 1 through 7. What is the probability that the spinner lands on a number less than or equal to 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5/7",
-        "rationale": "Recount the sections from 1 to 4."
-      },
-      {
-        "id": "B",
-        "text": "4/7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "2/3",
-        "rationale": "The spinner has 7 sections."
-      },
-      {
-        "id": "D",
-        "text": "3/7",
-        "rationale": "'Less than or equal to' includes 4 itself."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "4 of the 7 equal sections qualify: 4/7 = 4/7.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "probability",
-      "family:pb_compound"
-    ],
-    "answer_verification": "P=4/7"
-  },
-  {
-    "question_id": "sat-math-probability-easy-b0008",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "sat-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "Theo can choose from 8 shirts and 6 pairs of pants. How many different combinations of one of each are possible?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "56",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "96",
-        "rationale": "Each combination is one of each; no doubling."
-      },
-      {
-        "id": "C",
-        "text": "48",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "14",
-        "rationale": "Multiply the numbers of choices; don't add."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Multiply the choices: 8 × 6 = 48.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "probability",
-      "counting",
-      "family:pb_counting"
-    ],
-    "answer_verification": "val=48"
-  },
-  {
-    "question_id": "sat-math-probability-easy-b0009",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "sat-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "simple_probability",
-    "prompt": "In a group of 80 students, 32 play a sport, 27 play an instrument, and 23 do both. If one of the students who play a sport is chosen at random, what is the probability that this person also plays an instrument?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "23/80",
-        "rationale": "Condition on the group who play a sport, not everyone."
-      },
-      {
-        "id": "B",
-        "text": "23/32",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "23/27",
-        "rationale": "Condition on those who play a sport, not those who play an instrument."
-      },
-      {
-        "id": "D",
-        "text": "2/5",
-        "rationale": "That is the probability of the condition itself."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Restrict to the 32 who play a sport; 23 of them also play an instrument: 23/32.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "probability",
-      "conditional",
-      "word-problem",
-      "family:pb_conditional_words"
-    ],
-    "answer_verification": "total=80,a=32,b=27,both=23"
-  },
-  {
-    "question_id": "sat-math-probability-easy-b0010",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "sat-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "two_way_tables",
-    "prompt": "The table summarizes 63 responses. If one response is chosen at random, what is the probability that it is from the Morning group?",
+    "prompt": "The table summarizes 124 responses. If one response is chosen at random, what is the probability that it is from the Freshmen group?",
     "choices": [
       {
         "id": "A",
-        "text": "40/63",
-        "rationale": "That is the probability of the Afternoon row."
+        "text": "71/124",
+        "rationale": "That is the probability of the Sophomores row."
       },
       {
         "id": "B",
-        "text": "23/63",
-        "rationale": "Correct."
+        "text": "53/71",
+        "rationale": "Divide by the grand total, not the other row."
       },
       {
         "id": "C",
-        "text": "2/7",
-        "rationale": "That uses only one cell (18), not the whole row."
+        "text": "33/124",
+        "rationale": "That uses only one cell (33), not the whole row."
       },
       {
         "id": "D",
-        "text": "23/40",
-        "rationale": "Divide by the grand total, not the other row."
+        "text": "53/124",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The Morning row totals 23 of 63: 23/63.",
+    "correct_choice": "D",
+    "explanation": "The Freshmen row totals 53 of 124: 53/124.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
@@ -443,27 +338,162 @@
         ],
         "rows": [
           [
-            "Morning",
-            "18",
-            "5",
-            "23"
+            "Freshmen",
+            "33",
+            "20",
+            "53"
           ],
           [
-            "Afternoon",
+            "Sophomores",
+            "38",
             "33",
-            "7",
-            "40"
+            "71"
           ],
           [
             "Total",
-            "51",
-            "12",
-            "63"
+            "71",
+            "53",
+            "124"
           ]
         ]
       }
     },
-    "answer_verification": "P=23/63"
+    "answer_verification": "P=53/124"
+  },
+  {
+    "question_id": "sat-math-probability-easy-b0008",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "sat-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "simple_probability",
+    "prompt": "In a group of 120 customers, 84 bought coffee, 63 bought a pastry, and 51 do both. If one of the customers who bought coffee is chosen at random, what is the probability that this person also bought a pastry?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7/10",
+        "rationale": "That is the probability of the condition itself."
+      },
+      {
+        "id": "B",
+        "text": "17/40",
+        "rationale": "Condition on the group who bought coffee, not everyone."
+      },
+      {
+        "id": "C",
+        "text": "17/28",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "17/21",
+        "rationale": "Condition on those who bought coffee, not those who bought a pastry."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Restrict to the 84 who bought coffee; 51 of them also bought a pastry: 17/28.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "probability",
+      "conditional",
+      "word-problem",
+      "family:pb_conditional_words"
+    ],
+    "answer_verification": "total=120,a=84,b=63,both=51"
+  },
+  {
+    "question_id": "sat-math-probability-easy-b0009",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "sat-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A spinner has 6 equal sections numbered 1 through 6. What is the probability that the spinner lands on a number less than or equal to 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3/5",
+        "rationale": "The spinner has 6 sections."
+      },
+      {
+        "id": "B",
+        "text": "2/3",
+        "rationale": "Recount the sections from 1 to 3."
+      },
+      {
+        "id": "C",
+        "text": "1/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "1/3",
+        "rationale": "'Less than or equal to' includes 3 itself."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "3 of the 6 equal sections qualify: 3/6 = 1/2.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "probability",
+      "family:pb_compound"
+    ],
+    "answer_verification": "P=1/2"
+  },
+  {
+    "question_id": "sat-math-probability-easy-b0010",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "sat-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A spinner is divided into 8 equal sections, 2 of which are shaded. What is the probability that the spinner lands on a shaded section?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "2/9",
+        "rationale": "There are 8 sections in all."
+      },
+      {
+        "id": "C",
+        "text": "3/4",
+        "rationale": "That is the probability of an unshaded section."
+      },
+      {
+        "id": "D",
+        "text": "1/3",
+        "rationale": "Divide by the total number of sections."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "2 of 8 equal sections: 1/4.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "probability",
+      "geometric",
+      "family:pb_geometric"
+    ],
+    "answer_verification": "P=1/4"
   },
   {
     "question_id": "sat-math-probability-easy-b0011",
@@ -477,314 +507,40 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A survey found that 20% of a town's residents use public transit. If 50 residents are selected at random, about how many would be expected to use public transit?",
+    "prompt": "A bag contains 9 green, 8 orange, and 5 white tokens. If one of the tokens is chosen at random, what is the probability that it is white?",
     "choices": [
       {
         "id": "A",
-        "text": "1000",
-        "rationale": "Divide by 100 when using a percent."
+        "text": "17/22",
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "B",
-        "text": "20",
-        "rationale": "Multiply the percent by the sample size."
-      },
-      {
-        "id": "C",
-        "text": "10",
+        "text": "5/22",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "5/17",
+        "rationale": "Use the total count in the denominator, not the rest."
+      },
+      {
         "id": "D",
-        "text": "40",
-        "rationale": "That is the expected number who do NOT use transit."
+        "text": "3/11",
+        "rationale": "Recount the favorable outcomes."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Expected count = probability × sample size = 20/100 × 50 = 10.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "5 of the 22 tokens are white: 5/22 = 5/22.",
+    "estimated_time_seconds": 75,
     "tags": [
       "probability",
-      "expected",
-      "family:pb_expected"
+      "family:pb_single"
     ],
-    "answer_verification": "val=10"
+    "answer_verification": "P=5/22"
   },
   {
     "question_id": "sat-math-probability-easy-b0012",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "sat-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "simple_probability",
-    "prompt": "In a group of 100 visitors, 40 saw the exhibit, 5 bought a ticket online, and 3 do both. If one of the visitors who saw the exhibit is chosen at random, what is the probability that this person also bought a ticket online?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3/100",
-        "rationale": "Condition on the group who saw the exhibit, not everyone."
-      },
-      {
-        "id": "B",
-        "text": "3/5",
-        "rationale": "Condition on those who saw the exhibit, not those who bought a ticket online."
-      },
-      {
-        "id": "C",
-        "text": "3/40",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "2/5",
-        "rationale": "That is the probability of the condition itself."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Restrict to the 40 who saw the exhibit; 3 of them also bought a ticket online: 3/40.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "probability",
-      "conditional",
-      "word-problem",
-      "family:pb_conditional_words"
-    ],
-    "answer_verification": "total=100,a=40,b=5,both=3"
-  },
-  {
-    "question_id": "sat-math-probability-easy-b0013",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "sat-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "Nina can choose from 8 paint colors and 7 trim colors. How many different combinations of one of each are possible?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "64",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "15",
-        "rationale": "Multiply the numbers of choices; don't add."
-      },
-      {
-        "id": "C",
-        "text": "56",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "112",
-        "rationale": "Each combination is one of each; no doubling."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Multiply the choices: 8 × 7 = 56.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "probability",
-      "counting",
-      "family:pb_counting"
-    ],
-    "answer_verification": "val=56"
-  },
-  {
-    "question_id": "sat-math-probability-easy-b0014",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "sat-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "simple_probability",
-    "prompt": "In a group of 60 students, 31 play a sport, 40 play an instrument, and 27 do both. If one of the students who play a sport is chosen at random, what is the probability that this person also plays an instrument?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9/20",
-        "rationale": "Condition on the group who play a sport, not everyone."
-      },
-      {
-        "id": "B",
-        "text": "27/31",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "27/40",
-        "rationale": "Condition on those who play a sport, not those who play an instrument."
-      },
-      {
-        "id": "D",
-        "text": "31/60",
-        "rationale": "That is the probability of the condition itself."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Restrict to the 31 who play a sport; 27 of them also play an instrument: 27/31.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "probability",
-      "conditional",
-      "word-problem",
-      "family:pb_conditional_words"
-    ],
-    "answer_verification": "total=60,a=31,b=40,both=27"
-  },
-  {
-    "question_id": "sat-math-probability-easy-b0015",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "sat-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "Priya can choose from 8 sandwiches and 4 drinks. How many different combinations of one of each are possible?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "40",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "32",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "12",
-        "rationale": "Multiply the numbers of choices; don't add."
-      },
-      {
-        "id": "D",
-        "text": "64",
-        "rationale": "Each combination is one of each; no doubling."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Multiply the choices: 8 × 4 = 32.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "probability",
-      "counting",
-      "family:pb_counting"
-    ],
-    "answer_verification": "val=32"
-  },
-  {
-    "question_id": "sat-math-probability-easy-b0016",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "sat-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "simple_probability",
-    "prompt": "In a group of 60 employees, 25 work remotely, 26 have a company laptop, and 22 do both. If one of the employees who work remotely is chosen at random, what is the probability that this person also has a company laptop?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "11/13",
-        "rationale": "Condition on those who work remotely, not those who have a company laptop."
-      },
-      {
-        "id": "B",
-        "text": "22/25",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "11/30",
-        "rationale": "Condition on the group who work remotely, not everyone."
-      },
-      {
-        "id": "D",
-        "text": "5/12",
-        "rationale": "That is the probability of the condition itself."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Restrict to the 25 who work remotely; 22 of them also have a company laptop: 22/25.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "probability",
-      "conditional",
-      "word-problem",
-      "family:pb_conditional_words"
-    ],
-    "answer_verification": "total=60,a=25,b=26,both=22"
-  },
-  {
-    "question_id": "sat-math-probability-easy-b0017",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "sat-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A survey found that 65% of a town's residents use public transit. If 2000 residents are selected at random, about how many would be expected to use public transit?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "65",
-        "rationale": "Multiply the percent by the sample size."
-      },
-      {
-        "id": "B",
-        "text": "1300",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "700",
-        "rationale": "That is the expected number who do NOT use transit."
-      },
-      {
-        "id": "D",
-        "text": "130000",
-        "rationale": "Divide by 100 when using a percent."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Expected count = probability × sample size = 65/100 × 2000 = 1300.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "probability",
-      "expected",
-      "family:pb_expected"
-    ],
-    "answer_verification": "val=1300"
-  },
-  {
-    "question_id": "sat-math-probability-easy-b0018",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -828,7 +584,7 @@
     "answer_verification": "P=2/3"
   },
   {
-    "question_id": "sat-math-probability-easy-b0019",
+    "question_id": "sat-math-probability-easy-b0013",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -873,7 +629,7 @@
     "answer_verification": "val=480"
   },
   {
-    "question_id": "sat-math-probability-easy-b0020",
+    "question_id": "sat-math-probability-easy-b0014",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -918,7 +674,7 @@
     "answer_verification": "val=12"
   },
   {
-    "question_id": "sat-math-probability-easy-b0021",
+    "question_id": "sat-math-probability-easy-b0015",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -934,12 +690,12 @@
       {
         "id": "A",
         "text": "7/32",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "B",
         "text": "13/16",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "C",
@@ -962,7 +718,7 @@
     "answer_verification": "P=3/16"
   },
   {
-    "question_id": "sat-math-probability-easy-b0022",
+    "question_id": "sat-math-probability-easy-b0016",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -988,7 +744,7 @@
       {
         "id": "C",
         "text": "2/3",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "D",
@@ -1006,7 +762,7 @@
     "answer_verification": "P=1/2"
   },
   {
-    "question_id": "sat-math-probability-easy-b0023",
+    "question_id": "sat-math-probability-easy-b0017",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1051,7 +807,7 @@
     "answer_verification": "val=216"
   },
   {
-    "question_id": "sat-math-probability-easy-b0024",
+    "question_id": "sat-math-probability-easy-b0018",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1095,7 +851,7 @@
     "answer_verification": "P=17/19"
   },
   {
-    "question_id": "sat-math-probability-easy-b0025",
+    "question_id": "sat-math-probability-easy-b0019",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1125,7 +881,7 @@
     "answer_verification": "val=2/7"
   },
   {
-    "question_id": "sat-math-probability-easy-b0026",
+    "question_id": "sat-math-probability-easy-b0020",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1170,7 +926,7 @@
     "answer_verification": "val=180"
   },
   {
-    "question_id": "sat-math-probability-easy-b0027",
+    "question_id": "sat-math-probability-easy-b0021",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1215,7 +971,7 @@
     "answer_verification": "val=16"
   },
   {
-    "question_id": "sat-math-probability-easy-b0028",
+    "question_id": "sat-math-probability-easy-b0022",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1260,7 +1016,7 @@
     "answer_verification": "val=800"
   },
   {
-    "question_id": "sat-math-probability-easy-b0029",
+    "question_id": "sat-math-probability-easy-b0023",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1290,7 +1046,7 @@
     "answer_verification": "val=5/23"
   },
   {
-    "question_id": "sat-math-probability-easy-b0030",
+    "question_id": "sat-math-probability-easy-b0024",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1336,7 +1092,7 @@
     "answer_verification": "total=120,a=52,b=100,both=45"
   },
   {
-    "question_id": "sat-math-probability-easy-b0031",
+    "question_id": "sat-math-probability-easy-b0025",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1382,7 +1138,7 @@
     "answer_verification": "total=120,a=90,b=29,both=19"
   },
   {
-    "question_id": "sat-math-probability-easy-b0032",
+    "question_id": "sat-math-probability-easy-b0026",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1412,7 +1168,7 @@
     "answer_verification": "val=7/18"
   },
   {
-    "question_id": "sat-math-probability-easy-b0033",
+    "question_id": "sat-math-probability-easy-b0027",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1489,7 +1245,7 @@
     "answer_verification": "P=54/79"
   },
   {
-    "question_id": "sat-math-probability-easy-b0034",
+    "question_id": "sat-math-probability-easy-b0028",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1535,7 +1291,7 @@
     "answer_verification": "total=80,a=47,b=75,both=44"
   },
   {
-    "question_id": "sat-math-probability-easy-b0035",
+    "question_id": "sat-math-probability-easy-b0029",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1581,7 +1337,7 @@
     "answer_verification": "total=50,a=35,b=21,both=13"
   },
   {
-    "question_id": "sat-math-probability-easy-b0036",
+    "question_id": "sat-math-probability-easy-b0030",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1626,7 +1382,7 @@
     "answer_verification": "val=25"
   },
   {
-    "question_id": "sat-math-probability-easy-b0037",
+    "question_id": "sat-math-probability-easy-b0031",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1671,7 +1427,7 @@
     "answer_verification": "val=125"
   },
   {
-    "question_id": "sat-math-probability-easy-b0038",
+    "question_id": "sat-math-probability-easy-b0032",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1716,7 +1472,7 @@
     "answer_verification": "P=4/5"
   },
   {
-    "question_id": "sat-math-probability-easy-b0039",
+    "question_id": "sat-math-probability-easy-b0033",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1761,7 +1517,7 @@
     "answer_verification": "P=1/6"
   },
   {
-    "question_id": "sat-math-probability-easy-b0040",
+    "question_id": "sat-math-probability-easy-b0034",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1777,7 +1533,7 @@
       {
         "id": "A",
         "text": "23/28",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "B",
@@ -1787,7 +1543,7 @@
       {
         "id": "C",
         "text": "3/14",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "D",
@@ -1805,7 +1561,7 @@
     "answer_verification": "P=5/28"
   },
   {
-    "question_id": "sat-math-probability-easy-b0041",
+    "question_id": "sat-math-probability-easy-b0035",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1850,7 +1606,7 @@
     "answer_verification": "val=18"
   },
   {
-    "question_id": "sat-math-probability-easy-b0042",
+    "question_id": "sat-math-probability-easy-b0036",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1894,7 +1650,7 @@
     "answer_verification": "P=2/9"
   },
   {
-    "question_id": "sat-math-probability-easy-b0043",
+    "question_id": "sat-math-probability-easy-b0037",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1924,7 +1680,7 @@
     "answer_verification": "val=1/9"
   },
   {
-    "question_id": "sat-math-probability-easy-b0044",
+    "question_id": "sat-math-probability-easy-b0038",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1950,7 +1706,7 @@
       {
         "id": "C",
         "text": "1/2",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "D",
@@ -1968,7 +1724,7 @@
     "answer_verification": "P=1/3"
   },
   {
-    "question_id": "sat-math-probability-easy-b0045",
+    "question_id": "sat-math-probability-easy-b0039",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2013,7 +1769,7 @@
     "answer_verification": "val=960"
   },
   {
-    "question_id": "sat-math-probability-easy-b0046",
+    "question_id": "sat-math-probability-easy-b0040",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2058,7 +1814,7 @@
     "answer_verification": "P=1/5"
   },
   {
-    "question_id": "sat-math-probability-easy-b0047",
+    "question_id": "sat-math-probability-easy-b0041",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2102,7 +1858,7 @@
     "answer_verification": "P=7/10"
   },
   {
-    "question_id": "sat-math-probability-easy-b0048",
+    "question_id": "sat-math-probability-easy-b0042",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2147,7 +1903,7 @@
     "answer_verification": "val=900"
   },
   {
-    "question_id": "sat-math-probability-easy-b0049",
+    "question_id": "sat-math-probability-easy-b0043",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2177,7 +1933,7 @@
     "answer_verification": "val=1/7"
   },
   {
-    "question_id": "sat-math-probability-easy-b0050",
+    "question_id": "sat-math-probability-easy-b0044",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2222,7 +1978,7 @@
     "answer_verification": "val=30"
   },
   {
-    "question_id": "sat-math-probability-easy-b0051",
+    "question_id": "sat-math-probability-easy-b0045",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2267,7 +2023,7 @@
     "answer_verification": "P=1/10"
   },
   {
-    "question_id": "sat-math-probability-easy-b0052",
+    "question_id": "sat-math-probability-easy-b0046",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2344,7 +2100,7 @@
     "answer_verification": "P=53/104"
   },
   {
-    "question_id": "sat-math-probability-easy-b0053",
+    "question_id": "sat-math-probability-easy-b0047",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2374,7 +2130,7 @@
     "answer_verification": "val=1/3"
   },
   {
-    "question_id": "sat-math-probability-easy-b0054",
+    "question_id": "sat-math-probability-easy-b0048",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2420,7 +2176,7 @@
     "answer_verification": "total=100,a=66,b=31,both=28"
   },
   {
-    "question_id": "sat-math-probability-easy-b0055",
+    "question_id": "sat-math-probability-easy-b0049",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2464,7 +2220,7 @@
     "answer_verification": "P=1/2"
   },
   {
-    "question_id": "sat-math-probability-easy-b0056",
+    "question_id": "sat-math-probability-easy-b0050",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2485,12 +2241,12 @@
       {
         "id": "B",
         "text": "1/3",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "C",
         "text": "7/10",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "D",
@@ -2508,7 +2264,7 @@
     "answer_verification": "P=3/10"
   },
   {
-    "question_id": "sat-math-probability-easy-b0057",
+    "question_id": "sat-math-probability-easy-b0051",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2553,7 +2309,7 @@
     "answer_verification": "val=16"
   },
   {
-    "question_id": "sat-math-probability-easy-b0058",
+    "question_id": "sat-math-probability-easy-b0052",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2569,12 +2325,12 @@
       {
         "id": "A",
         "text": "4/17",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "B",
         "text": "14/17",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "C",
@@ -2597,6 +2353,274 @@
     "answer_verification": "P=3/17"
   },
   {
+    "question_id": "sat-math-probability-easy-b0053",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "sat-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A survey found that 20% of a town's residents use public transit. If 50 residents are selected at random, about how many would be expected to use public transit?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "40",
+        "rationale": "That is the expected number who do NOT use transit."
+      },
+      {
+        "id": "B",
+        "text": "1000",
+        "rationale": "Divide by 100 when using a percent."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "20",
+        "rationale": "Multiply the percent by the sample size."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Expected count = probability × sample size = 20/100 × 50 = 10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "probability",
+      "expected",
+      "family:pb_expected"
+    ],
+    "answer_verification": "val=10"
+  },
+  {
+    "question_id": "sat-math-probability-easy-b0054",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "sat-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A spinner has 7 equal sections numbered 1 through 7. What is the probability that the spinner lands on a number less than or equal to 6?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/7",
+        "rationale": "That is the probability of a number greater than 6."
+      },
+      {
+        "id": "B",
+        "text": "5/7",
+        "rationale": "'Less than or equal to' includes 6 itself."
+      },
+      {
+        "id": "C",
+        "text": "1",
+        "rationale": "The spinner has 7 sections."
+      },
+      {
+        "id": "D",
+        "text": "6/7",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "6 of the 7 equal sections qualify: 6/7 = 6/7.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "probability",
+      "family:pb_compound"
+    ],
+    "answer_verification": "P=6/7"
+  },
+  {
+    "question_id": "sat-math-probability-easy-b0055",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "sat-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A survey found that 20% of a town's residents use public transit. If 400 residents are selected at random, about how many would be expected to use public transit?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "320",
+        "rationale": "That is the expected number who do NOT use transit."
+      },
+      {
+        "id": "B",
+        "text": "20",
+        "rationale": "Multiply the percent by the sample size."
+      },
+      {
+        "id": "C",
+        "text": "80",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "8000",
+        "rationale": "Divide by 100 when using a percent."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Expected count = probability × sample size = 20/100 × 400 = 80.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "probability",
+      "expected",
+      "family:pb_expected"
+    ],
+    "answer_verification": "val=80"
+  },
+  {
+    "question_id": "sat-math-probability-easy-b0056",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "sat-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A spinner is divided into 6 equal sections, 5 of which are shaded. What is the probability that the spinner lands on a shaded section?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "Divide by the total number of sections."
+      },
+      {
+        "id": "B",
+        "text": "5/7",
+        "rationale": "There are 6 sections in all."
+      },
+      {
+        "id": "C",
+        "text": "1/6",
+        "rationale": "That is the probability of an unshaded section."
+      },
+      {
+        "id": "D",
+        "text": "5/6",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "5 of 6 equal sections: 5/6.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "probability",
+      "geometric",
+      "family:pb_geometric"
+    ],
+    "answer_verification": "P=5/6"
+  },
+  {
+    "question_id": "sat-math-probability-easy-b0057",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "sat-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A spinner is divided into 4 equal sections, 3 of which are shaded. What is the probability that the spinner lands on a shaded section?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/4",
+        "rationale": "That is the probability of an unshaded section."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "Divide by the total number of sections."
+      },
+      {
+        "id": "C",
+        "text": "3/5",
+        "rationale": "There are 4 sections in all."
+      },
+      {
+        "id": "D",
+        "text": "3/4",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "3 of 4 equal sections: 3/4.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "probability",
+      "geometric",
+      "family:pb_geometric"
+    ],
+    "answer_verification": "P=3/4"
+  },
+  {
+    "question_id": "sat-math-probability-easy-b0058",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "sat-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A jar holds 16 tickets numbered 1 through 16. If one ticket is drawn at random, what is the probability its number is at most 8?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8/15",
+        "rationale": "There are 16 tickets in all."
+      },
+      {
+        "id": "B",
+        "text": "1/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "7/16",
+        "rationale": "'At most 8' includes 8."
+      },
+      {
+        "id": "D",
+        "text": "9/16",
+        "rationale": "Recount: the numbers 1 through 8."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "8 of the 16 tickets have numbers from 1 to 8: 8/16 = 1/2.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "probability",
+      "family:pb_compound"
+    ],
+    "answer_verification": "P=1/2"
+  },
+  {
     "question_id": "sat-math-probability-easy-b0059",
     "exam_id": "sat",
     "exam_name": "SAT",
@@ -2608,38 +2632,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A survey found that 22% of a town's residents use public transit. If 100 residents are selected at random, about how many would be expected to use public transit?",
+    "prompt": "Liam can choose from 8 sandwiches and 4 drinks. How many different combinations of one of each are possible?",
     "choices": [
       {
         "id": "A",
-        "text": "78",
-        "rationale": "That is the expected number who do NOT use transit."
+        "text": "64",
+        "rationale": "Each combination is one of each; no doubling."
       },
       {
         "id": "B",
-        "text": "32",
-        "rationale": "Arithmetic slip; recompute the percent of 100."
+        "text": "12",
+        "rationale": "Multiply the numbers of choices; don't add."
       },
       {
         "id": "C",
-        "text": "22",
-        "rationale": "Correct."
+        "text": "40",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "D",
-        "text": "2200",
-        "rationale": "Divide by 100 when using a percent."
+        "text": "32",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Expected count = probability × sample size = 22/100 × 100 = 22.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "Multiply the choices: 8 × 4 = 32.",
+    "estimated_time_seconds": 75,
     "tags": [
       "probability",
-      "expected",
-      "family:pb_expected"
+      "counting",
+      "family:pb_counting"
     ],
-    "answer_verification": "val=22"
+    "answer_verification": "val=32"
   },
   {
     "question_id": "sat-math-probability-easy-b0060",
@@ -2651,40 +2675,41 @@
     "lesson_id": "sat-math-probability-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "simple_probability",
-    "prompt": "A survey found that 6% of a town's residents use public transit. If 100 residents are selected at random, about how many would be expected to use public transit?",
+    "prompt": "In a group of 60 employees, 23 work remotely, 25 have a company laptop, and 15 do both. If one of the employees who work remotely is chosen at random, what is the probability that this person also has a company laptop?",
     "choices": [
       {
         "id": "A",
-        "text": "16",
-        "rationale": "Arithmetic slip; recompute the percent of 100."
+        "text": "1/4",
+        "rationale": "Condition on the group who work remotely, not everyone."
       },
       {
         "id": "B",
-        "text": "94",
-        "rationale": "That is the expected number who do NOT use transit."
+        "text": "23/60",
+        "rationale": "That is the probability of the condition itself."
       },
       {
         "id": "C",
-        "text": "6",
+        "text": "15/23",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "600",
-        "rationale": "Divide by 100 when using a percent."
+        "text": "3/5",
+        "rationale": "Condition on those who work remotely, not those who have a company laptop."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Expected count = probability × sample size = 6/100 × 100 = 6.",
-    "estimated_time_seconds": 80,
+    "explanation": "Restrict to the 23 who work remotely; 15 of them also have a company laptop: 15/23.",
+    "estimated_time_seconds": 95,
     "tags": [
       "probability",
-      "expected",
-      "family:pb_expected"
+      "conditional",
+      "word-problem",
+      "family:pb_conditional_words"
     ],
-    "answer_verification": "val=6"
+    "answer_verification": "total=60,a=23,b=25,both=15"
   },
   {
     "question_id": "sat-math-probability-easy-b0061",
@@ -2698,37 +2723,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A spinner has 5 equal sections numbered 1 through 5. What is the probability that the spinner lands on a number less than or equal to 1?",
+    "prompt": "A survey found that 40% of a town's residents use public transit. If 500 residents are selected at random, about how many would be expected to use public transit?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "'Less than or equal to' includes 1 itself."
+        "text": "200",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1/4",
-        "rationale": "The spinner has 5 sections."
+        "text": "300",
+        "rationale": "That is the expected number who do NOT use transit."
       },
       {
         "id": "C",
-        "text": "4/5",
-        "rationale": "That is the probability of a number greater than 1."
+        "text": "20000",
+        "rationale": "Divide by 100 when using a percent."
       },
       {
         "id": "D",
-        "text": "1/5",
-        "rationale": "Correct."
+        "text": "40",
+        "rationale": "Multiply the percent by the sample size."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "1 of the 5 equal sections qualify: 1/5 = 1/5.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "A",
+    "explanation": "Expected count = probability × sample size = 40/100 × 500 = 200.",
+    "estimated_time_seconds": 80,
     "tags": [
       "probability",
-      "family:pb_compound"
+      "expected",
+      "family:pb_expected"
     ],
-    "answer_verification": "P=1/5"
+    "answer_verification": "val=200"
   },
   {
     "question_id": "sat-math-probability-easy-b0062",
@@ -2740,197 +2766,28 @@
     "lesson_id": "sat-math-probability-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "two_way_tables",
-    "prompt": "The table summarizes 126 responses. If one response is chosen at random, what is the probability that it is from the Adults group?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "17/42",
-        "rationale": "That is the probability of the Children row."
-      },
-      {
-        "id": "B",
-        "text": "25/17",
-        "rationale": "Divide by the grand total, not the other row."
-      },
-      {
-        "id": "C",
-        "text": "41/126",
-        "rationale": "That uses only one cell (41), not the whole row."
-      },
-      {
-        "id": "D",
-        "text": "25/42",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The Adults row totals 75 of 126: 25/42.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "probability",
-      "table",
-      "family:pb_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey results",
-        "headers": [
-          "",
-          "Member",
-          "Non-member",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Adults",
-            "41",
-            "34",
-            "75"
-          ],
-          [
-            "Children",
-            "34",
-            "17",
-            "51"
-          ],
-          [
-            "Total",
-            "75",
-            "51",
-            "126"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=25/42"
-  },
-  {
-    "question_id": "sat-math-probability-easy-b0063",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "sat-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "two_way_tables",
-    "prompt": "The table summarizes 103 responses. If one response is chosen at random, what is the probability that it is from the Freshmen group?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "50/53",
-        "rationale": "Divide by the grand total, not the other row."
-      },
-      {
-        "id": "B",
-        "text": "50/103",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "28/103",
-        "rationale": "That uses only one cell (28), not the whole row."
-      },
-      {
-        "id": "D",
-        "text": "53/103",
-        "rationale": "That is the probability of the Sophomores row."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The Freshmen row totals 50 of 103: 50/103.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "probability",
-      "table",
-      "family:pb_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey results",
-        "headers": [
-          "",
-          "Member",
-          "Non-member",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Freshmen",
-            "28",
-            "22",
-            "50"
-          ],
-          [
-            "Sophomores",
-            "22",
-            "31",
-            "53"
-          ],
-          [
-            "Total",
-            "50",
-            "53",
-            "103"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=50/103"
-  },
-  {
-    "question_id": "sat-math-probability-easy-b0064",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "sat-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "A survey found that 65% of a town's residents use public transit. If 750 residents are selected at random, about how many would be expected to use public transit?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "488",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "262",
-        "rationale": "That is the expected number who do NOT use transit."
-      },
-      {
-        "id": "C",
-        "text": "65",
-        "rationale": "Multiply the percent by the sample size."
-      },
-      {
-        "id": "D",
-        "text": "48750",
-        "rationale": "Divide by 100 when using a percent."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Expected count = probability × sample size = 65/100 × 750 = 487.5, or about 488.",
+    "prompt": "A bag contains 11 white, 5 purple, and 8 orange chips. If one of the chips is chosen at random, what is the probability that it is purple?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.20833333333333334,
+      "accepted": [
+        "5/24"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "5/24 = 5/24.",
     "estimated_time_seconds": 80,
     "tags": [
       "probability",
-      "expected",
-      "family:pb_expected"
+      "grid-in",
+      "family:pb_gridin"
     ],
-    "answer_verification": "val=488"
+    "answer_verification": "val=5/24"
   },
   {
-    "question_id": "sat-math-probability-easy-b0065",
+    "question_id": "sat-math-probability-easy-b0063",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2975,7 +2832,7 @@
     "answer_verification": "P=2/5"
   },
   {
-    "question_id": "sat-math-probability-easy-b0066",
+    "question_id": "sat-math-probability-easy-b0064",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3020,7 +2877,7 @@
     "answer_verification": "val=70"
   },
   {
-    "question_id": "sat-math-probability-easy-b0067",
+    "question_id": "sat-math-probability-easy-b0065",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3066,7 +2923,7 @@
     "answer_verification": "total=50,a=13,b=34,both=7"
   },
   {
-    "question_id": "sat-math-probability-easy-b0068",
+    "question_id": "sat-math-probability-easy-b0066",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3111,7 +2968,7 @@
     "answer_verification": "P=3/10"
   },
   {
-    "question_id": "sat-math-probability-easy-b0069",
+    "question_id": "sat-math-probability-easy-b0067",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3156,7 +3013,7 @@
     "answer_verification": "P=5/6"
   },
   {
-    "question_id": "sat-math-probability-easy-b0070",
+    "question_id": "sat-math-probability-easy-b0068",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3201,7 +3058,7 @@
     "answer_verification": "val=42"
   },
   {
-    "question_id": "sat-math-probability-easy-b0071",
+    "question_id": "sat-math-probability-easy-b0069",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3246,7 +3103,7 @@
     "answer_verification": "val=30"
   },
   {
-    "question_id": "sat-math-probability-easy-b0072",
+    "question_id": "sat-math-probability-easy-b0070",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3292,7 +3149,7 @@
     "answer_verification": "total=60,a=20,b=35,both=13"
   },
   {
-    "question_id": "sat-math-probability-easy-b0073",
+    "question_id": "sat-math-probability-easy-b0071",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3336,7 +3193,7 @@
     "answer_verification": "P=1/8"
   },
   {
-    "question_id": "sat-math-probability-easy-b0074",
+    "question_id": "sat-math-probability-easy-b0072",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3382,7 +3239,7 @@
     "answer_verification": "total=40,a=25,b=18,both=8"
   },
   {
-    "question_id": "sat-math-probability-easy-b0075",
+    "question_id": "sat-math-probability-easy-b0073",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3427,7 +3284,7 @@
     "answer_verification": "val=32"
   },
   {
-    "question_id": "sat-math-probability-easy-b0076",
+    "question_id": "sat-math-probability-easy-b0074",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3457,7 +3314,7 @@
     "answer_verification": "val=3/13"
   },
   {
-    "question_id": "sat-math-probability-easy-b0077",
+    "question_id": "sat-math-probability-easy-b0075",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3488,7 +3345,7 @@
     "answer_verification": "val=5/16"
   },
   {
-    "question_id": "sat-math-probability-easy-b0078",
+    "question_id": "sat-math-probability-easy-b0076",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3534,7 +3391,7 @@
     "answer_verification": "total=60,a=16,b=48,both=5"
   },
   {
-    "question_id": "sat-math-probability-easy-b0079",
+    "question_id": "sat-math-probability-easy-b0077",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3565,7 +3422,7 @@
     "answer_verification": "val=11/32"
   },
   {
-    "question_id": "sat-math-probability-easy-b0080",
+    "question_id": "sat-math-probability-easy-b0078",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3610,7 +3467,7 @@
     "answer_verification": "P=9/11"
   },
   {
-    "question_id": "sat-math-probability-easy-b0081",
+    "question_id": "sat-math-probability-easy-b0079",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3655,7 +3512,7 @@
     "answer_verification": "P=5/12"
   },
   {
-    "question_id": "sat-math-probability-easy-b0082",
+    "question_id": "sat-math-probability-easy-b0080",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3699,7 +3556,7 @@
     "answer_verification": "P=1/3"
   },
   {
-    "question_id": "sat-math-probability-easy-b0083",
+    "question_id": "sat-math-probability-easy-b0081",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3745,7 +3602,7 @@
     "answer_verification": "total=120,a=75,b=99,both=71"
   },
   {
-    "question_id": "sat-math-probability-easy-b0084",
+    "question_id": "sat-math-probability-easy-b0082",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3791,7 +3648,7 @@
     "answer_verification": "total=120,a=46,b=14,both=2"
   },
   {
-    "question_id": "sat-math-probability-easy-b0085",
+    "question_id": "sat-math-probability-easy-b0083",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3807,7 +3664,7 @@
       {
         "id": "A",
         "text": "7/11",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "B",
@@ -3817,7 +3674,7 @@
       {
         "id": "C",
         "text": "5/11",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "D",
@@ -3835,7 +3692,7 @@
     "answer_verification": "P=6/11"
   },
   {
-    "question_id": "sat-math-probability-easy-b0086",
+    "question_id": "sat-math-probability-easy-b0084",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3880,7 +3737,7 @@
     "answer_verification": "P=1/2"
   },
   {
-    "question_id": "sat-math-probability-easy-b0087",
+    "question_id": "sat-math-probability-easy-b0085",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3925,7 +3782,7 @@
     "answer_verification": "P=3/5"
   },
   {
-    "question_id": "sat-math-probability-easy-b0088",
+    "question_id": "sat-math-probability-easy-b0086",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3969,7 +3826,7 @@
     "answer_verification": "P=5/6"
   },
   {
-    "question_id": "sat-math-probability-easy-b0089",
+    "question_id": "sat-math-probability-easy-b0087",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -3999,7 +3856,7 @@
     "answer_verification": "val=4/7"
   },
   {
-    "question_id": "sat-math-probability-easy-b0090",
+    "question_id": "sat-math-probability-easy-b0088",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4044,7 +3901,7 @@
     "answer_verification": "val=68"
   },
   {
-    "question_id": "sat-math-probability-easy-b0091",
+    "question_id": "sat-math-probability-easy-b0089",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4089,7 +3946,7 @@
     "answer_verification": "val=20"
   },
   {
-    "question_id": "sat-math-probability-easy-b0092",
+    "question_id": "sat-math-probability-easy-b0090",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4134,7 +3991,7 @@
     "answer_verification": "P=8/9"
   },
   {
-    "question_id": "sat-math-probability-easy-b0093",
+    "question_id": "sat-math-probability-easy-b0091",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4179,7 +4036,7 @@
     "answer_verification": "val=12"
   },
   {
-    "question_id": "sat-math-probability-easy-b0094",
+    "question_id": "sat-math-probability-easy-b0092",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4223,7 +4080,7 @@
     "answer_verification": "P=2/5"
   },
   {
-    "question_id": "sat-math-probability-easy-b0095",
+    "question_id": "sat-math-probability-easy-b0093",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4267,7 +4124,7 @@
     "answer_verification": "P=11/17"
   },
   {
-    "question_id": "sat-math-probability-easy-b0096",
+    "question_id": "sat-math-probability-easy-b0094",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4283,7 +4140,7 @@
       {
         "id": "A",
         "text": "2/3",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "B",
@@ -4311,7 +4168,7 @@
     "answer_verification": "P=1/2"
   },
   {
-    "question_id": "sat-math-probability-easy-b0097",
+    "question_id": "sat-math-probability-easy-b0095",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4388,7 +4245,7 @@
     "answer_verification": "P=64/145"
   },
   {
-    "question_id": "sat-math-probability-easy-b0098",
+    "question_id": "sat-math-probability-easy-b0096",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4404,7 +4261,7 @@
       {
         "id": "A",
         "text": "21/23",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "B",
@@ -4414,7 +4271,7 @@
       {
         "id": "C",
         "text": "3/23",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "D",
@@ -4432,7 +4289,7 @@
     "answer_verification": "P=2/23"
   },
   {
-    "question_id": "sat-math-probability-easy-b0099",
+    "question_id": "sat-math-probability-easy-b0097",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4478,7 +4335,7 @@
     "answer_verification": "total=50,a=13,b=17,both=4"
   },
   {
-    "question_id": "sat-math-probability-easy-b0100",
+    "question_id": "sat-math-probability-easy-b0098",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4555,7 +4412,7 @@
     "answer_verification": "P=27/73"
   },
   {
-    "question_id": "sat-math-probability-easy-b0101",
+    "question_id": "sat-math-probability-easy-b0099",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4600,7 +4457,7 @@
     "answer_verification": "P=2/3"
   },
   {
-    "question_id": "sat-math-probability-easy-b0102",
+    "question_id": "sat-math-probability-easy-b0100",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4621,12 +4478,12 @@
       {
         "id": "B",
         "text": "3/5",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "C",
         "text": "11/25",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "D",
@@ -4644,7 +4501,7 @@
     "answer_verification": "P=2/5"
   },
   {
-    "question_id": "sat-math-probability-easy-b0103",
+    "question_id": "sat-math-probability-easy-b0101",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4721,7 +4578,7 @@
     "answer_verification": "P=8/19"
   },
   {
-    "question_id": "sat-math-probability-easy-b0104",
+    "question_id": "sat-math-probability-easy-b0102",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4765,7 +4622,7 @@
     "answer_verification": "P=1/6"
   },
   {
-    "question_id": "sat-math-probability-easy-b0105",
+    "question_id": "sat-math-probability-easy-b0103",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4842,7 +4699,7 @@
     "answer_verification": "P=24/47"
   },
   {
-    "question_id": "sat-math-probability-easy-b0106",
+    "question_id": "sat-math-probability-easy-b0104",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4919,7 +4776,7 @@
     "answer_verification": "P=37/53"
   },
   {
-    "question_id": "sat-math-probability-easy-b0107",
+    "question_id": "sat-math-probability-easy-b0105",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -4964,7 +4821,7 @@
     "answer_verification": "val=30"
   },
   {
-    "question_id": "sat-math-probability-easy-b0108",
+    "question_id": "sat-math-probability-easy-b0106",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5010,7 +4867,7 @@
     "answer_verification": "total=120,a=73,b=36,both=22"
   },
   {
-    "question_id": "sat-math-probability-easy-b0109",
+    "question_id": "sat-math-probability-easy-b0107",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5087,7 +4944,7 @@
     "answer_verification": "P=55/104"
   },
   {
-    "question_id": "sat-math-probability-easy-b0110",
+    "question_id": "sat-math-probability-easy-b0108",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5117,7 +4974,7 @@
     "answer_verification": "val=11/37"
   },
   {
-    "question_id": "sat-math-probability-easy-b0111",
+    "question_id": "sat-math-probability-easy-b0109",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5161,7 +5018,7 @@
     "answer_verification": "P=1/2"
   },
   {
-    "question_id": "sat-math-probability-easy-b0112",
+    "question_id": "sat-math-probability-easy-b0110",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5207,7 +5064,7 @@
     "answer_verification": "total=100,a=59,b=82,both=44"
   },
   {
-    "question_id": "sat-math-probability-easy-b0113",
+    "question_id": "sat-math-probability-easy-b0111",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5237,7 +5094,7 @@
     "answer_verification": "val=12/31"
   },
   {
-    "question_id": "sat-math-probability-easy-b0114",
+    "question_id": "sat-math-probability-easy-b0112",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5282,7 +5139,7 @@
     "answer_verification": "P=1/2"
   },
   {
-    "question_id": "sat-math-probability-easy-b0115",
+    "question_id": "sat-math-probability-easy-b0113",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5327,7 +5184,7 @@
     "answer_verification": "val=6"
   },
   {
-    "question_id": "sat-math-probability-easy-b0116",
+    "question_id": "sat-math-probability-easy-b0114",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5357,7 +5214,7 @@
     "answer_verification": "val=3/23"
   },
   {
-    "question_id": "sat-math-probability-easy-b0117",
+    "question_id": "sat-math-probability-easy-b0115",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5403,7 +5260,7 @@
     "answer_verification": "total=60,a=23,b=36,both=15"
   },
   {
-    "question_id": "sat-math-probability-easy-b0118",
+    "question_id": "sat-math-probability-easy-b0116",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5434,7 +5291,7 @@
     "answer_verification": "val=1/2"
   },
   {
-    "question_id": "sat-math-probability-easy-b0119",
+    "question_id": "sat-math-probability-easy-b0117",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5464,7 +5321,7 @@
     "answer_verification": "val=8/19"
   },
   {
-    "question_id": "sat-math-probability-easy-b0120",
+    "question_id": "sat-math-probability-easy-b0118",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5508,7 +5365,7 @@
     "answer_verification": "P=1/7"
   },
   {
-    "question_id": "sat-math-probability-easy-b0121",
+    "question_id": "sat-math-probability-easy-b0119",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5554,7 +5411,7 @@
     "answer_verification": "total=40,a=26,b=23,both=12"
   },
   {
-    "question_id": "sat-math-probability-easy-b0122",
+    "question_id": "sat-math-probability-easy-b0120",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5599,7 +5456,7 @@
     "answer_verification": "val=32"
   },
   {
-    "question_id": "sat-math-probability-easy-b0123",
+    "question_id": "sat-math-probability-easy-b0121",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5644,7 +5501,7 @@
     "answer_verification": "P=4/11"
   },
   {
-    "question_id": "sat-math-probability-easy-b0124",
+    "question_id": "sat-math-probability-easy-b0122",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5721,7 +5578,7 @@
     "answer_verification": "P=42/121"
   },
   {
-    "question_id": "sat-math-probability-easy-b0125",
+    "question_id": "sat-math-probability-easy-b0123",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5766,7 +5623,7 @@
     "answer_verification": "val=90"
   },
   {
-    "question_id": "sat-math-probability-easy-b0126",
+    "question_id": "sat-math-probability-easy-b0124",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5810,7 +5667,7 @@
     "answer_verification": "P=4/27"
   },
   {
-    "question_id": "sat-math-probability-easy-b0127",
+    "question_id": "sat-math-probability-easy-b0125",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5855,7 +5712,7 @@
     "answer_verification": "val=113"
   },
   {
-    "question_id": "sat-math-probability-easy-b0128",
+    "question_id": "sat-math-probability-easy-b0126",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5900,7 +5757,7 @@
     "answer_verification": "val=10"
   },
   {
-    "question_id": "sat-math-probability-easy-b0129",
+    "question_id": "sat-math-probability-easy-b0127",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5945,7 +5802,7 @@
     "answer_verification": "val=23"
   },
   {
-    "question_id": "sat-math-probability-easy-b0130",
+    "question_id": "sat-math-probability-easy-b0128",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -5990,7 +5847,7 @@
     "answer_verification": "val=27"
   },
   {
-    "question_id": "sat-math-probability-easy-b0131",
+    "question_id": "sat-math-probability-easy-b0129",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6035,7 +5892,7 @@
     "answer_verification": "P=2/3"
   },
   {
-    "question_id": "sat-math-probability-easy-b0132",
+    "question_id": "sat-math-probability-easy-b0130",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6065,7 +5922,7 @@
     "answer_verification": "val=2/7"
   },
   {
-    "question_id": "sat-math-probability-easy-b0133",
+    "question_id": "sat-math-probability-easy-b0131",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6110,7 +5967,7 @@
     "answer_verification": "P=1/2"
   },
   {
-    "question_id": "sat-math-probability-easy-b0134",
+    "question_id": "sat-math-probability-easy-b0132",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6154,7 +6011,7 @@
     "answer_verification": "P=3/5"
   },
   {
-    "question_id": "sat-math-probability-easy-b0135",
+    "question_id": "sat-math-probability-easy-b0133",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6184,7 +6041,7 @@
     "answer_verification": "val=5/29"
   },
   {
-    "question_id": "sat-math-probability-easy-b0136",
+    "question_id": "sat-math-probability-easy-b0134",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6229,7 +6086,7 @@
     "answer_verification": "val=120"
   },
   {
-    "question_id": "sat-math-probability-easy-b0137",
+    "question_id": "sat-math-probability-easy-b0135",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6274,7 +6131,7 @@
     "answer_verification": "P=4/5"
   },
   {
-    "question_id": "sat-math-probability-easy-b0138",
+    "question_id": "sat-math-probability-easy-b0136",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6295,7 +6152,7 @@
       {
         "id": "B",
         "text": "16/27",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "C",
@@ -6305,7 +6162,7 @@
       {
         "id": "D",
         "text": "4/9",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       }
     ],
     "correct_choice": "C",
@@ -6318,7 +6175,7 @@
     "answer_verification": "P=11/27"
   },
   {
-    "question_id": "sat-math-probability-easy-b0139",
+    "question_id": "sat-math-probability-easy-b0137",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6364,7 +6221,7 @@
     "answer_verification": "total=50,a=36,b=19,both=17"
   },
   {
-    "question_id": "sat-math-probability-easy-b0140",
+    "question_id": "sat-math-probability-easy-b0138",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6408,7 +6265,7 @@
     "answer_verification": "P=8/9"
   },
   {
-    "question_id": "sat-math-probability-easy-b0141",
+    "question_id": "sat-math-probability-easy-b0139",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6424,7 +6281,7 @@
       {
         "id": "A",
         "text": "7/12",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "B",
@@ -6439,7 +6296,7 @@
       {
         "id": "D",
         "text": "11/24",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       }
     ],
     "correct_choice": "B",
@@ -6452,7 +6309,7 @@
     "answer_verification": "P=5/12"
   },
   {
-    "question_id": "sat-math-probability-easy-b0142",
+    "question_id": "sat-math-probability-easy-b0140",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6497,7 +6354,7 @@
     "answer_verification": "P=3/5"
   },
   {
-    "question_id": "sat-math-probability-easy-b0143",
+    "question_id": "sat-math-probability-easy-b0141",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6543,7 +6400,7 @@
     "answer_verification": "total=120,a=79,b=78,both=39"
   },
   {
-    "question_id": "sat-math-probability-easy-b0144",
+    "question_id": "sat-math-probability-easy-b0142",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6588,7 +6445,7 @@
     "answer_verification": "val=780"
   },
   {
-    "question_id": "sat-math-probability-easy-b0145",
+    "question_id": "sat-math-probability-easy-b0143",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6618,7 +6475,7 @@
     "answer_verification": "val=5/12"
   },
   {
-    "question_id": "sat-math-probability-easy-b0146",
+    "question_id": "sat-math-probability-easy-b0144",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6644,7 +6501,7 @@
       {
         "id": "C",
         "text": "1/2",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "D",
@@ -6662,7 +6519,7 @@
     "answer_verification": "P=1/3"
   },
   {
-    "question_id": "sat-math-probability-easy-b0147",
+    "question_id": "sat-math-probability-easy-b0145",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6706,7 +6563,7 @@
     "answer_verification": "P=11/21"
   },
   {
-    "question_id": "sat-math-probability-easy-b0148",
+    "question_id": "sat-math-probability-easy-b0146",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6736,7 +6593,7 @@
     "answer_verification": "val=14/31"
   },
   {
-    "question_id": "sat-math-probability-easy-b0149",
+    "question_id": "sat-math-probability-easy-b0147",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6782,7 +6639,7 @@
     "answer_verification": "total=100,a=47,b=57,both=41"
   },
   {
-    "question_id": "sat-math-probability-easy-b0150",
+    "question_id": "sat-math-probability-easy-b0148",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6827,7 +6684,7 @@
     "answer_verification": "val=400"
   },
   {
-    "question_id": "sat-math-probability-easy-b0151",
+    "question_id": "sat-math-probability-easy-b0149",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6873,7 +6730,7 @@
     "answer_verification": "total=40,a=29,b=23,both=17"
   },
   {
-    "question_id": "sat-math-probability-easy-b0152",
+    "question_id": "sat-math-probability-easy-b0150",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6919,7 +6776,7 @@
     "answer_verification": "total=100,a=60,b=82,both=44"
   },
   {
-    "question_id": "sat-math-probability-easy-b0153",
+    "question_id": "sat-math-probability-easy-b0151",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -6964,7 +6821,7 @@
     "answer_verification": "val=264"
   },
   {
-    "question_id": "sat-math-probability-easy-b0154",
+    "question_id": "sat-math-probability-easy-b0152",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7009,7 +6866,7 @@
     "answer_verification": "val=10"
   },
   {
-    "question_id": "sat-math-probability-easy-b0155",
+    "question_id": "sat-math-probability-easy-b0153",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7055,7 +6912,7 @@
     "answer_verification": "total=120,a=65,b=23,both=4"
   },
   {
-    "question_id": "sat-math-probability-easy-b0156",
+    "question_id": "sat-math-probability-easy-b0154",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7100,7 +6957,7 @@
     "answer_verification": "val=32"
   },
   {
-    "question_id": "sat-math-probability-easy-b0157",
+    "question_id": "sat-math-probability-easy-b0155",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7144,7 +7001,7 @@
     "answer_verification": "P=2/5"
   },
   {
-    "question_id": "sat-math-probability-easy-b0158",
+    "question_id": "sat-math-probability-easy-b0156",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7221,7 +7078,7 @@
     "answer_verification": "P=68/95"
   },
   {
-    "question_id": "sat-math-probability-easy-b0159",
+    "question_id": "sat-math-probability-easy-b0157",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7298,7 +7155,7 @@
     "answer_verification": "P=44/87"
   },
   {
-    "question_id": "sat-math-probability-easy-b0160",
+    "question_id": "sat-math-probability-easy-b0158",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7344,7 +7201,7 @@
     "answer_verification": "total=80,a=23,b=43,both=13"
   },
   {
-    "question_id": "sat-math-probability-easy-b0161",
+    "question_id": "sat-math-probability-easy-b0159",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7360,7 +7217,7 @@
       {
         "id": "A",
         "text": "15/29",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "B",
@@ -7375,7 +7232,7 @@
       {
         "id": "D",
         "text": "1/3",
-        "rationale": "The colours are not equally likely; use the counts."
+        "rationale": "The colors are not equally likely; use the counts."
       }
     ],
     "correct_choice": "B",
@@ -7388,7 +7245,7 @@
     "answer_verification": "P=14/29"
   },
   {
-    "question_id": "sat-math-probability-easy-b0162",
+    "question_id": "sat-math-probability-easy-b0160",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7432,7 +7289,7 @@
     "answer_verification": "P=10/13"
   },
   {
-    "question_id": "sat-math-probability-easy-b0163",
+    "question_id": "sat-math-probability-easy-b0161",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7477,7 +7334,7 @@
     "answer_verification": "val=12"
   },
   {
-    "question_id": "sat-math-probability-easy-b0164",
+    "question_id": "sat-math-probability-easy-b0162",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7522,7 +7379,7 @@
     "answer_verification": "val=12"
   },
   {
-    "question_id": "sat-math-probability-easy-b0165",
+    "question_id": "sat-math-probability-easy-b0163",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7552,7 +7409,7 @@
     "answer_verification": "val=5/21"
   },
   {
-    "question_id": "sat-math-probability-easy-b0166",
+    "question_id": "sat-math-probability-easy-b0164",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7582,7 +7439,7 @@
     "answer_verification": "val=13/28"
   },
   {
-    "question_id": "sat-math-probability-easy-b0167",
+    "question_id": "sat-math-probability-easy-b0165",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7627,7 +7484,7 @@
     "answer_verification": "val=12"
   },
   {
-    "question_id": "sat-math-probability-easy-b0168",
+    "question_id": "sat-math-probability-easy-b0166",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7672,7 +7529,7 @@
     "answer_verification": "P=1/7"
   },
   {
-    "question_id": "sat-math-probability-easy-b0169",
+    "question_id": "sat-math-probability-easy-b0167",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7716,7 +7573,7 @@
     "answer_verification": "P=3/11"
   },
   {
-    "question_id": "sat-math-probability-easy-b0170",
+    "question_id": "sat-math-probability-easy-b0168",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7746,7 +7603,7 @@
     "answer_verification": "val=4/9"
   },
   {
-    "question_id": "sat-math-probability-easy-b0171",
+    "question_id": "sat-math-probability-easy-b0169",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7790,7 +7647,7 @@
     "answer_verification": "P=4/5"
   },
   {
-    "question_id": "sat-math-probability-easy-b0172",
+    "question_id": "sat-math-probability-easy-b0170",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7867,7 +7724,7 @@
     "answer_verification": "P=9/26"
   },
   {
-    "question_id": "sat-math-probability-easy-b0173",
+    "question_id": "sat-math-probability-easy-b0171",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7883,12 +7740,12 @@
       {
         "id": "A",
         "text": "9/26",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "B",
         "text": "9/13",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "C",
@@ -7911,7 +7768,7 @@
     "answer_verification": "P=4/13"
   },
   {
-    "question_id": "sat-math-probability-easy-b0174",
+    "question_id": "sat-math-probability-easy-b0172",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -7937,12 +7794,12 @@
       {
         "id": "C",
         "text": "13/27",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "D",
         "text": "5/9",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       }
     ],
     "correct_choice": "B",
@@ -7955,6 +7812,97 @@
     "answer_verification": "P=4/9"
   },
   {
+    "question_id": "sat-math-probability-easy-b0173",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "sat-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A spinner is divided into 8 equal sections, 6 of which are shaded. What is the probability that the spinner lands on a shaded section?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2/3",
+        "rationale": "There are 8 sections in all."
+      },
+      {
+        "id": "B",
+        "text": "3/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "1/4",
+        "rationale": "That is the probability of an unshaded section."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Divide by the total number of sections."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "6 of 8 equal sections: 3/4.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "probability",
+      "geometric",
+      "family:pb_geometric"
+    ],
+    "answer_verification": "P=3/4"
+  },
+  {
+    "question_id": "sat-math-probability-easy-b0174",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "sat-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "simple_probability",
+    "prompt": "In a group of 80 students, 26 play a sport, 54 play an instrument, and 23 do both. If one of the students who play a sport is chosen at random, what is the probability that this person also plays an instrument?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "23/80",
+        "rationale": "Condition on the group who play a sport, not everyone."
+      },
+      {
+        "id": "B",
+        "text": "23/54",
+        "rationale": "Condition on those who play a sport, not those who play an instrument."
+      },
+      {
+        "id": "C",
+        "text": "13/40",
+        "rationale": "That is the probability of the condition itself."
+      },
+      {
+        "id": "D",
+        "text": "23/26",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Restrict to the 26 who play a sport; 23 of them also play an instrument: 23/26.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "probability",
+      "conditional",
+      "word-problem",
+      "family:pb_conditional_words"
+    ],
+    "answer_verification": "total=80,a=26,b=54,both=23"
+  },
+  {
     "question_id": "sat-math-probability-easy-b0175",
     "exam_id": "sat",
     "exam_name": "SAT",
@@ -7964,176 +7912,29 @@
     "lesson_id": "sat-math-probability-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "A spinner is divided into 6 equal sections, 5 of which are shaded. What is the probability that the spinner lands on a shaded section?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5/7",
-        "rationale": "There are 6 sections in all."
-      },
-      {
-        "id": "B",
-        "text": "5/6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "Divide by the total number of sections."
-      },
-      {
-        "id": "D",
-        "text": "1/6",
-        "rationale": "That is the probability of an unshaded section."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "5 of 6 equal sections: 5/6.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "probability",
-      "geometric",
-      "family:pb_geometric"
-    ],
-    "answer_verification": "P=5/6"
-  },
-  {
-    "question_id": "sat-math-probability-easy-b0176",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "sat-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A spinner has 6 equal sections numbered 1 through 6. What is the probability that the spinner lands on a number less than or equal to 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2/3",
-        "rationale": "That is the probability of a number greater than 2."
-      },
-      {
-        "id": "C",
-        "text": "2/5",
-        "rationale": "The spinner has 6 sections."
-      },
-      {
-        "id": "D",
-        "text": "1/6",
-        "rationale": "'Less than or equal to' includes 2 itself."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "2 of the 6 equal sections qualify: 2/6 = 1/3.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "probability",
-      "family:pb_compound"
-    ],
-    "answer_verification": "P=1/3"
-  },
-  {
-    "question_id": "sat-math-probability-easy-b0177",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "sat-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A survey found that 60% of a town's residents use public transit. If 300 residents are selected at random, about how many would be expected to use public transit?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "120",
-        "rationale": "That is the expected number who do NOT use transit."
-      },
-      {
-        "id": "B",
-        "text": "60",
-        "rationale": "Multiply the percent by the sample size."
-      },
-      {
-        "id": "C",
-        "text": "180",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "18000",
-        "rationale": "Divide by 100 when using a percent."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Expected count = probability × sample size = 60/100 × 300 = 180.",
+    "prompt": "A bag contains 6 red, 13 orange, and 6 green chips. If one of the chips is chosen at random, what is the probability that it is red?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.24,
+      "accepted": [
+        "6/25",
+        "0.24"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "6/25 = 6/25.",
     "estimated_time_seconds": 80,
     "tags": [
       "probability",
-      "expected",
-      "family:pb_expected"
+      "grid-in",
+      "family:pb_gridin"
     ],
-    "answer_verification": "val=180"
+    "answer_verification": "val=6/25"
   },
   {
-    "question_id": "sat-math-probability-easy-b0178",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "sat-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A bag contains 12 blue, 12 red, and 10 green marbles. If one of the marbles is chosen at random, what is the probability that it is red?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6/11",
-        "rationale": "Use the total count in the denominator, not the rest."
-      },
-      {
-        "id": "B",
-        "text": "6/17",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "13/34",
-        "rationale": "Recount the favourable outcomes."
-      },
-      {
-        "id": "D",
-        "text": "11/17",
-        "rationale": "This is the probability of NOT drawing that colour."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "12 of the 34 marbles are red: 12/34 = 6/17.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "probability",
-      "family:pb_single"
-    ],
-    "answer_verification": "P=6/17"
-  },
-  {
-    "question_id": "sat-math-probability-easy-b0179",
+    "question_id": "sat-math-probability-easy-b0176",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8179,7 +7980,7 @@
     "answer_verification": "total=40,a=30,b=15,both=13"
   },
   {
-    "question_id": "sat-math-probability-easy-b0180",
+    "question_id": "sat-math-probability-easy-b0177",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8200,12 +8001,12 @@
       {
         "id": "B",
         "text": "13/27",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "C",
         "text": "5/9",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "D",
@@ -8223,7 +8024,7 @@
     "answer_verification": "P=14/27"
   },
   {
-    "question_id": "sat-math-probability-easy-b0181",
+    "question_id": "sat-math-probability-easy-b0178",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8268,7 +8069,7 @@
     "answer_verification": "val=75"
   },
   {
-    "question_id": "sat-math-probability-easy-b0182",
+    "question_id": "sat-math-probability-easy-b0179",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8313,7 +8114,7 @@
     "answer_verification": "val=180"
   },
   {
-    "question_id": "sat-math-probability-easy-b0183",
+    "question_id": "sat-math-probability-easy-b0180",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8334,12 +8135,12 @@
       {
         "id": "B",
         "text": "17/30",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "C",
         "text": "7/15",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "D",
@@ -8357,7 +8158,7 @@
     "answer_verification": "P=13/30"
   },
   {
-    "question_id": "sat-math-probability-easy-b0184",
+    "question_id": "sat-math-probability-easy-b0181",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8402,7 +8203,7 @@
     "answer_verification": "val=350"
   },
   {
-    "question_id": "sat-math-probability-easy-b0185",
+    "question_id": "sat-math-probability-easy-b0182",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8447,7 +8248,7 @@
     "answer_verification": "val=60"
   },
   {
-    "question_id": "sat-math-probability-easy-b0186",
+    "question_id": "sat-math-probability-easy-b0183",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8463,7 +8264,7 @@
       {
         "id": "A",
         "text": "8/21",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "B",
@@ -8478,7 +8279,7 @@
       {
         "id": "D",
         "text": "2/3",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       }
     ],
     "correct_choice": "B",
@@ -8491,7 +8292,7 @@
     "answer_verification": "P=1/3"
   },
   {
-    "question_id": "sat-math-probability-easy-b0187",
+    "question_id": "sat-math-probability-easy-b0184",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8536,7 +8337,7 @@
     "answer_verification": "val=48"
   },
   {
-    "question_id": "sat-math-probability-easy-b0188",
+    "question_id": "sat-math-probability-easy-b0185",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8566,7 +8367,7 @@
     "answer_verification": "val=2/11"
   },
   {
-    "question_id": "sat-math-probability-easy-b0189",
+    "question_id": "sat-math-probability-easy-b0186",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8611,7 +8412,7 @@
     "answer_verification": "P=1/3"
   },
   {
-    "question_id": "sat-math-probability-easy-b0190",
+    "question_id": "sat-math-probability-easy-b0187",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8656,7 +8457,7 @@
     "answer_verification": "P=7/9"
   },
   {
-    "question_id": "sat-math-probability-easy-b0191",
+    "question_id": "sat-math-probability-easy-b0188",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8686,7 +8487,7 @@
     "answer_verification": "val=7/13"
   },
   {
-    "question_id": "sat-math-probability-easy-b0192",
+    "question_id": "sat-math-probability-easy-b0189",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8707,7 +8508,7 @@
       {
         "id": "B",
         "text": "5/12",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "C",
@@ -8717,7 +8518,7 @@
       {
         "id": "D",
         "text": "5/8",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       }
     ],
     "correct_choice": "A",
@@ -8730,7 +8531,7 @@
     "answer_verification": "P=7/12"
   },
   {
-    "question_id": "sat-math-probability-easy-b0193",
+    "question_id": "sat-math-probability-easy-b0190",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8760,7 +8561,7 @@
     "answer_verification": "val=10/21"
   },
   {
-    "question_id": "sat-math-probability-easy-b0194",
+    "question_id": "sat-math-probability-easy-b0191",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8806,7 +8607,7 @@
     "answer_verification": "total=60,a=41,b=16,both=11"
   },
   {
-    "question_id": "sat-math-probability-easy-b0195",
+    "question_id": "sat-math-probability-easy-b0192",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8851,7 +8652,7 @@
     "answer_verification": "val=18"
   },
   {
-    "question_id": "sat-math-probability-easy-b0196",
+    "question_id": "sat-math-probability-easy-b0193",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8896,7 +8697,7 @@
     "answer_verification": "val=8"
   },
   {
-    "question_id": "sat-math-probability-easy-b0197",
+    "question_id": "sat-math-probability-easy-b0194",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -8973,7 +8774,7 @@
     "answer_verification": "P=11/24"
   },
   {
-    "question_id": "sat-math-probability-easy-b0198",
+    "question_id": "sat-math-probability-easy-b0195",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9018,7 +8819,7 @@
     "answer_verification": "P=8/11"
   },
   {
-    "question_id": "sat-math-probability-easy-b0199",
+    "question_id": "sat-math-probability-easy-b0196",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9064,7 +8865,7 @@
     "answer_verification": "total=100,a=62,b=47,both=14"
   },
   {
-    "question_id": "sat-math-probability-easy-b0200",
+    "question_id": "sat-math-probability-easy-b0197",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9109,7 +8910,7 @@
     "answer_verification": "val=42"
   },
   {
-    "question_id": "sat-math-probability-easy-b0201",
+    "question_id": "sat-math-probability-easy-b0198",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9186,7 +8987,7 @@
     "answer_verification": "P=16/35"
   },
   {
-    "question_id": "sat-math-probability-easy-b0202",
+    "question_id": "sat-math-probability-easy-b0199",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9230,7 +9031,7 @@
     "answer_verification": "P=5/6"
   },
   {
-    "question_id": "sat-math-probability-easy-b0203",
+    "question_id": "sat-math-probability-easy-b0200",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9274,7 +9075,7 @@
     "answer_verification": "P=3/4"
   },
   {
-    "question_id": "sat-math-probability-easy-b0204",
+    "question_id": "sat-math-probability-easy-b0201",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9319,7 +9120,7 @@
     "answer_verification": "P=2/7"
   },
   {
-    "question_id": "sat-math-probability-easy-b0205",
+    "question_id": "sat-math-probability-easy-b0202",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9365,7 +9166,7 @@
     "answer_verification": "total=50,a=18,b=32,both=10"
   },
   {
-    "question_id": "sat-math-probability-easy-b0206",
+    "question_id": "sat-math-probability-easy-b0203",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9410,7 +9211,7 @@
     "answer_verification": "P=4/7"
   },
   {
-    "question_id": "sat-math-probability-easy-b0207",
+    "question_id": "sat-math-probability-easy-b0204",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9455,7 +9256,7 @@
     "answer_verification": "val=6"
   },
   {
-    "question_id": "sat-math-probability-easy-b0208",
+    "question_id": "sat-math-probability-easy-b0205",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9532,7 +9333,7 @@
     "answer_verification": "P=52/105"
   },
   {
-    "question_id": "sat-math-probability-easy-b0209",
+    "question_id": "sat-math-probability-easy-b0206",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9548,12 +9349,12 @@
       {
         "id": "A",
         "text": "1/3",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "B",
         "text": "13/18",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "C",
@@ -9576,7 +9377,7 @@
     "answer_verification": "P=5/18"
   },
   {
-    "question_id": "sat-math-probability-easy-b0210",
+    "question_id": "sat-math-probability-easy-b0207",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9621,7 +9422,7 @@
     "answer_verification": "P=5/11"
   },
   {
-    "question_id": "sat-math-probability-easy-b0211",
+    "question_id": "sat-math-probability-easy-b0208",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9666,7 +9467,7 @@
     "answer_verification": "P=1/3"
   },
   {
-    "question_id": "sat-math-probability-easy-b0212",
+    "question_id": "sat-math-probability-easy-b0209",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9710,7 +9511,7 @@
     "answer_verification": "P=24/29"
   },
   {
-    "question_id": "sat-math-probability-easy-b0213",
+    "question_id": "sat-math-probability-easy-b0210",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9756,7 +9557,7 @@
     "answer_verification": "total=120,a=54,b=37,both=5"
   },
   {
-    "question_id": "sat-math-probability-easy-b0214",
+    "question_id": "sat-math-probability-easy-b0211",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9833,7 +9634,7 @@
     "answer_verification": "P=76/143"
   },
   {
-    "question_id": "sat-math-probability-easy-b0215",
+    "question_id": "sat-math-probability-easy-b0212",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9863,7 +9664,7 @@
     "answer_verification": "val=5/22"
   },
   {
-    "question_id": "sat-math-probability-easy-b0216",
+    "question_id": "sat-math-probability-easy-b0213",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9908,7 +9709,7 @@
     "answer_verification": "val=12"
   },
   {
-    "question_id": "sat-math-probability-easy-b0217",
+    "question_id": "sat-math-probability-easy-b0214",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9954,7 +9755,7 @@
     "answer_verification": "total=50,a=35,b=14,both=4"
   },
   {
-    "question_id": "sat-math-probability-easy-b0218",
+    "question_id": "sat-math-probability-easy-b0215",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -9999,7 +9800,7 @@
     "answer_verification": "P=1/12"
   },
   {
-    "question_id": "sat-math-probability-easy-b0219",
+    "question_id": "sat-math-probability-easy-b0216",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10029,7 +9830,7 @@
     "answer_verification": "val=9/26"
   },
   {
-    "question_id": "sat-math-probability-easy-b0220",
+    "question_id": "sat-math-probability-easy-b0217",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10055,12 +9856,12 @@
       {
         "id": "C",
         "text": "13/34",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "D",
         "text": "11/17",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       }
     ],
     "correct_choice": "B",
@@ -10073,7 +9874,7 @@
     "answer_verification": "P=6/17"
   },
   {
-    "question_id": "sat-math-probability-easy-b0221",
+    "question_id": "sat-math-probability-easy-b0218",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10118,7 +9919,7 @@
     "answer_verification": "val=50"
   },
   {
-    "question_id": "sat-math-probability-easy-b0222",
+    "question_id": "sat-math-probability-easy-b0219",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10163,7 +9964,7 @@
     "answer_verification": "val=21"
   },
   {
-    "question_id": "sat-math-probability-easy-b0223",
+    "question_id": "sat-math-probability-easy-b0220",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10209,7 +10010,7 @@
     "answer_verification": "total=40,a=17,b=25,both=11"
   },
   {
-    "question_id": "sat-math-probability-easy-b0224",
+    "question_id": "sat-math-probability-easy-b0221",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10235,12 +10036,12 @@
       {
         "id": "C",
         "text": "25/27",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "D",
         "text": "1/9",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       }
     ],
     "correct_choice": "B",
@@ -10253,7 +10054,7 @@
     "answer_verification": "P=2/27"
   },
   {
-    "question_id": "sat-math-probability-easy-b0225",
+    "question_id": "sat-math-probability-easy-b0222",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10298,7 +10099,7 @@
     "answer_verification": "P=5/9"
   },
   {
-    "question_id": "sat-math-probability-easy-b0226",
+    "question_id": "sat-math-probability-easy-b0223",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10343,7 +10144,7 @@
     "answer_verification": "val=23"
   },
   {
-    "question_id": "sat-math-probability-easy-b0227",
+    "question_id": "sat-math-probability-easy-b0224",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10374,7 +10175,7 @@
     "answer_verification": "val=7/16"
   },
   {
-    "question_id": "sat-math-probability-easy-b0228",
+    "question_id": "sat-math-probability-easy-b0225",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10404,7 +10205,7 @@
     "answer_verification": "val=4/7"
   },
   {
-    "question_id": "sat-math-probability-easy-b0229",
+    "question_id": "sat-math-probability-easy-b0226",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10448,7 +10249,7 @@
     "answer_verification": "P=11/19"
   },
   {
-    "question_id": "sat-math-probability-easy-b0230",
+    "question_id": "sat-math-probability-easy-b0227",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10478,7 +10279,7 @@
     "answer_verification": "val=7/27"
   },
   {
-    "question_id": "sat-math-probability-easy-b0231",
+    "question_id": "sat-math-probability-easy-b0228",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10555,51 +10356,7 @@
     "answer_verification": "P=83/143"
   },
   {
-    "question_id": "sat-math-probability-easy-b0232",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "sat-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A spinner has 6 equal sections numbered 1 through 6. What is the probability that the spinner lands on a number less than or equal to 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3/5",
-        "rationale": "The spinner has 6 sections."
-      },
-      {
-        "id": "B",
-        "text": "1/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "2/3",
-        "rationale": "Recount the sections from 1 to 3."
-      },
-      {
-        "id": "D",
-        "text": "1/3",
-        "rationale": "'Less than or equal to' includes 3 itself."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "3 of the 6 equal sections qualify: 3/6 = 1/2.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "probability",
-      "family:pb_compound"
-    ],
-    "answer_verification": "P=1/2"
-  },
-  {
-    "question_id": "sat-math-probability-easy-b0233",
+    "question_id": "sat-math-probability-easy-b0229",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10619,18 +10376,18 @@
       },
       {
         "id": "B",
+        "text": "-1/6",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
         "text": "1",
         "rationale": "The die has 6 outcomes, not 5."
       },
       {
-        "id": "C",
+        "id": "D",
         "text": "1/6",
         "rationale": "That is the probability of the complement."
-      },
-      {
-        "id": "D",
-        "text": "-5/2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
     "correct_choice": "A",
@@ -10643,7 +10400,7 @@
     "answer_verification": "P=5/6"
   },
   {
-    "question_id": "sat-math-probability-easy-b0234",
+    "question_id": "sat-math-probability-easy-b0230",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10669,12 +10426,12 @@
       {
         "id": "C",
         "text": "2/7",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "D",
         "text": "16/21",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       }
     ],
     "correct_choice": "B",
@@ -10687,7 +10444,7 @@
     "answer_verification": "P=5/21"
   },
   {
-    "question_id": "sat-math-probability-easy-b0235",
+    "question_id": "sat-math-probability-easy-b0231",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10733,7 +10490,7 @@
     "answer_verification": "total=60,a=16,b=48,both=5"
   },
   {
-    "question_id": "sat-math-probability-easy-b0236",
+    "question_id": "sat-math-probability-easy-b0232",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10779,7 +10536,7 @@
     "answer_verification": "total=80,a=47,b=67,both=42"
   },
   {
-    "question_id": "sat-math-probability-easy-b0237",
+    "question_id": "sat-math-probability-easy-b0233",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10795,7 +10552,7 @@
       {
         "id": "A",
         "text": "7/27",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "B",
@@ -10810,7 +10567,7 @@
       {
         "id": "D",
         "text": "7/9",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       }
     ],
     "correct_choice": "C",
@@ -10823,7 +10580,7 @@
     "answer_verification": "P=2/9"
   },
   {
-    "question_id": "sat-math-probability-easy-b0238",
+    "question_id": "sat-math-probability-easy-b0234",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10869,7 +10626,7 @@
     "answer_verification": "total=80,a=54,b=25,both=16"
   },
   {
-    "question_id": "sat-math-probability-easy-b0239",
+    "question_id": "sat-math-probability-easy-b0235",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -10946,7 +10703,7 @@
     "answer_verification": "P=62/117"
   },
   {
-    "question_id": "sat-math-probability-easy-b0240",
+    "question_id": "sat-math-probability-easy-b0236",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11023,7 +10780,7 @@
     "answer_verification": "P=12/25"
   },
   {
-    "question_id": "sat-math-probability-easy-b0241",
+    "question_id": "sat-math-probability-easy-b0237",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11067,7 +10824,7 @@
     "answer_verification": "P=1/2"
   },
   {
-    "question_id": "sat-math-probability-easy-b0242",
+    "question_id": "sat-math-probability-easy-b0238",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11112,7 +10869,7 @@
     "answer_verification": "val=113"
   },
   {
-    "question_id": "sat-math-probability-easy-b0243",
+    "question_id": "sat-math-probability-easy-b0239",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11157,7 +10914,7 @@
     "answer_verification": "val=42"
   },
   {
-    "question_id": "sat-math-probability-easy-b0244",
+    "question_id": "sat-math-probability-easy-b0240",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11201,7 +10958,7 @@
     "answer_verification": "P=1/2"
   },
   {
-    "question_id": "sat-math-probability-easy-b0245",
+    "question_id": "sat-math-probability-easy-b0241",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11217,12 +10974,12 @@
       {
         "id": "A",
         "text": "9/14",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "B",
         "text": "11/28",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "C",
@@ -11245,7 +11002,7 @@
     "answer_verification": "P=5/14"
   },
   {
-    "question_id": "sat-math-probability-easy-b0246",
+    "question_id": "sat-math-probability-easy-b0242",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11322,7 +11079,7 @@
     "answer_verification": "P=1/2"
   },
   {
-    "question_id": "sat-math-probability-easy-b0247",
+    "question_id": "sat-math-probability-easy-b0243",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11366,7 +11123,7 @@
     "answer_verification": "P=14/29"
   },
   {
-    "question_id": "sat-math-probability-easy-b0248",
+    "question_id": "sat-math-probability-easy-b0244",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11387,7 +11144,7 @@
       {
         "id": "B",
         "text": "15/29",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       },
       {
         "id": "C",
@@ -11397,7 +11154,7 @@
       {
         "id": "D",
         "text": "1/3",
-        "rationale": "The colours are not equally likely; use the counts."
+        "rationale": "The colors are not equally likely; use the counts."
       }
     ],
     "correct_choice": "C",
@@ -11410,7 +11167,7 @@
     "answer_verification": "P=14/29"
   },
   {
-    "question_id": "sat-math-probability-easy-b0249",
+    "question_id": "sat-math-probability-easy-b0245",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11440,7 +11197,7 @@
     "answer_verification": "val=3/13"
   },
   {
-    "question_id": "sat-math-probability-easy-b0250",
+    "question_id": "sat-math-probability-easy-b0246",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11485,7 +11242,7 @@
     "answer_verification": "val=60"
   },
   {
-    "question_id": "sat-math-probability-easy-b0251",
+    "question_id": "sat-math-probability-easy-b0247",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11511,12 +11268,12 @@
       {
         "id": "C",
         "text": "13/33",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "D",
         "text": "7/11",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       }
     ],
     "correct_choice": "A",
@@ -11529,7 +11286,7 @@
     "answer_verification": "P=4/11"
   },
   {
-    "question_id": "sat-math-probability-easy-b0252",
+    "question_id": "sat-math-probability-easy-b0248",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11606,7 +11363,7 @@
     "answer_verification": "P=47/81"
   },
   {
-    "question_id": "sat-math-probability-easy-b0253",
+    "question_id": "sat-math-probability-easy-b0249",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11622,7 +11379,7 @@
       {
         "id": "A",
         "text": "13/28",
-        "rationale": "Recount the favourable outcomes."
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "B",
@@ -11637,7 +11394,7 @@
       {
         "id": "D",
         "text": "4/7",
-        "rationale": "This is the probability of NOT drawing that colour."
+        "rationale": "This is the probability of NOT drawing that color."
       }
     ],
     "correct_choice": "B",
@@ -11650,7 +11407,7 @@
     "answer_verification": "P=3/7"
   },
   {
-    "question_id": "sat-math-probability-easy-b0254",
+    "question_id": "sat-math-probability-easy-b0250",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11696,7 +11453,7 @@
     "answer_verification": "total=100,a=46,b=53,both=5"
   },
   {
-    "question_id": "sat-math-probability-easy-b0255",
+    "question_id": "sat-math-probability-easy-b0251",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11741,7 +11498,7 @@
     "answer_verification": "val=35"
   },
   {
-    "question_id": "sat-math-probability-easy-b0256",
+    "question_id": "sat-math-probability-easy-b0252",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11786,7 +11543,7 @@
     "answer_verification": "val=36"
   },
   {
-    "question_id": "sat-math-probability-easy-b0257",
+    "question_id": "sat-math-probability-easy-b0253",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11863,7 +11620,7 @@
     "answer_verification": "P=23/85"
   },
   {
-    "question_id": "sat-math-probability-easy-b0258",
+    "question_id": "sat-math-probability-easy-b0254",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11894,7 +11651,7 @@
     "answer_verification": "val=1/4"
   },
   {
-    "question_id": "sat-math-probability-easy-b0259",
+    "question_id": "sat-math-probability-easy-b0255",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11924,7 +11681,7 @@
     "answer_verification": "val=4/17"
   },
   {
-    "question_id": "sat-math-probability-easy-b0260",
+    "question_id": "sat-math-probability-easy-b0256",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -11967,5 +11724,185 @@
       "family:pb_geometric"
     ],
     "answer_verification": "P=1/11"
+  },
+  {
+    "question_id": "sat-math-probability-easy-b0257",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "sat-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "simple_probability",
+    "prompt": "In a group of 40 customers, 26 bought coffee, 20 bought a pastry, and 7 do both. If one of the customers who bought coffee is chosen at random, what is the probability that this person also bought a pastry?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7/26",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "7/40",
+        "rationale": "Condition on the group who bought coffee, not everyone."
+      },
+      {
+        "id": "C",
+        "text": "7/20",
+        "rationale": "Condition on those who bought coffee, not those who bought a pastry."
+      },
+      {
+        "id": "D",
+        "text": "13/20",
+        "rationale": "That is the probability of the condition itself."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Restrict to the 26 who bought coffee; 7 of them also bought a pastry: 7/26.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "probability",
+      "conditional",
+      "word-problem",
+      "family:pb_conditional_words"
+    ],
+    "answer_verification": "total=40,a=26,b=20,both=7"
+  },
+  {
+    "question_id": "sat-math-probability-easy-b0258",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "sat-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "Lucas can choose from 2 shirts and 2 pairs of pants. How many different combinations of one of each are possible?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Both choices matter."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "Each combination is one of each; no doubling."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Multiply the choices: 2 × 2 = 4.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "probability",
+      "counting",
+      "family:pb_counting"
+    ],
+    "answer_verification": "val=4"
+  },
+  {
+    "question_id": "sat-math-probability-easy-b0259",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "sat-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A spinner is divided into 7 equal sections, 3 of which are shaded. What is the probability that the spinner lands on a shaded section?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3/7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "3/4",
+        "rationale": "Divide by the total number of sections."
+      },
+      {
+        "id": "C",
+        "text": "4/7",
+        "rationale": "That is the probability of an unshaded section."
+      },
+      {
+        "id": "D",
+        "text": "3/8",
+        "rationale": "There are 7 sections in all."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "3 of 7 equal sections: 3/7.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "probability",
+      "geometric",
+      "family:pb_geometric"
+    ],
+    "answer_verification": "P=3/7"
+  },
+  {
+    "question_id": "sat-math-probability-easy-b0260",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "sat-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A jar holds 27 tickets numbered 1 through 27. If one ticket is drawn at random, what is the probability its number is at most 25?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "25/26",
+        "rationale": "There are 27 tickets in all."
+      },
+      {
+        "id": "B",
+        "text": "2/27",
+        "rationale": "That is the probability of a number greater than 25."
+      },
+      {
+        "id": "C",
+        "text": "8/9",
+        "rationale": "'At most 25' includes 25."
+      },
+      {
+        "id": "D",
+        "text": "25/27",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "25 of the 27 tickets have numbers from 1 to 25: 25/27 = 25/27.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "probability",
+      "family:pb_compound"
+    ],
+    "answer_verification": "P=25/27"
   }
 ]

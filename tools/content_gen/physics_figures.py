@@ -534,7 +534,7 @@ def pf_fbd_net(rng, d):
                  (f"{small} N {other}", "That is the smaller force alone; subtract it from the larger one."),
                  (f"{n_(net / 2)} N {way}", "Subtract the opposing forces; nothing is halved."),
                  (f"{net + m * G} N {way}", "The vertical forces cancel each other and do not add to the horizontal ones.")]
-        return ask(rng, fig, f"The diagram shows every force on a {m} kg {thing} on a level floor. Each arrow is labelled with "
+        return ask(rng, fig, f"The diagram shows every force on a {m} kg {thing} on a level floor. Each arrow is labeled with "
                              f"the size of its force. What is the net force on the {thing}?", f"{net} N {way}", wrong,
                    sub=sub, tags=tags,
                    why=f"The upward and downward forces cancel ({m * G} N each). Horizontally, {big} N − {small} N = {net} N, "
@@ -557,7 +557,7 @@ def pf_fbd_net(rng, d):
                      (net, "That is the net force in newtons. Divide it by the mass."),
                      (Fraction(m, net), "Acceleration is net force divided by mass, not mass divided by net force."),
                      (Fraction(b, m), f"That uses the {b} N force alone.")]
-            return askq(rng, fig, f"The diagram shows every force on a {m} kg {thing} on a level floor. Each arrow is labelled "
+            return askq(rng, fig, f"The diagram shows every force on a {m} kg {thing} on a level floor. Each arrow is labeled "
                                   f"with the size of its force. What is the magnitude of the {thing}'s acceleration?", acc, "m/s²",
                         _tidy_wrong(wrong), sub=sub, tags=tags + ["acceleration"],
                         why=f"The vertical forces cancel. The net force is {a} N − {b} N = {net} N, so a = F_net/m = "
@@ -574,7 +574,7 @@ def pf_fbd_net(rng, d):
                  (Fraction(net, m * G), "Divide the net force by the mass, not by the weight."),
                  (net, "That is the net force in newtons. Divide it by the mass."),
                  (Fraction(m, net), "Acceleration is net force divided by mass, not mass divided by net force.")]
-        return askq(rng, fig, f"A {m} kg {thing} hangs from a cable. The diagram shows the two forces on it, each labelled "
+        return askq(rng, fig, f"A {m} kg {thing} hangs from a cable. The diagram shows the two forces on it, each labeled "
                               f"with its size. What is the magnitude of the {thing}'s acceleration?", acc, "m/s²", _tidy_wrong(wrong),
                     sub=sub, tags=tags + ["acceleration"],
                     why=f"The net force is the difference between the two forces: {max(t, m * G)} N − {min(t, m * G)} N = "
@@ -598,7 +598,7 @@ def pf_fbd_net(rng, d):
     yes = "Yes: the net force on it is zero"
     no = lambda v: f"No: the net force on it is {n_(v)} N"
     prompt = ("A puck slides on a level sheet of ice with negligible friction. The diagram shows the puck from above, with "
-              "every horizontal force on it; each arrow is labelled with the size of its force. Is the puck in equilibrium?")
+              "every horizontal force on it; each arrow is labeled with the size of its force. Is the puck in equilibrium?")
     total = up_ + down + right_ + left
     if net == 0:
         wrong = [(no(total), "Forces in opposite directions cancel; they are not all added together."),
@@ -606,7 +606,7 @@ def pf_fbd_net(rng, d):
                  (no(abs(right_ - up_) or up_), "Compare each force with the one opposite to it, not with the one beside it."),
                  (no(up_ + down), "The two forces along that line point in opposite directions, so they cancel.")]
         return ask(rng, fig, prompt, yes, wrong, sub=sub, tags=tags + ["equilibrium"],
-                   why=f"Each force is cancelled by an equal force in the opposite direction ({right_} N with {left} N, and "
+                   why=f"Each force is canceled by an equal force in the opposite direction ({right_} N with {left} N, and "
                        f"{up_} N with {down} N), so the net force is zero and the puck is in equilibrium.")
     wrong = [(yes, "The forces along at least one line do not cancel, so a net force remains."),
              (no(abs(nx) + abs(ny)), "The two leftover forces are at right angles; combine them with the Pythagorean theorem."),
@@ -668,7 +668,7 @@ def pf_fbd_missing(rng, d):
         shown = {k: v for k, v in forces.items() if k != gone}
         fig = F.free_body([(k, a, s) for k, (a, s) in shown.items()], surface=surface, shape=shape)
         opt = lambda k: f"{_KIND_WORDS[k]} that points {_dir_words(forces[k][0], th)}"
-        wrong = [(opt(k), f"That force is already in the diagram, labelled {k}.") for k in shown]
+        wrong = [(opt(k), f"That force is already in the diagram, labeled {k}.") for k in shown]
         moving = {"pull": "to the right", "down": "down the ramp", "slow": "to the right", "tow": "up the ramp"}.get(key)
         if moving and not (gone in ("FT",) and key in ("pull", "tow")):
             wrong.append((f"A force of motion that points {moving}", "Motion is not a force. Every force on the " + thing
@@ -785,7 +785,7 @@ def pf_fbd_two_block(rng, d):
                    F.rect(40, 70, 56, 30, f"{m1} kg", fill="muted"), F.rect(140, 70, 56, 30, f"{m2} kg", fill="muted"),
                    F.segment((96, 85), (140, 85)), F.force((196, 85), 0, 44, f"{pull} N")],
                   f"{m1} kg block on the left and {m2} kg block on the right, side by side on a level floor and joined by a "
-                  f"level string. An arrow labelled {pull} N pulls the {m2} kg block to the right, away from the other block.", 118)
+                  f"level string. An arrow labeled {pull} N pulls the {m2} kg block to the right, away from the other block.", 118)
         lead = ("Two blocks joined by a light string rest on a level floor with negligible friction. A horizontal force "
                 "pulls the right-hand block, as the diagram shows. ")
         if d == "easy":
@@ -820,7 +820,7 @@ def pf_fbd_two_block(rng, d):
     els = [F.segment((20, 80), (196, 80), line_width=2.2), F.segment((36, 80), (36, 150)), F.segment((196, 80), (196, 150)),
            F.rect(64, 50, 56, 30, f"{m1} kg", fill="muted"), F.segment((120, 65), (204, 65)), F.circle(204, 73, 8),
            F.segment((196, 80), (204, 73)), F.segment((212, 73), (212, 108)), F.rect(190, 108, 44, 30, f"{m2} kg", fill="muted")]
-    alt = (f"{m1} kg block on a level table, " + (f"with an arrow labelled {n_(f)} N pointing left on it, " if f else "")
+    alt = (f"{m1} kg block on a level table, " + (f"with an arrow labeled {n_(f)} N pointing left on it, " if f else "")
            + f"{m2} kg block hanging: a string runs level from the block on the table to a pulley at the table's edge and "
              f"then straight down to the hanging block.")
     if f:
@@ -886,7 +886,7 @@ def pf_fbd_incline(rng, d):
         f = m * (G * s - a)
         fig = F.free_body([("FN", 90 + th, w * c), ("Fg", 270, w), (f"{n_(f)} N", th, f)], body=f"{m} kg", surface=th)
         return askq(rng, fig, f"The diagram shows the forces on a {m} kg block that slides down a rough ramp. " + _key("FN", "Fg")
-                              + f"The friction force is labelled with its size. What is the block's acceleration? {trig}", a, "m/s²",
+                              + f"The friction force is labeled with its size. What is the block's acceleration? {trig}", a, "m/s²",
                     [(G * s, "That ignores friction. Subtract the friction force from the part of the weight along the ramp."),
                      (Fraction(w - f).limit_denominator(100) / m, "Only the part of the weight along the ramp, mg sin θ, pulls the block down it."),
                      (G * c - Fraction(f).limit_denominator(100) / m, "The part of the weight along the ramp is mg sin θ, not mg cos θ."),
@@ -944,7 +944,7 @@ def pf_fbd_angle(rng, d):
     if F.validate(fig):
         raise ValueError(F.validate(fig))
     lead = (f"A {m} kg crate on a level floor is pulled by a rope at {th}° above the horizontal. The diagram shows the forces on "
-            f"the crate; the pull is labelled with its size. " + _key("FN", "Fg"))
+            f"the crate; the pull is labeled with its size. " + _key("FN", "Fg"))
     trig = f"(sin {th}° = {s} and cos {th}° = {c}.)"
     if d == "easy":
         which = rng.choice(["horizontal", "vertical"])
@@ -970,7 +970,7 @@ def pf_fbd_angle(rng, d):
                      (w + p, "Only the vertical component of the pull matters, and it reduces the normal force.")],
                     sub=sub, tags=tags + ["normal_force"],
                     why=f"Vertically the crate does not accelerate: FN + F sin θ = mg, so FN = ({m})(10) − ({p})({s}) = {n} N.")
-    return askq(rng, fig, lead + f"The friction force is also labelled with its size. What is the crate's acceleration? {trig}",
+    return askq(rng, fig, lead + f"The friction force is also labeled with its size. What is the crate's acceleration? {trig}",
                 acc, "m/s²",
                 [(Fraction(p - f) / m, "Only the horizontal component of the pull, F cos θ, moves the crate along the floor."),
                  (Fraction(px, m), "Subtract the friction force from the horizontal component of the pull."),
@@ -1025,7 +1025,7 @@ def pf_fbd_loop(rng, d):
               if top else f"{lo}, {push}, points straight up, toward the center of the circle; {lw}, the weight, points straight down.")
            + f" The {thing} moves around the {path}.")
     fig = _dg(els, alt, 236)
-    names = (f"The forces on it are labelled with their sizes: {push} ({n_(other)} N) and its weight ({n_(w)} N). " if known else
+    names = (f"The forces on it are labeled with their sizes: {push} ({n_(other)} N) and its weight ({n_(w)} N). " if known else
              f"{lab} is {push} and Fg is the {thing}'s weight. ")
     lead = f"A {m} kg {thing} moves around the {path}. The diagram shows it at the {where} of the circle. " + names
     if d == "easy":
@@ -1229,16 +1229,16 @@ def pf_energy_bars(rng, d):
                       [("Before", before), ("After", after)], y=(0, max(top, 40) + (10 if top % 20 else 0), 10))
     intro = ("A block attached to a spring moves on a track. The bar chart shows the kinetic energy K, the gravitational "
              "potential energy Ug and the spring potential energy Us of the system of the block, the spring and the Earth at two "
-             "moments, labelled Before and After. ")
+             "moments, labeled Before and After. ")
     if d == "easy":
         when, tot, oth, bars = rng.choice([("Before", e0, e1, before), ("After", e1, e0, after)])
-        return askq(rng, fig, intro + f"What is the total mechanical energy of the system at the moment labelled {when}?", tot, "J",
+        return askq(rng, fig, intro + f"What is the total mechanical energy of the system at the moment labeled {when}?", tot, "J",
                     [(max(bars), "That is the largest single bar. Add all three kinds of energy."),
                      (oth, "That is the total at the other moment."), (e0 + e1, "Add the three bars for one moment only."),
                      (tot - min(b for b in bars if b) if len([b for b in bars if b]) > 1 else tot + 10, "Add all three bars for that moment."),
                      (bars[0], "That is the kinetic energy alone."), (tot + 10, "Add the three bars for that moment.")],
                     sub=sub, tags=tags,
-                    why=f"The mechanical energy is K + Ug + Us. At the moment labelled {when} that is {bars[0]} + {bars[1]} + "
+                    why=f"The mechanical energy is K + Ug + Us. At the moment labeled {when} that is {bars[0]} + {bars[1]} + "
                         f"{bars[2]} = {tot} J.")
     if d == "medium":
         return askq(rng, fig, intro + "How much mechanical energy has been converted to thermal energy between the two moments?",
@@ -1267,17 +1267,17 @@ def pf_energy_bars(rng, d):
         wrong = [(Fraction(k_after) / Fraction(m).limit_denominator(10), "That is K/m. Use K = ½mv² and take the square root."),
                  (Fraction(2 * k_after) / Fraction(m).limit_denominator(10), "That is v². Take the square root."),
                  (math.sqrt(2 * e1 / m), "Only the kinetic energy bar gives the speed."),
-                 (math.sqrt(2 * before[0] / m) if before[0] else val * 2, "Use the kinetic energy at the moment labelled After."),
+                 (math.sqrt(2 * before[0] / m) if before[0] else val * 2, "Use the kinetic energy at the moment labeled After."),
                  (math.sqrt(k_after / m), "K = ½mv², so v² = 2K/m."), (k_after, "That is the kinetic energy in joules, not a speed.")]
-        return askq(rng, fig, intro + f"The block's mass is {n_(m)} kg. What is the block's speed at the moment labelled After?",
+        return askq(rng, fig, intro + f"The block's mass is {n_(m)} kg. What is the block's speed at the moment labeled After?",
                     val, "m/s", _tidy_wrong(wrong), sub=sub, tags=tags + ["speed"],
                     why=f"At that moment K = {k_after} J. From K = ½mv², v² = 2({k_after})/{n_(m)} = {val * val}, so v = {val} m/s.")
     wrong = [(Fraction(ug_after) / Fraction(m).limit_denominator(10), "Ug = mgh, so divide by g as well as by the mass."),
-             (Fraction(before[1]) / (Fraction(m).limit_denominator(10) * G) if before[1] else val * 2, "Use the gravitational potential energy at the moment labelled After."),
+             (Fraction(before[1]) / (Fraction(m).limit_denominator(10) * G) if before[1] else val * 2, "Use the gravitational potential energy at the moment labeled After."),
              (Fraction(e1) / (Fraction(m).limit_denominator(10) * G), "Only the Ug bar depends on the height."),
              (Fraction(ug_after, G), "Ug = mgh, so divide by the mass as well."), (val * 2, "Use Ug = mgh."), (val / 2, "Use Ug = mgh.")]
     return askq(rng, fig, intro + f"The block's mass is {n_(m)} kg, and Ug is zero at the level of the floor. How high above the "
-                                  f"floor is the block at the moment labelled After? {USE_G}", val, "m", _tidy_wrong(wrong, 2),
+                                  f"floor is the block at the moment labeled After? {USE_G}", val, "m", _tidy_wrong(wrong, 2),
                 sub=sub, tags=tags + ["height"],
                 why=f"At that moment Ug = {ug_after} J. From Ug = mgh, h = {ug_after}/(({n_(m)})(10)) = {n_(val)} m.")
 
@@ -1493,7 +1493,7 @@ def pf_collision_carts(rng, d):
     lead = "Two carts on a level track with negligible friction collide. Take to the right as the positive direction. "
     if d == "easy":
         fig = _dg(_cart_row(0, "Before the collision", before), f"{_said(m1, v1)}, on the left, and {_said(m2, v2)}, on the right, "
-                  "on a level track before they collide. Each moving cart has an arrow above it labelled with its speed.", 84)
+                  "on a level track before they collide. Each moving cart has an arrow above it labeled with its speed.", 84)
         return askq(rng, fig, "The diagram shows two carts on a level track before they collide. Take to the right as the "
                               "positive direction. What is the total momentum of the two carts?", p, "kg·m/s",
                     [(m1 * v1 + m2 * abs(v2), "Momentum has a direction: a cart moving to the left has negative momentum."),
@@ -1655,7 +1655,7 @@ def pf_beam(rng, d):
                  (abs(net) * arm, "Divide the torque by the distance; do not multiply."),
                  (need * 2, "Set the clockwise torques equal to the counterclockwise torques."), (need / 2, "Set the clockwise torques equal to the counterclockwise torques.")],
                 sub=sub, tags=tags + ["equilibrium"],
-                why="For balance the torques about the pivot add to zero. The labelled forces give "
+                why="For balance the torques about the pivot add to zero. The labeled forces give "
                     + " and ".join(f"({f[1]} N)({abs(f[0] - pivot)} m) = {abs(_torque(pivot, *f))} N·m {'counterclockwise' if _torque(pivot, *f) > 0 else 'clockwise'}"
                                    for f in forces)
                     + f", so F must supply {abs(net)} N·m the other way at {arm} m from the pivot: F = {abs(net)}/{arm} = {n_(need)} N.")
@@ -1919,13 +1919,13 @@ RHO_WATER = "The density of water is 1,000 kg/m³."
 
 def _tank(depth, layers, marks):
     """An open tank ``depth`` meters deep with a depth scale beside it.
-    ``layers`` is ``[(name, thickness in meters, palette colour)]`` from the top;
+    ``layers`` is ``[(name, thickness in meters, palette color)]`` from the top;
     ``marks`` is ``[(letter, depth in meters, x)]``."""
     unit = 120 / depth
     y_of = lambda h: round(30 + h * unit, 1)
     els, top = [], 0
-    for name, thick, colour in layers:
-        els.append(F.rect(91, y_of(top), 158, round(thick * unit, 1), fill=colour, stroke="none"))
+    for name, thick, color in layers:
+        els.append(F.rect(91, y_of(top), 158, round(thick * unit, 1), fill=color, stroke="none"))
         els.append(F.text(226, y_of(top + thick) - 10, name, size="s"))
         top += thick
     els += [F.segment((91, 30), (249, 30), stroke="accent"), F.polyline([(90, 14), (90, 150), (250, 150), (250, 14)], line_width=2.2),

@@ -276,11 +276,11 @@ class Check:
             slopes = [(y[j] - y[i]) / (x[j] - x[i]) for i in range(len(x)) for j in range(i + 1, len(x)) if x[i] != x[j]]
             b = statistics.median(slopes)
             a = statistics.median(list(y - b * x))
-            labelled = {p["label"]: abs(p["y"] - (a + b * p["x"])) for p in fig["points"] if p.get("label")}
-            expect(sorted(labelled) == list("ABCD"), body, "four points should be labelled A to D")
-            worst = max(labelled, key=labelled.get)
-            ranked = sorted(labelled.values())
-            expect(ranked[-1] >= 2.5 and ranked[-1] >= 2.2 * ranked[-2], body, f"the stray point is not clear: {labelled}")
+            labeled = {p["label"]: abs(p["y"] - (a + b * p["x"])) for p in fig["points"] if p.get("label")}
+            expect(sorted(labeled) == list("ABCD"), body, "four points should be labeled A to D")
+            worst = max(labeled, key=labeled.get)
+            ranked = sorted(labeled.values())
+            expect(ranked[-1] >= 2.5 and ranked[-1] >= 2.2 * ranked[-2], body, f"the stray point is not clear: {labeled}")
             only(body, lambda t: t == f"Point {worst}", f"stray point {worst}")
             return
         lin = np.polyfit(x, y, 1)

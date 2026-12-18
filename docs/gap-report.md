@@ -51,6 +51,15 @@ not four.
 
 All **checked** here unless marked otherwise.
 
+**Status, version 3.8.1:** E1 to E7, E9 and E10 are fixed, each with a test
+(`tools/tests/test_report_fixes.py`, `test/unit/answer_checker_test.dart`); a recount
+over the regenerated content finds none left. From E8, the Human Geography fertility
+row and the two Biology signaling rows are rewritten; the rest of E8 is open. From
+"Out of date": ACT Math now has four options, AP U.S. Government has the four added
+documents (and the Declaration of Independence and free enterprise as concepts), and
+the removed AP Statistics families are replaced by two inside the revised Topics 2.8
+and 2.9. Everything else in this report is still open.
+
 | # | What | Where | How many | Cause |
 |---|---|---|---|---|
 | E1 | Radical equations √(x − a) = x − a keyed as having one solution; x = a also works. The explanation says a square root cannot equal 0 | `ne_radical` in `gaps_gen.py` (medium and hard), SAT, PSAT, PSAT 8/9, ACT | 41 questions (ACT 20, SAT 13, PSAT 4, PSAT 8/9 4) | The valid root is drawn one above c in a quarter of draws, which makes the "extraneous" root valid |

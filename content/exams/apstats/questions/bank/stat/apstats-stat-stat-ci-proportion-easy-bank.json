@@ -11,30 +11,30 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "A random sample of 40 has a sample proportion of 0.1. Is the large-counts condition for a z interval met?",
+    "prompt": "A random sample of 30 has a sample proportion of 0.5. Is the large-counts condition for a z interval met?",
     "choices": [
       {
         "id": "A",
-        "text": "No: there are 4 successes and 36 failures",
-        "rationale": "Correct."
+        "text": "Yes: the sample size is 30",
+        "rationale": "The check is on the counts of successes and failures."
       },
       {
         "id": "B",
+        "text": "Yes: there are 15 successes and 15 failures",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
         "text": "It cannot be checked without the population size",
         "rationale": "The counts come from the sample."
       },
       {
-        "id": "C",
-        "text": "Yes: the sample size is 40",
-        "rationale": "The check is on the counts of successes and failures."
-      },
-      {
         "id": "D",
-        "text": "Yes: there are 4 successes and 36 failures",
+        "text": "No: there are 15 successes and 15 failures",
         "rationale": "Both counts must be at least 10."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "B",
     "explanation": "Both the number of successes and the number of failures must be at least 10.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -42,7 +42,7 @@
       "conditions",
       "family:ci_size"
     ],
-    "answer_verification": "No: there are 4 successes and 36 failures"
+    "answer_verification": "Yes: there are 15 successes and 15 failures"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-easy-b0002",
@@ -56,38 +56,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "A confidence interval for a proportion is 0.18 to 0.26. What is the margin of error?",
+    "prompt": "In a random sample of 900 adults, 90 support a proposal. What is the standard error of the sample proportion?",
     "choices": [
       {
         "id": "A",
-        "text": "0.04",
-        "rationale": "Correct."
+        "text": "0.1",
+        "rationale": "That is the sample proportion."
       },
       {
         "id": "B",
-        "text": "0.08",
-        "rationale": "That is the width; the margin is half of it."
+        "text": "0.0105",
+        "rationale": "Include the factor (1 − p̂)."
       },
       {
         "id": "C",
-        "text": "0.02",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.0001",
+        "rationale": "Take the square root."
       },
       {
         "id": "D",
-        "text": "0.22",
-        "rationale": "That is the point estimate."
+        "text": "0.01",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "(0.26 − 0.18)/2 = 0.04.",
+    "correct_choice": "D",
+    "explanation": "p̂ = 0.1; SE = √((0.1)(0.9)/900) = 0.01.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "margin_of_error",
-      "family:ci_interpret"
+      "proportion",
+      "standard_error",
+      "family:ci_prop"
     ],
-    "answer_verification": "0.04"
+    "answer_verification": "0.01"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-easy-b0003",
@@ -101,86 +102,42 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "A random sample of 500 has a sample proportion of 0.04. Is the large-counts condition for a z interval met?",
+    "prompt": "In a random sample of 400 adults, 80 support a proposal. What is the standard error of the sample proportion?",
     "choices": [
       {
         "id": "A",
-        "text": "Yes: the sample size is 500",
-        "rationale": "The check is on the counts of successes and failures."
+        "text": "0.02",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "No: there are 20 successes and 480 failures",
-        "rationale": "Both counts must be at least 10."
+        "text": "0.0224",
+        "rationale": "Include the factor (1 − p̂)."
       },
       {
         "id": "C",
-        "text": "It cannot be checked without the population size",
-        "rationale": "The counts come from the sample."
+        "text": "0.0004",
+        "rationale": "Take the square root."
       },
       {
         "id": "D",
-        "text": "Yes: there are 20 successes and 480 failures",
-        "rationale": "Correct."
+        "text": "0.2",
+        "rationale": "That is the sample proportion."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Both the number of successes and the number of failures must be at least 10.",
+    "correct_choice": "A",
+    "explanation": "p̂ = 0.2; SE = √((0.2)(0.8)/400) = 0.02.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "conditions",
-      "family:ci_size"
+      "proportion",
+      "standard_error",
+      "family:ci_prop"
     ],
-    "answer_verification": "Yes: there are 20 successes and 480 failures"
+    "answer_verification": "0.02"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-easy-b0004",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u3",
-    "skill": "stat_ci_proportion",
-    "lesson_id": "apstats-stat-stat-ci-proportion-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "confidence_intervals",
-    "prompt": "A random sample of 30 has a sample proportion of 0.5. Is the large-counts condition for a z interval met?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It cannot be checked without the population size",
-        "rationale": "The counts come from the sample."
-      },
-      {
-        "id": "B",
-        "text": "Yes: the sample size is 30",
-        "rationale": "The check is on the counts of successes and failures."
-      },
-      {
-        "id": "C",
-        "text": "No: there are 15 successes and 15 failures",
-        "rationale": "Both counts must be at least 10."
-      },
-      {
-        "id": "D",
-        "text": "Yes: there are 15 successes and 15 failures",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Both the number of successes and the number of failures must be at least 10.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "conditions",
-      "family:ci_size"
-    ],
-    "answer_verification": "Yes: there are 15 successes and 15 failures"
-  },
-  {
-    "question_id": "apstats-stat-stat-ci-proportion-easy-b0005",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -205,13 +162,13 @@
       },
       {
         "id": "C",
-        "text": "0.015",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.0258",
+        "rationale": "Include the factor (1 − p̂)."
       },
       {
         "id": "D",
-        "text": "0.01",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.4",
+        "rationale": "That is the sample proportion."
       }
     ],
     "correct_choice": "B",
@@ -226,6 +183,51 @@
     "answer_verification": "0.02"
   },
   {
+    "question_id": "apstats-stat-stat-ci-proportion-easy-b0005",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_ci_proportion",
+    "lesson_id": "apstats-stat-stat-ci-proportion-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "confidence_intervals",
+    "prompt": "A confidence interval for a proportion is 0.42 to 0.5. What is the margin of error?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.08",
+        "rationale": "That is the width; the margin is half of it."
+      },
+      {
+        "id": "B",
+        "text": "0.46",
+        "rationale": "That is the point estimate."
+      },
+      {
+        "id": "C",
+        "text": "0.02",
+        "rationale": "Recheck the set-up and the arithmetic."
+      },
+      {
+        "id": "D",
+        "text": "0.04",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "(0.5 − 0.42)/2 = 0.04.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "margin_of_error",
+      "family:ci_interpret"
+    ],
+    "answer_verification": "0.04"
+  },
+  {
     "question_id": "apstats-stat-stat-ci-proportion-easy-b0006",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
@@ -237,39 +239,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "In a random sample of 100 adults, 80 support a proposal. What is the standard error of the sample proportion?",
+    "prompt": "A confidence interval for a proportion is 0.18 to 0.24. What is the margin of error?",
     "choices": [
       {
         "id": "A",
-        "text": "0.04",
-        "rationale": "Correct."
+        "text": "0.06",
+        "rationale": "That is the width; the margin is half of it."
       },
       {
         "id": "B",
-        "text": "0.0016",
-        "rationale": "Take the square root."
+        "text": "0.03",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.8",
-        "rationale": "That is the sample proportion."
+        "text": "0.21",
+        "rationale": "That is the point estimate."
       },
       {
         "id": "D",
-        "text": "0.0894",
-        "rationale": "Include the factor (1 − p̂)."
+        "text": "0.015",
+        "rationale": "Recheck the set-up and the arithmetic."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "p̂ = 0.8; SE = √((0.8)(0.2)/100) = 0.04.",
+    "correct_choice": "B",
+    "explanation": "(0.24 − 0.18)/2 = 0.03.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "proportion",
-      "standard_error",
-      "family:ci_prop"
+      "margin_of_error",
+      "family:ci_interpret"
     ],
-    "answer_verification": "0.04"
+    "answer_verification": "0.03"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-easy-b0007",
@@ -283,31 +284,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "A confidence interval for a proportion is 0.63 to 0.73. What is the margin of error?",
+    "prompt": "A confidence interval for a proportion is 0.31 to 0.41. What is the margin of error?",
     "choices": [
       {
         "id": "A",
-        "text": "0.68",
-        "rationale": "That is the point estimate."
-      },
-      {
-        "id": "B",
-        "text": "0.05",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "0.1",
         "rationale": "That is the width; the margin is half of it."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "0.36",
+        "rationale": "That is the point estimate."
+      },
+      {
+        "id": "C",
         "text": "0.025",
         "rationale": "Recheck the set-up and the arithmetic."
+      },
+      {
+        "id": "D",
+        "text": "0.05",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "(0.73 − 0.63)/2 = 0.05.",
+    "correct_choice": "D",
+    "explanation": "(0.41 − 0.31)/2 = 0.05.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -328,38 +329,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "A confidence interval for a proportion is 0.42 to 0.52. What is the margin of error?",
+    "prompt": "A random sample of 500 has a sample proportion of 0.04. Is the large-counts condition for a z interval met?",
     "choices": [
       {
         "id": "A",
-        "text": "0.05",
-        "rationale": "Correct."
+        "text": "It cannot be checked without the population size",
+        "rationale": "The counts come from the sample."
       },
       {
         "id": "B",
-        "text": "0.47",
-        "rationale": "That is the point estimate."
+        "text": "Yes: the sample size is 500",
+        "rationale": "The check is on the counts of successes and failures."
       },
       {
         "id": "C",
-        "text": "0.025",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "No: there are 20 successes and 480 failures",
+        "rationale": "Both counts must be at least 10."
       },
       {
         "id": "D",
-        "text": "0.1",
-        "rationale": "That is the width; the margin is half of it."
+        "text": "Yes: there are 20 successes and 480 failures",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "(0.52 − 0.42)/2 = 0.05.",
+    "correct_choice": "D",
+    "explanation": "Both the number of successes and the number of failures must be at least 10.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "margin_of_error",
-      "family:ci_interpret"
+      "conditions",
+      "family:ci_size"
     ],
-    "answer_verification": "0.05"
+    "answer_verification": "Yes: there are 20 successes and 480 failures"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-easy-b0009",
@@ -373,38 +374,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "A confidence interval for a proportion is 0.31 to 0.41. What is the margin of error?",
+    "prompt": "A confidence interval for a proportion is 0.63 to 0.69. What is the margin of error?",
     "choices": [
       {
         "id": "A",
-        "text": "0.05",
+        "text": "0.03",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.025",
+        "text": "0.015",
         "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "C",
-        "text": "0.36",
+        "text": "0.66",
         "rationale": "That is the point estimate."
       },
       {
         "id": "D",
-        "text": "0.1",
+        "text": "0.06",
         "rationale": "That is the width; the margin is half of it."
       }
     ],
     "correct_choice": "A",
-    "explanation": "(0.41 − 0.31)/2 = 0.05.",
+    "explanation": "(0.69 − 0.63)/2 = 0.03.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "margin_of_error",
       "family:ci_interpret"
     ],
-    "answer_verification": "0.05"
+    "answer_verification": "0.03"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-easy-b0010",
@@ -418,38 +419,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "A confidence interval for a proportion is 0.18 to 0.28. What is the margin of error?",
+    "prompt": "In a random sample of 2100 adults, 630 support a proposal. What is the standard error of the sample proportion?",
     "choices": [
       {
         "id": "A",
-        "text": "0.23",
-        "rationale": "That is the point estimate."
-      },
-      {
-        "id": "B",
-        "text": "0.1",
-        "rationale": "That is the width; the margin is half of it."
-      },
-      {
-        "id": "C",
-        "text": "0.05",
+        "text": "0.01",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "0.3",
+        "rationale": "That is the sample proportion."
+      },
+      {
+        "id": "C",
+        "text": "0.012",
+        "rationale": "Include the factor (1 − p̂)."
+      },
+      {
         "id": "D",
-        "text": "0.025",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.0001",
+        "rationale": "Take the square root."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "(0.28 − 0.18)/2 = 0.05.",
+    "correct_choice": "A",
+    "explanation": "p̂ = 0.3; SE = √((0.3)(0.7)/2100) = 0.01.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "margin_of_error",
-      "family:ci_interpret"
+      "proportion",
+      "standard_error",
+      "family:ci_prop"
     ],
-    "answer_verification": "0.05"
+    "answer_verification": "0.01"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-easy-b0011",
@@ -463,12 +465,12 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "A confidence interval for a proportion is 0.42 to 0.5. What is the margin of error?",
+    "prompt": "A confidence interval for a proportion is 0.18 to 0.26. What is the margin of error?",
     "choices": [
       {
         "id": "A",
-        "text": "0.46",
-        "rationale": "That is the point estimate."
+        "text": "0.08",
+        "rationale": "That is the width; the margin is half of it."
       },
       {
         "id": "B",
@@ -482,12 +484,12 @@
       },
       {
         "id": "D",
-        "text": "0.08",
-        "rationale": "That is the width; the margin is half of it."
+        "text": "0.22",
+        "rationale": "That is the point estimate."
       }
     ],
     "correct_choice": "B",
-    "explanation": "(0.5 − 0.42)/2 = 0.04.",
+    "explanation": "(0.26 − 0.18)/2 = 0.04.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -508,31 +510,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "In a random sample of 2100 adults, 630 support a proposal. What is the standard error of the sample proportion?",
+    "prompt": "In a random sample of 100 adults, 80 support a proposal. What is the standard error of the sample proportion?",
     "choices": [
       {
         "id": "A",
-        "text": "0.012",
+        "text": "0.0894",
         "rationale": "Include the factor (1 − p̂)."
       },
       {
         "id": "B",
-        "text": "0.01",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "0.3",
+        "text": "0.8",
         "rationale": "That is the sample proportion."
       },
       {
+        "id": "C",
+        "text": "0.04",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "0.0001",
+        "text": "0.0016",
         "rationale": "Take the square root."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "p̂ = 0.3; SE = √((0.3)(0.7)/2100) = 0.01.",
+    "correct_choice": "C",
+    "explanation": "p̂ = 0.8; SE = √((0.8)(0.2)/100) = 0.04.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -540,6 +542,6 @@
       "standard_error",
       "family:ci_prop"
     ],
-    "answer_verification": "0.01"
+    "answer_verification": "0.04"
   }
 ]

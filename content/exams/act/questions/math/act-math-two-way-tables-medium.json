@@ -11,42 +11,114 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "The table shows 191 survey responses. If one response is chosen at random, what is the probability that it is both “Bus” and “Weekday”?",
+    "prompt": "The table shows 146 survey responses. If one response is chosen at random, what is the probability that it is both “Bus” and “Grade 9”?",
     "choices": [
       {
         "id": "A",
-        "text": "43/100",
-        "rationale": "This conditions on the column instead of the grand total."
+        "text": "8/73",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "132/191",
-        "rationale": "'Both' means the single cell, not either/or."
-      },
-      {
-        "id": "C",
-        "text": "43/75",
+        "text": "8/35",
         "rationale": "This conditions on the row instead of using the grand total."
       },
       {
-        "id": "D",
-        "text": "75/191",
-        "rationale": "This is the whole row, not the single cell."
+        "id": "C",
+        "text": "62/73",
+        "rationale": "'Both' means the single cell, not either/or."
       },
       {
-        "id": "E",
-        "text": "43/191",
-        "rationale": "Correct."
+        "id": "D",
+        "text": "35/73",
+        "rationale": "This is the whole row, not the single cell."
       }
     ],
-    "correct_choice": "E",
-    "explanation": "That single cell holds 43 of the 191 responses: 43/191.",
+    "correct_choice": "A",
+    "explanation": "That single cell holds 16 of the 146 responses: 8/73.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
       "probability",
       "table",
       "family:tw_probability"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Grade 9",
+          "Grade 10",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Bus",
+            "16",
+            "54",
+            "70"
+          ],
+          [
+            "Bike",
+            "54",
+            "22",
+            "76"
+          ],
+          [
+            "Total",
+            "70",
+            "76",
+            "146"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "P=8/73"
+  },
+  {
+    "question_id": "act-math-two-way-tables-medium-q02",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "In the table of 44 responses, one value is missing. How many responses were “Bus” and “Weekend”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "18",
+        "rationale": "That is the row total; subtract the known cell."
+      },
+      {
+        "id": "B",
+        "text": "13",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "That is the known cell in the row."
+      },
+      {
+        "id": "D",
+        "text": "17",
+        "rationale": "That is the other cell in the column."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Row total minus the known cell: 18 − 5 = 13 (check: column 13 + 17 = 30).",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "data",
+      "table",
+      "family:tw_count"
     ],
     "stimulus": {
       "type": "table",
@@ -61,108 +133,26 @@
         "rows": [
           [
             "Bus",
-            "43",
-            "32",
-            "75"
+            "5",
+            "?",
+            "18"
           ],
           [
             "Bike",
-            "57",
-            "59",
-            "116"
+            "9",
+            "17",
+            "26"
           ],
           [
             "Total",
-            "100",
-            "91",
-            "191"
+            "14",
+            "30",
+            "44"
           ]
         ]
       }
     },
-    "answer_verification": "P=43/191"
-  },
-  {
-    "question_id": "act-math-two-way-tables-medium-q02",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "In the table of 166 responses, one value is missing. How many responses were “Soccer” and “Grade 10”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "42",
-        "rationale": "That is the other cell in the column."
-      },
-      {
-        "id": "B",
-        "text": "45",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "39",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "24",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "E",
-        "text": "21",
-        "rationale": "That is the known cell in the row."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Row total minus the known cell: 66 − 21 = 45 (check: column 45 + 42 = 87).",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "data",
-      "table",
-      "family:tw_count"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Grade 9",
-          "Grade 10",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Soccer",
-            "21",
-            "?",
-            "66"
-          ],
-          [
-            "Basketball",
-            "58",
-            "42",
-            "100"
-          ],
-          [
-            "Total",
-            "79",
-            "87",
-            "166"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=45"
+    "answer_verification": "val=13"
   },
   {
     "question_id": "act-math-two-way-tables-medium-q03",
@@ -176,36 +166,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "Based on the table of 121 responses, approximately what percent of the “Urban” responses were “Tea”?",
+    "prompt": "Based on the table of 103 responses, approximately what percent of the “Morning” responses were “Bike”?",
     "choices": [
       {
         "id": "A",
-        "text": "27%",
-        "rationale": "That is the percent that were “Coffee”."
+        "text": "75%",
+        "rationale": "Divide by the column total, not the row total."
       },
       {
         "id": "B",
-        "text": "28%",
-        "rationale": "Arithmetic slip."
+        "text": "32%",
+        "rationale": "Divide by the column total, not the grand total."
       },
       {
         "id": "C",
-        "text": "73%",
+        "text": "48%",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "48%",
-        "rationale": "Divide by the column total, not the grand total."
-      },
-      {
-        "id": "E",
-        "text": "76%",
-        "rationale": "Divide by the column total, not the row total."
+        "text": "52%",
+        "rationale": "That is the percent that were “Bus”."
       }
     ],
     "correct_choice": "C",
-    "explanation": "58/79 × 100 ≈ 73%.",
+    "explanation": "33/69 × 100 ≈ 48%.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
@@ -219,33 +204,33 @@
         "caption": "Survey responses",
         "headers": [
           "",
-          "Urban",
-          "Rural",
+          "Morning",
+          "Evening",
           "Total"
         ],
         "rows": [
           [
-            "Coffee",
-            "21",
-            "24",
-            "45"
+            "Bus",
+            "36",
+            "23",
+            "59"
           ],
           [
-            "Tea",
-            "58",
-            "18",
-            "76"
+            "Bike",
+            "33",
+            "11",
+            "44"
           ],
           [
             "Total",
-            "79",
-            "42",
-            "121"
+            "69",
+            "34",
+            "103"
           ]
         ]
       }
     },
-    "answer_verification": "58/79"
+    "answer_verification": "33/69"
   },
   {
     "question_id": "act-math-two-way-tables-medium-q04",
@@ -259,7 +244,7 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "Based on the table of 111 responses, which statement correctly compares the two “Morning”/“Evening” groups?",
+    "prompt": "Based on the table of 104 responses, which statement correctly compares the two “Weekday”/“Weekend” groups?",
     "choices": [
       {
         "id": "A",
@@ -268,27 +253,22 @@
       },
       {
         "id": "B",
-        "text": "A “Evening” response is more likely to be “Cats” because the “Evening” column has more responses.",
+        "text": "A “Weekday” response is more likely to be “Cats” because the “Weekday” column has more responses.",
         "rationale": "Likelihood depends on the proportion within the group, not the group's size."
       },
       {
         "id": "C",
-        "text": "A “Evening” response is more likely than a “Morning” response to be “Cats”.",
-        "rationale": "Correct."
+        "text": "A “Weekend” response is more likely than a “Weekday” response to be “Cats”.",
+        "rationale": "Compare proportions: 20/73 ≈ 0.27 vs 5/31 ≈ 0.16."
       },
       {
         "id": "D",
-        "text": "A “Morning” response is more likely than a “Evening” response to be “Cats”.",
-        "rationale": "Compare proportions: 43/61 ≈ 0.70 vs 42/50 ≈ 0.84."
-      },
-      {
-        "id": "E",
-        "text": "Every “Evening” response is “Cats”.",
-        "rationale": "The “Evening” column contains both rows."
+        "text": "A “Weekday” response is more likely than a “Weekend” response to be “Cats”.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "P(Cats | Morning) = 43/61 ≈ 0.70 and P(Cats | Evening) = 42/50 ≈ 0.84; the larger is “Evening”.",
+    "correct_choice": "D",
+    "explanation": "P(Cats | Weekday) = 20/73 ≈ 0.27 and P(Cats | Weekend) = 5/31 ≈ 0.16; the larger is “Weekday”.",
     "estimated_time_seconds": 100,
     "tags": [
       "data",
@@ -302,33 +282,33 @@
         "caption": "Survey responses",
         "headers": [
           "",
-          "Morning",
-          "Evening",
+          "Weekday",
+          "Weekend",
           "Total"
         ],
         "rows": [
           [
             "Cats",
-            "43",
-            "42",
-            "85"
+            "20",
+            "5",
+            "25"
           ],
           [
             "Dogs",
-            "18",
-            "8",
-            "26"
+            "53",
+            "26",
+            "79"
           ],
           [
             "Total",
-            "61",
-            "50",
-            "111"
+            "73",
+            "31",
+            "104"
           ]
         ]
       }
     },
-    "answer_verification": "0.705 vs 0.840"
+    "answer_verification": "0.274 vs 0.161"
   },
   {
     "question_id": "act-math-two-way-tables-medium-q05",
@@ -342,36 +322,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "conditional_probability",
-    "prompt": "Of the 122 seniors and juniors surveyed, 76 were seniors. 31 of the seniors and 31 of the juniors voted yes. If one of the surveyed is chosen at random, what is the probability that it is one of the juniors who voted yes?",
+    "prompt": "Of the 189 morning classes and afternoon classes surveyed, 93 were morning classes. 45 of the morning classes and 53 of the afternoon classes were full. If one of the surveyed is chosen at random, what is the probability that it is one of the afternoon classes who were full?",
     "choices": [
       {
         "id": "A",
-        "text": "31/61",
-        "rationale": "That counts the seniors who voted yes as well."
+        "text": "53/96",
+        "rationale": "Divide by the grand total, not the afternoon classes total."
       },
       {
         "id": "B",
-        "text": "31/46",
-        "rationale": "Divide by the grand total, not the juniors total."
-      },
-      {
-        "id": "C",
-        "text": "15/122",
-        "rationale": "That is the probability of a junior who did not."
-      },
-      {
-        "id": "D",
-        "text": "1/2",
+        "text": "53/98",
         "rationale": "That conditions on the condition, not the whole group."
       },
       {
-        "id": "E",
-        "text": "31/122",
+        "id": "C",
+        "text": "14/27",
+        "rationale": "That counts the morning classes who were full as well."
+      },
+      {
+        "id": "D",
+        "text": "53/189",
         "rationale": "Correct."
       }
     ],
-    "correct_choice": "E",
-    "explanation": "31 of the 122 fit both conditions: 31/122.",
+    "correct_choice": "D",
+    "explanation": "53 of the 189 fit both conditions: 53/189.",
     "estimated_time_seconds": 100,
     "tags": [
       "data",
@@ -379,7 +354,7 @@
       "build",
       "family:tw_build"
     ],
-    "answer_verification": "cells 31,45,31,15"
+    "answer_verification": "cells 45,48,53,43"
   },
   {
     "question_id": "act-math-two-way-tables-medium-q06",
@@ -397,32 +372,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "40",
-        "rationale": "That is one cell only."
+        "text": "90",
+        "rationale": "That is a row total."
       },
       {
         "id": "B",
-        "text": "45",
+        "text": "50",
         "rationale": "Multiply by 200."
       },
       {
         "id": "C",
-        "text": "110",
-        "rationale": "That is the other column."
-      },
-      {
-        "id": "D",
-        "text": "90",
+        "text": "100",
         "rationale": "Correct."
       },
       {
-        "id": "E",
-        "text": "64",
-        "rationale": "That is a row total."
+        "id": "D",
+        "text": "60",
+        "rationale": "That is one cell only."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Column total 0.45 × 200 = 90.",
+    "correct_choice": "C",
+    "explanation": "Column total 0.50 × 200 = 100.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
@@ -442,27 +412,27 @@
         ],
         "rows": [
           [
-            "Left-handed",
-            "0.20",
-            "0.12",
-            "0.32"
+            "Fiction",
+            "0.30",
+            "0.15",
+            "0.45"
           ],
           [
-            "Right-handed",
-            "0.25",
-            "0.43",
-            "0.68"
+            "Nonfiction",
+            "0.20",
+            "0.35",
+            "0.55"
           ],
           [
             "Total",
-            "0.45",
-            "0.55",
+            "0.50",
+            "0.50",
             "1.00"
           ]
         ]
       }
     },
-    "answer_verification": "0.2,0.12,0.25,0.43"
+    "answer_verification": "0.3,0.15,0.2,0.35"
   },
   {
     "question_id": "act-math-two-way-tables-medium-q07",
@@ -476,36 +446,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "The table shows 134 survey responses. If one response is chosen at random, what is the probability that it is both “Bus” and “Grade 9”?",
+    "prompt": "The table shows 86 survey responses. If one response is chosen at random, what is the probability that it is both “Cats” and “Urban”?",
     "choices": [
       {
         "id": "A",
-        "text": "117/134",
-        "rationale": "'Both' means the single cell, not either/or."
+        "text": "13/15",
+        "rationale": "This conditions on the column instead of the grand total."
       },
       {
         "id": "B",
-        "text": "57/88",
-        "rationale": "This conditions on the row instead of using the grand total."
-      },
-      {
-        "id": "C",
-        "text": "57/134",
+        "text": "26/43",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "44/67",
-        "rationale": "This is the whole row, not the single cell."
+        "id": "C",
+        "text": "26/31",
+        "rationale": "This conditions on the row instead of using the grand total."
       },
       {
-        "id": "E",
-        "text": "57/86",
-        "rationale": "This conditions on the column instead of the grand total."
+        "id": "D",
+        "text": "31/43",
+        "rationale": "This is the whole row, not the single cell."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "That single cell holds 57 of the 134 responses: 57/134.",
+    "correct_choice": "B",
+    "explanation": "That single cell holds 52 of the 86 responses: 26/43.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
@@ -519,33 +484,33 @@
         "caption": "Survey responses",
         "headers": [
           "",
-          "Grade 9",
-          "Grade 10",
+          "Urban",
+          "Rural",
           "Total"
         ],
         "rows": [
           [
-            "Bus",
-            "57",
-            "31",
-            "88"
+            "Cats",
+            "52",
+            "10",
+            "62"
           ],
           [
-            "Bike",
-            "29",
-            "17",
-            "46"
+            "Dogs",
+            "8",
+            "16",
+            "24"
           ],
           [
             "Total",
-            "86",
-            "48",
-            "134"
+            "60",
+            "26",
+            "86"
           ]
         ]
       }
     },
-    "answer_verification": "P=57/134"
+    "answer_verification": "P=26/43"
   },
   {
     "question_id": "act-math-two-way-tables-medium-q08",
@@ -559,207 +524,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "In the table of 123 responses, one value is missing. How many responses were “Soccer” and “Rural”?",
+    "prompt": "In the table of 153 responses, one value is missing. How many responses were “Soccer” and “Grade 10”?",
     "choices": [
       {
         "id": "A",
-        "text": "17",
+        "text": "31",
         "rationale": "That is the known cell in the row."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "59",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "52",
+        "rationale": "That is the other cell in the column."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "E",
-        "text": "20",
-        "rationale": "Correct."
+        "text": "90",
+        "rationale": "That is the row total; subtract the known cell."
       }
     ],
-    "correct_choice": "E",
-    "explanation": "Row total minus the known cell: 37 − 17 = 20 (check: column 20 + 43 = 63).",
+    "correct_choice": "B",
+    "explanation": "Row total minus the known cell: 90 − 31 = 59 (check: column 59 + 52 = 111).",
     "estimated_time_seconds": 95,
     "tags": [
       "data",
       "table",
       "family:tw_count"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Urban",
-          "Rural",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Soccer",
-            "17",
-            "?",
-            "37"
-          ],
-          [
-            "Basketball",
-            "43",
-            "43",
-            "86"
-          ],
-          [
-            "Total",
-            "60",
-            "63",
-            "123"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=20"
-  },
-  {
-    "question_id": "act-math-two-way-tables-medium-q09",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "Based on the table of 110 responses, approximately what percent of the “Adults” responses were “Tea”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "67%",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "23%",
-        "rationale": "Divide by the column total, not the grand total."
-      },
-      {
-        "id": "C",
-        "text": "47%",
-        "rationale": "Divide by the column total, not the row total."
-      },
-      {
-        "id": "D",
-        "text": "66%",
-        "rationale": "That is the percent that were “Coffee”."
-      },
-      {
-        "id": "E",
-        "text": "34%",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "E",
-    "explanation": "25/74 × 100 ≈ 34%.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "percent",
-      "family:tw_fraction_percent"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Adults",
-          "Students",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Coffee",
-            "49",
-            "8",
-            "57"
-          ],
-          [
-            "Tea",
-            "25",
-            "28",
-            "53"
-          ],
-          [
-            "Total",
-            "74",
-            "36",
-            "110"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "25/74"
-  },
-  {
-    "question_id": "act-math-two-way-tables-medium-q10",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "Based on the table of 141 responses, which statement correctly compares the two “Grade 9”/“Grade 10” groups?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "A “Grade 9” response is more likely than a “Grade 10” response to be “Left-handed”.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "A “Grade 10” response is more likely than a “Grade 9” response to be “Left-handed”.",
-        "rationale": "Compare proportions: 24/74 ≈ 0.32 vs 12/67 ≈ 0.18."
-      },
-      {
-        "id": "C",
-        "text": "A “Grade 9” response is more likely to be “Left-handed” because the “Grade 9” column has more responses.",
-        "rationale": "Likelihood depends on the proportion within the group, not the group's size."
-      },
-      {
-        "id": "D",
-        "text": "Every “Grade 9” response is “Left-handed”.",
-        "rationale": "The “Grade 9” column contains both rows."
-      },
-      {
-        "id": "E",
-        "text": "The two groups are equally likely to be “Left-handed”.",
-        "rationale": "The proportions differ."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "P(Left-handed | Grade 9) = 24/74 ≈ 0.32 and P(Left-handed | Grade 10) = 12/67 ≈ 0.18; the larger is “Grade 9”.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "compare",
-      "family:tw_compare"
     ],
     "stimulus": {
       "type": "table",
@@ -773,329 +567,30 @@
         ],
         "rows": [
           [
-            "Left-handed",
-            "24",
-            "12",
-            "36"
-          ],
-          [
-            "Right-handed",
-            "50",
-            "55",
-            "105"
-          ],
-          [
-            "Total",
-            "74",
-            "67",
-            "141"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.324 vs 0.179"
-  },
-  {
-    "question_id": "act-math-two-way-tables-medium-q11",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "conditional_probability",
-    "prompt": "Of the 110 employees and managers surveyed, 56 were employees. 28 of the employees and 14 of the managers voted yes. If one of the surveyed is chosen at random, what is the probability that it is one of the managers who voted yes?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7/55",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "4/11",
-        "rationale": "That is the probability of a manager who did not."
-      },
-      {
-        "id": "C",
-        "text": "7/27",
-        "rationale": "Divide by the grand total, not the managers total."
-      },
-      {
-        "id": "D",
-        "text": "1/3",
-        "rationale": "That conditions on the condition, not the whole group."
-      },
-      {
-        "id": "E",
-        "text": "21/55",
-        "rationale": "That counts the employees who voted yes as well."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "14 of the 110 fit both conditions: 7/55.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "build",
-      "family:tw_build"
-    ],
-    "answer_verification": "cells 28,28,14,40"
-  },
-  {
-    "question_id": "act-math-two-way-tables-medium-q12",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows relative frequencies for 100 responses. How many responses in total were “Weekday”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "18",
-        "rationale": "That is one cell only."
-      },
-      {
-        "id": "B",
-        "text": "28",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "43",
-        "rationale": "That is a row total."
-      },
-      {
-        "id": "D",
-        "text": "29",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "E",
-        "text": "72",
-        "rationale": "That is the other column."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Column total 0.28 × 100 = 28.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "relative-frequency",
-      "family:tw_relative_freq"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Relative frequencies (n = 100)",
-        "headers": [
-          "",
-          "Weekday",
-          "Weekend",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Left-handed",
-            "0.18",
-            "0.25",
-            "0.43"
-          ],
-          [
-            "Right-handed",
-            "0.10",
-            "0.47",
-            "0.57"
-          ],
-          [
-            "Total",
-            "0.28",
-            "0.72",
-            "1.00"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.18,0.25,0.1,0.47"
-  },
-  {
-    "question_id": "act-math-two-way-tables-medium-q13",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows 159 survey responses. If one response is chosen at random, what is the probability that it is both “Bus” and “Morning”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "35/53",
-        "rationale": "'Both' means the single cell, not either/or."
-      },
-      {
-        "id": "B",
-        "text": "50/159",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "25/37",
-        "rationale": "This conditions on the row instead of using the grand total."
-      },
-      {
-        "id": "D",
-        "text": "74/159",
-        "rationale": "This is the whole row, not the single cell."
-      },
-      {
-        "id": "E",
-        "text": "50/81",
-        "rationale": "This conditions on the column instead of the grand total."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "That single cell holds 50 of the 159 responses: 50/159.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "probability",
-      "table",
-      "family:tw_probability"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Morning",
-          "Evening",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Bus",
-            "50",
-            "24",
-            "74"
-          ],
-          [
-            "Bike",
-            "31",
-            "54",
-            "85"
-          ],
-          [
-            "Total",
-            "81",
-            "78",
-            "159"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=50/159"
-  },
-  {
-    "question_id": "act-math-two-way-tables-medium-q14",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "In the table of 134 responses, one value is missing. How many responses were “Soccer” and “Evening”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "25",
-        "rationale": "That is the other cell in the column."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "Subtract within the same row or the same column."
-      },
-      {
-        "id": "C",
-        "text": "7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "67",
-        "rationale": "That is the row total; subtract the known cell."
-      },
-      {
-        "id": "E",
-        "text": "60",
-        "rationale": "That is the known cell in the row."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Row total minus the known cell: 67 − 60 = 7 (check: column 7 + 25 = 32).",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "data",
-      "table",
-      "family:tw_count"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Morning",
-          "Evening",
-          "Total"
-        ],
-        "rows": [
-          [
             "Soccer",
-            "60",
+            "31",
             "?",
-            "67"
+            "90"
           ],
           [
             "Basketball",
-            "42",
-            "25",
-            "67"
+            "11",
+            "52",
+            "63"
           ],
           [
             "Total",
-            "102",
-            "32",
-            "134"
+            "42",
+            "111",
+            "153"
           ]
         ]
       }
     },
-    "answer_verification": "val=7"
+    "answer_verification": "val=59"
   },
   {
-    "question_id": "act-math-two-way-tables-medium-q15",
+    "question_id": "act-math-two-way-tables-medium-q09",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1106,36 +601,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "Based on the table of 98 responses, approximately what percent of the “Urban” responses were “Tea”?",
+    "prompt": "Based on the table of 72 responses, approximately what percent of the “Grade 9” responses were “Tea”?",
     "choices": [
       {
         "id": "A",
-        "text": "68%",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "58%",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "43%",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "29%",
+        "text": "24%",
         "rationale": "Divide by the column total, not the grand total."
       },
       {
-        "id": "E",
-        "text": "42%",
+        "id": "B",
+        "text": "52%",
         "rationale": "Divide by the column total, not the row total."
+      },
+      {
+        "id": "C",
+        "text": "49%",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "51%",
+        "rationale": "That is the percent that were “Coffee”."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "28/48 × 100 ≈ 58%.",
+    "correct_choice": "C",
+    "explanation": "17/35 × 100 ≈ 49%.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
@@ -1149,36 +639,36 @@
         "caption": "Survey responses",
         "headers": [
           "",
-          "Urban",
-          "Rural",
+          "Grade 9",
+          "Grade 10",
           "Total"
         ],
         "rows": [
           [
             "Coffee",
-            "20",
-            "12",
-            "32"
+            "18",
+            "21",
+            "39"
           ],
           [
             "Tea",
-            "28",
-            "38",
-            "66"
+            "17",
+            "16",
+            "33"
           ],
           [
             "Total",
-            "48",
-            "50",
-            "98"
+            "35",
+            "37",
+            "72"
           ]
         ]
       }
     },
-    "answer_verification": "28/48"
+    "answer_verification": "17/35"
   },
   {
-    "question_id": "act-math-two-way-tables-medium-q16",
+    "question_id": "act-math-two-way-tables-medium-q10",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1189,36 +679,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "Based on the table of 156 responses, which statement correctly compares the two “Weekday”/“Weekend” groups?",
+    "prompt": "Based on the table of 156 responses, which statement correctly compares the two “Adults”/“Students” groups?",
     "choices": [
       {
         "id": "A",
-        "text": "Every “Weekday” response is “Bus”.",
-        "rationale": "The “Weekday” column contains both rows."
-      },
-      {
-        "id": "B",
-        "text": "A “Weekend” response is more likely than a “Weekday” response to be “Bus”.",
-        "rationale": "Compare proportions: 60/78 ≈ 0.77 vs 26/78 ≈ 0.33."
-      },
-      {
-        "id": "C",
-        "text": "The two groups are equally likely to be “Bus”.",
-        "rationale": "The proportions differ."
-      },
-      {
-        "id": "D",
-        "text": "A “Weekday” response is more likely to be “Bus” because the “Weekday” column has more responses.",
+        "text": "A “Adults” response is more likely to be “Bus” because the “Adults” column has more responses.",
         "rationale": "Likelihood depends on the proportion within the group, not the group's size."
       },
       {
-        "id": "E",
-        "text": "A “Weekday” response is more likely than a “Weekend” response to be “Bus”.",
+        "id": "B",
+        "text": "A “Students” response is more likely than a “Adults” response to be “Bus”.",
+        "rationale": "Compare proportions: 57/103 ≈ 0.55 vs 5/53 ≈ 0.09."
+      },
+      {
+        "id": "C",
+        "text": "A “Adults” response is more likely than a “Students” response to be “Bus”.",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The two groups are equally likely to be “Bus”.",
+        "rationale": "The proportions differ."
       }
     ],
-    "correct_choice": "E",
-    "explanation": "P(Bus | Weekday) = 60/78 ≈ 0.77 and P(Bus | Weekend) = 26/78 ≈ 0.33; the larger is “Weekday”.",
+    "correct_choice": "C",
+    "explanation": "P(Bus | Adults) = 57/103 ≈ 0.55 and P(Bus | Students) = 5/53 ≈ 0.09; the larger is “Adults”.",
     "estimated_time_seconds": 100,
     "tags": [
       "data",
@@ -1232,36 +717,36 @@
         "caption": "Survey responses",
         "headers": [
           "",
-          "Weekday",
-          "Weekend",
+          "Adults",
+          "Students",
           "Total"
         ],
         "rows": [
           [
             "Bus",
-            "60",
-            "26",
-            "86"
+            "57",
+            "5",
+            "62"
           ],
           [
             "Bike",
-            "18",
-            "52",
-            "70"
+            "46",
+            "48",
+            "94"
           ],
           [
             "Total",
-            "78",
-            "78",
+            "103",
+            "53",
             "156"
           ]
         ]
       }
     },
-    "answer_verification": "0.769 vs 0.333"
+    "answer_verification": "0.553 vs 0.094"
   },
   {
-    "question_id": "act-math-two-way-tables-medium-q17",
+    "question_id": "act-math-two-way-tables-medium-q11",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1272,36 +757,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "conditional_probability",
-    "prompt": "Of the 141 cats and dogs surveyed, 69 were cats. 36 of the cats and 59 of the dogs were adopted. If one of the surveyed is chosen at random, what is the probability that it is one of the dogs who were adopted?",
+    "prompt": "Of the 141 employees and managers surveyed, 61 were employees. 46 of the employees and 60 of the managers attended the workshop. If one of the surveyed is chosen at random, what is the probability that it is one of the managers who attended the workshop?",
     "choices": [
       {
         "id": "A",
-        "text": "13/141",
-        "rationale": "That is the probability of a dog who did not."
+        "text": "30/53",
+        "rationale": "That conditions on the condition, not the whole group."
       },
       {
         "id": "B",
-        "text": "59/141",
+        "text": "20/47",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "59/95",
-        "rationale": "That conditions on the condition, not the whole group."
+        "text": "3/4",
+        "rationale": "Divide by the grand total, not the managers total."
       },
       {
         "id": "D",
-        "text": "59/72",
-        "rationale": "Divide by the grand total, not the dogs total."
-      },
-      {
-        "id": "E",
-        "text": "95/141",
-        "rationale": "That counts the cats who were adopted as well."
+        "text": "106/141",
+        "rationale": "That counts the employees who attended the workshop as well."
       }
     ],
     "correct_choice": "B",
-    "explanation": "59 of the 141 fit both conditions: 59/141.",
+    "explanation": "60 of the 141 fit both conditions: 20/47.",
     "estimated_time_seconds": 100,
     "tags": [
       "data",
@@ -1309,10 +789,10 @@
       "build",
       "family:tw_build"
     ],
-    "answer_verification": "cells 36,33,59,13"
+    "answer_verification": "cells 46,15,60,20"
   },
   {
-    "question_id": "act-math-two-way-tables-medium-q18",
+    "question_id": "act-math-two-way-tables-medium-q12",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1323,36 +803,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "The table shows relative frequencies for 200 responses. How many responses in total were “Adults”?",
+    "prompt": "The table shows relative frequencies for 50 responses. How many responses in total were “Adults”?",
     "choices": [
       {
         "id": "A",
-        "text": "60",
-        "rationale": "Correct."
+        "text": "18",
+        "rationale": "That is a row total."
       },
       {
         "id": "B",
-        "text": "140",
-        "rationale": "That is the other column."
+        "text": "16",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "160",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "34",
+        "rationale": "That is the other column."
       },
       {
         "id": "D",
-        "text": "100",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "E",
-        "text": "220",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "6",
+        "rationale": "That is one cell only."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Column total 0.30 × 200 = 60.",
+    "correct_choice": "B",
+    "explanation": "Column total 0.32 × 50 = 16.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
@@ -1363,7 +838,7 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Relative frequencies (n = 200)",
+        "caption": "Relative frequencies (n = 50)",
         "headers": [
           "",
           "Adults",
@@ -1372,30 +847,30 @@
         ],
         "rows": [
           [
-            "Bus",
-            "0.20",
-            "0.10",
-            "0.30"
+            "Coffee",
+            "0.12",
+            "0.25",
+            "0.37"
           ],
           [
-            "Bike",
-            "0.10",
-            "0.60",
-            "0.70"
+            "Tea",
+            "0.20",
+            "0.43",
+            "0.63"
           ],
           [
             "Total",
-            "0.30",
-            "0.70",
+            "0.32",
+            "0.68",
             "1.00"
           ]
         ]
       }
     },
-    "answer_verification": "0.2,0.1,0.1,0.6"
+    "answer_verification": "0.12,0.25,0.2,0.43"
   },
   {
-    "question_id": "act-math-two-way-tables-medium-q19",
+    "question_id": "act-math-two-way-tables-medium-q13",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1406,36 +881,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "The table shows 170 survey responses. If one response is chosen at random, what is the probability that it is both “Fiction” and “Adults”?",
+    "prompt": "The table shows 143 survey responses. If one response is chosen at random, what is the probability that it is both “Bus” and “Morning”?",
     "choices": [
       {
         "id": "A",
-        "text": "38/85",
+        "text": "48/143",
         "rationale": "This is the whole row, not the single cell."
       },
       {
         "id": "B",
-        "text": "6/23",
+        "text": "10/63",
         "rationale": "This conditions on the column instead of the grand total."
       },
       {
         "id": "C",
-        "text": "9/38",
+        "text": "5/24",
         "rationale": "This conditions on the row instead of using the grand total."
       },
       {
         "id": "D",
-        "text": "9/85",
+        "text": "10/143",
         "rationale": "Correct."
-      },
-      {
-        "id": "E",
-        "text": "127/170",
-        "rationale": "'Both' means the single cell, not either/or."
       }
     ],
     "correct_choice": "D",
-    "explanation": "That single cell holds 18 of the 170 responses: 9/85.",
+    "explanation": "That single cell holds 10 of the 143 responses: 10/143.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
@@ -1449,36 +919,36 @@
         "caption": "Survey responses",
         "headers": [
           "",
-          "Adults",
-          "Students",
+          "Morning",
+          "Evening",
           "Total"
         ],
         "rows": [
           [
-            "Fiction",
-            "18",
-            "58",
-            "76"
+            "Bus",
+            "10",
+            "38",
+            "48"
           ],
           [
-            "Nonfiction",
-            "51",
-            "43",
-            "94"
+            "Bike",
+            "53",
+            "42",
+            "95"
           ],
           [
             "Total",
-            "69",
-            "101",
-            "170"
+            "63",
+            "80",
+            "143"
           ]
         ]
       }
     },
-    "answer_verification": "P=9/85"
+    "answer_verification": "P=10/143"
   },
   {
-    "question_id": "act-math-two-way-tables-medium-q20",
+    "question_id": "act-math-two-way-tables-medium-q14",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1489,36 +959,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "In the table of 89 responses, one value is missing. How many responses were “Bus” and “Weekend”?",
+    "prompt": "In the table of 122 responses, one value is missing. How many responses were “Left-handed” and “Weekend”?",
     "choices": [
       {
         "id": "A",
-        "text": "67",
-        "rationale": "That is the row total; subtract the known cell."
-      },
-      {
-        "id": "B",
-        "text": "53",
-        "rationale": "Subtract within the same row or the same column."
-      },
-      {
-        "id": "C",
-        "text": "16",
-        "rationale": "That is the other cell in the column."
-      },
-      {
-        "id": "D",
-        "text": "15",
+        "text": "43",
         "rationale": "That is the known cell in the row."
       },
       {
-        "id": "E",
-        "text": "52",
+        "id": "B",
+        "text": "29",
+        "rationale": "That is the other cell in the column."
+      },
+      {
+        "id": "C",
+        "text": "88",
+        "rationale": "That is the row total; subtract the known cell."
+      },
+      {
+        "id": "D",
+        "text": "45",
         "rationale": "Correct."
       }
     ],
-    "correct_choice": "E",
-    "explanation": "Row total minus the known cell: 67 − 15 = 52 (check: column 52 + 16 = 68).",
+    "correct_choice": "D",
+    "explanation": "Row total minus the known cell: 88 − 43 = 45 (check: column 45 + 29 = 74).",
     "estimated_time_seconds": 95,
     "tags": [
       "data",
@@ -1537,26 +1002,461 @@
         ],
         "rows": [
           [
-            "Bus",
-            "15",
+            "Left-handed",
+            "43",
             "?",
-            "67"
+            "88"
           ],
           [
-            "Bike",
-            "6",
-            "16",
-            "22"
+            "Right-handed",
+            "5",
+            "29",
+            "34"
           ],
           [
             "Total",
-            "21",
-            "68",
-            "89"
+            "48",
+            "74",
+            "122"
           ]
         ]
       }
     },
-    "answer_verification": "val=52"
+    "answer_verification": "val=45"
+  },
+  {
+    "question_id": "act-math-two-way-tables-medium-q15",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "Based on the table of 111 responses, approximately what percent of the “Adults” responses were “Tea”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "77%",
+        "rationale": "That is the percent that were “Coffee”."
+      },
+      {
+        "id": "B",
+        "text": "15%",
+        "rationale": "Divide by the column total, not the grand total."
+      },
+      {
+        "id": "C",
+        "text": "71%",
+        "rationale": "Divide by the column total, not the row total."
+      },
+      {
+        "id": "D",
+        "text": "23%",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "17/74 × 100 ≈ 23%.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data",
+      "table",
+      "percent",
+      "family:tw_fraction_percent"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Adults",
+          "Students",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Coffee",
+            "57",
+            "30",
+            "87"
+          ],
+          [
+            "Tea",
+            "17",
+            "7",
+            "24"
+          ],
+          [
+            "Total",
+            "74",
+            "37",
+            "111"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "17/74"
+  },
+  {
+    "question_id": "act-math-two-way-tables-medium-q16",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "Based on the table of 132 responses, which statement correctly compares the two “Urban”/“Rural” groups?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "A “Rural” response is more likely to be “Soccer” because the “Rural” column has more responses.",
+        "rationale": "Likelihood depends on the proportion within the group, not the group's size."
+      },
+      {
+        "id": "B",
+        "text": "A “Urban” response is more likely than a “Rural” response to be “Soccer”.",
+        "rationale": "Compare proportions: 20/45 ≈ 0.44 vs 44/87 ≈ 0.51."
+      },
+      {
+        "id": "C",
+        "text": "A “Rural” response is more likely than a “Urban” response to be “Soccer”.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The two groups are equally likely to be “Soccer”.",
+        "rationale": "The proportions differ."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "P(Soccer | Urban) = 20/45 ≈ 0.44 and P(Soccer | Rural) = 44/87 ≈ 0.51; the larger is “Rural”.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "compare",
+      "family:tw_compare"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Urban",
+          "Rural",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Soccer",
+            "20",
+            "44",
+            "64"
+          ],
+          [
+            "Basketball",
+            "25",
+            "43",
+            "68"
+          ],
+          [
+            "Total",
+            "45",
+            "87",
+            "132"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.444 vs 0.506"
+  },
+  {
+    "question_id": "act-math-two-way-tables-medium-q17",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "conditional_probability",
+    "prompt": "Of the 122 morning classes and afternoon classes surveyed, 58 were morning classes. 9 of the morning classes and 8 of the afternoon classes were adopted. If one of the surveyed is chosen at random, what is the probability that it is one of the afternoon classes who were adopted?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4/61",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "8/17",
+        "rationale": "That conditions on the condition, not the whole group."
+      },
+      {
+        "id": "C",
+        "text": "1/8",
+        "rationale": "Divide by the grand total, not the afternoon classes total."
+      },
+      {
+        "id": "D",
+        "text": "17/122",
+        "rationale": "That counts the morning classes who were adopted as well."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "8 of the 122 fit both conditions: 4/61.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "build",
+      "family:tw_build"
+    ],
+    "answer_verification": "cells 9,49,8,56"
+  },
+  {
+    "question_id": "act-math-two-way-tables-medium-q18",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "The table shows relative frequencies for 500 responses. How many responses in total were “Adults”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "125",
+        "rationale": "That is one cell only."
+      },
+      {
+        "id": "B",
+        "text": "225",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "45",
+        "rationale": "Multiply by 500."
+      },
+      {
+        "id": "D",
+        "text": "275",
+        "rationale": "That is the other column."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Column total 0.45 × 500 = 225.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data",
+      "table",
+      "relative-frequency",
+      "family:tw_relative_freq"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Relative frequencies (n = 500)",
+        "headers": [
+          "",
+          "Adults",
+          "Students",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Soccer",
+            "0.25",
+            "0.20",
+            "0.45"
+          ],
+          [
+            "Basketball",
+            "0.20",
+            "0.35",
+            "0.55"
+          ],
+          [
+            "Total",
+            "0.45",
+            "0.55",
+            "1.00"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.25,0.2,0.2,0.35"
+  },
+  {
+    "question_id": "act-math-two-way-tables-medium-q19",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "The table shows 80 survey responses. If one response is chosen at random, what is the probability that it is both “Soccer” and “Grade 9”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "51/80",
+        "rationale": "This is the whole row, not the single cell."
+      },
+      {
+        "id": "B",
+        "text": "4/17",
+        "rationale": "This conditions on the row instead of using the grand total."
+      },
+      {
+        "id": "C",
+        "text": "3/20",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "12/19",
+        "rationale": "This conditions on the column instead of the grand total."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "That single cell holds 12 of the 80 responses: 3/20.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data",
+      "probability",
+      "table",
+      "family:tw_probability"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Grade 9",
+          "Grade 10",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Soccer",
+            "12",
+            "39",
+            "51"
+          ],
+          [
+            "Basketball",
+            "7",
+            "22",
+            "29"
+          ],
+          [
+            "Total",
+            "19",
+            "61",
+            "80"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "P=3/20"
+  },
+  {
+    "question_id": "act-math-two-way-tables-medium-q20",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "In the table of 99 responses, one value is missing. How many responses were “Bus” and “Evening”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "49",
+        "rationale": "That is the other cell in the column."
+      },
+      {
+        "id": "B",
+        "text": "39",
+        "rationale": "That is the row total; subtract the known cell."
+      },
+      {
+        "id": "C",
+        "text": "22",
+        "rationale": "That is the known cell in the row."
+      },
+      {
+        "id": "D",
+        "text": "17",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Row total minus the known cell: 39 − 22 = 17 (check: column 17 + 49 = 66).",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "data",
+      "table",
+      "family:tw_count"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Morning",
+          "Evening",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Bus",
+            "22",
+            "?",
+            "39"
+          ],
+          [
+            "Bike",
+            "11",
+            "49",
+            "60"
+          ],
+          [
+            "Total",
+            "33",
+            "66",
+            "99"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=17"
   }
 ]

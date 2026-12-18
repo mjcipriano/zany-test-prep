@@ -610,7 +610,7 @@ for _skill, _screen in {
                       ["The factor at one step is the higher concentration divided by the lower one.",
                        "Factors multiply along the chain: steps of 10, 5 and 20 make 1,000 in all.",
                        "If every step multiplies by the same factor, a middle level is the bottom value times that factor, "
-                       "not the average of its neighbours."]),
+                       "not the average of its neighbors."]),
 }.items():
     CONCEPT_CARDS[_skill]["screens"].append({"title": _screen[0], "body": _screen[1], "key_points": list(_screen[2])})
 

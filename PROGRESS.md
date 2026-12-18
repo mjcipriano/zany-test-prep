@@ -26,17 +26,51 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
+## Latest state (v3.8.1)
+
+Released from the branch `fix/report-errors`, merged at the owner's word ("fix and fill
+the gaps, release right after, don't wait") on 2026-12-18. It carries the gap report
+(below) and the first fixes from it.
+
+- **Wrong keys.** Radical equations with two solutions keyed as one (41 questions in
+  SAT, PSAT, PSAT 8/9 and ACT): the valid root is now at least two above the boundary.
+  Precalculus "linear" tables are built from one slope. Calculus options no longer write
+  one value two ways (`ep()` for powers of e; whole coefficients without brackets; the
+  arc length wrong answer for y = eˣ). A Statistics interval whose end prints as 0 is
+  drawn again. "Exceeds by the greatest amount" tables always have a positive difference.
+- **Give-away.** The two-situation form in the eleven concept courses is a two-by-two
+  grid: 673 of 673 questions could be answered from the options before, none now. Only
+  those questions changed in these courses.
+- **Typed answers.** A long decimal rounded or cut off to fill the field is accepted
+  (0.2778, .2777, 0.277 and 0.278 for 5/18), as on the real tests. Dart, with unit tests.
+- **Out of date.** ACT Math has four options (14,652 questions regenerated). AP U.S.
+  Government has the four documents required from 2026-27, with quotations checked, plus
+  the Declaration of Independence and free enterprise. AP Statistics lost the two
+  families on transforming and combining random variables and gained `rv_table_prob`
+  and `rv_meaning` (probabilities from a distribution table, conditional included; what
+  the mean and standard deviation say in context); its lesson card was rewritten.
+- **Smaller.** The 1861 map description keeps the territories out of the state groups.
+  American spelling in what the generators write and in the exam descriptions. Three
+  concept rows with doubtful keys rewritten (fertility; ligand; phosphorylation cascade).
+- **Checks.** Tooling suite passes (511 tests with the 12 new ones); validator: 23 of 23
+  exams pass with no warnings; a recount of every error in the report over the
+  regenerated content finds none. Preview fixtures regenerated for the spelling change;
+  the figures themselves did not change, and were not rendered again.
+- **Not done.** The rest of E8 (about 250 doubtful keys from single readers), practice
+  test quotas, and every content gap in the report. Probability options above 1 can
+  still occur in older Statistics families that do not pass `prob=True`.
+
 ## Gap evaluation (after v3.8.0, 2026-12-18)
 
-On the branch `docs/gap-report`, not merged. Twenty-three independent evaluators, one per
+Written on the branch `docs/gap-report`, merged with v3.8.1. Twenty-three independent evaluators, one per
 exam, each compared the content with the specification in force for the next sitting and
 wrote a report (`docs/gaps/<exam id>.md`); `docs/gap-report.md` draws them together:
 errors to fix first (wrong keys in four generator families, a give-away in all 673
 two-situation questions, a typed-answer tolerance fault), gaps that run across exams,
 and a suggested order of work. Docs only: no content, code or version changed, and
-nothing the report lists has been fixed.
+the first fixes are in v3.8.1 (above).
 
-## Latest state (v3.8.0)
+## State at v3.8.0
 
 Released from the branch `content/diagrams-and-maps`, merged into `master` at the owner's
 word on 2026-12-18.

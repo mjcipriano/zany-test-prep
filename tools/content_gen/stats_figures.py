@@ -967,9 +967,9 @@ def _bend(rng, rising):
     return pts
 
 
-def _scatter_fig(pts, labelled=()):
-    names = dict(labelled)
-    alt = (f"Scatterplot of {len(pts)} points: " + ", ".join(f"({x}, {y})" + (f" labelled {names[(x, y)]}" if (x, y) in names else "")
+def _scatter_fig(pts, labeled=()):
+    names = dict(labeled)
+    alt = (f"Scatterplot of {len(pts)} points: " + ", ".join(f"({x}, {y})" + (f" labeled {names[(x, y)]}" if (x, y) in names else "")
                                                              for x, y in pts) + ". Horizontal axis: x, 0 to 13. Vertical axis: y, 0 to 13.")
     points = [F.point(x, y, names.get((x, y), ""), color="accent") for x, y in pts]
     return F.graph("Scatterplot of y against x", "x", "y", (0, 13, 1), (0, 13, 1), points=points, alt=alt)
@@ -1041,8 +1041,8 @@ def sf_scatter(rng, d):
     letters = dict(zip(marked, "ABCD"))
     notes = {pts[0]: "It is at the left end of the pattern, but it lies along the same line as the other points.",
              pts[-1]: "It is at the right end of the pattern, but it lies along the same line as the other points."}
-    return ask(rng, _scatter_fig(pts, labelled=letters.items()),
-               intro + " Four of the points are labelled. Which labelled point departs most from the overall pattern of the data?",
+    return ask(rng, _scatter_fig(pts, labeled=letters.items()),
+               intro + " Four of the points are labeled. Which labeled point departs most from the overall pattern of the data?",
                f"Point {letters[stray]}",
                [(f"Point {letters[p]}", notes.get(p, "It lies along the same line as the other points.")) for p in marked if p != stray],
                sub="scatterplots", tags=tags + ["unusual_point"],
