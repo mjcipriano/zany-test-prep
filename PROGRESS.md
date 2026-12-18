@@ -101,6 +101,29 @@ Everything below is on the branch and waits for the owner's word before a merge 
     against text and key. A program checked the 134 quotations in them against the texts
     (all present; a test keeps it so). One explanation named something its passage stops
     short of (politics, in the scene from Wilde) and was corrected.
+  - *Every new figure looked at, not a sample.* A throwaway branch (`tmp/render-all`, not
+    for merging) rendered each distinct figure of this round from the generated content:
+    206 in the light theme, one of every family in the dark theme, and the payoff tables
+    as whole questions. Found and fixed: a payoff matrix too wide for a phone, whose last
+    column was off the screen (shorter firm names and labels, and cells that read
+    "$10, $70"); the key of a NATO map running into itself; letters on small states with
+    a plate that hid the shading. Nothing else needed changing.
+  - *A cartogram.* A fifth kind among the kinds of thematic map: six blocks whose areas
+    are in proportion to population.
+  - *Maps of real places.* `mf_org_map`, in Unit 4 of Human Geography: Europe, Southeast
+    Asia and Africa with the members of the European Union, NATO, ASEAN and the African
+    Union shaded (18 questions). Outlines are from Natural Earth, which is in the public
+    domain (`tools/make_map_outlines.py` derives `content_gen/data/map_outlines.json`).
+    Members were typed twice from each organization's own site, once for the questions
+    and once for the check, which reads the shading and the letters back from the drawing.
+    The four organizations are among the six the course description names in Unit 4.
+  - *Still not done, and why.* Maps for the history courses: every outline available here
+    has today's borders, and a map of 1914 or 1648 drawn on them would be wrong. The
+    datasets of historical borders known to this session carry licences (GPL, or
+    non-commercial) that the owner would have to accept before they are bundled. The
+    Arctic Council and the UN are not drawn (one needs a polar map, the other is nearly
+    every state). World regions are not asked: the course description shows them only as
+    pictures, and regions' edges are, in its own words, contested.
 
 ## Latest state (v3.7.0)
 

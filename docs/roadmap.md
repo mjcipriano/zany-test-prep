@@ -55,10 +55,17 @@
   transition, a temperature inversion, biomagnification), about one question in six
   together; it has no maps. Human Geography has maps in Unit 1 only, about one question in
   three there: a choropleth map, a dot distribution map, graduated circles, isolines and
-  a map with a scale bar. All of them show an invented country. Cartograms are not drawn,
-  and no course shows a map of a real place: the outline maps that the history exams and
-  the rest of Human Geography use (regions, migration routes, empires) would each need a
-  real outline and real figures checked against a source. AP CSP has robot-grid programs (the grid
+  a map with a scale bar, and a cartogram, all of an invented country. Unit 4 has maps of
+  real states (Europe, Southeast Asia, Africa, from Natural Earth's public-domain outlines)
+  with the members of the European Union, NATO, ASEAN and the African Union shaded, as
+  each organization listed them in December 2026; Malta, Singapore and five island states
+  of Africa are too small to show at that scale, and the questions do not turn on them.
+  A change of membership means editing two lists (`map_figures.py` and
+  `tools/audit/map_figures.py`). No other real-place map is drawn. The history courses
+  have none: the outlines have today's borders, which are wrong for any map of the past,
+  and the datasets of historical borders known so far carry licences (GPL, or
+  non-commercial use only) that the owner would have to accept before they are bundled.
+  World regions, migration routes and hearths are not mapped either. AP CSP has robot-grid programs (the grid
   is drawn in text characters), a reading set and two-answer questions; a two-answer
   question is answered by choosing the right pair of statements from four pairs, because
   a question in the app takes one choice. European History has one source passage per

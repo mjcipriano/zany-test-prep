@@ -240,9 +240,29 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   written to the right of one point and a name written to the left of the next meet in
   the middle. A name inside an outline whose top edge slopes hangs from the lowest point
   of that edge, not from the highest corner.
+- A table is read on a phone too. One wider than the screen scrolls sideways and hides
+  its last column: keep a three-column table to about 34 characters across its widest
+  row (short names in the cells, the units and the reading order in the caption and the
+  prompt), and look at it rendered as a whole question.
+- A letter set on a small region has no plate behind it, and a question that is read off
+  the shading letters only regions large enough to show shading around the letter.
+- A key with two entries places the second after the words of the first, not at a fixed
+  place.
+- A map of real places takes its outlines from a source whose licence allows bundling
+  (Natural Earth is in the public domain) and records the source beside the data. Its
+  borders have a date: today's outlines are not used for a map of the past. Every fact on
+  it (who is a member, since when) is typed from the body's own page, with the month, and
+  a second time in the check. The `alt` names the shaded states and says which members
+  are too small to show; no question turns on a state the map cannot show.
+- "Every figure was looked at" means every distinct figure in the generated content,
+  rendered by the app's own code, not one draw per family. A sample finds the faults of
+  a layout; the faults of one unlucky draw (a long name, a short list) need them all.
 - A map is of an invented place unless its outline and every figure on it have been
   checked against a source. Invented names do not sound like real countries or states.
   The `alt` of a map does not name the kind of map when a question asks for the kind.
+- The length warning counts a tie for longest as a share. Four options of one length
+  give a guesser nothing; the validator counts a k-way tie as 1/k and warns above a
+  third.
 - Known gap: the geometry figures of the first exams (`right_triangle`, `rect`,
   `circle`, `box`, `cylinder`, `scatter`) carry no `alt` text; their prompts state the
   measurements. The validator counts them (`figures_without_alt`) and requires `alt`
