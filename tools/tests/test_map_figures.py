@@ -215,6 +215,24 @@ class RealPlaceTests(unittest.TestCase):
                 _, _, letters = audit.read_real_map(body)
                 self.assertEqual(letters, {"A": name})
 
+    def test_a_question_read_off_the_shading_letters_only_states_large_enough_to_show_it(self):
+        small = {"Switzerland", "Serbia", "Austria", "Ireland"}
+        seen = 0
+        for body in draws(FAMILIES["mf_org_map"], "easy", 200, seed=11):
+            if "lettered" in body["prompt"]:
+                seen += 1
+                _, _, letters = audit.read_real_map(body)
+                self.assertFalse(set(letters.values()) & small, letters)
+        self.assertGreater(seen, 50)
+
+    def test_the_key_of_a_real_map_does_not_run_into_itself(self):
+        # found in a render: "Members (in Europe)" ran under the box of "Not members"
+        for what in ("Members", "Members (in Europe)"):
+            fig = map_figures._real_map("europe", map_figures.NATO, what=what)
+            boxes = [e for e in fig["elements"] if e["type"] == "rect"]
+            label = next(e for e in fig["elements"] if e["type"] == "text" and e["text"] == what)
+            self.assertGreater(boxes[1]["x"], label["x"] + figures.text_width(what, 10.5, False) + 10)
+
     def test_the_states_asked_about_are_in_the_organizations_the_question_says(self):
         # the facts the lettered questions turn on, stated here a third time, in words
         eu, nato = audit.MEMBERS["EU"], audit.MEMBERS["NATO"]

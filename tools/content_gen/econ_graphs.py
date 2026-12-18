@@ -1374,12 +1374,15 @@ def mg_lratc(rng, d):
 # --------------------------------------------------------------------------- payoff matrices
 
 # (what the two firms are, the two choices open to each)
-_GAMES = [("two rival airlines, Northair and Skyline", ("Northair", "Skyline"), ("High fare", "Low fare")),
-          ("two coffee chains, Alba and Brio", ("Alba", "Brio"), ("Advertise", "Do not advertise")),
-          ("two phone makers, Vega and Orion", ("Vega", "Orion"), ("New model", "Old model")),
-          ("two rival supermarkets, Mercado and Greenway", ("Mercado", "Greenway"), ("Open late", "Close early")),
-          ("the only two cement producers in a region, Atlas and Basalt", ("Atlas", "Basalt"), ("High output", "Low output")),
-          ("two streaming services, Lumen and Kite", ("Lumen", "Kite"), ("Raise price", "Hold price"))]
+# (who, the two firms, each choice as the table names it, each choice in words). Names and labels are short:
+# the whole matrix has to fit across a phone, where a table wider than the screen hides its last column.
+_GAMES = [("two rival airlines, Aero and Skye", ("Aero", "Skye"), ("High", "Low"), ("charge a high fare", "charge a low fare")),
+          ("two coffee chains, Alba and Brio", ("Alba", "Brio"), ("Ads", "No ads"), ("advertise", "do without advertising")),
+          ("two phone makers, Vega and Orion", ("Vega", "Orion"), ("New", "Old"), ("launch a new model", "keep its old model")),
+          ("two rival supermarkets, Mira and Dale", ("Mira", "Dale"), ("Late", "Early"), ("stay open late", "close early")),
+          ("the only two cement producers in a region, Atlas and Onyx", ("Atlas", "Onyx"), ("High", "Low"),
+           ("produce a high output", "produce a low output")),
+          ("two streaming services, Lumen and Kite", ("Lumen", "Kite"), ("Raise", "Hold"), ("raise its price", "hold its price"))]
 
 
 def _payoffs(rng):
@@ -1404,15 +1407,16 @@ def _nash(pay):
 @retrying
 def mg_payoff(rng, d):
     """A payoff matrix for two firms: read a payoff; dominant strategies; the Nash equilibrium and what cooperation would add."""
-    who, (fa, fb), acts = rng.choice(_GAMES)
+    who, (fa, fb), acts, means = rng.choice(_GAMES)
     pay = _payoffs(rng)
-    cell = lambda i, j: f"{fa} ${pay[i][j][0]}, {fb} ${pay[i][j][1]}"
-    stim = {"type": "table", "table": {"caption": f"Daily profit, in thousands of dollars, of {fa} and {fb}",
+    cell = lambda i, j: f"${pay[i][j][0]}, ${pay[i][j][1]}"
+    stim = {"type": "table", "table": {"caption": f"Daily profit in thousands of dollars: {fa}'s, then {fb}'s",
                                        "headers": ["", f"{fb}: {acts[0]}", f"{fb}: {acts[1]}"],
                                        "rows": [[f"{fa}: {acts[i]}", cell(i, 0), cell(i, 1)] for i in (0, 1)]}}
-    told = (f"The payoff matrix shows the daily profit, in thousands of dollars, of {who}. Each chooses between "
-            f"“{acts[0]}” and “{acts[1]}” without knowing what the other will choose. ")
-    low = lambda x: x[0].lower() + x[1:]
+    told = (f"The payoff matrix shows the daily profit, in thousands of dollars, of {who}. Each decides whether to {means[0]} "
+            f"(“{acts[0]}”) or to {means[1]} (“{acts[1]}”) without knowing what the other will choose. Each cell gives {fa}'s "
+            f"profit first, then {fb}'s. ")
+    low = lambda x: x                                       # a choice is named as the table names it
     usd = lambda v: f"${v},000"
     if d == "easy":
         i, j, k = rng.randrange(2), rng.randrange(2), rng.randrange(2)
@@ -1426,7 +1430,7 @@ def mg_payoff(rng, d):
                  (sum(pay[i][j]), usd(sum(pay[i][j])), "That is the two firms' profit together.")]
         return text(rng, f"{told}If {fa} chooses “{low(acts[i])}” and {fb} chooses “{low(acts[j])}”, what is {name}'s profit?", usd(right),
                     spread(rng, right, usd(right), cands), sub="game_theory", est=90, tags=["game_theory", "table"], stim=stim,
-                    why=f"In the row “{fa}: {acts[i]}” and the column “{fb}: {acts[j]}”, the cell reads {cell(i, j)}: {name} earns {usd(right)}.")
+                    why=f"In the row “{fa}: {acts[i]}” and the column “{fb}: {acts[j]}”, the cell reads {cell(i, j)}, {fa}'s profit first: {name} earns {usd(right)}.")
     da, db = _dominant(pay, 0), _dominant(pay, 1)
 
     def reason(k):

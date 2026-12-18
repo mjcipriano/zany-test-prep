@@ -76,6 +76,11 @@ class PayoffTests(unittest.TestCase):
         acts = [t["headers"][1].split(": ")[1], t["headers"][2].split(": ")[1]]
         self.assertEqual([r[0].split(": ")[1] for r in t["rows"]], acts)
         self.assertEqual(len({v for row in cells for c in row for v in c}), 8, "no two payoffs are equal")
+        self.assertIn(f"{firms[0]}'s, then {firms[1]}'s", t["caption"])
+        self.assertIn(f"Each cell gives {firms[0]}'s profit first, then {firms[1]}'s.", body["prompt"])
+        # the whole matrix must fit across a phone: about 44 characters of labels in its widest row
+        widest = max(len("".join(row)) for row in [t["headers"], *t["rows"]])
+        self.assertLessEqual(widest, 34, t)
         return cells, firms, acts
 
     def only(self, body, holds):
@@ -85,7 +90,7 @@ class PayoffTests(unittest.TestCase):
     def check(self, body, tier):
         cells, (fa, fb), acts = self.game(body)
         p = body["prompt"]
-        low = [a.lower() for a in acts]
+        low = list(acts)                                   # a choice is named in the prompt as the table names it
         a_dominant = any(all(cells[i][j][0] > cells[1 - i][j][0] for j in (0, 1)) for i in (0, 1))
         b_dominant = any(all(cells[i][j][1] > cells[i][1 - j][1] for i in (0, 1)) for j in (0, 1))
         nash = [(i, j) for i in (0, 1) for j in (0, 1)

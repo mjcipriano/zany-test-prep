@@ -622,11 +622,12 @@ def _real_map(region, members, letters=(), what="Members"):
             els.append(F.polygon([(round(ox + x * z, 1), round(4 + y * z, 1)) for x, y in pts], stroke="ink", line_width=0.7, **style))
     for letter, name in letters:
         x, y = _place(region, *_ANCHOR[region][name])
-        els.append(F.text(x, y, letter, halo=True))
+        els.append(F.text(x, y, letter))                           # no plate behind it: a plate would hide the shading of a small state
     ky = round(4 + R["height"] * z + 14, 1)
+    second = round(35 + F.text_width(what, 10.5, False) + 22, 1)     # the second key starts after the words of the first
     els += [F.rect(14, ky - 6, 16, 11, stroke="ink", line_width=1, fill="accent"), F.text(35, ky, what, anchor="start", size="s", weight="normal"),
-            F.rect(110, ky - 6, 16, 11, stroke="ink", line_width=1, fill="surface"),
-            F.text(131, ky, "Not members", anchor="start", size="s", weight="normal")]
+            F.rect(second, ky - 6, 16, 11, stroke="ink", line_width=1, fill="surface"),
+            F.text(second + 21, ky, "Not members", anchor="start", size="s", weight="normal")]
     inside = sorted(members & shown)
     hidden = sorted(members - shown)
     lead = "; ".join(f"{letter} marks {name} ({'shaded' if name in members else 'not shaded'})" for letter, name in letters)
@@ -661,8 +662,9 @@ def mf_org_map(rng, d):
                        f"The shaded states are the members of {short}: " + ("every state of Africa." if key == "AU" else "the states of Southeast Asia."))
         key = rng.choice(["EU", "NATO", "ASEAN"])
         name, short, region, members, _, _ = _ORGS[key]
-        ins, outs = labelled(region, members), labelled(region, set(_ANCHOR[region]) - members)
-        want_member = rng.random() < 0.5
+        small = {"Switzerland", "Serbia", "Austria", "Ireland"}     # a letter all but covers these: not for a question read off the shading
+        ins, outs = labelled(region, members - small), labelled(region, set(_ANCHOR[region]) - members - small)
+        want_member = rng.random() < 0.5 and len(outs) >= 3         # NATO leaves only two large states of Europe outside it
         picks = [rng.choice(ins)] + rng.sample(outs, 3) if want_member else rng.sample(ins, 3) + [rng.choice(outs)]
         letters = _lettered(rng, picks)
         fig = _real_map(region, members, letters)
