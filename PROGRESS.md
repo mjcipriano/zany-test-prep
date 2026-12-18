@@ -26,7 +26,7 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## On the branch `content/graphs-and-checks`, not yet released
+## Latest state (v3.7.0)
 
 - **European History checked to the end.** All 90 developments checked against sources
   and 15 corrected; 20 developments the course description expects were added (110);
@@ -63,7 +63,7 @@ way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
   stops short of, and a Yeats question said that several closing rhymes are inexact when
   one is (version 1.1.0). The explanations were not re-read.
 
-## Latest state (v3.6.0)
+## State at v3.6.0
 
 - **Graphs in Calculus AB, Calculus BC and Precalculus.** 28 graph families in
   `calc_graphs.py` and `precalc_graphs.py`: limits, continuity and differentiability from
