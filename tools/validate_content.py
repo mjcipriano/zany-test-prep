@@ -182,7 +182,8 @@ def validate_exam(exam_id, rep: Report):
     # tells where the right answer always sits in slot A or is the longest choice.
     pos_counts = {}   # domain -> {A,B,C,D: n}
     mc_counts = {}    # domain -> total MC items
-    longest_counts = {}  # domain -> n where correct is the longest option
+    longest_counts = {}  # domain -> n where correct is the longest option (a tie counts)
+    longest_shared = {}  # domain -> the same, a k-way tie for longest counting 1/k
     # Per-(skill, difficulty) first-word tracking, to catch "all correct answers
     # start with the same word, distractors with another" tells.
     group_words = {}  # (skill, diff) -> {"correct": [w...], "distractor": [w...]}
@@ -231,6 +232,8 @@ def validate_exam(exam_id, rep: Report):
                 longest = max(len(c["text"]) for c in q["choices"])
                 if len(cur["text"]) == longest:
                     longest_counts[dom] = longest_counts.get(dom, 0) + 1
+                    tied = sum(1 for c in q["choices"] if len(c["text"]) == longest)
+                    longest_shared[dom] = longest_shared.get(dom, 0) + 1 / tied
             gk = (q["skill"], q["difficulty"])
             g = group_words.setdefault(gk, {"correct": [], "distractor": []})
             for c in q["choices"]:
@@ -382,9 +385,17 @@ def validate_exam(exam_id, rep: Report):
         # Numeric math answers are often the largest value, so only flag the
         # text-heavy verbal domains where a long correct option is a real tell.
         numeric = {"math", *((exam.get("validation") or {}).get("numeric_domains") or [])}
-        if dom not in numeric and longest_rate > 0.45:
-            rep.warn(f"{dom}: correct answer is the longest option {longest_rate*100:.0f}% "
-                     "of the time; balance distractor lengths")
+        # "Pick the longest" helps a guesser only when one option is longest:
+        # among four options of one length (four two-digit numbers, say) it
+        # picks at random. So a k-way tie counts 1/k, chance is a quarter, and
+        # the warning is at a third. The share with ties counted whole is
+        # still recorded above; it warned at 45% and fired on Statistics,
+        # whose graph questions offer four numbers of the same length.
+        shared_rate = longest_shared.get(dom, 0) / total
+        rep.stats[f"{dom}_correct_is_longest_ties_shared"] = round(shared_rate, 2)
+        if dom not in numeric and shared_rate > 0.33:
+            rep.warn(f"{dom}: correct answer is the longest option {shared_rate*100:.0f}% "
+                     "of the time (ties shared; chance is 25%); balance distractor lengths")
 
     # --- per-section answer-wording pattern (first word) ---
     # Flag groups where the correct answer disproportionately starts with one
