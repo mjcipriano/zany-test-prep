@@ -15,27 +15,231 @@
     "choices": [
       {
         "id": "A",
-        "text": "16.5",
-        "rationale": "Take the square root of the variance."
+        "text": "6.72",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "3",
+        "text": "10.25",
         "rationale": "That is the mean."
       },
       {
         "id": "C",
-        "text": "5",
+        "text": "45.19",
+        "rationale": "Take the square root of the variance."
+      },
+      {
+        "id": "D",
+        "text": "9.5",
+        "rationale": "Weight the squared deviations by the probabilities."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "E(X) = 10.25. Variance = Σ(x − 10.25)²·P(x) = 45.188, so SD = 6.72.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "random_variable",
+      "sd",
+      "family:rv_expected"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X",
+        "headers": [
+          "x",
+          "1",
+          "10",
+          "20"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.25",
+            "0.5",
+            "0.25"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "6.72"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-hard-b0002",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "combining",
+    "prompt": "X and Y are independent, with standard deviations 9 and 12. What is the standard deviation of X + Y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "225",
+        "rationale": "Take the square root of the summed variances."
+      },
+      {
+        "id": "B",
+        "text": "21",
+        "rationale": "Add variances, not standard deviations."
+      },
+      {
+        "id": "C",
+        "text": "15",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Variances add even for a difference."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Variances add: 9² + 12² = 225, so the SD is 15.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "independent",
+      "family:rv_linear"
+    ],
+    "answer_verification": "15"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-hard-b0003",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "expected_value",
+    "prompt": "Let X be the number of goals a team scores in a randomly chosen match. The graph shows the probability distribution of X. The bar for X = 3 has been left off the graph. What is the expected value (mean) of X?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1.35",
+        "rationale": "That leaves out X = 3. Its probability is what remains when the other bars are subtracted from 1."
+      },
+      {
+        "id": "B",
+        "text": "2.40",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "4.35",
+        "rationale": "Multiply 3 by its probability, 0.35, before adding it."
+      },
+      {
+        "id": "D",
+        "text": "0.35",
+        "rationale": "That is P(X = 3). Use it to finish the expected value."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The probabilities add to 1, so P(X = 3) = 1 − 0.10 − 0.25 − 0.05 − 0.25 = 0.35. Then E(X) = 0(0.10) + 1(0.25) + 2(0.05) + 3(0.35) + 4(0.25) = 2.40.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "random_variable",
+      "probability_distribution",
+      "expected_value",
+      "missing",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_probdist",
+      "family:sf_probdist"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Goals scored in a match",
+        "x_label": "Number of goals",
+        "y_label": "Probability",
+        "y_min": 0,
+        "y_max": 0.3,
+        "y_ticks": [
+          0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3
+        ],
+        "bars": {
+          "categories": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "series": [
+            {
+              "label": "",
+              "values": [
+                0.1,
+                0.25,
+                0.05,
+                0,
+                0.25
+              ]
+            }
+          ]
+        },
+        "alt": "0: 0.10; 1: 0.25; 2: 0.05; 3: not shown; 4: 0.25. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.3. Horizontal axis: Number of goals."
+      }
+    },
+    "answer_verification": "2.40"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-hard-b0004",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "expected_value",
+    "prompt": "What is the standard deviation of X?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "Take the square root of the variance."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "2.5",
         "rationale": "Weight the squared deviations by the probabilities."
       },
       {
         "id": "D",
-        "text": "4.06",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "Recheck the set-up and the arithmetic."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "E(X) = 3. Variance = Σ(x − 3)²·P(x) = 16.5, so SD = 4.06.",
+    "correct_choice": "B",
+    "explanation": "E(X) = 2. Variance = Σ(x − 2)²·P(x) = 4, so SD = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -51,22 +255,22 @@
           "x",
           "0",
           "1",
-          "10"
+          "5"
         ],
         "rows": [
           [
             "P(X = x)",
-            "0.25",
+            "0.2",
             "0.5",
-            "0.25"
+            "0.3"
           ]
         ]
       }
     },
-    "answer_verification": "4.06"
+    "answer_verification": "2"
   },
   {
-    "question_id": "apstats-stat-stat-random-variables-hard-b0002",
+    "question_id": "apstats-stat-stat-random-variables-hard-b0005",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -77,62 +281,137 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "expected_value",
-    "prompt": "What is the standard deviation of X?",
+    "prompt": "Let X be the number of calls a help desk receives in a randomly chosen minute. The graph shows the probability distribution of X. The bar for X = 3 has been left off the graph. What is the expected value (mean) of X?",
     "choices": [
       {
         "id": "A",
-        "text": "7.07",
-        "rationale": "Correct."
+        "text": "3.40",
+        "rationale": "Multiply each value of X, not its place in the list, by its probability."
       },
       {
         "id": "B",
-        "text": "14.14",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "2.40",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "10",
-        "rationale": "That is the mean."
+        "text": "4.50",
+        "rationale": "Multiply 3 by its probability, 0.30, before adding it."
       },
       {
         "id": "D",
-        "text": "50",
-        "rationale": "Take the square root of the variance."
+        "text": "1.50",
+        "rationale": "That leaves out X = 3. Its probability is what remains when the other bars are subtracted from 1."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "E(X) = 10. Variance = Σ(x − 10)²·P(x) = 50, so SD = 7.07.",
+    "correct_choice": "B",
+    "explanation": "The probabilities add to 1, so P(X = 3) = 1 − 0.05 − 0.10 − 0.40 − 0.15 = 0.30. Then E(X) = 0(0.05) + 1(0.10) + 2(0.40) + 3(0.30) + 4(0.15) = 2.40.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "random_variable",
+      "probability_distribution",
+      "expected_value",
+      "missing",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_probdist",
+      "family:sf_probdist"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Calls received in a minute",
+        "x_label": "Number of calls",
+        "y_label": "Probability",
+        "y_min": 0,
+        "y_max": 0.4,
+        "y_ticks": [
+          0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4
+        ],
+        "bars": {
+          "categories": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "series": [
+            {
+              "label": "",
+              "values": [
+                0.05,
+                0.1,
+                0.4,
+                0,
+                0.15
+              ]
+            }
+          ]
+        },
+        "alt": "0: 0.05; 1: 0.10; 2: 0.40; 3: not shown; 4: 0.15. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.4. Horizontal axis: Number of calls."
+      }
+    },
+    "answer_verification": "2.40"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-hard-b0006",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "combining",
+    "prompt": "The weight of one apple has standard deviation 6 g. For 9 apples chosen independently, what is the standard deviation of the total weight?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9 g",
+        "rationale": "Recheck the set-up and the arithmetic."
+      },
+      {
+        "id": "B",
+        "text": "2 g",
+        "rationale": "That is the SD of the mean weight."
+      },
+      {
+        "id": "C",
+        "text": "18 g",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "6 g",
+        "rationale": "The total varies more than one apple."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Variance of the total = 9(6²), so SD = 6√9 = 18 g.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "random_variable",
-      "sd",
-      "family:rv_expected"
+      "sum",
+      "independent",
+      "family:rv_combine"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Probability distribution of X",
-        "headers": [
-          "x",
-          "0",
-          "10",
-          "20"
-        ],
-        "rows": [
-          [
-            "P(X = x)",
-            "0.25",
-            "0.5",
-            "0.25"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "7.07"
+    "answer_verification": "18 g"
   },
   {
-    "question_id": "apstats-stat-stat-random-variables-hard-b0003",
+    "question_id": "apstats-stat-stat-random-variables-hard-b0007",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -147,8 +426,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "17",
-        "rationale": "Correct."
+        "text": "7",
+        "rationale": "Variances add even for a difference."
       },
       {
         "id": "B",
@@ -157,16 +436,16 @@
       },
       {
         "id": "C",
-        "text": "7",
-        "rationale": "Variances add even for a difference."
+        "text": "289",
+        "rationale": "Take the square root of the summed variances."
       },
       {
         "id": "D",
-        "text": "289",
-        "rationale": "Take the square root of the summed variances."
+        "text": "17",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "D",
     "explanation": "Variances add: 8² + 15² = 289, so the SD is 17.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -175,189 +454,6 @@
       "family:rv_linear"
     ],
     "answer_verification": "17"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-hard-b0004",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "X and Y are independent, with standard deviations 6 and 8. What is the standard deviation of X − Y?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7.5",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Variances add even for a difference."
-      },
-      {
-        "id": "C",
-        "text": "10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "5",
-        "rationale": "Recheck the set-up and the arithmetic."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Variances add: 6² + 8² = 100, so the SD is 10.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "independent",
-      "family:rv_linear"
-    ],
-    "answer_verification": "10"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-hard-b0005",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "The weight of one apple has standard deviation 10 g. For 16 apples chosen independently, what is the standard deviation of the total weight?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10 g",
-        "rationale": "The total varies more than one apple."
-      },
-      {
-        "id": "B",
-        "text": "40 g",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "2.5 g",
-        "rationale": "That is the SD of the mean weight."
-      },
-      {
-        "id": "D",
-        "text": "160 g",
-        "rationale": "Variances add; standard deviations do not."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Variance of the total = 16(10²), so SD = 10√16 = 40 g.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "sum",
-      "independent",
-      "family:rv_combine"
-    ],
-    "answer_verification": "40 g"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-hard-b0006",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "The weight of one apple has standard deviation 10 g. For 9 apples chosen independently, what is the standard deviation of the total weight?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10 g",
-        "rationale": "The total varies more than one apple."
-      },
-      {
-        "id": "B",
-        "text": "30 g",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "90 g",
-        "rationale": "Variances add; standard deviations do not."
-      },
-      {
-        "id": "D",
-        "text": "3.33 g",
-        "rationale": "That is the SD of the mean weight."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Variance of the total = 9(10²), so SD = 10√9 = 30 g.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "sum",
-      "independent",
-      "family:rv_combine"
-    ],
-    "answer_verification": "30 g"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-hard-b0007",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "The weight of one apple has standard deviation 6 g. For 16 apples chosen independently, what is the standard deviation of the total weight?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "24 g",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1.5 g",
-        "rationale": "That is the SD of the mean weight."
-      },
-      {
-        "id": "C",
-        "text": "6 g",
-        "rationale": "The total varies more than one apple."
-      },
-      {
-        "id": "D",
-        "text": "12 g",
-        "rationale": "Recheck the set-up and the arithmetic."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Variance of the total = 16(6²), so SD = 6√16 = 24 g.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "sum",
-      "independent",
-      "family:rv_combine"
-    ],
-    "answer_verification": "24 g"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-hard-b0008",
@@ -370,39 +466,87 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "X and Y are independent, with standard deviations 5 and 12. What is the standard deviation of X + Y?",
+    "subskill": "expected_value",
+    "prompt": "Let X be the number of items a randomly chosen customer buys at a kiosk. The graph shows the probability distribution of X. The bar for X = 2 has been left off the graph. What is the expected value (mean) of X?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
-        "rationale": "Variances add even for a difference."
+        "text": "0.05",
+        "rationale": "That is P(X = 2). Use it to finish the expected value."
       },
       {
         "id": "B",
-        "text": "17",
-        "rationale": "Add variances, not standard deviations."
+        "text": "3.00",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "169",
-        "rationale": "Take the square root of the summed variances."
+        "text": "1.50",
+        "rationale": "Add value times probability over all five values."
       },
       {
         "id": "D",
-        "text": "13",
-        "rationale": "Correct."
+        "text": "2.90",
+        "rationale": "That leaves out X = 2. Its probability is what remains when the other bars are subtracted from 1."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Variances add: 5² + 12² = 169, so the SD is 13.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "The probabilities add to 1, so P(X = 2) = 1 − 0.25 − 0.30 − 0.25 − 0.15 = 0.05. Then E(X) = 1(0.25) + 2(0.05) + 3(0.30) + 4(0.25) + 5(0.15) = 3.00.",
+    "estimated_time_seconds": 110,
     "tags": [
+      "random_variable",
+      "probability_distribution",
+      "expected_value",
+      "missing",
       "statistics",
-      "independent",
-      "family:rv_linear"
+      "figure",
+      "graph",
+      "fig:sf_probdist",
+      "family:sf_probdist"
     ],
-    "answer_verification": "13"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Items bought by a customer",
+        "x_label": "Number of items",
+        "y_label": "Probability",
+        "y_min": 0,
+        "y_max": 0.3,
+        "y_ticks": [
+          0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3
+        ],
+        "bars": {
+          "categories": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "series": [
+            {
+              "label": "",
+              "values": [
+                0.25,
+                0,
+                0.3,
+                0.25,
+                0.15
+              ]
+            }
+          ]
+        },
+        "alt": "1: 0.25; 2: not shown; 3: 0.30; 4: 0.25; 5: 0.15. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.3. Horizontal axis: Number of items."
+      }
+    },
+    "answer_verification": "3.00"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-hard-b0009",
@@ -416,38 +560,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "combining",
-    "prompt": "X and Y are independent, with standard deviations 3 and 4. What is the standard deviation of X − Y?",
+    "prompt": "X and Y are independent, with standard deviations 8 and 15. What is the standard deviation of X + Y?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Correct."
+        "text": "289",
+        "rationale": "Take the square root of the summed variances."
       },
       {
         "id": "B",
-        "text": "1",
+        "text": "7",
         "rationale": "Variances add even for a difference."
       },
       {
         "id": "C",
-        "text": "7",
+        "text": "23",
         "rationale": "Add variances, not standard deviations."
       },
       {
         "id": "D",
-        "text": "25",
-        "rationale": "Take the square root of the summed variances."
+        "text": "17",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Variances add: 3² + 4² = 25, so the SD is 5.",
+    "correct_choice": "D",
+    "explanation": "Variances add: 8² + 15² = 289, so the SD is 17.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "independent",
       "family:rv_linear"
     ],
-    "answer_verification": "5"
+    "answer_verification": "17"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-hard-b0010",
@@ -465,12 +609,12 @@
     "choices": [
       {
         "id": "A",
-        "text": "5",
+        "text": "2.3",
         "rationale": "That is the mean."
       },
       {
         "id": "B",
-        "text": "45",
+        "text": "35.01",
         "rationale": "Take the square root of the variance."
       },
       {
@@ -480,78 +624,12 @@
       },
       {
         "id": "D",
-        "text": "6.71",
+        "text": "5.92",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "E(X) = 5. Variance = Σ(x − 5)²·P(x) = 45, so SD = 6.71.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "random_variable",
-      "sd",
-      "family:rv_expected"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Probability distribution of X",
-        "headers": [
-          "x",
-          "0",
-          "10",
-          "20"
-        ],
-        "rows": [
-          [
-            "P(X = x)",
-            "0.6",
-            "0.3",
-            "0.1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "6.71"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-hard-b0011",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "expected_value",
-    "prompt": "What is the standard deviation of X?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "Weight the squared deviations by the probabilities."
-      },
-      {
-        "id": "B",
-        "text": "0.61",
-        "rationale": "Take the square root of the variance."
-      },
-      {
-        "id": "C",
-        "text": "0.78",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.7",
-        "rationale": "That is the mean."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "E(X) = 0.7. Variance = Σ(x − 0.7)²·P(x) = 0.61, so SD = 0.78.",
+    "explanation": "E(X) = 2.3. Variance = Σ(x − 2.3)²·P(x) = 35.01, so SD = 5.92.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -567,19 +645,64 @@
           "x",
           "0",
           "1",
-          "2"
+          "20"
         ],
         "rows": [
           [
             "P(X = x)",
-            "0.5",
+            "0.6",
             "0.3",
-            "0.2"
+            "0.1"
           ]
         ]
       }
     },
-    "answer_verification": "0.78"
+    "answer_verification": "5.92"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-hard-b0011",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "combining",
+    "prompt": "X and Y are independent, with standard deviations 6 and 8. What is the standard deviation of X − Y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "Variances add even for a difference."
+      },
+      {
+        "id": "C",
+        "text": "14",
+        "rationale": "Add variances, not standard deviations."
+      },
+      {
+        "id": "D",
+        "text": "100",
+        "rationale": "Take the square root of the summed variances."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Variances add: 6² + 8² = 100, so the SD is 10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "independent",
+      "family:rv_linear"
+    ],
+    "answer_verification": "10"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-hard-b0012",
@@ -593,37 +716,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "combining",
-    "prompt": "X and Y are independent, with standard deviations 9 and 12. What is the standard deviation of X − Y?",
+    "prompt": "X and Y are independent, with standard deviations 3 and 4. What is the standard deviation of X + Y?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Variances add even for a difference."
+        "text": "5",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "225",
+        "text": "25",
         "rationale": "Take the square root of the summed variances."
       },
       {
         "id": "C",
-        "text": "15",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "Variances add even for a difference."
       },
       {
         "id": "D",
-        "text": "21",
+        "text": "7",
         "rationale": "Add variances, not standard deviations."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Variances add: 9² + 12² = 225, so the SD is 15.",
+    "correct_choice": "A",
+    "explanation": "Variances add: 3² + 4² = 25, so the SD is 5.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "independent",
       "family:rv_linear"
     ],
-    "answer_verification": "15"
+    "answer_verification": "5"
   }
 ]

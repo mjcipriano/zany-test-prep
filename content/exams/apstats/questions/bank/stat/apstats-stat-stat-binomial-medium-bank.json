@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 500 and p = 0.3. Can the distribution of X be treated as approximately normal?",
+    "prompt": "X is binomial with n = 30 and p = 0.1. Can the distribution of X be treated as approximately normal?",
     "choices": [
       {
         "id": "A",
-        "text": "No: np and n(1 − p) are not both at least 10",
+        "text": "Yes: np and n(1 − p) are both at least 10",
         "rationale": "Compute both counts."
       },
       {
         "id": "B",
-        "text": "Yes: np and n(1 − p) are both at least 10",
-        "rationale": "Correct."
+        "text": "Yes: n is at least 30",
+        "rationale": "For counts and proportions the check is on np and n(1 − p)."
       },
       {
         "id": "C",
-        "text": "No: a binomial distribution is never approximately normal",
-        "rationale": "It is when both expected counts are large."
+        "text": "No: np and n(1 − p) are not both at least 10",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Yes: n is at least 30",
-        "rationale": "For counts and proportions the check is on np and n(1 − p)."
+        "text": "No: a binomial distribution is never approximately normal",
+        "rationale": "It is when both expected counts are large."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "np = 150 and n(1 − p) = 350.",
+    "correct_choice": "C",
+    "explanation": "np = 3 and n(1 − p) = 27.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -43,7 +43,7 @@
       "large_counts",
       "family:bi_normal"
     ],
-    "answer_verification": "Yes: np and n(1 − p) are both at least 10"
+    "answer_verification": "No: np and n(1 − p) are not both at least 10"
   },
   {
     "question_id": "apstats-stat-stat-binomial-medium-b0002",
@@ -57,39 +57,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 50 and p = 0.2. What is the mean of X?",
+    "prompt": "X is binomial with n = 5 and p = 0.2. What is P(X = 4)?",
     "choices": [
       {
         "id": "A",
-        "text": "40",
-        "rationale": "Multiply n by p."
+        "text": "0.8",
+        "rationale": "Use the binomial formula."
       },
       {
         "id": "B",
-        "text": "10",
-        "rationale": "Correct."
+        "text": "0.008",
+        "rationale": "Include the failures."
       },
       {
         "id": "C",
-        "text": "2.83",
-        "rationale": "That is the standard deviation."
+        "text": "0.0128",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "D",
-        "text": "8",
-        "rationale": "That is the variance."
+        "text": "0.0064",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Mean = np = (50)(0.2) = 10.",
+    "correct_choice": "D",
+    "explanation": "C(5,4)(0.2)^4(0.8)^1 = 5 × 0.00128 = 0.0064.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
-      "mean",
-      "family:bi_setting"
+      "family:bi_prob"
     ],
-    "answer_verification": "10"
+    "answer_verification": "0.0064"
   },
   {
     "question_id": "apstats-stat-stat-binomial-medium-b0003",
@@ -103,12 +102,12 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 20 and p = 0.5. Can the distribution of X be treated as approximately normal?",
+    "prompt": "X is binomial with n = 100 and p = 0.5. Can the distribution of X be treated as approximately normal?",
     "choices": [
       {
         "id": "A",
-        "text": "No: a binomial distribution is never approximately normal",
-        "rationale": "It is when both expected counts are large."
+        "text": "Yes: np and n(1 − p) are both at least 10",
+        "rationale": "Correct."
       },
       {
         "id": "B",
@@ -117,17 +116,17 @@
       },
       {
         "id": "C",
-        "text": "No: np and n(1 − p) are not both at least 10",
-        "rationale": "Compute both counts."
+        "text": "No: a binomial distribution is never approximately normal",
+        "rationale": "It is when both expected counts are large."
       },
       {
         "id": "D",
-        "text": "Yes: np and n(1 − p) are both at least 10",
-        "rationale": "Correct."
+        "text": "No: np and n(1 − p) are not both at least 10",
+        "rationale": "Compute both counts."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "np = 10 and n(1 − p) = 10.",
+    "correct_choice": "A",
+    "explanation": "np = 50 and n(1 − p) = 50.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -149,223 +148,42 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 40 and p = 0.25. What is the mean of X?",
+    "prompt": "X is binomial with n = 20 and p = 0.5. Can the distribution of X be treated as approximately normal?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "Correct."
+        "text": "No: a binomial distribution is never approximately normal",
+        "rationale": "It is when both expected counts are large."
       },
       {
         "id": "B",
-        "text": "2.74",
-        "rationale": "That is the standard deviation."
+        "text": "No: np and n(1 − p) are not both at least 10",
+        "rationale": "Compute both counts."
       },
       {
         "id": "C",
-        "text": "7.5",
-        "rationale": "That is the variance."
+        "text": "Yes: np and n(1 − p) are both at least 10",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "30",
-        "rationale": "Multiply n by p."
+        "text": "Yes: n is at least 30",
+        "rationale": "For counts and proportions the check is on np and n(1 − p)."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Mean = np = (40)(0.25) = 10.",
+    "correct_choice": "C",
+    "explanation": "np = 10 and n(1 − p) = 10.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
-      "mean",
-      "family:bi_setting"
+      "large_counts",
+      "family:bi_normal"
     ],
-    "answer_verification": "10"
+    "answer_verification": "Yes: np and n(1 − p) are both at least 10"
   },
   {
     "question_id": "apstats-stat-stat-binomial-medium-b0005",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_binomial",
-    "lesson_id": "apstats-stat-stat-binomial-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "binomial",
-    "prompt": "X is binomial with n = 20 and p = 0.5. What is the mean of X?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "That is the variance."
-      },
-      {
-        "id": "B",
-        "text": "2.24",
-        "rationale": "That is the standard deviation."
-      },
-      {
-        "id": "C",
-        "text": "10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "20",
-        "rationale": "Recheck the set-up and the arithmetic."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Mean = np = (20)(0.5) = 10.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "binomial",
-      "mean",
-      "family:bi_setting"
-    ],
-    "answer_verification": "10"
-  },
-  {
-    "question_id": "apstats-stat-stat-binomial-medium-b0006",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_binomial",
-    "lesson_id": "apstats-stat-stat-binomial-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "binomial",
-    "prompt": "X is binomial with n = 3 and p = 0.2. What is P(X = 1)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.6",
-        "rationale": "Include the failures."
-      },
-      {
-        "id": "B",
-        "text": "0.128",
-        "rationale": "Multiply by the number of ways to place the successes, C(3,1) = 3."
-      },
-      {
-        "id": "C",
-        "text": "0.384",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.3333",
-        "rationale": "Use the binomial formula."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "C(3,1)(0.2)^1(0.8)^2 = 3 × 0.128 = 0.384.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "binomial",
-      "family:bi_prob"
-    ],
-    "answer_verification": "0.384"
-  },
-  {
-    "question_id": "apstats-stat-stat-binomial-medium-b0007",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_binomial",
-    "lesson_id": "apstats-stat-stat-binomial-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "binomial",
-    "prompt": "X is binomial with n = 4 and p = 0.2. What is P(X = 2)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.5",
-        "rationale": "Use the binomial formula."
-      },
-      {
-        "id": "B",
-        "text": "0.0256",
-        "rationale": "Multiply by the number of ways to place the successes, C(4,2) = 6."
-      },
-      {
-        "id": "C",
-        "text": "0.1536",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.24",
-        "rationale": "Include the failures."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "C(4,2)(0.2)^2(0.8)^2 = 6 × 0.0256 = 0.1536.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "binomial",
-      "family:bi_prob"
-    ],
-    "answer_verification": "0.1536"
-  },
-  {
-    "question_id": "apstats-stat-stat-binomial-medium-b0008",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_binomial",
-    "lesson_id": "apstats-stat-stat-binomial-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "binomial",
-    "prompt": "X is binomial with n = 5 and p = 0.6. What is P(X = 4)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.0518",
-        "rationale": "Multiply by the number of ways to place the successes, C(5,4) = 5."
-      },
-      {
-        "id": "B",
-        "text": "0.8",
-        "rationale": "Use the binomial formula."
-      },
-      {
-        "id": "C",
-        "text": "0.2592",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.648",
-        "rationale": "Include the failures."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "C(5,4)(0.6)^4(0.4)^1 = 5 × 0.05184 = 0.2592.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "binomial",
-      "family:bi_prob"
-    ],
-    "answer_verification": "0.2592"
-  },
-  {
-    "question_id": "apstats-stat-stat-binomial-medium-b0009",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -380,26 +198,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "0.1406",
-        "rationale": "Correct."
+        "text": "0.1875",
+        "rationale": "Include the failures."
       },
       {
         "id": "B",
-        "text": "0.0469",
-        "rationale": "Multiply by the number of ways to place the successes, C(3,2) = 3."
-      },
-      {
-        "id": "C",
         "text": "0.6667",
         "rationale": "Use the binomial formula."
       },
       {
+        "id": "C",
+        "text": "0.1406",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "0.1875",
-        "rationale": "Include the failures."
+        "text": "0.0469",
+        "rationale": "Multiply by the number of ways to place the successes, C(3,2) = 3."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "C",
     "explanation": "C(3,2)(0.25)^2(0.75)^1 = 3 × 0.04688 = 0.1406.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -408,6 +226,188 @@
       "family:bi_prob"
     ],
     "answer_verification": "0.1406"
+  },
+  {
+    "question_id": "apstats-stat-stat-binomial-medium-b0006",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_binomial",
+    "lesson_id": "apstats-stat-stat-binomial-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "binomial",
+    "prompt": "X is binomial with n = 36 and p = 0.5. What is the mean of X?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "36",
+        "rationale": "Recheck the set-up and the arithmetic."
+      },
+      {
+        "id": "B",
+        "text": "9",
+        "rationale": "That is the variance."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "That is the standard deviation."
+      },
+      {
+        "id": "D",
+        "text": "18",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Mean = np = (36)(0.5) = 18.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "binomial",
+      "mean",
+      "family:bi_setting"
+    ],
+    "answer_verification": "18"
+  },
+  {
+    "question_id": "apstats-stat-stat-binomial-medium-b0007",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_binomial",
+    "lesson_id": "apstats-stat-stat-binomial-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "binomial",
+    "prompt": "X is binomial with n = 100 and p = 0.1. What is the mean of X?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9",
+        "rationale": "That is the variance."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "That is the standard deviation."
+      },
+      {
+        "id": "C",
+        "text": "90",
+        "rationale": "Multiply n by p."
+      },
+      {
+        "id": "D",
+        "text": "10",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Mean = np = (100)(0.1) = 10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "binomial",
+      "mean",
+      "family:bi_setting"
+    ],
+    "answer_verification": "10"
+  },
+  {
+    "question_id": "apstats-stat-stat-binomial-medium-b0008",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_binomial",
+    "lesson_id": "apstats-stat-stat-binomial-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "binomial",
+    "prompt": "X is binomial with n = 3 and p = 0.2. What is P(X = 2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.12",
+        "rationale": "Include the failures."
+      },
+      {
+        "id": "B",
+        "text": "0.096",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.6667",
+        "rationale": "Use the binomial formula."
+      },
+      {
+        "id": "D",
+        "text": "0.032",
+        "rationale": "Multiply by the number of ways to place the successes, C(3,2) = 3."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "C(3,2)(0.2)^2(0.8)^1 = 3 × 0.032 = 0.096.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "binomial",
+      "family:bi_prob"
+    ],
+    "answer_verification": "0.096"
+  },
+  {
+    "question_id": "apstats-stat-stat-binomial-medium-b0009",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_binomial",
+    "lesson_id": "apstats-stat-stat-binomial-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "binomial",
+    "prompt": "X is binomial with n = 5 and p = 0.25. What is P(X = 1)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1.25",
+        "rationale": "Include the failures."
+      },
+      {
+        "id": "B",
+        "text": "0.2",
+        "rationale": "Use the binomial formula."
+      },
+      {
+        "id": "C",
+        "text": "0.3955",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "0.0791",
+        "rationale": "Multiply by the number of ways to place the successes, C(5,1) = 5."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "C(5,1)(0.25)^1(0.75)^4 = 5 × 0.0791 = 0.3955.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "binomial",
+      "family:bi_prob"
+    ],
+    "answer_verification": "0.3955"
   },
   {
     "question_id": "apstats-stat-stat-binomial-medium-b0010",
@@ -421,38 +421,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 4 and p = 0.2. What is P(X = 1)?",
+    "prompt": "X is binomial with n = 50 and p = 0.04. Can the distribution of X be treated as approximately normal?",
     "choices": [
       {
         "id": "A",
-        "text": "0.4096",
+        "text": "No: np and n(1 − p) are not both at least 10",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.25",
-        "rationale": "Use the binomial formula."
+        "text": "Yes: np and n(1 − p) are both at least 10",
+        "rationale": "Compute both counts."
       },
       {
         "id": "C",
-        "text": "0.1024",
-        "rationale": "Multiply by the number of ways to place the successes, C(4,1) = 4."
+        "text": "No: a binomial distribution is never approximately normal",
+        "rationale": "It is when both expected counts are large."
       },
       {
         "id": "D",
-        "text": "0.2048",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "Yes: n is at least 30",
+        "rationale": "For counts and proportions the check is on np and n(1 − p)."
       }
     ],
     "correct_choice": "A",
-    "explanation": "C(4,1)(0.2)^1(0.8)^3 = 4 × 0.1024 = 0.4096.",
+    "explanation": "np = 2 and n(1 − p) = 48.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
-      "family:bi_prob"
+      "large_counts",
+      "family:bi_normal"
     ],
-    "answer_verification": "0.4096"
+    "answer_verification": "No: np and n(1 − p) are not both at least 10"
   },
   {
     "question_id": "apstats-stat-stat-binomial-medium-b0011",
@@ -466,38 +467,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 3 and p = 0.25. What is P(X = 1)?",
+    "prompt": "X is binomial with n = 5 and p = 0.4. What is P(X = 3)?",
     "choices": [
       {
         "id": "A",
-        "text": "0.4219",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0.75",
+        "text": "0.64",
         "rationale": "Include the failures."
       },
       {
+        "id": "B",
+        "text": "0.023",
+        "rationale": "Multiply by the number of ways to place the successes, C(5,3) = 10."
+      },
+      {
         "id": "C",
-        "text": "0.6328",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.2304",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.8438",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.6",
+        "rationale": "Use the binomial formula."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "C(3,1)(0.25)^1(0.75)^2 = 3 × 0.14062 = 0.4219.",
+    "correct_choice": "C",
+    "explanation": "C(5,3)(0.4)^3(0.6)^2 = 10 × 0.02304 = 0.2304.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
       "family:bi_prob"
     ],
-    "answer_verification": "0.4219"
+    "answer_verification": "0.2304"
   },
   {
     "question_id": "apstats-stat-stat-binomial-medium-b0012",
@@ -511,38 +512,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 60 and p = 0.5. Can the distribution of X be treated as approximately normal?",
+    "prompt": "X is binomial with n = 5 and p = 0.5. What is P(X = 3)?",
     "choices": [
       {
         "id": "A",
-        "text": "No: a binomial distribution is never approximately normal",
-        "rationale": "It is when both expected counts are large."
+        "text": "1.25",
+        "rationale": "Include the failures."
       },
       {
         "id": "B",
-        "text": "No: np and n(1 − p) are not both at least 10",
-        "rationale": "Compute both counts."
+        "text": "0.6",
+        "rationale": "Use the binomial formula."
       },
       {
         "id": "C",
-        "text": "Yes: n is at least 30",
-        "rationale": "For counts and proportions the check is on np and n(1 − p)."
+        "text": "0.0312",
+        "rationale": "Multiply by the number of ways to place the successes, C(5,3) = 10."
       },
       {
         "id": "D",
-        "text": "Yes: np and n(1 − p) are both at least 10",
+        "text": "0.3125",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "np = 30 and n(1 − p) = 30.",
+    "explanation": "C(5,3)(0.5)^3(0.5)^2 = 10 × 0.03125 = 0.3125.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
-      "large_counts",
-      "family:bi_normal"
+      "family:bi_prob"
     ],
-    "answer_verification": "Yes: np and n(1 − p) are both at least 10"
+    "answer_verification": "0.3125"
   }
 ]

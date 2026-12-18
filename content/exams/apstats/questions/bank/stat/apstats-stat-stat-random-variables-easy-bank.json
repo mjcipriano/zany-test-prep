@@ -11,58 +11,89 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "expected_value",
-    "prompt": "What is the expected value of X?",
+    "prompt": "Let X be the number of goals a team scores in a randomly chosen match. The graph shows the probability distribution of X. What is the probability that X is more than 1?",
     "choices": [
       {
         "id": "A",
-        "text": "11.67",
-        "rationale": "Weight each value by its probability."
+        "text": "0.25",
+        "rationale": "That is P(X = 1) alone. Add the bars for every value that is more than 1."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "That is the most likely value."
+        "text": "0.90",
+        "rationale": "“More than 1” does not include X = 1 itself."
       },
       {
         "id": "C",
-        "text": "8",
+        "text": "0.65",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "35",
-        "rationale": "Multiply each value by its probability, then add."
+        "text": "0.35",
+        "rationale": "That is the probability of the opposite event, that X is not more than 1."
       }
     ],
     "correct_choice": "C",
-    "explanation": "E(X) = 5(0.6) + 10(0.3) + 20(0.1) = 8.",
-    "estimated_time_seconds": 80,
+    "explanation": "P(X > 1) = 0.15 + 0.45 + 0.05 = 0.65, the sum of the bars for X = 2, 3, 4.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "statistics",
       "random_variable",
-      "family:rv_expected"
+      "probability_distribution",
+      "probability",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_probdist",
+      "family:sf_probdist"
     ],
     "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Probability distribution of X",
-        "headers": [
-          "x",
-          "5",
-          "10",
-          "20"
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Goals scored in a match",
+        "x_label": "Number of goals",
+        "y_label": "Probability",
+        "y_min": 0,
+        "y_max": 0.5,
+        "y_ticks": [
+          0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5
         ],
-        "rows": [
-          [
-            "P(X = x)",
-            "0.6",
-            "0.3",
-            "0.1"
+        "bars": {
+          "categories": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "series": [
+            {
+              "label": "",
+              "values": [
+                0.1,
+                0.25,
+                0.15,
+                0.45,
+                0.05
+              ]
+            }
           ]
-        ]
+        },
+        "alt": "0: 0.10; 1: 0.25; 2: 0.15; 3: 0.45; 4: 0.05. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.5. Horizontal axis: Number of goals."
       }
     },
-    "answer_verification": "8"
+    "answer_verification": "0.65"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-easy-b0002",
@@ -76,86 +107,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "combining",
-    "prompt": "A commute has two parts with mean times 41 and 7 minutes. What is the mean total time?",
+    "prompt": "X has mean 12 and standard deviation 6. What is the mean of Y = 2X + 20?",
     "choices": [
       {
         "id": "A",
-        "text": "24 minutes",
-        "rationale": "The total, not the average."
-      },
-      {
-        "id": "B",
-        "text": "48 minutes",
+        "text": "44",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "64",
+        "rationale": "Multiply first, then add."
+      },
+      {
         "id": "C",
-        "text": "34 minutes",
-        "rationale": "Add the means."
+        "text": "32",
+        "rationale": "Multiply by the coefficient."
       },
       {
         "id": "D",
-        "text": "96 minutes",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "24",
+        "rationale": "Add the constant."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Means add: 41 + 7 = 48.",
+    "correct_choice": "A",
+    "explanation": "E(Y) = 2(12) + 20 = 44.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "sum",
-      "family:rv_combine"
+      "linear_transformation",
+      "family:rv_linear"
     ],
-    "answer_verification": "48 minutes"
+    "answer_verification": "44"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-easy-b0003",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "A commute has two parts with mean times 41 and 11 minutes. What is the mean total time?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "104 minutes",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "B",
-        "text": "26 minutes",
-        "rationale": "The total, not the average."
-      },
-      {
-        "id": "C",
-        "text": "52 minutes",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "30 minutes",
-        "rationale": "Add the means."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Means add: 41 + 11 = 52.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "sum",
-      "family:rv_combine"
-    ],
-    "answer_verification": "52 minutes"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-easy-b0004",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -170,27 +156,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "That is the most likely value."
+        "text": "2.5",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "B",
-        "text": "5.62",
+        "text": "10",
         "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "C",
-        "text": "3.75",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "15",
+        "rationale": "Multiply each value by its probability, then add."
       },
       {
         "id": "D",
-        "text": "7.5",
+        "text": "5",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "E(X) = 1(0.5) + 10(0.3) + 20(0.2) = 7.5.",
+    "explanation": "E(X) = 0(0.25) + 5(0.5) + 10(0.25) = 5.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -203,21 +189,66 @@
         "caption": "Probability distribution of X",
         "headers": [
           "x",
-          "1",
-          "10",
-          "20"
+          "0",
+          "5",
+          "10"
         ],
         "rows": [
           [
             "P(X = x)",
+            "0.25",
             "0.5",
-            "0.3",
-            "0.2"
+            "0.25"
           ]
         ]
       }
     },
-    "answer_verification": "7.5"
+    "answer_verification": "5"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-easy-b0004",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "combining",
+    "prompt": "X has mean 31 and standard deviation 7. What is the mean of Y = 5X + 5?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "36",
+        "rationale": "Multiply by the coefficient."
+      },
+      {
+        "id": "B",
+        "text": "180",
+        "rationale": "Multiply first, then add."
+      },
+      {
+        "id": "C",
+        "text": "160",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "155",
+        "rationale": "Add the constant."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "E(Y) = 5(31) + 5 = 160.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "linear_transformation",
+      "family:rv_linear"
+    ],
+    "answer_verification": "160"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-easy-b0005",
@@ -231,38 +262,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "combining",
-    "prompt": "X has mean 37 and standard deviation 4. What is the mean of Y = 2X + 10?",
+    "prompt": "A commute has two parts with mean times 38 and 13 minutes. What is the mean total time?",
     "choices": [
       {
         "id": "A",
-        "text": "84",
+        "text": "51 minutes",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "94",
-        "rationale": "Multiply first, then add."
+        "text": "25 minutes",
+        "rationale": "Add the means."
       },
       {
         "id": "C",
-        "text": "74",
-        "rationale": "Add the constant."
+        "text": "25.5 minutes",
+        "rationale": "The total, not the average."
       },
       {
         "id": "D",
-        "text": "47",
-        "rationale": "Multiply by the coefficient."
+        "text": "102 minutes",
+        "rationale": "Recheck the set-up and the arithmetic."
       }
     ],
     "correct_choice": "A",
-    "explanation": "E(Y) = 2(37) + 10 = 84.",
+    "explanation": "Means add: 38 + 13 = 51.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "linear_transformation",
-      "family:rv_linear"
+      "sum",
+      "family:rv_combine"
     ],
-    "answer_verification": "84"
+    "answer_verification": "51 minutes"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-easy-b0006",
@@ -275,59 +306,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "expected_value",
-    "prompt": "What is the expected value of X?",
+    "subskill": "combining",
+    "prompt": "A commute has two parts with mean times 39 and 5 minutes. What is the mean total time?",
     "choices": [
       {
         "id": "A",
-        "text": "14.2",
+        "text": "44 minutes",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "32",
-        "rationale": "Multiply each value by its probability, then add."
+        "text": "34 minutes",
+        "rationale": "Add the means."
       },
       {
         "id": "C",
-        "text": "10.67",
-        "rationale": "Weight each value by its probability."
+        "text": "88 minutes",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "D",
-        "text": "20",
-        "rationale": "That is the most likely value."
+        "text": "22 minutes",
+        "rationale": "The total, not the average."
       }
     ],
     "correct_choice": "A",
-    "explanation": "E(X) = 2(0.1) + 10(0.4) + 20(0.5) = 14.2.",
+    "explanation": "Means add: 39 + 5 = 44.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "random_variable",
-      "family:rv_expected"
+      "sum",
+      "family:rv_combine"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Probability distribution of X",
-        "headers": [
-          "x",
-          "2",
-          "10",
-          "20"
-        ],
-        "rows": [
-          [
-            "P(X = x)",
-            "0.1",
-            "0.4",
-            "0.5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "14.2"
+    "answer_verification": "44 minutes"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-easy-b0007",
@@ -340,39 +351,88 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "X has mean 32 and standard deviation 8. What is the mean of Y = 4X + 10?",
+    "subskill": "expected_value",
+    "prompt": "Let X be the number of items a randomly chosen customer buys at a kiosk. The graph shows the probability distribution of X. What is the probability that X is more than 4?",
     "choices": [
       {
         "id": "A",
-        "text": "168",
-        "rationale": "Multiply first, then add."
+        "text": "0.95",
+        "rationale": "That is the probability of the opposite event, that X is not more than 4."
       },
       {
         "id": "B",
-        "text": "42",
-        "rationale": "Multiply by the coefficient."
+        "text": "0.15",
+        "rationale": "That is P(X = 4) alone. Add the bars for every value that is more than 4."
       },
       {
         "id": "C",
-        "text": "128",
-        "rationale": "Add the constant."
+        "text": "0.05",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "138",
-        "rationale": "Correct."
+        "text": "0.20",
+        "rationale": "“More than 4” does not include X = 4 itself."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "E(Y) = 4(32) + 10 = 138.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "P(X > 4) = 0.05 = 0.05, the sum of the bars for X = 5.",
+    "estimated_time_seconds": 90,
     "tags": [
+      "random_variable",
+      "probability_distribution",
+      "probability",
       "statistics",
-      "linear_transformation",
-      "family:rv_linear"
+      "figure",
+      "graph",
+      "fig:sf_probdist",
+      "family:sf_probdist"
     ],
-    "answer_verification": "138"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Items bought by a customer",
+        "x_label": "Number of items",
+        "y_label": "Probability",
+        "y_min": 0,
+        "y_max": 0.4,
+        "y_ticks": [
+          0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4
+        ],
+        "bars": {
+          "categories": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "series": [
+            {
+              "label": "",
+              "values": [
+                0.25,
+                0.2,
+                0.35,
+                0.15,
+                0.05
+              ]
+            }
+          ]
+        },
+        "alt": "1: 0.25; 2: 0.20; 3: 0.35; 4: 0.15; 5: 0.05. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.4. Horizontal axis: Number of items."
+      }
+    },
+    "answer_verification": "0.05"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-easy-b0008",
@@ -386,106 +446,90 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "expected_value",
-    "prompt": "What is the expected value of X?",
+    "prompt": "Let X be the number of calls a help desk receives in a randomly chosen minute. The graph shows the probability distribution of X. What is the probability that X is more than 3?",
     "choices": [
       {
         "id": "A",
-        "text": "8.67",
-        "rationale": "Weight each value by its probability."
+        "text": "0.40",
+        "rationale": "“More than 3” does not include X = 3 itself."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "That is the most likely value."
-      },
-      {
-        "id": "C",
-        "text": "6",
+        "text": "0.35",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "0.60",
+        "rationale": "That is the probability that X is not at least 3."
+      },
+      {
         "id": "D",
-        "text": "26",
-        "rationale": "Multiply each value by its probability, then add."
+        "text": "0.65",
+        "rationale": "That is the probability of the opposite event, that X is not more than 3."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "E(X) = 1(0.5) + 5(0.3) + 20(0.2) = 6.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "P(X > 3) = 0.35 = 0.35, the sum of the bars for X = 4.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "statistics",
       "random_variable",
-      "family:rv_expected"
+      "probability_distribution",
+      "probability",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_probdist",
+      "family:sf_probdist"
     ],
     "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Probability distribution of X",
-        "headers": [
-          "x",
-          "1",
-          "5",
-          "20"
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Calls received in a minute",
+        "x_label": "Number of calls",
+        "y_label": "Probability",
+        "y_min": 0,
+        "y_max": 0.4,
+        "y_ticks": [
+          0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4
         ],
-        "rows": [
-          [
-            "P(X = x)",
-            "0.5",
-            "0.3",
-            "0.2"
+        "bars": {
+          "categories": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "series": [
+            {
+              "label": "",
+              "values": [
+                0.15,
+                0.2,
+                0.25,
+                0.05,
+                0.35
+              ]
+            }
           ]
-        ]
+        },
+        "alt": "0: 0.15; 1: 0.20; 2: 0.25; 3: 0.05; 4: 0.35. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.4. Horizontal axis: Number of calls."
       }
     },
-    "answer_verification": "6"
+    "answer_verification": "0.35"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-easy-b0009",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "A commute has two parts with mean times 39 and 6 minutes. What is the mean total time?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "90 minutes",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "B",
-        "text": "33 minutes",
-        "rationale": "Add the means."
-      },
-      {
-        "id": "C",
-        "text": "22.5 minutes",
-        "rationale": "The total, not the average."
-      },
-      {
-        "id": "D",
-        "text": "45 minutes",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Means add: 39 + 6 = 45.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "sum",
-      "family:rv_combine"
-    ],
-    "answer_verification": "45 minutes"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-easy-b0010",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -500,27 +544,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "8.67",
-        "rationale": "Weight each value by its probability."
+        "text": "22",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "B",
-        "text": "7.75",
-        "rationale": "Correct."
+        "text": "30",
+        "rationale": "Multiply each value by its probability, then add."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "That is the most likely value."
+        "text": "11",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "26",
-        "rationale": "Multiply each value by its probability, then add."
+        "text": "10",
+        "rationale": "Weight each value by its probability."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "E(X) = 1(0.25) + 5(0.5) + 20(0.25) = 7.75.",
+    "correct_choice": "C",
+    "explanation": "E(X) = 0(0.2) + 10(0.5) + 20(0.3) = 11.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -533,21 +577,113 @@
         "caption": "Probability distribution of X",
         "headers": [
           "x",
-          "1",
-          "5",
+          "0",
+          "10",
           "20"
         ],
         "rows": [
           [
             "P(X = x)",
-            "0.25",
+            "0.2",
             "0.5",
-            "0.25"
+            "0.3"
           ]
         ]
       }
     },
-    "answer_verification": "7.75"
+    "answer_verification": "11"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-easy-b0010",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "expected_value",
+    "prompt": "Let X be the number of pets in a randomly chosen household in a town. The graph shows the probability distribution of X. What is the probability that X is more than 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.35",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0.25",
+        "rationale": "That is P(X = 2) alone. Add the bars for every value that is more than 2."
+      },
+      {
+        "id": "C",
+        "text": "0.65",
+        "rationale": "That is the probability of the opposite event, that X is not more than 2."
+      },
+      {
+        "id": "D",
+        "text": "0.60",
+        "rationale": "“More than 2” does not include X = 2 itself."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "P(X > 2) = 0.30 + 0.05 = 0.35, the sum of the bars for X = 3, 4.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "random_variable",
+      "probability_distribution",
+      "probability",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_probdist",
+      "family:sf_probdist"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Pets in a household",
+        "x_label": "Number of pets",
+        "y_label": "Probability",
+        "y_min": 0,
+        "y_max": 0.3,
+        "y_ticks": [
+          0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3
+        ],
+        "bars": {
+          "categories": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "series": [
+            {
+              "label": "",
+              "values": [
+                0.1,
+                0.3,
+                0.25,
+                0.3,
+                0.05
+              ]
+            }
+          ]
+        },
+        "alt": "0: 0.10; 1: 0.30; 2: 0.25; 3: 0.30; 4: 0.05. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.3. Horizontal axis: Number of pets."
+      }
+    },
+    "answer_verification": "0.35"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-easy-b0011",
@@ -560,39 +696,88 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "combining",
-    "prompt": "A commute has two parts with mean times 46 and 5 minutes. What is the mean total time?",
+    "subskill": "expected_value",
+    "prompt": "Let X be the number of cars a dealer sells on a randomly chosen day. The graph shows the probability distribution of X. What is the probability that X is at most 3?",
     "choices": [
       {
         "id": "A",
-        "text": "51 minutes",
-        "rationale": "Correct."
+        "text": "0.35",
+        "rationale": "That is P(X = 3) alone. Add the bars for every value that is at most 3."
       },
       {
         "id": "B",
-        "text": "102 minutes",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.40",
+        "rationale": "“At most 3” includes X = 3 itself."
       },
       {
         "id": "C",
-        "text": "25.5 minutes",
-        "rationale": "The total, not the average."
+        "text": "0.25",
+        "rationale": "That is the probability of the opposite event, that X is not at most 3."
       },
       {
         "id": "D",
-        "text": "41 minutes",
-        "rationale": "Add the means."
+        "text": "0.75",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Means add: 46 + 5 = 51.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "P(X ≤ 3) = 0.20 + 0.10 + 0.10 + 0.35 = 0.75, the sum of the bars for X = 0, 1, 2, 3.",
+    "estimated_time_seconds": 90,
     "tags": [
+      "random_variable",
+      "probability_distribution",
+      "probability",
       "statistics",
-      "sum",
-      "family:rv_combine"
+      "figure",
+      "graph",
+      "fig:sf_probdist",
+      "family:sf_probdist"
     ],
-    "answer_verification": "51 minutes"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Cars sold in a day",
+        "x_label": "Number of cars sold",
+        "y_label": "Probability",
+        "y_min": 0,
+        "y_max": 0.4,
+        "y_ticks": [
+          0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4
+        ],
+        "bars": {
+          "categories": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "series": [
+            {
+              "label": "",
+              "values": [
+                0.2,
+                0.1,
+                0.1,
+                0.35,
+                0.25
+              ]
+            }
+          ]
+        },
+        "alt": "0: 0.20; 1: 0.10; 2: 0.10; 3: 0.35; 4: 0.25. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.4. Horizontal axis: Number of cars sold."
+      }
+    },
+    "answer_verification": "0.75"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-easy-b0012",
@@ -606,37 +791,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "combining",
-    "prompt": "A commute has two parts with mean times 36 and 10 minutes. What is the mean total time?",
+    "prompt": "X has mean 10 and standard deviation 2. What is the mean of Y = 3X + 10?",
     "choices": [
       {
         "id": "A",
-        "text": "26 minutes",
-        "rationale": "Add the means."
-      },
-      {
-        "id": "B",
-        "text": "46 minutes",
+        "text": "40",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "20",
+        "rationale": "Multiply by the coefficient."
+      },
+      {
         "id": "C",
-        "text": "23 minutes",
-        "rationale": "The total, not the average."
+        "text": "30",
+        "rationale": "Add the constant."
       },
       {
         "id": "D",
-        "text": "92 minutes",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "60",
+        "rationale": "Multiply first, then add."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Means add: 36 + 10 = 46.",
+    "correct_choice": "A",
+    "explanation": "E(Y) = 3(10) + 10 = 40.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "sum",
-      "family:rv_combine"
+      "linear_transformation",
+      "family:rv_linear"
     ],
-    "answer_verification": "46 minutes"
+    "answer_verification": "40"
   }
 ]

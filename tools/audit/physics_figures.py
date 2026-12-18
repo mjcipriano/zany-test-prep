@@ -777,7 +777,9 @@ def _number(text):
     return (float(m.group(1)), m.group(2).strip()) if m else None
 
 
-def stress_one(name, fn, tier, draws, seed=11, verbose=False):
+def stress_one(name, fn, tier, draws, seed=11, verbose=False, check=None):
+    """``check`` replaces :func:`recompute` (another course's second computation)."""
+    check = check or recompute
     rng = random.Random(seed)
     util.set_option_count(4)
     row = collections.Counter()
@@ -792,7 +794,7 @@ def stress_one(name, fn, tier, draws, seed=11, verbose=False):
         if not fig or figures.validate(fig) or "−" in fig["alt"]:
             row["bad_figures"] += 1
         try:
-            recompute(name, body, tier)
+            check(name, body, tier)
         except Mismatch as e:
             row["wrong"] += 1
             if verbose or row["wrong"] <= 2:
@@ -821,15 +823,15 @@ def stress_one(name, fn, tier, draws, seed=11, verbose=False):
             "high": row["high"] / row["numeric"] if row["numeric"] else None}
 
 
-def stress(draws, only_family=None, verbose=False):
+def stress(draws, only_family=None, verbose=False, fams=None, check=None):
     bad = 0
     tot = collections.Counter()
     print(f"{'family':26}{'tier':8}{'bad':>4}{'wrong':>6}{'clash':>6}{'figs':>5}{'ans':>5}{'forms':>6}{'long':>6}{'short':>6}{'num':>5}{'low':>6}{'high':>6}")
-    for name, fn in families().items():
+    for name, fn in (fams or families()).items():
         if only_family and name != only_family:
             continue
         for tier in TIERS:
-            r = stress_one(name, fn, tier, draws, verbose=verbose)
+            r = stress_one(name, fn, tier, draws, verbose=verbose, check=check)
             bad += r["bad_choices"] + r["bad_figures"] + r["clash"] + r["wrong"]
             f = lambda v: "   -" if v is None else f"{v:.2f}"
             print(f"{name:26}{tier:8}{r['bad_choices'] + r['bad_figures']:>4}{r['wrong']:>6}{r['clash']:>6}{r['figures']:>5}{r['answers']:>5}"
@@ -858,19 +860,23 @@ PREVIEW_TIER = {}
 PREVIEW_SEED = {}
 
 
-def fixture():
+def fixture(fams=None, tiers=None, seeds=None):
     """One figure per family (a fixed seed), with the question it belongs to
     so that a reviewer can judge the picture against what is asked of it."""
     out = []
-    for name, fn in families().items():
-        tier = PREVIEW_TIER.get(name, "medium")
-        body = typical(fn, tier, PREVIEW_SEED.get(name, 7))
+    tiers, seeds = PREVIEW_TIER if tiers is None else tiers, PREVIEW_SEED if seeds is None else seeds
+    for name, fn in (fams or families()).items():
+        tier = tiers.get(name, "medium")
+        body = typical(fn, tier, seeds.get(name, 7))
         out.append({"name": name, "tier": tier, "prompt": body["prompt"], "answer": right_of(body),
                     "figure": body["stimulus"]["figure"]})
     return out
 
 
-def main(argv=None):
+def main(argv=None, *, fams=None, check=None, path=None, tiers=None, seeds=None):
+    """The command line. Another course's script passes its own families,
+    second computation and fixture file (``tools/audit/stats_figures.py``)."""
+    fams, path = fams or families(), path or FIXTURE
     ap = argparse.ArgumentParser()
     ap.add_argument("command", choices=["stress", "fixture", "show"])
     ap.add_argument("args", nargs="*")
@@ -879,12 +885,13 @@ def main(argv=None):
     ap.add_argument("--verbose", action="store_true")
     a = ap.parse_args(argv)
     if a.command == "stress":
-        return 1 if stress(a.draws, a.family, a.verbose) else 0
+        return 1 if stress(a.draws, a.family, a.verbose, fams, check) else 0
     if a.command == "fixture":
-        FIXTURE.write_text(json.dumps(fixture(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        print(f"wrote {FIXTURE.relative_to(ROOT)}: {len(fixture())} figures")
+        made = fixture(fams, tiers, seeds)
+        path.write_text(json.dumps(made, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"wrote {path.relative_to(ROOT)}: {len(made)} figures")
         return 0
-    fn = families()[a.args[0]]
+    fn = fams[a.args[0]]
     body = typical(fn, a.args[1] if len(a.args) > 1 else "medium", int(a.args[2]) if len(a.args) > 2 else 7)
     fig = body["stimulus"]["figure"]
     print(body["prompt"])

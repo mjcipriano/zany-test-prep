@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "In a large population, 30% have a certain trait. For random samples of size 2100, what is the standard deviation of the sample proportion?",
+    "prompt": "In a large population, 40% have a certain trait. For random samples of size 600, what is the standard deviation of the sample proportion?",
     "choices": [
       {
         "id": "A",
-        "text": "0.0001",
+        "text": "0.0004",
         "rationale": "Take the square root."
       },
       {
         "id": "B",
-        "text": "0.01",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "21",
+        "text": "12",
         "rationale": "That is the SD of the count."
       },
       {
+        "id": "C",
+        "text": "0.02",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "0.012",
+        "text": "0.0258",
         "rationale": "Include the factor (1 − p)."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "√(p(1 − p)/n) = √((0.3)(0.7)/2100) = 0.01.",
+    "correct_choice": "C",
+    "explanation": "√(p(1 − p)/n) = √((0.4)(0.6)/600) = 0.02.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "proportion",
       "family:sm_proportion"
     ],
-    "answer_verification": "0.01"
+    "answer_verification": "0.02"
   },
   {
     "question_id": "apstats-stat-stat-sampling-dist-medium-q02",
@@ -56,7 +56,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "A population has mean 12 and standard deviation 3. For random samples of size 36, the sample mean is approximately normal. About what percent of sample means fall between 11 and 13?",
+    "prompt": "A population has mean 100 and standard deviation 15. For random samples of size 25, the sample mean is approximately normal. About what percent of sample means fall between 94 and 106?",
     "choices": [
       {
         "id": "A",
@@ -65,22 +65,22 @@
       },
       {
         "id": "B",
-        "text": "50%",
-        "rationale": "Use the standard deviation of the sample mean, σ/√n."
-      },
-      {
-        "id": "C",
         "text": "99.7%",
         "rationale": "Use the standard deviation of the sample mean, σ/√n."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "95%",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "50%",
+        "rationale": "Use the standard deviation of the sample mean, σ/√n."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "SD of the mean = 3/√36 = 0.5; the limits are 2 such SD from 12.",
+    "correct_choice": "C",
+    "explanation": "SD of the mean = 15/√25 = 3; the limits are 2 such SD from 100.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -102,21 +102,21 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "The sample mean, as an estimator of the population mean, is biased or unbiased?",
+    "prompt": "The sample minimum, as an estimator of the population minimum, is biased or unbiased?",
     "choices": [
       {
         "id": "A",
         "text": "Unbiased",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Biased: its direction depends on the sample size",
         "rationale": "An estimator is unbiased when its sampling distribution is centered at the parameter."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Biased: it tends to be too high",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Biased: its direction depends on the sample size",
         "rationale": "An estimator is unbiased when its sampling distribution is centered at the parameter."
       },
       {
@@ -125,15 +125,15 @@
         "rationale": "An estimator is unbiased when its sampling distribution is centered at the parameter."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Its sampling distribution is centered at the population mean.",
+    "correct_choice": "B",
+    "explanation": "A sample can never go below the population minimum.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "bias",
       "family:sm_concepts"
     ],
-    "answer_verification": "Unbiased"
+    "answer_verification": "Biased: it tends to be too high"
   },
   {
     "question_id": "apstats-stat-stat-sampling-dist-medium-q04",
@@ -147,38 +147,111 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "In a large population, 20% have a certain trait. For random samples of size 100, what is the standard deviation of the sample proportion?",
+    "prompt": "A delivery service says that 80% of its orders arrive on time. A shop owner suspects that the true figure is lower. Of 25 randomly chosen orders, 17 arrive on time. To see what chance alone would do, the result of 25 orders when 80% of all orders arrive on time is simulated 40 times. The dot plot shows the number of on-time orders in each of the 40 simulated sets. Based on the simulation, what is the estimated probability of getting 17 or fewer on-time orders by chance alone?",
     "choices": [
       {
         "id": "A",
-        "text": "0.04",
-        "rationale": "Correct."
+        "text": "0.9",
+        "rationale": "That is the share of simulated sets on the other side of 17."
       },
       {
         "id": "B",
-        "text": "0.08",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.68",
+        "rationale": "That is the observed proportion, 17 out of 25. The question asks how often chance alone gives a result that extreme."
       },
       {
         "id": "C",
-        "text": "0.06",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.1",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.0447",
-        "rationale": "Include the factor (1 − p)."
+        "text": "0.075",
+        "rationale": "That uses only the sets with exactly 17. Count the sets with 17 or fewer."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "√(p(1 − p)/n) = √((0.2)(0.8)/100) = 0.04.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "4 of the 40 simulated sets had 17 or fewer on-time orders, and 4/40 = 0.1.",
+    "estimated_time_seconds": 90,
     "tags": [
+      "simulation",
+      "estimated_probability",
       "statistics",
-      "proportion",
-      "family:sm_proportion"
+      "figure",
+      "graph",
+      "fig:sf_simulation",
+      "family:sf_simulation"
     ],
-    "answer_verification": "0.04"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "On-time orders in simulated samples of 25",
+        "x_label": "Number of on-time orders out of 25",
+        "x_min": 15,
+        "x_max": 26,
+        "x_ticks": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "dots": {
+          "values": [
+            [
+              16,
+              1
+            ],
+            [
+              17,
+              3
+            ],
+            [
+              18,
+              5
+            ],
+            [
+              19,
+              5
+            ],
+            [
+              20,
+              11
+            ],
+            [
+              21,
+              5
+            ],
+            [
+              22,
+              5
+            ],
+            [
+              23,
+              1
+            ],
+            [
+              24,
+              3
+            ],
+            [
+              25,
+              1
+            ]
+          ]
+        },
+        "alt": "1 dot at 16, 3 dots at 17, 5 dots at 18, 5 dots at 19, 11 dots at 20, 5 dots at 21, 5 dots at 22, 1 dot at 23, 3 dots at 24 and 1 dot at 25, stacked above a number line (a dot plot). Horizontal axis: Number of on-time orders out of 25, 15 to 26."
+      }
+    },
+    "answer_verification": "0.1"
   },
   {
     "question_id": "apstats-stat-stat-sampling-dist-medium-q05",
@@ -192,39 +265,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "A population has mean 250 and standard deviation 40. For random samples of size 64, the sample mean is approximately normal. About what percent of sample means fall between 245 and 255?",
+    "prompt": "In a large population, 20% have a certain trait. For random samples of size 400, what is the standard deviation of the sample proportion?",
     "choices": [
       {
         "id": "A",
-        "text": "68%",
+        "text": "0.02",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "50%",
-        "rationale": "Use the standard deviation of the sample mean, σ/√n."
+        "text": "0.03",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "C",
-        "text": "95%",
-        "rationale": "Use the standard deviation of the sample mean, σ/√n."
+        "text": "0.0224",
+        "rationale": "Include the factor (1 − p)."
       },
       {
         "id": "D",
-        "text": "99.7%",
-        "rationale": "Use the standard deviation of the sample mean, σ/√n."
+        "text": "0.04",
+        "rationale": "Recheck the set-up and the arithmetic."
       }
     ],
     "correct_choice": "A",
-    "explanation": "SD of the mean = 40/√64 = 5; the limits are 1 such SD from 250.",
+    "explanation": "√(p(1 − p)/n) = √((0.2)(0.8)/400) = 0.02.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "mean",
-      "normal",
-      "family:sm_mean"
+      "proportion",
+      "family:sm_proportion"
     ],
-    "answer_verification": "68%"
+    "answer_verification": "0.02"
   },
   {
     "question_id": "apstats-stat-stat-sampling-dist-medium-q06",
@@ -238,107 +310,17 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "The sample proportion, as an estimator of the population proportion, is biased or unbiased?",
+    "prompt": "A population has mean 12 and standard deviation 3. For random samples of size 36, the sample mean is approximately normal. About what percent of sample means fall between 11 and 13?",
     "choices": [
       {
         "id": "A",
-        "text": "Biased: it tends to be too high",
-        "rationale": "An estimator is unbiased when its sampling distribution is centered at the parameter."
+        "text": "68%",
+        "rationale": "Use the standard deviation of the sample mean, σ/√n."
       },
       {
         "id": "B",
-        "text": "Biased: its direction depends on the sample size",
-        "rationale": "An estimator is unbiased when its sampling distribution is centered at the parameter."
-      },
-      {
-        "id": "C",
-        "text": "Biased: it tends to be too low",
-        "rationale": "An estimator is unbiased when its sampling distribution is centered at the parameter."
-      },
-      {
-        "id": "D",
-        "text": "Unbiased",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Its sampling distribution is centered at p.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "bias",
-      "family:sm_concepts"
-    ],
-    "answer_verification": "Unbiased"
-  },
-  {
-    "question_id": "apstats-stat-stat-sampling-dist-medium-q07",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_sampling_dist",
-    "lesson_id": "apstats-stat-stat-sampling-dist-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sampling_distributions",
-    "prompt": "In a large population, 50% have a certain trait. For random samples of size 400, what is the standard deviation of the sample proportion?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.025",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0.0188",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "C",
-        "text": "0.0125",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "D",
-        "text": "0.0006",
-        "rationale": "Take the square root."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "√(p(1 − p)/n) = √((0.5)(0.5)/400) = 0.025.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "proportion",
-      "family:sm_proportion"
-    ],
-    "answer_verification": "0.025"
-  },
-  {
-    "question_id": "apstats-stat-stat-sampling-dist-medium-q08",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_sampling_dist",
-    "lesson_id": "apstats-stat-stat-sampling-dist-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sampling_distributions",
-    "prompt": "A population has mean 50 and standard deviation 8. For random samples of size 16, the sample mean is approximately normal. About what percent of sample means fall between 48 and 52?",
-    "choices": [
-      {
-        "id": "A",
         "text": "95%",
-        "rationale": "Use the standard deviation of the sample mean, σ/√n."
-      },
-      {
-        "id": "B",
-        "text": "99.7%",
-        "rationale": "Use the standard deviation of the sample mean, σ/√n."
+        "rationale": "Correct."
       },
       {
         "id": "C",
@@ -347,148 +329,12 @@
       },
       {
         "id": "D",
-        "text": "68%",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "SD of the mean = 8/√16 = 2; the limits are 1 such SD from 50.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "mean",
-      "normal",
-      "family:sm_mean"
-    ],
-    "answer_verification": "68%"
-  },
-  {
-    "question_id": "apstats-stat-stat-sampling-dist-medium-q09",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_sampling_dist",
-    "lesson_id": "apstats-stat-stat-sampling-dist-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sampling_distributions",
-    "prompt": "The sample range, as an estimator of the population range, is biased or unbiased?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Biased: it tends to be too low",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Biased: its direction depends on the sample size",
-        "rationale": "An estimator is unbiased when its sampling distribution is centered at the parameter."
-      },
-      {
-        "id": "C",
-        "text": "Unbiased",
-        "rationale": "An estimator is unbiased when its sampling distribution is centered at the parameter."
-      },
-      {
-        "id": "D",
-        "text": "Biased: it tends to be too high",
-        "rationale": "An estimator is unbiased when its sampling distribution is centered at the parameter."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A sample rarely contains both extremes.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "bias",
-      "family:sm_concepts"
-    ],
-    "answer_verification": "Biased: it tends to be too low"
-  },
-  {
-    "question_id": "apstats-stat-stat-sampling-dist-medium-q10",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_sampling_dist",
-    "lesson_id": "apstats-stat-stat-sampling-dist-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sampling_distributions",
-    "prompt": "In a large population, 36% have a certain trait. For random samples of size 144, what is the standard deviation of the sample proportion?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.0016",
-        "rationale": "Take the square root."
-      },
-      {
-        "id": "B",
-        "text": "0.04",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "0.03",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "D",
-        "text": "0.02",
+        "text": "47.5%",
         "rationale": "Recheck the set-up and the arithmetic."
       }
     ],
     "correct_choice": "B",
-    "explanation": "√(p(1 − p)/n) = √((0.36)(0.64)/144) = 0.04.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "proportion",
-      "family:sm_proportion"
-    ],
-    "answer_verification": "0.04"
-  },
-  {
-    "question_id": "apstats-stat-stat-sampling-dist-medium-q11",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_sampling_dist",
-    "lesson_id": "apstats-stat-stat-sampling-dist-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sampling_distributions",
-    "prompt": "A population has mean 12 and standard deviation 3. For random samples of size 36, the sample mean is approximately normal. About what percent of sample means fall between 11.5 and 12.5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "50%",
-        "rationale": "Use the standard deviation of the sample mean, σ/√n."
-      },
-      {
-        "id": "B",
-        "text": "34%",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "C",
-        "text": "68%",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "51%",
-        "rationale": "Recheck the set-up and the arithmetic."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "SD of the mean = 3/√36 = 0.5; the limits are 1 such SD from 12.",
+    "explanation": "SD of the mean = 3/√36 = 0.5; the limits are 2 such SD from 12.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -496,10 +342,10 @@
       "normal",
       "family:sm_mean"
     ],
-    "answer_verification": "68%"
+    "answer_verification": "95%"
   },
   {
-    "question_id": "apstats-stat-stat-sampling-dist-medium-q12",
+    "question_id": "apstats-stat-stat-sampling-dist-medium-q07",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -514,8 +360,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "Biased: its direction depends on the sample size",
-        "rationale": "An estimator is unbiased when its sampling distribution is centered at the parameter."
+        "text": "Biased: it tends to be too low",
+        "rationale": "Correct."
       },
       {
         "id": "B",
@@ -524,16 +370,16 @@
       },
       {
         "id": "C",
-        "text": "Biased: it tends to be too low",
-        "rationale": "Correct."
+        "text": "Unbiased",
+        "rationale": "An estimator is unbiased when its sampling distribution is centered at the parameter."
       },
       {
         "id": "D",
-        "text": "Unbiased",
+        "text": "Biased: its direction depends on the sample size",
         "rationale": "An estimator is unbiased when its sampling distribution is centered at the parameter."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "A",
     "explanation": "A sample can never exceed the population maximum.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -542,5 +388,367 @@
       "family:sm_concepts"
     ],
     "answer_verification": "Biased: it tends to be too low"
+  },
+  {
+    "question_id": "apstats-stat-stat-sampling-dist-medium-q08",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_sampling_dist",
+    "lesson_id": "apstats-stat-stat-sampling-dist-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sampling_distributions",
+    "prompt": "A student suspects that a coin lands heads more than half the time. In 20 tosses it lands heads 13 times. To see what chance alone would do, the result of 20 tosses of a fair coin is simulated 50 times. The dot plot shows the number of heads in each of the 50 simulated sets. Based on the simulation, what is the estimated probability of getting 13 or more heads by chance alone?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.9",
+        "rationale": "That is the share of simulated sets on the other side of 13."
+      },
+      {
+        "id": "B",
+        "text": "0.1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.65",
+        "rationale": "That is the observed proportion, 13 out of 20. The question asks how often chance alone gives a result that extreme."
+      },
+      {
+        "id": "D",
+        "text": "0.25",
+        "rationale": "Divide the 5 sets by the number of simulated sets, 50, not by 20."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "5 of the 50 simulated sets had 13 or more heads, and 5/50 = 0.1.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "simulation",
+      "estimated_probability",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_simulation",
+      "family:sf_simulation"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Heads in simulated sets of 20 tosses",
+        "x_label": "Number of heads in 20 tosses",
+        "x_min": 4,
+        "x_max": 14,
+        "x_ticks": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "dots": {
+          "values": [
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              11,
+              5
+            ],
+            [
+              12,
+              7
+            ],
+            [
+              13,
+              5
+            ]
+          ]
+        },
+        "alt": "2 dots at 5, 2 dots at 6, 6 dots at 7, 2 dots at 8, 10 dots at 9, 11 dots at 10, 5 dots at 11, 7 dots at 12 and 5 dots at 13, stacked above a number line (a dot plot). Horizontal axis: Number of heads in 20 tosses, 4 to 14."
+      }
+    },
+    "answer_verification": "0.1"
+  },
+  {
+    "question_id": "apstats-stat-stat-sampling-dist-medium-q09",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_sampling_dist",
+    "lesson_id": "apstats-stat-stat-sampling-dist-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sampling_distributions",
+    "prompt": "In a large population, 30% have a certain trait. For random samples of size 2100, what is the standard deviation of the sample proportion?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.01",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "21",
+        "rationale": "That is the SD of the count."
+      },
+      {
+        "id": "C",
+        "text": "0.012",
+        "rationale": "Include the factor (1 − p)."
+      },
+      {
+        "id": "D",
+        "text": "0.0001",
+        "rationale": "Take the square root."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "√(p(1 − p)/n) = √((0.3)(0.7)/2100) = 0.01.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "proportion",
+      "family:sm_proportion"
+    ],
+    "answer_verification": "0.01"
+  },
+  {
+    "question_id": "apstats-stat-stat-sampling-dist-medium-q10",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_sampling_dist",
+    "lesson_id": "apstats-stat-stat-sampling-dist-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sampling_distributions",
+    "prompt": "A population has mean 20 and standard deviation 6. For random samples of size 9, the sample mean is approximately normal. About what percent of sample means fall between 18 and 22?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "95%",
+        "rationale": "Use the standard deviation of the sample mean, σ/√n."
+      },
+      {
+        "id": "B",
+        "text": "68%",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "99.7%",
+        "rationale": "Use the standard deviation of the sample mean, σ/√n."
+      },
+      {
+        "id": "D",
+        "text": "50%",
+        "rationale": "Use the standard deviation of the sample mean, σ/√n."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "SD of the mean = 6/√9 = 2; the limits are 1 such SD from 20.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "mean",
+      "normal",
+      "family:sm_mean"
+    ],
+    "answer_verification": "68%"
+  },
+  {
+    "question_id": "apstats-stat-stat-sampling-dist-medium-q11",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_sampling_dist",
+    "lesson_id": "apstats-stat-stat-sampling-dist-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sampling_distributions",
+    "prompt": "The sample mean, as an estimator of the population mean, is biased or unbiased?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Biased: its direction depends on the sample size",
+        "rationale": "An estimator is unbiased when its sampling distribution is centered at the parameter."
+      },
+      {
+        "id": "B",
+        "text": "Biased: it tends to be too low",
+        "rationale": "An estimator is unbiased when its sampling distribution is centered at the parameter."
+      },
+      {
+        "id": "C",
+        "text": "Biased: it tends to be too high",
+        "rationale": "An estimator is unbiased when its sampling distribution is centered at the parameter."
+      },
+      {
+        "id": "D",
+        "text": "Unbiased",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Its sampling distribution is centered at the population mean.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "bias",
+      "family:sm_concepts"
+    ],
+    "answer_verification": "Unbiased"
+  },
+  {
+    "question_id": "apstats-stat-stat-sampling-dist-medium-q12",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_sampling_dist",
+    "lesson_id": "apstats-stat-stat-sampling-dist-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sampling_distributions",
+    "prompt": "A seed company says that 40% of a wildflower's seeds sprout. A gardener suspects that the true figure is higher. Of 20 seeds the gardener plants, 12 sprout. To see what chance alone would do, the result of 20 seeds when 40% of all seeds sprout is simulated 40 times. The dot plot shows the number of sprouting seeds in each of the 40 simulated sets. Based on the simulation, what is the estimated probability of getting 12 or more sprouting seeds by chance alone?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.6",
+        "rationale": "That is the observed proportion, 12 out of 20. The question asks how often chance alone gives a result that extreme."
+      },
+      {
+        "id": "B",
+        "text": "0.025",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.015",
+        "rationale": "Close, but not what the numbers give: work the last step again."
+      },
+      {
+        "id": "D",
+        "text": "0.005",
+        "rationale": "Close, but not what the numbers give: work the last step again."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "1 of the 40 simulated sets had 12 or more sprouting seeds, and 1/40 = 0.025.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "simulation",
+      "estimated_probability",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_simulation",
+      "family:sf_simulation"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Sprouting seeds in simulated sets of 20",
+        "x_label": "Number of seeds that sprout out of 20",
+        "x_min": 3,
+        "x_max": 13,
+        "x_ticks": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "dots": {
+          "values": [
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              12,
+              1
+            ]
+          ]
+        },
+        "alt": "1 dot at 4, 5 dots at 5, 3 dots at 6, 2 dots at 7, 10 dots at 8, 9 dots at 9, 6 dots at 10, 3 dots at 11 and 1 dot at 12, stacked above a number line (a dot plot). Horizontal axis: Number of seeds that sprout out of 20, 3 to 13."
+      }
+    },
+    "answer_verification": "0.025"
   }
 ]

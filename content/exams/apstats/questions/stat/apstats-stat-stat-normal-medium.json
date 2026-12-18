@@ -11,7 +11,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "empirical_rule",
-    "prompt": "A distribution is approximately normal with mean 170 and standard deviation 20. About what percent of the values are between 150 and 210?",
+    "prompt": "A distribution is approximately normal with mean 60 and standard deviation 20. About what percent of the values are between 80 and 100?",
     "choices": [
       {
         "id": "A",
@@ -21,7 +21,7 @@
       {
         "id": "B",
         "text": "81.5%",
-        "rationale": "Correct."
+        "rationale": "Split the 68% and 95% bands into their halves."
       },
       {
         "id": "C",
@@ -31,18 +31,18 @@
       {
         "id": "D",
         "text": "13.5%",
-        "rationale": "Split the 68% and 95% bands into their halves."
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Using the 68–95–99.7 rule: 34% + 47.5% = 81.5%.",
+    "correct_choice": "D",
+    "explanation": "Using the 68–95–99.7 rule: (95% − 68%)/2 = 13.5%.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
       "family:sn_empirical"
     ],
-    "answer_verification": "81.5%"
+    "answer_verification": "13.5%"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-q02",
@@ -56,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "normal_probability",
-    "prompt": "X is normally distributed with mean 250 and standard deviation 10. What is P(X < 245)? (For a standard normal variable, P(Z < 0.5) = 0.6915.)",
+    "prompt": "X is normally distributed with mean 250 and standard deviation 5. What is P(X < 245)? (For a standard normal variable, P(Z < 1) = 0.8413.)",
     "choices": [
       {
         "id": "A",
-        "text": "0.3085",
-        "rationale": "Correct."
+        "text": "0.3174",
+        "rationale": "That is both tails."
       },
       {
         "id": "B",
-        "text": "0.5",
+        "text": "1",
         "rationale": "That is the z-score."
       },
       {
         "id": "C",
-        "text": "0.6915",
+        "text": "0.8413",
         "rationale": "Use the complement, or symmetry."
       },
       {
         "id": "D",
-        "text": "0.617",
-        "rationale": "That is both tails."
+        "text": "0.1587",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "z = -0.5. By symmetry, the area is 1 − 0.6915 = 0.3085.",
+    "correct_choice": "D",
+    "explanation": "z = -1. By symmetry, the area is 1 − 0.8413 = 0.1587.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
       "family:sn_prob"
     ],
-    "answer_verification": "0.3085"
+    "answer_verification": "0.1587"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-q03",
@@ -101,38 +101,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "normal_inverse",
-    "prompt": "Scores are normally distributed with mean 1200 and standard deviation 15. What score is at the 2.5th percentile? (The 2.5th percentile of the standard normal distribution is z = -1.96.)",
+    "prompt": "Scores are normally distributed with mean 100 and standard deviation 100. What score is at the 2.5th percentile? (The 2.5th percentile of the standard normal distribution is z = -1.96.)",
     "choices": [
       {
         "id": "A",
-        "text": "1170.6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1198.04",
+        "text": "98.04",
         "rationale": "Multiply z by the standard deviation."
       },
       {
+        "id": "B",
+        "text": "80.4",
+        "rationale": "Use x = mean + z·SD."
+      },
+      {
         "id": "C",
-        "text": "1229.4",
+        "text": "296",
         "rationale": "Check the sign of z: above the mean for a percentile over 50."
       },
       {
         "id": "D",
-        "text": "964.8",
-        "rationale": "Use x = mean + z·SD."
+        "text": "−96",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "x = mean + z·SD = 1200 + (-1.96)(15) = 1170.6.",
+    "correct_choice": "D",
+    "explanation": "x = mean + z·SD = 100 + (-1.96)(100) = -96.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
       "family:sn_inverse"
     ],
-    "answer_verification": "1170.6"
+    "answer_verification": "−96"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-q04",
@@ -145,8 +145,266 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
+    "subskill": "normal_probability",
+    "prompt": "The weights of the bags of flour that a machine fills are approximately normally distributed with mean 1,000 grams and standard deviation 10 grams. Using the empirical rule (68–95–99.7), about how many of 1,000 randomly chosen bags would be expected to have a weight between 1,000 and 1,010 grams, the shaded part of the graph?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "680",
+        "rationale": "Mark each value as a number of standard deviations from the mean, then use 68% within one and 95% within two."
+      },
+      {
+        "id": "B",
+        "text": "500",
+        "rationale": "Mark each value as a number of standard deviations from the mean, then use 68% within one and 95% within two."
+      },
+      {
+        "id": "C",
+        "text": "340",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "475",
+        "rationale": "Mark each value as a number of standard deviations from the mean, then use 68% within one and 95% within two."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "1,000 grams is the mean and 1,010 grams is 1 standard deviation above the mean. About 34% of the values lie between the mean and one standard deviation on either side, and about 13.5% between one and two, so the part between them is 34%. 34% of 1,000 is 340.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "normal",
+      "empirical_rule",
+      "count",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_normal",
+      "family:sf_normal"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Weights of bags of flour",
+        "x_label": "Weight (grams)",
+        "y_label": "",
+        "x_min": 965.0,
+        "x_max": 1035.0,
+        "y_min": 0,
+        "y_max": 1.12,
+        "x_ticks": [
+          970,
+          980,
+          990,
+          1000,
+          1010,
+          1020,
+          1030
+        ],
+        "y_ticks": [
+          0
+        ],
+        "lines": [
+          {
+            "label": "curve",
+            "points": [
+              [
+                965,
+                0.002
+              ],
+              [
+                966.75,
+                0.004
+              ],
+              [
+                968.5,
+                0.007
+              ],
+              [
+                970.25,
+                0.012
+              ],
+              [
+                972,
+                0.02
+              ],
+              [
+                973.75,
+                0.032
+              ],
+              [
+                975.5,
+                0.05
+              ],
+              [
+                977.25,
+                0.075
+              ],
+              [
+                979,
+                0.11
+              ],
+              [
+                980.75,
+                0.157
+              ],
+              [
+                982.5,
+                0.216
+              ],
+              [
+                984.25,
+                0.289
+              ],
+              [
+                986,
+                0.375
+              ],
+              [
+                987.75,
+                0.472
+              ],
+              [
+                989.5,
+                0.576
+              ],
+              [
+                991.25,
+                0.682
+              ],
+              [
+                993,
+                0.783
+              ],
+              [
+                994.75,
+                0.871
+              ],
+              [
+                996.5,
+                0.941
+              ],
+              [
+                998.25,
+                0.985
+              ],
+              [
+                1000,
+                1
+              ],
+              [
+                1001.75,
+                0.985
+              ],
+              [
+                1003.5,
+                0.941
+              ],
+              [
+                1005.25,
+                0.871
+              ],
+              [
+                1007,
+                0.783
+              ],
+              [
+                1008.75,
+                0.682
+              ],
+              [
+                1010.5,
+                0.576
+              ],
+              [
+                1012.25,
+                0.472
+              ],
+              [
+                1014,
+                0.375
+              ],
+              [
+                1015.75,
+                0.289
+              ],
+              [
+                1017.5,
+                0.216
+              ],
+              [
+                1019.25,
+                0.157
+              ],
+              [
+                1021,
+                0.11
+              ],
+              [
+                1022.75,
+                0.075
+              ],
+              [
+                1024.5,
+                0.05
+              ],
+              [
+                1026.25,
+                0.032
+              ],
+              [
+                1028,
+                0.02
+              ],
+              [
+                1029.75,
+                0.012
+              ],
+              [
+                1031.5,
+                0.007
+              ],
+              [
+                1033.25,
+                0.004
+              ],
+              [
+                1035,
+                0.002
+              ]
+            ],
+            "curve": true,
+            "label_at": "none"
+          }
+        ],
+        "regions": [
+          {
+            "kind": "under",
+            "line": "curve",
+            "from": 1000,
+            "to": 1010
+          }
+        ],
+        "grid": false,
+        "alt": "Bell-shaped curve with its peak above 1000; tick marks at 970, 980, 990, 1000, 1010, 1020, 1030 on the horizontal axis, Weight (grams). The area under the curve is shaded from 1,000 to 1,010."
+      }
+    },
+    "answer_verification": "340"
+  },
+  {
+    "question_id": "apstats-stat-stat-normal-medium-q05",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u1",
+    "skill": "stat_normal",
+    "lesson_id": "apstats-stat-stat-normal-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
     "subskill": "empirical_rule",
-    "prompt": "A distribution is approximately normal with mean 60 and standard deviation 20. About what percent of the values are between 40 and 100?",
+    "prompt": "A distribution is approximately normal with mean 500 and standard deviation 15. About what percent of the values are between 485 and 530?",
     "choices": [
       {
         "id": "A",
@@ -155,7 +413,7 @@
       },
       {
         "id": "B",
-        "text": "47.5%",
+        "text": "34%",
         "rationale": "Split the 68% and 95% bands into their halves."
       },
       {
@@ -165,7 +423,7 @@
       },
       {
         "id": "D",
-        "text": "34%",
+        "text": "47.5%",
         "rationale": "Split the 68% and 95% bands into their halves."
       }
     ],
@@ -180,51 +438,6 @@
     "answer_verification": "81.5%"
   },
   {
-    "question_id": "apstats-stat-stat-normal-medium-q05",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u1",
-    "skill": "stat_normal",
-    "lesson_id": "apstats-stat-stat-normal-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "normal_probability",
-    "prompt": "X is normally distributed with mean 64 and standard deviation 8. What is P(X > 76)? (For a standard normal variable, P(Z < 1.5) = 0.9332.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1.5",
-        "rationale": "That is the z-score."
-      },
-      {
-        "id": "B",
-        "text": "0.9332",
-        "rationale": "Use the complement, or symmetry."
-      },
-      {
-        "id": "C",
-        "text": "0.0668",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.1336",
-        "rationale": "That is both tails."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "z = 1.5. By the complement rule, the area is 1 − 0.9332 = 0.0668.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "normal",
-      "family:sn_prob"
-    ],
-    "answer_verification": "0.0668"
-  },
-  {
     "question_id": "apstats-stat-stat-normal-medium-q06",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
@@ -235,39 +448,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "normal_inverse",
-    "prompt": "Scores are normally distributed with mean 100 and standard deviation 10. What score is at the 80th percentile? (The 80th percentile of the standard normal distribution is z = 0.84.)",
+    "subskill": "normal_probability",
+    "prompt": "X is normally distributed with mean 250 and standard deviation 8. What is P(X < 240.4)? (For a standard normal variable, P(Z < 1.2) = 0.8849.)",
     "choices": [
       {
         "id": "A",
-        "text": "91.6",
-        "rationale": "Check the sign of z: above the mean for a percentile over 50."
+        "text": "0.8849",
+        "rationale": "Use the complement, or symmetry."
       },
       {
         "id": "B",
-        "text": "100.84",
-        "rationale": "Multiply z by the standard deviation."
+        "text": "0.2302",
+        "rationale": "That is both tails."
       },
       {
         "id": "C",
-        "text": "108.4",
-        "rationale": "Correct."
+        "text": "1.2",
+        "rationale": "That is the z-score."
       },
       {
         "id": "D",
-        "text": "216.8",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.1151",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "x = mean + z·SD = 100 + (0.84)(10) = 108.4.",
+    "correct_choice": "D",
+    "explanation": "z = -1.2. By symmetry, the area is 1 − 0.8849 = 0.1151.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
-      "family:sn_inverse"
+      "family:sn_prob"
     ],
-    "answer_verification": "108.4"
+    "answer_verification": "0.1151"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-q07",
@@ -280,39 +493,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "empirical_rule",
-    "prompt": "A distribution is approximately normal with mean 500 and standard deviation 20. About what percent of the values are between 500 and 540?",
+    "subskill": "normal_inverse",
+    "prompt": "Scores are normally distributed with mean 500 and standard deviation 15. What score is at the 20th percentile? (The 20th percentile of the standard normal distribution is z = -0.84.)",
     "choices": [
       {
         "id": "A",
-        "text": "34%",
-        "rationale": "Split the 68% and 95% bands into their halves."
+        "text": "499.16",
+        "rationale": "Multiply z by the standard deviation."
       },
       {
         "id": "B",
-        "text": "13.5%",
-        "rationale": "Split the 68% and 95% bands into their halves."
+        "text": "458",
+        "rationale": "Use x = mean + z·SD."
       },
       {
         "id": "C",
-        "text": "47.5%",
-        "rationale": "Correct."
+        "text": "512.6",
+        "rationale": "Check the sign of z: above the mean for a percentile over 50."
       },
       {
         "id": "D",
-        "text": "81.5%",
-        "rationale": "Split the 68% and 95% bands into their halves."
+        "text": "487.4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Using the 68–95–99.7 rule: half of 95% = 47.5%.",
+    "correct_choice": "D",
+    "explanation": "x = mean + z·SD = 500 + (-0.84)(15) = 487.4.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
-      "family:sn_empirical"
+      "family:sn_inverse"
     ],
-    "answer_verification": "47.5%"
+    "answer_verification": "487.4"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-q08",
@@ -326,38 +539,251 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "normal_probability",
-    "prompt": "X is normally distributed with mean 250 and standard deviation 4. What is P(X > 252)? (For a standard normal variable, P(Z < 0.5) = 0.6915.)",
+    "prompt": "The heights of the adult women in a town are approximately normally distributed with mean 160 cm and standard deviation 7 cm. Using the empirical rule (68–95–99.7), about how many of 800 randomly chosen women would be expected to have a height less than 153 cm, the shaded part of the graph?",
     "choices": [
       {
         "id": "A",
-        "text": "0.5",
-        "rationale": "That is the z-score."
+        "text": "256",
+        "rationale": "Mark each value as a number of standard deviations from the mean, then use 68% within one and 95% within two."
       },
       {
         "id": "B",
-        "text": "0.617",
-        "rationale": "That is both tails."
+        "text": "544",
+        "rationale": "Mark each value as a number of standard deviations from the mean, then use 68% within one and 95% within two."
       },
       {
         "id": "C",
-        "text": "0.3085",
+        "text": "128",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.6915",
-        "rationale": "Use the complement, or symmetry."
+        "text": "672",
+        "rationale": "That is the number in the part that is not shaded."
       }
     ],
     "correct_choice": "C",
-    "explanation": "z = 0.5. By the complement rule, the area is 1 − 0.6915 = 0.3085.",
-    "estimated_time_seconds": 80,
+    "explanation": "153 cm is 1 standard deviation below the mean. By the rule, 68% of the values are within 1 standard deviation of the mean, which leaves 16% in each tail; the part below 153 is 16%. 16% of 800 is 128.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "statistics",
       "normal",
-      "family:sn_prob"
+      "empirical_rule",
+      "count",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_normal",
+      "family:sf_normal"
     ],
-    "answer_verification": "0.3085"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Heights of adult women",
+        "x_label": "Height (cm)",
+        "y_label": "",
+        "x_min": 135.5,
+        "x_max": 184.5,
+        "y_min": 0,
+        "y_max": 1.12,
+        "x_ticks": [
+          139,
+          146,
+          153,
+          160,
+          167,
+          174,
+          181
+        ],
+        "y_ticks": [
+          0
+        ],
+        "lines": [
+          {
+            "label": "curve",
+            "points": [
+              [
+                135.5,
+                0.002
+              ],
+              [
+                136.72,
+                0.004
+              ],
+              [
+                137.95,
+                0.007
+              ],
+              [
+                139.18,
+                0.012
+              ],
+              [
+                140.4,
+                0.02
+              ],
+              [
+                141.62,
+                0.032
+              ],
+              [
+                142.85,
+                0.05
+              ],
+              [
+                144.07,
+                0.075
+              ],
+              [
+                145.3,
+                0.11
+              ],
+              [
+                146.53,
+                0.157
+              ],
+              [
+                147.75,
+                0.216
+              ],
+              [
+                148.97,
+                0.289
+              ],
+              [
+                150.2,
+                0.375
+              ],
+              [
+                151.43,
+                0.472
+              ],
+              [
+                152.65,
+                0.576
+              ],
+              [
+                153.88,
+                0.682
+              ],
+              [
+                155.1,
+                0.783
+              ],
+              [
+                156.32,
+                0.871
+              ],
+              [
+                157.55,
+                0.941
+              ],
+              [
+                158.78,
+                0.985
+              ],
+              [
+                160,
+                1
+              ],
+              [
+                161.22,
+                0.985
+              ],
+              [
+                162.45,
+                0.941
+              ],
+              [
+                163.68,
+                0.871
+              ],
+              [
+                164.9,
+                0.783
+              ],
+              [
+                166.12,
+                0.682
+              ],
+              [
+                167.35,
+                0.576
+              ],
+              [
+                168.57,
+                0.472
+              ],
+              [
+                169.8,
+                0.375
+              ],
+              [
+                171.03,
+                0.289
+              ],
+              [
+                172.25,
+                0.216
+              ],
+              [
+                173.47,
+                0.157
+              ],
+              [
+                174.7,
+                0.11
+              ],
+              [
+                175.93,
+                0.075
+              ],
+              [
+                177.15,
+                0.05
+              ],
+              [
+                178.38,
+                0.032
+              ],
+              [
+                179.6,
+                0.02
+              ],
+              [
+                180.82,
+                0.012
+              ],
+              [
+                182.05,
+                0.007
+              ],
+              [
+                183.28,
+                0.004
+              ],
+              [
+                184.5,
+                0.002
+              ]
+            ],
+            "curve": true,
+            "label_at": "none"
+          }
+        ],
+        "regions": [
+          {
+            "kind": "under",
+            "line": "curve",
+            "from": 135.5,
+            "to": 153
+          }
+        ],
+        "grid": false,
+        "alt": "Bell-shaped curve with its peak above 160; tick marks at 139, 146, 153, 160, 167, 174, 181 on the horizontal axis, Height (cm). The area under the curve is shaded to the left of 153."
+      }
+    },
+    "answer_verification": "128"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-q09",
@@ -370,39 +796,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "normal_inverse",
-    "prompt": "Scores are normally distributed with mean 70 and standard deviation 6. What score is at the 90th percentile? (The 90th percentile of the standard normal distribution is z = 1.28.)",
+    "subskill": "empirical_rule",
+    "prompt": "A distribution is approximately normal with mean 100 and standard deviation 20. About what percent of the values are between 100 and 120?",
     "choices": [
       {
         "id": "A",
-        "text": "77.68",
-        "rationale": "Correct."
+        "text": "47.5%",
+        "rationale": "Split the 68% and 95% bands into their halves."
       },
       {
         "id": "B",
-        "text": "71.28",
-        "rationale": "Multiply z by the standard deviation."
+        "text": "34%",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "38.84",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "81.5%",
+        "rationale": "Split the 68% and 95% bands into their halves."
       },
       {
         "id": "D",
-        "text": "62.32",
-        "rationale": "Check the sign of z: above the mean for a percentile over 50."
+        "text": "13.5%",
+        "rationale": "Split the 68% and 95% bands into their halves."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "x = mean + z·SD = 70 + (1.28)(6) = 77.68.",
+    "correct_choice": "B",
+    "explanation": "Using the 68–95–99.7 rule: half of 68% = 34%.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
-      "family:sn_inverse"
+      "family:sn_empirical"
     ],
-    "answer_verification": "77.68"
+    "answer_verification": "34%"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-q10",
@@ -415,39 +841,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "empirical_rule",
-    "prompt": "A distribution is approximately normal with mean 170 and standard deviation 10. About what percent of the values are between 150 and 180?",
+    "subskill": "normal_probability",
+    "prompt": "X is normally distributed with mean 50 and standard deviation 10. What is P(X < 32)? (For a standard normal variable, P(Z < 1.8) = 0.9641.)",
     "choices": [
       {
         "id": "A",
-        "text": "81.5%",
-        "rationale": "Correct."
+        "text": "1.8",
+        "rationale": "That is the z-score."
       },
       {
         "id": "B",
-        "text": "13.5%",
-        "rationale": "Split the 68% and 95% bands into their halves."
+        "text": "0.9641",
+        "rationale": "Use the complement, or symmetry."
       },
       {
         "id": "C",
-        "text": "47.5%",
-        "rationale": "Split the 68% and 95% bands into their halves."
+        "text": "0.0718",
+        "rationale": "That is both tails."
       },
       {
         "id": "D",
-        "text": "34%",
-        "rationale": "Split the 68% and 95% bands into their halves."
+        "text": "0.0359",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Using the 68–95–99.7 rule: 47.5% + 34% = 81.5%.",
+    "correct_choice": "D",
+    "explanation": "z = -1.8. By symmetry, the area is 1 − 0.9641 = 0.0359.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
-      "family:sn_empirical"
+      "family:sn_prob"
     ],
-    "answer_verification": "81.5%"
+    "answer_verification": "0.0359"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-q11",
@@ -460,39 +886,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "normal_probability",
-    "prompt": "X is normally distributed with mean 100 and standard deviation 5. What is P(X < 92.5)? (For a standard normal variable, P(Z < 1.5) = 0.9332.)",
+    "subskill": "normal_inverse",
+    "prompt": "Scores are normally distributed with mean 70 and standard deviation 15. What score is at the 90th percentile? (The 90th percentile of the standard normal distribution is z = 1.28.)",
     "choices": [
       {
         "id": "A",
-        "text": "1.5",
-        "rationale": "That is the z-score."
+        "text": "71.28",
+        "rationale": "Multiply z by the standard deviation."
       },
       {
         "id": "B",
-        "text": "0.0668",
-        "rationale": "Correct."
+        "text": "50.8",
+        "rationale": "Check the sign of z: above the mean for a percentile over 50."
       },
       {
         "id": "C",
-        "text": "0.9332",
-        "rationale": "Use the complement, or symmetry."
+        "text": "78.96",
+        "rationale": "Use x = mean + z·SD."
       },
       {
         "id": "D",
-        "text": "0.1336",
-        "rationale": "That is both tails."
+        "text": "89.2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "z = -1.5. By symmetry, the area is 1 − 0.9332 = 0.0668.",
+    "correct_choice": "D",
+    "explanation": "x = mean + z·SD = 70 + (1.28)(15) = 89.2.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "normal",
-      "family:sn_prob"
+      "family:sn_inverse"
     ],
-    "answer_verification": "0.0668"
+    "answer_verification": "89.2"
   },
   {
     "question_id": "apstats-stat-stat-normal-medium-q12",
@@ -505,38 +931,251 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "normal_inverse",
-    "prompt": "Scores are normally distributed with mean 70 and standard deviation 15. What score is at the 95th percentile? (The 95th percentile of the standard normal distribution is z = 1.645.)",
+    "subskill": "normal_probability",
+    "prompt": "The volumes of juice in the bottles that a machine fills are approximately normally distributed with mean 500 mL and standard deviation 4 mL. Using the empirical rule (68–95–99.7), about how many of 400 randomly chosen bottles would be expected to have a volume greater than 496 mL, the shaded part of the graph?",
     "choices": [
       {
         "id": "A",
-        "text": "81.52",
-        "rationale": "Use x = mean + z·SD."
+        "text": "64",
+        "rationale": "That is the number in the part that is not shaded."
       },
       {
         "id": "B",
-        "text": "45.33",
-        "rationale": "Check the sign of z: above the mean for a percentile over 50."
+        "text": "336",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "71.64",
-        "rationale": "Multiply z by the standard deviation."
+        "text": "380",
+        "rationale": "Mark each value as a number of standard deviations from the mean, then use 68% within one and 95% within two."
       },
       {
         "id": "D",
-        "text": "94.67",
-        "rationale": "Correct."
+        "text": "326",
+        "rationale": "Mark each value as a number of standard deviations from the mean, then use 68% within one and 95% within two."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "x = mean + z·SD = 70 + (1.645)(15) = 94.67.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "496 mL is 1 standard deviation below the mean. By the rule, 68% of the values are within 1 standard deviation of the mean, which leaves 16% in each tail; the part above 496 is 84%. 84% of 400 is 336.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "statistics",
       "normal",
-      "family:sn_inverse"
+      "empirical_rule",
+      "count",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_normal",
+      "family:sf_normal"
     ],
-    "answer_verification": "94.67"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Volumes of juice in bottles",
+        "x_label": "Volume (mL)",
+        "y_label": "",
+        "x_min": 486.0,
+        "x_max": 514.0,
+        "y_min": 0,
+        "y_max": 1.12,
+        "x_ticks": [
+          488,
+          492,
+          496,
+          500,
+          504,
+          508,
+          512
+        ],
+        "y_ticks": [
+          0
+        ],
+        "lines": [
+          {
+            "label": "curve",
+            "points": [
+              [
+                486,
+                0.002
+              ],
+              [
+                486.7,
+                0.004
+              ],
+              [
+                487.4,
+                0.007
+              ],
+              [
+                488.1,
+                0.012
+              ],
+              [
+                488.8,
+                0.02
+              ],
+              [
+                489.5,
+                0.032
+              ],
+              [
+                490.2,
+                0.05
+              ],
+              [
+                490.9,
+                0.075
+              ],
+              [
+                491.6,
+                0.11
+              ],
+              [
+                492.3,
+                0.157
+              ],
+              [
+                493,
+                0.216
+              ],
+              [
+                493.7,
+                0.289
+              ],
+              [
+                494.4,
+                0.375
+              ],
+              [
+                495.1,
+                0.472
+              ],
+              [
+                495.8,
+                0.576
+              ],
+              [
+                496.5,
+                0.682
+              ],
+              [
+                497.2,
+                0.783
+              ],
+              [
+                497.9,
+                0.871
+              ],
+              [
+                498.6,
+                0.941
+              ],
+              [
+                499.3,
+                0.985
+              ],
+              [
+                500,
+                1
+              ],
+              [
+                500.7,
+                0.985
+              ],
+              [
+                501.4,
+                0.941
+              ],
+              [
+                502.1,
+                0.871
+              ],
+              [
+                502.8,
+                0.783
+              ],
+              [
+                503.5,
+                0.682
+              ],
+              [
+                504.2,
+                0.576
+              ],
+              [
+                504.9,
+                0.472
+              ],
+              [
+                505.6,
+                0.375
+              ],
+              [
+                506.3,
+                0.289
+              ],
+              [
+                507,
+                0.216
+              ],
+              [
+                507.7,
+                0.157
+              ],
+              [
+                508.4,
+                0.11
+              ],
+              [
+                509.1,
+                0.075
+              ],
+              [
+                509.8,
+                0.05
+              ],
+              [
+                510.5,
+                0.032
+              ],
+              [
+                511.2,
+                0.02
+              ],
+              [
+                511.9,
+                0.012
+              ],
+              [
+                512.6,
+                0.007
+              ],
+              [
+                513.3,
+                0.004
+              ],
+              [
+                514,
+                0.002
+              ]
+            ],
+            "curve": true,
+            "label_at": "none"
+          }
+        ],
+        "regions": [
+          {
+            "kind": "under",
+            "line": "curve",
+            "from": 496,
+            "to": 514.0
+          }
+        ],
+        "grid": false,
+        "alt": "Bell-shaped curve with its peak above 500; tick marks at 488, 492, 496, 500, 504, 508, 512 on the horizontal axis, Volume (mL). The area under the curve is shaded to the right of 496."
+      }
+    },
+    "answer_verification": "336"
   }
 ]

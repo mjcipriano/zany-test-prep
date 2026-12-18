@@ -15,26 +15,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "8400",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
         "text": "4410000",
         "rationale": "Quadruple the sample size."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "1050",
         "rationale": "A larger sample is needed."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "4200",
         "rationale": "The SD shrinks with the square root of n."
+      },
+      {
+        "id": "D",
+        "text": "8400",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "D",
     "explanation": "The SD is proportional to 1/√n, so halving it needs 4 times the sample: 8400.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -57,30 +57,30 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "A population is strongly skewed right with mean 12. Which statement about the sampling distribution of the mean for random samples of size 144 is correct?",
+    "prompt": "A population is strongly skewed right with mean 250. Which statement about the sampling distribution of the mean for random samples of size 256 is correct?",
     "choices": [
       {
         "id": "A",
+        "text": "It is skewed right with mean 250, like the population",
+        "rationale": "For large samples the central limit theorem applies."
+      },
+      {
+        "id": "B",
         "text": "Its shape cannot be known without the population's standard deviation",
         "rationale": "The central limit theorem gives the shape."
       },
       {
-        "id": "B",
-        "text": "It is skewed right with mean 12, like the population",
-        "rationale": "For large samples the central limit theorem applies."
-      },
-      {
         "id": "C",
-        "text": "It is approximately normal with mean 12",
-        "rationale": "Correct."
+        "text": "It is approximately normal with mean 15.62",
+        "rationale": "The mean of the sample means equals the population mean."
       },
       {
         "id": "D",
-        "text": "It is approximately normal with mean 1",
-        "rationale": "The mean of the sample means equals the population mean."
+        "text": "It is approximately normal with mean 250",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "D",
     "explanation": "By the central limit theorem, means of large random samples are approximately normal whatever the population's shape.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -88,7 +88,7 @@
       "central_limit_theorem",
       "family:sm_mean"
     ],
-    "answer_verification": "It is approximately normal with mean 12"
+    "answer_verification": "It is approximately normal with mean 250"
   },
   {
     "question_id": "apstats-stat-stat-sampling-dist-hard-q03",
@@ -106,26 +106,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "They are equally likely, because the population is the same",
-        "rationale": "Separate the center (bias) of a sampling distribution from its spread (variability)."
+        "text": "The single score, because means of samples vary less than individuals",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "It cannot be determined without the population mean",
-        "rationale": "Separate the center (bias) of a sampling distribution from its spread (variability)."
-      },
-      {
-        "id": "C",
         "text": "The sample mean, because it uses more data",
         "rationale": "Separate the center (bias) of a sampling distribution from its spread (variability)."
       },
       {
+        "id": "C",
+        "text": "They are equally likely, because the population is the same",
+        "rationale": "Separate the center (bias) of a sampling distribution from its spread (variability)."
+      },
+      {
         "id": "D",
-        "text": "The single score, because means of samples vary less than individuals",
-        "rationale": "Correct."
+        "text": "It cannot be determined without the population mean",
+        "rationale": "Separate the center (bias) of a sampling distribution from its spread (variability)."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "A",
     "explanation": "The mean of 25 scores has standard deviation 10/√25 = 2, so 5 points is 2.5 standard deviations away; for one score it is only 0.5.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -147,39 +147,111 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "A sample proportion from samples of size 100 has standard deviation 0.05. About what sample size would cut that standard deviation in half?",
+    "prompt": "A basketball player has made 60% of her free throws. She changes her technique and wants to know whether she has improved. She then makes 15 of 20 free throws. To see what chance alone would do, the result of 20 free throws by a player who makes 60% of them is simulated 40 times. The dot plot shows the number of shots made in each of the 40 simulated sets. Chance alone would give 12 shots made on average. Based on the simulation, what is the estimated probability of a result at least as far from 12, in either direction, as the observed 15?",
     "choices": [
       {
         "id": "A",
-        "text": "400",
-        "rationale": "Correct."
+        "text": "0.05",
+        "rationale": "That counts only the sets with 15 or more. Results at least 3 below 12 are as far from it."
       },
       {
         "id": "B",
-        "text": "10000",
-        "rationale": "Quadruple the sample size."
+        "text": "0.175",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "50",
-        "rationale": "A larger sample is needed."
+        "text": "0.35",
+        "rationale": "Divide by the number of simulated sets, 40, not by 20."
       },
       {
         "id": "D",
-        "text": "200",
-        "rationale": "The SD shrinks with the square root of n."
+        "text": "0.825",
+        "rationale": "That is the share of sets closer to the expected number."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The SD is proportional to 1/√n, so halving it needs 4 times the sample: 400.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "15 is 3 from 12. The simulated sets with 15 or more number 2 and those with 9 or fewer number 5: 7 of 40, or 0.175.",
+    "estimated_time_seconds": 120,
     "tags": [
+      "simulation",
+      "two_sided",
       "statistics",
-      "proportion",
-      "sample_size",
-      "family:sm_proportion"
+      "figure",
+      "graph",
+      "fig:sf_simulation",
+      "family:sf_simulation"
     ],
-    "answer_verification": "400"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Shots made in simulated sets of 20",
+        "x_label": "Number of shots made out of 20",
+        "x_min": 6,
+        "x_max": 17,
+        "x_ticks": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "dots": {
+          "values": [
+            [
+              7,
+              2
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              10,
+              7
+            ],
+            [
+              11,
+              9
+            ],
+            [
+              12,
+              5
+            ],
+            [
+              13,
+              9
+            ],
+            [
+              14,
+              3
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              16,
+              1
+            ]
+          ]
+        },
+        "alt": "2 dots at 7, 1 dot at 8, 2 dots at 9, 7 dots at 10, 9 dots at 11, 5 dots at 12, 9 dots at 13, 3 dots at 14, 1 dot at 15 and 1 dot at 16, stacked above a number line (a dot plot). Horizontal axis: Number of shots made out of 20, 6 to 17."
+      }
+    },
+    "answer_verification": "0.175"
   },
   {
     "question_id": "apstats-stat-stat-sampling-dist-hard-q05",
@@ -193,121 +265,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "A population is strongly skewed right with mean 100. Which statement about the sampling distribution of the mean for random samples of size 100 is correct?",
+    "prompt": "A sample proportion from samples of size 600 has standard deviation 0.02. About what sample size would cut that standard deviation in half?",
     "choices": [
       {
         "id": "A",
-        "text": "Its shape cannot be known without the population's standard deviation",
-        "rationale": "The central limit theorem gives the shape."
+        "text": "1800",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "B",
-        "text": "It is approximately normal with mean 100",
-        "rationale": "Correct."
+        "text": "300",
+        "rationale": "A larger sample is needed."
       },
       {
         "id": "C",
-        "text": "It is skewed right with mean 100, like the population",
-        "rationale": "For large samples the central limit theorem applies."
-      },
-      {
-        "id": "D",
-        "text": "It is approximately normal with mean 10",
-        "rationale": "The mean of the sample means equals the population mean."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "By the central limit theorem, means of large random samples are approximately normal whatever the population's shape.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "central_limit_theorem",
-      "family:sm_mean"
-    ],
-    "answer_verification": "It is approximately normal with mean 100"
-  },
-  {
-    "question_id": "apstats-stat-stat-sampling-dist-hard-q06",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_sampling_dist",
-    "lesson_id": "apstats-stat-stat-sampling-dist-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sampling_distributions",
-    "prompt": "What does the sampling distribution of a sample proportion describe?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The values of the variable for the individuals in one sample",
-        "rationale": "Separate the center (bias) of a sampling distribution from its spread (variability)."
-      },
-      {
-        "id": "B",
-        "text": "The proportion of samples that are biased",
-        "rationale": "Separate the center (bias) of a sampling distribution from its spread (variability)."
-      },
-      {
-        "id": "C",
-        "text": "The values the sample proportion takes over all possible samples of the same size",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "The values of the variable for every individual in the population",
-        "rationale": "Separate the center (bias) of a sampling distribution from its spread (variability)."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "A sampling distribution is the distribution of a statistic across repeated samples.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "variability",
-      "family:sm_concepts"
-    ],
-    "answer_verification": "The values the sample proportion takes over all possible samples of the same size"
-  },
-  {
-    "question_id": "apstats-stat-stat-sampling-dist-hard-q07",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_sampling_dist",
-    "lesson_id": "apstats-stat-stat-sampling-dist-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sampling_distributions",
-    "prompt": "A sample proportion from samples of size 100 has standard deviation 0.04. About what sample size would cut that standard deviation in half?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "200",
+        "text": "1200",
         "rationale": "The SD shrinks with the square root of n."
       },
       {
-        "id": "B",
-        "text": "10000",
-        "rationale": "Quadruple the sample size."
-      },
-      {
-        "id": "C",
-        "text": "400",
-        "rationale": "Correct."
-      },
-      {
         "id": "D",
-        "text": "50",
-        "rationale": "A larger sample is needed."
+        "text": "2400",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The SD is proportional to 1/√n, so halving it needs 4 times the sample: 400.",
+    "correct_choice": "D",
+    "explanation": "The SD is proportional to 1/√n, so halving it needs 4 times the sample: 2400.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -315,10 +297,10 @@
       "sample_size",
       "family:sm_proportion"
     ],
-    "answer_verification": "400"
+    "answer_verification": "2400"
   },
   {
-    "question_id": "apstats-stat-stat-sampling-dist-hard-q08",
+    "question_id": "apstats-stat-stat-sampling-dist-hard-q06",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -333,26 +315,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "Its shape cannot be known without the population's standard deviation",
-        "rationale": "The central limit theorem gives the shape."
-      },
-      {
-        "id": "B",
-        "text": "It is approximately normal with mean 20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "It is skewed right with mean 20, like the population",
         "rationale": "For large samples the central limit theorem applies."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Its shape cannot be known without the population's standard deviation",
+        "rationale": "The central limit theorem gives the shape."
+      },
+      {
+        "id": "C",
         "text": "It is approximately normal with mean 3.33",
         "rationale": "The mean of the sample means equals the population mean."
+      },
+      {
+        "id": "D",
+        "text": "It is approximately normal with mean 20",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "D",
     "explanation": "By the central limit theorem, means of large random samples are approximately normal whatever the population's shape.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -363,7 +345,7 @@
     "answer_verification": "It is approximately normal with mean 20"
   },
   {
-    "question_id": "apstats-stat-stat-sampling-dist-hard-q09",
+    "question_id": "apstats-stat-stat-sampling-dist-hard-q07",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -374,41 +356,149 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "A researcher quadruples the size of a random sample. What happens to the sampling distribution of the sample mean?",
+    "prompt": "A population is 2 million people and another is 200 million. Random samples of 1,000 are taken from each. How does the variability of the two sample proportions compare, if the true proportions are equal?",
     "choices": [
       {
         "id": "A",
-        "text": "Its bias is reduced",
+        "text": "It cannot be compared without a census",
         "rationale": "Separate the center (bias) of a sampling distribution from its spread (variability)."
       },
       {
         "id": "B",
-        "text": "Its center stays the same and its standard deviation is divided by 4",
+        "text": "The sample from the smaller population varies much more",
         "rationale": "Separate the center (bias) of a sampling distribution from its spread (variability)."
       },
       {
         "id": "C",
-        "text": "Its center and its standard deviation are both halved",
+        "text": "The sample from the larger population varies much more",
         "rationale": "Separate the center (bias) of a sampling distribution from its spread (variability)."
       },
       {
         "id": "D",
-        "text": "Its center stays the same and its standard deviation is halved",
+        "text": "It is about the same, because variability depends on the sample size, not the population size",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "SD = σ/√n: four times the sample size halves it. The mean stays at μ.",
+    "explanation": "When the sample is a small fraction of the population, the standard deviation depends only on p and n.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "variability",
       "family:sm_concepts"
     ],
-    "answer_verification": "Its center stays the same and its standard deviation is halved"
+    "answer_verification": "It is about the same, because variability depends on the sample size, not the population size"
   },
   {
-    "question_id": "apstats-stat-stat-sampling-dist-hard-q10",
+    "question_id": "apstats-stat-stat-sampling-dist-hard-q08",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_sampling_dist",
+    "lesson_id": "apstats-stat-stat-sampling-dist-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sampling_distributions",
+    "prompt": "A player suspects that a die shows a six more often than one roll in six. To see what chance alone would do, the result of 30 rolls of a fair die is simulated 50 times. The dot plot shows the number of sixes in each of the 50 simulated sets. Suppose a result counts as convincing evidence when the simulation gives an estimated probability of 0.05 or less of a result at least that large. What is the smallest number of sixes that would be convincing?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12",
+        "rationale": "12 would be convincing, but it is not the smallest such number."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "11",
+        "rationale": "11 would be convincing, but 10 already is: only 0 of the 50 sets had 10 or more."
+      },
+      {
+        "id": "D",
+        "text": "20",
+        "rationale": "That is double the answer: check each step of the calculation."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "5% of 50 simulated sets is 2.5. 0 of the sets had 10 or more (0), but 4 had 9 or more (0.08), so 10 is the smallest convincing number.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "simulation",
+      "cutoff",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_simulation",
+      "family:sf_simulation"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Sixes in simulated sets of 30 rolls",
+        "x_label": "Number of sixes in 30 rolls",
+        "x_min": 1,
+        "x_max": 10,
+        "x_ticks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "dots": {
+          "values": [
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              9,
+              4
+            ]
+          ]
+        },
+        "alt": "4 dots at 2, 7 dots at 3, 7 dots at 4, 7 dots at 5, 10 dots at 6, 8 dots at 7, 3 dots at 8 and 4 dots at 9, stacked above a number line (a dot plot). Horizontal axis: Number of sixes in 30 rolls, 1 to 10."
+      }
+    },
+    "answer_verification": "10"
+  },
+  {
+    "question_id": "apstats-stat-stat-sampling-dist-hard-q09",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -423,8 +513,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "1200",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "800",
+        "rationale": "The SD shrinks with the square root of n."
       },
       {
         "id": "B",
@@ -433,8 +523,8 @@
       },
       {
         "id": "C",
-        "text": "800",
-        "rationale": "The SD shrinks with the square root of n."
+        "text": "1200",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "D",
@@ -454,7 +544,7 @@
     "answer_verification": "1600"
   },
   {
-    "question_id": "apstats-stat-stat-sampling-dist-hard-q11",
+    "question_id": "apstats-stat-stat-sampling-dist-hard-q10",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -474,13 +564,13 @@
       },
       {
         "id": "B",
-        "text": "Its shape cannot be known without the population's standard deviation",
-        "rationale": "The central limit theorem gives the shape."
+        "text": "It is skewed right with mean 70, like the population",
+        "rationale": "For large samples the central limit theorem applies."
       },
       {
         "id": "C",
-        "text": "It is skewed right with mean 70, like the population",
-        "rationale": "For large samples the central limit theorem applies."
+        "text": "Its shape cannot be known without the population's standard deviation",
+        "rationale": "The central limit theorem gives the shape."
       },
       {
         "id": "D",
@@ -499,6 +589,51 @@
     "answer_verification": "It is approximately normal with mean 70"
   },
   {
+    "question_id": "apstats-stat-stat-sampling-dist-hard-q11",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_sampling_dist",
+    "lesson_id": "apstats-stat-stat-sampling-dist-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sampling_distributions",
+    "prompt": "A statistic is used to estimate a parameter. What does it mean to say the statistic has low variability but high bias?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Its values change with the size of the population",
+        "rationale": "Separate the center (bias) of a sampling distribution from its spread (variability)."
+      },
+      {
+        "id": "B",
+        "text": "Its values from different samples are close together but centered away from the parameter",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Its values are close together and centered on the parameter",
+        "rationale": "Separate the center (bias) of a sampling distribution from its spread (variability)."
+      },
+      {
+        "id": "D",
+        "text": "Its values are spread out but centered on the parameter",
+        "rationale": "Separate the center (bias) of a sampling distribution from its spread (variability)."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Bias is about where the sampling distribution is centered; variability is about how spread out it is.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "variability",
+      "family:sm_concepts"
+    ],
+    "answer_verification": "Its values from different samples are close together but centered away from the parameter"
+  },
+  {
     "question_id": "apstats-stat-stat-sampling-dist-hard-q12",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
@@ -510,37 +645,105 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sampling_distributions",
-    "prompt": "A poll of 400 people and a poll of 1,600 people are taken from the same population by the same method. How do their sample proportions compare?",
+    "prompt": "A seed company says that 40% of a wildflower's seeds sprout. A gardener suspects that the true figure is higher. To see what chance alone would do, the result of 20 seeds when 40% of all seeds sprout is simulated 40 times. The dot plot shows the number of sprouting seeds in each of the 40 simulated sets. Suppose a result counts as convincing evidence when the simulation gives an estimated probability of 0.05 or less of a result at least that large. What is the smallest number of sprouting seeds that would be convincing?",
     "choices": [
       {
         "id": "A",
-        "text": "Both are unbiased, and the larger poll's proportion varies half as much",
-        "rationale": "Correct."
+        "text": "14",
+        "rationale": "14 would be convincing, but 13 already is: only 0 of the 40 sets had 13 or more."
       },
       {
         "id": "B",
-        "text": "The larger poll's proportion varies one-quarter as much",
-        "rationale": "Separate the center (bias) of a sampling distribution from its spread (variability)."
+        "text": "13",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "They have the same variability, because the population is the same",
-        "rationale": "Separate the center (bias) of a sampling distribution from its spread (variability)."
+        "text": "12",
+        "rationale": "3 of the 40 simulated sets had 12 or more, which is more than 5% of them."
       },
       {
         "id": "D",
-        "text": "The larger poll is less biased, with the same variability",
-        "rationale": "Separate the center (bias) of a sampling distribution from its spread (variability)."
+        "text": "11",
+        "rationale": "6 of the 40 simulated sets had 11 or more, which is more than 5% of them."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Sample size affects variability, not bias: √(p(1 − p)/n) is halved when n is multiplied by 4.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "5% of 40 simulated sets is 2. 0 of the sets had 13 or more (0), but 3 had 12 or more (0.075), so 13 is the smallest convincing number.",
+    "estimated_time_seconds": 120,
     "tags": [
+      "simulation",
+      "cutoff",
       "statistics",
-      "variability",
-      "family:sm_concepts"
+      "figure",
+      "graph",
+      "fig:sf_simulation",
+      "family:sf_simulation"
     ],
-    "answer_verification": "Both are unbiased, and the larger poll's proportion varies half as much"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Sprouting seeds in simulated sets of 20",
+        "x_label": "Number of seeds that sprout out of 20",
+        "x_min": 3,
+        "x_max": 13,
+        "x_ticks": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "dots": {
+          "values": [
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              12,
+              3
+            ]
+          ]
+        },
+        "alt": "1 dot at 4, 1 dot at 5, 4 dots at 6, 4 dots at 7, 11 dots at 8, 7 dots at 9, 6 dots at 10, 3 dots at 11 and 3 dots at 12, stacked above a number line (a dot plot). Horizontal axis: Number of seeds that sprout out of 20, 3 to 13."
+      }
+    },
+    "answer_verification": "13"
   }
 ]
