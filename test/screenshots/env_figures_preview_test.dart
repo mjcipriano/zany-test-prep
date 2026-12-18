@@ -68,7 +68,7 @@ void main() {
           .toList();
   setUpAll(() => loadRealFonts(emoji: true));
 
-  testWidgets('environmental science figure previews', skip: !kRealFontsAvailable, (
+  testWidgets('environmental figure previews', skip: !kRealFontsAvailable, (
     tester,
   ) async {
     // Tall enough for the tallest figure (a graph about 270 pixels high) under
