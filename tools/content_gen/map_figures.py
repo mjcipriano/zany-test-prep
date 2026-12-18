@@ -19,10 +19,12 @@ stress test, the second computation and the preview fixture
 from __future__ import annotations
 
 import functools
+import json
 import math
 import random
 import zlib
 from fractions import Fraction
+from pathlib import Path
 
 from . import figures as F
 from .ap_core import Degenerate, retrying, text
@@ -435,13 +437,16 @@ _KINDS = {
                   "The total amount of something at each place, such as the number of passengers using each airport"),
     "isoline": ("Isoline map", "Values between the lines have to be estimated, since the lines are drawn from a limited number of measurements",
                 "How a quantity changes continuously across a surface, such as rainfall or elevation"),
+    "cartogram": ("Cartogram", "Shapes and positions are distorted, so a place can be hard to recognize and to find",
+                  "How places compare in one quantity, such as population, with each place drawn at a size in proportion to it"),
 }
 
 
 _LOOKS = {"choropleth": "A choropleth map shades each area by the class its value falls in",
           "dot": "A dot distribution map scatters dots that each stand for a fixed number",
           "graduated": "A graduated symbol map draws a symbol at each place, larger where the total is larger",
-          "isoline": "An isoline map draws lines that join places with the same value"}
+          "isoline": "An isoline map draws lines that join places with the same value",
+          "cartogram": "A cartogram redraws each place at a size that matches its value, not its land area"}
 
 
 def _graduated(rng):
@@ -458,6 +463,31 @@ def _graduated(rng):
     alt = ("Circles of radius " + ", ".join(str(r) for r in sizes) + " stand at the centers of six provinces: " + ", ".join(n for n, _ in provinces)
            + ". A key shows that a larger circle means a larger city.")
     return F.diagram(els, alt=alt, height=196, caption="The largest city of each province")
+
+
+def _cartogram(rng):
+    """Six provinces as blocks whose areas are in proportion to their populations, in the two rows of the country."""
+    pops = [rng.choice([1, 2, 3, 4, 6, 8, 9, 12]) for _ in range(6)]
+    if len(set(pops)) < 4 or max(pops) < 6:
+        raise Degenerate("the blocks are too alike")
+    names = rng.choice(_PROVINCES)
+    side = lambda p: round(17 * math.sqrt(p), 1)                     # area in proportion to population
+    els, y = [], 12.0
+    for row in (0, 1):
+        row_names, row_pops = names[row * 3:row * 3 + 3], pops[row * 3:row * 3 + 3]
+        sides = [side(p) for p in row_pops]
+        slots = [max(sd, F.text_width(n, 10.5, True) + 6) for sd, n in zip(sides, row_names)]     # a name needs room under a small block
+        x = (W - sum(slots) - 20) / 2
+        tall = max(sides)
+        for name, sd, slot in zip(row_names, sides, slots):
+            els.append(F.rect(round(x + (slot - sd) / 2, 1), round(y + tall - sd, 1), sd, sd, stroke="ink", line_width=1.4, fill="accent"))
+            els.append(F.text(round(x + slot / 2, 1), round(y + tall + 9, 1), name, size="s"))
+            x += slot + 10
+        y += tall + 26
+    els.append(F.text(150, round(y + 4, 1), "Area of each block shows the number of people", size="s", weight="normal"))
+    alt = ("Blocks of area " + ", ".join(str(p) for p in pops) + " stand for six provinces: " + ", ".join(names)
+           + ". The blocks are squares in two rows of three; a note says that the area of each shows its number of people, in millions.")
+    return F.diagram(els, alt=alt, height=round(y + 16, 1), caption="The provinces by population")
 
 
 _SPOTS = {"northwest": (110, 66), "north": (150, 62), "northeast": (190, 66), "southwest": (110, 104), "south": (150, 108), "southeast": (190, 104)}
@@ -484,10 +514,11 @@ def _isolines(rng):
 
 @family
 def mf_map_type(rng, d):
-    """Four kinds of thematic map: name the kind; say what it is suited to show; name its weakness."""
+    """Five kinds of thematic map: name the kind; say what it is suited to show; name its weakness."""
     kind = rng.choice(list(_KINDS))
     fig = {"choropleth": lambda: _choropleth(rng)[-1], "dot": lambda: _dot_map(rng)[-1], "graduated": lambda: _graduated(rng),
-           "isoline": lambda: _isolines(rng)}[kind]()
+           "isoline": lambda: _isolines(rng),
+           "cartogram": lambda: _cartogram(rng)}[kind]()
     col = {"easy": 0, "medium": 2, "hard": 1}[d]
     prompt = {"easy": "Which kind of thematic map is shown?", "medium": "Which kind of information is a map of this type best suited to show?",
               "hard": "Which is a weakness of this type of map?"}[d]
@@ -498,6 +529,191 @@ def mf_map_type(rng, d):
                why={"choropleth": "Each area is shaded according to the class its value falls in",
                     "dot": "Each dot stands for a fixed number of the thing mapped and is placed roughly where it is found",
                     "graduated": "A symbol at each place is drawn larger where the total there is larger",
-                    "isoline": "Each line joins places that have the same value"}[kind] + f": {'an' if name[0] in 'ai' else 'a'} {name}."
+                    "isoline": "Each line joins places that have the same value",
+                    "cartogram": "Each place is drawn at a size that matches its value, whatever its real area"}[kind] + f": {'an' if name[0] in 'ai' else 'a'} {name}."
                    + {"easy": "", "medium": f" It is suited to this: {_KINDS[kind][2][0].lower() + _KINDS[kind][2][1:]}.",
                       "hard": f" Its weakness: {_KINDS[kind][1][0].lower() + _KINDS[kind][1][1:]}."}[d])
+
+
+# --------------------------------------------------------------------------- maps of real places: who belongs to what
+
+# Outlines: tools/content_gen/data/map_outlines.json, made from Natural Earth (public domain) by
+# tools/make_map_outlines.py, which says what the data leaves out. Borders are today's.
+_OUTLINES = json.loads((Path(__file__).parent / "data" / "map_outlines.json").read_text(encoding="utf-8"))["regions"]
+REAL_FAMILIES = []
+
+# Members as each organization's own site listed them in December 2026 (european-union.europa.eu, nato.int,
+# asean.org, au.int). A change of membership means a change here and in the copy kept by tools/audit/map_figures.py.
+EU = {"Austria", "Belgium", "Bulgaria", "Croatia", "Cyprus", "Czechia", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece",
+      "Hungary", "Ireland", "Italy", "Latvia", "Lithuania", "Luxembourg", "Malta", "Netherlands", "Poland", "Portugal", "Romania",
+      "Slovakia", "Slovenia", "Spain", "Sweden"}
+NATO = {"Albania", "Belgium", "Bulgaria", "Canada", "Croatia", "Czechia", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece",
+        "Hungary", "Iceland", "Italy", "Latvia", "Lithuania", "Luxembourg", "Montenegro", "Netherlands", "North Macedonia", "Norway",
+        "Poland", "Portugal", "Romania", "Slovakia", "Slovenia", "Spain", "Sweden", "Türkiye", "United Kingdom", "United States"}
+ASEAN = {"Brunei", "Cambodia", "Indonesia", "Laos", "Malaysia", "Myanmar", "Philippines", "Singapore", "Thailand", "Timor-Leste", "Vietnam"}
+AU = {"Algeria", "Angola", "Benin", "Botswana", "Burkina Faso", "Burundi", "Cabo Verde", "Cameroon", "Central African Republic", "Chad",
+      "Comoros", "Republic of the Congo", "Côte d'Ivoire", "DR Congo", "Djibouti", "Egypt", "Equatorial Guinea", "Eritrea", "Eswatini",
+      "Ethiopia", "Gabon", "Gambia", "Ghana", "Guinea", "Guinea-Bissau", "Kenya", "Lesotho", "Liberia", "Libya", "Madagascar", "Malawi",
+      "Mali", "Mauritania", "Mauritius", "Morocco", "Mozambique", "Namibia", "Niger", "Nigeria", "Rwanda", "Western Sahara",
+      "São Tomé and Príncipe", "Senegal", "Seychelles", "Sierra Leone", "Somalia", "South Africa", "South Sudan", "Sudan", "Tanzania",
+      "Togo", "Tunisia", "Uganda", "Zambia", "Zimbabwe"}
+assert (len(EU), len(NATO), len(ASEAN), len(AU)) == (27, 32, 11, 55)
+
+# key: (name as an answer, short name, region drawn, members, what kind of body it is, why a map of other states is not its map)
+_ORGS = {
+    "EU": ("The European Union (EU)", "the European Union", "europe", EU,
+           "An economic and political union whose members share a single market",
+           "The European Union is a union of European states, and Norway, the United Kingdom and Türkiye are not in it"),
+    "NATO": ("The North Atlantic Treaty Organization (NATO)", "NATO", "europe", NATO,
+             "A military alliance whose members agree to defend one another",
+             "NATO's members are in Europe and North America; Austria, Ireland and Switzerland are not among them"),
+    "ASEAN": ("The Association of Southeast Asian Nations (ASEAN)", "ASEAN", "southeast_asia", ASEAN,
+              "A regional association for cooperation among the states of Southeast Asia",
+              "ASEAN's members are the states of Southeast Asia"),
+    "AU": ("The African Union", "the African Union", "africa", AU,
+           "A continental union that promotes unity among the states of Africa",
+           "The African Union's members are the states of Africa"),
+}
+_OTHER_ORGS = [("The Arctic Council", "The Arctic Council has eight members, the states with land in the Arctic"),
+               ("Mercosur", "Mercosur is a trade bloc of South American states"),
+               ("The Organization of the Petroleum Exporting Countries (OPEC)", "OPEC's members are oil exporters, most of them in the Middle East and Africa"),
+               ("The World Trade Organization (WTO)", "Most of the world's states belong to the World Trade Organization, on every continent"),
+               ("The United Nations (UN)", "Nearly every state in the world belongs to the United Nations")]
+_OTHER_KINDS = [("A group of oil-exporting states that coordinates how much they produce", "That describes OPEC, whose members are spread over several continents."),
+                ("A forum for cooperation among the eight states with land in the Arctic", "That describes the Arctic Council.")]
+# where a letter goes: (longitude, latitude) well inside a state large enough to hold one
+_ANCHOR = {
+    "europe": {"Spain": (-3.7, 40.2), "France": (2.5, 47.0), "Germany": (10.3, 51.0), "Poland": (19.4, 52.1), "Sweden": (15.3, 61.5),
+               "Finland": (26.0, 63.0), "Romania": (25.0, 45.9), "Norway": (8.5, 61.0), "United Kingdom": (-1.5, 52.8),
+               "Türkiye": (33.0, 39.0), "Ukraine": (31.5, 49.0), "Belarus": (28.0, 53.5), "Switzerland": (8.2, 46.8),
+               "Serbia": (20.8, 44.0), "Austria": (14.2, 47.6), "Ireland": (-8.0, 53.2)},
+    "southeast_asia": {"Myanmar": (96.2, 21.5), "Thailand": (101.0, 15.8), "Vietnam": (108.0, 13.8), "Laos": (102.5, 19.6),
+                       "Cambodia": (104.9, 12.6), "Indonesia": (113.8, -0.8), "Philippines": (121.3, 16.8), "China": (104.0, 26.0),
+                       "India": (93.5, 25.5), "Papua New Guinea": (144.0, -6.5)},
+}
+_ZOOM = {"europe": 0.84, "southeast_asia": 1.0, "africa": 0.9}
+_REGION = {"europe": "Europe", "southeast_asia": "Southeast Asia", "africa": "Africa"}
+_AS_OF = 2026
+
+
+def real(fn):
+    drawn = family(fn)
+    FIGURE_FAMILIES.remove(drawn)                                    # these have a checker of their own shape; listed apart
+    REAL_FAMILIES.append(drawn)
+    return drawn
+
+
+def _place(region, lon, lat):
+    R, z = _OUTLINES[region], _ZOOM[region]
+    return (round((W - R["width"] * z) / 2 + (lon - R["west"]) * R["k"] * R["scale"] * z, 1), round(4 + (R["north"] - lat) * R["scale"] * z, 1))
+
+
+def _real_map(region, members, letters=(), what="Members"):
+    """A region with the members of an organization shaded and letters set on some states.
+
+    Every outline in the data is drawn, in the data's order (states by name, each state's outlines largest first)."""
+    R, z = _OUTLINES[region], _ZOOM[region]
+    ox = (W - R["width"] * z) / 2
+    shown = set(R["countries"])
+    els = []
+    for name, outlines in R["countries"].items():
+        style = {"fill": "accent"} if name in members else {"fill": "surface"}
+        for pts in outlines:
+            els.append(F.polygon([(round(ox + x * z, 1), round(4 + y * z, 1)) for x, y in pts], stroke="ink", line_width=0.7, **style))
+    for letter, name in letters:
+        x, y = _place(region, *_ANCHOR[region][name])
+        els.append(F.text(x, y, letter, halo=True))
+    ky = round(4 + R["height"] * z + 14, 1)
+    els += [F.rect(14, ky - 6, 16, 11, stroke="ink", line_width=1, fill="accent"), F.text(35, ky, what, anchor="start", size="s", weight="normal"),
+            F.rect(110, ky - 6, 16, 11, stroke="ink", line_width=1, fill="surface"),
+            F.text(131, ky, "Not members", anchor="start", size="s", weight="normal")]
+    inside = sorted(members & shown)
+    hidden = sorted(members - shown)
+    lead = "; ".join(f"{letter} marks {name} ({'shaded' if name in members else 'not shaded'})" for letter, name in letters)
+    alt = ((lead + ". " if lead else "") + "Shaded: " + ", ".join(inside) + f". This map of {_REGION[region]} draws each state in outline "
+           "with today's borders and shades some of them; a key calls the shaded states members."
+           + (f" Too small to show at this scale, or outside the frame: {', '.join(hidden)}." if hidden else ""))
+    return F.diagram(els, alt=alt, height=ky + 12, caption=f"{_REGION[region]}, {_AS_OF}")
+
+
+def _lettered(rng, names):
+    names = list(names)
+    rng.shuffle(names)
+    return list(zip("ABCD", names))
+
+
+@real
+def mf_org_map(rng, d):
+    """Members of a supranational organization on a map of real states: name the organization, or read which
+    lettered state is in it; tell the EU's map from NATO's, say what the organization is for, or find the state
+    that left; find the state that is in one of the two European organizations and not in the other."""
+    tags = ["supranational", "real_map"]
+    labelled = lambda region, pool: [n for n in _ANCHOR[region] if n in pool]
+    if d == "easy":
+        if rng.random() < 0.45:
+            key = rng.choice(list(_ORGS))
+            name, short, region, members, _, _ = _ORGS[key]
+            fig = _real_map(region, members)
+            rivals = [v for k, v in _ORGS.items() if k != key and not {key, k} == {"EU", "NATO"}]     # telling those two apart is the next tier
+            wrong = [(v[0], v[5] + ".") for v in rivals] + [(n, note + ".") for n, note in _OTHER_ORGS]
+            return ask(rng, fig, "The shaded states on the map are the members of which organization?", name, wrong, sub="maps",
+                       tags=tags + ["which"], why=f"The shaded states are the {_REGION[region]}an members of {short}." if region == "europe" else
+                       f"The shaded states are the members of {short}: " + ("every state of Africa." if key == "AU" else "the states of Southeast Asia."))
+        key = rng.choice(["EU", "NATO", "ASEAN"])
+        name, short, region, members, _, _ = _ORGS[key]
+        ins, outs = labelled(region, members), labelled(region, set(_ANCHOR[region]) - members)
+        want_member = rng.random() < 0.5
+        picks = [rng.choice(ins)] + rng.sample(outs, 3) if want_member else rng.sample(ins, 3) + [rng.choice(outs)]
+        letters = _lettered(rng, picks)
+        fig = _real_map(region, members, letters)
+        right = next(l for l, n in letters if (n in members) == want_member)
+        return ask(rng, fig, f"The map shades the members of {short} in {_AS_OF}. Which lettered state is "
+                             f"{'a member' if want_member else 'not a member'}?", right,
+                   [(l, f"{l} is on a state that is {'shaded: a member' if n in members else 'not shaded: not a member'}.") for l, n in letters if l != right],
+                   sub="maps", tags=tags + ["reading"],
+                   why=f"{right} is the only letter on a state that is {'shaded' if want_member else 'left unshaded'}, and the key calls the shaded states members.")
+    if d == "medium":
+        form = rng.choice(["pair", "kind", "kind", "left"])
+        if form == "pair":
+            key = rng.choice(["EU", "NATO"])
+            other = "NATO" if key == "EU" else "EU"
+            fig = _real_map("europe", _ORGS[key][3])
+            extra = rng.sample(_OTHER_ORGS + [(_ORGS["ASEAN"][0], _ORGS["ASEAN"][5]), (_ORGS["AU"][0], _ORGS["AU"][5])], 2)
+            return ask(rng, fig, "Two organizations named in this course have most of their members in Europe, and the map shades the "
+                                 "members of one of them. Which organization is it?", _ORGS[key][0],
+                       [(_ORGS[other][0], _ORGS[other][5] + ": compare them with the map.")] + [(n, note + ".") for n, note in extra],
+                       sub="maps", tags=tags + ["pair"], est=110,
+                       why=("Ireland and Austria are shaded, and Norway, the United Kingdom and Türkiye are not: the European Union."
+                            if key == "EU" else
+                            "Norway, the United Kingdom and Türkiye are shaded, and Ireland and Austria are not: NATO, here its European members."))
+        if form == "kind":
+            key = rng.choice(list(_ORGS))
+            name, short, region, members, kind, _ = _ORGS[key]
+            fig = _real_map(region, members)
+            wrong = [(v[4], f"That describes {v[1]}, whose members are not the states shaded here.") for k, v in _ORGS.items() if k != key] + _OTHER_KINDS
+            return ask(rng, fig, "The shaded states are the members of one organization. Which description fits that organization?", kind,
+                       wrong, sub="maps", tags=tags + ["purpose"], est=110, why=f"The map shades the members of {short}. {kind}: that is {short}.")
+        members = EU
+        picks = ["United Kingdom"] + rng.sample(["Norway", "Switzerland", "Türkiye", "Ukraine", "Belarus", "Serbia"], 3)
+        letters = _lettered(rng, picks)
+        fig = _real_map("europe", members, letters)
+        right = next(l for l, n in letters if n == "United Kingdom")
+        return ask(rng, fig, f"The map shades the members of the European Union in {_AS_OF}. Which lettered state was a member until 2020?",
+                   right, [(l, f"{l} marks {n}, which has never been a member of the European Union.") for l, n in letters if l != right],
+                   sub="maps", tags=tags + ["left"], est=110,
+                   why=f"{right} marks the United Kingdom, which left the European Union at the end of January 2020. The other three "
+                       "lettered states have never been members.")
+    neither = ["Switzerland", "Ukraine", "Belarus", "Serbia"]
+    if rng.random() < 0.5:
+        shown, asked, one = "EU", "NATO", rng.choice(["Norway", "United Kingdom", "Türkiye"])
+    else:
+        shown, asked, one = "NATO", "EU", rng.choice(["Austria", "Ireland"])
+    letters = _lettered(rng, [one] + rng.sample(neither, 3))
+    fig = _real_map("europe", _ORGS[shown][3], letters, what="Members" if shown == "EU" else "Members (in Europe)")
+    right = next(l for l, n in letters if n == one)
+    return ask(rng, fig, f"The map shades the {'members of the European Union' if shown == 'EU' else 'European members of NATO'} in {_AS_OF}. "
+                         f"Which lettered state, though not shaded, is a member of {_ORGS[asked][1]}?", right,
+               [(l, f"{l} marks {n}, which belongs to neither the European Union nor NATO.") for l, n in letters if l != right],
+               sub="maps", tags=tags + ["both"], est=120,
+               why=f"{right} marks {one}, which is in {_ORGS[asked][1]} but not in {_ORGS[shown][1]}. "
+                   f"{', '.join(n for _, n in sorted(letters) if n != one)} belong to neither.")

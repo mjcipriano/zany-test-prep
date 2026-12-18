@@ -15,8 +15,9 @@ import '../helpers/fonts.dart';
 
 // Phone previews (360 logical pixels wide, 3x) of the maps that the AP Human
 // Geography questions ask students to read: a choropleth map, a dot map, a
-// map of graduated circles and an isoline map of an invented country, and a
-// map of towns on a grid with a scale bar and a north arrow.
+// map of graduated circles, an isoline map and a cartogram of an invented
+// country, a map of towns on a grid with a scale bar and a north arrow, and
+// maps of real states with the members of an organization shaded.
 //
 // The figures are test/fixtures/map_figures.json, written by
 // `python3 tools/audit/map_figures.py fixture`: a list of
@@ -48,7 +49,7 @@ Future<void> _shoot(WidgetTester tester, String name) async {
 
 /// Figures also shot in the dark theme: a map shaded in three classes, a
 /// dot map, and the grid with its scale bar.
-const _alsoDark = {'mf_choropleth', 'mf_dot_map', 'mf_scale'};
+const _alsoDark = {'mf_choropleth', 'mf_dot_map', 'mf_scale', 'mf_org_map'};
 
 void main() {
   final entries =

@@ -181,6 +181,56 @@ class StressTests(unittest.TestCase):
             self.assertEqual(len({n[0] for n in row}), 6, "six provinces with six different first letters")
 
 
+class RealPlaceTests(unittest.TestCase):
+    """Maps of real states: the outlines, who belongs to what, and where the letters stand."""
+
+    def test_the_two_lists_of_members_agree_and_have_the_official_counts(self):
+        # typed twice from the organizations' own pages, once for the questions and once for the check
+        for key, members in (("EU", map_figures.EU), ("NATO", map_figures.NATO), ("ASEAN", map_figures.ASEAN), ("AU", map_figures.AU)):
+            self.assertEqual(members, audit.MEMBERS[key], key)
+        self.assertEqual([len(audit.MEMBERS[k]) for k in ("EU", "NATO", "ASEAN", "AU")], [27, 32, 11, 55])
+
+    def test_the_outlines_hold_every_member_but_those_too_small_or_out_of_frame(self):
+        missing = {"europe": {"EU": {"Malta"}, "NATO": {"Canada", "Iceland", "United States"}}, "southeast_asia": {"ASEAN": {"Singapore"}},
+                   "africa": {"AU": {"Cabo Verde", "Comoros", "Mauritius", "São Tomé and Príncipe", "Seychelles"}}}
+        for region, orgs in missing.items():
+            drawn = set(audit.OUTLINES[region]["countries"])
+            for key, hidden in orgs.items():
+                self.assertEqual(audit.MEMBERS[key] - drawn, hidden, f"{key} in {region}")
+        for name in ("N. Cyprus", "Somaliland", "Turkey", "Macedonia"):
+            for region in audit.OUTLINES.values():
+                self.assertNotIn(name, region["countries"])
+
+    def test_a_map_says_which_members_it_cannot_show(self):
+        fig = map_figures._real_map("europe", map_figures.EU)
+        self.assertIn("Too small to show at this scale, or outside the frame: Malta.", fig["alt"])
+        self.assertTrue(fig["alt"].startswith("Shaded: Austria, Belgium"))
+        self.assertEqual(figures.validate(fig), [])
+
+    def test_every_letter_stands_inside_its_state(self):
+        for region, table in map_figures._ANCHOR.items():
+            for name in table:
+                fig = map_figures._real_map(region, set(), [("A", name)])
+                body = {"stimulus": {"figure": fig}, "prompt": "", "choices": [], "correct_choice": ""}
+                _, _, letters = audit.read_real_map(body)
+                self.assertEqual(letters, {"A": name})
+
+    def test_the_states_asked_about_are_in_the_organizations_the_question_says(self):
+        # the facts the lettered questions turn on, stated here a third time, in words
+        eu, nato = audit.MEMBERS["EU"], audit.MEMBERS["NATO"]
+        for name in ("Norway", "United Kingdom", "Türkiye"):
+            self.assertTrue(name in nato and name not in eu, name)
+        for name in ("Austria", "Ireland"):
+            self.assertTrue(name in eu and name not in nato, name)
+        for name in ("Switzerland", "Ukraine", "Belarus", "Serbia"):
+            self.assertTrue(name not in eu and name not in nato, name)
+
+    def test_a_figure_of_real_states_stays_small_enough_to_ship(self):
+        for region in audit.OUTLINES:
+            fig = map_figures._real_map(region, set())
+            self.assertLess(len(json.dumps(fig, separators=(",", ":"))), 26000, region)
+
+
 class RegistrationTests(unittest.TestCase):
     SLOTS = ("mf_reading_maps", "mf_kinds_of_map")
 
@@ -190,8 +240,14 @@ class RegistrationTests(unittest.TestCase):
             for tier in TIERS:
                 names = [registry.family_name(fn) for fn in by_tier[tier]]
                 maps = [n for n in names if n in self.SLOTS]
+                if skill == "hug_governance":
+                    self.assertEqual(names[-1], "mf_org_map")                # members of organizations, on maps of real states
+                    self.assertLessEqual(1 / len(names), 0.25)
+                    used.add("mf_org_map")
+                    continue
                 if skill != "hug_thinking":
                     self.assertEqual(maps, [], skill)
+                    self.assertNotIn("mf_org_map", names)
                     continue
                 self.assertEqual(names[-2:], list(self.SLOTS))
                 self.assertLessEqual(len(maps) / len(names), 0.4)
@@ -211,7 +267,7 @@ class RegistrationTests(unittest.TestCase):
         path = ROOT / "content" / "exams" / "aphug" / "questions"
         if not path.exists():
             self.skipTest("content not generated")
-        n = maps = 0
+        n = maps = real = 0
         kinds = set()
         for file in sorted(path.rglob("*.json")):
             data = json.loads(file.read_text(encoding="utf-8"))
@@ -221,10 +277,14 @@ class RegistrationTests(unittest.TestCase):
                     n += 1
                     maps += bool(found)
                     kinds |= set(found)
+                elif q["skill"] == "hug_governance":
+                    self.assertLessEqual(set(found), {"fig:mf_org_map"})
+                    real += bool(found)
                 else:
                     self.assertFalse(found, q["skill"])
         self.assertTrue(0.2 <= maps / n <= 0.45, f"{maps} of {n} questions in Unit 1 show a map")
-        self.assertEqual(len(kinds), len(FAMILIES))
+        self.assertEqual(len(kinds), len(FAMILIES) - 1)
+        self.assertTrue(12 <= real <= 24, f"{real} questions show a map of real states")
 
     def test_the_lesson_has_a_screen_on_reading_maps(self):
         titles = [s["title"] for s in hug_gen.CONCEPT_CARDS["hug_thinking"]["screens"]]

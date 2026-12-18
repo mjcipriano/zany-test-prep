@@ -31,7 +31,8 @@ OVERLAPS = {
 # which kind a map is and what it can and cannot show among them.
 mf_reading_maps = _mf.mixed("mf_reading_maps", _mf.mf_choropleth, _mf.mf_dot_map, _mf.mf_scale)
 mf_kinds_of_map = _mf.mixed("mf_kinds_of_map", _mf.mf_map_type, _mf.mf_map_type, _mf.mf_scale, _mf.mf_choropleth, _mf.mf_dot_map)
-EXTRA = {"hug_thinking": [mf_reading_maps, mf_kinds_of_map]}
+# Unit 4 names six supranational organizations; four of them have members that a map of one region can show.
+EXTRA = {"hug_thinking": [mf_reading_maps, mf_kinds_of_map], "hug_governance": [_mf.mf_org_map]}
 
 
 def _t(skill, title, intro, block):
@@ -232,7 +233,19 @@ CONCEPT_CARDS["hug_thinking"]["screens"].append({
         "Choropleth map: each area is shaded by the class its rate falls in. It cannot show totals or differences inside an area.",
         "Dot distribution map: each dot stands for a fixed number. Count the dots and multiply; clusters show where the thing is concentrated.",
         "Graduated symbol map: a bigger symbol means a bigger total at that place. Isoline map: each line joins places with the same value.",
+        "Cartogram: each place is drawn at a size that matches its value, so shapes and positions are distorted.",
         "Scale bar: measure the distance on the map against the bar. A straight path across a grid is a hypotenuse, shorter than the path along the grid lines.",
+    ]})
+
+CONCEPT_CARDS["hug_governance"]["screens"].append({
+    "title": "Who belongs to what",
+    "body": "The exam expects you to know the main supranational organizations and roughly who is in them. A map of members is "
+            "read like any other: the key first, then the states.",
+    "key_points": [
+        "European Union: 27 states that share a single market. Norway, Switzerland, Türkiye and the United Kingdom (which left in 2020) are outside it.",
+        "NATO: a military alliance of 32 states in Europe and North America. Norway, Türkiye and the United Kingdom are in it; Austria, Ireland and Switzerland are not.",
+        "ASEAN: the states of Southeast Asia, eleven since Timor-Leste joined in 2025.",
+        "African Union: all 55 states of Africa.",
     ]})
 
 FAMILIES = table_of(*TOPICS)

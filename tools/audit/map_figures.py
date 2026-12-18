@@ -35,15 +35,38 @@ NUM = P._NUM
 expect, same, only, grab, right_of, fig_of, Mismatch = P.expect, P.same, P.only, P.grab, P.right_of, P.fig_of, P.Mismatch
 
 # What this file takes each kind of map to be good for, and its weakness, by a phrase of the statement.
-KIND_NAME = {"choropleth": "Choropleth map", "dot": "Dot distribution map", "graduated": "Graduated symbol map", "isoline": "Isoline map"}
-KIND_USE = {"choropleth": "rate or share", "dot": "clustered", "graduated": "total amount", "isoline": "changes continuously"}
-KIND_FLAW = {"choropleth": "single class", "dot": "merge", "graduated": "overlap", "isoline": "estimated"}
+KIND_NAME = {"choropleth": "Choropleth map", "dot": "Dot distribution map", "graduated": "Graduated symbol map", "isoline": "Isoline map",
+             "cartogram": "Cartogram"}
+KIND_USE = {"choropleth": "rate or share", "dot": "clustered", "graduated": "total amount", "isoline": "changes continuously",
+            "cartogram": "in proportion"}
+KIND_FLAW = {"choropleth": "single class", "dot": "merge", "graduated": "overlap", "isoline": "estimated", "cartogram": "distorted"}
+
+# Members of four organizations: this file's own copy, typed from the organizations' own lists (european-union.europa.eu,
+# nato.int, asean.org, au.int; December 2026), under the names the outline data uses.
+MEMBERS = {
+    "EU": "Austria Belgium Bulgaria Croatia Cyprus Czechia Denmark Estonia Finland France Germany Greece Hungary Ireland Italy Latvia "
+          "Lithuania Luxembourg Malta Netherlands Poland Portugal Romania Slovakia Slovenia Spain Sweden".split(),
+    "NATO": "Albania Belgium Bulgaria Canada Croatia Czechia Denmark Estonia Finland France Germany Greece Hungary Iceland Italy Latvia "
+            "Lithuania Luxembourg Montenegro Netherlands North_Macedonia Norway Poland Portugal Romania Slovakia Slovenia Spain Sweden "
+            "Türkiye United_Kingdom United_States".split(),
+    "ASEAN": "Brunei Cambodia Indonesia Laos Malaysia Myanmar Philippines Singapore Thailand Timor-Leste Vietnam".split(),
+    "AU": "Algeria Angola Benin Botswana Burkina_Faso Burundi Cabo_Verde Cameroon Central_African_Republic Chad Comoros "
+          "Republic_of_the_Congo Côte_d'Ivoire DR_Congo Djibouti Egypt Equatorial_Guinea Eritrea Eswatini Ethiopia Gabon Gambia Ghana "
+          "Guinea Guinea-Bissau Kenya Lesotho Liberia Libya Madagascar Malawi Mali Mauritania Mauritius Morocco Mozambique Namibia Niger "
+          "Nigeria Rwanda Western_Sahara São_Tomé_and_Príncipe Senegal Seychelles Sierra_Leone Somalia South_Africa South_Sudan Sudan "
+          "Tanzania Togo Tunisia Uganda Zambia Zimbabwe".split(),
+}
+MEMBERS = {k: {n.replace("_", " ") for n in v} for k, v in MEMBERS.items()}
+ORG_NAME = {"EU": "European Union", "NATO": "North Atlantic Treaty Organization", "ASEAN": "Association of Southeast Asian Nations",
+            "AU": "African Union"}
+ORG_KIND = {"EU": "single market", "NATO": "military alliance", "ASEAN": "Southeast Asia", "AU": "states of Africa"}
+OUTLINES = json.loads((ROOT / "tools" / "content_gen" / "data" / "map_outlines.json").read_text(encoding="utf-8"))["regions"]
 COMPASS = {(0, -1): "North", (1, -1): "Northeast", (1, 0): "East", (1, 1): "Southeast", (0, 1): "South", (-1, 1): "Southwest",
            (-1, 0): "West", (-1, -1): "Northwest"}
 
 
 def families():
-    return {registry.family_name(fn): fn for fn in map_figures.FIGURE_FAMILIES}
+    return {registry.family_name(fn): fn for fn in map_figures.FIGURE_FAMILIES + map_figures.REAL_FAMILIES}
 
 
 def within(p, corners):
@@ -57,6 +80,8 @@ def within(p, corners):
 
 def kind_of(fig):
     types = [e["type"] for e in fig["elements"]]
+    if "polygon" not in types and sum(t == "rect" for t in types) == 6:
+        return "cartogram"
     if "ellipse" in types:
         return "isoline"
     if any(e["type"] == "dots" and len(e["points"]) > 1 for e in fig["elements"]):
@@ -168,11 +193,74 @@ class Check:
             expect(sum(words in c["text"] for words in table.values()) == 1, body, f"cannot place {c['text']!r}")
 
 
+def read_real_map(body):
+    """(region, {state: shaded?}, {letter: state}) from the drawing.
+
+    The outlines are in the data file's order, so the n-th outline drawn is the n-th in the file: the region is the
+    one whose outlines match in number and in corners, a state's shading is its outlines' fill, and a letter belongs
+    to the state whose outline its point falls in."""
+    fig = fig_of(body)
+    polys = [e for e in fig["elements"] if e["type"] == "polygon"]
+    for region, data in OUTLINES.items():
+        order = [(name, pts) for name, outlines in data["countries"].items() for pts in outlines]
+        if len(order) == len(polys) and all(len(e["points"]) == len(pts) for e, (_, pts) in zip(polys, order)):
+            break
+    else:
+        raise Mismatch("the outlines drawn are not those of any region in the data")
+    shaded = {}
+    for e, (name, _) in zip(polys, order):
+        dark = e.get("fill") != "surface"
+        expect(shaded.setdefault(name, dark) == dark, body, f"{name} is shaded in one outline and not in another")
+    letters = {}
+    for e in fig["elements"]:
+        if e["type"] == "text" and e["text"] in "ABCD" and len(e["text"]) == 1:
+            home = {name for q, (name, _) in zip(polys, order) if within((e["x"], e["y"]), [tuple(p) for p in q["points"]])}
+            expect(len(home) == 1, body, f"letter {e['text']} is on {sorted(home) or 'no state'}")
+            letters[e["text"]] = home.pop()
+            expect(f"{e['text']} marks {letters[e['text']]} " in fig["alt"], body, f"the description misplaces letter {e['text']}")
+    drawn = sorted(n for n, dark in shaded.items() if dark)
+    expect("Shaded: " + ", ".join(drawn) + "." in fig["alt"], body, "the description lists other shaded states than the drawing")
+    return region, shaded, letters
+
+
+def org_of(body, shaded):
+    """The organization whose members, among the states drawn, are exactly the shaded ones."""
+    found = [k for k, members in MEMBERS.items() if {n for n, dark in shaded.items() if dark} == members & set(shaded)]
+    expect(len(found) == 1, body, f"the shaded states are the members of {found or 'no organization'}")
+    return found[0]
+
+
+def mf_org_map(self, body, tier):
+    region, shaded, letters = read_real_map(body)
+    org = org_of(body, shaded)
+    p = body["prompt"]
+    for key, name in (("EU", "European Union"), ("NATO", "NATO"), ("ASEAN", "ASEAN")):
+        if f"shades the members of the {name}" in p or f"shades the members of {name}" in p or f"European members of {name}" in p:
+            expect(org == key, body, f"the prompt says {name}; the shading is {org}'s")
+    if "members of which organization" in p or "Which organization is it" in p:
+        return only(body, lambda t: ORG_NAME[org] in t, ORG_NAME[org])
+    if "Which description fits" in p:
+        return only(body, lambda t: ORG_KIND[org] in t, ORG_KIND[org])
+    expect(len(letters) == 4, body, "four lettered states")
+    if "is a member?" in p or "is not a member?" in p:
+        want = "is a member?" in p
+        return only(body, lambda t: shaded[letters[t]] == want, "the lettered state that is shaded" if want else "the one that is not")
+    if "was a member until 2020" in p:
+        expect(org == "EU", body, "the state that left in 2020 left the European Union")
+        return only(body, lambda t: letters[t] == "United Kingdom", "the United Kingdom")
+    other = "NATO" if "is a member of NATO?" in p else "EU"
+    expect(other != org and "though not shaded" in p, body, "cannot read the question")
+    only(body, lambda t: not shaded[letters[t]] and letters[t] in MEMBERS[other], f"unshaded and in {other}")
+
+
+Check.mf_org_map = mf_org_map
+
+
 def recompute(name, body, tier):
     getattr(Check(), name)(body, tier)
 
 
-PREVIEW_TIER = {"mf_choropleth": "hard", "mf_scale": "hard", "mf_dot_map": "medium", "mf_map_type": "easy"}
+PREVIEW_TIER = {"mf_choropleth": "hard", "mf_scale": "hard", "mf_dot_map": "medium", "mf_map_type": "easy", "mf_org_map": "hard"}
 PREVIEW_SEED = {}
 PREVIEW_MORE = [("mf_scale", "easy", 3, "mf_scale_direction"), ("mf_scale", "medium", 5, "mf_scale_along"), ("mf_dot_map", "hard", 4, "mf_dot_map_share"),
                 ("mf_dot_map", "easy", 6, "mf_dot_map_easy"), ("mf_choropleth", "easy", 2, "mf_choropleth_easy"), ("mf_choropleth", "medium", 7, "mf_choropleth_count")]
@@ -188,6 +276,20 @@ def fixture():
         tier = ("medium", "hard")[i % 2]
         body = next(b for b in (P.typical(families()["mf_map_type"], tier, seed) for seed in range(1, 80)) if kind_of(fig_of(b)) == kind)
         out.append({"name": f"mf_map_type_{kind}", "tier": tier, "prompt": body["prompt"], "answer": right_of(body), "figure": fig_of(body)})
+    # the maps of real places: each region with each organization, and each kind of lettered question
+    wanted = {"easy": ["members of which organization", "is not a member?", "is a member?"],
+              "medium": ["Which organization is it", "Which description fits", "until 2020"], "hard": ["member of the European Union?"]}
+    for tier, phrases in wanted.items():
+        for phrase in phrases:
+            hits, seen = 0, set()
+            for seed in range(1, 200):
+                b = P.typical(families()["mf_org_map"], tier, seed)
+                region, shaded, _ = read_real_map(b)
+                key = (region, org_of(b, shaded))
+                if phrase in b["prompt"] and key not in seen and hits < (4 if "which organization" in phrase else 2 if "description" in phrase else 1):
+                    seen.add(key)
+                    hits += 1
+                    out.append({"name": f"mf_org_map_{tier}_{len(out)}", "tier": tier, "prompt": b["prompt"], "answer": right_of(b), "figure": fig_of(b)})
     return out
 
 
