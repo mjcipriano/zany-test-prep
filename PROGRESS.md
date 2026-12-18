@@ -117,13 +117,35 @@ Everything below is on the branch and waits for the owner's word before a merge 
     Members were typed twice from each organization's own site, once for the questions
     and once for the check, which reads the shading and the letters back from the drawing.
     The four organizations are among the six the course description names in Unit 4.
-  - *Still not done, and why.* Maps for the history courses: every outline available here
-    has today's borders, and a map of 1914 or 1648 drawn on them would be wrong. The
-    datasets of historical borders known to this session carry licences (GPL, or
-    non-commercial) that the owner would have to accept before they are bundled. The
-    Arctic Council and the UN are not drawn (one needs a polar map, the other is nearly
-    every state). World regions are not asked: the course description shows them only as
-    pictures, and regions' edges are, in its own words, contested.
+  - *More maps of real places* (after the owner said to keep going):
+    - The Arctic Council joins the four organizations, on a map that looks down on the
+      North Pole; Greenland is drawn with Denmark, the member.
+    - US History, Civil War topic: the United States in 1861 (`mf_union_1861`, 11
+      questions). The 34 states are today's outlines with West Virginia joined to
+      Virginia; the thirteen later states are one area, "Territories", with none of
+      their later borders. Shaded by what each state did, or unshaded with letters:
+      which state stayed in the Union with slavery, which seceded only after Fort
+      Sumter.
+    - European History, Cold War and contemporary Europe: the growth of the European
+      Union on today's Europe (`mf_eu_growth`, 10 questions): founders, 1995, the
+      eastern enlargement, the United Kingdom's exit. The course description's own words
+      are that the unions "grew in size and scope"; it names Brexit.
+    - Facts typed twice from official pages (arctic-council.org; the National Park
+      Service and the Library of Congress for secession; the Council of the EU's
+      timeline of accessions), once for the questions and once for the check.
+    - Every distinct map of these three families was rendered and looked at.
+  - *Still not done, and why.*
+    - Maps of the past other than 1861: Europe in 1648, 1815, 1914 or the Cold War, the
+      empires of World History, and US maps whose lines do not follow state borders
+      (the Louisiana Purchase, the Missouri Compromise line). The outlines here cannot
+      give those borders. The datasets of historical borders known to this session
+      carry licences (GPL, or non-commercial use) that the owner would have to accept.
+    - The United Nations: nearly every state is a member, so a map shows nothing, and
+      the few outlines left unshaded (Taiwan, Kosovo, Western Sahara, Palestine) would
+      be the whole question.
+    - World regions: the Human Geography course description was read again for them;
+      its text names no regions, so there is nothing official to check a map against.
+    - The seven European History claims listed only in the other account's session.
 
 ## Latest state (v3.7.0)
 

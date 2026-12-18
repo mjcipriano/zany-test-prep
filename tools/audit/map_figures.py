@@ -299,12 +299,11 @@ def mf_union_1861(self, body, tier):
             expect(lv == want, body, f"{name} is drawn at shading {lv}")
     else:
         expect("without shading" in p, body, "an unshaded map must say so")
-    if "What is true of the" in p:
-        phrase = {"strongly": "formed the Confederacy", "lightly": "allowed slavery but did not leave"}[re.search(r"of the (\w+) shaded", p).group(1)]
-        return only(body, lambda t: phrase in t, phrase)
     expect(len(letters) == 4 and "Territories" not in letters.values(), body, "four lettered states")
     if "which lettered state seceded?" in p:
         return only(body, lambda t: kind(letters[t]) == "seceded", "the state that seceded")
+    if "was a slave state that did not secede?" in p:
+        return only(body, lambda t: kind(letters[t]) == "stayed", "the slave state that stayed")
     if "was a free state?" in p:
         return only(body, lambda t: kind(letters[t]) == "free", "the free state")
     if "allowed slavery but stayed" in p:
@@ -328,7 +327,7 @@ def mf_eu_growth(self, body, tier):
     expect(set(JOINED) - set(level) == {"Malta"}, body, "every member but Malta is drawn")
     if two:
         expect("before 2004" in key[1] and "2004" in key[2] and "Not" in key[0], body, f"cannot read the key {key}")
-    if "best explains why the strongly shaded states joined" in p:
+    if "best explains why the states that its key marks" in p:
         east = "Bulgaria Croatia Czechia Estonia Hungary Latvia Lithuania Poland Romania Slovakia Slovenia".split()     # communist-ruled until 1989-91
         late = [n for n, y in JOINED.items() if y >= 2004]
         expect(two and all(n in late for n in east) and len(east) > len(late) / 2, body, "most of the later members")
@@ -397,7 +396,7 @@ def fixture():
                     hits += 1
                     out.append({"name": f"mf_org_map_{tier}_{len(out)}", "tier": tier, "prompt": b["prompt"], "answer": right_of(b), "figure": fig_of(b)})
     # the history maps: one of each kind of question
-    for name, tier, phrases in (("mf_union_1861", "easy", ["What is true of", "which lettered state seceded"]),
+    for name, tier, phrases in (("mf_union_1861", "easy", ["did not secede", "which lettered state seceded"]),
                                 ("mf_union_1861", "hard", ["Fort Sumter"]), ("mf_eu_growth", "easy", ["between 2004 and 2013"]),
                                 ("mf_eu_growth", "medium", ["founded", "joined in 1995"]), ("mf_eu_growth", "hard", ["best explains", "left in 2020"])):
         for phrase in phrases:

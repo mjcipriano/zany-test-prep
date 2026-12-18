@@ -18,7 +18,7 @@ left out.
 
 Two more regions are made differently:
 
-* "arctic": the lands north of 52 degrees, seen from above the North Pole
+* "arctic": the lands north of 45 degrees, seen from above the North Pole
   (azimuthal equidistant, the Greenwich meridian pointing down). The pieces
   into which the source cuts Russia at the 180th meridian are joined again.
   Greenland is drawn as part of Denmark, the member of the Arctic Council.
@@ -65,14 +65,14 @@ RENAME = {"Bosnia and Herz.": "Bosnia and Herzegovina", "Macedonia": "North Mace
 # where a letter may stand in the two regions made with their own projections: (longitude, latitude)
 ARCTIC_ANCHORS = {"Canada": (-105.0, 62.0), "Denmark": (-42.0, 72.0), "Russia": (95.0, 66.0), "United States": (-152.0, 65.0),
                   "Norway": (9.0, 61.2), "Sweden": (15.5, 62.0), "Finland": (26.0, 63.5), "Iceland": (-18.5, 64.9),
-                  "United Kingdom": (-2.0, 54.0), "Kazakhstan": (68.0, 53.5), "Belarus": (28.0, 53.6)}
+                  "United Kingdom": (-2.0, 53.5), "Kazakhstan": (68.0, 49.5), "Belarus": (28.0, 53.4)}
 LATER_STATES = ["Nevada", "Colorado", "Nebraska", "North Dakota", "South Dakota", "Montana", "Washington", "Idaho", "Wyoming", "Utah",
                 "Oklahoma", "New Mexico", "Arizona"]
 USA_ANCHORS = {"South Carolina": (-80.9, 33.9), "Mississippi": (-89.7, 32.7), "Alabama": (-86.8, 32.8), "Georgia": (-83.4, 32.7),
                "Texas": (-99.0, 31.5), "Louisiana": (-92.4, 31.0), "Florida": (-81.6, 28.5), "Virginia": (-78.6, 37.5),
                "North Carolina": (-79.2, 35.5), "Tennessee": (-86.5, 35.8), "Arkansas": (-92.4, 34.8), "Kentucky": (-85.3, 37.5),
                "Missouri": (-92.5, 38.4), "Ohio": (-82.8, 40.3), "Pennsylvania": (-77.8, 40.9), "New York": (-75.5, 43.0),
-               "Illinois": (-89.2, 40.0), "Iowa": (-93.5, 42.0), "California": (-120.0, 37.0), "Kansas": (-98.3, 38.5),
+               "Illinois": (-89.2, 40.0), "Iowa": (-93.5, 42.0), "California": (-119.7, 36.6), "Kansas": (-98.3, 38.5),
                "Indiana": (-86.3, 40.0), "Michigan": (-84.7, 43.5), "Wisconsin": (-89.8, 44.6), "Minnesota": (-94.3, 46.0),
                "Oregon": (-120.5, 43.9), "Maine": (-69.2, 45.3), "Territories": (-108.0, 41.0)}
 
@@ -142,7 +142,7 @@ def finish(by_name, tol, least):
     return dict(sorted(out.items()))
 
 
-def arctic(features, south=52.0, tol=0.8, least=6.0):
+def arctic(features, south=45.0, tol=0.8, least=6.0):
     from shapely.geometry import Point, Polygon
     from shapely.ops import unary_union
     scale = (W / 2 - 2) / (90 - south)

@@ -61,10 +61,16 @@
   each organization listed them in December 2026; Malta, Singapore and five island states
   of Africa are too small to show at that scale, and the questions do not turn on them.
   A change of membership means editing two lists (`map_figures.py` and
-  `tools/audit/map_figures.py`). No other real-place map is drawn. The history courses
-  have none: the outlines have today's borders, which are wrong for any map of the past,
-  and the datasets of historical borders known so far carry licences (GPL, or
-  non-commercial use only) that the owner would have to accept before they are bundled.
+  `tools/audit/map_figures.py`). The Arctic Council has a map seen from above the pole.
+  Two history courses have one map each, on borders right for its date: US History has
+  the states of 1861 (today's state outlines, West Virginia joined to Virginia, the later
+  states one unlined area of territories), and European History has the growth of the
+  European Union on Europe's borders since 1993. No other map of the past is drawn:
+  Europe in 1648, 1815, 1914 or the Cold War, the empires of World History, and US maps
+  whose lines do not follow state borders need historical borders, and the datasets
+  known so far carry licences (GPL, or non-commercial use only) that the owner would
+  have to accept before they are bundled. The United Nations is not mapped (nearly every
+  state is a member).
   World regions, migration routes and hearths are not mapped either. AP CSP has robot-grid programs (the grid
   is drawn in text characters), a reading set and two-answer questions; a two-answer
   question is answered by choosing the right pair of statements from four pairs, because

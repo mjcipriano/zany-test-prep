@@ -820,37 +820,23 @@ def _usa(shaded=True, letters=()):
 
 @history("apush", "period_5")
 def mf_union_1861(rng, d):
-    """The states in 1861: what a shading means, or which lettered state seceded; which lettered state was a
+    """The states in 1861: which lettered state the key shows as seceded, free or neither; which lettered state was a
     slave state that stayed in the Union; which seceded only after Fort Sumter, or before Lincoln took office."""
     tags = ["civil_war", "secession"]
     free = [n for n in _anchored("usa_1861") if n not in CONFEDERACY and n not in BORDER_STATES and n != "Territories"]
     south = [n for n in _anchored("usa_1861") if n in CONFEDERACY]
     border = [n for n in _anchored("usa_1861") if n in BORDER_STATES]
     if d == "easy":
-        if rng.random() < 0.4:
-            which = rng.choice([2, 1])
-            fig = _usa()
-            meanings = {2: "They declared that they had left the Union and formed the Confederacy",
-                        1: "They allowed slavery but did not leave the Union"}
-            wrong = [(meanings[3 - which], f"That is true of the {'lightly' if which == 2 else 'strongly'} shaded states: see the key."),
-                     ("They had abolished slavery before the war and stayed in the Union", "Those are the free states, which the map leaves unshaded."),
-                     ("They were territories that had not yet been admitted as states", "The territories are the area in the west named on the map."),
-                     ("They voted for Abraham Lincoln in the election of 1860", "All of Lincoln's electoral votes came from free states."),
-                     ("They were admitted to the Union during the war", "Kansas had just been admitted; West Virginia and Nevada came during the war, and none is shaded this way.")]
-            return ask(rng, fig, f"The map shows the United States in 1861. What is true of the {'strongly' if which == 2 else 'lightly'} "
-                                 f"shaded states?", meanings[which], wrong, sub="maps", tags=tags + ["key"],
-                       why=(f"The key gives the strong shading to the eleven states that seceded in 1860 and 1861; they formed the Confederacy."
-                            if which == 2 else "The key gives the light shading to Delaware, Kentucky, Maryland and Missouri, the slave states "
-                                               "that stayed in the Union, often called the border states."))
-        want = rng.choice(["seceded", "free"])
-        pool = south if want == "seceded" else free
-        rest = (free + border) if want == "seceded" else south + border
+        # every easy question is read off the key; none names a shading by its strength, which the dark theme turns round
+        want = rng.choice(["seceded", "free", "stayed"])
+        pool = {"seceded": south, "free": free, "stayed": border}[want]
+        rest = [n for n in south + free + border if n not in pool]
         letters = _lettered(rng, [rng.choice(pool)] + rng.sample(rest, 3))
         fig = _usa(letters=letters)
         right = next(l for l, n in letters if n in pool)
         say = lambda n: "seceded" if n in CONFEDERACY else "a slave state that stayed in the Union" if n in BORDER_STATES else "a free state"
         return ask(rng, fig, f"The map shows the United States in 1861. According to its key, which lettered state "
-                             f"{'seceded' if want == 'seceded' else 'was a free state'}?", right,
+                             f"{ {'seceded': 'seceded', 'free': 'was a free state', 'stayed': 'was a slave state that did not secede'}[want]}?", right,
                    [(l, f"The key shows {n} as {say(n)}.") for l, n in letters if l != right], sub="maps", tags=tags + ["reading"],
                    why=f"{right} marks {dict(letters)[right]}, which the key shows as {say(dict(letters)[right])}.")
     if d == "medium":
@@ -963,9 +949,9 @@ def mf_eu_growth(rng, d):
     wrong = [("Most had left the Union during the Cold War and were readmitted once it ended", "No state had left: these states had never been members."),
              ("Most had been members of NATO since 1949 and were admitted to the Union last", "None of them was in NATO before 1999; most had been in the Warsaw Pact or inside the Soviet Union."),
              ("Most had refused membership until the euro replaced their own currencies", "Joining the Union comes before adopting the euro, not after."),
-             ("Most were neutral states that joined once the Soviet Union allowed them to", "The neutral states (Austria, Finland, Sweden) joined in 1995 and are in the lighter class."),
+             ("Most were neutral states that joined once the Soviet Union allowed them to", "The neutral states (Austria, Finland, Sweden) joined in 1995 and are among the earlier members."),
              ("Most had been colonies of the earlier members and joined on gaining independence", "These are European states; none was a colony of the earlier members.")]
-    return ask(rng, fig, f"The map shows the European Union in {_AS_OF}. Which statement best explains why the strongly shaded states joined "
-                         "later than the lightly shaded ones?", right, wrong, sub="maps", tags=tags + ["cause"], est=120,
+    return ask(rng, fig, f"The map shows the European Union in {_AS_OF}. Which statement best explains why the states that its key marks "
+                         "“Joined 2004–2013” joined so much later than the others?", right, wrong, sub="maps", tags=tags + ["cause"], est=120,
                why="Eight of the ten states that joined in 2004, and Bulgaria and Romania in 2007, had been communist states or Soviet "
                    "republics. They applied after 1989 and were admitted once they met the Union's political and economic conditions.")

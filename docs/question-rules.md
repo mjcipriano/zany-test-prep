@@ -254,6 +254,14 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   it (who is a member, since when) is typed from the body's own page, with the month, and
   a second time in the check. The `alt` names the shaded states and says which members
   are too small to show; no question turns on a state the map cannot show.
+- A map of the past is drawn only when its borders can be right. Today's outlines serve
+  when the borders asked about have not moved (the states of 1861 that exist today) and
+  what has moved can be undone by joining outlines (West Virginia into Virginia, the
+  later states into one area of territories with no lines inside it). A border that
+  would have to be invented is a reason not to draw the map.
+- A map family used in a second course carries that course's tags, not the first's, and
+  shares its place in the topic with an existing family when the topic has one map's
+  worth of facts: one question in nine, not one in four.
 - "Every figure was looked at" means every distinct figure in the generated content,
   rendered by the app's own code, not one draw per family. A sample finds the faults of
   a layout; the faults of one unlucky draw (a long name, a short list) need them all.
