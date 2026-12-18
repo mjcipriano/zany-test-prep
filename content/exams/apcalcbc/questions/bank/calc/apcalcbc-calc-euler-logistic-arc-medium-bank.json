@@ -10,39 +10,222 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "What is the length of the curve y = (2/3)x^(3/2) from x = 0 to x = 8?",
+    "subskill": "logistic",
+    "prompt": "The graph shows the population P of bacteria in a dish, in thousands, t years after counting began. The population grows logistically. At what time t, in years, is the population growing fastest?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "That is only the horizontal distance."
-      },
-      {
-        "id": "B",
-        "text": "52/3",
+        "text": "4",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "0",
+        "rationale": "Growth is slow at the start, when the population is small."
+      },
+      {
         "id": "C",
-        "text": "26",
-        "rationale": "The antiderivative of √(1 + x) is (2/3)(1 + x)^(3/2)."
+        "text": "8",
+        "rationale": "Growth is fastest where the curve is steepest, at half the carrying capacity."
       },
       {
         "id": "D",
-        "text": "18",
-        "rationale": "Subtract the value at the lower limit."
+        "text": "10",
+        "rationale": "By then the curve has nearly levelled off."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "y′ = √x, so the length is ∫ √(1 + x) dx = (2/3)(1 + x)^(3/2) from 0 to 8 = 52/3.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Logistic growth is fastest when P is half the carrying capacity: P = 40, which the curve reaches at t = 4.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "integration",
-      "arc-length",
-      "family:bi_arc_length"
+      "graph",
+      "logistic",
+      "inflection",
+      "family:gb_logistic"
     ],
-    "answer_verification": "val=52/3"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Population of bacteria in a dish",
+        "x_label": "t (years)",
+        "y_label": "P",
+        "x_min": 0,
+        "x_max": 10,
+        "y_min": 0,
+        "y_max": 100,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "y_ticks": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                10
+              ],
+              [
+                0.31,
+                11.4
+              ],
+              [
+                0.62,
+                13
+              ],
+              [
+                0.94,
+                14.7
+              ],
+              [
+                1.25,
+                16.6
+              ],
+              [
+                1.56,
+                18.7
+              ],
+              [
+                1.88,
+                21
+              ],
+              [
+                2.19,
+                23.4
+              ],
+              [
+                2.5,
+                26
+              ],
+              [
+                2.81,
+                28.8
+              ],
+              [
+                3.12,
+                31.6
+              ],
+              [
+                3.44,
+                34.6
+              ],
+              [
+                3.75,
+                37.6
+              ],
+              [
+                4.06,
+                40.6
+              ],
+              [
+                4.38,
+                43.6
+              ],
+              [
+                4.69,
+                46.6
+              ],
+              [
+                5,
+                49.5
+              ],
+              [
+                5.31,
+                52.4
+              ],
+              [
+                5.62,
+                55
+              ],
+              [
+                5.94,
+                57.6
+              ],
+              [
+                6.25,
+                59.9
+              ],
+              [
+                6.56,
+                62.1
+              ],
+              [
+                6.88,
+                64.2
+              ],
+              [
+                7.19,
+                66
+              ],
+              [
+                7.5,
+                67.7
+              ],
+              [
+                7.81,
+                69.2
+              ],
+              [
+                8.12,
+                70.5
+              ],
+              [
+                8.44,
+                71.7
+              ],
+              [
+                8.75,
+                72.8
+              ],
+              [
+                9.06,
+                73.7
+              ],
+              [
+                9.38,
+                74.5
+              ],
+              [
+                9.69,
+                75.3
+              ],
+              [
+                10,
+                75.9
+              ]
+            ],
+            "curve": true,
+            "color": "accent",
+            "label_at": "none"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 80
+          }
+        ],
+        "alt": "S-shaped curve from (0, 10) through (4, 40), levelling off just below a dashed horizontal line at 80. It bends upward until (4, 40), where it is steepest, and bends downward after that. Horizontal axis: t (years), 0 to 10. Vertical axis: P, 0 to 100. Grid lines every 1 and 20."
+      }
+    },
+    "answer_verification": "4"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0002",
@@ -55,39 +238,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "What is the length of the line segment y = (3/4)x from x = 0 to x = 12?",
+    "subskill": "logistic",
+    "prompt": "A population P satisfies dP/dt = 0.4P(1 − P/1000). At what population size is P growing fastest?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "That is only the vertical distance."
+        "text": "0",
+        "rationale": "At P = 0 the growth rate is 0."
       },
       {
         "id": "B",
-        "text": "21",
-        "rationale": "Use the Pythagorean theorem, not a sum of the legs."
+        "text": "1000",
+        "rationale": "At the carrying capacity the growth rate is 0."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "That is only the horizontal distance."
+        "text": "250",
+        "rationale": "The growth rate, a parabola in P, peaks at half the capacity."
       },
       {
         "id": "D",
-        "text": "15",
+        "text": "500",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "y′ = 3/4, so the length is ∫ √(1 + 9/16) dx = (5/4)(12) = 15.",
+    "explanation": "dP/dt is a downward parabola in P with zeros at 0 and 1000; it peaks midway, at 500.",
     "estimated_time_seconds": 80,
     "tags": [
-      "integration",
-      "arc-length",
-      "family:bi_arc_length"
+      "logistic",
+      "family:bi_logistic"
     ],
-    "answer_verification": "val=15"
+    "answer_verification": "val=500"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0003",
@@ -101,7 +283,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "logistic",
-    "prompt": "A population P satisfies dP/dt = 3P(1 − P/500). At what population size is P growing fastest?",
+    "prompt": "A population P satisfies dP/dt = 0.5P(1 − P/400). At what population size is P growing fastest?",
     "choices": [
       {
         "id": "A",
@@ -110,28 +292,28 @@
       },
       {
         "id": "B",
-        "text": "125",
+        "text": "100",
         "rationale": "The growth rate, a parabola in P, peaks at half the capacity."
       },
       {
         "id": "C",
-        "text": "250",
+        "text": "200",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "500",
+        "text": "400",
         "rationale": "At the carrying capacity the growth rate is 0."
       }
     ],
     "correct_choice": "C",
-    "explanation": "dP/dt is a downward parabola in P with zeros at 0 and 500; it peaks midway, at 250.",
+    "explanation": "dP/dt is a downward parabola in P with zeros at 0 and 400; it peaks midway, at 200.",
     "estimated_time_seconds": 80,
     "tags": [
       "logistic",
       "family:bi_logistic"
     ],
-    "answer_verification": "val=250"
+    "answer_verification": "val=200"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0004",
@@ -144,41 +326,994 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = x + y with f(2) = 4. What is the approximation for f(3) from Euler's method with 2 steps of size 1/2?",
+    "subskill": "logistic",
+    "prompt": "A population P satisfies dP/dt = 0.5P(1 − P/800). At what population size is P growing fastest?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "Multiply each slope by the step size."
+        "text": "400",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "Use the stated number of steps."
+        "text": "800",
+        "rationale": "At the carrying capacity the growth rate is 0."
       },
       {
         "id": "C",
-        "text": "101/12",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "200",
+        "rationale": "The growth rate, a parabola in P, peaks at half the capacity."
       },
       {
         "id": "D",
-        "text": "47/4",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "At P = 0 the growth rate is 0."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Step by step: slope 6 gives y ≈ 7 at x = 5/2; slope 19/2 gives y ≈ 47/4 at x = 3.",
+    "correct_choice": "A",
+    "explanation": "dP/dt is a downward parabola in P with zeros at 0 and 800; it peaks midway, at 400.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "logistic",
+      "family:bi_logistic"
+    ],
+    "answer_verification": "val=400"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0005",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = y − x with f(0) = 0. What is the approximation for f(1) from Euler's method with 2 steps of size 1/2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-1/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "-43/12",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "Multiply each slope by the step size."
+      },
+      {
+        "id": "D",
+        "text": "11/4",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Step by step: slope 0 gives y ≈ 0 at x = 1/2; slope −1/2 gives y ≈ −1/4 at x = 1.",
     "estimated_time_seconds": 80,
     "tags": [
       "euler",
       "family:bi_euler"
     ],
-    "answer_verification": "val=47/4"
+    "answer_verification": "val=-1/4"
   },
   {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0005",
+    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0006",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = y − x with f(1) = −1. What is the approximation for f(2) from Euler's method with 2 steps of size 1/2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-3",
+        "rationale": "Multiply each slope by the step size."
+      },
+      {
+        "id": "B",
+        "text": "-2",
+        "rationale": "Use the stated number of steps."
+      },
+      {
+        "id": "C",
+        "text": "-19/4",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "-15/4",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Step by step: slope −2 gives y ≈ −2 at x = 3/2; slope −7/2 gives y ≈ −15/4 at x = 2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "euler",
+      "family:bi_euler"
+    ],
+    "answer_verification": "val=-15/4"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0007",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = x + y with f(2) = 2. What is the approximation for f(3) from Euler's method with 2 steps of size 1/2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6",
+        "rationale": "Multiply each slope by the step size."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "Use the stated number of steps."
+      },
+      {
+        "id": "C",
+        "text": "21/4",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "29/4",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Step by step: slope 4 gives y ≈ 4 at x = 5/2; slope 13/2 gives y ≈ 29/4 at x = 3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "euler",
+      "family:bi_euler"
+    ],
+    "answer_verification": "val=29/4"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0008",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_length",
+    "prompt": "What is the length of the curve y = (2/3)x^(3/2) from x = 8 to x = 15?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "128/3",
+        "rationale": "Subtract the value at the lower limit."
+      },
+      {
+        "id": "B",
+        "text": "7",
+        "rationale": "That is only the horizontal distance."
+      },
+      {
+        "id": "C",
+        "text": "37",
+        "rationale": "The antiderivative of √(1 + x) is (2/3)(1 + x)^(3/2)."
+      },
+      {
+        "id": "D",
+        "text": "74/3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "y′ = √x, so the length is ∫ √(1 + x) dx = (2/3)(1 + x)^(3/2) from 8 to 15 = 74/3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "arc-length",
+      "family:bi_arc_length"
+    ],
+    "answer_verification": "val=74/3"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0009",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "logistic",
+    "prompt": "A population P satisfies dP/dt = 0.2P(1 − P/400). At what population size is P growing fastest?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "100",
+        "rationale": "The growth rate, a parabola in P, peaks at half the capacity."
+      },
+      {
+        "id": "B",
+        "text": "200",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "400",
+        "rationale": "At the carrying capacity the growth rate is 0."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "At P = 0 the growth rate is 0."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "dP/dt is a downward parabola in P with zeros at 0 and 400; it peaks midway, at 200.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "logistic",
+      "family:bi_logistic"
+    ],
+    "answer_verification": "val=200"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0010",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "logistic",
+    "prompt": "The graph shows the population P of bacteria in a dish, in thousands, t years after counting began. The population grows logistically. At what time t, in years, is the population growing fastest?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "Growth is slow at the start, when the population is small."
+      },
+      {
+        "id": "C",
+        "text": "2.5",
+        "rationale": "Find where the population is half the carrying capacity."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Find where the curve is steepest."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Logistic growth is fastest when P is half the carrying capacity: P = 30, which the curve reaches at t = 5.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "logistic",
+      "inflection",
+      "family:gb_logistic"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Population of bacteria in a dish",
+        "x_label": "t (years)",
+        "y_label": "P",
+        "x_min": 0,
+        "x_max": 12,
+        "y_min": 0,
+        "y_max": 75,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "y_ticks": [
+          0,
+          15,
+          30,
+          45,
+          60,
+          75
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                7.5
+              ],
+              [
+                0.38,
+                8.51
+              ],
+              [
+                0.75,
+                9.63
+              ],
+              [
+                1.12,
+                10.87
+              ],
+              [
+                1.5,
+                12.23
+              ],
+              [
+                1.88,
+                13.72
+              ],
+              [
+                2.25,
+                15.32
+              ],
+              [
+                2.62,
+                17.04
+              ],
+              [
+                3,
+                18.88
+              ],
+              [
+                3.38,
+                20.82
+              ],
+              [
+                3.75,
+                22.84
+              ],
+              [
+                4.12,
+                24.94
+              ],
+              [
+                4.5,
+                27.09
+              ],
+              [
+                4.88,
+                29.27
+              ],
+              [
+                5.25,
+                31.46
+              ],
+              [
+                5.62,
+                33.63
+              ],
+              [
+                6,
+                35.77
+              ],
+              [
+                6.38,
+                37.84
+              ],
+              [
+                6.75,
+                39.84
+              ],
+              [
+                7.12,
+                41.74
+              ],
+              [
+                7.5,
+                43.54
+              ],
+              [
+                7.88,
+                45.23
+              ],
+              [
+                8.25,
+                46.79
+              ],
+              [
+                8.62,
+                48.23
+              ],
+              [
+                9,
+                49.55
+              ],
+              [
+                9.38,
+                50.75
+              ],
+              [
+                9.75,
+                51.84
+              ],
+              [
+                10.12,
+                52.81
+              ],
+              [
+                10.5,
+                53.69
+              ],
+              [
+                10.88,
+                54.46
+              ],
+              [
+                11.25,
+                55.16
+              ],
+              [
+                11.62,
+                55.77
+              ],
+              [
+                12,
+                56.31
+              ]
+            ],
+            "curve": true,
+            "color": "accent",
+            "label_at": "none"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 60
+          }
+        ],
+        "alt": "S-shaped curve from (0, 7.5) through (5, 30), levelling off just below a dashed horizontal line at 60. It bends upward until (5, 30), where it is steepest, and bends downward after that. Horizontal axis: t (years), 0 to 12. Vertical axis: P, 0 to 75. Grid lines every 1 and 15."
+      }
+    },
+    "answer_verification": "5"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0011",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "logistic",
+    "prompt": "The graph shows the population P of rabbits on an island, t years after counting began. The population grows logistically. At what time t, in years, is the population growing fastest?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "By then the curve has nearly levelled off."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "Growth is fastest where the curve is steepest, at half the carrying capacity."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "Growth is slow at the start, when the population is small."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Logistic growth is fastest when P is half the carrying capacity: P = 300, which the curve reaches at t = 4.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "logistic",
+      "inflection",
+      "family:gb_logistic"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Population of rabbits on an island",
+        "x_label": "t (years)",
+        "y_label": "P",
+        "x_min": 0,
+        "x_max": 10,
+        "y_min": 0,
+        "y_max": 750,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "y_ticks": [
+          0,
+          150,
+          300,
+          450,
+          600,
+          750
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                75
+              ],
+              [
+                0.31,
+                85.6
+              ],
+              [
+                0.62,
+                97.3
+              ],
+              [
+                0.94,
+                110.4
+              ],
+              [
+                1.25,
+                124.7
+              ],
+              [
+                1.56,
+                140.4
+              ],
+              [
+                1.88,
+                157.4
+              ],
+              [
+                2.19,
+                175.7
+              ],
+              [
+                2.5,
+                195.2
+              ],
+              [
+                2.81,
+                215.7
+              ],
+              [
+                3.12,
+                237.1
+              ],
+              [
+                3.44,
+                259.2
+              ],
+              [
+                3.75,
+                281.8
+              ],
+              [
+                4.06,
+                304.6
+              ],
+              [
+                4.38,
+                327.3
+              ],
+              [
+                4.69,
+                349.7
+              ],
+              [
+                5,
+                371.6
+              ],
+              [
+                5.31,
+                392.6
+              ],
+              [
+                5.62,
+                412.8
+              ],
+              [
+                5.94,
+                431.8
+              ],
+              [
+                6.25,
+                449.5
+              ],
+              [
+                6.56,
+                466
+              ],
+              [
+                6.88,
+                481.2
+              ],
+              [
+                7.19,
+                495
+              ],
+              [
+                7.5,
+                507.5
+              ],
+              [
+                7.81,
+                518.8
+              ],
+              [
+                8.12,
+                528.9
+              ],
+              [
+                8.44,
+                537.9
+              ],
+              [
+                8.75,
+                545.9
+              ],
+              [
+                9.06,
+                552.9
+              ],
+              [
+                9.38,
+                559.1
+              ],
+              [
+                9.69,
+                564.5
+              ],
+              [
+                10,
+                569.3
+              ]
+            ],
+            "curve": true,
+            "color": "accent",
+            "label_at": "none"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 600
+          }
+        ],
+        "alt": "S-shaped curve from (0, 75) through (4, 300), levelling off just below a dashed horizontal line at 600. It bends upward until (4, 300), where it is steepest, and bends downward after that. Horizontal axis: t (years), 0 to 10. Vertical axis: P, 0 to 750. Grid lines every 1 and 150."
+      }
+    },
+    "answer_verification": "4"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0012",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "logistic",
+    "prompt": "The graph shows the population P of trout in a pond, t years after counting began. The population grows logistically. What is the population at the moment it is growing fastest?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "30",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "15",
+        "rationale": "That is the starting population, when growth is still slow."
+      },
+      {
+        "id": "C",
+        "text": "22",
+        "rationale": "Growth is fastest at half the carrying capacity."
+      },
+      {
+        "id": "D",
+        "text": "60",
+        "rationale": "At the carrying capacity the growth rate is 0."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The growth rate kP(L − P) is greatest when P = L/2. The carrying capacity is 60, so P = 30.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "logistic",
+      "inflection",
+      "family:gb_logistic"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Population of trout in a pond",
+        "x_label": "t (years)",
+        "y_label": "P",
+        "x_min": 0,
+        "x_max": 11,
+        "y_min": 0,
+        "y_max": 75,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "y_ticks": [
+          0,
+          15,
+          30,
+          45,
+          60,
+          75
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                15
+              ],
+              [
+                0.34,
+                16.46
+              ],
+              [
+                0.69,
+                18.01
+              ],
+              [
+                1.03,
+                19.63
+              ],
+              [
+                1.38,
+                21.33
+              ],
+              [
+                1.72,
+                23.09
+              ],
+              [
+                2.06,
+                24.9
+              ],
+              [
+                2.41,
+                26.75
+              ],
+              [
+                2.75,
+                28.63
+              ],
+              [
+                3.09,
+                30.51
+              ],
+              [
+                3.44,
+                32.4
+              ],
+              [
+                3.78,
+                34.26
+              ],
+              [
+                4.12,
+                36.09
+              ],
+              [
+                4.47,
+                37.88
+              ],
+              [
+                4.81,
+                39.61
+              ],
+              [
+                5.16,
+                41.27
+              ],
+              [
+                5.5,
+                42.85
+              ],
+              [
+                5.84,
+                44.35
+              ],
+              [
+                6.19,
+                45.76
+              ],
+              [
+                6.53,
+                47.08
+              ],
+              [
+                6.88,
+                48.31
+              ],
+              [
+                7.22,
+                49.45
+              ],
+              [
+                7.56,
+                50.5
+              ],
+              [
+                7.91,
+                51.46
+              ],
+              [
+                8.25,
+                52.35
+              ],
+              [
+                8.59,
+                53.15
+              ],
+              [
+                8.94,
+                53.88
+              ],
+              [
+                9.28,
+                54.53
+              ],
+              [
+                9.62,
+                55.13
+              ],
+              [
+                9.97,
+                55.66
+              ],
+              [
+                10.31,
+                56.14
+              ],
+              [
+                10.66,
+                56.57
+              ],
+              [
+                11,
+                56.96
+              ]
+            ],
+            "curve": true,
+            "color": "accent",
+            "label_at": "none"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 60
+          }
+        ],
+        "alt": "S-shaped curve from (0, 15) through (3, 30), levelling off just below a dashed horizontal line at 60. It bends upward until (3, 30), where it is steepest, and bends downward after that. Horizontal axis: t (years), 0 to 11. Vertical axis: P, 0 to 75. Grid lines every 1 and 15."
+      }
+    },
+    "answer_verification": "30"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0013",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_length",
+    "prompt": "What is the length of the line segment y = (3/4)x from x = 0 to x = 16?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "28",
+        "rationale": "Use the Pythagorean theorem, not a sum of the legs."
+      },
+      {
+        "id": "B",
+        "text": "16",
+        "rationale": "That is only the horizontal distance."
+      },
+      {
+        "id": "C",
+        "text": "20",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "12",
+        "rationale": "That is only the vertical distance."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "y′ = 3/4, so the length is ∫ √(1 + 9/16) dx = (5/4)(16) = 20.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "arc-length",
+      "family:bi_arc_length"
+    ],
+    "answer_verification": "val=20"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0014",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -198,21 +1333,21 @@
       },
       {
         "id": "B",
-        "text": "14/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "3",
         "rationale": "That is only the horizontal distance."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "7",
         "rationale": "The antiderivative of √(1 + x) is (2/3)(1 + x)^(3/2)."
+      },
+      {
+        "id": "D",
+        "text": "14/3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "D",
     "explanation": "y′ = √x, so the length is ∫ √(1 + x) dx = (2/3)(1 + x)^(3/2) from 0 to 3 = 14/3.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -223,7 +1358,140 @@
     "answer_verification": "val=14/3"
   },
   {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0006",
+    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0015",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = x + y with f(1) = −1. What is the approximation for f(2) from Euler's method with 2 steps of size 1/2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3/4",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "-7/4",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "-1",
+        "rationale": "Multiply each slope by the step size."
+      },
+      {
+        "id": "D",
+        "text": "-3/4",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Step by step: slope 0 gives y ≈ −1 at x = 3/2; slope 1/2 gives y ≈ −3/4 at x = 2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "euler",
+      "family:bi_euler"
+    ],
+    "answer_verification": "val=-3/4"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0016",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_length",
+    "prompt": "What is the length of the line segment y = (3/4)x from x = 0 to x = 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "That is only the vertical distance."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "That is only the horizontal distance."
+      },
+      {
+        "id": "C",
+        "text": "7",
+        "rationale": "Use the Pythagorean theorem, not a sum of the legs."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "y′ = 3/4, so the length is ∫ √(1 + 9/16) dx = (5/4)(4) = 5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "arc-length",
+      "family:bi_arc_length"
+    ],
+    "answer_verification": "val=5"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0017",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "eulers_method",
+    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(1) = −2. What is the approximation for f(2) from Euler's method with 2 steps of size 1/2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-11/6",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "3/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "Use the stated number of steps."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "Multiply each slope by the step size."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Step by step: slope 4 gives y ≈ 0 at x = 3/2; slope 3 gives y ≈ 3/2 at x = 2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "euler",
+      "family:bi_euler"
+    ],
+    "answer_verification": "val=3/2"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0018",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -234,7 +1502,277 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "logistic",
-    "prompt": "The graph shows the population P of rabbits on an island, t years after counting began. The population grows logistically. At what time t, in years, is the population growing fastest?",
+    "prompt": "The graph shows the population P of deer in a forest, t years after counting began. The population grows logistically. What is the population at the moment it is growing fastest?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "200",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "100",
+        "rationale": "That is the starting population, when growth is still slow."
+      },
+      {
+        "id": "C",
+        "text": "400",
+        "rationale": "At the carrying capacity the growth rate is 0."
+      },
+      {
+        "id": "D",
+        "text": "300",
+        "rationale": "Growth is fastest at half the carrying capacity."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The growth rate kP(L − P) is greatest when P = L/2. The carrying capacity is 400, so P = 200.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "logistic",
+      "inflection",
+      "family:gb_logistic"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Population of deer in a forest",
+        "x_label": "t (years)",
+        "y_label": "P",
+        "x_min": 0,
+        "x_max": 7,
+        "y_min": 0,
+        "y_max": 500,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "y_ticks": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                100
+              ],
+              [
+                0.219,
+                109.3
+              ],
+              [
+                0.438,
+                119.1
+              ],
+              [
+                0.656,
+                129.4
+              ],
+              [
+                0.875,
+                140.1
+              ],
+              [
+                1.094,
+                151.2
+              ],
+              [
+                1.312,
+                162.7
+              ],
+              [
+                1.531,
+                174.4
+              ],
+              [
+                1.75,
+                186.3
+              ],
+              [
+                1.969,
+                198.3
+              ],
+              [
+                2.188,
+                210.3
+              ],
+              [
+                2.406,
+                222.2
+              ],
+              [
+                2.625,
+                234
+              ],
+              [
+                2.844,
+                245.5
+              ],
+              [
+                3.062,
+                256.8
+              ],
+              [
+                3.281,
+                267.6
+              ],
+              [
+                3.5,
+                278
+              ],
+              [
+                3.719,
+                288
+              ],
+              [
+                3.938,
+                297.4
+              ],
+              [
+                4.156,
+                306.3
+              ],
+              [
+                4.375,
+                314.6
+              ],
+              [
+                4.594,
+                322.4
+              ],
+              [
+                4.812,
+                329.7
+              ],
+              [
+                5.031,
+                336.4
+              ],
+              [
+                5.25,
+                342.5
+              ],
+              [
+                5.469,
+                348.2
+              ],
+              [
+                5.688,
+                353.4
+              ],
+              [
+                5.906,
+                358.1
+              ],
+              [
+                6.125,
+                362.4
+              ],
+              [
+                6.344,
+                366.3
+              ],
+              [
+                6.562,
+                369.8
+              ],
+              [
+                6.781,
+                373
+              ],
+              [
+                7,
+                375.9
+              ]
+            ],
+            "curve": true,
+            "color": "accent",
+            "label_at": "none"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 400
+          }
+        ],
+        "alt": "S-shaped curve from (0, 100) through (2, 200), levelling off just below a dashed horizontal line at 400. It bends upward until (2, 200), where it is steepest, and bends downward after that. Horizontal axis: t (years), 0 to 7. Vertical axis: P, 0 to 500. Grid lines every 1 and 100."
+      }
+    },
+    "answer_verification": "200"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0019",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_length",
+    "prompt": "What is the length of the line segment y = (3/4)x from x = 0 to x = 12?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "9",
+        "rationale": "That is only the vertical distance."
+      },
+      {
+        "id": "C",
+        "text": "12",
+        "rationale": "That is only the horizontal distance."
+      },
+      {
+        "id": "D",
+        "text": "21",
+        "rationale": "Use the Pythagorean theorem, not a sum of the legs."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "y′ = 3/4, so the length is ∫ √(1 + 9/16) dx = (5/4)(12) = 15.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "arc-length",
+      "family:bi_arc_length"
+    ],
+    "answer_verification": "val=15"
+  },
+  {
+    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0020",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differential_equations",
+    "skill": "euler_logistic_arc",
+    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "logistic",
+    "prompt": "The graph shows the population P of bacteria in a dish, in thousands, t years after counting began. The population grows logistically. At what time t, in years, is the population growing fastest?",
     "choices": [
       {
         "id": "A",
@@ -270,7 +1808,7 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Population of rabbits on an island",
+        "caption": "Population of bacteria in a dish",
         "x_label": "t (years)",
         "y_label": "P",
         "x_min": 0,
@@ -450,1174 +1988,5 @@
       }
     },
     "answer_verification": "3"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0007",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(2) = −1. What is the approximation for f(3) from Euler's method with 2 steps of size 1/2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "13/4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Multiply each slope by the step size."
-      },
-      {
-        "id": "C",
-        "text": "19/4",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "3/2",
-        "rationale": "Use the stated number of steps."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Step by step: slope 5 gives y ≈ 3/2 at x = 5/2; slope 7/2 gives y ≈ 13/4 at x = 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "euler",
-      "family:bi_euler"
-    ],
-    "answer_verification": "val=13/4"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0008",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "logistic",
-    "prompt": "A population P satisfies dP/dt = 0.2P(1 − P/1000). At what population size is P growing fastest?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "At P = 0 the growth rate is 0."
-      },
-      {
-        "id": "B",
-        "text": "500",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "250",
-        "rationale": "The growth rate, a parabola in P, peaks at half the capacity."
-      },
-      {
-        "id": "D",
-        "text": "1000",
-        "rationale": "At the carrying capacity the growth rate is 0."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "dP/dt is a downward parabola in P with zeros at 0 and 1000; it peaks midway, at 500.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "logistic",
-      "family:bi_logistic"
-    ],
-    "answer_verification": "val=500"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0009",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "logistic",
-    "prompt": "The graph shows the population P of fish in a lake, t years after counting began. The population grows logistically. What is the population at the moment it is growing fastest?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "That is ten times too small: check the decimal point."
-      },
-      {
-        "id": "B",
-        "text": "22",
-        "rationale": "Growth is fastest at half the carrying capacity."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "That is the starting population, when growth is still slow."
-      },
-      {
-        "id": "D",
-        "text": "30",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The growth rate kP(L − P) is greatest when P = L/2. The carrying capacity is 60, so P = 30.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "graph",
-      "logistic",
-      "inflection",
-      "family:gb_logistic"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Population of fish in a lake",
-        "x_label": "t (years)",
-        "y_label": "P",
-        "x_min": 0,
-        "x_max": 11,
-        "y_min": 0,
-        "y_max": 75,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11
-        ],
-        "y_ticks": [
-          0,
-          15,
-          30,
-          45,
-          60,
-          75
-        ],
-        "lines": [
-          {
-            "label": "",
-            "points": [
-              [
-                0,
-                15
-              ],
-              [
-                0.34,
-                16.46
-              ],
-              [
-                0.69,
-                18.01
-              ],
-              [
-                1.03,
-                19.63
-              ],
-              [
-                1.38,
-                21.33
-              ],
-              [
-                1.72,
-                23.09
-              ],
-              [
-                2.06,
-                24.9
-              ],
-              [
-                2.41,
-                26.75
-              ],
-              [
-                2.75,
-                28.63
-              ],
-              [
-                3.09,
-                30.51
-              ],
-              [
-                3.44,
-                32.4
-              ],
-              [
-                3.78,
-                34.26
-              ],
-              [
-                4.12,
-                36.09
-              ],
-              [
-                4.47,
-                37.88
-              ],
-              [
-                4.81,
-                39.61
-              ],
-              [
-                5.16,
-                41.27
-              ],
-              [
-                5.5,
-                42.85
-              ],
-              [
-                5.84,
-                44.35
-              ],
-              [
-                6.19,
-                45.76
-              ],
-              [
-                6.53,
-                47.08
-              ],
-              [
-                6.88,
-                48.31
-              ],
-              [
-                7.22,
-                49.45
-              ],
-              [
-                7.56,
-                50.5
-              ],
-              [
-                7.91,
-                51.46
-              ],
-              [
-                8.25,
-                52.35
-              ],
-              [
-                8.59,
-                53.15
-              ],
-              [
-                8.94,
-                53.88
-              ],
-              [
-                9.28,
-                54.53
-              ],
-              [
-                9.62,
-                55.13
-              ],
-              [
-                9.97,
-                55.66
-              ],
-              [
-                10.31,
-                56.14
-              ],
-              [
-                10.66,
-                56.57
-              ],
-              [
-                11,
-                56.96
-              ]
-            ],
-            "curve": true,
-            "color": "accent",
-            "label_at": "none"
-          }
-        ],
-        "hlines": [
-          {
-            "y": 60
-          }
-        ],
-        "alt": "S-shaped curve from (0, 15) through (3, 30), levelling off just below a dashed horizontal line at 60. It bends upward until (3, 30), where it is steepest, and bends downward after that. Horizontal axis: t (years), 0 to 11. Vertical axis: P, 0 to 75. Grid lines every 1 and 15."
-      }
-    },
-    "answer_verification": "30"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0010",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "What is the length of the curve y = (2/3)x^(3/2) from x = 8 to x = 15?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "37",
-        "rationale": "The antiderivative of √(1 + x) is (2/3)(1 + x)^(3/2)."
-      },
-      {
-        "id": "B",
-        "text": "74/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "7",
-        "rationale": "That is only the horizontal distance."
-      },
-      {
-        "id": "D",
-        "text": "128/3",
-        "rationale": "Subtract the value at the lower limit."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "y′ = √x, so the length is ∫ √(1 + x) dx = (2/3)(1 + x)^(3/2) from 8 to 15 = 74/3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "integration",
-      "arc-length",
-      "family:bi_arc_length"
-    ],
-    "answer_verification": "val=74/3"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0011",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = x·y with f(2) = 1. What is the approximation for f(3) from Euler's method with 2 steps of size 1/2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "Use the stated number of steps."
-      },
-      {
-        "id": "B",
-        "text": "9/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "Multiply each slope by the step size."
-      },
-      {
-        "id": "D",
-        "text": "11/2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Step by step: slope 2 gives y ≈ 2 at x = 5/2; slope 5 gives y ≈ 9/2 at x = 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "euler",
-      "family:bi_euler"
-    ],
-    "answer_verification": "val=9/2"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0012",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(1) = 3. What is the approximation for f(2) from Euler's method with 2 steps of size 1/2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "11/4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Multiply each slope by the step size."
-      },
-      {
-        "id": "C",
-        "text": "5/2",
-        "rationale": "Use the stated number of steps."
-      },
-      {
-        "id": "D",
-        "text": "17/4",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Step by step: slope −1 gives y ≈ 5/2 at x = 3/2; slope 1/2 gives y ≈ 11/4 at x = 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "euler",
-      "family:bi_euler"
-    ],
-    "answer_verification": "val=11/4"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0013",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = x·y with f(2) = 1. What is the approximation for f(3) from Euler's method with 2 steps of size 1/2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Multiply each slope by the step size."
-      },
-      {
-        "id": "B",
-        "text": "7",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "Use the stated number of steps."
-      },
-      {
-        "id": "D",
-        "text": "9/2",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Step by step: slope 2 gives y ≈ 2 at x = 5/2; slope 5 gives y ≈ 9/2 at x = 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "euler",
-      "family:bi_euler"
-    ],
-    "answer_verification": "val=9/2"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0014",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "logistic",
-    "prompt": "The graph shows the population P of rabbits on an island, t years after counting began. The population grows logistically. What is the population at the moment it is growing fastest?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15",
-        "rationale": "That is the starting population, when growth is still slow."
-      },
-      {
-        "id": "B",
-        "text": "30",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "60",
-        "rationale": "At the carrying capacity the growth rate is 0."
-      },
-      {
-        "id": "D",
-        "text": "22",
-        "rationale": "Growth is fastest at half the carrying capacity."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The growth rate kP(L − P) is greatest when P = L/2. The carrying capacity is 60, so P = 30.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "graph",
-      "logistic",
-      "inflection",
-      "family:gb_logistic"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Population of rabbits on an island",
-        "x_label": "t (years)",
-        "y_label": "P",
-        "x_min": 0,
-        "x_max": 11,
-        "y_min": 0,
-        "y_max": 75,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11
-        ],
-        "y_ticks": [
-          0,
-          15,
-          30,
-          45,
-          60,
-          75
-        ],
-        "lines": [
-          {
-            "label": "",
-            "points": [
-              [
-                0,
-                15
-              ],
-              [
-                0.34,
-                16.46
-              ],
-              [
-                0.69,
-                18.01
-              ],
-              [
-                1.03,
-                19.63
-              ],
-              [
-                1.38,
-                21.33
-              ],
-              [
-                1.72,
-                23.09
-              ],
-              [
-                2.06,
-                24.9
-              ],
-              [
-                2.41,
-                26.75
-              ],
-              [
-                2.75,
-                28.63
-              ],
-              [
-                3.09,
-                30.51
-              ],
-              [
-                3.44,
-                32.4
-              ],
-              [
-                3.78,
-                34.26
-              ],
-              [
-                4.12,
-                36.09
-              ],
-              [
-                4.47,
-                37.88
-              ],
-              [
-                4.81,
-                39.61
-              ],
-              [
-                5.16,
-                41.27
-              ],
-              [
-                5.5,
-                42.85
-              ],
-              [
-                5.84,
-                44.35
-              ],
-              [
-                6.19,
-                45.76
-              ],
-              [
-                6.53,
-                47.08
-              ],
-              [
-                6.88,
-                48.31
-              ],
-              [
-                7.22,
-                49.45
-              ],
-              [
-                7.56,
-                50.5
-              ],
-              [
-                7.91,
-                51.46
-              ],
-              [
-                8.25,
-                52.35
-              ],
-              [
-                8.59,
-                53.15
-              ],
-              [
-                8.94,
-                53.88
-              ],
-              [
-                9.28,
-                54.53
-              ],
-              [
-                9.62,
-                55.13
-              ],
-              [
-                9.97,
-                55.66
-              ],
-              [
-                10.31,
-                56.14
-              ],
-              [
-                10.66,
-                56.57
-              ],
-              [
-                11,
-                56.96
-              ]
-            ],
-            "curve": true,
-            "color": "accent",
-            "label_at": "none"
-          }
-        ],
-        "hlines": [
-          {
-            "y": 60
-          }
-        ],
-        "alt": "S-shaped curve from (0, 15) through (3, 30), levelling off just below a dashed horizontal line at 60. It bends upward until (3, 30), where it is steepest, and bends downward after that. Horizontal axis: t (years), 0 to 11. Vertical axis: P, 0 to 75. Grid lines every 1 and 15."
-      }
-    },
-    "answer_verification": "30"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0015",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = y − x with f(0) = −2. What is the approximation for f(1) from Euler's method with 2 steps of size 1/2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-29/4",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "-3",
-        "rationale": "Use the stated number of steps."
-      },
-      {
-        "id": "C",
-        "text": "-4",
-        "rationale": "Multiply each slope by the step size."
-      },
-      {
-        "id": "D",
-        "text": "-19/4",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Step by step: slope −2 gives y ≈ −3 at x = 1/2; slope −7/2 gives y ≈ −19/4 at x = 1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "euler",
-      "family:bi_euler"
-    ],
-    "answer_verification": "val=-19/4"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0016",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = y − x with f(0) = 2. What is the approximation for f(1) from Euler's method with 2 steps of size 1/2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "25/4",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Multiply each slope by the step size."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "Use the stated number of steps."
-      },
-      {
-        "id": "D",
-        "text": "17/4",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Step by step: slope 2 gives y ≈ 3 at x = 1/2; slope 5/2 gives y ≈ 17/4 at x = 1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "euler",
-      "family:bi_euler"
-    ],
-    "answer_verification": "val=17/4"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0017",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = x + y with f(2) = 2. What is the approximation for f(3) from Euler's method with 2 steps of size 1/2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "Multiply each slope by the step size."
-      },
-      {
-        "id": "B",
-        "text": "69/4",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "29/4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "Use the stated number of steps."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Step by step: slope 4 gives y ≈ 4 at x = 5/2; slope 13/2 gives y ≈ 29/4 at x = 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "euler",
-      "family:bi_euler"
-    ],
-    "answer_verification": "val=29/4"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0018",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = x·y with f(0) = −1. What is the approximation for f(1) from Euler's method with 2 steps of size 1/2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-1",
-        "rationale": "Multiply each slope by the step size."
-      },
-      {
-        "id": "B",
-        "text": "-23/12",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "-5/4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "-1/4",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Step by step: slope 0 gives y ≈ −1 at x = 1/2; slope −1/2 gives y ≈ −5/4 at x = 1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "euler",
-      "family:bi_euler"
-    ],
-    "answer_verification": "val=-5/4"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0019",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "logistic",
-    "prompt": "The graph shows the population P of fish in a lake, t years after counting began. The population grows logistically. At what time t, in years, is the population growing fastest?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "Growth is slow at the start, when the population is small."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "Find where the population is half the carrying capacity."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "By then the curve has nearly levelled off."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Logistic growth is fastest when P is half the carrying capacity: P = 20, which the curve reaches at t = 2.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "graph",
-      "logistic",
-      "inflection",
-      "family:gb_logistic"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Population of fish in a lake",
-        "x_label": "t (years)",
-        "y_label": "P",
-        "x_min": 0,
-        "x_max": 7,
-        "y_min": 0,
-        "y_max": 50,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7
-        ],
-        "y_ticks": [
-          0,
-          10,
-          20,
-          30,
-          40,
-          50
-        ],
-        "lines": [
-          {
-            "label": "",
-            "points": [
-              [
-                0,
-                10
-              ],
-              [
-                0.219,
-                10.93
-              ],
-              [
-                0.438,
-                11.91
-              ],
-              [
-                0.656,
-                12.94
-              ],
-              [
-                0.875,
-                14.01
-              ],
-              [
-                1.094,
-                15.12
-              ],
-              [
-                1.312,
-                16.27
-              ],
-              [
-                1.531,
-                17.44
-              ],
-              [
-                1.75,
-                18.63
-              ],
-              [
-                1.969,
-                19.83
-              ],
-              [
-                2.188,
-                21.03
-              ],
-              [
-                2.406,
-                22.22
-              ],
-              [
-                2.625,
-                23.4
-              ],
-              [
-                2.844,
-                24.55
-              ],
-              [
-                3.062,
-                25.68
-              ],
-              [
-                3.281,
-                26.76
-              ],
-              [
-                3.5,
-                27.8
-              ],
-              [
-                3.719,
-                28.8
-              ],
-              [
-                3.938,
-                29.74
-              ],
-              [
-                4.156,
-                30.63
-              ],
-              [
-                4.375,
-                31.46
-              ],
-              [
-                4.594,
-                32.24
-              ],
-              [
-                4.812,
-                32.97
-              ],
-              [
-                5.031,
-                33.64
-              ],
-              [
-                5.25,
-                34.25
-              ],
-              [
-                5.469,
-                34.82
-              ],
-              [
-                5.688,
-                35.34
-              ],
-              [
-                5.906,
-                35.81
-              ],
-              [
-                6.125,
-                36.24
-              ],
-              [
-                6.344,
-                36.63
-              ],
-              [
-                6.562,
-                36.98
-              ],
-              [
-                6.781,
-                37.3
-              ],
-              [
-                7,
-                37.59
-              ]
-            ],
-            "curve": true,
-            "color": "accent",
-            "label_at": "none"
-          }
-        ],
-        "hlines": [
-          {
-            "y": 40
-          }
-        ],
-        "alt": "S-shaped curve from (0, 10) through (2, 20), levelling off just below a dashed horizontal line at 40. It bends upward until (2, 20), where it is steepest, and bends downward after that. Horizontal axis: t (years), 0 to 7. Vertical axis: P, 0 to 50. Grid lines every 1 and 10."
-      }
-    },
-    "answer_verification": "2"
-  },
-  {
-    "question_id": "apcalcbc-calc-euler-logistic-arc-medium-b0020",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differential_equations",
-    "skill": "euler_logistic_arc",
-    "lesson_id": "apcalcbc-calc-euler-logistic-arc-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_length",
-    "prompt": "What is the length of the line segment y = (3/4)x from x = 0 to x = 16?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "12",
-        "rationale": "That is only the vertical distance."
-      },
-      {
-        "id": "D",
-        "text": "16",
-        "rationale": "That is only the horizontal distance."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "y′ = 3/4, so the length is ∫ √(1 + 9/16) dx = (5/4)(16) = 20.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "integration",
-      "arc-length",
-      "family:bi_arc_length"
-    ],
-    "answer_verification": "val=20"
   }
 ]

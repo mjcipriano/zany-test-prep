@@ -10,39 +10,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "convergence_tests",
-    "prompt": "Which series (summed from n = 1 to ∞) diverges?",
+    "subskill": "geometric_series",
+    "prompt": "What is the sum of the series ∑ 3(2/5)ⁿ, taken from n = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "∑ (−1)ⁿ/n",
-        "rationale": "It converges: an alternating series whose terms decrease to 0."
+        "text": "6/7",
+        "rationale": "Use 1 − r in the denominator."
       },
       {
         "id": "B",
-        "text": "∑ (2/3)ⁿ",
-        "rationale": "It converges: a geometric series with |r| < 1."
-      },
-      {
-        "id": "C",
-        "text": "∑ 2ⁿ/n²",
+        "text": "2",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "6/5",
+        "rationale": "That is only the first term."
+      },
+      {
         "id": "D",
-        "text": "∑ 1/n³",
-        "rationale": "It converges: a p-series with p = 3 > 1."
+        "text": "5",
+        "rationale": "The series starts at n = 1, so its first term is ar."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "∑ 2ⁿ/n² diverges: the ratio test gives limit 2.",
+    "correct_choice": "B",
+    "explanation": "The first term is 6/5 and the ratio is 2/5: S = 6/5/(3/5) = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "series",
-      "convergence",
-      "family:se_tests"
+      "geometric",
+      "family:se_geometric"
     ],
-    "answer_verification": "∑ 2ⁿ/n²"
+    "answer_verification": "val=2"
   },
   {
     "question_id": "apcalcbc-calc-series-convergence-medium-b0002",
@@ -55,42 +55,312 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "geometric_series",
-    "prompt": "What is the sum of the series ∑ 9(1/4)ⁿ, taken from n = 1 to ∞?",
+    "subskill": "p_series",
+    "prompt": "Does the series whose nth term is 1 / n^(1/2), for n ≥ 1, converge or diverge?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "It diverges, because its terms do not approach 0",
+        "rationale": "The terms do approach 0."
       },
       {
         "id": "B",
-        "text": "9/5",
-        "rationale": "Use 1 − r in the denominator."
+        "text": "It diverges, because p ≤ 1",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "The series starts at n = 1, so its first term is ar."
+        "text": "It converges, because p > 1",
+        "rationale": "Compare the exponent with 1."
       },
       {
         "id": "D",
-        "text": "9/4",
-        "rationale": "That is only the first term."
+        "text": "It converges, because its terms approach 0",
+        "rationale": "Terms approaching 0 is necessary but not sufficient."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The first term is 9/4 and the ratio is 1/4: S = 9/4/(3/4) = 3.",
+    "correct_choice": "B",
+    "explanation": "A p-series Σ 1/nᵖ converges exactly when p > 1. Here p = 1/2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "series",
+      "p-series",
+      "family:se_nth_term"
+    ],
+    "answer_verification": "It diverges, because p ≤ 1"
+  },
+  {
+    "question_id": "apcalcbc-calc-series-convergence-medium-b0003",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "series",
+    "skill": "series_convergence",
+    "lesson_id": "apcalcbc-calc-series-convergence-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "p_series",
+    "prompt": "Does the series whose nth term is 1 / n^(1/3), for n ≥ 1, converge or diverge?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It diverges, because its terms do not approach 0",
+        "rationale": "The terms do approach 0."
+      },
+      {
+        "id": "B",
+        "text": "It diverges, because p ≤ 1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "It converges, because p > 1",
+        "rationale": "Compare the exponent with 1."
+      },
+      {
+        "id": "D",
+        "text": "It converges, because its terms approach 0",
+        "rationale": "Terms approaching 0 is necessary but not sufficient."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "A p-series Σ 1/nᵖ converges exactly when p > 1. Here p = 1/3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "series",
+      "p-series",
+      "family:se_nth_term"
+    ],
+    "answer_verification": "It diverges, because p ≤ 1"
+  },
+  {
+    "question_id": "apcalcbc-calc-series-convergence-medium-b0004",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "series",
+    "skill": "series_convergence",
+    "lesson_id": "apcalcbc-calc-series-convergence-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "geometric_series",
+    "prompt": "What is the sum of the series ∑ 4(−1/2)ⁿ, taken from n = 1 to ∞?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-4",
+        "rationale": "Use 1 − r in the denominator."
+      },
+      {
+        "id": "B",
+        "text": "8/3",
+        "rationale": "The series starts at n = 1, so its first term is ar."
+      },
+      {
+        "id": "C",
+        "text": "-2",
+        "rationale": "That is only the first term."
+      },
+      {
+        "id": "D",
+        "text": "-4/3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The first term is −2 and the ratio is −1/2: S = −2/(3/2) = −4/3.",
     "estimated_time_seconds": 80,
     "tags": [
       "series",
       "geometric",
       "family:se_geometric"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "val=-4/3"
   },
   {
-    "question_id": "apcalcbc-calc-series-convergence-medium-b0003",
+    "question_id": "apcalcbc-calc-series-convergence-medium-b0005",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "series",
+    "skill": "series_convergence",
+    "lesson_id": "apcalcbc-calc-series-convergence-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "geometric_series",
+    "prompt": "What is the sum of the series ∑ 9(−1/3)ⁿ, taken from n = 1 to ∞?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-3",
+        "rationale": "That is only the first term."
+      },
+      {
+        "id": "B",
+        "text": "-9/2",
+        "rationale": "Use 1 − r in the denominator."
+      },
+      {
+        "id": "C",
+        "text": "-9/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "27/4",
+        "rationale": "The series starts at n = 1, so its first term is ar."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The first term is −3 and the ratio is −1/3: S = −3/(4/3) = −9/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "series",
+      "geometric",
+      "family:se_geometric"
+    ],
+    "answer_verification": "val=-9/4"
+  },
+  {
+    "question_id": "apcalcbc-calc-series-convergence-medium-b0006",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "series",
+    "skill": "series_convergence",
+    "lesson_id": "apcalcbc-calc-series-convergence-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "convergence_tests",
+    "prompt": "Which series (summed from n = 1 to ∞) diverges?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "∑ 1/√n",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "∑ 1/(n√n)",
+        "rationale": "It converges: a p-series with p = 3/2 > 1."
+      },
+      {
+        "id": "C",
+        "text": "∑ (1/2)ⁿ",
+        "rationale": "It converges: a geometric series with |r| < 1."
+      },
+      {
+        "id": "D",
+        "text": "∑ (−1)ⁿ/√n",
+        "rationale": "It converges: an alternating series whose terms decrease to 0."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "∑ 1/√n diverges: a p-series with p = 1/2 ≤ 1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "series",
+      "convergence",
+      "family:se_tests"
+    ],
+    "answer_verification": "∑ 1/√n"
+  },
+  {
+    "question_id": "apcalcbc-calc-series-convergence-medium-b0007",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "series",
+    "skill": "series_convergence",
+    "lesson_id": "apcalcbc-calc-series-convergence-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "p_series",
+    "prompt": "Does the series whose nth term is 1 / n^(3/2), for n ≥ 1, converge or diverge?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It diverges, because its terms do not approach 0",
+        "rationale": "The terms do approach 0."
+      },
+      {
+        "id": "B",
+        "text": "It converges, because its terms approach 0",
+        "rationale": "Terms approaching 0 is necessary but not sufficient."
+      },
+      {
+        "id": "C",
+        "text": "It diverges, because p ≤ 1",
+        "rationale": "Compare the exponent with 1."
+      },
+      {
+        "id": "D",
+        "text": "It converges, because p > 1",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "A p-series Σ 1/nᵖ converges exactly when p > 1. Here p = 3/2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "series",
+      "p-series",
+      "family:se_nth_term"
+    ],
+    "answer_verification": "It converges, because p > 1"
+  },
+  {
+    "question_id": "apcalcbc-calc-series-convergence-medium-b0008",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "series",
+    "skill": "series_convergence",
+    "lesson_id": "apcalcbc-calc-series-convergence-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "p_series",
+    "prompt": "Does the series whose nth term is 1 / n^(3/4), for n ≥ 1, converge or diverge?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It diverges, because its terms do not approach 0",
+        "rationale": "The terms do approach 0."
+      },
+      {
+        "id": "B",
+        "text": "It converges, because p > 1",
+        "rationale": "Compare the exponent with 1."
+      },
+      {
+        "id": "C",
+        "text": "It converges, because its terms approach 0",
+        "rationale": "Terms approaching 0 is necessary but not sufficient."
+      },
+      {
+        "id": "D",
+        "text": "It diverges, because p ≤ 1",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "A p-series Σ 1/nᵖ converges exactly when p > 1. Here p = 3/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "series",
+      "p-series",
+      "family:se_nth_term"
+    ],
+    "answer_verification": "It diverges, because p ≤ 1"
+  },
+  {
+    "question_id": "apcalcbc-calc-series-convergence-medium-b0009",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -105,8 +375,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "It converges, because its terms approach 0",
-        "rationale": "Terms approaching 0 is necessary but not sufficient."
+        "text": "It diverges, because its terms do not approach 0",
+        "rationale": "The terms do approach 0."
       },
       {
         "id": "B",
@@ -115,8 +385,8 @@
       },
       {
         "id": "C",
-        "text": "It diverges, because its terms do not approach 0",
-        "rationale": "The terms do approach 0."
+        "text": "It converges, because its terms approach 0",
+        "rationale": "Terms approaching 0 is necessary but not sufficient."
       },
       {
         "id": "D",
@@ -135,276 +405,6 @@
     "answer_verification": "It converges, because p > 1"
   },
   {
-    "question_id": "apcalcbc-calc-series-convergence-medium-b0004",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "series",
-    "skill": "series_convergence",
-    "lesson_id": "apcalcbc-calc-series-convergence-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "geometric_series",
-    "prompt": "What is the sum of the series ∑ 6(2/5)ⁿ, taken from n = 1 to ∞?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12/5",
-        "rationale": "That is only the first term."
-      },
-      {
-        "id": "B",
-        "text": "12/7",
-        "rationale": "Use 1 − r in the denominator."
-      },
-      {
-        "id": "C",
-        "text": "10",
-        "rationale": "The series starts at n = 1, so its first term is ar."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The first term is 12/5 and the ratio is 2/5: S = 12/5/(3/5) = 4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "series",
-      "geometric",
-      "family:se_geometric"
-    ],
-    "answer_verification": "val=4"
-  },
-  {
-    "question_id": "apcalcbc-calc-series-convergence-medium-b0005",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "series",
-    "skill": "series_convergence",
-    "lesson_id": "apcalcbc-calc-series-convergence-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "geometric_series",
-    "prompt": "What is the sum of the series ∑ 8(1/2)ⁿ, taken from n = 1 to ∞?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "That is only the first term."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "16",
-        "rationale": "The series starts at n = 1, so its first term is ar."
-      },
-      {
-        "id": "D",
-        "text": "8/3",
-        "rationale": "Use 1 − r in the denominator."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The first term is 4 and the ratio is 1/2: S = 4/(1/2) = 8.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "series",
-      "geometric",
-      "family:se_geometric"
-    ],
-    "answer_verification": "val=8"
-  },
-  {
-    "question_id": "apcalcbc-calc-series-convergence-medium-b0006",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "series",
-    "skill": "series_convergence",
-    "lesson_id": "apcalcbc-calc-series-convergence-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "convergence_tests",
-    "prompt": "Which series (summed from n = 1 to ∞) converges?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "∑ 1/(2n + 1)",
-        "rationale": "It diverges: comparable to the harmonic series."
-      },
-      {
-        "id": "B",
-        "text": "∑ (1/2)ⁿ",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "∑ (3/2)ⁿ",
-        "rationale": "It diverges: a geometric series with |r| > 1."
-      },
-      {
-        "id": "D",
-        "text": "∑ ln n",
-        "rationale": "It diverges: its terms do not tend to 0."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "∑ (1/2)ⁿ converges: a geometric series with |r| < 1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "series",
-      "convergence",
-      "family:se_tests"
-    ],
-    "answer_verification": "∑ (1/2)ⁿ"
-  },
-  {
-    "question_id": "apcalcbc-calc-series-convergence-medium-b0007",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "series",
-    "skill": "series_convergence",
-    "lesson_id": "apcalcbc-calc-series-convergence-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "convergence_tests",
-    "prompt": "Which series (summed from n = 1 to ∞) converges?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "∑ 2ⁿ/n²",
-        "rationale": "It diverges: the ratio test gives limit 2."
-      },
-      {
-        "id": "B",
-        "text": "∑ (1/2)ⁿ",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "∑ (−1)ⁿ",
-        "rationale": "It diverges: its terms do not tend to 0."
-      },
-      {
-        "id": "D",
-        "text": "∑ 1/√n",
-        "rationale": "It diverges: a p-series with p = 1/2 ≤ 1."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "∑ (1/2)ⁿ converges: a geometric series with |r| < 1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "series",
-      "convergence",
-      "family:se_tests"
-    ],
-    "answer_verification": "∑ (1/2)ⁿ"
-  },
-  {
-    "question_id": "apcalcbc-calc-series-convergence-medium-b0008",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "series",
-    "skill": "series_convergence",
-    "lesson_id": "apcalcbc-calc-series-convergence-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "convergence_tests",
-    "prompt": "Which series (summed from n = 1 to ∞) converges?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "∑ (3/2)ⁿ",
-        "rationale": "It diverges: a geometric series with |r| > 1."
-      },
-      {
-        "id": "B",
-        "text": "∑ (−1)ⁿ/√n",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "∑ 1/√n",
-        "rationale": "It diverges: a p-series with p = 1/2 ≤ 1."
-      },
-      {
-        "id": "D",
-        "text": "∑ 1/(2n + 1)",
-        "rationale": "It diverges: comparable to the harmonic series."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "∑ (−1)ⁿ/√n converges: an alternating series whose terms decrease to 0.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "series",
-      "convergence",
-      "family:se_tests"
-    ],
-    "answer_verification": "∑ (−1)ⁿ/√n"
-  },
-  {
-    "question_id": "apcalcbc-calc-series-convergence-medium-b0009",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "series",
-    "skill": "series_convergence",
-    "lesson_id": "apcalcbc-calc-series-convergence-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "geometric_series",
-    "prompt": "What is the sum of the series ∑ 2(−1/3)ⁿ, taken from n = 1 to ∞?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-1/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "3/2",
-        "rationale": "The series starts at n = 1, so its first term is ar."
-      },
-      {
-        "id": "C",
-        "text": "-1",
-        "rationale": "Use 1 − r in the denominator."
-      },
-      {
-        "id": "D",
-        "text": "-2/3",
-        "rationale": "That is only the first term."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The first term is −2/3 and the ratio is −1/3: S = −2/3/(4/3) = −1/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "series",
-      "geometric",
-      "family:se_geometric"
-    ],
-    "answer_verification": "val=-1/2"
-  },
-  {
     "question_id": "apcalcbc-calc-series-convergence-medium-b0010",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
@@ -415,13 +415,58 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "p_series",
-    "prompt": "Does the series whose nth term is 1 / n^2, for n ≥ 1, converge or diverge?",
+    "subskill": "geometric_series",
+    "prompt": "What is the sum of the series ∑ 4(3/4)ⁿ, taken from n = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "It converges, because p > 1",
+        "text": "3",
+        "rationale": "That is only the first term."
+      },
+      {
+        "id": "B",
+        "text": "12/7",
+        "rationale": "Use 1 − r in the denominator."
+      },
+      {
+        "id": "C",
+        "text": "16",
+        "rationale": "The series starts at n = 1, so its first term is ar."
+      },
+      {
+        "id": "D",
+        "text": "12",
         "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The first term is 3 and the ratio is 3/4: S = 3/(1/4) = 12.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "series",
+      "geometric",
+      "family:se_geometric"
+    ],
+    "answer_verification": "val=12"
+  },
+  {
+    "question_id": "apcalcbc-calc-series-convergence-medium-b0011",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "series",
+    "skill": "series_convergence",
+    "lesson_id": "apcalcbc-calc-series-convergence-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "p_series",
+    "prompt": "Does the series whose nth term is 1 / n^(5/4), for n ≥ 1, converge or diverge?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It converges, because its terms approach 0",
+        "rationale": "Terms approaching 0 is necessary but not sufficient."
       },
       {
         "id": "B",
@@ -435,12 +480,12 @@
       },
       {
         "id": "D",
-        "text": "It converges, because its terms approach 0",
-        "rationale": "Terms approaching 0 is necessary but not sufficient."
+        "text": "It converges, because p > 1",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "A p-series Σ 1/nᵖ converges exactly when p > 1. Here p = 2.",
+    "correct_choice": "D",
+    "explanation": "A p-series Σ 1/nᵖ converges exactly when p > 1. Here p = 5/4.",
     "estimated_time_seconds": 80,
     "tags": [
       "series",
@@ -448,51 +493,6 @@
       "family:se_nth_term"
     ],
     "answer_verification": "It converges, because p > 1"
-  },
-  {
-    "question_id": "apcalcbc-calc-series-convergence-medium-b0011",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "series",
-    "skill": "series_convergence",
-    "lesson_id": "apcalcbc-calc-series-convergence-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "convergence_tests",
-    "prompt": "Which series (summed from n = 1 to ∞) diverges?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "∑ (−1)ⁿ/√n",
-        "rationale": "It converges: an alternating series whose terms decrease to 0."
-      },
-      {
-        "id": "B",
-        "text": "∑ 1/√n",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "∑ n/2ⁿ",
-        "rationale": "It converges: the ratio test gives limit 1/2."
-      },
-      {
-        "id": "D",
-        "text": "∑ 1/n!",
-        "rationale": "It converges: the ratio test gives limit 0."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "∑ 1/√n diverges: a p-series with p = 1/2 ≤ 1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "series",
-      "convergence",
-      "family:se_tests"
-    ],
-    "answer_verification": "∑ 1/√n"
   },
   {
     "question_id": "apcalcbc-calc-series-convergence-medium-b0012",
@@ -510,34 +510,34 @@
     "choices": [
       {
         "id": "A",
-        "text": "∑ 1/(2n + 1)",
-        "rationale": "It diverges: comparable to the harmonic series."
+        "text": "∑ n/(n + 1)",
+        "rationale": "It diverges: its terms tend to 1, not 0."
       },
       {
         "id": "B",
-        "text": "∑ (2/3)ⁿ",
-        "rationale": "Correct."
+        "text": "∑ n!/2ⁿ",
+        "rationale": "It diverges: the ratio test gives an infinite limit."
       },
       {
         "id": "C",
-        "text": "∑ (−1)ⁿ",
-        "rationale": "It diverges: its terms do not tend to 0."
+        "text": "∑ (−1)ⁿ/n",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "∑ 2ⁿ/n²",
-        "rationale": "It diverges: the ratio test gives limit 2."
+        "text": "∑ 1/(2n + 1)",
+        "rationale": "It diverges: comparable to the harmonic series."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "∑ (2/3)ⁿ converges: a geometric series with |r| < 1.",
+    "correct_choice": "C",
+    "explanation": "∑ (−1)ⁿ/n converges: an alternating series whose terms decrease to 0.",
     "estimated_time_seconds": 80,
     "tags": [
       "series",
       "convergence",
       "family:se_tests"
     ],
-    "answer_verification": "∑ (2/3)ⁿ"
+    "answer_verification": "∑ (−1)ⁿ/n"
   },
   {
     "question_id": "apcalcbc-calc-series-convergence-medium-b0013",
@@ -550,39 +550,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "p_series",
-    "prompt": "Does the series whose nth term is 1 / n^(2/3), for n ≥ 1, converge or diverge?",
+    "subskill": "geometric_series",
+    "prompt": "What is the sum of the series ∑ 8(2/5)ⁿ, taken from n = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "It diverges, because its terms do not approach 0",
-        "rationale": "The terms do approach 0."
+        "text": "16/5",
+        "rationale": "That is only the first term."
       },
       {
         "id": "B",
-        "text": "It diverges, because p ≤ 1",
-        "rationale": "Correct."
+        "text": "40/3",
+        "rationale": "The series starts at n = 1, so its first term is ar."
       },
       {
         "id": "C",
-        "text": "It converges, because p > 1",
-        "rationale": "Compare the exponent with 1."
+        "text": "16/7",
+        "rationale": "Use 1 − r in the denominator."
       },
       {
         "id": "D",
-        "text": "It converges, because its terms approach 0",
-        "rationale": "Terms approaching 0 is necessary but not sufficient."
+        "text": "16/3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "A p-series Σ 1/nᵖ converges exactly when p > 1. Here p = 2/3.",
+    "correct_choice": "D",
+    "explanation": "The first term is 16/5 and the ratio is 2/5: S = 16/5/(3/5) = 16/3.",
     "estimated_time_seconds": 80,
     "tags": [
       "series",
-      "p-series",
-      "family:se_nth_term"
+      "geometric",
+      "family:se_geometric"
     ],
-    "answer_verification": "It diverges, because p ≤ 1"
+    "answer_verification": "val=16/3"
   },
   {
     "question_id": "apcalcbc-calc-series-convergence-medium-b0014",
@@ -596,38 +596,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "geometric_series",
-    "prompt": "What is the sum of the series ∑ 6(1/3)ⁿ, taken from n = 1 to ∞?",
+    "prompt": "What is the sum of the series ∑ 1(1/4)ⁿ, taken from n = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "3/2",
-        "rationale": "Use 1 − r in the denominator."
+        "text": "1/4",
+        "rationale": "That is only the first term."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "9",
+        "text": "4/3",
         "rationale": "The series starts at n = 1, so its first term is ar."
       },
       {
+        "id": "C",
+        "text": "1/5",
+        "rationale": "Use 1 − r in the denominator."
+      },
+      {
         "id": "D",
-        "text": "2",
-        "rationale": "That is only the first term."
+        "text": "1/3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The first term is 2 and the ratio is 1/3: S = 2/(2/3) = 3.",
+    "correct_choice": "D",
+    "explanation": "The first term is 1/4 and the ratio is 1/4: S = 1/4/(3/4) = 1/3.",
     "estimated_time_seconds": 80,
     "tags": [
       "series",
       "geometric",
       "family:se_geometric"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "val=1/3"
   },
   {
     "question_id": "apcalcbc-calc-series-convergence-medium-b0015",
@@ -641,38 +641,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "geometric_series",
-    "prompt": "What is the sum of the series ∑ 3(−1/2)ⁿ, taken from n = 1 to ∞?",
+    "prompt": "What is the sum of the series ∑ 8(1/3)ⁿ, taken from n = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "-3/2",
+        "text": "8/3",
         "rationale": "That is only the first term."
       },
       {
         "id": "B",
-        "text": "-1",
-        "rationale": "Correct."
+        "text": "12",
+        "rationale": "The series starts at n = 1, so its first term is ar."
       },
       {
         "id": "C",
-        "text": "-3",
-        "rationale": "Use 1 − r in the denominator."
+        "text": "4",
+        "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "2",
-        "rationale": "The series starts at n = 1, so its first term is ar."
+        "rationale": "Use 1 − r in the denominator."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The first term is −3/2 and the ratio is −1/2: S = −3/2/(3/2) = −1.",
+    "correct_choice": "C",
+    "explanation": "The first term is 8/3 and the ratio is 1/3: S = 8/3/(2/3) = 4.",
     "estimated_time_seconds": 80,
     "tags": [
       "series",
       "geometric",
       "family:se_geometric"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "val=4"
   },
   {
     "question_id": "apcalcbc-calc-series-convergence-medium-b0016",
@@ -685,39 +685,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "p_series",
-    "prompt": "Does the series whose nth term is 1 / n^(3/4), for n ≥ 1, converge or diverge?",
+    "subskill": "geometric_series",
+    "prompt": "What is the sum of the series ∑ 1(−1/3)ⁿ, taken from n = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "It converges, because p > 1",
-        "rationale": "Compare the exponent with 1."
-      },
-      {
-        "id": "B",
-        "text": "It diverges, because its terms do not approach 0",
-        "rationale": "The terms do approach 0."
-      },
-      {
-        "id": "C",
-        "text": "It diverges, because p ≤ 1",
+        "text": "-1/4",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "-1/3",
+        "rationale": "That is only the first term."
+      },
+      {
+        "id": "C",
+        "text": "-1/2",
+        "rationale": "Use 1 − r in the denominator."
+      },
+      {
         "id": "D",
-        "text": "It converges, because its terms approach 0",
-        "rationale": "Terms approaching 0 is necessary but not sufficient."
+        "text": "3/4",
+        "rationale": "The series starts at n = 1, so its first term is ar."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "A p-series Σ 1/nᵖ converges exactly when p > 1. Here p = 3/4.",
+    "correct_choice": "A",
+    "explanation": "The first term is −1/3 and the ratio is −1/3: S = −1/3/(4/3) = −1/4.",
     "estimated_time_seconds": 80,
     "tags": [
       "series",
-      "p-series",
-      "family:se_nth_term"
+      "geometric",
+      "family:se_geometric"
     ],
-    "answer_verification": "It diverges, because p ≤ 1"
+    "answer_verification": "val=-1/4"
   },
   {
     "question_id": "apcalcbc-calc-series-convergence-medium-b0017",
@@ -731,38 +731,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "convergence_tests",
-    "prompt": "Which series (summed from n = 1 to ∞) diverges?",
+    "prompt": "Which series (summed from n = 1 to ∞) converges?",
     "choices": [
       {
         "id": "A",
-        "text": "∑ (−1)ⁿ/n",
-        "rationale": "It converges: an alternating series whose terms decrease to 0."
+        "text": "∑ 1/(2n + 1)",
+        "rationale": "It diverges: comparable to the harmonic series."
       },
       {
         "id": "B",
-        "text": "∑ (3/2)ⁿ",
-        "rationale": "Correct."
+        "text": "∑ (−1)ⁿ",
+        "rationale": "It diverges: its terms do not tend to 0."
       },
       {
         "id": "C",
-        "text": "∑ (1/2)ⁿ",
-        "rationale": "It converges: a geometric series with |r| < 1."
+        "text": "∑ n!/2ⁿ",
+        "rationale": "It diverges: the ratio test gives an infinite limit."
       },
       {
         "id": "D",
-        "text": "∑ (−1)ⁿ/√n",
-        "rationale": "It converges: an alternating series whose terms decrease to 0."
+        "text": "∑ n/2ⁿ",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "∑ (3/2)ⁿ diverges: a geometric series with |r| > 1.",
+    "correct_choice": "D",
+    "explanation": "∑ n/2ⁿ converges: the ratio test gives limit 1/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "series",
       "convergence",
       "family:se_tests"
     ],
-    "answer_verification": "∑ (3/2)ⁿ"
+    "answer_verification": "∑ n/2ⁿ"
   },
   {
     "question_id": "apcalcbc-calc-series-convergence-medium-b0018",
@@ -776,38 +776,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "geometric_series",
-    "prompt": "What is the sum of the series ∑ 1(1/3)ⁿ, taken from n = 1 to ∞?",
+    "prompt": "What is the sum of the series ∑ 3(−2/3)ⁿ, taken from n = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "1/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1/3",
+        "text": "-2",
         "rationale": "That is only the first term."
       },
       {
+        "id": "B",
+        "text": "-6",
+        "rationale": "Use 1 − r in the denominator."
+      },
+      {
         "id": "C",
-        "text": "3/2",
-        "rationale": "The series starts at n = 1, so its first term is ar."
+        "text": "-6/5",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1/4",
-        "rationale": "Use 1 − r in the denominator."
+        "text": "9/5",
+        "rationale": "The series starts at n = 1, so its first term is ar."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The first term is 1/3 and the ratio is 1/3: S = 1/3/(2/3) = 1/2.",
+    "correct_choice": "C",
+    "explanation": "The first term is −2 and the ratio is −2/3: S = −2/(5/3) = −6/5.",
     "estimated_time_seconds": 80,
     "tags": [
       "series",
       "geometric",
       "family:se_geometric"
     ],
-    "answer_verification": "val=1/2"
+    "answer_verification": "val=-6/5"
   },
   {
     "question_id": "apcalcbc-calc-series-convergence-medium-b0019",
@@ -825,34 +825,34 @@
     "choices": [
       {
         "id": "A",
-        "text": "∑ 2ⁿ/n²",
-        "rationale": "It diverges: the ratio test gives limit 2."
-      },
-      {
-        "id": "B",
-        "text": "∑ ln n",
-        "rationale": "It diverges: its terms do not tend to 0."
-      },
-      {
-        "id": "C",
-        "text": "∑ 1/n!",
+        "text": "∑ 1/n²",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "∑ n/(n + 1)",
+        "rationale": "It diverges: its terms tend to 1, not 0."
+      },
+      {
+        "id": "C",
+        "text": "∑ 1/(2n + 1)",
+        "rationale": "It diverges: comparable to the harmonic series."
+      },
+      {
         "id": "D",
-        "text": "∑ 1/n",
-        "rationale": "It diverges: the harmonic series."
+        "text": "∑ (3/2)ⁿ",
+        "rationale": "It diverges: a geometric series with |r| > 1."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "∑ 1/n! converges: the ratio test gives limit 0.",
+    "correct_choice": "A",
+    "explanation": "∑ 1/n² converges: a p-series with p = 2 > 1.",
     "estimated_time_seconds": 80,
     "tags": [
       "series",
       "convergence",
       "family:se_tests"
     ],
-    "answer_verification": "∑ 1/n!"
+    "answer_verification": "∑ 1/n²"
   },
   {
     "question_id": "apcalcbc-calc-series-convergence-medium-b0020",
@@ -865,38 +865,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "convergence_tests",
-    "prompt": "Which series (summed from n = 1 to ∞) diverges?",
+    "subskill": "geometric_series",
+    "prompt": "What is the sum of the series ∑ 1(2/3)ⁿ, taken from n = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "∑ 1/(n√n)",
-        "rationale": "It converges: a p-series with p = 3/2 > 1."
+        "text": "2/3",
+        "rationale": "That is only the first term."
       },
       {
         "id": "B",
-        "text": "∑ 1/n³",
-        "rationale": "It converges: a p-series with p = 3 > 1."
+        "text": "3",
+        "rationale": "The series starts at n = 1, so its first term is ar."
       },
       {
         "id": "C",
-        "text": "∑ n!/2ⁿ",
+        "text": "2",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "∑ (−1)ⁿ/√n",
-        "rationale": "It converges: an alternating series whose terms decrease to 0."
+        "text": "2/5",
+        "rationale": "Use 1 − r in the denominator."
       }
     ],
     "correct_choice": "C",
-    "explanation": "∑ n!/2ⁿ diverges: the ratio test gives an infinite limit.",
+    "explanation": "The first term is 2/3 and the ratio is 2/3: S = 2/3/(1/3) = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "series",
-      "convergence",
-      "family:se_tests"
+      "geometric",
+      "family:se_geometric"
     ],
-    "answer_verification": "∑ n!/2ⁿ"
+    "answer_verification": "val=2"
   }
 ]

@@ -284,9 +284,9 @@ FAMILIES = table_of(
     ("rational_asymptotes", [_p.rf_asymptote, _p.rf_end_behavior, _p.rf_domain_intercept, _pg.pg_rational_asym]),
     ("rational_zeros", [_p.rf_zeros, _p.rf_inequality, lim_vertical, _pg.pg_rational_holes]),
     ("function_composition_inverses", [_p.fc_compose, _p.fc_inverse, _p.fc_inverse_table, _pg.pg_exp_log]),
-    ("exp_log_models", [_p.fc_exp_log, xm_equations, xm_growth, xm_semilog, _pg.pg_model_fit]),
+    ("exp_log_models", [_p.fc_exp_log, xm_equations, xm_growth, xm_semilog, _pg.pg_model_fit, _pg.pg_semilog]),
     ("unit_circle_trig", [_p.tf_unit_circle, _p.tf_radians, _p.tf_triangle_laws]),
-    ("sinusoidal_functions", [_p.tf_sinusoid, _p.tf_model, ts_tangent, _pg.pg_sinusoid]),
+    ("sinusoidal_functions", [_p.tf_sinusoid, _p.tf_model, ts_tangent, _pg.pg_sinusoid, _pg.pg_tangent]),
     ("inverse_trig_equations", [_p.te_solve, _p.te_inverse, te_count]),
     ("trig_identities", [_p.te_pythagorean, _p.te_identities, _p.te_sum]),
 )

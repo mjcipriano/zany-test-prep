@@ -15,27 +15,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "26",
-        "rationale": "Multiply each height by the width of its subinterval."
+        "text": "97/2",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "41",
+        "text": "39",
         "rationale": "That is the left sum."
       },
       {
         "id": "C",
-        "text": "35",
-        "rationale": "Correct."
+        "text": "58",
+        "rationale": "That is the right sum."
       },
       {
         "id": "D",
-        "text": "29",
-        "rationale": "That is the right sum."
+        "text": "41",
+        "rationale": "Multiply each height by the width of its subinterval."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Widths [3, 2, 1, 1]; a trapezoidal sum gives 35.",
+    "correct_choice": "A",
+    "explanation": "Widths [1, 1, 4, 1]; a trapezoidal sum gives 97/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "riemann",
@@ -48,24 +48,24 @@
         "headers": [
           "x",
           "0",
-          "3",
-          "5",
+          "1",
+          "2",
           "6",
           "7"
         ],
         "rows": [
           [
             "f(x)",
-            "8",
-            "4",
+            "7",
+            "12",
             "3",
-            "6",
-            "5"
+            "8",
+            "11"
           ]
         ]
       }
     },
-    "answer_verification": "val=35"
+    "answer_verification": "val=97/2"
   },
   {
     "question_id": "apcalcab-calc-riemann-accumulation-hard-q02",
@@ -79,37 +79,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integral_properties",
-    "prompt": "The integral of f from −2 to 2 is 7, and the integral of f from 2 to 4 is −3. What is the integral of f from 4 to −2?",
+    "prompt": "The integral of f from 3 to 5 is −6, and the integral of f from 5 to 6 is −4. What is the integral of f from 6 to 3?",
     "choices": [
       {
         "id": "A",
-        "text": "-4",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "Add the two pieces, then reverse the sign."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "Reversing the limits changes the sign."
+        "text": "-2",
+        "rationale": "Add the two pieces, then reverse the sign."
       },
       {
         "id": "C",
         "text": "10",
-        "rationale": "Add the two pieces, then reverse the sign."
+        "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "-10",
-        "rationale": "Add the two pieces, then reverse the sign."
+        "rationale": "Reversing the limits changes the sign."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "From −2 to 4 the integral is 4; reversing the limits gives −4.",
+    "correct_choice": "C",
+    "explanation": "From 3 to 6 the integral is −10; reversing the limits gives 10.",
     "estimated_time_seconds": 80,
     "tags": [
       "properties",
       "family:in_properties"
     ],
-    "answer_verification": "val=-4"
+    "answer_verification": "val=10"
   },
   {
     "question_id": "apcalcab-calc-riemann-accumulation-hard-q03",
@@ -123,38 +123,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "accumulation_functions",
-    "prompt": "Let g(x) be the integral from x to 5 of (4t + 5) dt. What is g′(2)?",
+    "prompt": "Let g(x) be the integral from 1 to 3x of (4t + 5) dt. What is g′(1)?",
     "choices": [
       {
         "id": "A",
-        "text": "13",
-        "rationale": "x is the lower limit, which reverses the sign."
-      },
-      {
-        "id": "B",
-        "text": "12",
-        "rationale": "g′(x) involves only the integrand at x."
-      },
-      {
-        "id": "C",
-        "text": "-13",
+        "text": "51",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "27",
+        "rationale": "Evaluate the integrand at 3x."
+      },
+      {
+        "id": "C",
+        "text": "9",
+        "rationale": "Use the chain rule: g′(x) = f(3x)·3."
+      },
+      {
         "id": "D",
-        "text": "4",
-        "rationale": "g′(x) = −f(x), not f′(x)."
+        "text": "17",
+        "rationale": "Multiply by the derivative of the upper limit, 3."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Swapping the limits changes the sign, so g′(x) = −(4x + 5), and g′(2) = −13.",
+    "correct_choice": "A",
+    "explanation": "g′(x) = 3·f(3x). At x = 1: 3·f(3) = 3(17) = 51.",
     "estimated_time_seconds": 80,
     "tags": [
       "integration",
       "ftc",
+      "chain-rule",
       "family:in_accumulation"
     ],
-    "answer_verification": "val=-13"
+    "answer_verification": "val=51"
   },
   {
     "question_id": "apcalcab-calc-riemann-accumulation-hard-q04",
@@ -172,27 +173,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "The right Riemann sum only",
-        "rationale": "A rising function makes the right sum too large and the left sum too small (a falling one, the reverse); a trapezoidal sum is too large only where the graph is concave up."
-      },
-      {
-        "id": "B",
-        "text": "The right Riemann sum and the trapezoidal sum",
-        "rationale": "A rising function makes the right sum too large and the left sum too small (a falling one, the reverse); a trapezoidal sum is too large only where the graph is concave up."
-      },
-      {
-        "id": "C",
         "text": "The left Riemann sum only",
         "rationale": "A rising function makes the right sum too large and the left sum too small (a falling one, the reverse); a trapezoidal sum is too large only where the graph is concave up."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The left Riemann sum and the trapezoidal sum",
+        "rationale": "A rising function makes the right sum too large and the left sum too small (a falling one, the reverse); a trapezoidal sum is too large only where the graph is concave up."
+      },
+      {
+        "id": "C",
+        "text": "The right Riemann sum and the trapezoidal sum",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The right Riemann sum only",
+        "rationale": "A rising function makes the right sum too large and the left sum too small (a falling one, the reverse); a trapezoidal sum is too large only where the graph is concave up."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "f is decreasing, so the left sum is too large and the right sum too small. The graph is concave up, so each trapezoid's top lies above the curve and the trapezoidal sum is too large.",
+    "correct_choice": "C",
+    "explanation": "f is increasing, so the right sum is too large and the left sum too small. The graph is concave up, so each trapezoid's top lies above the curve and the trapezoidal sum is too large.",
     "estimated_time_seconds": 110,
     "tags": [
       "graph",
@@ -236,31 +237,31 @@
             "points": [
               [
                 0,
-                4
+                2
               ],
               [
                 0.333,
-                3.76
+                2.01
               ],
               [
                 0.667,
-                3.52
+                2.04
               ],
               [
                 1,
-                3.3
+                2.09
               ],
               [
                 1.333,
-                3.08
+                2.17
               ],
               [
                 1.667,
-                2.88
+                2.26
               ],
               [
                 2,
-                2.69
+                2.38
               ],
               [
                 2.333,
@@ -268,71 +269,71 @@
               ],
               [
                 2.667,
-                2.33
+                2.67
               ],
               [
                 3,
-                2.17
+                2.84
               ],
               [
                 3.333,
-                2.02
+                3.04
               ],
               [
                 3.667,
-                1.88
+                3.26
               ],
               [
                 4,
-                1.75
+                3.5
               ],
               [
                 4.333,
-                1.63
+                3.76
               ],
               [
                 4.667,
-                1.52
+                4.04
               ],
               [
                 5,
-                1.42
+                4.34
               ],
               [
                 5.333,
-                1.33
+                4.67
               ],
               [
                 5.667,
-                1.26
+                5.01
               ],
               [
                 6,
-                1.19
+                5.38
               ],
               [
                 6.333,
-                1.13
+                5.76
               ],
               [
                 6.667,
-                1.08
+                6.17
               ],
               [
                 7,
-                1.05
+                6.59
               ],
               [
                 7.333,
-                1.02
+                7.04
               ],
               [
                 7.667,
-                1.01
+                7.51
               ],
               [
                 8,
-                1
+                8
               ]
             ],
             "curve": true,
@@ -340,10 +341,10 @@
             "label_at": "none"
           }
         ],
-        "alt": "Curve from (0, 4) through (2, 2.69), (4, 1.75) and (6, 1.19) to (8, 1): it falls all the way and is concave up all the way. Horizontal axis: x, 0 to 8. Vertical axis: y, 0 to 10. Grid lines every 1 and 2."
+        "alt": "Curve from (0, 2) through (2, 2.38), (4, 3.5) and (6, 5.38) to (8, 8): it rises all the way and is concave up all the way. Horizontal axis: x, 0 to 8. Vertical axis: y, 0 to 10. Grid lines every 1 and 2."
       }
     },
-    "answer_verification": "The left Riemann sum and the trapezoidal sum"
+    "answer_verification": "The right Riemann sum and the trapezoidal sum"
   },
   {
     "question_id": "apcalcab-calc-riemann-accumulation-hard-q05",
@@ -357,487 +358,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "accumulation_functions",
-    "prompt": "The graph of the function f, which consists of line segments, is shown. Let g(x) be the integral of f(t) from t = 0 to t = x. At what value of x in the interval 0 ≤ x ≤ 8 does g attain its absolute maximum?",
+    "prompt": "The graph of the function f, which consists of line segments, is shown. Let g(x) be the integral of f(t) from t = 0 to t = x. At what value of x in the interval −2 ≤ x ≤ 6 does g attain its absolute minimum?",
     "choices": [
       {
         "id": "A",
+        "text": "x = 6",
+        "rationale": "g is less at x = 0: compare the signed areas."
+      },
+      {
+        "id": "B",
         "text": "x = 0",
         "rationale": "Correct."
       },
       {
-        "id": "B",
-        "text": "x = 6",
-        "rationale": "g is greater at x = 0: compare the signed areas."
-      },
-      {
         "id": "C",
-        "text": "x = 8",
-        "rationale": "g is greater at x = 0: compare the signed areas."
-      },
-      {
-        "id": "D",
-        "text": "x = 3",
-        "rationale": "g is greater at x = 0: compare the signed areas."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "g′ = f, so g can only have an extremum at an endpoint or where f changes sign. Values of g there: g(0) = 0, g(3) = −3, g(6) = −1.5, g(8) = −3.5. The maximum is at x = 0.",
-    "estimated_time_seconds": 120,
-    "tags": [
-      "graph",
-      "integration",
-      "accumulation",
-      "extrema",
-      "family:gi_accumulation"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "t",
-        "y_label": "y",
-        "x_min": 0,
-        "x_max": 8,
-        "y_min": -3,
-        "y_max": 3,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "y_ticks": [
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                -2
-              ],
-              [
-                3,
-                0
-              ],
-              [
-                4,
-                1
-              ],
-              [
-                6,
-                0
-              ],
-              [
-                8,
-                -2
-              ]
-            ],
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "alt": "Graph through (0,-2) (3,0) (4,1) (6,0) (8,-2). It is the graph of f: line segments joining (0, -2), (3, 0), (4, 1), (6, 0), (8, -2). Horizontal axis: t, 0 to 8. Vertical axis: y, -3 to 3. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "x = 0"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-hard-q06",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "riemann_sums",
-    "prompt": "Using a trapezoidal sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 11?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "66",
-        "rationale": "That is the right sum."
-      },
-      {
-        "id": "B",
-        "text": "149/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "83",
-        "rationale": "That is the left sum."
-      },
-      {
-        "id": "D",
-        "text": "29",
-        "rationale": "Multiply each height by the width of its subinterval."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Widths [2, 3, 4, 2]; a trapezoidal sum gives 149/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "riemann",
-      "family:in_riemann"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "2",
-          "5",
-          "9",
-          "11"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "3",
-            "9",
-            "12",
-            "1",
-            "4"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=149/2"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-hard-q07",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "integral_properties",
-    "prompt": "The integral of f from −3 to 6 is 5, and the integral of f from 6 to 8 is 4. What is the integral of f from 8 to −3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9",
-        "rationale": "Reversing the limits changes the sign."
-      },
-      {
-        "id": "B",
-        "text": "-1",
-        "rationale": "Add the two pieces, then reverse the sign."
-      },
-      {
-        "id": "C",
-        "text": "-9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "Add the two pieces, then reverse the sign."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "From −3 to 8 the integral is 9; reversing the limits gives −9.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "properties",
-      "family:in_properties"
-    ],
-    "answer_verification": "val=-9"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-hard-q08",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "accumulation_functions",
-    "prompt": "Let g(x) be the integral from 0 to 3x of (3t − 5) dt. What is g′(1)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-6",
-        "rationale": "Evaluate the integrand at 3x."
-      },
-      {
-        "id": "C",
-        "text": "4",
-        "rationale": "Multiply by the derivative of the upper limit, 3."
-      },
-      {
-        "id": "D",
-        "text": "-2",
-        "rationale": "Use the chain rule: g′(x) = f(3x)·3."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "g′(x) = 3·f(3x). At x = 1: 3·f(3) = 3(4) = 12.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "integration",
-      "ftc",
-      "chain-rule",
-      "family:in_accumulation"
-    ],
-    "answer_verification": "val=12"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-hard-q09",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "riemann_sums",
-    "prompt": "The graph of the function f is shown for 0 ≤ x ≤ 8. The integral of f from 0 to 8 is approximated by a left Riemann sum, a right Riemann sum and a trapezoidal sum, each with four subintervals of equal width. Which of these approximations are greater than the integral?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The left Riemann sum and the trapezoidal sum",
-        "rationale": "A rising function makes the right sum too large and the left sum too small (a falling one, the reverse); a trapezoidal sum is too large only where the graph is concave up."
-      },
-      {
-        "id": "B",
-        "text": "The right Riemann sum only",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "The right Riemann sum and the trapezoidal sum",
-        "rationale": "A rising function makes the right sum too large and the left sum too small (a falling one, the reverse); a trapezoidal sum is too large only where the graph is concave up."
-      },
-      {
-        "id": "D",
-        "text": "The left Riemann sum only",
-        "rationale": "A rising function makes the right sum too large and the left sum too small (a falling one, the reverse); a trapezoidal sum is too large only where the graph is concave up."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "f is increasing, so the right sum is too large and the left sum too small. The graph is concave down, so each trapezoid's top lies below the curve and the trapezoidal sum is too small.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "graph",
-      "riemann",
-      "error",
-      "family:gi_riemann_graph"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": 0,
-        "x_max": 8,
-        "y_min": 0,
-        "y_max": 10,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "y_ticks": [
-          0,
-          2,
-          4,
-          6,
-          8,
-          10
-        ],
-        "lines": [
-          {
-            "label": "",
-            "points": [
-              [
-                0,
-                1
-              ],
-              [
-                0.333,
-                1.23
-              ],
-              [
-                0.667,
-                1.44
-              ],
-              [
-                1,
-                1.62
-              ],
-              [
-                1.333,
-                1.79
-              ],
-              [
-                1.667,
-                1.95
-              ],
-              [
-                2,
-                2.1
-              ],
-              [
-                2.333,
-                2.24
-              ],
-              [
-                2.667,
-                2.37
-              ],
-              [
-                3,
-                2.5
-              ],
-              [
-                3.333,
-                2.62
-              ],
-              [
-                3.667,
-                2.74
-              ],
-              [
-                4,
-                2.85
-              ],
-              [
-                4.333,
-                2.96
-              ],
-              [
-                4.667,
-                3.07
-              ],
-              [
-                5,
-                3.17
-              ],
-              [
-                5.333,
-                3.27
-              ],
-              [
-                5.667,
-                3.37
-              ],
-              [
-                6,
-                3.47
-              ],
-              [
-                6.333,
-                3.56
-              ],
-              [
-                6.667,
-                3.65
-              ],
-              [
-                7,
-                3.74
-              ],
-              [
-                7.333,
-                3.83
-              ],
-              [
-                7.667,
-                3.92
-              ],
-              [
-                8,
-                4
-              ]
-            ],
-            "curve": true,
-            "color": "accent",
-            "label_at": "none"
-          }
-        ],
-        "alt": "Curve from (0, 1) through (2, 2.1), (4, 2.85) and (6, 3.47) to (8, 4): it rises all the way and is concave down all the way. Horizontal axis: x, 0 to 8. Vertical axis: y, 0 to 10. Grid lines every 1 and 2."
-      }
-    },
-    "answer_verification": "The right Riemann sum only"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-hard-q10",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "accumulation_functions",
-    "prompt": "The graph of the function f, which consists of line segments, is shown. Let g(x) be the integral of f(t) from t = 0 to t = x. At what value of x in the interval −2 ≤ x ≤ 6 does g attain its absolute maximum?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x = 6",
-        "rationale": "g is greater at x = 2: compare the signed areas."
-      },
-      {
-        "id": "B",
         "text": "x = −2",
-        "rationale": "g is greater at x = 2: compare the signed areas."
-      },
-      {
-        "id": "C",
-        "text": "x = 2",
-        "rationale": "Correct."
+        "rationale": "g is less at x = 0: compare the signed areas."
       },
       {
         "id": "D",
-        "text": "x = 0",
-        "rationale": "g is greater at x = 2: compare the signed areas."
+        "text": "x = 4",
+        "rationale": "g is less at x = 0: compare the signed areas."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "g′ = f, so g can only have an extremum at an endpoint or where f changes sign. Values of g there: g(−2) = 2, g(0) = 0, g(2) = 3, g(6) = 1. The maximum is at x = 2.",
+    "correct_choice": "B",
+    "explanation": "g′ = f, so g can only have an extremum at an endpoint or where f changes sign. Values of g there: g(−2) = 2, g(0) = 0, g(4) = 6, g(6) = 5. The minimum is at x = 0.",
     "estimated_time_seconds": 120,
     "tags": [
       "graph",
@@ -891,19 +436,482 @@
                 0
               ],
               [
-                1,
+                3,
                 3
               ],
               [
-                2,
+                4,
                 0
               ],
               [
-                4,
+                6,
                 -1
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (-2,-2) (0,0) (3,3) (4,0) (6,-1). It is the graph of f: line segments joining (-2, -2), (0, 0), (3, 3), (4, 0), (6, -1). Horizontal axis: t, -2 to 6. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "x = 0"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-hard-q06",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "riemann_sums",
+    "prompt": "Using a right Riemann sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 10?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "84",
+        "rationale": "That is the left sum."
+      },
+      {
+        "id": "B",
+        "text": "58",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "38",
+        "rationale": "Multiply each height by the width of its subinterval."
+      },
+      {
+        "id": "D",
+        "text": "71",
+        "rationale": "That is the trapezoidal sum."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Widths [2, 4, 2, 2]; a right Riemann sum gives 58.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "riemann",
+      "family:in_riemann"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "2",
+          "6",
+          "8",
+          "10"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "10",
+            "11",
+            "1",
+            "9",
+            "7"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=58"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-hard-q07",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "integral_properties",
+    "prompt": "The integral of f from −1 to 4 is 3, and the integral of f from 4 to 7 is 7. What is the integral of f from 7 to −1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "Add the two pieces, then reverse the sign."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "Reversing the limits changes the sign."
+      },
+      {
+        "id": "C",
+        "text": "-10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-4",
+        "rationale": "Add the two pieces, then reverse the sign."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "From −1 to 7 the integral is 10; reversing the limits gives −10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "properties",
+      "family:in_properties"
+    ],
+    "answer_verification": "val=-10"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-hard-q08",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "accumulation_functions",
+    "prompt": "Let g(x) be the integral from x to 7 of (−t − 5) dt. What is g′(2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-5",
+        "rationale": "g′(x) involves only the integrand at x."
+      },
+      {
+        "id": "B",
+        "text": "7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "-1",
+        "rationale": "g′(x) = −f(x), not f′(x)."
+      },
+      {
+        "id": "D",
+        "text": "-7",
+        "rationale": "x is the lower limit, which reverses the sign."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Swapping the limits changes the sign, so g′(x) = −(−x − 5), and g′(2) = 7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "ftc",
+      "family:in_accumulation"
+    ],
+    "answer_verification": "val=7"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-hard-q09",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "riemann_sums",
+    "prompt": "The graph of the function f is shown for 0 ≤ x ≤ 8. The integral of f from 0 to 8 is approximated by a left Riemann sum, a right Riemann sum and a trapezoidal sum, each with four subintervals of equal width. Which of these approximations are greater than the integral?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The right Riemann sum only",
+        "rationale": "A rising function makes the right sum too large and the left sum too small (a falling one, the reverse); a trapezoidal sum is too large only where the graph is concave up."
+      },
+      {
+        "id": "B",
+        "text": "The right Riemann sum and the trapezoidal sum",
+        "rationale": "A rising function makes the right sum too large and the left sum too small (a falling one, the reverse); a trapezoidal sum is too large only where the graph is concave up."
+      },
+      {
+        "id": "C",
+        "text": "The left Riemann sum only",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The left Riemann sum and the trapezoidal sum",
+        "rationale": "A rising function makes the right sum too large and the left sum too small (a falling one, the reverse); a trapezoidal sum is too large only where the graph is concave up."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "f is decreasing, so the left sum is too large and the right sum too small. The graph is concave down, so each trapezoid's top lies below the curve and the trapezoidal sum is too small.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "graph",
+      "riemann",
+      "error",
+      "family:gi_riemann_graph"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": 0,
+        "y_max": 10,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                6.5
+              ],
+              [
+                0.333,
+                6.36
+              ],
+              [
+                0.667,
+                6.22
+              ],
+              [
+                1,
+                6.07
+              ],
+              [
+                1.333,
+                5.92
+              ],
+              [
+                1.667,
+                5.77
+              ],
+              [
+                2,
+                5.61
+              ],
+              [
+                2.333,
+                5.45
+              ],
+              [
+                2.667,
+                5.29
+              ],
+              [
+                3,
+                5.12
+              ],
+              [
+                3.333,
+                4.95
+              ],
+              [
+                3.667,
+                4.77
+              ],
+              [
+                4,
+                4.59
+              ],
+              [
+                4.333,
+                4.4
+              ],
+              [
+                4.667,
+                4.2
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                5.333,
+                3.79
+              ],
+              [
+                5.667,
+                3.56
               ],
               [
                 6,
+                3.33
+              ],
+              [
+                6.333,
+                3.08
+              ],
+              [
+                6.667,
+                2.82
+              ],
+              [
+                7,
+                2.54
+              ],
+              [
+                7.333,
+                2.23
+              ],
+              [
+                7.667,
+                1.89
+              ],
+              [
+                8,
+                1.5
+              ]
+            ],
+            "curve": true,
+            "color": "accent",
+            "label_at": "none"
+          }
+        ],
+        "alt": "Curve from (0, 6.5) through (2, 5.61), (4, 4.59) and (6, 3.33) to (8, 1.5): it falls all the way and is concave down all the way. Horizontal axis: x, 0 to 8. Vertical axis: y, 0 to 10. Grid lines every 1 and 2."
+      }
+    },
+    "answer_verification": "The left Riemann sum only"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-hard-q10",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "accumulation_functions",
+    "prompt": "The graph of the function f, which consists of line segments, is shown. Let g(x) be the integral of f(t) from t = −4 to t = x. At what value of x in the interval −4 ≤ x ≤ 4 does g attain its absolute minimum?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x = 1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "x = −4",
+        "rationale": "g is less at x = 1: compare the signed areas."
+      },
+      {
+        "id": "C",
+        "text": "x = 4",
+        "rationale": "g is less at x = 1: compare the signed areas."
+      },
+      {
+        "id": "D",
+        "text": "x = −2",
+        "rationale": "g is less at x = 1: compare the signed areas."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "g′ = f, so g can only have an extremum at an endpoint or where f changes sign. Values of g there: g(−4) = 0, g(−2) = −2, g(1) = −4, g(4) = −2. The minimum is at x = 1.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "graph",
+      "integration",
+      "accumulation",
+      "extrema",
+      "family:gi_accumulation"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "t",
+        "y_label": "y",
+        "x_min": -4,
+        "x_max": 4,
+        "y_min": -3,
+        "y_max": 3,
+        "x_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "y_ticks": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -4,
+                -2
+              ],
+              [
+                -2,
+                0
+              ],
+              [
+                -1,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
                 0
               ]
             ],
@@ -911,10 +919,10 @@
             "color": "accent"
           }
         ],
-        "alt": "Graph through (-2,-2) (0,0) (1,3) (2,0) (4,-1) (6,0). It is the graph of f: line segments joining (-2, -2), (0, 0), (1, 3), (2, 0), (4, -1), (6, 0). Horizontal axis: t, -2 to 6. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+        "alt": "Graph through (-4,-2) (-2,0) (-1,-1) (0,-1) (1,0) (2,1) (3,1) (4,0). It is the graph of f: line segments joining (-4, -2), (-2, 0), (-1, -1), (0, -1), (1, 0), (2, 1), (3, 1), (4, 0). Horizontal axis: t, -4 to 4. Vertical axis: y, -3 to 3. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "x = 2"
+    "answer_verification": "x = 1"
   },
   {
     "question_id": "apcalcab-calc-riemann-accumulation-hard-q11",
@@ -928,31 +936,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "riemann_sums",
-    "prompt": "Using a trapezoidal sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 12?",
+    "prompt": "Using a left Riemann sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 10?",
     "choices": [
       {
         "id": "A",
-        "text": "96",
-        "rationale": "That is the left sum."
-      },
-      {
-        "id": "B",
-        "text": "136",
+        "text": "42",
         "rationale": "That is the right sum."
       },
       {
-        "id": "C",
-        "text": "47",
+        "id": "B",
+        "text": "26",
         "rationale": "Multiply each height by the width of its subinterval."
       },
       {
-        "id": "D",
-        "text": "116",
+        "id": "C",
+        "text": "48",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "45",
+        "rationale": "That is the trapezoidal sum."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Widths [4, 2, 3, 3]; a trapezoidal sum gives 116.",
+    "correct_choice": "C",
+    "explanation": "Widths [1, 2, 3, 4]; a left Riemann sum gives 48.",
     "estimated_time_seconds": 80,
     "tags": [
       "riemann",
@@ -965,24 +973,24 @@
         "headers": [
           "x",
           "0",
-          "4",
+          "1",
+          "3",
           "6",
-          "9",
-          "12"
+          "10"
         ],
         "rows": [
           [
             "f(x)",
-            "1",
-            "10",
-            "12",
-            "12",
-            "12"
+            "9",
+            "3",
+            "7",
+            "3",
+            "4"
           ]
         ]
       }
     },
-    "answer_verification": "val=116"
+    "answer_verification": "val=48"
   },
   {
     "question_id": "apcalcab-calc-riemann-accumulation-hard-q12",
@@ -996,36 +1004,36 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integral_properties",
-    "prompt": "The integral of f from −2 to 3 is −4, and the integral of f from 3 to 8 is 7. What is the integral of f from 8 to −2?",
+    "prompt": "The integral of f from −1 to 7 is 7, and the integral of f from 7 to 8 is −3. What is the integral of f from 8 to −1?",
     "choices": [
       {
         "id": "A",
-        "text": "-3",
-        "rationale": "Correct."
+        "text": "10",
+        "rationale": "Add the two pieces, then reverse the sign."
       },
       {
         "id": "B",
-        "text": "3",
+        "text": "4",
         "rationale": "Reversing the limits changes the sign."
       },
       {
         "id": "C",
-        "text": "-11",
-        "rationale": "Add the two pieces, then reverse the sign."
+        "text": "-4",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "11",
+        "text": "-10",
         "rationale": "Add the two pieces, then reverse the sign."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "From −2 to 8 the integral is 3; reversing the limits gives −3.",
+    "correct_choice": "C",
+    "explanation": "From −1 to 8 the integral is 4; reversing the limits gives −4.",
     "estimated_time_seconds": 80,
     "tags": [
       "properties",
       "family:in_properties"
     ],
-    "answer_verification": "val=-3"
+    "answer_verification": "val=-4"
   }
 ]

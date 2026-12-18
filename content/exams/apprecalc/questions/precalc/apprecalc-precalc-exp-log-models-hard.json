@@ -11,27 +11,27 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "exponential_log_inverses",
-    "prompt": "The function f(x) = log₁₀(x + 5) − 1 has a vertical asymptote at x = −5. Which must be true of its inverse?",
+    "prompt": "The function f(x) = log₁₀(x − 4) + 2 has a vertical asymptote at x = 4. Which must be true of its inverse?",
     "choices": [
       {
         "id": "A",
-        "text": "Its graph has a horizontal asymptote at y = −5.",
+        "text": "Its graph has a horizontal asymptote at y = 4.",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "Its graph has no asymptotes.",
-        "rationale": "The inverse is an exponential function, which has a horizontal asymptote."
+        "text": "Its graph has a horizontal asymptote at y = 2.",
+        "rationale": "The asymptote x = h becomes y = h."
       },
       {
         "id": "C",
-        "text": "Its graph has a vertical asymptote at x = −5.",
+        "text": "Its graph has a vertical asymptote at x = 4.",
         "rationale": "Inverses swap the roles of x and y."
       },
       {
         "id": "D",
-        "text": "Its graph has a horizontal asymptote at y = −1.",
-        "rationale": "The asymptote x = h becomes y = h."
+        "text": "Its graph has no asymptotes.",
+        "rationale": "The inverse is an exponential function, which has a horizontal asymptote."
       }
     ],
     "correct_choice": "A",
@@ -42,10 +42,502 @@
       "asymptote",
       "family:fc_exp_log"
     ],
-    "answer_verification": "Its graph has a horizontal asymptote at y = −5."
+    "answer_verification": "Its graph has a horizontal asymptote at y = 4."
   },
   {
     "question_id": "apprecalc-precalc-exp-log-models-hard-q02",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exp_log_models",
+    "lesson_id": "apprecalc-precalc-exp-log-models-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "logarithmic_equations",
+    "prompt": "What value of x satisfies log₂(x) + log₂(x − 1) = 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "-1",
+        "rationale": "A logarithm needs a positive input, so the negative root is rejected."
+      },
+      {
+        "id": "D",
+        "text": "3/2",
+        "rationale": "The logs combine into a product, x(x − 1), not a sum."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "log₂(x(x − 1)) = 1 gives x² − 1x − 2 = 0, so x = 2 or x = −1. Only x = 2 makes both logarithms defined.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "logarithms",
+      "equations",
+      "family:xm_equations"
+    ],
+    "answer_verification": "val=2"
+  },
+  {
+    "question_id": "apprecalc-precalc-exp-log-models-hard-q03",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exp_log_models",
+    "lesson_id": "apprecalc-precalc-exp-log-models-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "exponential_models",
+    "prompt": "A sample decays according to A(t) = A₀(1/2)^(t/6), with t in days. After how many days is 1/32 of the original sample left?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6/5",
+        "rationale": "Multiply the half-life by the number of half-lives."
+      },
+      {
+        "id": "B",
+        "text": "192",
+        "rationale": "The number of half-lives is the exponent, 5, not 32."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "That is one half-life."
+      },
+      {
+        "id": "D",
+        "text": "30",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "1/32 = (1/2)⁵, so t/6 = 5 and t = 30 days.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "exponential",
+      "models",
+      "half-life",
+      "family:xm_growth"
+    ],
+    "answer_verification": "val=30"
+  },
+  {
+    "question_id": "apprecalc-precalc-exp-log-models-hard-q04",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exp_log_models",
+    "lesson_id": "apprecalc-precalc-exp-log-models-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "semi_log",
+    "prompt": "Data on a semi-log plot follow the line log₁₀ y = 1 + 0.5x. By what factor is y multiplied when x increases by 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1000",
+        "rationale": "Only the slope term changes; the constant does not matter."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "That is the change in log₁₀ y; convert it to a factor."
+      },
+      {
+        "id": "C",
+        "text": "100",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "10000",
+        "rationale": "The factor is 10 raised to the change in log₁₀ y."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "log₁₀ y increases by 0.5 × 4 = 2, so y is multiplied by 10^2 = 100.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "exponential",
+      "semi-log",
+      "family:xm_semilog"
+    ],
+    "answer_verification": "val=100"
+  },
+  {
+    "question_id": "apprecalc-precalc-exp-log-models-hard-q05",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exp_log_models",
+    "lesson_id": "apprecalc-precalc-exp-log-models-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_validation",
+    "prompt": "The scatterplot shows a set of data and a line of fit. For the data point at x = 6, how does the value predicted by the line compare with the actual value?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The line overestimates the actual value by 1",
+        "rationale": "Read the two heights from the grid and subtract."
+      },
+      {
+        "id": "B",
+        "text": "The line overestimates the actual value by 2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "The line underestimates the actual value by 1",
+        "rationale": "Check the two heights, and which of them is greater."
+      },
+      {
+        "id": "D",
+        "text": "The line underestimates the actual value by 2",
+        "rationale": "A point below the line means the line's prediction is too high: an overestimate. A point above it means an underestimate."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "At x = 6 the line predicts 7 and the actual value is 5. The prediction is 2 too high: the line overestimates.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "graph",
+      "models",
+      "residuals",
+      "prediction",
+      "family:pg_model_fit"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Data and a line of fit",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": 0,
+        "x_max": 9,
+        "y_min": 0,
+        "y_max": 15,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                1
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 0,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": 4,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": 5,
+            "color": "accent"
+          },
+          {
+            "x": 4,
+            "y": 6,
+            "color": "accent"
+          },
+          {
+            "x": 5,
+            "y": 6,
+            "color": "accent"
+          },
+          {
+            "x": 6,
+            "y": 5,
+            "color": "accent"
+          },
+          {
+            "x": 7,
+            "y": 7,
+            "color": "accent"
+          },
+          {
+            "x": 8,
+            "y": 10,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of the points (1, 0), (2, 4), (3, 5), (4, 6), (5, 6), (6, 5), (7, 7), (8, 10), with a line of fit through (0, 1) and (9, 10). Horizontal axis: x, 0 to 9. Vertical axis: y, 0 to 15. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "The line overestimates the actual value by 2"
+  },
+  {
+    "question_id": "apprecalc-precalc-exp-log-models-hard-q06",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exp_log_models",
+    "lesson_id": "apprecalc-precalc-exp-log-models-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "semi_log",
+    "prompt": "The semi-log plot shows the mass of a radioactive sample, in milligrams, y, against time x. The vertical scale is logarithmic, and the points lie on a straight line. If the pattern continues beyond the graph, at what value of x does y equal 0.1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "21",
+        "rationale": "Count the tenfold steps again."
+      },
+      {
+        "id": "B",
+        "text": "30",
+        "rationale": "Count the tenfold steps from the start, each of them the same width."
+      },
+      {
+        "id": "C",
+        "text": "18",
+        "rationale": "That is one tenfold step too many."
+      },
+      {
+        "id": "D",
+        "text": "15",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "y is divided by 10 each time x increases by 3. From y = 10,000 at x = 0 to y = 0.1 takes 5 tenfold steps, so x = 5 × 3 = 15.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "graph",
+      "exponential",
+      "semi-log",
+      "extrapolation",
+      "family:pg_semilog"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "A semi-log plot",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": 0,
+        "x_max": 9,
+        "y_min": 0,
+        "y_max": 4,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "y_ticks": [
+          {
+            "value": 0,
+            "label": "1"
+          },
+          {
+            "value": 1,
+            "label": "10"
+          },
+          {
+            "value": 2,
+            "label": "100"
+          },
+          {
+            "value": 3,
+            "label": "1,000"
+          },
+          {
+            "value": 4,
+            "label": "10,000"
+          }
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                4.0
+              ],
+              [
+                9,
+                1.0
+              ]
+            ],
+            "label_at": "none",
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 4.0,
+            "color": "accent"
+          },
+          {
+            "x": 1,
+            "y": 3.6666666666666665,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": 3.3333333333333335,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": 3.0,
+            "color": "accent"
+          },
+          {
+            "x": 4,
+            "y": 2.6666666666666665,
+            "color": "accent"
+          },
+          {
+            "x": 5,
+            "y": 2.3333333333333335,
+            "color": "accent"
+          },
+          {
+            "x": 6,
+            "y": 2.0,
+            "color": "accent"
+          },
+          {
+            "x": 7,
+            "y": 1.6666666666666667,
+            "color": "accent"
+          },
+          {
+            "x": 8,
+            "y": 1.3333333333333333,
+            "color": "accent"
+          },
+          {
+            "x": 9,
+            "y": 1.0,
+            "color": "accent"
+          }
+        ],
+        "alt": "Points on a straight line: y = 10,000 at x = 0, y = 1,000 at x = 3, y = 100 at x = 6, y = 10 at x = 9. The vertical scale is logarithmic: its grid lines are at 1, 10, 100, 1,000 and 10,000. Horizontal axis: x, 0 to 9."
+      }
+    },
+    "answer_verification": "15"
+  },
+  {
+    "question_id": "apprecalc-precalc-exp-log-models-hard-q07",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exp_log_models",
+    "lesson_id": "apprecalc-precalc-exp-log-models-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "exponential_log_inverses",
+    "prompt": "The function f(x) = log₁₀(x + 5) − 4 has a vertical asymptote at x = −5. Which must be true of its inverse?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Its graph has no asymptotes.",
+        "rationale": "The inverse is an exponential function, which has a horizontal asymptote."
+      },
+      {
+        "id": "B",
+        "text": "Its graph has a horizontal asymptote at y = −5.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Its graph has a horizontal asymptote at y = −4.",
+        "rationale": "The asymptote x = h becomes y = h."
+      },
+      {
+        "id": "D",
+        "text": "Its graph has a vertical asymptote at x = −5.",
+        "rationale": "Inverses swap the roles of x and y."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Reflecting across y = x swaps coordinates, so a vertical asymptote x = h becomes a horizontal asymptote y = h.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inverse",
+      "asymptote",
+      "family:fc_exp_log"
+    ],
+    "answer_verification": "Its graph has a horizontal asymptote at y = −5."
+  },
+  {
+    "question_id": "apprecalc-precalc-exp-log-models-hard-q08",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -90,7 +582,7 @@
     "answer_verification": "val=8"
   },
   {
-    "question_id": "apprecalc-precalc-exp-log-models-hard-q03",
+    "question_id": "apprecalc-precalc-exp-log-models-hard-q09",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -101,31 +593,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "exponential_models",
-    "prompt": "A sample decays according to A(t) = A₀(1/2)^(t/8), with t in days. After how many days is 1/16 of the original sample left?",
+    "prompt": "A sample decays according to A(t) = A₀(1/2)^(t/3), with t in days. After how many days is 1/8 of the original sample left?",
     "choices": [
       {
         "id": "A",
-        "text": "32",
+        "text": "9",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "128",
-        "rationale": "The number of half-lives is the exponent, 4, not 16."
+        "text": "24",
+        "rationale": "The number of half-lives is the exponent, 3, not 8."
       },
       {
         "id": "C",
-        "text": "8",
+        "text": "3",
         "rationale": "That is one half-life."
       },
       {
         "id": "D",
-        "text": "2",
+        "text": "1",
         "rationale": "Multiply the half-life by the number of half-lives."
       }
     ],
     "correct_choice": "A",
-    "explanation": "1/16 = (1/2)⁴, so t/8 = 4 and t = 32 days.",
+    "explanation": "1/8 = (1/2)³, so t/3 = 3 and t = 9 days.",
     "estimated_time_seconds": 80,
     "tags": [
       "exponential",
@@ -133,10 +625,10 @@
       "half-life",
       "family:xm_growth"
     ],
-    "answer_verification": "val=32"
+    "answer_verification": "val=9"
   },
   {
-    "question_id": "apprecalc-precalc-exp-log-models-hard-q04",
+    "question_id": "apprecalc-precalc-exp-log-models-hard-q10",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -147,41 +639,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "semi_log",
-    "prompt": "Data on a semi-log plot follow the line log₁₀ y = 0 + 1x. By what factor is y multiplied when x increases by 2?",
+    "prompt": "Data on a semi-log plot follow the line log₁₀ y = 1 + 0.5x. By what factor is y multiplied when x increases by 2?",
     "choices": [
       {
         "id": "A",
-        "text": "100",
+        "text": "10",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "10000",
-        "rationale": "The factor is 10 raised to the change in log₁₀ y."
+        "text": "1",
+        "rationale": "That is the change in log₁₀ y; convert it to a factor."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "That is the change in log₁₀ y; convert it to a factor."
+        "text": "100",
+        "rationale": "Only the slope term changes; the constant does not matter."
       },
       {
         "id": "D",
         "text": "1000",
-        "rationale": "Only the slope term changes; the constant does not matter."
+        "rationale": "The factor is 10 raised to the change in log₁₀ y."
       }
     ],
     "correct_choice": "A",
-    "explanation": "log₁₀ y increases by 1 × 2 = 2, so y is multiplied by 10^2 = 100.",
+    "explanation": "log₁₀ y increases by 0.5 × 2 = 1, so y is multiplied by 10^1 = 10.",
     "estimated_time_seconds": 80,
     "tags": [
       "exponential",
       "semi-log",
       "family:xm_semilog"
     ],
-    "answer_verification": "val=100"
+    "answer_verification": "val=10"
   },
   {
-    "question_id": "apprecalc-precalc-exp-log-models-hard-q05",
+    "question_id": "apprecalc-precalc-exp-log-models-hard-q11",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -192,31 +684,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_validation",
-    "prompt": "The scatterplot shows a set of data and a line of fit. For the data point at x = 4, how does the value predicted by the line compare with the actual value?",
+    "prompt": "The scatterplot shows a set of data and a line of fit. For the data point at x = 2, how does the value predicted by the line compare with the actual value?",
     "choices": [
       {
         "id": "A",
         "text": "The line overestimates the actual value by 2",
-        "rationale": "A point below the line means the line's prediction is too high: an overestimate. A point above it means an underestimate."
-      },
-      {
-        "id": "B",
-        "text": "The line underestimates the actual value by 1",
         "rationale": "Read the two heights from the grid and subtract."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "The line underestimates the actual value by 2",
+        "rationale": "Check the two heights, and which of them is greater."
+      },
+      {
+        "id": "C",
+        "text": "The line overestimates the actual value by 1",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The line overestimates the actual value by 1",
-        "rationale": "Check the two heights, and which of them is greater."
+        "text": "The line underestimates the actual value by 1",
+        "rationale": "A point below the line means the line's prediction is too high: an overestimate. A point above it means an underestimate."
       }
     ],
     "correct_choice": "C",
-    "explanation": "At x = 4 the line predicts 5 and the actual value is 7. The prediction is 2 too low: the line underestimates.",
+    "explanation": "At x = 2 the line predicts 3 and the actual value is 2. The prediction is 1 too high: the line overestimates.",
     "estimated_time_seconds": 100,
     "tags": [
       "graph",
@@ -284,27 +776,27 @@
         "points": [
           {
             "x": 1,
-            "y": 1,
+            "y": 0,
             "color": "accent"
           },
           {
             "x": 2,
-            "y": 1,
+            "y": 2,
             "color": "accent"
           },
           {
             "x": 3,
-            "y": 4,
+            "y": 6,
             "color": "accent"
           },
           {
             "x": 4,
-            "y": 7,
+            "y": 6,
             "color": "accent"
           },
           {
             "x": 5,
-            "y": 7,
+            "y": 8,
             "color": "accent"
           },
           {
@@ -323,384 +815,10 @@
             "color": "accent"
           }
         ],
-        "alt": "Scatterplot of the points (1, 1), (2, 1), (3, 4), (4, 7), (5, 7), (6, 6), (7, 9), (8, 8), with a line of fit through (0, 1) and (9, 10). Horizontal axis: x, 0 to 9. Vertical axis: y, 0 to 15. Grid lines every 1 and 1."
+        "alt": "Scatterplot of the points (1, 0), (2, 2), (3, 6), (4, 6), (5, 8), (6, 6), (7, 9), (8, 8), with a line of fit through (0, 1) and (9, 10). Horizontal axis: x, 0 to 9. Vertical axis: y, 0 to 15. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "The line underestimates the actual value by 2"
-  },
-  {
-    "question_id": "apprecalc-precalc-exp-log-models-hard-q06",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exp_log_models",
-    "lesson_id": "apprecalc-precalc-exp-log-models-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "exponential_log_inverses",
-    "prompt": "The function f(x) = log₅(x + 4) − 1 has a vertical asymptote at x = −4. Which must be true of its inverse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Its graph has a vertical asymptote at x = −4.",
-        "rationale": "Inverses swap the roles of x and y."
-      },
-      {
-        "id": "B",
-        "text": "Its graph has no asymptotes.",
-        "rationale": "The inverse is an exponential function, which has a horizontal asymptote."
-      },
-      {
-        "id": "C",
-        "text": "Its graph has a horizontal asymptote at y = −1.",
-        "rationale": "The asymptote x = h becomes y = h."
-      },
-      {
-        "id": "D",
-        "text": "Its graph has a horizontal asymptote at y = −4.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Reflecting across y = x swaps coordinates, so a vertical asymptote x = h becomes a horizontal asymptote y = h.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "asymptote",
-      "family:fc_exp_log"
-    ],
-    "answer_verification": "Its graph has a horizontal asymptote at y = −4."
-  },
-  {
-    "question_id": "apprecalc-precalc-exp-log-models-hard-q07",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exp_log_models",
-    "lesson_id": "apprecalc-precalc-exp-log-models-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "logarithmic_equations",
-    "prompt": "What value of x satisfies log₃(x) + log₃(x − 2) = 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-1",
-        "rationale": "A logarithm needs a positive input, so the negative root is rejected."
-      },
-      {
-        "id": "B",
-        "text": "5/2",
-        "rationale": "The logs combine into a product, x(x − 2), not a sum."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "log₃(x(x − 2)) = 1 gives x² − 2x − 3 = 0, so x = 3 or x = −1. Only x = 3 makes both logarithms defined.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "logarithms",
-      "equations",
-      "family:xm_equations"
-    ],
-    "answer_verification": "val=3"
-  },
-  {
-    "question_id": "apprecalc-precalc-exp-log-models-hard-q08",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exp_log_models",
-    "lesson_id": "apprecalc-precalc-exp-log-models-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "exponential_models",
-    "prompt": "A sample decays according to A(t) = A₀(1/2)^(t/20), with t in days. After how many days is 1/32 of the original sample left?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "Multiply the half-life by the number of half-lives."
-      },
-      {
-        "id": "B",
-        "text": "20",
-        "rationale": "That is one half-life."
-      },
-      {
-        "id": "C",
-        "text": "100",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "640",
-        "rationale": "The number of half-lives is the exponent, 5, not 32."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "1/32 = (1/2)⁵, so t/20 = 5 and t = 100 days.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "exponential",
-      "models",
-      "half-life",
-      "family:xm_growth"
-    ],
-    "answer_verification": "val=100"
-  },
-  {
-    "question_id": "apprecalc-precalc-exp-log-models-hard-q09",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exp_log_models",
-    "lesson_id": "apprecalc-precalc-exp-log-models-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "semi_log",
-    "prompt": "Data on a semi-log plot follow the line log₁₀ y = 3 + 0.5x. By what factor is y multiplied when x increases by 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "100",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "That is the change in log₁₀ y; convert it to a factor."
-      },
-      {
-        "id": "C",
-        "text": "1000",
-        "rationale": "Only the slope term changes; the constant does not matter."
-      },
-      {
-        "id": "D",
-        "text": "10000",
-        "rationale": "The factor is 10 raised to the change in log₁₀ y."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "log₁₀ y increases by 0.5 × 4 = 2, so y is multiplied by 10^2 = 100.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "exponential",
-      "semi-log",
-      "family:xm_semilog"
-    ],
-    "answer_verification": "val=100"
-  },
-  {
-    "question_id": "apprecalc-precalc-exp-log-models-hard-q10",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exp_log_models",
-    "lesson_id": "apprecalc-precalc-exp-log-models-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "model_validation",
-    "prompt": "The scatterplot shows a set of data and a line of fit. For the data point at x = 5, how does the value predicted by the line compare with the actual value?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The line overestimates the actual value by 1",
-        "rationale": "A point below the line means the line's prediction is too high: an overestimate. A point above it means an underestimate."
-      },
-      {
-        "id": "B",
-        "text": "The line underestimates the actual value by 1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "The line underestimates the actual value by 2",
-        "rationale": "Read the two heights from the grid and subtract."
-      },
-      {
-        "id": "D",
-        "text": "The line overestimates the actual value by 2",
-        "rationale": "Check the two heights, and which of them is greater."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "At x = 5 the line predicts 6 and the actual value is 7. The prediction is 1 too low: the line underestimates.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "graph",
-      "models",
-      "residuals",
-      "prediction",
-      "family:pg_model_fit"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Data and a line of fit",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": 0,
-        "x_max": 9,
-        "y_min": 0,
-        "y_max": 15,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9
-        ],
-        "y_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                1
-              ],
-              [
-                9,
-                10
-              ]
-            ],
-            "color": "ink"
-          }
-        ],
-        "points": [
-          {
-            "x": 1,
-            "y": 1,
-            "color": "accent"
-          },
-          {
-            "x": 2,
-            "y": 4,
-            "color": "accent"
-          },
-          {
-            "x": 3,
-            "y": 2,
-            "color": "accent"
-          },
-          {
-            "x": 4,
-            "y": 4,
-            "color": "accent"
-          },
-          {
-            "x": 5,
-            "y": 7,
-            "color": "accent"
-          },
-          {
-            "x": 6,
-            "y": 5,
-            "color": "accent"
-          },
-          {
-            "x": 7,
-            "y": 9,
-            "color": "accent"
-          },
-          {
-            "x": 8,
-            "y": 11,
-            "color": "accent"
-          }
-        ],
-        "alt": "Scatterplot of the points (1, 1), (2, 4), (3, 2), (4, 4), (5, 7), (6, 5), (7, 9), (8, 11), with a line of fit through (0, 1) and (9, 10). Horizontal axis: x, 0 to 9. Vertical axis: y, 0 to 15. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "The line underestimates the actual value by 1"
-  },
-  {
-    "question_id": "apprecalc-precalc-exp-log-models-hard-q11",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exp_log_models",
-    "lesson_id": "apprecalc-precalc-exp-log-models-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "exponential_log_inverses",
-    "prompt": "The function f(x) = log₂(x + 3) + 1 has a vertical asymptote at x = −3. Which must be true of its inverse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Its graph has a horizontal asymptote at y = −3.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Its graph has no asymptotes.",
-        "rationale": "The inverse is an exponential function, which has a horizontal asymptote."
-      },
-      {
-        "id": "C",
-        "text": "Its graph has a vertical asymptote at x = −3.",
-        "rationale": "Inverses swap the roles of x and y."
-      },
-      {
-        "id": "D",
-        "text": "Its graph has a horizontal asymptote at y = 1.",
-        "rationale": "The asymptote x = h becomes y = h."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Reflecting across y = x swaps coordinates, so a vertical asymptote x = h becomes a horizontal asymptote y = h.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "asymptote",
-      "family:fc_exp_log"
-    ],
-    "answer_verification": "Its graph has a horizontal asymptote at y = −3."
+    "answer_verification": "The line overestimates the actual value by 1"
   },
   {
     "question_id": "apprecalc-precalc-exp-log-models-hard-q12",
@@ -713,38 +831,126 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "logarithmic_equations",
-    "prompt": "What value of x satisfies log₂(x) + log₂(x − 12) = 6?",
+    "subskill": "semi_log",
+    "prompt": "The semi-log plot shows the value of an investment, in dollars, y, against time x. The vertical scale is logarithmic, and the points lie on a straight line. If the pattern continues beyond the graph, at what value of x does y equal 100,000,000?",
     "choices": [
       {
         "id": "A",
-        "text": "16",
-        "rationale": "Correct."
+        "text": "10",
+        "rationale": "Count one more tenfold step."
       },
       {
         "id": "B",
-        "text": "-4",
-        "rationale": "A logarithm needs a positive input, so the negative root is rejected."
+        "text": "24",
+        "rationale": "Count the tenfold steps from the start, each of them the same width."
       },
       {
         "id": "C",
-        "text": "38",
-        "rationale": "The logs combine into a product, x(x − 12), not a sum."
+        "text": "14",
+        "rationale": "That is one tenfold step too many."
       },
       {
         "id": "D",
-        "text": "64",
-        "rationale": "Combine the logarithms before converting."
+        "text": "12",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "log₂(x(x − 12)) = 6 gives x² − 12x − 64 = 0, so x = 16 or x = −4. Only x = 16 makes both logarithms defined.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "y is multiplied by 10 each time x increases by 2. From y = 100 at x = 0 to y = 100,000,000 takes 6 tenfold steps, so x = 6 × 2 = 12.",
+    "estimated_time_seconds": 120,
     "tags": [
-      "logarithms",
-      "equations",
-      "family:xm_equations"
+      "graph",
+      "exponential",
+      "semi-log",
+      "extrapolation",
+      "family:pg_semilog"
     ],
-    "answer_verification": "val=16"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "A semi-log plot",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": 0,
+        "x_max": 4,
+        "y_min": 0,
+        "y_max": 4,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "y_ticks": [
+          {
+            "value": 0,
+            "label": "1"
+          },
+          {
+            "value": 1,
+            "label": "10"
+          },
+          {
+            "value": 2,
+            "label": "100"
+          },
+          {
+            "value": 3,
+            "label": "1,000"
+          },
+          {
+            "value": 4,
+            "label": "10,000"
+          }
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                2.0
+              ],
+              [
+                4,
+                4.0
+              ]
+            ],
+            "label_at": "none",
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 2.0,
+            "color": "accent"
+          },
+          {
+            "x": 1,
+            "y": 2.5,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": 3.0,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": 3.5,
+            "color": "accent"
+          },
+          {
+            "x": 4,
+            "y": 4.0,
+            "color": "accent"
+          }
+        ],
+        "alt": "Points on a straight line: y = 100 at x = 0, y = 1,000 at x = 2, y = 10,000 at x = 4. The vertical scale is logarithmic: its grid lines are at 1, 10, 100, 1,000 and 10,000. Horizontal axis: x, 0 to 4."
+      }
+    },
+    "answer_verification": "12"
   }
 ]

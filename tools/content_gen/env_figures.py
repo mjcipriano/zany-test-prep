@@ -302,7 +302,8 @@ _CYCLES = {
 
 def _cycle_fig(name, labels):
     caption, boxes, flows, fixed = _CYCLES[name]
-    arrows = [(a, b, labels.get(p, "")) for a, b, p, _ in flows] + list(fixed)
+    # the two boxes at the foot of the ring stand close together: the name of the arrow between them goes below them
+    arrows = [(a, b, labels.get(p, "")) for a, b, p, _ in flows] + [(a, b, name, {"label_offset": (0, 28)}) for a, b, name in fixed]
     fig = F.cycle(boxes, arrows, caption=caption)
     # the description starts with what differs from one drawing of the cycle to the next
     fig["alt"] = "Arrow labels in order: " + ", ".join(labels.get(p, "") or "none" for _, _, p, _ in flows) + ". " + fig["alt"]
@@ -478,7 +479,8 @@ def _survivorship(rng):
                       for letter, kind in by_letter.items())
            + " These are three survivorship curves for 10,000 individuals born, on a vertical scale that rises by a factor of ten "
              "at each line. Horizontal axis: percent of the longest life span, 0 to 100.")
-    fig = F.graph("Survivorship curves", "Percent of the longest life span", "Number still alive", (0, 100, 25),
+    # a short axis title: a long one runs into the wide labels of this scale
+    fig = F.graph("Survivorship curves", "Percent of the longest life span", "Survivors", (0, 100, 25),
                   F.axis(0, 4, ticks=[(0, "1"), (1, "10"), (2, "100"), (3, "1,000"), (4, "10,000")]), lines=lines, alt=alt)
     return by_letter, fig
 

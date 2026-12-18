@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "improper_integrals",
-    "prompt": "What is the value of the integral of 1/x from x = 1 to ∞?",
+    "prompt": "What is the value of the integral of 1/√x from x = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "The integrand tending to 0 is not enough for convergence."
-      },
-      {
-        "id": "B",
         "text": "2",
         "rationale": "Check the antiderivative's behaviour at infinity."
       },
       {
+        "id": "B",
+        "text": "The integral diverges.",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "1",
-        "rationale": "Check the antiderivative's behaviour at infinity."
+        "text": "0",
+        "rationale": "The integrand tending to 0 is not enough for convergence."
       },
       {
         "id": "D",
-        "text": "The integral diverges.",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "Check the antiderivative's behaviour at infinity."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The antiderivative ln x grows without bound. The integral diverges.",
+    "correct_choice": "B",
+    "explanation": "The antiderivative 2√x grows without bound. The integral diverges.",
     "estimated_time_seconds": 80,
     "tags": [
       "improper",
@@ -54,62 +54,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 3 is −5, what is the integral of f(x)g′(x) from 0 to 3?",
+    "subskill": "improper_integrals",
+    "prompt": "What is the value of the integral of e^(−5x) from x = 0 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "-19",
-        "rationale": "The parts formula subtracts the integral of f′g."
+        "text": "The integral diverges.",
+        "rationale": "A decaying exponential has finite area."
       },
       {
         "id": "B",
-        "text": "-14",
-        "rationale": "Subtract the other integral as well."
-      },
-      {
-        "id": "C",
-        "text": "-9",
+        "text": "1/5",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "1",
+        "rationale": "The chain rule contributes a factor of 1/k."
+      },
+      {
         "id": "D",
-        "text": "15",
-        "rationale": "Evaluate fg at both limits."
+        "text": "5",
+        "rationale": "Divide by the constant; do not multiply."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "∫f g′ = [fg] − ∫f′g = (5)(2) − (6)(4) − (−5) = −9.",
+    "correct_choice": "B",
+    "explanation": "The antiderivative −(1/5)e^(−5x) tends to 0 at ∞ and equals −1/5 at 0.",
     "estimated_time_seconds": 80,
     "tags": [
-      "by-parts",
-      "table",
-      "family:bi_parts"
+      "improper",
+      "family:bi_improper"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f and g",
-        "headers": [
-          "x",
-          "f(x)",
-          "g(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "6",
-            "4"
-          ],
-          [
-            "3",
-            "5",
-            "2"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=-9"
+    "answer_verification": "1/5"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-medium-b0003",
@@ -123,31 +99,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 1 is 9, what is the integral of f(x)g′(x) from 0 to 1?",
+    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 1 is −5, what is the integral of f(x)g′(x) from 0 to 1?",
     "choices": [
       {
         "id": "A",
-        "text": "-19",
-        "rationale": "The parts formula subtracts the integral of f′g."
+        "text": "14",
+        "rationale": "Evaluate fg at both limits."
       },
       {
         "id": "B",
-        "text": "-28",
-        "rationale": "Subtract the other integral as well."
+        "text": "-1",
+        "rationale": "The parts formula subtracts the integral of f′g."
       },
       {
         "id": "C",
-        "text": "-27",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "4",
+        "rationale": "Subtract the other integral as well."
       },
       {
         "id": "D",
-        "text": "-37",
+        "text": "9",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "∫f g′ = [fg] − ∫f′g = (2)(−5) − (3)(6) − (9) = −37.",
+    "explanation": "∫f g′ = [fg] − ∫f′g = (3)(3) − (−5)(−1) − (−5) = 9.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
@@ -166,18 +142,18 @@
         "rows": [
           [
             "0",
-            "3",
-            "6"
+            "−5",
+            "−1"
           ],
           [
             "1",
-            "2",
-            "−5"
+            "3",
+            "3"
           ]
         ]
       }
     },
-    "answer_verification": "val=-37"
+    "answer_verification": "val=9"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-medium-b0004",
@@ -190,62 +166,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 1 is 2, what is the integral of f(x)g′(x) from 0 to 1?",
+    "subskill": "improper_integrals",
+    "prompt": "What is the value of the integral of 1/x from x = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "22",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "The integrand tending to 0 is not enough for convergence."
       },
       {
         "id": "B",
-        "text": "24",
-        "rationale": "Subtract the other integral as well."
+        "text": "2",
+        "rationale": "Check the antiderivative's behaviour at infinity."
       },
       {
         "id": "C",
-        "text": "28",
-        "rationale": "Evaluate fg at both limits."
+        "text": "The integral diverges.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "26",
-        "rationale": "The parts formula subtracts the integral of f′g."
+        "text": "1",
+        "rationale": "Check the antiderivative's behaviour at infinity."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "∫f g′ = [fg] − ∫f′g = (6)(5) − (1)(6) − (2) = 22.",
+    "correct_choice": "C",
+    "explanation": "The antiderivative ln x grows without bound. The integral diverges.",
     "estimated_time_seconds": 80,
     "tags": [
-      "by-parts",
-      "table",
-      "family:bi_parts"
+      "improper",
+      "family:bi_improper"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f and g",
-        "headers": [
-          "x",
-          "f(x)",
-          "g(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "1",
-            "6"
-          ],
-          [
-            "1",
-            "6",
-            "5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=22"
+    "answer_verification": "The integral diverges."
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-medium-b0005",
@@ -258,62 +210,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 1 is 7, what is the integral of f(x)g′(x) from 0 to 1?",
+    "subskill": "partial_fractions",
+    "prompt": "Which is the indefinite integral of 4/((x + 2)(x − 6)) with respect to x?",
     "choices": [
       {
         "id": "A",
-        "text": "-14",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "(1/2)·ln|(x + 2)/(x − 6)| + C",
+        "rationale": "Check which factor carries the positive coefficient."
       },
       {
         "id": "B",
-        "text": "-56",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "(−1/2)·ln|(x + 2)/(x − 6)| + C",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-35",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "(−1/2)·ln|(x + 2)(x − 6)| + C",
+        "rationale": "The two logarithms have opposite signs, giving a quotient."
       },
       {
         "id": "D",
-        "text": "-7",
-        "rationale": "Correct."
+        "text": "4·ln|(x + 2)(x − 6)| + C",
+        "rationale": "Decompose into partial fractions before integrating."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "∫f g′ = [fg] − ∫f′g = (2)(5) − (−2)(−5) − (7) = −7.",
+    "correct_choice": "B",
+    "explanation": "The integrand is (−1/2)(1/(x + 2) − 1/(x − 6)); integrating gives a difference of logarithms.",
     "estimated_time_seconds": 80,
     "tags": [
-      "by-parts",
-      "table",
-      "family:bi_parts"
+      "partial-fractions",
+      "family:bi_partial"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f and g",
-        "headers": [
-          "x",
-          "f(x)",
-          "g(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "−2",
-            "−5"
-          ],
-          [
-            "1",
-            "2",
-            "5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=-7"
+    "answer_verification": "(−1/2)·ln|(x + 2)/(x − 6)| + C"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-medium-b0006",
@@ -326,724 +254,32 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "partial_fractions",
-    "prompt": "Which is the indefinite integral of 6/((x − 6)(x + 6)) with respect to x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(1/2)·ln|(x − 6)/(x + 6)| + C",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "6·ln|(x − 6)(x + 6)| + C",
-        "rationale": "Decompose into partial fractions before integrating."
-      },
-      {
-        "id": "C",
-        "text": "(1/2)·ln|(x − 6)(x + 6)| + C",
-        "rationale": "The two logarithms have opposite signs, giving a quotient."
-      },
-      {
-        "id": "D",
-        "text": "(−1/2)·ln|(x − 6)/(x + 6)| + C",
-        "rationale": "Check which factor carries the positive coefficient."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The integrand is (1/2)(1/(x − 6) − 1/(x + 6)); integrating gives a difference of logarithms.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "partial-fractions",
-      "family:bi_partial"
-    ],
-    "answer_verification": "(1/2)·ln|(x − 6)/(x + 6)| + C"
-  },
-  {
-    "question_id": "apcalcbc-calc-integration-techniques-medium-b0007",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "integration_techniques",
-    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "partial_fractions",
-    "prompt": "Which is the indefinite integral of 2/((x − 6)(x + 3)) with respect to x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2·ln|(x − 6)(x + 3)| + C",
-        "rationale": "Decompose into partial fractions before integrating."
-      },
-      {
-        "id": "B",
-        "text": "(2/9)·ln|(x − 6)(x + 3)| + C",
-        "rationale": "The two logarithms have opposite signs, giving a quotient."
-      },
-      {
-        "id": "C",
-        "text": "(−2/9)·ln|(x − 6)/(x + 3)| + C",
-        "rationale": "Check which factor carries the positive coefficient."
-      },
-      {
-        "id": "D",
-        "text": "(2/9)·ln|(x − 6)/(x + 3)| + C",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The integrand is (2/9)(1/(x − 6) − 1/(x + 3)); integrating gives a difference of logarithms.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "partial-fractions",
-      "family:bi_partial"
-    ],
-    "answer_verification": "(2/9)·ln|(x − 6)/(x + 3)| + C"
-  },
-  {
-    "question_id": "apcalcbc-calc-integration-techniques-medium-b0008",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "integration_techniques",
-    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "partial_fractions",
-    "prompt": "Which is the indefinite integral of 6/((x + 3)(x − 4)) with respect to x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−6/7)·ln|(x + 3)/(x − 4)| + C",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(6/7)·ln|(x + 3)/(x − 4)| + C",
-        "rationale": "Check which factor carries the positive coefficient."
-      },
-      {
-        "id": "C",
-        "text": "(−6/7)·ln|(x + 3)(x − 4)| + C",
-        "rationale": "The two logarithms have opposite signs, giving a quotient."
-      },
-      {
-        "id": "D",
-        "text": "6·ln|(x + 3)(x − 4)| + C",
-        "rationale": "Decompose into partial fractions before integrating."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The integrand is (−6/7)(1/(x + 3) − 1/(x − 4)); integrating gives a difference of logarithms.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "partial-fractions",
-      "family:bi_partial"
-    ],
-    "answer_verification": "(−6/7)·ln|(x + 3)/(x − 4)| + C"
-  },
-  {
-    "question_id": "apcalcbc-calc-integration-techniques-medium-b0009",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "integration_techniques",
-    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "improper_integrals",
-    "prompt": "What is the value of the integral of e^(−9x) from x = 0 to ∞?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "The integral diverges.",
-        "rationale": "A decaying exponential has finite area."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "The chain rule contributes a factor of 1/k."
-      },
-      {
-        "id": "D",
-        "text": "9",
-        "rationale": "Divide by the constant; do not multiply."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The antiderivative −(1/9)e^(−9x) tends to 0 at ∞ and equals −1/9 at 0.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "improper",
-      "family:bi_improper"
-    ],
-    "answer_verification": "1/9"
-  },
-  {
-    "question_id": "apcalcbc-calc-integration-techniques-medium-b0010",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "integration_techniques",
-    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 3 is −5, what is the integral of f(x)g′(x) from 0 to 3?",
+    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 1 is −2, what is the integral of f(x)g′(x) from 0 to 1?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Evaluate fg at both limits."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "The parts formula subtracts the integral of f′g."
-      },
-      {
-        "id": "C",
-        "text": "20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "15",
-        "rationale": "Subtract the other integral as well."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "∫f g′ = [fg] − ∫f′g = (−3)(1) − (−3)(6) − (−5) = 20.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "by-parts",
-      "table",
-      "family:bi_parts"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f and g",
-        "headers": [
-          "x",
-          "f(x)",
-          "g(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "−3",
-            "6"
-          ],
-          [
-            "3",
-            "−3",
-            "1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=20"
-  },
-  {
-    "question_id": "apcalcbc-calc-integration-techniques-medium-b0011",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "integration_techniques",
-    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "improper_integrals",
-    "prompt": "What is the value of the integral of e^(−2x) from x = 0 to ∞?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The integral diverges.",
-        "rationale": "A decaying exponential has finite area."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "The chain rule contributes a factor of 1/k."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "Divide by the constant; do not multiply."
-      },
-      {
-        "id": "D",
-        "text": "1/2",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The antiderivative −(1/2)e^(−2x) tends to 0 at ∞ and equals −1/2 at 0.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "improper",
-      "family:bi_improper"
-    ],
-    "answer_verification": "1/2"
-  },
-  {
-    "question_id": "apcalcbc-calc-integration-techniques-medium-b0012",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "integration_techniques",
-    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "improper_integrals",
-    "prompt": "What is the value of the integral of e^(−8x) from x = 0 to ∞?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8",
-        "rationale": "Divide by the constant; do not multiply."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "The chain rule contributes a factor of 1/k."
-      },
-      {
-        "id": "C",
-        "text": "The integral diverges.",
-        "rationale": "A decaying exponential has finite area."
-      },
-      {
-        "id": "D",
-        "text": "1/8",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The antiderivative −(1/8)e^(−8x) tends to 0 at ∞ and equals −1/8 at 0.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "improper",
-      "family:bi_improper"
-    ],
-    "answer_verification": "1/8"
-  },
-  {
-    "question_id": "apcalcbc-calc-integration-techniques-medium-b0013",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "integration_techniques",
-    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 1 is 7, what is the integral of f(x)g′(x) from 0 to 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-13",
-        "rationale": "Evaluate fg at both limits."
-      },
-      {
-        "id": "C",
-        "text": "17",
-        "rationale": "The parts formula subtracts the integral of f′g."
-      },
-      {
-        "id": "D",
-        "text": "10",
-        "rationale": "Subtract the other integral as well."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "∫f g′ = [fg] − ∫f′g = (−1)(6) − (−4)(4) − (7) = 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "by-parts",
-      "table",
-      "family:bi_parts"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f and g",
-        "headers": [
-          "x",
-          "f(x)",
-          "g(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "−4",
-            "4"
-          ],
-          [
-            "1",
-            "−1",
-            "6"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=3"
-  },
-  {
-    "question_id": "apcalcbc-calc-integration-techniques-medium-b0014",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "integration_techniques",
-    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "improper_integrals",
-    "prompt": "What is the value of the integral of e^(−5x) from x = 0 to ∞?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "The chain rule contributes a factor of 1/k."
-      },
-      {
-        "id": "B",
-        "text": "5",
-        "rationale": "Divide by the constant; do not multiply."
-      },
-      {
-        "id": "C",
-        "text": "The integral diverges.",
-        "rationale": "A decaying exponential has finite area."
-      },
-      {
-        "id": "D",
-        "text": "1/5",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The antiderivative −(1/5)e^(−5x) tends to 0 at ∞ and equals −1/5 at 0.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "improper",
-      "family:bi_improper"
-    ],
-    "answer_verification": "1/5"
-  },
-  {
-    "question_id": "apcalcbc-calc-integration-techniques-medium-b0015",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "integration_techniques",
-    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 4 is −5, what is the integral of f(x)g′(x) from 0 to 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-8",
+        "text": "26",
         "rationale": "The parts formula subtracts the integral of f′g."
       },
       {
         "id": "B",
-        "text": "-3",
-        "rationale": "Subtract the other integral as well."
-      },
-      {
-        "id": "C",
-        "text": "2",
+        "text": "30",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "-1",
-        "rationale": "Evaluate fg at both limits."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "∫f g′ = [fg] − ∫f′g = (2)(−3) − (−3)(1) − (−5) = 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "by-parts",
-      "table",
-      "family:bi_parts"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f and g",
-        "headers": [
-          "x",
-          "f(x)",
-          "g(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "−3",
-            "1"
-          ],
-          [
-            "4",
-            "2",
-            "−3"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=2"
-  },
-  {
-    "question_id": "apcalcbc-calc-integration-techniques-medium-b0016",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "integration_techniques",
-    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 3 is 6, what is the integral of f(x)g′(x) from 0 to 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "16",
-        "rationale": "Subtract the other integral as well."
-      },
-      {
-        "id": "B",
+        "id": "C",
         "text": "22",
-        "rationale": "The parts formula subtracts the integral of f′g."
-      },
-      {
-        "id": "C",
-        "text": "-2",
         "rationale": "Evaluate fg at both limits."
       },
       {
         "id": "D",
-        "text": "10",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "∫f g′ = [fg] − ∫f′g = (4)(1) − (3)(−4) − (6) = 10.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "by-parts",
-      "table",
-      "family:bi_parts"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f and g",
-        "headers": [
-          "x",
-          "f(x)",
-          "g(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "3",
-            "−4"
-          ],
-          [
-            "3",
-            "4",
-            "1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=10"
-  },
-  {
-    "question_id": "apcalcbc-calc-integration-techniques-medium-b0017",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "integration_techniques",
-    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 2 is −6, what is the integral of f(x)g′(x) from 0 to 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-14",
+        "text": "28",
         "rationale": "Subtract the other integral as well."
-      },
-      {
-        "id": "B",
-        "text": "-20",
-        "rationale": "The parts formula subtracts the integral of f′g."
-      },
-      {
-        "id": "C",
-        "text": "-8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "-10",
-        "rationale": "Evaluate fg at both limits."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "∫f g′ = [fg] − ∫f′g = (4)(−4) − (−2)(1) − (−6) = −8.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "by-parts",
-      "table",
-      "family:bi_parts"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f and g",
-        "headers": [
-          "x",
-          "f(x)",
-          "g(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "−2",
-            "1"
-          ],
-          [
-            "2",
-            "4",
-            "−4"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=-8"
-  },
-  {
-    "question_id": "apcalcbc-calc-integration-techniques-medium-b0018",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "integration_techniques",
-    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "improper_integrals",
-    "prompt": "What is the value of the integral of e^(−3x) from x = 0 to ∞?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "The integral diverges.",
-        "rationale": "A decaying exponential has finite area."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "Divide by the constant; do not multiply."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "The chain rule contributes a factor of 1/k."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The antiderivative −(1/3)e^(−3x) tends to 0 at ∞ and equals −1/3 at 0.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "improper",
-      "family:bi_improper"
-    ],
-    "answer_verification": "1/3"
-  },
-  {
-    "question_id": "apcalcbc-calc-integration-techniques-medium-b0019",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "integration_techniques",
-    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 2 is 4, what is the integral of f(x)g′(x) from 0 to 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-9",
-        "rationale": "Evaluate fg at both limits."
-      },
-      {
-        "id": "B",
-        "text": "-15",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-11",
-        "rationale": "Subtract the other integral as well."
-      },
-      {
-        "id": "D",
-        "text": "-7",
-        "rationale": "The parts formula subtracts the integral of f′g."
       }
     ],
     "correct_choice": "B",
-    "explanation": "∫f g′ = [fg] − ∫f′g = (−5)(1) − (−3)(−2) − (4) = −15.",
+    "explanation": "∫f g′ = [fg] − ∫f′g = (4)(5) − (2)(−4) − (−2) = 30.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
@@ -1062,21 +298,21 @@
         "rows": [
           [
             "0",
-            "−3",
-            "−2"
+            "2",
+            "−4"
           ],
           [
-            "2",
-            "−5",
-            "1"
+            "1",
+            "4",
+            "5"
           ]
         ]
       }
     },
-    "answer_verification": "val=-15"
+    "answer_verification": "val=30"
   },
   {
-    "question_id": "apcalcbc-calc-integration-techniques-medium-b0020",
+    "question_id": "apcalcbc-calc-integration-techniques-medium-b0007",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -1096,8 +332,8 @@
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "The chain rule contributes a factor of 1/k."
+        "text": "The integral diverges.",
+        "rationale": "A decaying exponential has finite area."
       },
       {
         "id": "C",
@@ -1106,8 +342,8 @@
       },
       {
         "id": "D",
-        "text": "The integral diverges.",
-        "rationale": "A decaying exponential has finite area."
+        "text": "1",
+        "rationale": "The chain rule contributes a factor of 1/k."
       }
     ],
     "correct_choice": "C",
@@ -1118,5 +354,769 @@
       "family:bi_improper"
     ],
     "answer_verification": "1/6"
+  },
+  {
+    "question_id": "apcalcbc-calc-integration-techniques-medium-b0008",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "integration_techniques",
+    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "integration_by_parts",
+    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 4 is −2, what is the integral of f(x)g′(x) from 0 to 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "-12",
+        "rationale": "Subtract the other integral as well."
+      },
+      {
+        "id": "C",
+        "text": "-14",
+        "rationale": "The parts formula subtracts the integral of f′g."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "Evaluate fg at both limits."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "∫f g′ = [fg] − ∫f′g = (1)(4) − (4)(4) − (−2) = −10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "by-parts",
+      "table",
+      "family:bi_parts"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f and g",
+        "headers": [
+          "x",
+          "f(x)",
+          "g(x)"
+        ],
+        "rows": [
+          [
+            "0",
+            "4",
+            "4"
+          ],
+          [
+            "4",
+            "1",
+            "4"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=-10"
+  },
+  {
+    "question_id": "apcalcbc-calc-integration-techniques-medium-b0009",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "integration_techniques",
+    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "partial_fractions",
+    "prompt": "Which is the indefinite integral of 5/((x + 6)(x − 3)) with respect to x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−5/9)·ln|(x + 6)/(x − 3)| + C",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "5·ln|(x + 6)(x − 3)| + C",
+        "rationale": "Decompose into partial fractions before integrating."
+      },
+      {
+        "id": "C",
+        "text": "(−5/9)·ln|(x + 6)(x − 3)| + C",
+        "rationale": "The two logarithms have opposite signs, giving a quotient."
+      },
+      {
+        "id": "D",
+        "text": "(5/9)·ln|(x + 6)/(x − 3)| + C",
+        "rationale": "Check which factor carries the positive coefficient."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The integrand is (−5/9)(1/(x + 6) − 1/(x − 3)); integrating gives a difference of logarithms.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "partial-fractions",
+      "family:bi_partial"
+    ],
+    "answer_verification": "(−5/9)·ln|(x + 6)/(x − 3)| + C"
+  },
+  {
+    "question_id": "apcalcbc-calc-integration-techniques-medium-b0010",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "integration_techniques",
+    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "integration_by_parts",
+    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 2 is −9, what is the integral of f(x)g′(x) from 0 to 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Subtract the other integral as well."
+      },
+      {
+        "id": "B",
+        "text": "-7",
+        "rationale": "The parts formula subtracts the integral of f′g."
+      },
+      {
+        "id": "C",
+        "text": "11",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "17",
+        "rationale": "Evaluate fg at both limits."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "∫f g′ = [fg] − ∫f′g = (−4)(−2) − (3)(2) − (−9) = 11.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "by-parts",
+      "table",
+      "family:bi_parts"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f and g",
+        "headers": [
+          "x",
+          "f(x)",
+          "g(x)"
+        ],
+        "rows": [
+          [
+            "0",
+            "3",
+            "2"
+          ],
+          [
+            "2",
+            "−4",
+            "−2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=11"
+  },
+  {
+    "question_id": "apcalcbc-calc-integration-techniques-medium-b0011",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "integration_techniques",
+    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "improper_integrals",
+    "prompt": "What is the value of the integral of e^(−8x) from x = 0 to ∞?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8",
+        "rationale": "Divide by the constant; do not multiply."
+      },
+      {
+        "id": "B",
+        "text": "The integral diverges.",
+        "rationale": "A decaying exponential has finite area."
+      },
+      {
+        "id": "C",
+        "text": "1",
+        "rationale": "The chain rule contributes a factor of 1/k."
+      },
+      {
+        "id": "D",
+        "text": "1/8",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The antiderivative −(1/8)e^(−8x) tends to 0 at ∞ and equals −1/8 at 0.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "improper",
+      "family:bi_improper"
+    ],
+    "answer_verification": "1/8"
+  },
+  {
+    "question_id": "apcalcbc-calc-integration-techniques-medium-b0012",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "integration_techniques",
+    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "improper_integrals",
+    "prompt": "What is the value of the integral of e^(−3x) from x = 0 to ∞?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "The chain rule contributes a factor of 1/k."
+      },
+      {
+        "id": "C",
+        "text": "The integral diverges.",
+        "rationale": "A decaying exponential has finite area."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Divide by the constant; do not multiply."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The antiderivative −(1/3)e^(−3x) tends to 0 at ∞ and equals −1/3 at 0.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "improper",
+      "family:bi_improper"
+    ],
+    "answer_verification": "1/3"
+  },
+  {
+    "question_id": "apcalcbc-calc-integration-techniques-medium-b0013",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "integration_techniques",
+    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "integration_by_parts",
+    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 3 is 2, what is the integral of f(x)g′(x) from 0 to 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "20",
+        "rationale": "The parts formula subtracts the integral of f′g."
+      },
+      {
+        "id": "B",
+        "text": "16",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "18",
+        "rationale": "Subtract the other integral as well."
+      },
+      {
+        "id": "D",
+        "text": "13",
+        "rationale": "Evaluate fg at both limits."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "∫f g′ = [fg] − ∫f′g = (−3)(−5) − (−3)(1) − (2) = 16.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "by-parts",
+      "table",
+      "family:bi_parts"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f and g",
+        "headers": [
+          "x",
+          "f(x)",
+          "g(x)"
+        ],
+        "rows": [
+          [
+            "0",
+            "−3",
+            "1"
+          ],
+          [
+            "3",
+            "−3",
+            "−5"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=16"
+  },
+  {
+    "question_id": "apcalcbc-calc-integration-techniques-medium-b0014",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "integration_techniques",
+    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "improper_integrals",
+    "prompt": "What is the value of the integral of e^(−2x) from x = 0 to ∞?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Divide by the constant; do not multiply."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "The chain rule contributes a factor of 1/k."
+      },
+      {
+        "id": "C",
+        "text": "1/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The integral diverges.",
+        "rationale": "A decaying exponential has finite area."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The antiderivative −(1/2)e^(−2x) tends to 0 at ∞ and equals −1/2 at 0.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "improper",
+      "family:bi_improper"
+    ],
+    "answer_verification": "1/2"
+  },
+  {
+    "question_id": "apcalcbc-calc-integration-techniques-medium-b0015",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "integration_techniques",
+    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "integration_by_parts",
+    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 2 is −4, what is the integral of f(x)g′(x) from 0 to 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "21",
+        "rationale": "Subtract the other integral as well."
+      },
+      {
+        "id": "B",
+        "text": "25",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "17",
+        "rationale": "The parts formula subtracts the integral of f′g."
+      },
+      {
+        "id": "D",
+        "text": "10",
+        "rationale": "Evaluate fg at both limits."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "∫f g′ = [fg] − ∫f′g = (−3)(−2) − (3)(−5) − (−4) = 25.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "by-parts",
+      "table",
+      "family:bi_parts"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f and g",
+        "headers": [
+          "x",
+          "f(x)",
+          "g(x)"
+        ],
+        "rows": [
+          [
+            "0",
+            "3",
+            "−5"
+          ],
+          [
+            "2",
+            "−3",
+            "−2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=25"
+  },
+  {
+    "question_id": "apcalcbc-calc-integration-techniques-medium-b0016",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "integration_techniques",
+    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "integration_by_parts",
+    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 1 is 4, what is the integral of f(x)g′(x) from 0 to 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "13",
+        "rationale": "Subtract the other integral as well."
+      },
+      {
+        "id": "B",
+        "text": "9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "Evaluate fg at both limits."
+      },
+      {
+        "id": "D",
+        "text": "17",
+        "rationale": "The parts formula subtracts the integral of f′g."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "∫f g′ = [fg] − ∫f′g = (−4)(−2) − (5)(−1) − (4) = 9.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "by-parts",
+      "table",
+      "family:bi_parts"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f and g",
+        "headers": [
+          "x",
+          "f(x)",
+          "g(x)"
+        ],
+        "rows": [
+          [
+            "0",
+            "5",
+            "−1"
+          ],
+          [
+            "1",
+            "−4",
+            "−2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=9"
+  },
+  {
+    "question_id": "apcalcbc-calc-integration-techniques-medium-b0017",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "integration_techniques",
+    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "integration_by_parts",
+    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 3 is −3, what is the integral of f(x)g′(x) from 0 to 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "Subtract the other integral as well."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "Evaluate fg at both limits."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "The parts formula subtracts the integral of f′g."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "∫f g′ = [fg] − ∫f′g = (−2)(−1) − (−5)(1) − (−3) = 10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "by-parts",
+      "table",
+      "family:bi_parts"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f and g",
+        "headers": [
+          "x",
+          "f(x)",
+          "g(x)"
+        ],
+        "rows": [
+          [
+            "0",
+            "−5",
+            "1"
+          ],
+          [
+            "3",
+            "−2",
+            "−1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=10"
+  },
+  {
+    "question_id": "apcalcbc-calc-integration-techniques-medium-b0018",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "integration_techniques",
+    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "integration_by_parts",
+    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 2 is −3, what is the integral of f(x)g′(x) from 0 to 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-8",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "-16",
+        "rationale": "The parts formula subtracts the integral of f′g."
+      },
+      {
+        "id": "C",
+        "text": "-10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-13",
+        "rationale": "Subtract the other integral as well."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "∫f g′ = [fg] − ∫f′g = (−4)(4) − (1)(−3) − (−3) = −10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "by-parts",
+      "table",
+      "family:bi_parts"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f and g",
+        "headers": [
+          "x",
+          "f(x)",
+          "g(x)"
+        ],
+        "rows": [
+          [
+            "0",
+            "1",
+            "−3"
+          ],
+          [
+            "2",
+            "−4",
+            "4"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=-10"
+  },
+  {
+    "question_id": "apcalcbc-calc-integration-techniques-medium-b0019",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "integration_techniques",
+    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "partial_fractions",
+    "prompt": "Which is the indefinite integral of 2/((x + 5)(x + 4)) with respect to x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2·ln|(x + 5)(x + 4)| + C",
+        "rationale": "Decompose into partial fractions before integrating."
+      },
+      {
+        "id": "B",
+        "text": "(2)·ln|(x + 5)/(x + 4)| + C",
+        "rationale": "Check which factor carries the positive coefficient."
+      },
+      {
+        "id": "C",
+        "text": "(−2)·ln|(x + 5)(x + 4)| + C",
+        "rationale": "The two logarithms have opposite signs, giving a quotient."
+      },
+      {
+        "id": "D",
+        "text": "(−2)·ln|(x + 5)/(x + 4)| + C",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The integrand is (−2)(1/(x + 5) − 1/(x + 4)); integrating gives a difference of logarithms.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "partial-fractions",
+      "family:bi_partial"
+    ],
+    "answer_verification": "(−2)·ln|(x + 5)/(x + 4)| + C"
+  },
+  {
+    "question_id": "apcalcbc-calc-integration-techniques-medium-b0020",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "integration_techniques",
+    "lesson_id": "apcalcbc-calc-integration-techniques-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "integration_by_parts",
+    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 4 is −2, what is the integral of f(x)g′(x) from 0 to 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "26",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "21",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "19",
+        "rationale": "Subtract the other integral as well."
+      },
+      {
+        "id": "D",
+        "text": "17",
+        "rationale": "The parts formula subtracts the integral of f′g."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "∫f g′ = [fg] − ∫f′g = (3)(5) − (−4)(1) − (−2) = 21.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "by-parts",
+      "table",
+      "family:bi_parts"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f and g",
+        "headers": [
+          "x",
+          "f(x)",
+          "g(x)"
+        ],
+        "rows": [
+          [
+            "0",
+            "−4",
+            "1"
+          ],
+          [
+            "4",
+            "3",
+            "5"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=21"
   }
 ]
