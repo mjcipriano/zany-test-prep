@@ -379,6 +379,8 @@ def sf_dotplot(rng, d):
                             (Fraction(total, len(cols)), f"Divide the total by the number of dots, {n}, not by the number of columns.")):
                 if _tidy(v, 1):
                     wrong.append((v, note))
+            again = "Add the values again, counting every dot once, and divide by the number of dots."
+            wrong += [(mean - Fraction(1, 2), again), (mean + Fraction(1, 2), again), (mean - 1, again), (mean + 1, again)]
             listed = " + ".join(f"{vals.count(v)}({v})" for v in cols)
             return ask(rng, fig, intro + " What is the mean?", n_(mean), [(n_(v), note) for v, note in wrong],
                        sub="center", tags=tags + ["mean"],
@@ -389,7 +391,9 @@ def sf_dotplot(rng, d):
         wrong = [(hi - lo, "That is the range. The interquartile range is Q3 − Q1."), (q3, "That is Q3. Subtract Q1 from it."),
                  (med - q1, "That is the median minus Q1. The interquartile range is Q3 − Q1."),
                  (q3 - med, "That is Q3 minus the median. The interquartile range is Q3 − Q1."),
-                 (1.5 * iqr, "That is 1.5 times the interquartile range, the distance to a fence."), (q1, "That is Q1. Subtract it from Q3.")]
+                 (1.5 * iqr, "That is 1.5 times the interquartile range, the distance to a fence."), (q1, "That is Q1. Subtract it from Q3."),
+                 (iqr - Fraction(1, 2), "Count to the middle of each half again."), (iqr - 1, "Count to the middle of each half again."),
+                 (iqr + Fraction(1, 2), "Count to the middle of each half again.")]
         half = n // 2
         return ask(rng, fig, intro + " What is the interquartile range (IQR)?", n_(iqr),
                    [(n_(v), note) for v, note in wrong if v > 0], sub="variability", tags=tags + ["iqr"],

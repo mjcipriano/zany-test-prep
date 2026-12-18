@@ -10,39 +10,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverse_trig_derivatives",
-    "prompt": "What is the derivative of f(x) = arctan(5x)?",
+    "subskill": "higher_order",
+    "prompt": "If y = e^(9x), what is d²y/dx²?",
     "choices": [
       {
         "id": "A",
-        "text": "1 / (1 + 25x²)",
-        "rationale": "Multiply by the derivative of the inside, 5."
+        "text": "9e^(9x)",
+        "rationale": "That is the first derivative."
       },
       {
         "id": "B",
-        "text": "5 / (1 + 25x²)",
+        "text": "81e^(9x)",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "5 / (1 + 5x²)",
-        "rationale": "Square the whole inside: (5x)² = 25x²."
+        "text": "81x²e^(9x)",
+        "rationale": "The chain rule multiplies by the constant, not by x."
       },
       {
         "id": "D",
-        "text": "5 / √(1 − 25x²)",
-        "rationale": "That is the form for arcsin."
+        "text": "e^(9x)",
+        "rationale": "Each derivative multiplies by the constant."
       }
     ],
     "correct_choice": "B",
-    "explanation": "d/dx arctan(u) = u′/(1 + u²) with u = 5x gives 5/(1 + 25x²).",
+    "explanation": "dy/dx = 9e^(9x); differentiating again multiplies by 9 once more.",
     "estimated_time_seconds": 80,
     "tags": [
-      "derivative",
-      "inverse-trig",
-      "family:ch_inverse_trig"
+      "second-derivative",
+      "chain-rule",
+      "family:ch_higher"
     ],
-    "answer_verification": "5 / (1 + 25x²)"
+    "answer_verification": "81e^(9x)"
   },
   {
     "question_id": "apcalcbc-calc-implicit-inverse-medium-b0002",
@@ -55,38 +55,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverse_functions",
-    "prompt": "Let f(x) = x³ + 5x + 4 and let g be the inverse of f. Given that f(1) = 10, what is g′(10)?",
+    "subskill": "inverse_trig_derivatives",
+    "prompt": "What is the derivative of f(x) = arctan(5x)?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "The inverse's slope is the reciprocal of f′."
-      },
-      {
-        "id": "B",
-        "text": "1/10",
-        "rationale": "Use the derivative, not the function value."
-      },
-      {
-        "id": "C",
-        "text": "1/8",
+        "text": "5 / (1 + 25x²)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "5 / (1 + 5x²)",
+        "rationale": "Square the whole inside: (5x)² = 25x²."
+      },
+      {
+        "id": "C",
+        "text": "5 / √(1 − 25x²)",
+        "rationale": "That is the form for arcsin."
+      },
+      {
         "id": "D",
-        "text": "1/305",
-        "rationale": "Evaluate f′ at g(b) = a, not at b."
+        "text": "1 / (1 + 25x²)",
+        "rationale": "Multiply by the derivative of the inside, 5."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "f′(x) = 3x² + 5, so f′(1) = 8 and g′(10) = 1/8.",
+    "correct_choice": "A",
+    "explanation": "d/dx arctan(u) = u′/(1 + u²) with u = 5x gives 5/(1 + 25x²).",
     "estimated_time_seconds": 80,
     "tags": [
-      "inverse",
-      "family:ch_inverse"
+      "derivative",
+      "inverse-trig",
+      "family:ch_inverse_trig"
     ],
-    "answer_verification": "val=1/8"
+    "answer_verification": "5 / (1 + 25x²)"
   },
   {
     "question_id": "apcalcbc-calc-implicit-inverse-medium-b0003",
@@ -100,174 +101,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "implicit",
-    "prompt": "If xy + y² = 0, what is dy/dx at the point (−4, 4)?",
+    "prompt": "If xy + y² = 3, what is dy/dx at the point (2, 1)?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
+        "text": "-7/12",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
-        "text": "-1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "1",
+        "text": "-1/2",
         "rationale": "Differentiate y² as 2y·(dy/dx) too."
       },
       {
+        "id": "C",
+        "text": "1/4",
+        "rationale": "Move the y term across with its sign."
+      },
+      {
         "id": "D",
-        "text": "-5/2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "-1/4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "y + x(dy/dx) + 2y(dy/dx) = 0, so dy/dx = −y/(x + 2y) = −1.",
+    "correct_choice": "D",
+    "explanation": "y + x(dy/dx) + 2y(dy/dx) = 0, so dy/dx = −y/(x + 2y) = −1/4.",
     "estimated_time_seconds": 80,
     "tags": [
       "implicit",
       "product-rule",
       "family:ch_implicit"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "val=-1/4"
   },
   {
     "question_id": "apcalcbc-calc-implicit-inverse-medium-b0004",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "implicit_inverse",
-    "lesson_id": "apcalcbc-calc-implicit-inverse-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverse_functions",
-    "prompt": "Let f(x) = x³ + 2x − 3 and let g be the inverse of f. Given that f(3) = 30, what is g′(30)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/2702",
-        "rationale": "Evaluate f′ at g(b) = a, not at b."
-      },
-      {
-        "id": "B",
-        "text": "29",
-        "rationale": "The inverse's slope is the reciprocal of f′."
-      },
-      {
-        "id": "C",
-        "text": "1/30",
-        "rationale": "Use the derivative, not the function value."
-      },
-      {
-        "id": "D",
-        "text": "1/29",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "f′(x) = 3x² + 2, so f′(3) = 29 and g′(30) = 1/29.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "family:ch_inverse"
-    ],
-    "answer_verification": "val=1/29"
-  },
-  {
-    "question_id": "apcalcbc-calc-implicit-inverse-medium-b0005",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "implicit_inverse",
-    "lesson_id": "apcalcbc-calc-implicit-inverse-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverse_functions",
-    "prompt": "Let f(x) = x³ + 4x + 3 and let g be the inverse of f. Given that f(3) = 42, what is g′(42)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/5296",
-        "rationale": "Evaluate f′ at g(b) = a, not at b."
-      },
-      {
-        "id": "B",
-        "text": "1/31",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "1/42",
-        "rationale": "Use the derivative, not the function value."
-      },
-      {
-        "id": "D",
-        "text": "31",
-        "rationale": "The inverse's slope is the reciprocal of f′."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "f′(x) = 3x² + 4, so f′(3) = 31 and g′(42) = 1/31.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "family:ch_inverse"
-    ],
-    "answer_verification": "val=1/31"
-  },
-  {
-    "question_id": "apcalcbc-calc-implicit-inverse-medium-b0006",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "implicit_inverse",
-    "lesson_id": "apcalcbc-calc-implicit-inverse-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "higher_order",
-    "prompt": "If y = e^(4x), what is d²y/dx²?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "16x²e^(4x)",
-        "rationale": "The chain rule multiplies by the constant, not by x."
-      },
-      {
-        "id": "B",
-        "text": "e^(4x)",
-        "rationale": "Each derivative multiplies by the constant."
-      },
-      {
-        "id": "C",
-        "text": "4e^(4x)",
-        "rationale": "That is the first derivative."
-      },
-      {
-        "id": "D",
-        "text": "16e^(4x)",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "dy/dx = 4e^(4x); differentiating again multiplies by 4 once more.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "second-derivative",
-      "chain-rule",
-      "family:ch_higher"
-    ],
-    "answer_verification": "16e^(4x)"
-  },
-  {
-    "question_id": "apcalcbc-calc-implicit-inverse-medium-b0007",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -282,26 +150,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "1 / (1 + 4x²)",
-        "rationale": "Multiply by the derivative of the inside, 2."
-      },
-      {
-        "id": "B",
-        "text": "2 / √(1 − 4x²)",
-        "rationale": "That is the form for arcsin."
-      },
-      {
-        "id": "C",
         "text": "2 / (1 + 2x²)",
         "rationale": "Square the whole inside: (2x)² = 4x²."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "1 / (1 + 4x²)",
+        "rationale": "Multiply by the derivative of the inside, 2."
+      },
+      {
+        "id": "C",
         "text": "2 / (1 + 4x²)",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "2 / √(1 − 4x²)",
+        "rationale": "That is the form for arcsin."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "C",
     "explanation": "d/dx arctan(u) = u′/(1 + u²) with u = 2x gives 2/(1 + 4x²).",
     "estimated_time_seconds": 80,
     "tags": [
@@ -310,6 +178,140 @@
       "family:ch_inverse_trig"
     ],
     "answer_verification": "2 / (1 + 4x²)"
+  },
+  {
+    "question_id": "apcalcbc-calc-implicit-inverse-medium-b0005",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "implicit_inverse",
+    "lesson_id": "apcalcbc-calc-implicit-inverse-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverse_trig_derivatives",
+    "prompt": "What is the derivative of f(x) = arcsin(6x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6 / √(1 − 36x²)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "1 / √(1 − 36x²)",
+        "rationale": "Multiply by the derivative of the inside, 6."
+      },
+      {
+        "id": "C",
+        "text": "6 / (1 + 36x²)",
+        "rationale": "That is the form for arctan."
+      },
+      {
+        "id": "D",
+        "text": "6 / √(1 − 6x²)",
+        "rationale": "Square the whole inside: (6x)² = 36x²."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "d/dx arcsin(u) = u′/√(1 − u²) with u = 6x gives 6/√(1 − 36x²).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "inverse-trig",
+      "family:ch_inverse_trig"
+    ],
+    "answer_verification": "6 / √(1 − 36x²)"
+  },
+  {
+    "question_id": "apcalcbc-calc-implicit-inverse-medium-b0006",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "implicit_inverse",
+    "lesson_id": "apcalcbc-calc-implicit-inverse-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverse_functions",
+    "prompt": "Let f(x) = x³ + x + 1 and let g be the inverse of f. Given that f(1) = 3, what is g′(3)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/28",
+        "rationale": "Evaluate f′ at g(b) = a, not at b."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "The inverse's slope is the reciprocal of f′."
+      },
+      {
+        "id": "C",
+        "text": "1/3",
+        "rationale": "Use the derivative, not the function value."
+      },
+      {
+        "id": "D",
+        "text": "1/4",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "f′(x) = 3x² + 1, so f′(1) = 4 and g′(3) = 1/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inverse",
+      "family:ch_inverse"
+    ],
+    "answer_verification": "val=1/4"
+  },
+  {
+    "question_id": "apcalcbc-calc-implicit-inverse-medium-b0007",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "implicit_inverse",
+    "lesson_id": "apcalcbc-calc-implicit-inverse-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "implicit",
+    "prompt": "If xy + y² = 3, what is dy/dx at the point (−2, 3)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3/2",
+        "rationale": "Differentiate y² as 2y·(dy/dx) too."
+      },
+      {
+        "id": "B",
+        "text": "3/4",
+        "rationale": "Move the y term across with its sign."
+      },
+      {
+        "id": "C",
+        "text": "-3/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "1/2",
+        "rationale": "The product rule on xy gives y + x(dy/dx)."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "y + x(dy/dx) + 2y(dy/dx) = 0, so dy/dx = −y/(x + 2y) = −3/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "implicit",
+      "product-rule",
+      "family:ch_implicit"
+    ],
+    "answer_verification": "val=-3/4"
   },
   {
     "question_id": "apcalcbc-calc-implicit-inverse-medium-b0008",
@@ -322,39 +324,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "higher_order",
-    "prompt": "If y = e^(8x), what is d²y/dx²?",
+    "subskill": "inverse_functions",
+    "prompt": "Let f(x) = x³ + 5x − 4 and let g be the inverse of f. Given that f(2) = 14, what is g′(14)?",
     "choices": [
       {
         "id": "A",
-        "text": "64e^(8x)",
-        "rationale": "Correct."
+        "text": "1/14",
+        "rationale": "Use the derivative, not the function value."
       },
       {
         "id": "B",
-        "text": "64x²e^(8x)",
-        "rationale": "The chain rule multiplies by the constant, not by x."
+        "text": "17",
+        "rationale": "The inverse's slope is the reciprocal of f′."
       },
       {
         "id": "C",
-        "text": "8e^(8x)",
-        "rationale": "That is the first derivative."
+        "text": "1/593",
+        "rationale": "Evaluate f′ at g(b) = a, not at b."
       },
       {
         "id": "D",
-        "text": "e^(8x)",
-        "rationale": "Each derivative multiplies by the constant."
+        "text": "1/17",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "dy/dx = 8e^(8x); differentiating again multiplies by 8 once more.",
+    "correct_choice": "D",
+    "explanation": "f′(x) = 3x² + 5, so f′(2) = 17 and g′(14) = 1/17.",
     "estimated_time_seconds": 80,
     "tags": [
-      "second-derivative",
-      "chain-rule",
-      "family:ch_higher"
+      "inverse",
+      "family:ch_inverse"
     ],
-    "answer_verification": "64e^(8x)"
+    "answer_verification": "val=1/17"
   },
   {
     "question_id": "apcalcbc-calc-implicit-inverse-medium-b0009",
@@ -368,37 +369,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "inverse_functions",
-    "prompt": "Let f(x) = x³ + 2x − 1 and let g be the inverse of f. Given that f(1) = 2, what is g′(2)?",
+    "prompt": "Let f(x) = x³ + 5x − 4 and let g be the inverse of f. Given that f(1) = 2, what is g′(2)?",
     "choices": [
       {
         "id": "A",
-        "text": "1/5",
+        "text": "1/8",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "The inverse's slope is the reciprocal of f′."
+        "text": "1/17",
+        "rationale": "Evaluate f′ at g(b) = a, not at b."
       },
       {
         "id": "C",
-        "text": "1/2",
-        "rationale": "Use the derivative, not the function value."
+        "text": "8",
+        "rationale": "The inverse's slope is the reciprocal of f′."
       },
       {
         "id": "D",
-        "text": "1/14",
-        "rationale": "Evaluate f′ at g(b) = a, not at b."
+        "text": "1/2",
+        "rationale": "Use the derivative, not the function value."
       }
     ],
     "correct_choice": "A",
-    "explanation": "f′(x) = 3x² + 2, so f′(1) = 5 and g′(2) = 1/5.",
+    "explanation": "f′(x) = 3x² + 5, so f′(1) = 8 and g′(2) = 1/8.",
     "estimated_time_seconds": 80,
     "tags": [
       "inverse",
       "family:ch_inverse"
     ],
-    "answer_verification": "val=1/5"
+    "answer_verification": "val=1/8"
   },
   {
     "question_id": "apcalcbc-calc-implicit-inverse-medium-b0010",
@@ -411,39 +412,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "implicit",
-    "prompt": "If xy + y² = 0, what is dy/dx at the point (−1, 1)?",
+    "subskill": "higher_order",
+    "prompt": "If y = e^(5x), what is d²y/dx²?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Differentiate y² as 2y·(dy/dx) too."
+        "text": "25x²e^(5x)",
+        "rationale": "The chain rule multiplies by the constant, not by x."
       },
       {
         "id": "B",
-        "text": "-1",
+        "text": "25e^(5x)",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-8/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "e^(5x)",
+        "rationale": "Each derivative multiplies by the constant."
       },
       {
         "id": "D",
-        "text": "1/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "5e^(5x)",
+        "rationale": "That is the first derivative."
       }
     ],
     "correct_choice": "B",
-    "explanation": "y + x(dy/dx) + 2y(dy/dx) = 0, so dy/dx = −y/(x + 2y) = −1.",
+    "explanation": "dy/dx = 5e^(5x); differentiating again multiplies by 5 once more.",
     "estimated_time_seconds": 80,
     "tags": [
-      "implicit",
-      "product-rule",
-      "family:ch_implicit"
+      "second-derivative",
+      "chain-rule",
+      "family:ch_higher"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "25e^(5x)"
   },
   {
     "question_id": "apcalcbc-calc-implicit-inverse-medium-b0011",
@@ -456,38 +457,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverse_functions",
-    "prompt": "Let f(x) = x³ + 4x + 4 and let g be the inverse of f. Given that f(1) = 9, what is g′(9)?",
+    "subskill": "inverse_trig_derivatives",
+    "prompt": "What is the derivative of f(x) = arctan(6x)?",
     "choices": [
       {
         "id": "A",
-        "text": "1/247",
-        "rationale": "Evaluate f′ at g(b) = a, not at b."
+        "text": "1 / (1 + 36x²)",
+        "rationale": "Multiply by the derivative of the inside, 6."
       },
       {
         "id": "B",
-        "text": "1/9",
-        "rationale": "Use the derivative, not the function value."
+        "text": "6 / (1 + 6x²)",
+        "rationale": "Square the whole inside: (6x)² = 36x²."
       },
       {
         "id": "C",
-        "text": "1/7",
+        "text": "6 / (1 + 36x²)",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "The inverse's slope is the reciprocal of f′."
+        "text": "6 / √(1 − 36x²)",
+        "rationale": "That is the form for arcsin."
       }
     ],
     "correct_choice": "C",
-    "explanation": "f′(x) = 3x² + 4, so f′(1) = 7 and g′(9) = 1/7.",
+    "explanation": "d/dx arctan(u) = u′/(1 + u²) with u = 6x gives 6/(1 + 36x²).",
     "estimated_time_seconds": 80,
     "tags": [
-      "inverse",
-      "family:ch_inverse"
+      "derivative",
+      "inverse-trig",
+      "family:ch_inverse_trig"
     ],
-    "answer_verification": "val=1/7"
+    "answer_verification": "6 / (1 + 36x²)"
   },
   {
     "question_id": "apcalcbc-calc-implicit-inverse-medium-b0012",
@@ -501,173 +503,40 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "inverse_functions",
-    "prompt": "Let f(x) = x³ + 5x − 1 and let g be the inverse of f. Given that f(1) = 5, what is g′(5)?",
+    "prompt": "Let f(x) = x³ + x − 2 and let g be the inverse of f. Given that f(2) = 8, what is g′(8)?",
     "choices": [
       {
         "id": "A",
-        "text": "1/80",
-        "rationale": "Evaluate f′ at g(b) = a, not at b."
-      },
-      {
-        "id": "B",
-        "text": "1/8",
+        "text": "1/13",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "1/193",
+        "rationale": "Evaluate f′ at g(b) = a, not at b."
+      },
+      {
         "id": "C",
-        "text": "1/5",
+        "text": "1/8",
         "rationale": "Use the derivative, not the function value."
       },
       {
         "id": "D",
-        "text": "8",
+        "text": "13",
         "rationale": "The inverse's slope is the reciprocal of f′."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f′(x) = 3x² + 5, so f′(1) = 8 and g′(5) = 1/8.",
+    "correct_choice": "A",
+    "explanation": "f′(x) = 3x² + 1, so f′(2) = 13 and g′(8) = 1/13.",
     "estimated_time_seconds": 80,
     "tags": [
       "inverse",
       "family:ch_inverse"
     ],
-    "answer_verification": "val=1/8"
+    "answer_verification": "val=1/13"
   },
   {
     "question_id": "apcalcbc-calc-implicit-inverse-medium-b0013",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "implicit_inverse",
-    "lesson_id": "apcalcbc-calc-implicit-inverse-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverse_functions",
-    "prompt": "Let f(x) = x³ + 5x + 4 and let g be the inverse of f. Given that f(3) = 46, what is g′(46)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "32",
-        "rationale": "The inverse's slope is the reciprocal of f′."
-      },
-      {
-        "id": "B",
-        "text": "1/32",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "1/6353",
-        "rationale": "Evaluate f′ at g(b) = a, not at b."
-      },
-      {
-        "id": "D",
-        "text": "1/46",
-        "rationale": "Use the derivative, not the function value."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "f′(x) = 3x² + 5, so f′(3) = 32 and g′(46) = 1/32.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "family:ch_inverse"
-    ],
-    "answer_verification": "val=1/32"
-  },
-  {
-    "question_id": "apcalcbc-calc-implicit-inverse-medium-b0014",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "implicit_inverse",
-    "lesson_id": "apcalcbc-calc-implicit-inverse-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "implicit",
-    "prompt": "If xy + y² = 6, what is dy/dx at the point (−1, 3)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/5",
-        "rationale": "The product rule on xy gives y + x(dy/dx)."
-      },
-      {
-        "id": "B",
-        "text": "-3/5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "3/5",
-        "rationale": "Move the y term across with its sign."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "Differentiate y² as 2y·(dy/dx) too."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "y + x(dy/dx) + 2y(dy/dx) = 0, so dy/dx = −y/(x + 2y) = −3/5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "implicit",
-      "product-rule",
-      "family:ch_implicit"
-    ],
-    "answer_verification": "val=-3/5"
-  },
-  {
-    "question_id": "apcalcbc-calc-implicit-inverse-medium-b0015",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "implicit_inverse",
-    "lesson_id": "apcalcbc-calc-implicit-inverse-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "inverse_functions",
-    "prompt": "Let f(x) = x³ + 4x − 4 and let g be the inverse of f. Given that f(3) = 35, what is g′(35)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/3679",
-        "rationale": "Evaluate f′ at g(b) = a, not at b."
-      },
-      {
-        "id": "B",
-        "text": "31",
-        "rationale": "The inverse's slope is the reciprocal of f′."
-      },
-      {
-        "id": "C",
-        "text": "1/31",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "1/35",
-        "rationale": "Use the derivative, not the function value."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "f′(x) = 3x² + 4, so f′(3) = 31 and g′(35) = 1/31.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "family:ch_inverse"
-    ],
-    "answer_verification": "val=1/31"
-  },
-  {
-    "question_id": "apcalcbc-calc-implicit-inverse-medium-b0016",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -687,21 +556,21 @@
       },
       {
         "id": "B",
+        "text": "4 / (1 + 16x²)",
+        "rationale": "That is the form for arctan."
+      },
+      {
+        "id": "C",
         "text": "4 / √(1 − 4x²)",
         "rationale": "Square the whole inside: (4x)² = 16x²."
       },
       {
-        "id": "C",
+        "id": "D",
         "text": "4 / √(1 − 16x²)",
         "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "4 / (1 + 16x²)",
-        "rationale": "That is the form for arctan."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "D",
     "explanation": "d/dx arcsin(u) = u′/√(1 − u²) with u = 4x gives 4/√(1 − 16x²).",
     "estimated_time_seconds": 80,
     "tags": [
@@ -710,6 +579,141 @@
       "family:ch_inverse_trig"
     ],
     "answer_verification": "4 / √(1 − 16x²)"
+  },
+  {
+    "question_id": "apcalcbc-calc-implicit-inverse-medium-b0014",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "implicit_inverse",
+    "lesson_id": "apcalcbc-calc-implicit-inverse-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "higher_order",
+    "prompt": "If y = e^(4x), what is d²y/dx²?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4e^(4x)",
+        "rationale": "That is the first derivative."
+      },
+      {
+        "id": "B",
+        "text": "16x²e^(4x)",
+        "rationale": "The chain rule multiplies by the constant, not by x."
+      },
+      {
+        "id": "C",
+        "text": "16e^(4x)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "e^(4x)",
+        "rationale": "Each derivative multiplies by the constant."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "dy/dx = 4e^(4x); differentiating again multiplies by 4 once more.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "second-derivative",
+      "chain-rule",
+      "family:ch_higher"
+    ],
+    "answer_verification": "16e^(4x)"
+  },
+  {
+    "question_id": "apcalcbc-calc-implicit-inverse-medium-b0015",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "implicit_inverse",
+    "lesson_id": "apcalcbc-calc-implicit-inverse-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "implicit",
+    "prompt": "If xy + y² = -3, what is dy/dx at the point (−4, 3)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3/2",
+        "rationale": "Move the y term across with its sign."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "The product rule on xy gives y + x(dy/dx)."
+      },
+      {
+        "id": "C",
+        "text": "-3/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "3/4",
+        "rationale": "Differentiate y² as 2y·(dy/dx) too."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "y + x(dy/dx) + 2y(dy/dx) = 0, so dy/dx = −y/(x + 2y) = −3/2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "implicit",
+      "product-rule",
+      "family:ch_implicit"
+    ],
+    "answer_verification": "val=-3/2"
+  },
+  {
+    "question_id": "apcalcbc-calc-implicit-inverse-medium-b0016",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "implicit_inverse",
+    "lesson_id": "apcalcbc-calc-implicit-inverse-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "higher_order",
+    "prompt": "If y = e^(−2x), what is d²y/dx²?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−2e^(−2x)",
+        "rationale": "That is the first derivative."
+      },
+      {
+        "id": "B",
+        "text": "4e^(−2x)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "e^(−2x)",
+        "rationale": "Each derivative multiplies by the constant."
+      },
+      {
+        "id": "D",
+        "text": "4x²e^(−2x)",
+        "rationale": "The chain rule multiplies by the constant, not by x."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "dy/dx = −2e^(−2x); differentiating again multiplies by −2 once more.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "second-derivative",
+      "chain-rule",
+      "family:ch_higher"
+    ],
+    "answer_verification": "4e^(−2x)"
   },
   {
     "question_id": "apcalcbc-calc-implicit-inverse-medium-b0017",
@@ -722,39 +726,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverse_trig_derivatives",
-    "prompt": "What is the derivative of f(x) = arcsin(5x)?",
+    "subskill": "implicit",
+    "prompt": "If xy + y² = 12, what is dy/dx at the point (−1, 4)?",
     "choices": [
       {
         "id": "A",
-        "text": "5 / √(1 − 25x²)",
-        "rationale": "Correct."
+        "text": "1/7",
+        "rationale": "The product rule on xy gives y + x(dy/dx)."
       },
       {
         "id": "B",
-        "text": "5 / √(1 − 5x²)",
-        "rationale": "Square the whole inside: (5x)² = 25x²."
+        "text": "4/7",
+        "rationale": "Move the y term across with its sign."
       },
       {
         "id": "C",
-        "text": "5 / (1 + 25x²)",
-        "rationale": "That is the form for arctan."
+        "text": "4",
+        "rationale": "Differentiate y² as 2y·(dy/dx) too."
       },
       {
         "id": "D",
-        "text": "1 / √(1 − 25x²)",
-        "rationale": "Multiply by the derivative of the inside, 5."
+        "text": "-4/7",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "d/dx arcsin(u) = u′/√(1 − u²) with u = 5x gives 5/√(1 − 25x²).",
+    "correct_choice": "D",
+    "explanation": "y + x(dy/dx) + 2y(dy/dx) = 0, so dy/dx = −y/(x + 2y) = −4/7.",
     "estimated_time_seconds": 80,
     "tags": [
-      "derivative",
-      "inverse-trig",
-      "family:ch_inverse_trig"
+      "implicit",
+      "product-rule",
+      "family:ch_implicit"
     ],
-    "answer_verification": "5 / √(1 − 25x²)"
+    "answer_verification": "val=-4/7"
   },
   {
     "question_id": "apcalcbc-calc-implicit-inverse-medium-b0018",
@@ -767,39 +771,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "higher_order",
-    "prompt": "If y = e^(2x), what is d²y/dx²?",
+    "subskill": "implicit",
+    "prompt": "If xy + y² = 15, what is dy/dx at the point (2, 3)?",
     "choices": [
       {
         "id": "A",
-        "text": "4x²e^(2x)",
-        "rationale": "The chain rule multiplies by the constant, not by x."
+        "text": "3/8",
+        "rationale": "Move the y term across with its sign."
       },
       {
         "id": "B",
-        "text": "2e^(2x)",
-        "rationale": "That is the first derivative."
+        "text": "-1/4",
+        "rationale": "The product rule on xy gives y + x(dy/dx)."
       },
       {
         "id": "C",
-        "text": "e^(2x)",
-        "rationale": "Each derivative multiplies by the constant."
+        "text": "-3/8",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4e^(2x)",
-        "rationale": "Correct."
+        "text": "-3/2",
+        "rationale": "Differentiate y² as 2y·(dy/dx) too."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "dy/dx = 2e^(2x); differentiating again multiplies by 2 once more.",
+    "correct_choice": "C",
+    "explanation": "y + x(dy/dx) + 2y(dy/dx) = 0, so dy/dx = −y/(x + 2y) = −3/8.",
     "estimated_time_seconds": 80,
     "tags": [
-      "second-derivative",
-      "chain-rule",
-      "family:ch_higher"
+      "implicit",
+      "product-rule",
+      "family:ch_implicit"
     ],
-    "answer_verification": "4e^(2x)"
+    "answer_verification": "val=-3/8"
   },
   {
     "question_id": "apcalcbc-calc-implicit-inverse-medium-b0019",
@@ -812,38 +816,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverse_functions",
-    "prompt": "Let f(x) = x³ + 5x − 3 and let g be the inverse of f. Given that f(2) = 15, what is g′(15)?",
+    "subskill": "implicit",
+    "prompt": "If xy + y² = -2, what is dy/dx at the point (−3, 2)?",
     "choices": [
       {
         "id": "A",
-        "text": "1/17",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "Move the y term across with its sign."
       },
       {
         "id": "B",
-        "text": "1/680",
-        "rationale": "Evaluate f′ at g(b) = a, not at b."
+        "text": "-2",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "1/15",
-        "rationale": "Use the derivative, not the function value."
+        "text": "2/3",
+        "rationale": "Differentiate y² as 2y·(dy/dx) too."
       },
       {
         "id": "D",
-        "text": "17",
-        "rationale": "The inverse's slope is the reciprocal of f′."
+        "text": "3",
+        "rationale": "The product rule on xy gives y + x(dy/dx)."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = 3x² + 5, so f′(2) = 17 and g′(15) = 1/17.",
+    "correct_choice": "B",
+    "explanation": "y + x(dy/dx) + 2y(dy/dx) = 0, so dy/dx = −y/(x + 2y) = −2.",
     "estimated_time_seconds": 80,
     "tags": [
-      "inverse",
-      "family:ch_inverse"
+      "implicit",
+      "product-rule",
+      "family:ch_implicit"
     ],
-    "answer_verification": "val=1/17"
+    "answer_verification": "val=-2"
   },
   {
     "question_id": "apcalcbc-calc-implicit-inverse-medium-b0020",
@@ -856,38 +861,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "higher_order",
-    "prompt": "If y = e^(3x), what is d²y/dx²?",
+    "subskill": "implicit",
+    "prompt": "If xy + y² = 12, what is dy/dx at the point (4, 2)?",
     "choices": [
       {
         "id": "A",
-        "text": "9e^(3x)",
+        "text": "-1/4",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "9x²e^(3x)",
-        "rationale": "The chain rule multiplies by the constant, not by x."
+        "text": "-1/2",
+        "rationale": "Differentiate y² as 2y·(dy/dx) too."
       },
       {
         "id": "C",
-        "text": "3e^(3x)",
-        "rationale": "That is the first derivative."
+        "text": "-11/12",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "e^(3x)",
-        "rationale": "Each derivative multiplies by the constant."
+        "text": "1/4",
+        "rationale": "Move the y term across with its sign."
       }
     ],
     "correct_choice": "A",
-    "explanation": "dy/dx = 3e^(3x); differentiating again multiplies by 3 once more.",
+    "explanation": "y + x(dy/dx) + 2y(dy/dx) = 0, so dy/dx = −y/(x + 2y) = −1/4.",
     "estimated_time_seconds": 80,
     "tags": [
-      "second-derivative",
-      "chain-rule",
-      "family:ch_higher"
+      "implicit",
+      "product-rule",
+      "family:ch_implicit"
     ],
-    "answer_verification": "9e^(3x)"
+    "answer_verification": "val=-1/4"
   }
 ]

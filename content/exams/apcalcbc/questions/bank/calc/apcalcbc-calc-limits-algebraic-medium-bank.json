@@ -10,39 +10,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "evaluate_limits",
-    "prompt": "What is the limit of (x² + 10x + 24) / (x + 4) as x approaches −4?",
+    "subskill": "squeeze_theorem",
+    "prompt": "What is the limit of 4 + x⁴·cos(1/x²) as x approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "The numerator factors as (x − a)(x + b); substitute into x + b."
+        "text": "3",
+        "rationale": "The product x⁴·cos(1/x²) tends to 0."
       },
       {
         "id": "B",
-        "text": "2",
+        "text": "4",
         "rationale": "Correct."
       },
       {
         "id": "C",
         "text": "0",
-        "rationale": "0/0 is indeterminate, not 0: factor and cancel first."
+        "rationale": "The constant term remains."
       },
       {
         "id": "D",
-        "text": "24",
-        "rationale": "That is the constant term, not the value of the remaining factor."
+        "text": "5",
+        "rationale": "cos(1/x²) does not settle at 1; it oscillates, but x⁴ forces the product to 0."
       }
     ],
     "correct_choice": "B",
-    "explanation": "x² + 10x + 24 = (x + 4)(x + 6). Cancel the common factor and substitute: −4 + 6 = 2.",
+    "explanation": "Since −1 ≤ cos(1/x²) ≤ 1, the product lies between −x⁴ and x⁴, both of which tend to 0. So the limit is 4.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
-      "factoring",
-      "family:lim_algebraic"
+      "squeeze",
+      "family:lim_squeeze"
     ],
-    "answer_verification": "val=2"
+    "answer_verification": "val=4"
   },
   {
     "question_id": "apcalcbc-calc-limits-algebraic-medium-b0002",
@@ -56,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate_limits",
-    "prompt": "What is the limit of (x² − 4) / (x + 2) as x approaches −2?",
+    "prompt": "What is the limit of sin(2x) / sin(5x) as x approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "5/2",
+        "rationale": "Check which coefficient belongs on top."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "0/0 is indeterminate, not 0: factor and cancel first."
+        "text": "2/5",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "0",
+        "rationale": "0/0 is indeterminate; the quotient tends to a non-zero number."
       },
       {
         "id": "D",
-        "text": "-4",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "sin(u)/u → 1 only when the same u appears on top and bottom."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "x² − 4 = (x + 2)(x − 2). Cancel the common factor and substitute: −2 − 2 = −4.",
+    "correct_choice": "B",
+    "explanation": "Near 0, sin(2x) behaves like 2x and sin(5x) like 5x, so the quotient tends to 2/5 = 2/5.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
-      "factoring",
-      "family:lim_algebraic"
+      "trig",
+      "family:lim_trig"
     ],
-    "answer_verification": "val=-4"
+    "answer_verification": "val=2/5"
   },
   {
     "question_id": "apcalcbc-calc-limits-algebraic-medium-b0003",
@@ -100,39 +100,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "squeeze_theorem",
-    "prompt": "What is the limit of −2 + x²·cos(1/x²) as x approaches 0?",
+    "subskill": "evaluate_limits",
+    "prompt": "What is the limit of sin(6x) / sin(7x) as x approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "-1",
-        "rationale": "cos(1/x²) does not settle at 1; it oscillates, but x² forces the product to 0."
+        "text": "1",
+        "rationale": "sin(u)/u → 1 only when the same u appears on top and bottom."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "The constant term remains."
+        "text": "7/6",
+        "rationale": "Check which coefficient belongs on top."
       },
       {
         "id": "C",
-        "text": "-3",
-        "rationale": "The product x²·cos(1/x²) tends to 0."
+        "text": "0",
+        "rationale": "0/0 is indeterminate; the quotient tends to a non-zero number."
       },
       {
         "id": "D",
-        "text": "-2",
+        "text": "6/7",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Since −1 ≤ cos(1/x²) ≤ 1, the product lies between −x² and x², both of which tend to 0. So the limit is −2.",
+    "explanation": "Near 0, sin(6x) behaves like 6x and sin(7x) like 7x, so the quotient tends to 6/7 = 6/7.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
-      "squeeze",
-      "family:lim_squeeze"
+      "trig",
+      "family:lim_trig"
     ],
-    "answer_verification": "val=-2"
+    "answer_verification": "val=6/7"
   },
   {
     "question_id": "apcalcbc-calc-limits-algebraic-medium-b0004",
@@ -145,447 +145,42 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "limit_laws",
-    "prompt": "Suppose the limit of f(x) as x approaches 1 is 3 and the limit of g(x) as x approaches 1 is 3. What is the limit of f(x) / g(x) as x approaches 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-3/2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "Divide, do not multiply."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "The limit of a quotient is the quotient of the limits."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Because the limit of g is not 0, the limit of the quotient is 3/3 = 1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "properties",
-      "family:lim_laws"
-    ],
-    "answer_verification": "val=1"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0005",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "evaluate_limits",
-    "prompt": "What is the limit of tan(9x) / sin(2x) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "sin(u)/u → 1 only when the same u appears on top and bottom."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; the quotient tends to a non-zero number."
-      },
-      {
-        "id": "C",
-        "text": "9/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "2/9",
-        "rationale": "Check which coefficient belongs on top."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Near 0, tan(9x) behaves like 9x and sin(2x) like 2x, so the quotient tends to 9/2 = 9/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "trig",
-      "family:lim_trig"
-    ],
-    "answer_verification": "val=9/2"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0006",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "limit_laws",
-    "prompt": "Suppose the limit of f(x) as x approaches −2 is 1 and the limit of g(x) as x approaches −2 is 3. What is the limit of f(x)·g(x) − 1 as x approaches −2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "The limit of a product is the product of the limits."
-      },
-      {
-        "id": "C",
-        "text": "-3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "Keep the sign of the constant."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The limit of a product is the product of the limits: (1)(3) − 1 = 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "properties",
-      "family:lim_laws"
-    ],
-    "answer_verification": "val=2"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0007",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
     "subskill": "squeeze_theorem",
-    "prompt": "What is the limit of −5 + x⁴·sin(1/x²) as x approaches 0?",
+    "prompt": "What is the limit of −4 + x⁴·cos(π/x) as x approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "-4",
-        "rationale": "sin(1/x²) does not settle at 1; it oscillates, but x⁴ forces the product to 0."
-      },
-      {
-        "id": "B",
-        "text": "-6",
-        "rationale": "The product x⁴·sin(1/x²) tends to 0."
-      },
-      {
-        "id": "C",
         "text": "-5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "The constant term remains."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Since −1 ≤ sin(1/x²) ≤ 1, the product lies between −x⁴ and x⁴, both of which tend to 0. So the limit is −5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "squeeze",
-      "family:lim_squeeze"
-    ],
-    "answer_verification": "val=-5"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0008",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "limit_laws",
-    "prompt": "Suppose the limit of f(x) as x approaches 3 is 3 and the limit of g(x) as x approaches 3 is 3. What is the limit of f(x) / g(x) as x approaches 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "The limit of a quotient is the quotient of the limits."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "Divide, do not multiply."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Because the limit of g is not 0, the limit of the quotient is 3/3 = 1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "properties",
-      "family:lim_laws"
-    ],
-    "answer_verification": "val=1"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0009",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "limit_laws",
-    "prompt": "Suppose the limit of f(x) as x approaches −4 is 8 and the limit of g(x) as x approaches −4 is 7. What is the limit of f(x) / g(x) as x approaches −4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7/8",
-        "rationale": "Divide the limit of f by the limit of g."
-      },
-      {
-        "id": "B",
-        "text": "56",
-        "rationale": "Divide, do not multiply."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "The limit of a quotient is the quotient of the limits."
-      },
-      {
-        "id": "D",
-        "text": "8/7",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Because the limit of g is not 0, the limit of the quotient is 8/7 = 8/7.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "properties",
-      "family:lim_laws"
-    ],
-    "answer_verification": "val=8/7"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0010",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "evaluate_limits",
-    "prompt": "What is the limit of sin(3x) / sin(4x) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4/3",
-        "rationale": "Check which coefficient belongs on top."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "sin(u)/u → 1 only when the same u appears on top and bottom."
-      },
-      {
-        "id": "C",
-        "text": "3/4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; the quotient tends to a non-zero number."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Near 0, sin(3x) behaves like 3x and sin(4x) like 4x, so the quotient tends to 3/4 = 3/4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "trig",
-      "family:lim_trig"
-    ],
-    "answer_verification": "val=3/4"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0011",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "limit_laws",
-    "prompt": "Suppose the limit of f(x) as x approaches −4 is 2 and the limit of g(x) as x approaches −4 is −3. What is the limit of f(x)·g(x) + 3 as x approaches −4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-9",
-        "rationale": "Keep the sign of the constant."
-      },
-      {
-        "id": "B",
-        "text": "-3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "The limit of a product is the product of the limits."
-      },
-      {
-        "id": "D",
-        "text": "-6",
-        "rationale": "Include the constant term."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The limit of a product is the product of the limits: (2)(−3) + 3 = −3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "properties",
-      "family:lim_laws"
-    ],
-    "answer_verification": "val=-3"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0012",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "squeeze_theorem",
-    "prompt": "What is the limit of 3 + x⁴·cos(π/x) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "cos(π/x) does not settle at 1; it oscillates, but x⁴ forces the product to 0."
-      },
-      {
-        "id": "C",
-        "text": "2",
         "rationale": "The product x⁴·cos(π/x) tends to 0."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "-4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
         "text": "0",
         "rationale": "The constant term remains."
+      },
+      {
+        "id": "D",
+        "text": "-3",
+        "rationale": "cos(π/x) does not settle at 1; it oscillates, but x⁴ forces the product to 0."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Since −1 ≤ cos(π/x) ≤ 1, the product lies between −x⁴ and x⁴, both of which tend to 0. So the limit is 3.",
+    "correct_choice": "B",
+    "explanation": "Since −1 ≤ cos(π/x) ≤ 1, the product lies between −x⁴ and x⁴, both of which tend to 0. So the limit is −4.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
       "squeeze",
       "family:lim_squeeze"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "val=-4"
   },
   {
-    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0013",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_algebraic",
-    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "limit_laws",
-    "prompt": "Suppose the limit of f(x) as x approaches −4 is −2 and the limit of g(x) as x approaches −4 is −3. What is the limit of f(x) / g(x) as x approaches −4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "Divide, do not multiply."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "The limit of a quotient is the quotient of the limits."
-      },
-      {
-        "id": "C",
-        "text": "2/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "3/2",
-        "rationale": "Divide the limit of f by the limit of g."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Because the limit of g is not 0, the limit of the quotient is −2/−3 = 2/3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "properties",
-      "family:lim_laws"
-    ],
-    "answer_verification": "val=2/3"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0014",
+    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0005",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -600,13 +195,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "-5",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "-2",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "-2",
-        "rationale": "Correct."
+        "text": "-4",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "C",
@@ -615,11 +210,11 @@
       },
       {
         "id": "D",
-        "text": "-9",
+        "text": "-6",
         "rationale": "This is not what the calculation gives; work through each step again."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "A",
     "explanation": "Since −1 ≤ sin(1/x) ≤ 1, the product lies between −x⁴ and x⁴, both of which tend to 0. So the limit is −2.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -628,6 +223,411 @@
       "family:lim_squeeze"
     ],
     "answer_verification": "val=-2"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0006",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate_limits",
+    "prompt": "What is the limit of tan(8x) / sin(7x) as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "sin(u)/u → 1 only when the same u appears on top and bottom."
+      },
+      {
+        "id": "B",
+        "text": "8/7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "0/0 is indeterminate; the quotient tends to a non-zero number."
+      },
+      {
+        "id": "D",
+        "text": "7/8",
+        "rationale": "Check which coefficient belongs on top."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Near 0, tan(8x) behaves like 8x and sin(7x) like 7x, so the quotient tends to 8/7 = 8/7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "trig",
+      "family:lim_trig"
+    ],
+    "answer_verification": "val=8/7"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0007",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate_limits",
+    "prompt": "What is the limit of tan(2x) / sin(8x) as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "0/0 is indeterminate; the quotient tends to a non-zero number."
+      },
+      {
+        "id": "B",
+        "text": "1/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "1",
+        "rationale": "sin(u)/u → 1 only when the same u appears on top and bottom."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Check which coefficient belongs on top."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Near 0, tan(2x) behaves like 2x and sin(8x) like 8x, so the quotient tends to 2/8 = 1/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "trig",
+      "family:lim_trig"
+    ],
+    "answer_verification": "val=1/4"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0008",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate_limits",
+    "prompt": "What is the limit of (x² − 2x − 24) / (x + 4) as x approaches −4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-24",
+        "rationale": "That is the constant term, not the value of the remaining factor."
+      },
+      {
+        "id": "B",
+        "text": "-10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "-2",
+        "rationale": "The numerator factors as (x − a)(x + b); substitute into x + b."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "0/0 is indeterminate, not 0: factor and cancel first."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "x² − 2x − 24 = (x + 4)(x − 6). Cancel the common factor and substitute: −4 − 6 = −10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "factoring",
+      "family:lim_algebraic"
+    ],
+    "answer_verification": "val=-10"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0009",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate_limits",
+    "prompt": "What is the limit of (x² + 4x − 12) / (x − 2) as x approaches 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "0/0 is indeterminate, not 0: factor and cancel first."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "The numerator factors as (x − a)(x + b); substitute into x + b."
+      },
+      {
+        "id": "D",
+        "text": "-12",
+        "rationale": "That is the constant term, not the value of the remaining factor."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "x² + 4x − 12 = (x − 2)(x + 6). Cancel the common factor and substitute: 2 + 6 = 8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "factoring",
+      "family:lim_algebraic"
+    ],
+    "answer_verification": "val=8"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0010",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate_limits",
+    "prompt": "What is the limit of (x² − 25) / (x − 5) as x approaches 5?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "16",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "-25",
+        "rationale": "That is the constant term, not the value of the remaining factor."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "0/0 is indeterminate, not 0: factor and cancel first."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "x² − 25 = (x − 5)(x + 5). Cancel the common factor and substitute: 5 + 5 = 10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "factoring",
+      "family:lim_algebraic"
+    ],
+    "answer_verification": "val=10"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0011",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate_limits",
+    "prompt": "What is the limit of tan(5x) / sin(8x) as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "0/0 is indeterminate; the quotient tends to a non-zero number."
+      },
+      {
+        "id": "B",
+        "text": "8/5",
+        "rationale": "Check which coefficient belongs on top."
+      },
+      {
+        "id": "C",
+        "text": "5/8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "1",
+        "rationale": "sin(u)/u → 1 only when the same u appears on top and bottom."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Near 0, tan(5x) behaves like 5x and sin(8x) like 8x, so the quotient tends to 5/8 = 5/8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "trig",
+      "family:lim_trig"
+    ],
+    "answer_verification": "val=5/8"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0012",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "squeeze_theorem",
+    "prompt": "What is the limit of 5 + x²·cos(π/x) as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "The product x²·cos(π/x) tends to 0."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "The constant term remains."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Since −1 ≤ cos(π/x) ≤ 1, the product lies between −x² and x², both of which tend to 0. So the limit is 5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "squeeze",
+      "family:lim_squeeze"
+    ],
+    "answer_verification": "val=5"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0013",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "limit_laws",
+    "prompt": "Suppose the limit of f(x) as x approaches 1 is −6 and the limit of g(x) as x approaches 1 is −2. What is the limit of f(x)·g(x) + 1 as x approaches 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "11",
+        "rationale": "Keep the sign of the constant."
+      },
+      {
+        "id": "B",
+        "text": "12",
+        "rationale": "Include the constant term."
+      },
+      {
+        "id": "C",
+        "text": "-7",
+        "rationale": "The limit of a product is the product of the limits."
+      },
+      {
+        "id": "D",
+        "text": "13",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The limit of a product is the product of the limits: (−6)(−2) + 1 = 13.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "properties",
+      "family:lim_laws"
+    ],
+    "answer_verification": "val=13"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-algebraic-medium-b0014",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_algebraic",
+    "lesson_id": "apcalcbc-calc-limits-algebraic-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate_limits",
+    "prompt": "What is the limit of tan(6x) / sin(8x) as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "0/0 is indeterminate; the quotient tends to a non-zero number."
+      },
+      {
+        "id": "C",
+        "text": "4/3",
+        "rationale": "Check which coefficient belongs on top."
+      },
+      {
+        "id": "D",
+        "text": "1",
+        "rationale": "sin(u)/u → 1 only when the same u appears on top and bottom."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Near 0, tan(6x) behaves like 6x and sin(8x) like 8x, so the quotient tends to 6/8 = 3/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "trig",
+      "family:lim_trig"
+    ],
+    "answer_verification": "val=3/4"
   },
   {
     "question_id": "apcalcbc-calc-limits-algebraic-medium-b0015",
@@ -641,38 +641,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "limit_laws",
-    "prompt": "Suppose the limit of f(x) as x approaches −2 is −2 and the limit of g(x) as x approaches −2 is 3. What is the limit of f(x) / g(x) as x approaches −2?",
+    "prompt": "Suppose the limit of f(x) as x approaches 2 is −4 and the limit of g(x) as x approaches 2 is −3. What is the limit of f(x) / g(x) as x approaches 2?",
     "choices": [
       {
         "id": "A",
-        "text": "-3/2",
-        "rationale": "Divide the limit of f by the limit of g."
-      },
-      {
-        "id": "B",
-        "text": "-2/3",
+        "text": "4/3",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "-5",
+        "id": "B",
+        "text": "-1",
         "rationale": "The limit of a quotient is the quotient of the limits."
       },
       {
-        "id": "D",
-        "text": "-6",
+        "id": "C",
+        "text": "12",
         "rationale": "Divide, do not multiply."
+      },
+      {
+        "id": "D",
+        "text": "3/4",
+        "rationale": "Divide the limit of f by the limit of g."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Because the limit of g is not 0, the limit of the quotient is −2/3 = −2/3.",
+    "correct_choice": "A",
+    "explanation": "Because the limit of g is not 0, the limit of the quotient is −4/−3 = 4/3.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
       "properties",
       "family:lim_laws"
     ],
-    "answer_verification": "val=-2/3"
+    "answer_verification": "val=4/3"
   },
   {
     "question_id": "apcalcbc-calc-limits-algebraic-medium-b0016",
@@ -685,39 +685,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "evaluate_limits",
-    "prompt": "What is the limit of (x² − 2x − 15) / (x + 3) as x approaches −3?",
+    "subskill": "limit_laws",
+    "prompt": "Suppose the limit of f(x) as x approaches 1 is 6 and the limit of g(x) as x approaches 1 is 7. What is the limit of f(x) / g(x) as x approaches 1?",
     "choices": [
       {
         "id": "A",
-        "text": "-15",
-        "rationale": "That is the constant term, not the value of the remaining factor."
+        "text": "-1",
+        "rationale": "The limit of a quotient is the quotient of the limits."
       },
       {
         "id": "B",
-        "text": "-8",
-        "rationale": "Correct."
+        "text": "7/6",
+        "rationale": "Divide the limit of f by the limit of g."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "0/0 is indeterminate, not 0: factor and cancel first."
+        "text": "6/7",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-2",
-        "rationale": "The numerator factors as (x − a)(x + b); substitute into x + b."
+        "text": "42",
+        "rationale": "Divide, do not multiply."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x² − 2x − 15 = (x + 3)(x − 5). Cancel the common factor and substitute: −3 − 5 = −8.",
+    "correct_choice": "C",
+    "explanation": "Because the limit of g is not 0, the limit of the quotient is 6/7 = 6/7.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
-      "factoring",
-      "family:lim_algebraic"
+      "properties",
+      "family:lim_laws"
     ],
-    "answer_verification": "val=-8"
+    "answer_verification": "val=6/7"
   },
   {
     "question_id": "apcalcbc-calc-limits-algebraic-medium-b0017",
@@ -730,39 +730,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "limit_laws",
-    "prompt": "Suppose the limit of f(x) as x approaches 1 is 2 and the limit of g(x) as x approaches 1 is 2. What is the limit of f(x)·g(x) + 4 as x approaches 1?",
+    "subskill": "squeeze_theorem",
+    "prompt": "What is the limit of 2 + x⁴·sin(1/x) as x approaches 0?",
     "choices": [
       {
         "id": "A",
         "text": "0",
-        "rationale": "Keep the sign of the constant."
+        "rationale": "The constant term remains."
       },
       {
         "id": "B",
-        "text": "8",
+        "text": "2",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Include the constant term."
+        "text": "1",
+        "rationale": "The product x⁴·sin(1/x) tends to 0."
       },
       {
         "id": "D",
-        "text": "18",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "3",
+        "rationale": "sin(1/x) does not settle at 1; it oscillates, but x⁴ forces the product to 0."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The limit of a product is the product of the limits: (2)(2) + 4 = 8.",
+    "explanation": "Since −1 ≤ sin(1/x) ≤ 1, the product lies between −x⁴ and x⁴, both of which tend to 0. So the limit is 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
-      "properties",
-      "family:lim_laws"
+      "squeeze",
+      "family:lim_squeeze"
     ],
-    "answer_verification": "val=8"
+    "answer_verification": "val=2"
   },
   {
     "question_id": "apcalcbc-calc-limits-algebraic-medium-b0018",
@@ -776,7 +776,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate_limits",
-    "prompt": "What is the limit of sin(8x) / sin(4x) as x approaches 0?",
+    "prompt": "What is the limit of tan(3x) / sin(7x) as x approaches 0?",
     "choices": [
       {
         "id": "A",
@@ -785,13 +785,13 @@
       },
       {
         "id": "B",
-        "text": "1/2",
-        "rationale": "Check which coefficient belongs on top."
+        "text": "3/7",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "Correct."
+        "text": "7/3",
+        "rationale": "Check which coefficient belongs on top."
       },
       {
         "id": "D",
@@ -799,15 +799,15 @@
         "rationale": "sin(u)/u → 1 only when the same u appears on top and bottom."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Near 0, sin(8x) behaves like 8x and sin(4x) like 4x, so the quotient tends to 8/4 = 2.",
+    "correct_choice": "B",
+    "explanation": "Near 0, tan(3x) behaves like 3x and sin(7x) like 7x, so the quotient tends to 3/7 = 3/7.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
       "trig",
       "family:lim_trig"
     ],
-    "answer_verification": "val=2"
+    "answer_verification": "val=3/7"
   },
   {
     "question_id": "apcalcbc-calc-limits-algebraic-medium-b0019",
@@ -821,11 +821,11 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate_limits",
-    "prompt": "What is the limit of tan(7x) / sin(2x) as x approaches 0?",
+    "prompt": "What is the limit of sin(6x) / sin(9x) as x approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "7/2",
+        "text": "2/3",
         "rationale": "Correct."
       },
       {
@@ -835,7 +835,7 @@
       },
       {
         "id": "C",
-        "text": "2/7",
+        "text": "3/2",
         "rationale": "Check which coefficient belongs on top."
       },
       {
@@ -845,14 +845,14 @@
       }
     ],
     "correct_choice": "A",
-    "explanation": "Near 0, tan(7x) behaves like 7x and sin(2x) like 2x, so the quotient tends to 7/2 = 7/2.",
+    "explanation": "Near 0, sin(6x) behaves like 6x and sin(9x) like 9x, so the quotient tends to 6/9 = 2/3.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
       "trig",
       "family:lim_trig"
     ],
-    "answer_verification": "val=7/2"
+    "answer_verification": "val=2/3"
   },
   {
     "question_id": "apcalcbc-calc-limits-algebraic-medium-b0020",
@@ -865,38 +865,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "limit_laws",
-    "prompt": "Suppose the limit of f(x) as x approaches 5 is 2 and the limit of g(x) as x approaches 5 is 3. What is the limit of f(x) / g(x) as x approaches 5?",
+    "subskill": "evaluate_limits",
+    "prompt": "What is the limit of (x² − 3x − 4) / (x − 4) as x approaches 4?",
     "choices": [
       {
         "id": "A",
-        "text": "2/3",
+        "text": "5",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "-1",
-        "rationale": "The limit of a quotient is the quotient of the limits."
+        "text": "-3",
+        "rationale": "The numerator factors as (x − a)(x + b); substitute into x + b."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "Divide, do not multiply."
+        "text": "0",
+        "rationale": "0/0 is indeterminate, not 0: factor and cancel first."
       },
       {
         "id": "D",
-        "text": "3/2",
-        "rationale": "Divide the limit of f by the limit of g."
+        "text": "-4",
+        "rationale": "That is the constant term, not the value of the remaining factor."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Because the limit of g is not 0, the limit of the quotient is 2/3 = 2/3.",
+    "explanation": "x² − 3x − 4 = (x − 4)(x + 1). Cancel the common factor and substitute: 4 + 1 = 5.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
-      "properties",
-      "family:lim_laws"
+      "factoring",
+      "family:lim_algebraic"
     ],
-    "answer_verification": "val=2/3"
+    "answer_verification": "val=5"
   }
 ]

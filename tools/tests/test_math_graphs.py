@@ -64,7 +64,7 @@ def ev(expr, **names):
     s = re.sub(r"\)\s*(?=[\w(])", ")*", s)
     s = re.sub(r"\b([xyk])([xyP])\b", r"\1*\2", s)
     s = re.sub(r"\b([xytkP])\s*\(", r"\1*(", s)
-    env = {"cos": math.cos, "sin": math.sin, "sqrt": math.sqrt, "pi": math.pi, **names}
+    env = {"cos": math.cos, "sin": math.sin, "tan": math.tan, "sqrt": math.sqrt, "pi": math.pi, **names}
     return eval(s, {"__builtins__": {}}, env)   # noqa: S307 - our own generated text
 
 
@@ -359,6 +359,10 @@ class Check:
         if tier == "easy":
             nodes = dict(map(tuple, fig["lines"][0]["points"]))
             a, c = (num(v) for v in re.search(r"interval (\S+) ≤ x ≤ (\S+)\?", p).groups())
+            return close(self.t, b, (nodes[c] - nodes[a]) / (c - a))
+        if "guarantees a number c" in p:
+            nodes = dict(map(tuple, fig["lines"][0]["points"]))
+            a, c = (num(v) for v in re.search(r"with (\S+) < c < (\S+),", p).groups())
             return close(self.t, b, (nodes[c] - nodes[a]) / (c - a))
         if tier == "medium":
             curve, chord = np.array(fig["lines"][0]["points"]), np.array(fig["lines"][1]["points"])
@@ -862,8 +866,10 @@ class Check:
             quad = np.polyval(np.polyfit(pts[:, 0], pts[:, 1], 2), pts[:, 0])
             share = 1 - np.sum((pts[:, 1] - quad) ** 2) / np.sum((pts[:, 1] - pts[:, 1].mean()) ** 2)    # R² of a parabola through the residuals
             self.t.assertTrue(share > 0.75 or share < 0.4, share)
-            return self.t.assertTrue(right(b).startswith("No: the residuals follow a curved pattern" if share > 0.75
-                                                         else "Yes: the residuals are scattered"), (share, right(b)))
+            opens_up = np.polyfit(pts[:, 0], pts[:, 1], 2)[0] > 0
+            want = ("Yes: the residuals fall above and below 0 with no pattern" if share < 0.4 else
+                    "No: the residuals are positive at both ends" if opens_up else "No: the residuals are negative at both ends")
+            return only(self.t, b, lambda s: s.startswith(want), want)
         (x0, y0), (x1, y1) = fig["lines"][0]["points"]
         x = num(re.search(r"at x = (\d+)", p).group(1))
         actual = float(pts[pts[:, 0] == x][0, 1])
@@ -871,6 +877,61 @@ class Check:
         if tier == "easy":
             return close(self.t, b, residual)
         self.t.assertEqual(right(b), f"The line {'over' if residual < 0 else 'under'}estimates the actual value by {abs(residual):g}")
+
+
+    # ---- the chain rule from graphs, semi-log plots, tangent graphs
+    def gd_chain_graphs(self, b, tier):
+        fig, p = fig_of(b), b["prompt"]
+        lines = {ln.get("label") or "f": np.array(ln["points"], dtype=float) for ln in fig["lines"]}
+        val = lambda name, x: float(np.interp(x, lines[name][:, 0], lines[name][:, 1]))
+        slope = lambda name, x: (val(name, x + 1e-6) - val(name, x - 1e-6)) / 2e-6
+        a = num(re.search(r"h′\((\S+)\)\?", p).group(1))
+        if tier == "easy":
+            inside = re.search(r"Let h\(x\) = f\((.+)\)\. What", p).group(1)
+            g = lambda x: ev(inside, x=x)
+            return close(self.t, b, (g(a + 1e-6) - g(a - 1e-6)) / 2e-6 * slope("f", g(a)))
+        m = re.search(r"h\(x\) = (\[?)([fg])\(([fg])\(x\)\)", p)
+        outer, inner = m.group(2), m.group(3)
+        u = val(inner, a)
+        d = slope(outer, u) * slope(inner, a)
+        close(self.t, b, 2 * val(outer, u) * d if m.group(1) else d)
+
+    def pg_semilog(self, b, tier):
+        fig, p = fig_of(b), b["prompt"]
+        pts = np.array([(q["x"], q["y"]) for q in fig["points"]], dtype=float)
+        s, c = np.polyfit(pts[:, 0], pts[:, 1], 1)                  # log10 y = c + s x
+        plain = lambda text: float(text.replace(",", ""))
+        self.t.assertEqual([t["label"] for t in fig["y_ticks"]], ["1", "10", "100", "1,000", "10,000"])
+        if tier == "easy":
+            want = 10 ** (c + s * num(re.search(r"when x = (\d+)", p).group(1)))
+            return only(self.t, b, lambda text: abs(plain(text) - want) < 1e-6 * want, f"y = {want}")
+        if tier == "medium":
+            def holds(text):
+                m = re.match(r"y starts at ([\d,]+) and is (multiplied|divided) by (\d+) each time x increases by (\d+)$", text)
+                if not m:
+                    return False
+                factor = float(m.group(3)) ** (1 if m.group(2) == "multiplied" else -1)
+                return abs(plain(m.group(1)) - 10 ** c) < 1e-6 * 10 ** c and abs(factor - 10 ** (s * float(m.group(4)))) < 1e-6
+            return only(self.t, b, holds, "the model")
+        goal = plain(re.search(r"does y equal ([\d.,]+)\?", p).group(1))
+        close(self.t, b, (math.log10(goal) - c) / s)
+
+    def pg_tangent(self, b, tier):
+        fig, p = fig_of(b), b["prompt"]
+        asym = sorted(v["x"] for v in fig["vlines"])
+        period = asym[1] - asym[0]
+        if tier == "easy":
+            return close(self.t, b, period, tol=0.02)
+        if tier == "medium":
+            sample = [(x, y) for piece in line_pieces(fig) for x, y in piece if abs(y) < 4.5][::4]
+            return only(self.t, b, lambda s: all(abs(ev(s.split("= ", 1)[1], x=x) - y) < 0.08 for x, y in sample), "equation")
+        mark = fig["points"][0]
+
+        def holds(text):
+            x = num(text)
+            k = (x - mark["x"]) / period
+            return abs(k - round(k)) < 1e-6 and abs(x) > fig["x_max"]
+        only(self.t, b, holds, "a whole number of periods from the marked point, outside the graph")
 
 
 # --------------------------------------------------------------------------- tests

@@ -1253,3 +1253,12 @@ for _skill, _period, _title, _entries in topics():
     _first = _period not in SPLITS or _skill.endswith("_" + SOURCE_TOPIC[_period])
     _fns = _make(_period, _entries) + [_sources(_period, None if _first else SOURCES_B[_period])]
     FAMILIES[_skill] = {d: list(_fns) for d in ("easy", "medium", "hard")}
+
+# One map of real places: the states in 1861, whose borders today's state outlines can give (map_figures.py says why
+# no other period has a map yet).
+from . import map_figures as _mf  # noqa: E402
+
+# The map shares a place with the topic's first family, so that about one question in nine of the topic shows it.
+mf_states_1861 = _mf.mixed("mf_states_1861", _mf.mf_union_1861, FAMILIES["apush_p5_civil_war"]["easy"][0])
+for _d in ("easy", "medium", "hard"):
+    FAMILIES["apush_p5_civil_war"][_d].append(mf_states_1861)

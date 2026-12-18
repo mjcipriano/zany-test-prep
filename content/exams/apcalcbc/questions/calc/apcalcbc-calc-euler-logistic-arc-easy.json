@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(0) = −2. What is the approximation for f(1) from Euler's method with 1 step of size 1?",
+    "prompt": "Let y = f(x) be the solution of dy/dx = x + y with f(0) = 2. What is the approximation for f(1/2) from Euler's method with 1 step of size 1/2?",
     "choices": [
       {
         "id": "A",
-        "text": "-10",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Use the stated number of steps."
-      },
-      {
-        "id": "C",
-        "text": "0",
+        "text": "3",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "3/2",
+        "id": "B",
+        "text": "6",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "5/2",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Multiply each slope by the step size."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Step by step: slope 2 gives y ≈ 0 at x = 1.",
+    "correct_choice": "A",
+    "explanation": "Step by step: slope 2 gives y ≈ 3 at x = 1/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "euler",
       "family:bi_euler"
     ],
-    "answer_verification": "val=0"
+    "answer_verification": "val=3"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-easy-q02",
@@ -55,37 +55,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "logistic",
-    "prompt": "A population P satisfies dP/dt = 0.1P(1 − P/1000) with 0 < P(0) < 1000. What is the limit of P(t) as t approaches ∞?",
+    "prompt": "A population P satisfies dP/dt = 0.1P(1 − P/200) with 0 < P(0) < 200. What is the limit of P(t) as t approaches ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "1000",
-        "rationale": "Correct."
+        "text": "400",
+        "rationale": "The population cannot pass the value that makes dP/dt = 0."
       },
       {
         "id": "B",
+        "text": "100",
+        "rationale": "That is where the population grows fastest."
+      },
+      {
+        "id": "C",
         "text": "0",
         "rationale": "The population grows toward the carrying capacity."
       },
       {
-        "id": "C",
-        "text": "2000",
-        "rationale": "The population cannot pass the value that makes dP/dt = 0."
-      },
-      {
         "id": "D",
-        "text": "500",
-        "rationale": "That is where the population grows fastest."
+        "text": "200",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "dP/dt = 0 at P = 1000, the carrying capacity; solutions starting below it rise toward 1000.",
+    "correct_choice": "D",
+    "explanation": "dP/dt = 0 at P = 200, the carrying capacity; solutions starting below it rise toward 200.",
     "estimated_time_seconds": 80,
     "tags": [
       "logistic",
       "family:bi_logistic"
     ],
-    "answer_verification": "val=1000"
+    "answer_verification": "val=200"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-easy-q03",
@@ -99,38 +99,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arc_length",
-    "prompt": "Which integral gives the length of the curve y = eˣ from x = 3 to x = 5?",
+    "prompt": "Which integral gives the length of the curve y = cos x from x = 3 to x = 6?",
     "choices": [
       {
         "id": "A",
-        "text": "The integral from 3 to 5 of √(1 + eˣ) dx",
-        "rationale": "Square the derivative inside the root."
-      },
-      {
-        "id": "B",
-        "text": "The integral from 3 to 5 of √(1 + (eˣ)²) dx",
-        "rationale": "Use the derivative of y, not y itself."
-      },
-      {
-        "id": "C",
-        "text": "The integral from 3 to 5 of (1 + e²ˣ) dx",
+        "text": "The integral from 3 to 6 of (1 + sin²x) dx",
         "rationale": "Take the square root of 1 + (y′)²."
       },
       {
-        "id": "D",
-        "text": "The integral from 3 to 5 of √(1 + e²ˣ) dx",
+        "id": "B",
+        "text": "The integral from 3 to 6 of √(1 + sin x) dx",
+        "rationale": "Square the derivative inside the root."
+      },
+      {
+        "id": "C",
+        "text": "The integral from 3 to 6 of √(1 + sin²x) dx",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The integral from 3 to 6 of √(1 + (cos x)²) dx",
+        "rationale": "Use the derivative of y, not y itself."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = eˣ, so (y′)² = e²ˣ.",
+    "correct_choice": "C",
+    "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = −sin x, so (y′)² = sin²x.",
     "estimated_time_seconds": 80,
     "tags": [
       "integration",
       "arc-length",
       "family:bi_arc_length"
     ],
-    "answer_verification": "The integral from 3 to 5 of √(1 + e²ˣ) dx"
+    "answer_verification": "The integral from 3 to 6 of √(1 + sin²x) dx"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-easy-q04",
@@ -144,7 +144,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "logistic",
-    "prompt": "The graph shows the population P of bacteria in a dish, in thousands, t years after counting began. The population grows logistically. According to the graph, what is the carrying capacity?",
+    "prompt": "The graph shows the population P of fish in a lake, t years after counting began. The population grows logistically. According to the graph, what is the carrying capacity?",
     "choices": [
       {
         "id": "A",
@@ -153,21 +153,21 @@
       },
       {
         "id": "B",
+        "text": "60",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
         "text": "30",
         "rationale": "That is the population when growth is fastest, half the carrying capacity."
       },
       {
-        "id": "C",
-        "text": "7.5",
-        "rationale": "That is the starting population."
-      },
-      {
         "id": "D",
-        "text": "60",
-        "rationale": "Correct."
+        "text": "120",
+        "rationale": "Read the height of the dashed line."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "B",
     "explanation": "A logistic curve levels off at the carrying capacity. Here it approaches the dashed line at P = 60.",
     "estimated_time_seconds": 90,
     "tags": [
@@ -180,11 +180,11 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Population of bacteria in a dish",
+        "caption": "Population of fish in a lake",
         "x_label": "t (years)",
         "y_label": "P",
         "x_min": 0,
-        "x_max": 5,
+        "x_max": 7,
         "y_min": 0,
         "y_max": 75,
         "x_ticks": [
@@ -193,7 +193,9 @@
           2,
           3,
           4,
-          5
+          5,
+          6,
+          7
         ],
         "y_ticks": [
           0,
@@ -209,135 +211,135 @@
             "points": [
               [
                 0,
-                7.5
+                15
               ],
               [
-                0.156,
-                8.56
+                0.219,
+                16.39
               ],
               [
-                0.312,
-                9.73
+                0.438,
+                17.86
               ],
               [
-                0.469,
-                11.04
+                0.656,
+                19.4
               ],
               [
-                0.625,
-                12.47
-              ],
-              [
-                0.781,
-                14.04
-              ],
-              [
-                0.938,
-                15.74
+                0.875,
+                21.01
               ],
               [
                 1.094,
-                17.57
+                22.68
               ],
               [
-                1.25,
-                19.52
+                1.312,
+                24.4
               ],
               [
-                1.406,
-                21.57
+                1.531,
+                26.16
               ],
               [
-                1.562,
-                23.71
+                1.75,
+                27.94
               ],
               [
-                1.719,
-                25.92
-              ],
-              [
-                1.875,
-                28.18
-              ],
-              [
-                2.031,
-                30.46
+                1.969,
+                29.74
               ],
               [
                 2.188,
-                32.73
+                31.54
               ],
               [
-                2.344,
-                34.97
+                2.406,
+                33.33
               ],
               [
-                2.5,
-                37.16
+                2.625,
+                35.1
               ],
               [
-                2.656,
-                39.26
+                2.844,
+                36.83
               ],
               [
-                2.812,
-                41.28
-              ],
-              [
-                2.969,
-                43.18
-              ],
-              [
-                3.125,
-                44.95
+                3.062,
+                38.51
               ],
               [
                 3.281,
-                46.6
+                40.14
               ],
               [
-                3.438,
-                48.12
+                3.5,
+                41.7
               ],
               [
-                3.594,
-                49.5
+                3.719,
+                43.2
               ],
               [
-                3.75,
-                50.75
+                3.938,
+                44.61
               ],
               [
-                3.906,
-                51.88
-              ],
-              [
-                4.062,
-                52.89
-              ],
-              [
-                4.219,
-                53.79
+                4.156,
+                45.94
               ],
               [
                 4.375,
-                54.59
+                47.2
               ],
               [
-                4.531,
-                55.29
+                4.594,
+                48.37
               ],
               [
-                4.688,
-                55.91
+                4.812,
+                49.45
               ],
               [
-                4.844,
-                56.45
+                5.031,
+                50.46
               ],
               [
-                5,
-                56.93
+                5.25,
+                51.38
+              ],
+              [
+                5.469,
+                52.23
+              ],
+              [
+                5.688,
+                53.01
+              ],
+              [
+                5.906,
+                53.72
+              ],
+              [
+                6.125,
+                54.36
+              ],
+              [
+                6.344,
+                54.95
+              ],
+              [
+                6.562,
+                55.47
+              ],
+              [
+                6.781,
+                55.95
+              ],
+              [
+                7,
+                56.38
               ]
             ],
             "curve": true,
@@ -350,7 +352,7 @@
             "y": 60
           }
         ],
-        "alt": "S-shaped curve from (0, 7.5) through (2, 30), levelling off just below a dashed horizontal line at 60. It bends upward until (2, 30), where it is steepest, and bends downward after that. Horizontal axis: t (years), 0 to 5. Vertical axis: P, 0 to 75. Grid lines every 1 and 15."
+        "alt": "S-shaped curve from (0, 15) through (2, 30), levelling off just below a dashed horizontal line at 60. It bends upward until (2, 30), where it is steepest, and bends downward after that. Horizontal axis: t (years), 0 to 7. Vertical axis: P, 0 to 75. Grid lines every 1 and 15."
       }
     },
     "answer_verification": "60"
@@ -367,37 +369,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = x + y with f(2) = 1. What is the approximation for f(3) from Euler's method with 1 step of size 1?",
+    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(1) = 1. What is the approximation for f(3/2) from Euler's method with 1 step of size 1/2?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "3/2",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "Use the stated number of steps."
+        "text": "2",
+        "rationale": "Multiply each slope by the step size."
       },
       {
         "id": "C",
-        "text": "3",
+        "text": "-7/2",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "1/2",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Step by step: slope 3 gives y ≈ 4 at x = 3.",
+    "correct_choice": "A",
+    "explanation": "Step by step: slope 1 gives y ≈ 3/2 at x = 3/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "euler",
       "family:bi_euler"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "val=3/2"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-easy-q06",
@@ -411,37 +413,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "logistic",
-    "prompt": "A population P satisfies dP/dt = 0.2P(1 − P/1000) with 0 < P(0) < 1000. What is the limit of P(t) as t approaches ∞?",
+    "prompt": "A population P satisfies dP/dt = 0.5P(1 − P/2000) with 0 < P(0) < 2000. What is the limit of P(t) as t approaches ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "The population grows toward the carrying capacity."
+        "text": "2000",
+        "rationale": "Correct."
       },
       {
         "id": "B",
         "text": "1000",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "500",
         "rationale": "That is where the population grows fastest."
       },
       {
-        "id": "D",
-        "text": "2000",
+        "id": "C",
+        "text": "4000",
         "rationale": "The population cannot pass the value that makes dP/dt = 0."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "The population grows toward the carrying capacity."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "dP/dt = 0 at P = 1000, the carrying capacity; solutions starting below it rise toward 1000.",
+    "correct_choice": "A",
+    "explanation": "dP/dt = 0 at P = 2000, the carrying capacity; solutions starting below it rise toward 2000.",
     "estimated_time_seconds": 80,
     "tags": [
       "logistic",
       "family:bi_logistic"
     ],
-    "answer_verification": "val=1000"
+    "answer_verification": "val=2000"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-easy-q07",
@@ -455,38 +457,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arc_length",
-    "prompt": "Which integral gives the length of the curve y = cos x from x = 2 to x = 5?",
+    "prompt": "Which integral gives the length of the curve y = sin x from x = 1 to x = 4?",
     "choices": [
       {
         "id": "A",
-        "text": "The integral from 2 to 5 of √(1 + sin x) dx",
-        "rationale": "Square the derivative inside the root."
+        "text": "The integral from 1 to 4 of √(1 + cos²x) dx",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "The integral from 2 to 5 of √(1 + (cos x)²) dx",
+        "text": "The integral from 1 to 4 of √(1 + (sin x)²) dx",
         "rationale": "Use the derivative of y, not y itself."
       },
       {
         "id": "C",
-        "text": "The integral from 2 to 5 of (1 + sin²x) dx",
-        "rationale": "Take the square root of 1 + (y′)²."
+        "text": "The integral from 1 to 4 of √(1 + cos x) dx",
+        "rationale": "Square the derivative inside the root."
       },
       {
         "id": "D",
-        "text": "The integral from 2 to 5 of √(1 + sin²x) dx",
-        "rationale": "Correct."
+        "text": "The integral from 1 to 4 of (1 + cos²x) dx",
+        "rationale": "Take the square root of 1 + (y′)²."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = −sin x, so (y′)² = sin²x.",
+    "correct_choice": "A",
+    "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = cos x, so (y′)² = cos²x.",
     "estimated_time_seconds": 80,
     "tags": [
       "integration",
       "arc-length",
       "family:bi_arc_length"
     ],
-    "answer_verification": "The integral from 2 to 5 of √(1 + sin²x) dx"
+    "answer_verification": "The integral from 1 to 4 of √(1 + cos²x) dx"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-easy-q08",
@@ -504,27 +506,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "200",
+        "text": "300",
         "rationale": "That is the population when growth is fastest, half the carrying capacity."
       },
       {
         "id": "B",
-        "text": "400",
+        "text": "600",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "300",
-        "rationale": "Read the height of the dashed line the curve levels off toward."
+        "text": "1200",
+        "rationale": "Read the height of the dashed line."
       },
       {
         "id": "D",
-        "text": "100",
-        "rationale": "That is the starting population."
+        "text": "750",
+        "rationale": "That is the top of the axis. The carrying capacity is the level the curve approaches."
       }
     ],
     "correct_choice": "B",
-    "explanation": "A logistic curve levels off at the carrying capacity. Here it approaches the dashed line at P = 400.",
+    "explanation": "A logistic curve levels off at the carrying capacity. Here it approaches the dashed line at P = 600.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -540,9 +542,9 @@
         "x_label": "t (years)",
         "y_label": "P",
         "x_min": 0,
-        "x_max": 11,
+        "x_max": 12,
         "y_min": 0,
-        "y_max": 500,
+        "y_max": 750,
         "x_ticks": [
           0,
           1,
@@ -555,15 +557,16 @@
           8,
           9,
           10,
-          11
+          11,
+          12
         ],
         "y_ticks": [
           0,
-          100,
-          200,
+          150,
           300,
-          400,
-          500
+          450,
+          600,
+          750
         ],
         "lines": [
           {
@@ -571,135 +574,135 @@
             "points": [
               [
                 0,
-                100
+                75
               ],
               [
-                0.34,
-                109.7
+                0.38,
+                85.1
               ],
               [
-                0.69,
-                120
+                0.75,
+                96.3
               ],
               [
-                1.03,
-                130.9
+                1.12,
+                108.7
               ],
               [
-                1.38,
-                142.2
+                1.5,
+                122.3
               ],
               [
-                1.72,
-                153.9
+                1.88,
+                137.2
               ],
               [
-                2.06,
-                166
+                2.25,
+                153.2
               ],
               [
-                2.41,
-                178.3
+                2.62,
+                170.4
               ],
               [
-                2.75,
-                190.9
+                3,
+                188.8
               ],
               [
-                3.09,
-                203.4
+                3.38,
+                208.2
               ],
               [
-                3.44,
-                216
-              ],
-              [
-                3.78,
+                3.75,
                 228.4
               ],
               [
                 4.12,
-                240.6
+                249.4
               ],
               [
-                4.47,
-                252.5
+                4.5,
+                270.9
               ],
               [
-                4.81,
-                264
+                4.88,
+                292.7
               ],
               [
-                5.16,
-                275.1
+                5.25,
+                314.6
               ],
               [
-                5.5,
-                285.7
+                5.62,
+                336.3
               ],
               [
-                5.84,
-                295.6
+                6,
+                357.7
               ],
               [
-                6.19,
-                305.1
+                6.38,
+                378.4
               ],
               [
-                6.53,
-                313.9
+                6.75,
+                398.4
               ],
               [
-                6.88,
-                322.1
+                7.12,
+                417.4
               ],
               [
-                7.22,
-                329.7
+                7.5,
+                435.4
               ],
               [
-                7.56,
-                336.7
-              ],
-              [
-                7.91,
-                343.1
+                7.88,
+                452.3
               ],
               [
                 8.25,
-                349
+                467.9
               ],
               [
-                8.59,
-                354.3
+                8.62,
+                482.3
               ],
               [
-                8.94,
-                359.2
+                9,
+                495.5
               ],
               [
-                9.28,
-                363.6
+                9.38,
+                507.5
               ],
               [
-                9.62,
-                367.5
+                9.75,
+                518.4
               ],
               [
-                9.97,
-                371.1
+                10.12,
+                528.1
               ],
               [
-                10.31,
-                374.3
+                10.5,
+                536.9
               ],
               [
-                10.66,
-                377.2
+                10.88,
+                544.6
               ],
               [
-                11,
-                379.7
+                11.25,
+                551.6
+              ],
+              [
+                11.62,
+                557.7
+              ],
+              [
+                12,
+                563.1
               ]
             ],
             "curve": true,
@@ -709,13 +712,13 @@
         ],
         "hlines": [
           {
-            "y": 400
+            "y": 600
           }
         ],
-        "alt": "S-shaped curve from (0, 100) through (3, 200), levelling off just below a dashed horizontal line at 400. It bends upward until (3, 200), where it is steepest, and bends downward after that. Horizontal axis: t (years), 0 to 11. Vertical axis: P, 0 to 500. Grid lines every 1 and 100."
+        "alt": "S-shaped curve from (0, 75) through (5, 300), levelling off just below a dashed horizontal line at 600. It bends upward until (5, 300), where it is steepest, and bends downward after that. Horizontal axis: t (years), 0 to 12. Vertical axis: P, 0 to 750. Grid lines every 1 and 150."
       }
     },
-    "answer_verification": "400"
+    "answer_verification": "600"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-easy-q09",
@@ -729,37 +732,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "eulers_method",
-    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(1) = 0. What is the approximation for f(2) from Euler's method with 1 step of size 1?",
+    "prompt": "Let y = f(x) be the solution of dy/dx = 2x − y with f(2) = 2. What is the approximation for f(3) from Euler's method with 1 step of size 1?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Correct."
+        "text": "-1",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
         "text": "4",
-        "rationale": "Use the stated number of steps."
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "8/3",
+        "text": "1",
         "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "-3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "6",
+        "rationale": "Use the stated number of steps."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Step by step: slope 2 gives y ≈ 2 at x = 2.",
+    "correct_choice": "B",
+    "explanation": "Step by step: slope 2 gives y ≈ 4 at x = 3.",
     "estimated_time_seconds": 80,
     "tags": [
       "euler",
       "family:bi_euler"
     ],
-    "answer_verification": "val=2"
+    "answer_verification": "val=4"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-easy-q10",
@@ -773,12 +776,12 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "logistic",
-    "prompt": "A population P satisfies dP/dt = 2P(1 − P/500) with 0 < P(0) < 500. What is the limit of P(t) as t approaches ∞?",
+    "prompt": "A population P satisfies dP/dt = 0.1P(1 − P/800) with 0 < P(0) < 800. What is the limit of P(t) as t approaches ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "250",
-        "rationale": "That is where the population grows fastest."
+        "text": "1600",
+        "rationale": "The population cannot pass the value that makes dP/dt = 0."
       },
       {
         "id": "B",
@@ -787,23 +790,23 @@
       },
       {
         "id": "C",
-        "text": "500",
+        "text": "800",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1000",
-        "rationale": "The population cannot pass the value that makes dP/dt = 0."
+        "text": "400",
+        "rationale": "That is where the population grows fastest."
       }
     ],
     "correct_choice": "C",
-    "explanation": "dP/dt = 0 at P = 500, the carrying capacity; solutions starting below it rise toward 500.",
+    "explanation": "dP/dt = 0 at P = 800, the carrying capacity; solutions starting below it rise toward 800.",
     "estimated_time_seconds": 80,
     "tags": [
       "logistic",
       "family:bi_logistic"
     ],
-    "answer_verification": "val=500"
+    "answer_verification": "val=800"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-easy-q11",
@@ -817,38 +820,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arc_length",
-    "prompt": "Which integral gives the length of the curve y = sin x from x = 3 to x = 5?",
+    "prompt": "Which integral gives the length of the curve y = 2x³ from x = 3 to x = 5?",
     "choices": [
       {
         "id": "A",
-        "text": "The integral from 3 to 5 of √(1 + cos x) dx",
-        "rationale": "Square the derivative inside the root."
-      },
-      {
-        "id": "B",
-        "text": "The integral from 3 to 5 of √(1 + cos²x) dx",
+        "text": "The integral from 3 to 5 of √(1 + 36x⁴) dx",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "The integral from 3 to 5 of √(1 + 6x²) dx",
+        "rationale": "Square the derivative inside the root."
+      },
+      {
         "id": "C",
-        "text": "The integral from 3 to 5 of √(1 + (sin x)²) dx",
-        "rationale": "Use the derivative of y, not y itself."
+        "text": "The integral from 3 to 5 of (1 + 36x⁴) dx",
+        "rationale": "Take the square root of 1 + (y′)²."
       },
       {
         "id": "D",
-        "text": "The integral from 3 to 5 of (1 + cos²x) dx",
-        "rationale": "Take the square root of 1 + (y′)²."
+        "text": "The integral from 3 to 5 of √(1 + (2x³)²) dx",
+        "rationale": "Use the derivative of y, not y itself."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = cos x, so (y′)² = cos²x.",
+    "correct_choice": "A",
+    "explanation": "Arc length is ∫ √(1 + (y′)²) dx. Here y′ = 6x², so (y′)² = 36x⁴.",
     "estimated_time_seconds": 80,
     "tags": [
       "integration",
       "arc-length",
       "family:bi_arc_length"
     ],
-    "answer_verification": "The integral from 3 to 5 of √(1 + cos²x) dx"
+    "answer_verification": "The integral from 3 to 5 of √(1 + 36x⁴) dx"
   },
   {
     "question_id": "apcalcbc-calc-euler-logistic-arc-easy-q12",
@@ -862,31 +865,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "logistic",
-    "prompt": "The graph shows the population P of rabbits on an island, t years after counting began. The population grows logistically. According to the graph, what is the carrying capacity?",
+    "prompt": "The graph shows the population P of bacteria in a dish, in thousands, t years after counting began. The population grows logistically. According to the graph, what is the carrying capacity?",
     "choices": [
       {
         "id": "A",
-        "text": "75",
-        "rationale": "That is the top of the axis. The carrying capacity is the level the curve approaches."
+        "text": "160",
+        "rationale": "Read the height of the dashed line."
       },
       {
         "id": "B",
-        "text": "60",
+        "text": "80",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "120",
-        "rationale": "Read the height of the dashed line."
+        "text": "40",
+        "rationale": "That is the population when growth is fastest, half the carrying capacity."
       },
       {
         "id": "D",
-        "text": "90",
-        "rationale": "Read the height of the dashed line the curve levels off toward."
+        "text": "100",
+        "rationale": "That is the top of the axis. The carrying capacity is the level the curve approaches."
       }
     ],
     "correct_choice": "B",
-    "explanation": "A logistic curve levels off at the carrying capacity. Here it approaches the dashed line at P = 60.",
+    "explanation": "A logistic curve levels off at the carrying capacity. Here it approaches the dashed line at P = 80.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -898,31 +901,28 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Population of rabbits on an island",
+        "caption": "Population of bacteria in a dish",
         "x_label": "t (years)",
         "y_label": "P",
         "x_min": 0,
-        "x_max": 8,
+        "x_max": 5,
         "y_min": 0,
-        "y_max": 75,
+        "y_max": 100,
         "x_ticks": [
           0,
           1,
           2,
           3,
           4,
-          5,
-          6,
-          7,
-          8
+          5
         ],
         "y_ticks": [
           0,
-          15,
-          30,
-          45,
+          20,
+          40,
           60,
-          75
+          80,
+          100
         ],
         "lines": [
           {
@@ -930,135 +930,135 @@
             "points": [
               [
                 0,
-                7.5
+                10
               ],
               [
-                0.25,
-                8.63
+                0.156,
+                11.4
               ],
               [
-                0.5,
-                9.9
+                0.312,
+                13
               ],
               [
-                0.75,
-                11.31
+                0.469,
+                14.7
               ],
               [
-                1,
-                12.88
+                0.625,
+                16.6
+              ],
+              [
+                0.781,
+                18.7
+              ],
+              [
+                0.938,
+                21
+              ],
+              [
+                1.094,
+                23.4
               ],
               [
                 1.25,
-                14.59
+                26
               ],
               [
-                1.5,
-                16.46
+                1.406,
+                28.8
               ],
               [
-                1.75,
-                18.46
+                1.562,
+                31.6
               ],
               [
-                2,
-                20.6
+                1.719,
+                34.6
               ],
               [
-                2.25,
-                22.84
+                1.875,
+                37.6
+              ],
+              [
+                2.031,
+                40.6
+              ],
+              [
+                2.188,
+                43.6
+              ],
+              [
+                2.344,
+                46.6
               ],
               [
                 2.5,
-                25.18
+                49.5
               ],
               [
-                2.75,
-                27.57
+                2.656,
+                52.4
               ],
               [
-                3,
-                30
+                2.812,
+                55
               ],
               [
-                3.25,
-                32.43
+                2.969,
+                57.6
               ],
               [
-                3.5,
-                34.82
+                3.125,
+                59.9
+              ],
+              [
+                3.281,
+                62.1
+              ],
+              [
+                3.438,
+                64.2
+              ],
+              [
+                3.594,
+                66
               ],
               [
                 3.75,
-                37.16
+                67.7
               ],
               [
-                4,
-                39.4
+                3.906,
+                69.2
               ],
               [
-                4.25,
-                41.54
+                4.062,
+                70.5
               ],
               [
-                4.5,
-                43.54
+                4.219,
+                71.7
               ],
               [
-                4.75,
-                45.41
+                4.375,
+                72.8
+              ],
+              [
+                4.531,
+                73.7
+              ],
+              [
+                4.688,
+                74.5
+              ],
+              [
+                4.844,
+                75.3
               ],
               [
                 5,
-                47.12
-              ],
-              [
-                5.25,
-                48.69
-              ],
-              [
-                5.5,
-                50.1
-              ],
-              [
-                5.75,
-                51.37
-              ],
-              [
-                6,
-                52.5
-              ],
-              [
-                6.25,
-                53.5
-              ],
-              [
-                6.5,
-                54.38
-              ],
-              [
-                6.75,
-                55.16
-              ],
-              [
-                7,
-                55.83
-              ],
-              [
-                7.25,
-                56.42
-              ],
-              [
-                7.5,
-                56.93
-              ],
-              [
-                7.75,
-                57.37
-              ],
-              [
-                8,
-                57.75
+                75.9
               ]
             ],
             "curve": true,
@@ -1068,12 +1068,12 @@
         ],
         "hlines": [
           {
-            "y": 60
+            "y": 80
           }
         ],
-        "alt": "S-shaped curve from (0, 7.5) through (3, 30), levelling off just below a dashed horizontal line at 60. It bends upward until (3, 30), where it is steepest, and bends downward after that. Horizontal axis: t (years), 0 to 8. Vertical axis: P, 0 to 75. Grid lines every 1 and 15."
+        "alt": "S-shaped curve from (0, 10) through (2, 40), levelling off just below a dashed horizontal line at 80. It bends upward until (2, 40), where it is steepest, and bends downward after that. Horizontal axis: t (years), 0 to 5. Vertical axis: P, 0 to 100. Grid lines every 1 and 20."
       }
     },
-    "answer_verification": "60"
+    "answer_verification": "80"
   }
 ]

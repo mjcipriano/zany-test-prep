@@ -103,6 +103,27 @@ class SetTests(unittest.TestCase):
                         part = _flat(quoted)
                         self.assertTrue(part in body or part.rstrip(",.;:!?") in body, f"{stim['title']}: {quoted}")
 
+    def test_the_first_list_quotes_its_texts_exactly_in_its_explanations_too(self):
+        # the explanations of the first eighteen sets were re-read against their texts; every quotation in one
+        # is in its text, but for a paraphrase marked "in effect" and an idiom given in its dictionary form
+        allowed = {"this is what you see in me.", "come down handsomely"}
+        seen = 0
+        for _, _, stim, questions in lit_reading.SETS:
+            body = _flat(stim["text"])
+            for _, prompt, right, wrong, why in questions:
+                for quoted in re.findall(r"“([^”]*)”", why):
+                    for piece in re.split(r"\s*(?:\.\.\.|…)\s*", quoted):
+                        part = _flat(piece)
+                        if part and part not in allowed:
+                            seen += 1
+                            self.assertTrue(part in body or part.rstrip(",.;:!?") in body, f"{stim['title']}: {quoted}")
+        self.assertGreater(seen, 120)
+
+    def test_an_explanation_names_nothing_that_its_passage_leaves_out(self):
+        # found on the re-reading: the scene from Wilde stops before Lady Bracknell asks about politics
+        (wilde,) = [qs for _, _, stim, qs in lit_reading.SETS if "Earnest" in stim["title"]]
+        self.assertFalse(any("politics" in q[4] for q in wilde))
+
     def test_length_does_not_point_to_the_answer(self):
         questions = [q for _, _, _, qs in SETS for q in qs]
         longest = sum(len(q[2]) > max(map(len, q[3])) for q in questions) / len(questions)

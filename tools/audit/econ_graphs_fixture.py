@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from content_gen import econ_graphs  # noqa: E402
 
 FAMILIES = ("mg_equilibrium", "mg_shift", "mg_monopoly", "mg_ppc", "mg_externality", "mg_tax", "mg_labor",
-            "mg_firm", "mg_monopoly_cost", "mg_moncomp", "mg_lorenz", "ag_adas", "ag_money", "ag_loanable",
+            "mg_firm", "mg_monopoly_cost", "mg_moncomp", "mg_lorenz", "mg_lratc", "ag_adas", "ag_money", "ag_loanable",
             "ag_forex", "ag_phillips", "ag_reserves")
 FIXTURE = ROOT / "test" / "fixtures" / "econ_graphs.json"
 

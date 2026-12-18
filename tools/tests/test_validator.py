@@ -182,6 +182,33 @@ class ValidatorTests(unittest.TestCase):
         rep = toy.write().validate()
         self.assertTrue(any("one position" in e for e in rep.errors))
 
+    def _verbal_toy(self, text_of):
+        """The toy exam in a domain that is not numeric, its choices rewritten by ``text_of(choice, is_right)``."""
+        toy = ToyExam()
+        for name in ("exam.yaml", "skills.yaml"):
+            path = toy.exam_dir / name
+            path.write_text(path.read_text().replace("math", "verbal"))
+        for lesson in toy.lessons:
+            lesson["domain"] = "verbal"
+        for qs in toy.questions.values():
+            for q in qs:
+                q["domain"] = "verbal"
+                for c in q["choices"]:
+                    c["text"] = text_of(c, c["id"] == q["correct_choice"])
+        return toy.write().validate()
+
+    def test_a_tie_for_longest_is_not_a_length_tell(self):
+        # four options of one length: "pick the longest" picks at random, so nothing to warn about
+        rep = self._verbal_toy(lambda c, right: f"opt{c['id']}")
+        self.assertEqual(rep.stats["verbal_correct_is_longest"], 1.0)
+        self.assertEqual(rep.stats["verbal_correct_is_longest_ties_shared"], 0.25)
+        self.assertFalse(any("longest option" in w for w in rep.warnings))
+
+    def test_a_right_answer_that_is_longest_alone_is_a_length_tell(self):
+        rep = self._verbal_toy(lambda c, right: f"the long option {c['id']}" if right else f"opt{c['id']}")
+        self.assertEqual(rep.stats["verbal_correct_is_longest_ties_shared"], 1.0)
+        self.assertTrue(any("longest option" in w for w in rep.warnings))
+
     def test_helpers(self):
         self.assertTrue(validator._parse_numeric("3/4"))
         self.assertTrue(validator._parse_numeric("-2.5"))

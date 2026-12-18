@@ -248,6 +248,11 @@ def demo():
         alt="A sample of every diagram element: shapes, arrows, a band, text, particles, circuit symbols, a force arrow "
             "and pedigree symbols.",
         height=410, caption="Every diagram element")
+
+    # a map: a diagram of outlines shaded in three classes, with a key (content_gen/map_figures.py)
+    import random
+    from content_gen import map_figures
+    figs["map"] = map_figures._choropleth(random.Random(7), [2, 0, 1, 1, 2, 0])[-1]
     return figs
 
 

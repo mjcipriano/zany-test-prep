@@ -656,7 +656,7 @@ def pg_model_fit(rng, d):
     """A scatterplot with a line of fit, and a residual plot: residuals and what they show."""
     xs = list(range(1, 9))
     if d == "medium":
-        curved = rng.random() < 0.5
+        curved = rng.random() < 0.6
         if curved:
             flip, mid = rng.choice([1, -1]), rng.choice([4, 4.5, 5])
             res = [flip * round(2 * (0.22 * (x - mid) ** 2 - 1.2)) / 2 for x in xs]
@@ -676,19 +676,24 @@ def pg_model_fit(rng, d):
                              hlines=[{"y": 0}],
                              alt=plain("Residual plot with points " + ", ".join(pt(p) for p in pts) + " and a dashed line at residual 0. "
                                        + axis_words(axes(0, 9), axes(-3, 3), "x", "residual")))
-        opts = {"yes": "Yes: the residuals are scattered above and below 0 with no clear pattern",
-                "no": "No: the residuals follow a curved pattern, so the relationship is not linear",
-                "sum": "Yes: the residuals add up to about 0, which is all that a good linear model needs",
-                "neg": "No: some of the residuals are negative, so the line sits too high"}
-        notes = {"yes": "Look again: the residuals are positive at both ends and negative in the middle (or the reverse), a clear pattern.",
-                 "no": "The residuals jump above and below 0 with no curve or trend to them.",
+        # Three right answers (no pattern, and a curve either way up), so that the answer is not one of two.
+        # Each statement has a shorter and a longer wording, so that length says nothing about which is right.
+        tail = lambda words: words if rng.random() < 0.5 else ""
+        opts = {"yes": "Yes: the residuals fall above and below 0 with no pattern from left to right" + tail(", as a suitable model leaves them"),
+                "cup": "No: the residuals are positive at both ends and negative in the middle" + tail(", so the data curve away from the line"),
+                "cap": "No: the residuals are negative at both ends and positive in the middle" + tail(", so the data curve away from the line"),
+                "sum": "Yes: the residuals add up to about 0" + tail(", which is all that a good linear model needs") + (", so the line fits" if rng.random() < 0.5 else ""),
+                "neg": "No: some of the residuals are negative, so the line sits too high" + tail(" for these data and should be lowered")}
+        notes = {"yes": "Look again: the residuals at the two ends have one sign and those in the middle the other, a clear pattern.",
+                 "cup": "Check the signs of the residuals at the two ends and in the middle.",
+                 "cap": "Check the signs of the residuals at the two ends and in the middle.",
                  "sum": "Residuals of a least-squares line always add up to about 0; what matters is whether they show a pattern.",
                  "neg": "Any line of fit has points above it and below it, so some residuals are always negative."}
-        right = "no" if curved else "yes"
+        right = ("cup" if flip > 0 else "cap") if curved else "yes"
         return ask(rng, fig, "A linear model was fitted to a set of data, and the residuals are plotted against x. Is a linear model appropriate "
-                             "for these data?", opts[right], [(opts[o], notes[o]) for o in opts if o != right],
+                             "for these data?", opts[right], [(opts[o], notes[o]) for o in rng.sample(sorted(opts), 5) if o != right],
                    sub="model_validation", tags=["models", "residuals"], est=100,
-                   why=("The residuals are " + ("positive at both ends and negative in the middle" if curved and flip > 0 else
+                   why=("The residuals are " + ("positive at both ends and negative in the middle" if flip > 0 else
                                                "negative at both ends and positive in the middle") + ": a curved pattern, which means "
                         "the data bend away from the line and a linear model is not appropriate.") if curved else
                        "The residuals fall above and below 0 with no pattern, which is what a suitable model leaves behind.")
@@ -727,5 +732,136 @@ def pg_model_fit(rng, d):
                    f"{'high' if r < 0 else 'low'}: the line {'over' if r < 0 else 'under'}estimates.")
 
 
+# --------------------------------------------------------------------------- Unit 2: semi-log plots
+
+_POWERS = ["1", "10", "100", "1,000", "10,000", "100,000", "1,000,000", "10,000,000", "100,000,000"]
+# (log₁₀ y at x = 0, how far log₁₀ y moves for each 1 in x, the last x shown)
+_SEMILOG = [(0, Fraction(1), 4), (0, Fraction(1, 2), 8), (1, Fraction(1, 2), 6), (2, Fraction(1, 2), 4), (0, Fraction(1, 3), 9),
+            (1, Fraction(1, 3), 9), (4, Fraction(-1), 4), (4, Fraction(-1, 2), 8), (3, Fraction(-1, 2), 6), (4, Fraction(-1, 3), 9),
+            (3, Fraction(-1, 3), 9), (1, Fraction(1), 3), (3, Fraction(-1), 3)]
+_MEASURED = ["the number of bacteria in a culture", "the value of an investment, in dollars", "the number of visits to a website",
+             "the mass of a radioactive sample, in milligrams", "the number of trees infected by a blight",
+             "the brightness of a cooling ember, in arbitrary units"]
+
+
+@retrying
+def pg_semilog(rng, d):
+    """A semi-log plot of exponential data: read a value; describe the model; carry the line beyond the graph."""
+    c, s, top = rng.choice(_SEMILOG)
+    rising = s > 0
+    k = s.denominator                                      # y changes tenfold for every k units of x
+    what = rng.choice([w for w in _MEASURED if ("radioactive" in w or "cooling" in w) != rising])
+    pts = [(x, float(c + s * x)) for x in range(top + 1)]
+    on_grid = [x for x in range(top + 1) if x % k == 0]
+    alt = ("Points on a straight line: " + ", ".join(f"y = {_POWERS[int(c + s * x)]} at x = {x}" for x in on_grid)
+           + f". The vertical scale is logarithmic: its grid lines are at 1, 10, 100, 1,000 and 10,000. Horizontal axis: x, 0 to {top}.")
+    fig = G.graph("A semi-log plot", "x", "y", axes(0, top), G.axis(0, 4, ticks=[(i, _POWERS[i]) for i in range(5)]),
+                  lines=[G.line("", [pts[0], pts[-1]], color="ink", label_at="none")],
+                  points=[G.point(x, y, color="accent") for x, y in pts], alt=plain(alt))
+    intro = (f"The semi-log plot shows {what}, y, against time x. The vertical scale is logarithmic, and the points lie on a straight line. ")
+    start, factor = _POWERS[c], "multiplied" if rising else "divided"
+    if d == "easy":
+        x = rng.choice(on_grid)
+        e = int(c + s * x)
+        wrong = [(_POWERS[j], "Find x on the horizontal axis, go up to the point, then read across to the vertical scale.") for j in range(5) if j != e]
+        linear = round(10000 * (e / 4)) if e not in (0, 4) else None                 # reading the scale as if it were evenly spaced
+        if linear:
+            wrong.insert(1, (f"{linear:,}", "The scale is not evenly spaced: each grid line is ten times the one below it."))
+        return ask(rng, fig, intro + f"What is the value of y when x = {x}?", _POWERS[e], wrong, sub="semi_log",
+                   tags=["exponential", "semi-log", "reading"], why=f"At x = {x} the point is on the grid line for {_POWERS[e]}.")
+    say = lambda a, verb, by, every: f"y starts at {a} and is {verb} by {by} each time x increases by {every}"
+    if d == "medium":
+        other = "divided" if rising else "multiplied"
+        wrong = [(say(start, factor, 10, k + 1 if k < 3 else 1), f"Count how far x moves between one grid line of the vertical scale and the next: {k}."),
+                 (say(start, other, 10, k), f"The line {'rises' if rising else 'falls'} from left to right, so y is {factor}."),
+                 (say(c if c else 1, factor, 10, k), f"The line meets the vertical axis at the grid line for {start}; {c} is its logarithm.") if c > 1 else
+                 (say(_POWERS[c + 1], factor, 10, k), f"Read where the line meets the vertical axis: at {start}."),
+                 (f"y starts at {start} and {'rises' if rising else 'falls'} by 10 each time x increases by {k}",
+                  "On a logarithmic scale, equal steps up mean equal factors, not equal amounts."),
+                 (say(start, factor, 2, k), "Each grid line of the vertical scale is 10 times the one below it, not 2 times."),
+                 (say(start, factor, 10 * k if k > 1 else 100, 1), f"y changes tenfold over {k} unit{'s' if k > 1 else ''} of x.")]
+        return ask(rng, fig, intro + "Which statement describes how y depends on x?", say(start, factor, 10, k), wrong, sub="semi_log",
+                   tags=["exponential", "semi-log", "model"], est=110,
+                   why=f"The line meets the vertical axis at {start}. It {'rises' if rising else 'falls'} from one grid line to the next "
+                       f"each time x increases by {k}, and each grid line is 10 times the one below: y is {factor} by 10 every {k} "
+                       f"unit{'s' if k > 1 else ''}. A straight line on a semi-log plot always means an exponential model.")
+    target = rng.choice([5, 6, 7, 8]) if rising else rng.choice([-1, -2, -3])
+    x = (target - c) / s
+    if x.denominator != 1 or x <= top:
+        raise Degenerate("not beyond the graph")
+    goal = _POWERS[target] if target >= 0 else {-1: "0.1", -2: "0.01", -3: "0.001"}[target]
+    steps = abs(target - (4 if rising else 0))
+    wrong = [(x - k, "Count one more tenfold step."), (x + k, "That is one tenfold step too many."), (abs(target - c), f"Each tenfold step takes {k} units of x, not 1.") if k > 1 else
+             (x + 2, "Count the tenfold steps from the last grid line."), (x * 2, "Count the tenfold steps from the start, each of them the same width."),
+             (Fraction(top) + steps, f"Each tenfold step takes {k} units of x.") if k > 1 else (x - 2, "Count the tenfold steps from the last grid line."),
+             (x - 2 * k, "Count the tenfold steps again."), (x + 2 * k, "Count the tenfold steps again."), (Fraction(top), "That is the end of the graph; the line must be carried further.")]
+    return asknum(rng, fig, intro + f"If the pattern continues beyond the graph, at what value of x does y equal {goal}?", x,
+                  [(v, note) for v, note in wrong if v > 0], sub="semi_log", tags=["exponential", "semi-log", "extrapolation"], est=120,
+                  why=f"y is {factor} by 10 each time x increases by {k}. From y = {start} at x = 0 to y = {goal} takes "
+                      f"{abs(target - c)} tenfold step{'s' if abs(target - c) > 1 else ''}, so x = {abs(target - c)} × {k} = {n_(x)}.")
+
+
+# --------------------------------------------------------------------------- Unit 3: the tangent function
+
+def _tan_text(A, B, D):
+    lead = {1: "", -1: "−"}.get(A, n_(A))
+    inner = {Fraction(2): "2x", Fraction(1): "x", Fraction(1, 2): "x/2"}[B]
+    return f"{lead}tan({inner})" + (f" {sg(D)}" if D else "")
+
+
+@retrying
+def pg_tangent(rng, d):
+    """A tangent graph with its asymptotes: the period; the equation; where a value recurs."""
+    B = rng.choice([Fraction(1, 2), Fraction(1), Fraction(2)])
+    A, D = rng.choice([1, 1, 2, -1, -2]), rng.choice([0, 0, 1, -1])
+    p = 1 / B                                                 # the period is pπ
+    P = float(p) * math.pi
+    f = lambda x: D + A * math.tan(float(B) * x) if abs(math.cos(float(B) * x)) > 1e-9 else None
+    # Three quarters of a period each way: seven labels fit under the axis, where nine ran into each other.
+    ticks = [(i * P / 4, _pi(p * Fraction(i, 4)) if i else "0") for i in range(-3, 4)]
+    edge = math.ceil(750 * P) / 1000                          # points are rounded to three places: keep them inside the axis
+    xa, yr = G.axis(-edge, edge, ticks=ticks), axes(-5, 5)
+    mark = (P / 4, D + A)
+    alt = (f"Tangent-shaped curve through (0, {n_(D)}) and ({_pi(p / 4)}, {n_(D + A)}), {'rising' if A > 0 else 'falling'} from left to right "
+           f"in each branch, with dashed vertical asymptotes at x = −{_pi(p / 2)} and x = {_pi(p / 2)}. The point ({_pi(p / 4)}, {n_(D + A)}) is marked. "
+           f"Horizontal axis: x, −{_pi(p * Fraction(3, 4))} to {_pi(p * Fraction(3, 4))}, marked every {_pi(p / 4)}. Vertical axis: y, −5 to 5.")
+    fig = G.graph("Graph of f", "x", "y", xa, yr, lines=[G.fn("", f, -0.75 * P, 0.75 * P, n=96, color="accent", label_at="none")],
+                  vlines=[{"x": -P / 2, "label": ""}, {"x": P / 2, "label": ""}], points=[G.point(mark[0], mark[1], color="ink")], alt=plain(alt))
+    intro = "The graph of f, a transformation of the tangent function, is shown with its vertical asymptotes dashed. "
+    if d == "easy":
+        return asknum(rng, fig, intro + "What is the period of f?", Pi(0, p),
+                      [(Pi(0, 2 * p), "The tangent function repeats once between each pair of neighbouring asymptotes, not once every two."),
+                       (Pi(0, p / 2), "That is the distance from a zero of the basic shape to the next asymptote: half a period."),
+                       (Pi(0, p / 4), "Measure from one asymptote to the next."), (Pi(0, 4 * p), "Measure from one asymptote to the next."),
+                       (Pi(0, p * Fraction(3, 2)), "Measure from one asymptote to the next.")],
+                      sub="tangent_function", tags=["trig", "tangent", "period", "graph"],
+                      why=f"Neighbouring asymptotes are at x = −{_pi(p / 2)} and x = {_pi(p / 2)}, a distance of {_pi(p)} apart: one period.")
+    if d == "medium":
+        eq = lambda a, b, dd: f"f(x) = {_tan_text(a, b, dd)}"
+        otherB = [b for b in (Fraction(1, 2), Fraction(1), Fraction(2)) if b != B]
+        wrong = [(eq(A, otherB[0], D), f"The period is π divided by the coefficient of x, and the graph's period is {_pi(p)}."),
+                 (eq(A, otherB[1], D), f"The period is π divided by the coefficient of x, and the graph's period is {_pi(p)}."),
+                 (eq(-A, B, D), f"Check whether each branch rises or falls from left to right."),
+                 (eq(A, B, D + 1 if D < 1 else D - 1), f"The graph passes through (0, {n_(D)})."),
+                 (eq(2 * A if abs(A) == 1 else A // 2, B, D), f"A quarter of a period to the right of the centre, the graph is {abs(A)} above or below it.")]
+        return ask(rng, fig, intro + "Which equation defines f?", eq(A, B, D), wrong, sub="tangent_function",
+                   tags=["trig", "tangent", "equation", "graph"], est=120,
+                   why=f"The period is {_pi(p)}, so the coefficient of x is π ÷ {_pi(p)} = {n_(B)}. The centre of the middle branch is (0, {n_(D)}), "
+                       f"and the marked point ({_pi(p / 4)}, {n_(D + A)}) is {abs(A)} {'above' if A > 0 else 'below'} it, which fits {eq(A, B, D)}.")
+    j = rng.choice([1, 2, 3, -2, -3])                        # −1 would land inside the part of the graph shown
+    x = p * Fraction(1, 4) + j * p
+    wrong = [(p * Fraction(1, 4) + (2 * j + 1) * p / 2, "Half a period away the function has a different value; it repeats only after a whole period."),
+             (-p * Fraction(1, 4) + j * p, "That is the mirror-image point, where the offset from the centre has the other sign."),
+             (p * Fraction(1, 4) + (2 * j - 1) * p / 2, "Half a period away the function has a different value."),
+             (-p * Fraction(1, 4) + (j + 1) * p, "That is the mirror-image point, where the offset from the centre has the other sign."),
+             (p * Fraction(1, 2) + j * p, "That is an asymptote: f is not defined there."),
+             (j * p, "At whole periods from 0 the function equals its value at 0.")]
+    return asknum(rng, fig, intro + f"The marked point shows that f({_pi(p / 4)}) = {n_(D + A)}. At which of these values of x, outside the "
+                                    f"part shown, does f also equal {n_(D + A)}?", Pi(0, x),
+                  [(Pi(0, v), note) for v, note in wrong if v != x], sub="tangent_function", tags=["trig", "tangent", "periodicity", "graph"], est=120,
+                  why=f"The period is {_pi(p)}, so f takes the same value at {_pi(p / 4)} plus any whole number of periods: "
+                      f"{_pi(p / 4)} {'+' if j > 0 else '−'} {abs(j) if abs(j) > 1 else ''}{'·' if abs(j) > 1 else ''}{_pi(p)} = {_pi(x)}.")
+
+
 GRAPH_FAMILIES = [pg_avg_rate, pg_piecewise, pg_poly_zeros, pg_transform, pg_rational_asym, pg_rational_holes, pg_exp_log,
-                  pg_model_fit, pg_sinusoid, pg_polar]
+                  pg_model_fit, pg_sinusoid, pg_polar, pg_semilog, pg_tangent]

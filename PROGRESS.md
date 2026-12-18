@@ -26,7 +26,128 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.7.0)
+## Latest state (v3.8.0)
+
+Released from the branch `content/diagrams-and-maps`, merged into `master` at the owner's
+word on 2026-12-18.
+
+- **Diagrams in AP Environmental Science.** Eight families in `env_figures.py`, in six
+  topics: six food webs, an energy pyramid, the water, carbon and nitrogen cycles with
+  lettered arrows, a soil profile and the layers of the atmosphere, survivorship curves on
+  a tenfold scale, the demographic transition, a temperature inversion and a pyramid of a
+  toxin's concentration. 82 of the 864 questions show one. A second computation
+  (`tools/audit/env_figures.py`) reworks every answer from the figure with its own copy of
+  each fact; each of the six mini-lessons gained a screen on reading its diagram (version
+  1.1.0). The facts in the figures (the order of soil horizons and of the layers of the
+  atmosphere, the steps of the nitrogen cycle) were checked against search results from
+  NASA, UCAR, FAO and university pages, not against the full pages.
+- **Maps in AP Human Geography.** Four families in `map_figures.py`, in Unit 1: a
+  choropleth map, a dot distribution map, a map of graduated circles and an isoline map
+  of an invented country, and a map of towns on a grid with a scale bar and a north
+  arrow. They ask for a class, a count, what the map does and does not support, a number
+  from dots, a share, a direction, a distance along and across the grid, the scale as a
+  ratio, and the kind of map with its use and its weakness. 26 of the 72 questions of
+  Unit 1 show a map (version 1.4.0). The maps are diagrams made of the existing elements,
+  so the app's drawing code did not change. A second computation
+  (`tools/audit/map_figures.py`) reads each answer back from the drawing: a province's
+  class from how it is filled and the key, dots counted by the outline they lie in,
+  distances from where the towns stand and the length of the scale bar. The border of a
+  province is drawn from what the map shows, so that two maps with the same data are one
+  drawing and not two questions. Not drawn: cartograms, and maps of real places.
+- **The graphs left over from 3.6.0.** Calculus: the chain rule from two graphs
+  (`gd_chain_graphs`) and a second form of the Mean Value Theorem question. Precalculus:
+  semi-log plots (`pg_semilog`) and tangent graphs (`pg_tangent`); the residual-plot
+  question now has three right answers of mixed length. Microeconomics: the long-run
+  average total cost curve (`mg_lratc`) and 2×2 payoff matrices shown as tables
+  (`mg_payoff`; the payoffs are made-up numbers). Versions: Calculus AB and BC and
+  Precalculus 1.4.0, Microeconomics 1.2.0, Statistics 1.4.0 (closer wrong answers in two
+  dot-plot questions; the influential-point item removed from the residual plots).
+- **Looked at as pictures.** The Screenshots workflow drew every new family; each picture
+  was worked by hand against its key. That found and fixed: a cycle's bottom label lying
+  across two boxes, a survivorship axis title lying across the label "1,000", a semi-log
+  axis title doing the same, and a tangent graph whose nine tick labels ran together
+  (it now shows three quarters of a period each way). In the maps: a province's name cut
+  by the sloping border above it, the values of isolines printed on top of each other,
+  "20" and "40 km" touching under the scale bar, and two town names written into each
+  other; each is fixed, and the last has a test.
+- **Checks on the branch.** 483 tooling tests pass; all 23 exams validate; a full
+  regeneration of every exam changes nothing; `automated_checks.py` has no warnings for
+  the six courses touched. Human Geography: right answer longest 0.25, shortest 0.16;
+  wrong choices that are another question's answer 0.40 of statements and 0.88 of names
+  (0.41 and 0.93 at 3.7.0: the concept tables, as before). Environmental Science: 0.02
+  and 0.43 (0.02 and 0.48). The Flutter tests ran in CI on each push.
+- **Gaps filled after the first report** (the owner asked for them before a release):
+  - *The Statistics warning.* It was the validator's count, not the questions: a four-way
+    tie for longest counted as "longest". The validator now gives a k-way tie 1/k and
+    warns at a third (chance is a quarter); every course is at 0.29 or below, Statistics
+    0.25. The old figure is still recorded.
+  - *Official pages read in full, not as search snippets.* Physics 1: the eight units on
+    AP Central match the course's. Human Geography course description: Topic 1.1 names
+    reference and thematic maps and the patterns maps show (absolute and relative distance
+    and direction, clustering, dispersal, elevation); it does not list kinds of thematic
+    map, which come from the usual teaching of the topic. Unit 4 names the UN, NATO, the
+    EU, ASEAN, the Arctic Council and the African Union; no shapes of states. About 30 to
+    40% of exam questions use a stimulus. Its world-region maps are pictures the reader
+    could not get text from. Environmental Science figures: layers of the atmosphere
+    (UCAR), master soil horizons (FAO), the nitrogen cycle (University of Minnesota), each
+    read as a whole page; nothing needed changing.
+  - *European History.* The seven claims the earlier session could not confirm are listed
+    only in that session, which this one cannot read. Instead all 110 developments were
+    read again by a reader that did not write them, and the four number-heavy ones were
+    looked up (witch trials, the Index and Galileo, the recovery under the New Economic
+    Policy, the settlers who left Algeria). One changed: "some 900,000 within months"
+    is now "about 800,000 within the year".
+  - *AP Lit explanations.* All 216 explanations of the first eighteen texts re-read
+    against text and key. A program checked the 134 quotations in them against the texts
+    (all present; a test keeps it so). One explanation named something its passage stops
+    short of (politics, in the scene from Wilde) and was corrected.
+  - *Every new figure looked at, not a sample.* A throwaway branch (`tmp/render-all`, not
+    for merging) rendered each distinct figure of this round from the generated content:
+    206 in the light theme, one of every family in the dark theme, and the payoff tables
+    as whole questions. Found and fixed: a payoff matrix too wide for a phone, whose last
+    column was off the screen (shorter firm names and labels, and cells that read
+    "$10, $70"); the key of a NATO map running into itself; letters on small states with
+    a plate that hid the shading. Nothing else needed changing.
+  - *A cartogram.* A fifth kind among the kinds of thematic map: six blocks whose areas
+    are in proportion to population.
+  - *Maps of real places.* `mf_org_map`, in Unit 4 of Human Geography: Europe, Southeast
+    Asia and Africa with the members of the European Union, NATO, ASEAN and the African
+    Union shaded (18 questions). Outlines are from Natural Earth, which is in the public
+    domain (`tools/make_map_outlines.py` derives `content_gen/data/map_outlines.json`).
+    Members were typed twice from each organization's own site, once for the questions
+    and once for the check, which reads the shading and the letters back from the drawing.
+    The four organizations are among the six the course description names in Unit 4.
+  - *More maps of real places* (after the owner said to keep going):
+    - The Arctic Council joins the four organizations, on a map that looks down on the
+      North Pole; Greenland is drawn with Denmark, the member.
+    - US History, Civil War topic: the United States in 1861 (`mf_union_1861`, 11
+      questions). The 34 states are today's outlines with West Virginia joined to
+      Virginia; the thirteen later states are one area, "Territories", with none of
+      their later borders. Shaded by what each state did, or unshaded with letters:
+      which state stayed in the Union with slavery, which seceded only after Fort
+      Sumter.
+    - European History, Cold War and contemporary Europe: the growth of the European
+      Union on today's Europe (`mf_eu_growth`, 10 questions): founders, 1995, the
+      eastern enlargement, the United Kingdom's exit. The course description's own words
+      are that the unions "grew in size and scope"; it names Brexit.
+    - Facts typed twice from official pages (arctic-council.org; the National Park
+      Service and the Library of Congress for secession; the Council of the EU's
+      timeline of accessions), once for the questions and once for the check.
+    - Every distinct map of these three families was rendered and looked at.
+  - *Still not done, and why.*
+    - Maps of the past other than 1861: Europe in 1648, 1815, 1914 or the Cold War, the
+      empires of World History, and US maps whose lines do not follow state borders
+      (the Louisiana Purchase, the Missouri Compromise line). The outlines here cannot
+      give those borders. The datasets of historical borders known to this session
+      carry licences (GPL, or non-commercial use) that the owner would have to accept.
+    - The United Nations: nearly every state is a member, so a map shows nothing, and
+      the few outlines left unshaded (Taiwan, Kosovo, Western Sahara, Palestine) would
+      be the whole question.
+    - World regions: the Human Geography course description was read again for them;
+      its text names no regions, so there is nothing official to check a map against.
+    - The seven European History claims listed only in the other account's session.
+
+## State at v3.7.0
 
 - **European History checked to the end.** All 90 developments checked against sources
   and 15 corrected; 20 developments the course description expects were added (110);

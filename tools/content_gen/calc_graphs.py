@@ -915,6 +915,28 @@ def gt_mvt_graph(rng, d):
                       sub="mean_value_theorem", tags=["rate-of-change", "secant"],
                       why=f"f({n_(a)}) = {n_(fa)} and f({n_(b)}) = {n_(fb)}, so the average rate of change is "
                           f"({n_(fb)} − {par(fa)})/({n_(b)} − {par(a)}) = {n_(val)}.")
+    if d == "medium" and rng.random() < 0.5:
+        # counting the points c has only two possible answers (a cubic has one or two); half the time ask for f'(c) itself
+        w = Wave(rng, rng.choice([1, 2]), min_cross=0, ymax=3)
+        fig = w.fig("Graph of f", "f")
+        a, b = sorted(rng.sample([x for x, _ in w.nodes], 2))
+        fa, fb = dict(w.nodes)[a], dict(w.nodes)[b]
+        if fa == fb or b - a < 2:
+            raise Degenerate("flat or short")
+        val = Fraction(fb - fa, b - a)
+        return asknum(rng, fig, f"The graph of the differentiable function f is shown. The Mean Value Theorem guarantees a number c, "
+                                f"with {n_(a)} < c < {n_(b)}, at which f′(c) has what value?", val,
+                      [(fb - fa, "That is f(b) − f(a). The theorem divides it by b − a."),
+                       (-val, "Subtract in the same order on top and bottom."),
+                       (Fraction(b - a, fb - fa), "The theorem gives [f(b) − f(a)]/(b − a), not its reciprocal."),
+                       (Fraction(fa + fb, 2), "That averages the two heights. The theorem gives the slope of the line through the endpoints."),
+                       (Fraction(0), "f′(c) = 0 is what Rolle's theorem gives, when f(a) = f(b). Here the two heights differ."),
+                       (Fraction(fb - fa, b - a + 1), "Count the units from one end of the interval to the other."),
+                       (Fraction(fb - fa, b - a - 1), "Count the units from one end of the interval to the other."),
+                       (val * 2, "Check the length of the interval."), (val / 2, "Check the length of the interval.")],
+                      sub="mean_value_theorem", tags=["mvt", "secant"],
+                      why=f"The theorem gives a c with f′(c) = [f({n_(b)}) − f({n_(a)})]/({n_(b)} − {par(a)}) = "
+                          f"({n_(fb)} − {par(fa)})/{n_(b - a)} = {n_(val)}.")
     if d == "medium":
         cu = Cubic(rng)
         steps = [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2] if cu.w == 2 else [-2, -1, 0, 1, 2]
@@ -2121,8 +2143,112 @@ def gp_polar_curve(rng, d):
                    f"area is one half of the integral of (outer r)² − (inner r)².")
 
 
+# --------------------------------------------------------------------------- the chain rule from graphs
+
+def _zigzag(rng):
+    """A function on 0 ≤ x ≤ 6 made of three straight pieces with corners at
+    whole numbers: its corner points, and the slope of each piece (never 0,
+    always a multiple of one half, and different on the two sides of a corner)."""
+    for _ in range(400):
+        c1, c2 = sorted(rng.sample([1, 2, 3, 4, 5], 2))
+        if c2 - c1 < 2:
+            continue
+        xs = [0, c1, c2, 6]
+        ys = [rng.randint(0, 6) for _ in xs]
+        slopes = [Fraction(ys[i + 1] - ys[i], xs[i + 1] - xs[i]) for i in range(3)]
+        if all(s != 0 and (2 * s).denominator == 1 for s in slopes) and slopes[0] != slopes[1] != slopes[2]:
+            return list(zip(xs, ys)), slopes
+    raise Degenerate("zigzag")
+
+
+def _on(nodes, slopes, x):
+    """(value, slope) of a zigzag at x, or None at a corner or outside 0 < x < 6."""
+    x = Fraction(x)
+    for (x0, y0), (x1, _), s in zip(nodes, nodes[1:], slopes):
+        if x0 < x < x1:
+            return y0 + s * (x - x0), s
+    return None
+
+
+def _near_slopes(val, slip):
+    """Wrong answers on both sides of ``val``, used only where a family's own leave one side short."""
+    note = "Read each slope as rise over run, from two points of its segment."
+    return [(val - 1, note), (val + 1, note), (val + 2, note), (val - 2, note), (val * 3, slip), (val + 3, note), (val - 3, note)]
+
+
+@retrying
+def gd_chain_graphs(rng, d):
+    """The chain rule with values and slopes read from graphs: f(kx + c); f(g(x)) from two graphs; [f(g(x))]²."""
+    f, fs = _zigzag(rng)
+    said = lambda name, nodes: f"The graph of {name} is made of straight segments through " + ", ".join(pt(q) for q in nodes) + "."
+    slip = "Use the chain rule: the derivative of the outer function at the inner value, times the derivative of the inner function."
+    if d == "easy":
+        k, c = rng.choice([(2, 0), (3, 0), (2, 1), (2, -1), (3, -1), (2, -3), (3, -2), (Fraction(1, 2), 0), (Fraction(1, 2), 1)])
+        a = rng.choice([1, 2, 3, 4, 5, 6, 8])
+        inner = k * a + c
+        at, at_a = _on(f, fs, inner), _on(f, fs, a)
+        if at is None or inner == a:
+            raise Degenerate("the inner value is at a corner")
+        inside = (f"{n_(k)}x" if k != Fraction(1, 2) else "x/2") + (f" {'+' if c > 0 else '−'} {abs(c)}" if c else "")
+        fig = G.graph("Graph of f", "x", "y", axes(0, 6), axes(0, 6), lines=[G.line("", f, color="accent", label_at="none")],
+                      alt=plain(said("f", f) + " " + axis_words(axes(0, 6), axes(0, 6))))
+        val = k * at[1]
+        wrong = [(at[1], f"That is f′({n_(inner)}). The inner function {inside} has derivative {n_(k)}, which multiplies it."),
+                 (at[0], f"That is f({n_(inner)}), the value of h, not its derivative."), (k * at[0], slip), (-val, "Check the sign of the slope of the segment."),
+                 (val * 2, slip), (val / 2, slip), (at[1] + k, "The two derivatives are multiplied, not added.")]
+        if at_a:
+            wrong[2:2] = [(k * at_a[1], f"Find the slope of f at x = {n_(inner)}, the value of {inside}, not at x = {a}."),
+                          (at_a[1], f"Find the slope of f at x = {n_(inner)}, then multiply by {n_(k)}.")]
+        return asknum(rng, fig, f"The graph of the function f, which is made of straight segments, is shown. Let h(x) = f({inside}). "
+                                f"What is h′({a})?", val, wrong + _near_slopes(val, slip), sub="chain_rule", tags=["chain-rule", "composite"], est=100,
+                      why=f"h′(x) = {n_(k)}·f′({inside}), so h′({a}) = {n_(k)}·f′({n_(inner)}). At x = {n_(inner)} the graph of f has slope "
+                          f"{n_(at[1])}, so h′({a}) = {n_(val)}.")
+    g, gs = _zigzag(rng)
+    if rng.random() < 0.5:
+        (f, fs), (g, gs) = (g, gs), (f, fs)
+    outer, inner_name = rng.choice([("f", "g"), ("g", "f")])
+    out, outs, inn, inns = (f, fs, g, gs) if outer == "f" else (g, gs, f, fs)
+    a = rng.choice([1, 2, 3, 4, 5])
+    in_at = _on(inn, inns, a)
+    out_at = _on(out, outs, in_at[0]) if in_at else None
+    out_a = _on(out, outs, a)
+    if not in_at or not out_at or in_at[0] == a or (d == "medium" and in_at[0].denominator != 1):
+        raise Degenerate("a corner, or an inner value too hard to read")
+    fig = G.graph("Graphs of f and g", "x", "y", axes(0, 6), axes(0, 6), legend=True,
+                  lines=[G.line("f", f, color="accent"), G.line("g", g, dashed=True, color="ink")],
+                  alt=plain(said("f", f) + " " + said("g", g) + " " + axis_words(axes(0, 6), axes(0, 6))))
+    u, du = in_at
+    v, dv = out_at
+    intro = "The graphs of the functions f and g, each made of straight segments, are shown. "
+    if d == "medium":
+        val = dv * du
+        wrong = [(dv, f"That is {outer}′({n_(u)}). Multiply it by {inner_name}′({a})."), (du, f"That is {inner_name}′({a}). Multiply it by {outer}′({n_(u)})."),
+                 (v, f"That is {outer}({inner_name}({a})), the value of h, not its derivative."), (-val, "Check the sign of each slope."), (dv + du, "The two slopes are multiplied, not added."),
+                 (val * 2, slip), (val / 2, slip)]
+        if out_a:
+            wrong.insert(0, (out_a[1] * du, f"Find the slope of {outer} at x = {inner_name}({a}) = {n_(u)}, not at x = {a}."))
+        return asknum(rng, fig, intro + f"Let h(x) = {outer}({inner_name}(x)). What is h′({a})?", val, wrong + _near_slopes(val, slip), sub="chain_rule",
+                      tags=["chain-rule", "composite", "two-graphs"], est=120,
+                      why=f"h′({a}) = {outer}′({inner_name}({a}))·{inner_name}′({a}). From the graphs, {inner_name}({a}) = {n_(u)} and "
+                          f"{inner_name}′({a}) = {n_(du)}; at x = {n_(u)} the graph of {outer} has slope {n_(dv)}. So h′({a}) = "
+                          f"({n_(dv)})({n_(du)}) = {n_(val)}.")
+    if v == 0:
+        raise Degenerate("the outer value is zero")
+    val = 2 * v * dv * du
+    wrong = [(dv * du, f"That is the derivative of {outer}({inner_name}(x)). The square brings down a factor of 2·{outer}({inner_name}({a}))."),
+             (2 * v, f"That is the derivative of the square alone. Multiply by {outer}′({n_(u)}) and by {inner_name}′({a})."),
+             (2 * v * dv, f"Multiply by {inner_name}′({a}) as well: there are three layers."), (2 * dv * du, f"The power rule gives 2·{outer}({inner_name}({a})), not 2, as the first factor."),
+             (v * v, "That is h itself, not its derivative."), (-val, "Check the sign of each slope."), (v * dv * du, "The power rule brings down a factor of 2."),
+             (val * 2, slip), (val / 2, slip)]
+    return asknum(rng, fig, intro + f"Let h(x) = [{outer}({inner_name}(x))]². What is h′({a})?", val, wrong + _near_slopes(val, slip), sub="chain_rule",
+                  tags=["chain-rule", "composite", "two-graphs", "power"], est=140,
+                  why=f"h′({a}) = 2·{outer}({inner_name}({a}))·{outer}′({inner_name}({a}))·{inner_name}′({a}). From the graphs, "
+                      f"{inner_name}({a}) = {n_(u)} and {inner_name}′({a}) = {n_(du)}; at x = {n_(u)} the graph of {outer} has height "
+                      f"{n_(v)} and slope {n_(dv)}. So h′({a}) = 2({n_(v)})({n_(dv)})({n_(du)}) = {n_(val)}.")
+
+
 AB_FAMILIES = [gl_limits, gl_asymptotes, gc_continuity, gd_differentiable, gd_slope_signs, ga_fprime_extrema,
                ga_fprime_concavity, gt_mvt_graph, gi_accumulation, gi_ftc_area, gm_velocity_motion, gm_velocity_distance,
-               gi_riemann_graph, gb_area_between, gs_slope_field]
+               gi_riemann_graph, gb_area_between, gs_slope_field, gd_chain_graphs]
 BC_FAMILIES = [gb_logistic, gp_parametric, gp_polar_curve]
 GRAPH_FAMILIES = AB_FAMILIES + BC_FAMILIES

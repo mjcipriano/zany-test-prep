@@ -5,8 +5,8 @@ Unit 1 (basic economic concepts) is the same table as AP Macroeconomics uses.
 from __future__ import annotations
 
 from .ap_core import Degenerate, dec, retrying, table_of, text
-from .econ_graphs import (mg_equilibrium, mg_externality, mg_firm, mg_labor, mg_lorenz, mg_moncomp, mg_monopoly,
-                          mg_monopoly_cost, mg_ppc, mg_shift, mg_tax)
+from .econ_graphs import (mg_equilibrium, mg_externality, mg_firm, mg_labor, mg_lorenz, mg_lratc, mg_moncomp, mg_monopoly,
+                          mg_monopoly_cost, mg_payoff, mg_ppc, mg_shift, mg_tax)
 from .teaching_ap import card
 from .concept_gen import topic
 from .macro_gen import BASICS, BASICS_INTRO, BASICS_OVERLAP, ec_advantage, money, n, nq, spread
@@ -471,7 +471,7 @@ accounting profit | total revenue minus the costs that require a money payment |
 economic profit | total revenue minus all opportunity costs, both paid and unpaid | After subtracting her paid bills and the salary she gave up, an owner finds she earned nothing extra. | A firm's books show $50,000 earned, but the owner could have made $60,000 elsewhere, so she is $10,000 behind. | profit
 economies of scale | the fall in long-run average cost as a firm increases its size | A carmaker's cost per car falls as it builds a larger plant and buys parts in bulk. | A large brewery produces each bottle more cheaply than a small one can. | scale
 diseconomies of scale | the rise in long-run average cost as a firm becomes very large | A company grows so large that layers of management slow decisions and cost per unit rises. | After a merger, coordination becomes so difficult that each unit costs more to make. | scale
-""", extra=[mi_costs]),
+""", extra=[mi_costs, mg_lratc]),
     _t("mic_competition", "Perfect Competition",
        "In perfect competition no firm can influence the price. The model shows how a firm chooses output, when it "
        "should shut down, and why profits disappear in the long run.", """
@@ -504,7 +504,7 @@ cartel | a group of producers that agree to restrict output and raise prices | O
 game theory | the study of how people or firms choose strategies when the outcome depends on what others choose | Economists use a payoff matrix to analyze whether two firms will advertise. | A firm considers how its rival will respond before cutting its price. | strategy
 dominant strategy | a choice that gives a player the best outcome whatever the other player does | Whether or not its rival advertises, a firm earns more by advertising. | A prisoner does better by confessing no matter what his partner chooses. | strategy
 Nash equilibrium | an outcome in which no player can do better by changing strategy alone, given what the others are doing | Both firms charge a low price, and neither would gain by raising its price by itself. | Each of two rivals is making its best response to the other's choice. | strategy
-""", extra=[mg_monopoly, mg_monopoly_cost, mg_moncomp]),
+""", extra=[mg_monopoly, mg_monopoly_cost, mg_moncomp, mg_payoff]),
     _t("mic_factors", "Factor Markets",
        "Firms are buyers in the markets for labor, land and capital. They hire an input as long as it adds more to "
        "revenue than to cost, so the demand for workers depends on the demand for what they make.", """
@@ -562,7 +562,7 @@ fair-return price | a regulated price set equal to average total cost | A regula
 # A topic that is all graphs, as much of the exam is: read the figure, then answer.
 FAMILIES = {**table_of(*TOPICS),
             "mic_graphs": {d: [mg_equilibrium, mg_shift, mg_monopoly, mg_ppc, mg_externality, mg_tax, mg_labor, mg_firm,
-                               mg_monopoly_cost, mg_lorenz, mg_moncomp] for d in ("easy", "medium", "hard")}}
+                               mg_monopoly_cost, mg_lorenz, mg_moncomp, mg_lratc] for d in ("easy", "medium", "hard")}}
 
 TITLES = {"mic_graphs": "Reading Graphs: Markets & Monopoly"}
 CARDS = {

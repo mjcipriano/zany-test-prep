@@ -212,7 +212,7 @@ class GraphAndDataTests(unittest.TestCase):
               econ_graphs.ag_adas, econ_graphs.ag_money, econ_graphs.ag_loanable, econ_graphs.ag_forex,
               econ_graphs.mg_externality, econ_graphs.mg_tax, econ_graphs.mg_labor, econ_graphs.mg_firm,
               econ_graphs.mg_monopoly_cost, econ_graphs.mg_moncomp, econ_graphs.mg_lorenz,
-              econ_graphs.ag_phillips, econ_graphs.ag_reserves)
+              econ_graphs.ag_phillips, econ_graphs.ag_reserves, econ_graphs.mg_lratc)
 
     def test_every_graph_question_draws_lines_that_fit_the_axes(self):
         rng = random.Random(11)

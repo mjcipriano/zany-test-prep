@@ -878,7 +878,7 @@ FAMILIES = table_of(
     ("derivative_definition", [_g.dv_definition, _g.dv_estimate, _g.dv_tangent_line, dv_differentiable, _gr.gd_differentiable]),
     ("derivative_rules", [_g.dv_power, _g.dv_table_rules, _g.dv_transcendental, dv_product_quotient]),
     # Unit 3
-    ("chain_rule", [_g.ch_table, _g.ch_power, _g.ch_exp_log]),
+    ("chain_rule", [_g.ch_table, _g.ch_power, _g.ch_exp_log, _gr.gd_chain_graphs]),
     ("implicit_inverse", [_g.ch_implicit, _g.ch_inverse, _g.ch_higher, ch_inverse_trig]),
     # Unit 4
     ("motion_rates", [_g.ca_motion, _g.ca_rates_context, ca_interpret, _gr.gm_velocity_motion]),

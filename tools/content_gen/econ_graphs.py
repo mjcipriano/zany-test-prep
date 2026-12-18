@@ -1300,3 +1300,185 @@ def mg_moncomp(rng, d):
                  (say(mc_s * qs, tr, f"an economic loss of {_usd(tr - mc_s * qs)}"), "The firm sells at the price on D, not at marginal cost.")],
                 sub="monopolistic_competition", est=95, tags=TAGS, stim=stim,
                 why=f"It sells {qs:g} units at {_usd(price)}, and ATC at {qs:g} units is also {_usd(price)}: revenue and cost are both {_usd(tr)}.")
+
+
+# --------------------------------------------------------------------------- long-run average total cost
+
+@retrying
+def mg_lratc(rng, d):
+    """A long-run average total cost curve: where there are economies of scale; the minimum efficient scale; total cost at two outputs."""
+    t = rng.choice(_SCALES)
+    low = rng.choice([6, 8, 10, 12])
+    a = rng.choice([3, 4, 5])                                # cost stops falling at a·t units: the minimum efficient scale
+    b = a + rng.choice([0, 2, 3])                            # and starts rising after b·t units
+    fall = {3: [9, 3], 4: [10, 5, 2], 5: [12, 7, 3, 1]}[a]
+    rise = [1, 2, 4, 6, 9, 12, 16]
+    cost = {}
+    for q in range(1, 11):
+        cost[q] = low + (fall[q - 1] if q < a else 0 if q <= b else rise[q - b - 1])
+    y_max = (max(cost.values()) // 4 + 1) * 4
+    pts = [(q * t, cost[q]) for q in range(1, 11)]
+    stim = F.stimulus(F.graph("A firm's long-run average total cost", "Quantity (units per month)", "Cost ($ per unit)",
+                              (0, 10 * t, 2 * t if t >= 20 else t), (0, y_max, 2 if y_max <= 24 else 4),
+                              lines=[F.line("LRATC", pts, curve=True)],
+                              alt=_curve_alt([("LRATC", pts)], [], "Quantity (units per month)", 10 * t, "Cost ($ per unit)", y_max)))
+    told = "The graph shows a firm's long-run average total cost (LRATC) at each level of output. "
+    span = lambda x0, x1: f"From {x0 * t:,} to {x1 * t:,} units"
+    if d == "easy":
+        kinds = ["economies of scale", "diseconomies of scale"] + (["constant returns to scale"] if b > a else [])
+        kind = rng.choice(kinds)
+        right = {"economies of scale": span(1, a), "diseconomies of scale": span(b, 10), "constant returns to scale": span(a, b)}[kind]
+        notes = {span(1, a): "There the cost per unit falls as output grows: economies of scale.",
+                 span(b, 10): "There the cost per unit rises as output grows: diseconomies of scale.",
+                 span(a, b): "There the cost per unit stays the same as output grows: constant returns to scale.",
+                 span(1, b): "Only part of that range fits; look at whether the curve is falling, level or rising.",
+                 span(a, 10): "Only part of that range fits; look at whether the curve is falling, level or rising.",
+                 span(1, 10): "The curve does not do the same thing over its whole length."}
+        return text(rng, f"{told}Over which range of output does the firm have {kind}?", right,
+                    [(o, n) for o, n in notes.items() if o != right], sub="cost_curves", est=95, tags=TAGS, stim=stim,
+                    why={"economies of scale": f"Economies of scale mean that cost per unit falls as the firm grows. The curve falls until {a * t:,} units.",
+                         "diseconomies of scale": f"Diseconomies of scale mean that cost per unit rises as the firm grows. The curve rises beyond {b * t:,} units.",
+                         "constant returns to scale": f"Constant returns to scale mean that cost per unit does not change as the firm grows. The curve is level from {a * t:,} to {b * t:,} units."}[kind])
+    if d == "medium":
+        q = a * t
+        cands = [(b * t, f"{b * t:,} units", "That is the largest output at the lowest cost. The minimum efficient scale is the smallest.") if b > a else
+                 ((a + 1) * t, f"{(a + 1) * t:,} units", "Cost per unit has already begun to rise there."),
+                 (10 * t, f"{10 * t:,} units", "That is the largest output shown, where cost per unit is well above its lowest."),
+                 ((a - 1) * t, f"{(a - 1) * t:,} units", "Cost per unit is still falling there."), (t, f"{t:,} units", "That is the smallest output shown, where cost per unit is highest."),
+                 ((a + 1) * t, f"{(a + 1) * t:,} units", "Read the smallest output at which the curve reaches its lowest level."),
+                 ((a - 2) * t, f"{(a - 2) * t:,} units", "Cost per unit is still falling there."), ((b + 2) * t, f"{(b + 2) * t:,} units", "Cost per unit is rising there.")]
+        return text(rng, f"{told}What is the firm's minimum efficient scale?", f"{q:,} units", spread(rng, q, f"{q:,} units", [c for c in cands if c[0] > 0]),
+                    sub="cost_curves", est=95, tags=TAGS, stim=stim,
+                    why=f"The minimum efficient scale is the smallest output at which long-run average total cost is at its lowest. "
+                        f"The curve first reaches its lowest level, {_usd(low)}, at {q:,} units.")
+    q1, q2 = rng.choice([(x, y) for x in range(1, 10) for y in range(x + 1, 11) if y - x >= 2 and cost[x] != cost[y]])
+    tc1, tc2 = cost[q1] * q1 * t, cost[q2] * q2 * t
+    change = tc2 - tc1
+    if change <= 0:
+        raise Degenerate("total cost does not rise")
+    right = _usd(change)
+    wrong = [(_usd((cost[q2] - cost[q1]) * q2 * t), "Find the total cost at each output (cost per unit times quantity), then subtract.") if cost[q2] > cost[q1] else
+             (_usd(cost[q1] * (q2 - q1) * t), "The cost per unit is different at the two outputs: find each total cost, then subtract."),
+             (_usd(cost[q2] * (q2 - q1) * t), "The cost per unit is different at the two outputs: find each total cost, then subtract."),
+             (_usd(tc2), "That is the whole cost at the larger output. Subtract the cost at the smaller one."),
+             (_usd(tc1), "That is the cost at the smaller output."),
+             (_usd((cost[q1] + cost[q2]) * (q2 - q1) * t // 2), "Average cost times the extra units is not the extra cost: find each total cost, then subtract."),
+             (_usd(change * 2), "Total cost is cost per unit times quantity at each output."), (_usd(change // 2), "Total cost is cost per unit times quantity at each output.")]
+    return _ask(rng, stim, f"{told}By how much does the firm's long-run total cost rise when it increases its output from "
+                           f"{q1 * t:,} to {q2 * t:,} units per month?", right, [w for w in wrong if w[0] != "$0"],
+                sub="cost_curves", tags=["total_cost"],
+                why=f"Total cost is average total cost times quantity. At {q1 * t:,} units it is {_usd(cost[q1])} × {q1 * t:,} = {_usd(tc1)}; "
+                    f"at {q2 * t:,} units it is {_usd(cost[q2])} × {q2 * t:,} = {_usd(tc2)}. The rise is {right}.")
+
+
+# --------------------------------------------------------------------------- payoff matrices
+
+# (what the two firms are, the two choices open to each)
+# (who, the two firms, each choice as the table names it, each choice in words). Names and labels are short:
+# the whole matrix has to fit across a phone, where a table wider than the screen hides its last column.
+_GAMES = [("two rival airlines, Aero and Skye", ("Aero", "Skye"), ("High", "Low"), ("charge a high fare", "charge a low fare")),
+          ("two coffee chains, Alba and Brio", ("Alba", "Brio"), ("Ads", "No ads"), ("advertise", "do without advertising")),
+          ("two phone makers, Vega and Orion", ("Vega", "Orion"), ("New", "Old"), ("launch a new model", "keep its old model")),
+          ("two rival supermarkets, Mira and Dale", ("Mira", "Dale"), ("Late", "Early"), ("stay open late", "close early")),
+          ("the only two cement producers in a region, Atlas and Onyx", ("Atlas", "Onyx"), ("High", "Low"),
+           ("produce a high output", "produce a low output")),
+          ("two streaming services, Lumen and Kite", ("Lumen", "Kite"), ("Raise", "Hold"), ("raise its price", "hold its price"))]
+
+
+def _payoffs(rng):
+    """A 2 × 2 game with no ties: payoff[i][j] = (first firm's profit, second firm's) when they choose i and j."""
+    vals = rng.sample(range(10, 100, 10), 8)
+    return [[(vals[0], vals[1]), (vals[2], vals[3])], [(vals[4], vals[5]), (vals[6], vals[7])]]
+
+
+def _dominant(pay, who):
+    """The row (or column) that is better for a firm whatever the other does, or None."""
+    if who == 0:
+        better = [pay[0][j][0] > pay[1][j][0] for j in (0, 1)]
+    else:
+        better = [pay[i][0][1] > pay[i][1][1] for i in (0, 1)]
+    return 0 if all(better) else 1 if not any(better) else None
+
+
+def _nash(pay):
+    return [(i, j) for i in (0, 1) for j in (0, 1) if pay[i][j][0] > pay[1 - i][j][0] and pay[i][j][1] > pay[i][1 - j][1]]
+
+
+@retrying
+def mg_payoff(rng, d):
+    """A payoff matrix for two firms: read a payoff; dominant strategies; the Nash equilibrium and what cooperation would add."""
+    who, (fa, fb), acts, means = rng.choice(_GAMES)
+    pay = _payoffs(rng)
+    cell = lambda i, j: f"${pay[i][j][0]}, ${pay[i][j][1]}"
+    stim = {"type": "table", "table": {"caption": f"Daily profit in thousands of dollars: {fa}'s, then {fb}'s",
+                                       "headers": ["", f"{fb}: {acts[0]}", f"{fb}: {acts[1]}"],
+                                       "rows": [[f"{fa}: {acts[i]}", cell(i, 0), cell(i, 1)] for i in (0, 1)]}}
+    told = (f"The payoff matrix shows the daily profit, in thousands of dollars, of {who}. Each decides whether to {means[0]} "
+            f"(“{acts[0]}”) or to {means[1]} (“{acts[1]}”) without knowing what the other will choose. Each cell gives {fa}'s "
+            f"profit first, then {fb}'s. ")
+    low = lambda x: x                                       # a choice is named as the table names it
+    usd = lambda v: f"${v},000"
+    if d == "easy":
+        i, j, k = rng.randrange(2), rng.randrange(2), rng.randrange(2)
+        name = (fa, fb)[k]
+        right = pay[i][j][k]
+        cands = [(pay[i][j][1 - k], usd(pay[i][j][1 - k]), f"That is the profit of {(fa, fb)[1 - k]} in the same cell."),
+                 (pay[j][i][k], usd(pay[j][i][k]), f"Read the row for {fa}'s choice and the column for {fb}'s."),
+                 (pay[1 - i][j][k], usd(pay[1 - i][j][k]), f"That is the cell in which {fa} chooses “{low(acts[1 - i])}”."),
+                 (pay[i][1 - j][k], usd(pay[i][1 - j][k]), f"That is the cell in which {fb} chooses “{low(acts[1 - j])}”."),
+                 (pay[1 - i][1 - j][k], usd(pay[1 - i][1 - j][k]), "Read the row for the first firm's choice and the column for the second's."),
+                 (sum(pay[i][j]), usd(sum(pay[i][j])), "That is the two firms' profit together.")]
+        return text(rng, f"{told}If {fa} chooses “{low(acts[i])}” and {fb} chooses “{low(acts[j])}”, what is {name}'s profit?", usd(right),
+                    spread(rng, right, usd(right), cands), sub="game_theory", est=90, tags=["game_theory", "table"], stim=stim,
+                    why=f"In the row “{fa}: {acts[i]}” and the column “{fb}: {acts[j]}”, the cell reads {cell(i, j)}, {fa}'s profit first: {name} earns {usd(right)}.")
+    da, db = _dominant(pay, 0), _dominant(pay, 1)
+
+    def reason(k):
+        dom, name, other = (da, fa, fb) if k == 0 else (db, fb, fa)
+        get = (lambda mine, theirs: pay[mine][theirs][0]) if k == 0 else (lambda mine, theirs: pay[theirs][mine][1])
+        if dom is None:
+            best = [max((0, 1), key=lambda mine: get(mine, theirs)) for theirs in (0, 1)]
+            return (f"{name} does better with “{low(acts[best[0]])}” if {other} chooses “{low(acts[0])}” (${get(best[0], 0)} against "
+                    f"${get(1 - best[0], 0)}) but with “{low(acts[best[1]])}” if {other} chooses “{low(acts[1])}” (${get(best[1], 1)} against "
+                    f"${get(1 - best[1], 1)}), so it has no dominant strategy.")
+        return (f"{name} earns more with “{low(acts[dom])}” whichever {other} chooses (${get(dom, 0)} against ${get(1 - dom, 0)}, and "
+                f"${get(dom, 1)} against ${get(1 - dom, 1)}), so that is its dominant strategy.")
+    if d == "medium":
+        opts = {(True, True): "Both firms", (True, False): f"Only {fa}", (False, True): f"Only {fb}", (False, False): "Neither firm"}
+        key = (da is not None, db is not None)
+        return text(rng, f"{told}Which of the firms has a dominant strategy?", opts[key],
+                    [(o, "For each firm, compare its two profits in each column (or row) of the other firm's choice: a strategy is "
+                         "dominant only if it is better in both.") for k, o in opts.items() if k != key],
+                    sub="game_theory", est=110, tags=["game_theory", "table", "dominant_strategy"], stim=stim,
+                    why=reason(0) + " " + reason(1))
+    eq = _nash(pay)
+    if len(eq) != 1:
+        raise Degenerate("no single Nash equilibrium")
+    (i, j), = eq
+    outcome = lambda x, y: f"{fa}: {low(acts[x])}; {fb}: {low(acts[y])}"
+    best = max(((x, y) for x in (0, 1) for y in (0, 1)), key=lambda c: sum(pay[c[0]][c[1]]))
+    gain = sum(pay[best[0]][best[1]]) - sum(pay[i][j])
+    if rng.random() < 0.5 or gain == 0:
+        notes = {}
+        for x in (0, 1):
+            for y in (0, 1):
+                if (x, y) != (i, j):
+                    notes[outcome(x, y)] = (f"From there {fa} would gain by switching (${pay[1 - x][y][0]} against ${pay[x][y][0]})." if pay[1 - x][y][0] > pay[x][y][0]
+                                            else f"From there {fb} would gain by switching (${pay[x][1 - y][1]} against ${pay[x][y][1]}).")
+        return text(rng, f"{told}Which outcome is the Nash equilibrium?", outcome(i, j), list(notes.items()), sub="game_theory", est=120,
+                    tags=["game_theory", "table", "nash_equilibrium"], stim=stim,
+                    why=f"At {outcome(i, j)}, neither firm can earn more by changing its own choice: {fa} would get ${pay[1 - i][j][0]} in place "
+                        f"of ${pay[i][j][0]}, and {fb} ${pay[i][1 - j][1]} in place of ${pay[i][j][1]}.")
+    total = lambda c: sum(pay[c[0]][c[1]])
+    cands = [(v, usd(v), note) for v, note in
+             [(total(best), "That is the joint profit under the agreement. Subtract the joint profit at the Nash equilibrium."),
+              (total((i, j)), "That is the joint profit at the Nash equilibrium. Subtract it from the largest joint profit in the table."),
+              (abs(pay[best[0]][best[1]][0] - pay[i][j][0]) or 5, f"That is the change in {fa}'s profit alone."),
+              (abs(pay[best[0]][best[1]][1] - pay[i][j][1]) or 15, f"That is the change in {fb}'s profit alone."),
+              (gain * 2, "Add the two firms' profits in each cell, then subtract."), (gain + 10, "Add the two firms' profits in each cell, then subtract."),
+              (max(gain - 10, 5), "Add the two firms' profits in each cell, then subtract."), (gain // 2 if gain > 10 else gain + 20, "Add the two firms' profits in each cell, then subtract.")]]
+    return text(rng, f"{told}Suppose the firms could make a binding agreement to choose the outcome with the largest joint profit. "
+                     f"How much more would the two earn together each day than at the Nash equilibrium?", usd(gain),
+                spread(rng, gain, usd(gain), cands), sub="game_theory", est=130, tags=["game_theory", "table", "cooperation"], stim=stim,
+                why=f"The Nash equilibrium is {outcome(i, j)}, with a joint profit of ${total((i, j))},000. The largest joint profit is at "
+                    f"{outcome(*best)}: ${total(best)},000. The difference is {usd(gain)}.")

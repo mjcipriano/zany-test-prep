@@ -350,7 +350,7 @@ the Prague Spring | 1968 | Czechoslovak leaders tried to create a more open soci
 the rise of Solidarity | 1980 | An independent trade union won mass support among Polish workers. | Rising food prices and resentment of communist rule in Poland | The Communist Party's claim to speak for the workers was undermined | soviet
 the fall of the Berlin Wall | 1989 | East Germany opened its border, and crowds began tearing down the wall. | Gorbachev's refusal to use force to prop up the governments of eastern Europe | Communist governments collapsed across eastern Europe, and Germany was reunified the next year | collapse
 the Maastricht Treaty | 1992 | Members of the European Community created the European Union and planned a common currency. | The end of the Cold War and the wish to tie a reunified Germany into Europe | The euro was introduced, and the Union later expanded eastward | integration
-the independence of Algeria | 1962 | France gave up Algeria, which it had ruled as part of France itself, after eight years of war. | A nationalist war that France could not win and that had already brought down one republic | Some 900,000 European settlers left for France within months | empire
+the independence of Algeria | 1962 | France gave up Algeria, which it had ruled as part of France itself, after eight years of war. | A nationalist war that France could not win and that had already brought down one republic | About 800,000 European settlers left for France within the year | empire
 the dissolution of the Soviet Union | 1991 | The Soviet Union broke up into fifteen independent states. | Economic stagnation, national movements in the republics and a failed coup by communist hard-liners | The Cold War ended, and the former Soviet republics turned toward market economies | collapse
 """)
 
@@ -645,6 +645,15 @@ FAMILIES = {}
 for _skill in TOPICS:
     _fns = _make(_skill) + ([SOURCES[_skill]] if _skill in SOURCES else [])
     FAMILIES[_skill] = {d: list(_fns) for d in ("easy", "medium", "hard")}
+
+# One map of real places: the European Union's growth, on Europe's borders since 1993, which the outlines have.
+# Maps of earlier Europe need borders the data lacks (map_figures.py).
+from . import map_figures as _mf  # noqa: E402
+
+# The map shares a place with the topic's first family, so that about one question in nine of the topic shows it.
+mf_union_grows = _mf.mixed("mf_union_grows", _mf.mf_eu_growth, FAMILIES["eu_coldwar"]["easy"][0])
+for _d in ("easy", "medium", "hard"):
+    FAMILIES["eu_coldwar"][_d].append(mf_union_grows)
 
 _UNIT_NAMES = {1: "Renaissance & Exploration, c. 1450–1648", 2: "Age of Reformation, c. 1450–1648",
                3: "Absolutism & Constitutionalism, c. 1648–1815", 4: "Scientific, Philosophical & Political Developments",

@@ -10,65 +10,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "intermediate_value_theorem",
-    "prompt": "The continuous function f has the values shown. What is the least possible number of solutions to f(x) = 2 in the interval [0, 5]?",
+    "subskill": "continuity",
+    "prompt": "Let f(x) = ((x − 6)(x + 7)) / ((x − 6)(x − 4)). What value should be assigned to f(6) to make f continuous at x = 6?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
-      },
-      {
-        "id": "B",
-        "text": "2",
+        "text": "13/2",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "2/13",
+        "rationale": "Keep the numerator's factor on top."
+      },
+      {
         "id": "C",
-        "text": "0",
-        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
+        "text": "-1/10",
+        "rationale": "Substitute into (x + b)/(x − c) with the correct signs."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
+        "text": "0",
+        "rationale": "The limit of the simplified quotient is not 0 here."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f − 2 changes sign 2 time(s) between consecutive table values, and the Intermediate Value Theorem guarantees a solution in each such interval.",
+    "correct_choice": "A",
+    "explanation": "Cancel the common factor: f(x) = (x + 7)/(x − 4) near x = 6, which tends to 13/2. Defining f(6) as that limit removes the discontinuity.",
     "estimated_time_seconds": 80,
     "tags": [
-      "ivt",
-      "table",
-      "family:lim_ivt"
+      "continuity",
+      "family:lim_discontinuity"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4",
-          "5"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "−1",
-            "−1",
-            "8",
-            "5",
-            "0",
-            "−2"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=2"
+    "answer_verification": "val=13/2"
   },
   {
     "question_id": "apcalcbc-calc-continuity-hard-b0002",
@@ -81,351 +54,32 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. Which statement about f at x = 1 is true?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "f(1) is defined, but the limit of f(x) as x approaches 1 does not exist",
-        "rationale": "Compare the heights the graph heads for from the left and from the right."
-      },
-      {
-        "id": "B",
-        "text": "f is continuous at x = 1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "f(1) is not defined",
-        "rationale": "f has a value at that x-value: one of the circles there is filled, or the curve passes through it."
-      },
-      {
-        "id": "D",
-        "text": "f(1) is defined and the limit of f(x) as x approaches 1 exists, but the two are not equal",
-        "rationale": "Compare where the curve heads with where the filled dot is."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The graph is unbroken at x = 1: the limit and the value are both −2. A corner affects the derivative, not continuity.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "graph",
-      "continuity",
-      "definition",
-      "family:gc_continuity"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": -5,
-        "x_max": 5,
-        "y_min": -4,
-        "y_max": 4,
-        "x_ticks": [
-          -5,
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "y_ticks": [
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                -5,
-                4
-              ],
-              [
-                -1,
-                1
-              ]
-            ],
-            "label_at": "none",
-            "color": "accent"
-          },
-          {
-            "points": [
-              [
-                -1.0,
-                1.0
-              ],
-              [
-                -0.75,
-                0.769
-              ],
-              [
-                -0.5,
-                0.461
-              ],
-              [
-                -0.25,
-                0.095
-              ],
-              [
-                0.0,
-                -0.312
-              ],
-              [
-                0.25,
-                -0.743
-              ],
-              [
-                0.5,
-                -1.18
-              ],
-              [
-                0.75,
-                -1.604
-              ],
-              [
-                1.0,
-                -2.0
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          },
-          {
-            "points": [
-              [
-                1.0,
-                -2.0
-              ],
-              [
-                1.25,
-                -1.307
-              ],
-              [
-                1.5,
-                -0.516
-              ],
-              [
-                1.75,
-                0.314
-              ],
-              [
-                2.0,
-                1.125
-              ],
-              [
-                2.25,
-                1.857
-              ],
-              [
-                2.5,
-                2.453
-              ],
-              [
-                2.75,
-                2.854
-              ],
-              [
-                3.0,
-                3.0
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          },
-          {
-            "points": [
-              [
-                3.0,
-                3.0
-              ],
-              [
-                3.25,
-                2.938
-              ],
-              [
-                3.5,
-                2.75
-              ],
-              [
-                3.75,
-                2.438
-              ],
-              [
-                4.0,
-                2.0
-              ],
-              [
-                4.25,
-                1.438
-              ],
-              [
-                4.5,
-                0.75
-              ],
-              [
-                4.75,
-                -0.062
-              ],
-              [
-                5.0,
-                -1.0
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "points": [
-          {
-            "x": -1,
-            "y": 1,
-            "open": true,
-            "color": "accent"
-          },
-          {
-            "x": 3,
-            "y": 3,
-            "open": true,
-            "color": "accent"
-          },
-          {
-            "x": 3,
-            "y": -1,
-            "color": "accent"
-          }
-        ],
-        "alt": "Graph of f, ends at heights 4 and -1; x = -1: open circle at height 1, no dot; x = 1: sharp corner at height -2; x = 3: open circle at height 3, dot at -1. Its pieces run (-5, 4) to (-1, 1); (-1, 1) to (1, -2); (1, -2) to (3, 3); (3, 3) to (5, -1). At x = -1 the curve passes through an open circle at (-1, 1); no dot is drawn at that x-value. At (1, -2) the unbroken graph has a sharp corner. At x = 3 the curve passes through an open circle at (3, 3), and a separate filled dot is at (3, -1). Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "f is continuous at x = 1"
-  },
-  {
-    "question_id": "apcalcbc-calc-continuity-hard-b0003",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "continuity",
-    "lesson_id": "apcalcbc-calc-continuity-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
     "subskill": "intermediate_value_theorem",
-    "prompt": "The continuous function f has the values shown. What is the least possible number of solutions to f(x) = 1 in the interval [0, 5]?",
+    "prompt": "The continuous function f has the values shown. What is the least possible number of solutions to f(x) = 4 in the interval [0, 5]?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "0",
         "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
       },
       {
-        "id": "D",
-        "text": "1",
-        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "f − 1 changes sign 4 time(s) between consecutive table values, and the Intermediate Value Theorem guarantees a solution in each such interval.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "ivt",
-      "table",
-      "family:lim_ivt"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4",
-          "5"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "2",
-            "−3",
-            "5",
-            "6",
-            "−4",
-            "7"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=4"
-  },
-  {
-    "question_id": "apcalcbc-calc-continuity-hard-b0004",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "continuity",
-    "lesson_id": "apcalcbc-calc-continuity-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "intermediate_value_theorem",
-    "prompt": "The continuous function f has the values shown. What is the least possible number of solutions to f(x) = 3 in the interval [0, 5]?",
-    "choices": [
+        "id": "B",
+        "text": "2",
+        "rationale": "Correct."
+      },
       {
-        "id": "A",
+        "id": "C",
         "text": "3",
         "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
       },
       {
-        "id": "B",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
-      },
-      {
         "id": "D",
         "text": "1",
         "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
       }
     ],
     "correct_choice": "B",
-    "explanation": "f − 3 changes sign 2 time(s) between consecutive table values, and the Intermediate Value Theorem guarantees a solution in each such interval.",
+    "explanation": "f − 4 changes sign 2 time(s) between consecutive table values, and the Intermediate Value Theorem guarantees a solution in each such interval.",
     "estimated_time_seconds": 80,
     "tags": [
       "ivt",
@@ -448,12 +102,12 @@
         "rows": [
           [
             "f(x)",
-            "8",
             "−2",
-            "−3",
-            "−3",
-            "0",
-            "6"
+            "8",
+            "7",
+            "7",
+            "7",
+            "−2"
           ]
         ]
       }
@@ -461,149 +115,7 @@
     "answer_verification": "val=2"
   },
   {
-    "question_id": "apcalcbc-calc-continuity-hard-b0005",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "continuity",
-    "lesson_id": "apcalcbc-calc-continuity-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "intermediate_value_theorem",
-    "prompt": "The continuous function f has the values shown. What is the least possible number of solutions to f(x) = 1 in the interval [0, 5]?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f − 1 changes sign 3 time(s) between consecutive table values, and the Intermediate Value Theorem guarantees a solution in each such interval.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "ivt",
-      "table",
-      "family:lim_ivt"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4",
-          "5"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "4",
-            "5",
-            "−3",
-            "4",
-            "3",
-            "0"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=3"
-  },
-  {
-    "question_id": "apcalcbc-calc-continuity-hard-b0006",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "continuity",
-    "lesson_id": "apcalcbc-calc-continuity-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "intermediate_value_theorem",
-    "prompt": "The continuous function f has the values shown. What is the least possible number of solutions to f(x) = 3 in the interval [0, 5]?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f − 3 changes sign 1 time(s) between consecutive table values, and the Intermediate Value Theorem guarantees a solution in each such interval.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "ivt",
-      "table",
-      "family:lim_ivt"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4",
-          "5"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "2",
-            "−3",
-            "8",
-            "5",
-            "5",
-            "4"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=1"
-  },
-  {
-    "question_id": "apcalcbc-calc-continuity-hard-b0007",
+    "question_id": "apcalcbc-calc-continuity-hard-b0003",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -618,27 +130,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "f(−2) is defined and the limit of f(x) as x approaches −2 exists, but the two are not equal",
-        "rationale": "Compare where the curve heads with where the filled dot is."
-      },
-      {
-        "id": "B",
-        "text": "f(−2) is defined, but the limit of f(x) as x approaches −2 does not exist",
-        "rationale": "Compare the heights the graph heads for from the left and from the right."
-      },
-      {
-        "id": "C",
         "text": "f(−2) is not defined",
         "rationale": "f has a value at that x-value: one of the circles there is filled, or the curve passes through it."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "f(−2) is defined and the limit of f(x) as x approaches −2 exists, but the two are not equal",
+        "rationale": "Compare where the curve heads with where the filled dot is."
+      },
+      {
+        "id": "C",
         "text": "f is continuous at x = −2",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "f(−2) is defined, but the limit of f(x) as x approaches −2 does not exist",
+        "rationale": "Compare the heights the graph heads for from the left and from the right."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The graph is unbroken at x = −2: the limit and the value are both −3. A corner affects the derivative, not continuity.",
+    "correct_choice": "C",
+    "explanation": "The graph is unbroken at x = −2: the limit and the value are both 0. A corner affects the derivative, not continuity.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -690,7 +202,7 @@
               ],
               [
                 -2,
-                -3
+                0
               ]
             ],
             "label_at": "none",
@@ -700,38 +212,81 @@
             "points": [
               [
                 -2.0,
-                -3.0
+                0.0
               ],
               [
-                -1.625,
-                -2.466
+                -1.75,
+                0.277
+              ],
+              [
+                -1.5,
+                0.594
               ],
               [
                 -1.25,
-                -1.883
+                0.926
               ],
               [
-                -0.875,
-                -1.28
+                -1.0,
+                1.25
+              ],
+              [
+                -0.75,
+                1.543
               ],
               [
                 -0.5,
-                -0.688
+                1.781
               ],
               [
-                -0.125,
-                -0.134
+                -0.25,
+                1.941
+              ],
+              [
+                0.0,
+                2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                0.0,
+                2.0
               ],
               [
                 0.25,
-                0.352
+                1.971
               ],
               [
-                0.625,
-                0.739
+                0.5,
+                1.891
+              ],
+              [
+                0.75,
+                1.771
               ],
               [
                 1.0,
+                1.625
+              ],
+              [
+                1.25,
+                1.463
+              ],
+              [
+                1.5,
+                1.297
+              ],
+              [
+                1.75,
+                1.139
+              ],
+              [
+                2.0,
                 1.0
               ]
             ],
@@ -742,50 +297,36 @@
           {
             "points": [
               [
-                1,
-                1
+                2.0,
+                1.0
               ],
               [
-                3,
-                2
-              ]
-            ],
-            "label_at": "none",
-            "color": "accent"
-          },
-          {
-            "points": [
-              [
-                3.0,
-                0.0
+                2.375,
+                0.805
               ],
               [
-                3.25,
-                -0.191
+                2.75,
+                0.594
+              ],
+              [
+                3.125,
+                0.367
               ],
               [
                 3.5,
-                -0.362
+                0.125
               ],
               [
-                3.75,
-                -0.516
-              ],
-              [
-                4.0,
-                -0.65
+                3.875,
+                -0.133
               ],
               [
                 4.25,
-                -0.766
+                -0.406
               ],
               [
-                4.5,
-                -0.862
-              ],
-              [
-                4.75,
-                -0.941
+                4.625,
+                -0.695
               ],
               [
                 5.0,
@@ -799,163 +340,30 @@
         ],
         "points": [
           {
-            "x": 1,
+            "x": 0,
+            "y": 2,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 2,
             "y": 1,
             "open": true,
             "color": "accent"
           },
           {
-            "x": 3,
-            "y": 2,
-            "color": "accent"
-          },
-          {
-            "x": 3,
-            "y": 0,
-            "open": true,
+            "x": 2,
+            "y": -2,
             "color": "accent"
           }
         ],
-        "alt": "Graph of f, ends at heights 2 and -1; x = -2: sharp corner at height -3; x = 1: open circle at height 1, no dot; x = 3: break from height 2 to 0 (dot at 2). Its pieces run (-5, 2) to (-2, -3); (-2, -3) to (1, 1); (1, 1) to (3, 2); (3, 0) to (5, -1). At (-2, -3) the unbroken graph has a sharp corner. At x = 1 the curve passes through an open circle at (1, 1); no dot is drawn at that x-value. At x = 3 the graph breaks: the part on the left ends at (3, 2) with a filled dot and the part on the right starts at (3, 0) with an open circle. Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+        "alt": "Graph of f, ends at heights 2 and -1; x = -2: sharp corner at height 0; x = 0: open circle at height 2, no dot; x = 2: open circle at height 1, dot at -2. Its pieces run (-5, 2) to (-2, 0); (-2, 0) to (0, 2); (0, 2) to (2, 1); (2, 1) to (5, -1). At (-2, 0) the unbroken graph has a sharp corner. At x = 0 the curve passes through an open circle at (0, 2); no dot is drawn at that x-value. At x = 2 the curve passes through an open circle at (2, 1), and a separate filled dot is at (2, -2). Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
       }
     },
     "answer_verification": "f is continuous at x = −2"
   },
   {
-    "question_id": "apcalcbc-calc-continuity-hard-b0008",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "continuity",
-    "lesson_id": "apcalcbc-calc-continuity-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "removable_discontinuity",
-    "prompt": "Let f(x) = (x² − 10x + 24) / (x − 6) for x ≠ 6, and f(6) = k. For what value of k is f continuous at x = 6?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-2",
-        "rationale": "Substitute x = 6 into the remaining factor."
-      },
-      {
-        "id": "C",
-        "text": "10",
-        "rationale": "The numerator factors as (x − 6)(x − 4)."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "The numerator is 0 at that point, but the limit of the quotient is not."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "x² − 10x + 24 = (x − 6)(x − 4), so for x ≠ 6 the function equals x − 4, which tends to 2. Setting k = 2 removes the discontinuity.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "continuity",
-      "removable",
-      "family:lim_continuity_k"
-    ],
-    "answer_verification": "val=2"
-  },
-  {
-    "question_id": "apcalcbc-calc-continuity-hard-b0009",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "continuity",
-    "lesson_id": "apcalcbc-calc-continuity-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "Let f(x) = ((x − 7)(x + 2)) / ((x − 7)(x + 6)). What value should be assigned to f(7) to make f continuous at x = 7?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "The limit of the simplified quotient is not 0 here."
-      },
-      {
-        "id": "B",
-        "text": "9/13",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "Substitute into (x + b)/(x − c) with the correct signs."
-      },
-      {
-        "id": "D",
-        "text": "13/9",
-        "rationale": "Keep the numerator's factor on top."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Cancel the common factor: f(x) = (x + 2)/(x + 6) near x = 7, which tends to 9/13. Defining f(7) as that limit removes the discontinuity.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "continuity",
-      "family:lim_discontinuity"
-    ],
-    "answer_verification": "val=9/13"
-  },
-  {
-    "question_id": "apcalcbc-calc-continuity-hard-b0010",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "continuity",
-    "lesson_id": "apcalcbc-calc-continuity-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "Let f(x) = ((x + 6)(x + 7)) / ((x + 6)(x − 1)). What value should be assigned to f(−6) to make f continuous at x = −6?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-7",
-        "rationale": "Keep the numerator's factor on top."
-      },
-      {
-        "id": "B",
-        "text": "13/5",
-        "rationale": "Substitute into (x + b)/(x − c) with the correct signs."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "The limit of the simplified quotient is not 0 here."
-      },
-      {
-        "id": "D",
-        "text": "-1/7",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Cancel the common factor: f(x) = (x + 7)/(x − 1) near x = −6, which tends to −1/7. Defining f(−6) as that limit removes the discontinuity.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "continuity",
-      "family:lim_discontinuity"
-    ],
-    "answer_verification": "val=-1/7"
-  },
-  {
-    "question_id": "apcalcbc-calc-continuity-hard-b0011",
+    "question_id": "apcalcbc-calc-continuity-hard-b0004",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -970,27 +378,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "2",
         "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "0",
+        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
+      },
+      {
+        "id": "C",
         "text": "1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "3",
         "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f − 1 changes sign 3 time(s) between consecutive table values, and the Intermediate Value Theorem guarantees a solution in each such interval.",
+    "correct_choice": "C",
+    "explanation": "f − 1 changes sign 1 time(s) between consecutive table values, and the Intermediate Value Theorem guarantees a solution in each such interval.",
     "estimated_time_seconds": 80,
     "tags": [
       "ivt",
@@ -1013,127 +421,12 @@
         "rows": [
           [
             "f(x)",
-            "−5",
-            "5",
             "−4",
             "4",
-            "5",
-            "3"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=3"
-  },
-  {
-    "question_id": "apcalcbc-calc-continuity-hard-b0012",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "continuity",
-    "lesson_id": "apcalcbc-calc-continuity-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "Let f(x) = ((x − 4)(x + 6)) / ((x − 4)(x − 2)). What value should be assigned to f(4) to make f continuous at x = 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-1/3",
-        "rationale": "Substitute into (x + b)/(x − c) with the correct signs."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "The limit of the simplified quotient is not 0 here."
-      },
-      {
-        "id": "D",
-        "text": "1/5",
-        "rationale": "Keep the numerator's factor on top."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Cancel the common factor: f(x) = (x + 6)/(x − 2) near x = 4, which tends to 5. Defining f(4) as that limit removes the discontinuity.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "continuity",
-      "family:lim_discontinuity"
-    ],
-    "answer_verification": "val=5"
-  },
-  {
-    "question_id": "apcalcbc-calc-continuity-hard-b0013",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "continuity",
-    "lesson_id": "apcalcbc-calc-continuity-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "intermediate_value_theorem",
-    "prompt": "The continuous function f has the values shown. What is the least possible number of solutions to f(x) = 3 in the interval [0, 5]?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f − 3 changes sign 1 time(s) between consecutive table values, and the Intermediate Value Theorem guarantees a solution in each such interval.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "ivt",
-      "table",
-      "family:lim_ivt"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4",
-          "5"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "−3",
-            "2",
-            "0",
+            "4",
             "6",
-            "7",
-            "6"
+            "6",
+            "5"
           ]
         ]
       }
@@ -1141,7 +434,7 @@
     "answer_verification": "val=1"
   },
   {
-    "question_id": "apcalcbc-calc-continuity-hard-b0014",
+    "question_id": "apcalcbc-calc-continuity-hard-b0005",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -1152,41 +445,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "removable_discontinuity",
-    "prompt": "Let f(x) = (x² − 9x + 20) / (x − 4) for x ≠ 4, and f(4) = k. For what value of k is f continuous at x = 4?",
+    "prompt": "Let f(x) = (x² − 2x − 15) / (x − 5) for x ≠ 5, and f(5) = k. For what value of k is f continuous at x = 5?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Substitute x = 4 into the remaining factor."
+        "text": "-8",
+        "rationale": "Substitute x = 5 into the remaining factor."
       },
       {
         "id": "B",
+        "text": "2",
+        "rationale": "The numerator factors as (x − 5)(x + 3)."
+      },
+      {
+        "id": "C",
         "text": "0",
         "rationale": "The numerator is 0 at that point, but the limit of the quotient is not."
       },
       {
-        "id": "C",
-        "text": "9",
-        "rationale": "The numerator factors as (x − 4)(x − 5)."
-      },
-      {
         "id": "D",
-        "text": "-1",
+        "text": "8",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "x² − 9x + 20 = (x − 4)(x − 5), so for x ≠ 4 the function equals x − 5, which tends to −1. Setting k = −1 removes the discontinuity.",
+    "explanation": "x² − 2x − 15 = (x − 5)(x + 3), so for x ≠ 5 the function equals x + 3, which tends to 8. Setting k = 8 removes the discontinuity.",
     "estimated_time_seconds": 80,
     "tags": [
       "continuity",
       "removable",
       "family:lim_continuity_k"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "val=8"
   },
   {
-    "question_id": "apcalcbc-calc-continuity-hard-b0015",
+    "question_id": "apcalcbc-calc-continuity-hard-b0006",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -1201,27 +494,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "2",
+        "text": "4",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
-      },
-      {
-        "id": "C",
         "text": "0",
         "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
       },
       {
+        "id": "C",
+        "text": "1",
+        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
+      },
+      {
         "id": "D",
-        "text": "3",
+        "text": "2",
         "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
       }
     ],
     "correct_choice": "A",
-    "explanation": "f − 2 changes sign 2 time(s) between consecutive table values, and the Intermediate Value Theorem guarantees a solution in each such interval.",
+    "explanation": "f − 2 changes sign 4 time(s) between consecutive table values, and the Intermediate Value Theorem guarantees a solution in each such interval.",
     "estimated_time_seconds": 80,
     "tags": [
       "ivt",
@@ -1244,20 +537,65 @@
         "rows": [
           [
             "f(x)",
-            "4",
-            "−2",
-            "−3",
-            "8",
+            "1",
+            "0",
+            "3",
+            "0",
             "7",
-            "8"
+            "−3"
           ]
         ]
       }
     },
-    "answer_verification": "val=2"
+    "answer_verification": "val=4"
   },
   {
-    "question_id": "apcalcbc-calc-continuity-hard-b0016",
+    "question_id": "apcalcbc-calc-continuity-hard-b0007",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "continuity",
+    "lesson_id": "apcalcbc-calc-continuity-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "removable_discontinuity",
+    "prompt": "Let f(x) = (x² − 4x + 3) / (x − 1) for x ≠ 1, and f(1) = k. For what value of k is f continuous at x = 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "The numerator factors as (x − 1)(x − 3)."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "Substitute x = 1 into the remaining factor."
+      },
+      {
+        "id": "C",
+        "text": "-2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "The numerator is 0 at that point, but the limit of the quotient is not."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "x² − 4x + 3 = (x − 1)(x − 3), so for x ≠ 1 the function equals x − 3, which tends to −2. Setting k = −2 removes the discontinuity.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "continuity",
+      "removable",
+      "family:lim_continuity_k"
+    ],
+    "answer_verification": "val=-2"
+  },
+  {
+    "question_id": "apcalcbc-calc-continuity-hard-b0008",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -1268,31 +606,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "continuity",
-    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. Which statement about f at x = −2 is true?",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. Which statement about f at x = 3 is true?",
     "choices": [
       {
         "id": "A",
-        "text": "f(−2) is defined and the limit of f(x) as x approaches −2 exists, but the two are not equal",
-        "rationale": "Correct."
+        "text": "f(3) is defined, but the limit of f(x) as x approaches 3 does not exist",
+        "rationale": "Compare the heights the graph heads for from the left and from the right."
       },
       {
         "id": "B",
-        "text": "f is continuous at x = −2",
-        "rationale": "Continuity needs a value, a limit, and the two to be equal."
+        "text": "f(3) is defined and the limit of f(x) as x approaches 3 exists, but the two are not equal",
+        "rationale": "Compare where the curve heads with where the filled dot is."
       },
       {
         "id": "C",
-        "text": "f(−2) is not defined",
-        "rationale": "f has a value at that x-value: one of the circles there is filled, or the curve passes through it."
+        "text": "f is continuous at x = 3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "f(−2) is defined, but the limit of f(x) as x approaches −2 does not exist",
-        "rationale": "Compare the heights the graph heads for from the left and from the right."
+        "text": "f(3) is not defined",
+        "rationale": "f has a value at that x-value: one of the circles there is filled, or the curve passes through it."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Both sides head for 2, but the filled dot puts f(−2) at −3.",
+    "correct_choice": "C",
+    "explanation": "The graph is unbroken at x = 3: the limit and the value are both 1. A corner affects the derivative, not continuity.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -1340,39 +678,39 @@
             "points": [
               [
                 -5.0,
-                1.0
+                0.0
               ],
               [
                 -4.625,
-                1.234
+                0.703
               ],
               [
                 -4.25,
-                1.438
+                1.312
               ],
               [
                 -3.875,
-                1.609
+                1.828
               ],
               [
                 -3.5,
-                1.75
+                2.25
               ],
               [
                 -3.125,
-                1.859
+                2.578
               ],
               [
                 -2.75,
-                1.938
+                2.812
               ],
               [
                 -2.375,
-                1.984
+                2.953
               ],
               [
                 -2.0,
-                2.0
+                3.0
               ]
             ],
             "curve": true,
@@ -1383,39 +721,39 @@
             "points": [
               [
                 -2.0,
-                2.0
+                3.0
               ],
               [
-                -1.625,
-                1.941
+                -1.75,
+                2.984
+              ],
+              [
+                -1.5,
+                2.938
               ],
               [
                 -1.25,
-                1.781
+                2.859
               ],
               [
-                -0.875,
-                1.543
+                -1.0,
+                2.75
+              ],
+              [
+                -0.75,
+                2.609
               ],
               [
                 -0.5,
-                1.25
+                2.438
               ],
               [
-                -0.125,
-                0.926
+                -0.25,
+                2.234
               ],
               [
-                0.25,
-                0.594
-              ],
-              [
-                0.625,
-                0.277
-              ],
-              [
-                1.0,
-                0.0
+                0.0,
+                2.0
               ]
             ],
             "curve": true,
@@ -1425,39 +763,352 @@
           {
             "points": [
               [
-                1.0,
+                0,
+                -2
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                3,
+                1
+              ],
+              [
+                5,
+                -4
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": -2,
+            "y": 3,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": -2,
+            "y": 1,
+            "color": "accent"
+          },
+          {
+            "x": 0,
+            "y": 2,
+            "color": "accent"
+          },
+          {
+            "x": 0,
+            "y": -2,
+            "open": true,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights 0 and -4; x = -2: open circle at height 3, dot at 1; x = 0: break from height 2 to -2 (dot at 2); x = 3: sharp corner at height 1. Its pieces run (-5, 0) to (-2, 3); (-2, 3) to (0, 2); (0, -2) to (3, 1); (3, 1) to (5, -4). At x = -2 the curve passes through an open circle at (-2, 3), and a separate filled dot is at (-2, 1). At x = 0 the graph breaks: the part on the left ends at (0, 2) with a filled dot and the part on the right starts at (0, -2) with an open circle. At (3, 1) the unbroken graph has a sharp corner. Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "f is continuous at x = 3"
+  },
+  {
+    "question_id": "apcalcbc-calc-continuity-hard-b0009",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "continuity",
+    "lesson_id": "apcalcbc-calc-continuity-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "continuity",
+    "prompt": "Let f(x) = ((x + 5)(x + 4)) / ((x + 5)(x + 7)). What value should be assigned to f(−5) to make f continuous at x = −5?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "The limit of the simplified quotient is not 0 here."
+      },
+      {
+        "id": "B",
+        "text": "3/4",
+        "rationale": "Substitute into (x + b)/(x − c) with the correct signs."
+      },
+      {
+        "id": "C",
+        "text": "-1/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "-2",
+        "rationale": "Keep the numerator's factor on top."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Cancel the common factor: f(x) = (x + 4)/(x + 7) near x = −5, which tends to −1/2. Defining f(−5) as that limit removes the discontinuity.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "continuity",
+      "family:lim_discontinuity"
+    ],
+    "answer_verification": "val=-1/2"
+  },
+  {
+    "question_id": "apcalcbc-calc-continuity-hard-b0010",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "continuity",
+    "lesson_id": "apcalcbc-calc-continuity-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "continuity",
+    "prompt": "Let f(x) = ((x − 5)(x − 3)) / ((x − 5)(x + 6)). What value should be assigned to f(5) to make f continuous at x = 5?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "11/2",
+        "rationale": "Keep the numerator's factor on top."
+      },
+      {
+        "id": "B",
+        "text": "-8",
+        "rationale": "Substitute into (x + b)/(x − c) with the correct signs."
+      },
+      {
+        "id": "C",
+        "text": "2/11",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "The limit of the simplified quotient is not 0 here."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Cancel the common factor: f(x) = (x − 3)/(x + 6) near x = 5, which tends to 2/11. Defining f(5) as that limit removes the discontinuity.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "continuity",
+      "family:lim_discontinuity"
+    ],
+    "answer_verification": "val=2/11"
+  },
+  {
+    "question_id": "apcalcbc-calc-continuity-hard-b0011",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "continuity",
+    "lesson_id": "apcalcbc-calc-continuity-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "continuity",
+    "prompt": "Let f(x) = ((x + 3)(x − 6)) / ((x + 3)(x − 7)). What value should be assigned to f(−3) to make f continuous at x = −3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "The limit of the simplified quotient is not 0 here."
+      },
+      {
+        "id": "B",
+        "text": "3/4",
+        "rationale": "Substitute into (x + b)/(x − c) with the correct signs."
+      },
+      {
+        "id": "C",
+        "text": "9/10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "10/9",
+        "rationale": "Keep the numerator's factor on top."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Cancel the common factor: f(x) = (x − 6)/(x − 7) near x = −3, which tends to 9/10. Defining f(−3) as that limit removes the discontinuity.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "continuity",
+      "family:lim_discontinuity"
+    ],
+    "answer_verification": "val=9/10"
+  },
+  {
+    "question_id": "apcalcbc-calc-continuity-hard-b0012",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "continuity",
+    "lesson_id": "apcalcbc-calc-continuity-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "continuity",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. Which statement about f at x = −3 is true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "f is continuous at x = −3",
+        "rationale": "Continuity needs a value, a limit, and the two to be equal."
+      },
+      {
+        "id": "B",
+        "text": "f(−3) is not defined",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "f(−3) is defined, but the limit of f(x) as x approaches −3 does not exist",
+        "rationale": "Compare the heights the graph heads for from the left and from the right."
+      },
+      {
+        "id": "D",
+        "text": "f(−3) is defined and the limit of f(x) as x approaches −3 exists, but the two are not equal",
+        "rationale": "Compare where the curve heads with where the filled dot is."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Only an open circle is drawn at x = −3, so f has no value there.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "continuity",
+      "definition",
+      "family:gc_continuity"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5.0,
                 0.0
               ],
               [
-                1.25,
-                -0.193
+                -4.75,
+                0.703
               ],
               [
-                1.5,
-                -0.438
+                -4.5,
+                1.312
               ],
               [
-                1.75,
-                -0.734
+                -4.25,
+                1.828
               ],
               [
-                2.0,
-                -1.083
+                -4.0,
+                2.25
               ],
               [
-                2.25,
-                -1.484
+                -3.75,
+                2.578
               ],
               [
-                2.5,
-                -1.938
+                -3.5,
+                2.812
               ],
               [
-                2.75,
-                -2.443
+                -3.25,
+                2.953
               ],
               [
-                3.0,
+                -3.0,
+                3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                3.0
+              ],
+              [
+                -2.75,
+                2.824
+              ],
+              [
+                -2.5,
+                2.344
+              ],
+              [
+                -2.25,
+                1.629
+              ],
+              [
+                -2.0,
+                0.75
+              ],
+              [
+                -1.75,
+                -0.223
+              ],
+              [
+                -1.5,
+                -1.219
+              ],
+              [
+                -1.25,
+                -2.168
+              ],
+              [
+                -1.0,
                 -3.0
               ]
             ],
@@ -1468,40 +1119,83 @@
           {
             "points": [
               [
+                -1.0,
+                -3.0
+              ],
+              [
+                -0.5,
+                -2.307
+              ],
+              [
+                0.0,
+                -1.516
+              ],
+              [
+                0.5,
+                -0.686
+              ],
+              [
+                1.0,
+                0.125
+              ],
+              [
+                1.5,
+                0.857
+              ],
+              [
+                2.0,
+                1.453
+              ],
+              [
+                2.5,
+                1.854
+              ],
+              [
                 3.0,
-                3.0
+                2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                3.0,
+                2.0
               ],
               [
                 3.25,
-                2.047
+                1.969
               ],
               [
                 3.5,
-                1.188
+                1.875
               ],
               [
                 3.75,
-                0.422
+                1.719
               ],
               [
                 4.0,
-                -0.25
+                1.5
               ],
               [
                 4.25,
-                -0.828
+                1.219
               ],
               [
                 4.5,
-                -1.312
+                0.875
               ],
               [
                 4.75,
-                -1.703
+                0.469
               ],
               [
                 5.0,
-                -2.0
+                0.0
               ]
             ],
             "curve": true,
@@ -1511,38 +1205,230 @@
         ],
         "points": [
           {
-            "x": -2,
+            "x": -3,
+            "y": 3,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 3,
             "y": 2,
             "open": true,
             "color": "accent"
           },
           {
-            "x": -2,
-            "y": -3,
-            "color": "accent"
-          },
-          {
-            "x": 1,
-            "y": 0,
-            "open": true,
-            "color": "accent"
-          },
-          {
             "x": 3,
-            "y": -3,
-            "open": true,
-            "color": "accent"
-          },
-          {
-            "x": 3,
-            "y": 3,
+            "y": -2,
             "color": "accent"
           }
         ],
-        "alt": "Graph of f, ends at heights 1 and -2; x = -2: open circle at height 2, dot at -3; x = 1: open circle at height 0, no dot; x = 3: break from height -3 to 3 (dot at 3). Its pieces run (-5, 1) to (-2, 2); (-2, 2) to (1, 0); (1, 0) to (3, -3); (3, 3) to (5, -2). At x = -2 the curve passes through an open circle at (-2, 2), and a separate filled dot is at (-2, -3). At x = 1 the curve passes through an open circle at (1, 0); no dot is drawn at that x-value. At x = 3 the graph breaks: the part on the left ends at (3, -3) with an open circle and the part on the right starts at (3, 3) with a filled dot. Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+        "alt": "Graph of f, ends at heights 0 and 0; x = -3: open circle at height 3, no dot; x = -1: sharp corner at height -3; x = 3: open circle at height 2, dot at -2. Its pieces run (-5, 0) to (-3, 3); (-3, 3) to (-1, -3); (-1, -3) to (3, 2); (3, 2) to (5, 0). At x = -3 the curve passes through an open circle at (-3, 3); no dot is drawn at that x-value. At (-1, -3) the unbroken graph has a sharp corner. At x = 3 the curve passes through an open circle at (3, 2), and a separate filled dot is at (3, -2). Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "f(−2) is defined and the limit of f(x) as x approaches −2 exists, but the two are not equal"
+    "answer_verification": "f(−3) is not defined"
+  },
+  {
+    "question_id": "apcalcbc-calc-continuity-hard-b0013",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "continuity",
+    "lesson_id": "apcalcbc-calc-continuity-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "continuity",
+    "prompt": "Let f(x) = ((x − 1)(x + 3)) / ((x − 1)(x − 6)). What value should be assigned to f(1) to make f continuous at x = 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-5/4",
+        "rationale": "Keep the numerator's factor on top."
+      },
+      {
+        "id": "B",
+        "text": "-4/5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "-2/7",
+        "rationale": "Substitute into (x + b)/(x − c) with the correct signs."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "The limit of the simplified quotient is not 0 here."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Cancel the common factor: f(x) = (x + 3)/(x − 6) near x = 1, which tends to −4/5. Defining f(1) as that limit removes the discontinuity.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "continuity",
+      "family:lim_discontinuity"
+    ],
+    "answer_verification": "val=-4/5"
+  },
+  {
+    "question_id": "apcalcbc-calc-continuity-hard-b0014",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "continuity",
+    "lesson_id": "apcalcbc-calc-continuity-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "intermediate_value_theorem",
+    "prompt": "The continuous function f has the values shown. What is the least possible number of solutions to f(x) = 4 in the interval [0, 5]?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "Count the intervals where f moves from one side of the target to the other: each guarantees exactly one solution."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "f − 4 changes sign 3 time(s) between consecutive table values, and the Intermediate Value Theorem guarantees a solution in each such interval.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "ivt",
+      "table",
+      "family:lim_ivt"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "5",
+            "3",
+            "1",
+            "9",
+            "3",
+            "−2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=3"
+  },
+  {
+    "question_id": "apcalcbc-calc-continuity-hard-b0015",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "continuity",
+    "lesson_id": "apcalcbc-calc-continuity-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "continuity",
+    "prompt": "Let f(x) = ((x − 2)(x + 5)) / ((x − 2)(x − 1)). What value should be assigned to f(2) to make f continuous at x = 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "-1",
+        "rationale": "Substitute into (x + b)/(x − c) with the correct signs."
+      },
+      {
+        "id": "B",
+        "text": "1/7",
+        "rationale": "Keep the numerator's factor on top."
+      },
+      {
+        "id": "C",
+        "text": "7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "The limit of the simplified quotient is not 0 here."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Cancel the common factor: f(x) = (x + 5)/(x − 1) near x = 2, which tends to 7. Defining f(2) as that limit removes the discontinuity.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "continuity",
+      "family:lim_discontinuity"
+    ],
+    "answer_verification": "val=7"
+  },
+  {
+    "question_id": "apcalcbc-calc-continuity-hard-b0016",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "continuity",
+    "lesson_id": "apcalcbc-calc-continuity-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "continuity",
+    "prompt": "Let f(x) = ((x + 7)(x − 1)) / ((x + 7)(x − 7)). What value should be assigned to f(−7) to make f continuous at x = −7?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7/4",
+        "rationale": "Keep the numerator's factor on top."
+      },
+      {
+        "id": "B",
+        "text": "4/7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "The limit of the simplified quotient is not 0 here."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "Substitute into (x + b)/(x − c) with the correct signs."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Cancel the common factor: f(x) = (x − 1)/(x − 7) near x = −7, which tends to 4/7. Defining f(−7) as that limit removes the discontinuity.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "continuity",
+      "family:lim_discontinuity"
+    ],
+    "answer_verification": "val=4/7"
   },
   {
     "question_id": "apcalcbc-calc-continuity-hard-b0017",
@@ -1555,39 +1441,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "removable_discontinuity",
-    "prompt": "Let f(x) = (x² − 3x − 4) / (x − 4) for x ≠ 4, and f(4) = k. For what value of k is f continuous at x = 4?",
+    "subskill": "continuity",
+    "prompt": "Let f(x) = ((x + 5)(x − 1)) / ((x + 5)(x + 4)). What value should be assigned to f(−5) to make f continuous at x = −5?",
     "choices": [
       {
         "id": "A",
-        "text": "-5",
-        "rationale": "Substitute x = 4 into the remaining factor."
+        "text": "4/9",
+        "rationale": "Substitute into (x + b)/(x − c) with the correct signs."
       },
       {
         "id": "B",
-        "text": "5",
+        "text": "6",
         "rationale": "Correct."
       },
       {
         "id": "C",
         "text": "0",
-        "rationale": "The numerator is 0 at that point, but the limit of the quotient is not."
+        "rationale": "The limit of the simplified quotient is not 0 here."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "The numerator factors as (x − 4)(x + 1)."
+        "text": "1/6",
+        "rationale": "Keep the numerator's factor on top."
       }
     ],
     "correct_choice": "B",
-    "explanation": "x² − 3x − 4 = (x − 4)(x + 1), so for x ≠ 4 the function equals x + 1, which tends to 5. Setting k = 5 removes the discontinuity.",
+    "explanation": "Cancel the common factor: f(x) = (x − 1)/(x + 4) near x = −5, which tends to 6. Defining f(−5) as that limit removes the discontinuity.",
     "estimated_time_seconds": 80,
     "tags": [
       "continuity",
-      "removable",
-      "family:lim_continuity_k"
+      "family:lim_discontinuity"
     ],
-    "answer_verification": "val=5"
+    "answer_verification": "val=6"
   },
   {
     "question_id": "apcalcbc-calc-continuity-hard-b0018",
@@ -1600,39 +1485,184 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "removable_discontinuity",
-    "prompt": "Let f(x) = (x² − 6x + 8) / (x − 2) for x ≠ 2, and f(2) = k. For what value of k is f continuous at x = 2?",
+    "subskill": "continuity",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. Which statement about f at x = −1 is true?",
     "choices": [
       {
         "id": "A",
-        "text": "-2",
-        "rationale": "Correct."
+        "text": "f is continuous at x = −1",
+        "rationale": "Continuity needs a value, a limit, and the two to be equal."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "The numerator is 0 at that point, but the limit of the quotient is not."
+        "text": "f(−1) is defined, but the limit of f(x) as x approaches −1 does not exist",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "Substitute x = 2 into the remaining factor."
+        "text": "f(−1) is not defined",
+        "rationale": "f has a value at that x-value: one of the circles there is filled, or the curve passes through it."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "The numerator factors as (x − 2)(x − 4)."
+        "text": "f(−1) is defined and the limit of f(x) as x approaches −1 exists, but the two are not equal",
+        "rationale": "Compare where the curve heads with where the filled dot is."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "x² − 6x + 8 = (x − 2)(x − 4), so for x ≠ 2 the function equals x − 4, which tends to −2. Setting k = −2 removes the discontinuity.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "One of the two circles at x = −1 is filled, so f(−1) is defined; the sides head for −3 and 2, so there is no limit.",
+    "estimated_time_seconds": 90,
     "tags": [
+      "graph",
       "continuity",
-      "removable",
-      "family:lim_continuity_k"
+      "definition",
+      "family:gc_continuity"
     ],
-    "answer_verification": "val=-2"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5,
+                4
+              ],
+              [
+                -3,
+                2
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -3,
+                2
+              ],
+              [
+                -1,
+                -3
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -1.0,
+                2.0
+              ],
+              [
+                -0.75,
+                1.695
+              ],
+              [
+                -0.5,
+                1.406
+              ],
+              [
+                -0.25,
+                1.133
+              ],
+              [
+                0.0,
+                0.875
+              ],
+              [
+                0.25,
+                0.633
+              ],
+              [
+                0.5,
+                0.406
+              ],
+              [
+                0.75,
+                0.195
+              ],
+              [
+                1.0,
+                0.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                1,
+                0
+              ],
+              [
+                5,
+                -3
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": -1,
+            "y": -3,
+            "color": "accent"
+          },
+          {
+            "x": -1,
+            "y": 2,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 1,
+            "y": 0,
+            "open": true,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights 4 and -3; x = -3: sharp corner at height 2; x = -1: break from height -3 to 2 (dot at -3); x = 1: open circle at height 0, no dot. Its pieces run (-5, 4) to (-3, 2); (-3, 2) to (-1, -3); (-1, 2) to (1, 0); (1, 0) to (5, -3). At (-3, 2) the unbroken graph has a sharp corner. At x = -1 the graph breaks: the part on the left ends at (-1, -3) with a filled dot and the part on the right starts at (-1, 2) with an open circle. At x = 1 the curve passes through an open circle at (1, 0); no dot is drawn at that x-value. Between these x-values the graph is a smooth curve. Horizontal axis: x, -5 to 5. Vertical axis: y, -4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "f(−1) is defined, but the limit of f(x) as x approaches −1 does not exist"
   },
   {
     "question_id": "apcalcbc-calc-continuity-hard-b0019",
@@ -1646,38 +1676,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "removable_discontinuity",
-    "prompt": "Let f(x) = (x² + x − 2) / (x − 1) for x ≠ 1, and f(1) = k. For what value of k is f continuous at x = 1?",
+    "prompt": "Let f(x) = (x² − 7x + 6) / (x − 6) for x ≠ 6, and f(6) = k. For what value of k is f continuous at x = 6?",
     "choices": [
       {
         "id": "A",
-        "text": "-1",
-        "rationale": "The numerator factors as (x − 1)(x + 2)."
+        "text": "0",
+        "rationale": "The numerator is 0 at that point, but the limit of the quotient is not."
       },
       {
         "id": "B",
-        "text": "-3",
-        "rationale": "Substitute x = 1 into the remaining factor."
+        "text": "-5",
+        "rationale": "Substitute x = 6 into the remaining factor."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "7",
+        "rationale": "The numerator factors as (x − 6)(x − 1)."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "The numerator is 0 at that point, but the limit of the quotient is not."
+        "text": "5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "x² + x − 2 = (x − 1)(x + 2), so for x ≠ 1 the function equals x + 2, which tends to 3. Setting k = 3 removes the discontinuity.",
+    "correct_choice": "D",
+    "explanation": "x² − 7x + 6 = (x − 6)(x − 1), so for x ≠ 6 the function equals x − 1, which tends to 5. Setting k = 5 removes the discontinuity.",
     "estimated_time_seconds": 80,
     "tags": [
       "continuity",
       "removable",
       "family:lim_continuity_k"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "val=5"
   },
   {
     "question_id": "apcalcbc-calc-continuity-hard-b0020",
@@ -1690,37 +1720,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "Let f(x) = ((x − 7)(x + 2)) / ((x − 7)(x − 5)). What value should be assigned to f(7) to make f continuous at x = 7?",
+    "subskill": "removable_discontinuity",
+    "prompt": "Let f(x) = (x² − x − 2) / (x − 2) for x ≠ 2, and f(2) = k. For what value of k is f continuous at x = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "9/2",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "The numerator factors as (x − 2)(x + 1)."
       },
       {
         "id": "B",
-        "text": "2/9",
-        "rationale": "Keep the numerator's factor on top."
+        "text": "3",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "5/12",
-        "rationale": "Substitute into (x + b)/(x − c) with the correct signs."
+        "text": "-3",
+        "rationale": "Substitute x = 2 into the remaining factor."
       },
       {
         "id": "D",
         "text": "0",
-        "rationale": "The limit of the simplified quotient is not 0 here."
+        "rationale": "The numerator is 0 at that point, but the limit of the quotient is not."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Cancel the common factor: f(x) = (x + 2)/(x − 5) near x = 7, which tends to 9/2. Defining f(7) as that limit removes the discontinuity.",
+    "correct_choice": "B",
+    "explanation": "x² − x − 2 = (x − 2)(x + 1), so for x ≠ 2 the function equals x + 1, which tends to 3. Setting k = 3 removes the discontinuity.",
     "estimated_time_seconds": 80,
     "tags": [
       "continuity",
-      "family:lim_discontinuity"
+      "removable",
+      "family:lim_continuity_k"
     ],
-    "answer_verification": "val=9/2"
+    "answer_verification": "val=3"
   }
 ]

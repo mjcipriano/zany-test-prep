@@ -213,6 +213,64 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   (`build/previews/figure_<name>.png`) and looked at in the light and the dark theme
   before release: labels that overlap, text cut off at the edge and symbols that
   cannot be recognised do not show up in a test that only checks for exceptions.
+- What a shade means is said without "darker" or "lighter". A light fill in the light
+  theme is a dark one in the dark theme: write "unshaded", "the strongest shading" and
+  "the class the key shows", and give the map a key.
+- A number that counts things in the figure (provinces in a class, dots in a region) is
+  offered among numbers that could be counts there: four whole numbers in a row inside
+  the possible range, with the right one at a random place. The general filler for
+  numeric options (double, half, a shifted decimal point) would offer "1.5 provinces" or
+  eight provinces out of six.
+- Two figures that show the same data are the same drawing. Whatever is random only for
+  looks (the wander of a border, where dots fall inside a region) is drawn from a
+  generator seeded with the data, not from the question's own stream; otherwise the bank
+  holds the same question twice with a different wobble.
+- A wrong statement is not the right one turned round. "A is higher than B" beside "B is
+  higher than A" tells the student that one of the pair is the answer; compare another
+  pair in the wrong option.
+- An axis title is short where the tick labels are wide. The title of the vertical axis is
+  drawn beside the middle tick: beside "1,000" on a tenfold scale it has room for one
+  word ("Survivors", "y"), and the unit goes in the prompt and the caption.
+- Tick labels that are fractions of π need room: seven across a graph, not nine.
+- A label for an arrow that runs between two boxes close together goes outside the pair
+  (`label_offset`), not on the arrow, where it lies across both boxes.
+- When one name in a stack is hidden for the student to supply, the whole stack is drawn:
+  with a layer left out, the hidden one could be either of two.
+- Names placed beside points (towns on a map) are tested against each other: a name
+  written to the right of one point and a name written to the left of the next meet in
+  the middle. A name inside an outline whose top edge slopes hangs from the lowest point
+  of that edge, not from the highest corner.
+- A table is read on a phone too. One wider than the screen scrolls sideways and hides
+  its last column: keep a three-column table to about 34 characters across its widest
+  row (short names in the cells, the units and the reading order in the caption and the
+  prompt), and look at it rendered as a whole question.
+- A letter set on a small region has no plate behind it, and a question that is read off
+  the shading letters only regions large enough to show shading around the letter.
+- A key with two entries places the second after the words of the first, not at a fixed
+  place.
+- A map of real places takes its outlines from a source whose licence allows bundling
+  (Natural Earth is in the public domain) and records the source beside the data. Its
+  borders have a date: today's outlines are not used for a map of the past. Every fact on
+  it (who is a member, since when) is typed from the body's own page, with the month, and
+  a second time in the check. The `alt` names the shaded states and says which members
+  are too small to show; no question turns on a state the map cannot show.
+- A map of the past is drawn only when its borders can be right. Today's outlines serve
+  when the borders asked about have not moved (the states of 1861 that exist today) and
+  what has moved can be undone by joining outlines (West Virginia into Virginia, the
+  later states into one area of territories with no lines inside it). A border that
+  would have to be invented is a reason not to draw the map.
+- A map family used in a second course carries that course's tags, not the first's, and
+  shares its place in the topic with an existing family when the topic has one map's
+  worth of facts: one question in nine, not one in four.
+- "Every figure was looked at" means every distinct figure in the generated content,
+  rendered by the app's own code, not one draw per family. A sample finds the faults of
+  a layout; the faults of one unlucky draw (a long name, a short list) need them all.
+- A map is of an invented place unless its outline and every figure on it have been
+  checked against a source. Invented names do not sound like real countries or states.
+  The `alt` of a map does not name the kind of map when a question asks for the kind.
+- The length warning counts a tie for longest as a share. Four options of one length
+  give a guesser nothing; the validator counts a k-way tie as 1/k and warns above a
+  third.
 - Known gap: the geometry figures of the first exams (`right_triangle`, `rect`,
   `circle`, `box`, `cylinder`, `scatter`) carry no `alt` text; their prompts state the
   measurements. The validator counts them (`figures_without_alt`) and requires `alt`
