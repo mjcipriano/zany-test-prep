@@ -66,7 +66,10 @@ Everything below is on the branch and waits for the owner's word before a merge 
   was worked by hand against its key. That found and fixed: a cycle's bottom label lying
   across two boxes, a survivorship axis title lying across the label "1,000", a semi-log
   axis title doing the same, and a tangent graph whose nine tick labels ran together
-  (it now shows three quarters of a period each way).
+  (it now shows three quarters of a period each way). In the maps: a province's name cut
+  by the sloping border above it, the values of isolines printed on top of each other,
+  "20" and "40 km" touching under the scale bar, and two town names written into each
+  other; each is fixed, and the last has a test.
 - **A warning that is not new.** `validate_content.py` warns that in Statistics the right
   answer is the longest option 46% of the time. It has done so since 3.7.0 (44% at
   3.6.0): the graph questions offer four numbers of equal length, and the validator

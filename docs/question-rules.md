@@ -236,6 +236,10 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   (`label_offset`), not on the arrow, where it lies across both boxes.
 - When one name in a stack is hidden for the student to supply, the whole stack is drawn:
   with a layer left out, the hidden one could be either of two.
+- Names placed beside points (towns on a map) are tested against each other: a name
+  written to the right of one point and a name written to the left of the next meet in
+  the middle. A name inside an outline whose top edge slopes hangs from the lowest point
+  of that edge, not from the highest corner.
 - A map is of an invented place unless its outline and every figure on it have been
   checked against a source. Invented names do not sound like real countries or states.
   The `alt` of a map does not name the kind of map when a question asks for the kind.

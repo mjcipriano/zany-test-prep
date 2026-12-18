@@ -308,6 +308,26 @@ def _town_map(rng, pair):
     """Five towns on the corners of a grid, two of them placed ``pair`` squares apart (east, south)."""
     unit = rng.choice([5, 10, 20, 25, 50, 100])              # kilometers to a grid square
     cols, rows = 10, 6
+    names = rng.sample(_TOWNS, 5)
+    x0, y0 = 25.0, 12.0
+
+    def name_box(name, p):
+        """Where a town's name is written: to the right of its circle and a little above, or to the left near the east edge."""
+        x, y, w = x0 + p[0] * _STEP, y0 + p[1] * _STEP, F.text_width(name, 10.5, True)
+        return (x - 7 - w, y - 15, x - 7, y - 1) if p[0] >= cols - 2 else (x + 7, y - 15, x + 7 + w, y - 1)
+
+    def clear(spots):
+        """No name runs into another name or lies over another town."""
+        boxes = [name_box(n, p) for n, p in zip(names, spots)]
+        for i, a in enumerate(boxes):
+            for j, b in enumerate(boxes):
+                if i < j and a[0] < b[2] + 5 and b[0] < a[2] + 5 and a[1] < b[3] and b[1] < a[3]:
+                    return False
+                x, y = x0 + spots[j][0] * _STEP, y0 + spots[j][1] * _STEP
+                if i != j and a[0] - 6 < x < a[2] + 6 and a[1] - 5 < y < a[3] + 5:
+                    return False
+        return True
+
     for _ in range(500):
         dx, dy = pair
         ax, ay = rng.randint(max(1, 1 - dx), min(cols - 1, cols - 1 - dx)), rng.randint(max(1, 1 - dy), min(rows - 1, rows - 1 - dy))
@@ -316,12 +336,10 @@ def _town_map(rng, pair):
             p = (rng.randint(1, cols - 1), rng.randint(1, rows - 1))
             if all(abs(p[0] - q[0]) + abs(p[1] - q[1]) >= 3 for q in spots):
                 spots.append(p)
-        if all(1 <= x <= cols - 1 and 1 <= y <= rows - 1 for x, y in spots):
+        if all(1 <= x <= cols - 1 and 1 <= y <= rows - 1 for x, y in spots) and clear(spots):
             break
     else:
         raise Degenerate("no room for the towns")
-    names = rng.sample(_TOWNS, 5)
-    x0, y0 = 25.0, 12.0
     at = lambda p: (x0 + p[0] * _STEP, y0 + p[1] * _STEP)
     els = [F.rect(x0, y0, cols * _STEP, rows * _STEP, stroke="ink", line_width=1.4, fill="surface")]
     els += [F.segment((x0 + i * _STEP, y0), (x0 + i * _STEP, y0 + rows * _STEP), stroke="muted", line_width=0.6) for i in range(1, cols)]

@@ -152,6 +152,26 @@ class StressTests(unittest.TestCase):
                         for r in e["points"][:i]:
                             self.assertGreaterEqual((q[0] - r[0]) ** 2 + (q[1] - r[1]) ** 2, 8.0 ** 2)
 
+    def test_no_town_name_runs_into_another_or_lies_over_a_town(self):
+        # found in a render: "Carrow" written to the right of its town met "Garth" written to the left of its own
+        for tier in TIERS:
+            for body in draws(FAMILIES["mf_scale"], tier, 150, seed=31):
+                els = body["stimulus"]["figure"]["elements"]
+                towns = [(e["cx"], e["cy"]) for e in els if e["type"] == "circle"]
+                boxes = []
+                for e in els:
+                    if e["type"] == "text" and e.get("halo"):
+                        w = figures.text_width(e["text"], 10.5, True)
+                        left = e["x"] - w if e.get("anchor") == "end" else e["x"]
+                        boxes.append((left, e["y"] - 7, left + w, e["y"] + 7))
+                self.assertEqual(len(boxes), 5)
+                for i, a in enumerate(boxes):
+                    for j, b in enumerate(boxes):
+                        if i < j:
+                            self.assertFalse(a[0] < b[2] + 2 and b[0] < a[2] + 2 and a[1] < b[3] and b[1] < a[3], body["stimulus"]["figure"]["alt"][:120])
+                    for x, y in towns:
+                        self.assertFalse(a[0] - 3 < x < a[2] + 3 and a[1] - 3 < y < a[3] + 3)
+
     def test_the_names_are_invented(self):
         # maps of real places would need real outlines and real figures: these are made up, and say so by their names
         real = {"France", "Texas", "Ohio", "Kenya", "Wales", "Ontario", "Bavaria", "Punjab"}
