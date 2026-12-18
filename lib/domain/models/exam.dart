@@ -192,6 +192,7 @@ class TestModule {
     required this.minutes,
     this.sets = const [],
     this.quotas = const [],
+    this.shares = const {},
   });
 
   final String name;
@@ -206,6 +207,11 @@ class TestModule {
   /// Tagged single questions this module must hold.
   final List<TagQuota> quotas;
 
+  /// The official weight of each section (a unit or content domain) of
+  /// this module's domain, in any unit: the module is dealt in these
+  /// proportions as far as the pool allows. Empty: dealt as the pool falls.
+  final Map<String, double> shares;
+
   factory TestModule.fromJson(Map<String, dynamic> json) => TestModule(
     name: json['name'] as String? ?? json['domain'].toString(),
     domain: json['domain'].toString(),
@@ -219,6 +225,10 @@ class TestModule {
       for (final q in (json['quotas'] as List?) ?? const [])
         TagQuota.fromJson((q as Map).cast<String, dynamic>()),
     ],
+    shares: {
+      for (final e in ((json['shares'] as Map?) ?? const {}).entries)
+        e.key.toString(): (e.value as num).toDouble(),
+    },
   );
 }
 

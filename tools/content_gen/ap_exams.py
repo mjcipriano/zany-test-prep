@@ -81,6 +81,41 @@ AP_TITLES = {
 }
 
 
+# The official weight of each unit in the multiple-choice section, as the midpoint of the
+# range the course description gives (read December 2026 for the May 2027 exams; see
+# docs/gaps/<id>.md for the pages). The practice test is dealt in these proportions
+# (TestModule.shares in the app), whatever number of questions each unit has in the bank.
+# The two English courses are dealt by passage set and have no entry.
+UNIT_WEIGHTS = {
+    "apbio": {"bio_u1": 9.5, "bio_u2": 11.5, "bio_u3": 14, "bio_u4": 12.5, "bio_u5": 9.5, "bio_u6": 14, "bio_u7": 16.5,
+              "bio_u8": 12.5},
+    "apcalcab": {"limits": 12.5, "differentiation_basics": 12.5, "differentiation_composite": 7.5,
+                 "differentiation_context": 12.5, "differentiation_analysis": 17.5, "integration": 17.5,
+                 "differential_equations": 7.5, "integration_applications": 12.5},
+    "apcalcbc": {"limits": 7.5, "differentiation_basics": 7.5, "differentiation_composite": 7.5,
+                 "differentiation_context": 7.5, "differentiation_analysis": 12.5, "integration": 17.5,
+                 "differential_equations": 7.5, "integration_applications": 7.5, "parametric_polar": 12.5, "series": 17.5},
+    "apchem": {"atomic_structure": 8, "compound_structure": 8, "substances_mixtures": 20, "reactions": 8, "kinetics": 8,
+               "thermochemistry": 8, "equilibrium": 8, "acids_bases": 13, "thermodynamics": 8},
+    "apcsp": {"csp_u1": 11.5, "csp_u2": 19.5, "csp_u3": 32.5, "csp_u4": 13, "csp_u5": 23.5},
+    "apes": {"env_u1": 7, "env_u2": 7, "env_u3": 12.5, "env_u4": 12.5, "env_u5": 12.5, "env_u6": 12.5, "env_u7": 8.5,
+             "env_u8": 8.5, "env_u9": 17.5},
+    "apeuro": {f"eu_u{n}": 12.5 for n in range(1, 10)},
+    "apgov": {"gov_u1": 18.5, "gov_u2": 30.5, "gov_u3": 15.5, "gov_u4": 12.5, "gov_u5": 23.5},
+    "aphug": {"hug_u1": 9, **{f"hug_u{n}": 14.5 for n in range(2, 8)}},
+    "apmacro": {"mac_u1": 7.5, "mac_u2": 14.5, "mac_u3": 22, "mac_u4": 20.5, "mac_u5": 25, "mac_u6": 11.5},
+    "apmicro": {"mic_u1": 13.5, "mic_u2": 22.5, "mic_u3": 23.5, "mic_u4": 18.5, "mic_u5": 11.5, "mic_u6": 10.5},
+    "apphysics1": {"kinematics": 12.5, "dynamics": 20.5, "energy": 20.5, "momentum": 12.5, "torque": 12.5,
+                   "rotating_systems": 6.5, "oscillations": 6.5, "fluids": 12.5},
+    "apprecalc": {"polynomial_rational": 35, "exponential_logarithmic": 32.5, "trigonometric_polar": 32.5},
+    "appsych": {f"psy_u{n}": 20 for n in range(1, 6)},
+    "apstats": {"stat_u1": 25, "stat_u2": 20, "stat_u3": 20, "stat_u4": 15, "stat_u5": 15},
+    "apush": {"period_1": 5, "period_2": 7, **{f"period_{n}": 13.5 for n in range(3, 9)}, "period_9": 5},
+    "apworld": {"wh_u1": 9, "wh_u2": 9, "wh_u3": 13.5, "wh_u4": 13.5, "wh_u5": 13.5, "wh_u6": 13.5, "wh_u7": 9,
+                "wh_u8": 9, "wh_u9": 9},
+}
+
+
 @dataclass(frozen=True)
 class Course:
     id: str
@@ -133,7 +168,9 @@ class Course:
             "question_types": ["multiple_choice", "data_interpretation", "multi_step_math", "passage_reading"],
             "timed_test": {"intro": self.intro,
                            "modules": [{"name": m[0], "domain": d, "count": m[1], "minutes": m[2],
-                                        **(m[3] if len(m) > 3 else {})} for m in self.modules]},
+                                        **(m[3] if len(m) > 3 else {}),
+                                        **({"shares": UNIT_WEIGHTS[self.id]} if self.id in UNIT_WEIGHTS else {})}
+                                       for m in self.modules]},
             "validation": {"min_lessons": 3 * len(self.skills), "min_questions": questions,
                            "min_per_domain": {d: questions},
                            **({"numeric_domains": [d]} if self.numeric else {})},

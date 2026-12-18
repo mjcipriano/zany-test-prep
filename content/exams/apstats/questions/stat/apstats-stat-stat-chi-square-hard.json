@@ -1,0 +1,790 @@
+[
+  {
+    "question_id": "apstats-stat-stat-chi-square-hard-q01",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_chi_square",
+    "lesson_id": "apstats-stat-stat-chi-square-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conditions",
+    "prompt": "A chi-square test is planned for these 60 employees, a random sample. Is the condition about the size of the counts met?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "No: the expected count for Day, 15 min is 4, which is below 5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Yes: every observed count in the table is at least 5, as the condition requires",
+        "rationale": "The condition is about expected counts, not observed counts."
+      },
+      {
+        "id": "C",
+        "text": "No: the two row totals are not equal, as a chi-square test requires them to be",
+        "rationale": "Row totals may differ; the expected counts are what matter."
+      },
+      {
+        "id": "D",
+        "text": "Yes: the table holds more than 30 employees, which is enough for a chi-square test",
+        "rationale": "The condition is about each expected count, not the total."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The smallest expected count is 24 × 10 ÷ 60 = 4, below 5, so the condition is not met, although every observed count is at least 5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chi_square",
+      "conditions",
+      "family:cs_counts"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "60 employees by shift and preferred length of break",
+        "headers": [
+          "Shift",
+          "15 min",
+          "30 min",
+          "45 min",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Day",
+            "5",
+            "8",
+            "11",
+            "24"
+          ],
+          [
+            "Night",
+            "5",
+            "12",
+            "19",
+            "36"
+          ],
+          [
+            "Total",
+            "10",
+            "20",
+            "30",
+            "60"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "No: the expected count for Day, 15 min is 4, which is below 5"
+  },
+  {
+    "question_id": "apstats-stat-stat-chi-square-hard-q02",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_chi_square",
+    "lesson_id": "apstats-stat-stat-chi-square-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "choosing_a_test",
+    "prompt": "One random sample of 200 employees is taken, and each is classified by shift and by preferred length of break (three categories). Which is the null hypothesis of the chi-square test?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "In the population, shift and preferred length of break are associated",
+        "rationale": "That is the alternative; the null hypothesis says there is no association."
+      },
+      {
+        "id": "B",
+        "text": "In the population, shift and preferred length of break are independent",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "The six cells of the table have equal expected counts",
+        "rationale": "Expected counts follow the row and column totals; they need not be equal."
+      },
+      {
+        "id": "D",
+        "text": "The mean preferred length of break is the same for every shift",
+        "rationale": "The variables are categorical, so there are no means."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "A test of independence starts from no association between the two variables in the population.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chi_square",
+      "hypotheses",
+      "family:cs_setup"
+    ],
+    "answer_verification": "In the population, shift and preferred length of break are independent"
+  },
+  {
+    "question_id": "apstats-stat-stat-chi-square-hard-q03",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_chi_square",
+    "lesson_id": "apstats-stat-stat-chi-square-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conclusions",
+    "prompt": "A chi-square test of type of plan and rating of the service gives a small P-value. Which cell contributes the most to the chi-square statistic?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Yearly, Good",
+        "rationale": "The difference is the same size there, but it is divided by a larger expected count."
+      },
+      {
+        "id": "B",
+        "text": "Yearly, Poor",
+        "rationale": "Compare (observed − expected)² ÷ expected for each cell."
+      },
+      {
+        "id": "C",
+        "text": "Monthly, Poor",
+        "rationale": "Compare (observed − expected)² ÷ expected for each cell."
+      },
+      {
+        "id": "D",
+        "text": "Monthly, Good",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "For Monthly, Good, (50 − 36)² ÷ 36 = 5.44, the largest of the six contributions.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chi_square",
+      "follow_up",
+      "family:cs_conclude"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Observed counts, with expected counts in parentheses",
+        "headers": [
+          "Plan",
+          "Poor",
+          "Fair",
+          "Good"
+        ],
+        "rows": [
+          [
+            "Monthly",
+            "11 (20)",
+            "19 (24)",
+            "50 (36)"
+          ],
+          [
+            "Yearly",
+            "39 (30)",
+            "41 (36)",
+            "40 (54)"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Monthly, Good"
+  },
+  {
+    "question_id": "apstats-stat-stat-chi-square-hard-q04",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_chi_square",
+    "lesson_id": "apstats-stat-stat-chi-square-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conditions",
+    "prompt": "A chi-square test is planned for these 60 workers, a random sample. Is the condition about the size of the counts met?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Yes: the table holds more than 30 workers, which is enough for a chi-square test",
+        "rationale": "The condition is about each expected count, not the total."
+      },
+      {
+        "id": "B",
+        "text": "Yes: every observed count in the table is at least 5, as the condition requires",
+        "rationale": "The condition is about expected counts, not observed counts."
+      },
+      {
+        "id": "C",
+        "text": "No: the expected count for Coast, Car is 4, which is below 5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "No: the two row totals are not equal, as a chi-square test requires them to be",
+        "rationale": "Row totals may differ; the expected counts are what matter."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The smallest expected count is 24 × 10 ÷ 60 = 4, below 5, so the condition is not met, although every observed count is at least 5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chi_square",
+      "conditions",
+      "family:cs_counts"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "60 workers by region and way of getting to work",
+        "headers": [
+          "Region",
+          "Car",
+          "Bus",
+          "Bike",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Coast",
+            "5",
+            "8",
+            "11",
+            "24"
+          ],
+          [
+            "Inland",
+            "5",
+            "12",
+            "19",
+            "36"
+          ],
+          [
+            "Total",
+            "10",
+            "20",
+            "30",
+            "60"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "No: the expected count for Coast, Car is 4, which is below 5"
+  },
+  {
+    "question_id": "apstats-stat-stat-chi-square-hard-q05",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_chi_square",
+    "lesson_id": "apstats-stat-stat-chi-square-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "choosing_a_test",
+    "prompt": "Separate random samples of workers on the coast and of workers inland are taken, and each of the workers is classified by way of getting to work (three categories). Which is the null hypothesis of the chi-square test?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The distribution of way of getting to work is the same in the two populations",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "In the population, region and way of getting to work are associated",
+        "rationale": "That is the alternative; the null hypothesis says there is no association."
+      },
+      {
+        "id": "C",
+        "text": "The six cells of the table have equal expected counts",
+        "rationale": "Expected counts follow the row and column totals; they need not be equal."
+      },
+      {
+        "id": "D",
+        "text": "The mean way of getting to work is the same for every region",
+        "rationale": "The variables are categorical, so there are no means."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "A test of homogeneity starts from the same distribution of the response in each population.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chi_square",
+      "hypotheses",
+      "family:cs_setup"
+    ],
+    "answer_verification": "The distribution of way of getting to work is the same in the two populations"
+  },
+  {
+    "question_id": "apstats-stat-stat-chi-square-hard-q06",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_chi_square",
+    "lesson_id": "apstats-stat-stat-chi-square-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conclusions",
+    "prompt": "A chi-square test of type of bed and condition after a frost gives a small P-value. Which cell contributes the most to the chi-square statistic?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Ground, Healthy",
+        "rationale": "The difference is the same size there, but it is divided by a larger expected count."
+      },
+      {
+        "id": "B",
+        "text": "Ground, Dead",
+        "rationale": "A large count is not a large departure from what was expected."
+      },
+      {
+        "id": "C",
+        "text": "Raised, Healthy",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Raised, Damaged",
+        "rationale": "Compare (observed − expected)² ÷ expected for each cell."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "For Raised, Healthy, (25 − 20)² ÷ 20 = 1.25, the largest of the six contributions.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chi_square",
+      "follow_up",
+      "family:cs_conclude"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Observed counts, with expected counts in parentheses",
+        "headers": [
+          "Bed",
+          "Healthy",
+          "Damaged",
+          "Dead"
+        ],
+        "rows": [
+          [
+            "Raised",
+            "25 (20)",
+            "21 (24)",
+            "34 (36)"
+          ],
+          [
+            "Ground",
+            "25 (30)",
+            "39 (36)",
+            "56 (54)"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Raised, Healthy"
+  },
+  {
+    "question_id": "apstats-stat-stat-chi-square-hard-q07",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_chi_square",
+    "lesson_id": "apstats-stat-stat-chi-square-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conditions",
+    "prompt": "A chi-square test is planned for these 60 subscribers, a random sample. Is the condition about the size of the counts met?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "No: the expected count for Monthly, Poor is 4, which is below 5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Yes: the table holds more than 30 subscribers, which is enough for a chi-square test",
+        "rationale": "The condition is about each expected count, not the total."
+      },
+      {
+        "id": "C",
+        "text": "Yes: every observed count in the table is at least 5, as the condition requires",
+        "rationale": "The condition is about expected counts, not observed counts."
+      },
+      {
+        "id": "D",
+        "text": "No: the two row totals are not equal, as a chi-square test requires them to be",
+        "rationale": "Row totals may differ; the expected counts are what matter."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The smallest expected count is 24 × 10 ÷ 60 = 4, below 5, so the condition is not met, although every observed count is at least 5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chi_square",
+      "conditions",
+      "family:cs_counts"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "60 subscribers by type of plan and rating of the service",
+        "headers": [
+          "Plan",
+          "Poor",
+          "Fair",
+          "Good",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Monthly",
+            "5",
+            "8",
+            "11",
+            "24"
+          ],
+          [
+            "Yearly",
+            "5",
+            "12",
+            "19",
+            "36"
+          ],
+          [
+            "Total",
+            "10",
+            "20",
+            "30",
+            "60"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "No: the expected count for Monthly, Poor is 4, which is below 5"
+  },
+  {
+    "question_id": "apstats-stat-stat-chi-square-hard-q08",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_chi_square",
+    "lesson_id": "apstats-stat-stat-chi-square-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "choosing_a_test",
+    "prompt": "Separate random samples of monthly subscribers and of yearly subscribers are taken, and each of the subscribers is classified by rating of the service (three categories). Which is the null hypothesis of the chi-square test?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The six cells of the table have equal expected counts",
+        "rationale": "Expected counts follow the row and column totals; they need not be equal."
+      },
+      {
+        "id": "B",
+        "text": "The distribution of rating of the service is the same in the two populations",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "The mean rating of the service is the same for every type of plan",
+        "rationale": "The variables are categorical, so there are no means."
+      },
+      {
+        "id": "D",
+        "text": "In the population, type of plan and rating of the service are associated",
+        "rationale": "That is the alternative; the null hypothesis says there is no association."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "A test of homogeneity starts from the same distribution of the response in each population.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chi_square",
+      "hypotheses",
+      "family:cs_setup"
+    ],
+    "answer_verification": "The distribution of rating of the service is the same in the two populations"
+  },
+  {
+    "question_id": "apstats-stat-stat-chi-square-hard-q09",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_chi_square",
+    "lesson_id": "apstats-stat-stat-chi-square-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conclusions",
+    "prompt": "A chi-square test of type of plan and rating of the service gives a small P-value. Which cell contributes the most to the chi-square statistic?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Yearly, Good",
+        "rationale": "A large count is not a large departure from what was expected."
+      },
+      {
+        "id": "B",
+        "text": "Yearly, Poor",
+        "rationale": "The difference is the same size there, but it is divided by a larger expected count."
+      },
+      {
+        "id": "C",
+        "text": "Monthly, Fair",
+        "rationale": "Compare (observed − expected)² ÷ expected for each cell."
+      },
+      {
+        "id": "D",
+        "text": "Monthly, Poor",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "For Monthly, Poor, (29 − 20)² ÷ 20 = 4.05, the largest of the six contributions.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chi_square",
+      "follow_up",
+      "family:cs_conclude"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Observed counts, with expected counts in parentheses",
+        "headers": [
+          "Plan",
+          "Poor",
+          "Fair",
+          "Good"
+        ],
+        "rows": [
+          [
+            "Monthly",
+            "29 (20)",
+            "19 (24)",
+            "32 (36)"
+          ],
+          [
+            "Yearly",
+            "21 (30)",
+            "41 (36)",
+            "58 (54)"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Monthly, Poor"
+  },
+  {
+    "question_id": "apstats-stat-stat-chi-square-hard-q10",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_chi_square",
+    "lesson_id": "apstats-stat-stat-chi-square-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conditions",
+    "prompt": "A chi-square test is planned for these 60 seedlings, a random sample. Is the condition about the size of the counts met?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "No: the expected count for Raised, Healthy is 4, which is below 5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Yes: the table holds more than 30 seedlings, which is enough for a chi-square test",
+        "rationale": "The condition is about each expected count, not the total."
+      },
+      {
+        "id": "C",
+        "text": "No: the two row totals are not equal, as a chi-square test requires them to be",
+        "rationale": "Row totals may differ; the expected counts are what matter."
+      },
+      {
+        "id": "D",
+        "text": "Yes: every observed count in the table is at least 5, as the condition requires",
+        "rationale": "The condition is about expected counts, not observed counts."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The smallest expected count is 24 × 10 ÷ 60 = 4, below 5, so the condition is not met, although every observed count is at least 5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chi_square",
+      "conditions",
+      "family:cs_counts"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "60 seedlings by type of bed and condition after a frost",
+        "headers": [
+          "Bed",
+          "Healthy",
+          "Damaged",
+          "Dead",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Raised",
+            "5",
+            "8",
+            "11",
+            "24"
+          ],
+          [
+            "Ground",
+            "5",
+            "12",
+            "19",
+            "36"
+          ],
+          [
+            "Total",
+            "10",
+            "20",
+            "30",
+            "60"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "No: the expected count for Raised, Healthy is 4, which is below 5"
+  },
+  {
+    "question_id": "apstats-stat-stat-chi-square-hard-q11",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_chi_square",
+    "lesson_id": "apstats-stat-stat-chi-square-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "choosing_a_test",
+    "prompt": "Separate random samples of day-shift employees and of night-shift employees are taken, and each of the employees is classified by preferred length of break (three categories). Which is the null hypothesis of the chi-square test?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "In the population, shift and preferred length of break are associated",
+        "rationale": "That is the alternative; the null hypothesis says there is no association."
+      },
+      {
+        "id": "B",
+        "text": "The six cells of the table have equal expected counts",
+        "rationale": "Expected counts follow the row and column totals; they need not be equal."
+      },
+      {
+        "id": "C",
+        "text": "The mean preferred length of break is the same for every shift",
+        "rationale": "The variables are categorical, so there are no means."
+      },
+      {
+        "id": "D",
+        "text": "The distribution of preferred length of break is the same in the two populations",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "A test of homogeneity starts from the same distribution of the response in each population.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chi_square",
+      "hypotheses",
+      "family:cs_setup"
+    ],
+    "answer_verification": "The distribution of preferred length of break is the same in the two populations"
+  },
+  {
+    "question_id": "apstats-stat-stat-chi-square-hard-q12",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_chi_square",
+    "lesson_id": "apstats-stat-stat-chi-square-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conclusions",
+    "prompt": "A chi-square test of type of bed and condition after a frost gives a small P-value. Which cell contributes the most to the chi-square statistic?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Raised, Dead",
+        "rationale": "The difference is the same size there, but it is divided by a larger expected count."
+      },
+      {
+        "id": "B",
+        "text": "Raised, Healthy",
+        "rationale": "Compare (observed − expected)² ÷ expected for each cell."
+      },
+      {
+        "id": "C",
+        "text": "Ground, Healthy",
+        "rationale": "Compare (observed − expected)² ÷ expected for each cell."
+      },
+      {
+        "id": "D",
+        "text": "Ground, Dead",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "For Ground, Dead, (17 − 32)² ÷ 32 = 7.03, the largest of the six contributions.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chi_square",
+      "follow_up",
+      "family:cs_conclude"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Observed counts, with expected counts in parentheses",
+        "headers": [
+          "Bed",
+          "Healthy",
+          "Damaged",
+          "Dead"
+        ],
+        "rows": [
+          [
+            "Raised",
+            "27 (36)",
+            "30 (36)",
+            "63 (48)"
+          ],
+          [
+            "Ground",
+            "33 (24)",
+            "30 (24)",
+            "17 (32)"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Ground, Dead"
+  }
+]

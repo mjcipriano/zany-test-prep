@@ -967,6 +967,200 @@ def p2_interval(rng, d):
                 why=f"The interval {'contains' if covers else 'does not contain'} 0, the value that would mean no difference.")
 
 
+# --------------------------------------------------------------------------- #
+# chi-square tests for two-way tables (Topics 3.14 and 3.15 of the revised course)
+# --------------------------------------------------------------------------- #
+# (row heading, two row names, three column names, units, first variable, second variable, the two groups)
+_CS = [
+    ("Grade", ("Grade 9", "Grade 12"), ("Pizza", "Salad", "Wrap"), "students", "grade", "lunch choice",
+     "ninth graders and of twelfth graders"),
+    ("Region", ("Coast", "Inland"), ("Car", "Bus", "Bike"), "workers", "region", "way of getting to work",
+     "workers on the coast and of workers inland"),
+    ("Plan", ("Monthly", "Yearly"), ("Poor", "Fair", "Good"), "subscribers", "type of plan", "rating of the service",
+     "monthly subscribers and of yearly subscribers"),
+    ("Bed", ("Raised", "Ground"), ("Healthy", "Damaged", "Dead"), "seedlings", "type of bed", "condition after a frost",
+     "seedlings in raised beds and of seedlings in ground beds"),
+    ("Shift", ("Day", "Night"), ("15 min", "30 min", "45 min"), "employees", "shift", "preferred length of break",
+     "day-shift employees and of night-shift employees"),
+]
+# Row and column totals of a table of 200 whose expected counts are whole numbers.
+_CS_MARGINS = [((80, 120), (50, 60, 90)), ((100, 100), (40, 60, 100)), ((60, 140), (50, 70, 80)),
+               ((120, 80), (60, 60, 80)), ((100, 100), (50, 70, 80)), ((80, 120), (40, 70, 90))]
+# Tables of 60: (row totals, column totals, observed counts). The first three have an
+# expected count below 5 although every observed count is 5 or more; the last three have
+# every expected count at 5 or more although one observed count is 4.
+_CS_SMALL = [((20, 40), (10, 20, 30), ((5, 6, 9), (5, 14, 21))), ((15, 45), (12, 18, 30), ((5, 5, 5), (7, 13, 25))),
+             ((24, 36), (10, 20, 30), ((5, 8, 11), (5, 12, 19))), ((30, 30), (10, 20, 30), ((6, 9, 15), (4, 11, 15))),
+             ((30, 30), (12, 18, 30), ((8, 7, 15), (4, 11, 15))), ((24, 36), (15, 20, 25), ((4, 9, 11), (11, 11, 14)))]
+# (chi-square statistic, P-value) with 2 degrees of freedom
+_CS_PVALUES = [(1.2, 0.549), (2.9, 0.235), (4.1, 0.129), (5.2, 0.074), (6.4, 0.041), (7.8, 0.020), (9.6, 0.008), (11.3, 0.004)]
+
+
+def _cs_draw(rng):
+    """A context and a two-by-three table of 200 with its expected counts."""
+    ctx = rng.choice(_CS)
+    rows, cols = rng.choice(_CS_MARGINS)
+    n = sum(rows)
+    exp = [[r * c // n for c in cols] for r in rows]
+    while True:
+        d1, d2 = rng.choice([-9, -7, -6, -5, -4, 4, 5, 6, 7, 9]), rng.choice([-8, -6, -5, -3, 3, 5, 6, 8])
+        d = (d1, d2, -d1 - d2)
+        obs = [[exp[0][j] + d[j] for j in range(3)], [exp[1][j] - d[j] for j in range(3)]]
+        if d[2] != 0 and len({abs(x) for x in d}) == 3 and min(min(r) for r in obs) >= 8:
+            return ctx, rows, cols, n, exp, obs
+
+
+def _cs_stim(ctx, rows, cols, cells, caption, totals=True):
+    head = [ctx[0]] + list(ctx[2]) + (["Total"] if totals else [])
+    body = [[ctx[1][i]] + [str(v) for v in cells[i]] + ([str(rows[i])] if totals else []) for i in range(2)]
+    if totals:
+        body.append(["Total"] + [str(c) for c in cols] + [str(sum(rows))])
+    return table(caption, head, body)
+
+
+def cs_counts(rng, d):
+    """Expected counts, a cell's contribution, and the large-counts condition."""
+    if d == "hard":
+        ctx = rng.choice(_CS)
+        rows, cols, obs = rng.choice(_CS_SMALL)
+        n, units = sum(rows), ctx[3]
+        exp = {(i, j): rows[i] * cols[j] / n for i in range(2) for j in range(3)}
+        (i, j), low = min(exp.items(), key=lambda kv: kv[1])
+        cell = f"{ctx[1][i]}, {ctx[2][j]}"
+        stim = _cs_stim(ctx, rows, cols, obs, f"{n} {units} by {ctx[4]} and {ctx[5]}")
+        ask = (f"A chi-square test is planned for these {n} {units}, a random sample. Is the condition about the "
+               f"size of the counts met?")
+        if low < 5:
+            return text(rng, ask, f"No: the expected count for {cell} is {dec(low, 1)}, which is below 5",
+                        [("Yes: every observed count in the table is at least 5, as the condition requires", "The condition is about expected counts, not observed counts."),
+                         (f"Yes: the table holds more than 30 {units}, which is enough for a chi-square test", "The condition is about each expected count, not the total."),
+                         ("No: the two row totals are not equal, as a chi-square test requires them to be", "Row totals may differ; the expected counts are what matter."),
+                         ("Yes: all six expected counts work out to 5 or more", "Work out the smallest: smallest row total × smallest column total ÷ the table total.")],
+                        sub="conditions", tags=["chi_square", "conditions"], stim=stim,
+                        why=f"The smallest expected count is {rows[i]} × {cols[j]} ÷ {n} = {dec(low, 1)}, below 5, so the "
+                            f"condition is not met, although every observed count is at least 5.")
+        a, b = next((r, c) for r in range(2) for c in range(3) if obs[r][c] < 5)
+        return text(rng, ask, f"Yes: the smallest expected count, for {cell}, is {dec(low, 1)}, which is at least 5",
+                    [(f"No: the observed count for {ctx[1][a]}, {ctx[2][b]} is {obs[a][b]}, which is below 5",
+                      "The condition is about expected counts, not observed counts."),
+                     (f"No: the table holds fewer than 100 {units}, too few for a chi-square test", "No total is required; each expected count must be at least 5."),
+                     ("No: the three column totals are not equal, as a chi-square test requires them to be", "Column totals may differ; the expected counts are what matter."),
+                     ("No: an expected count may not be larger than the observed count in its cell", "Expected counts may be larger or smaller than observed counts.")],
+                    sub="conditions", tags=["chi_square", "conditions"], stim=stim,
+                    why=f"The smallest expected count is {rows[i]} × {cols[j]} ÷ {n} = {dec(low, 1)}. All six are at least 5, "
+                        f"so the condition is met, although one observed count is {obs[a][b]}.")
+    ctx, rows, cols, n, exp, obs = _cs_draw(rng)
+    i, j = rng.randrange(2), rng.randrange(3)
+    cell, e, o = f"{ctx[1][i]}, {ctx[2][j]}", exp[i][j], obs[i][j]
+    stim = _cs_stim(ctx, rows, cols, obs, f"{n} {ctx[3]} by {ctx[4]} and {ctx[5]}")
+    if d == "easy":
+        return nq(rng, f"If {ctx[4]} and {ctx[5]} are not associated, what is the expected count for {cell}?", e,
+                  [(o, "That is the observed count."), (n / 6, "The hypothesis does not say that the six cells are equal."),
+                   (cols[j] / 2, "The rows are not the same size: use row total × column total ÷ table total."),
+                   (rows[i] / 3, "The columns are not the same size: use row total × column total ÷ table total.")],
+                  places=1, sub="expected_counts", tags=["chi_square", "expected"], stim=stim,
+                  why=f"Expected count = row total × column total ÷ table total = {rows[i]} × {cols[j]} ÷ {n} = {e}.")
+    part = (o - e) ** 2 / e
+    return nq(rng, f"A chi-square test asks whether {ctx[4]} and {ctx[5]} are associated. What does the cell {cell} "
+                   f"contribute to the chi-square statistic?", part,
+              [((o - e) ** 2, "Divide the squared difference by the expected count."),
+               ((o - e) ** 2 / o, "Divide by the expected count, not the observed count."),
+               (abs(o - e) / e, "Square the difference before dividing."), (abs(o - e), "That is the difference; square it and divide by the expected count.")],
+              places=2, sub="expected_counts", tags=["chi_square", "statistic"], stim=stim,
+              why=f"Expected = {rows[i]} × {cols[j]} ÷ {n} = {e}. Contribution = ({o} − {e})² ÷ {e} = {dec(part)}.")
+
+
+def cs_setup(rng, d):
+    """Degrees of freedom, which chi-square test, and its null hypothesis."""
+    ctx = rng.choice(_CS)
+    units, a, b, groups = ctx[3], ctx[4], ctx[5], ctx[6]
+    if d == "easy":
+        r, c = rng.choice([(2, 3), (2, 4), (3, 3), (3, 4), (2, 5), (4, 4), (3, 5)])
+        return nq(rng, f"A two-way table classifies a random sample of {units} by {a} ({r} categories) and {b} "
+                       f"({c} categories). How many degrees of freedom does the chi-square test have?", (r - 1) * (c - 1),
+                  [(r * c - 1, "Use (rows − 1) × (columns − 1)."), (r * c, "That is the number of cells."),
+                   (r + c - 2, "Multiply (rows − 1) by (columns − 1); do not add them."), ((r - 1) * c, "Subtract 1 from the columns as well.")],
+                  places=0, sub="choosing_a_test", tags=["chi_square", "df"],
+                  why=f"df = (rows − 1)(columns − 1) = ({r} − 1)({c} − 1) = {(r - 1) * (c - 1)}.")
+    one = rng.random() < 0.5
+    design = (f"One random sample of 200 {units} is taken, and each is classified by {a} and by {b} (three categories)."
+              if one else
+              f"Separate random samples of {groups} are taken, and each of the {units} is classified by {b} (three categories).")
+    if d == "medium":
+        right = "A chi-square test for independence" if one else "A chi-square test for homogeneity"
+        other = "A chi-square test for homogeneity" if one else "A chi-square test for independence"
+        note = ("One sample classified on two variables calls for a test of independence." if one else
+                "Separate samples from each group call for a test of homogeneity.")
+        return text(rng, design + " Which test fits this design?", right,
+                    [(other, note), ("A two-sample t test for a difference in means", "The data are counts in categories, not measurements."),
+                     ("A one-sample z test for a proportion", "There are three categories and two groups, not one proportion."),
+                     ("A matched-pairs t test", "Nothing is paired, and the data are categories.")],
+                    sub="choosing_a_test", tags=["chi_square", "design"], why=note)
+    right = (f"In the population, {a} and {b} are independent" if one else
+             f"The distribution of {b} is the same in the two populations")
+    wrong = [(f"In the population, {a} and {b} are associated", "That is the alternative; the null hypothesis says there is no association."),
+             (f"The mean {b} is the same for every {a}", "The variables are categorical, so there are no means."),
+             ("The six cells of the table have equal expected counts", "Expected counts follow the row and column totals; they need not be equal."),
+             (f"In the sample, the distribution of {b} is the same in each row", "Hypotheses are about populations, not the sample.")]
+    return text(rng, design + " Which is the null hypothesis of the chi-square test?", right, wrong,
+                sub="choosing_a_test", tags=["chi_square", "hypotheses"],
+                why=("A test of independence starts from no association between the two variables in the population." if one else
+                     "A test of homogeneity starts from the same distribution of the response in each population."))
+
+
+def cs_conclude(rng, d):
+    """Conclusions, the meaning of the P-value, and the cell that matters most."""
+    if d == "hard":
+        ctx, rows, cols, n, exp, obs = _cs_draw(rng)
+        part = {(i, j): (obs[i][j] - exp[i][j]) ** 2 / exp[i][j] for i in range(2) for j in range(3)}
+        order = sorted(part, key=part.get, reverse=True)
+        if part[order[0]] - part[order[1]] < 0.15:
+            return cs_conclude(rng, d)
+        name = lambda ij: f"{ctx[1][ij[0]]}, {ctx[2][ij[1]]}"
+        top = order[0]
+        partner = (1 - top[0], top[1])                                    # same difference, larger expected count
+        biggest = max(part, key=lambda ij: obs[ij[0]][ij[1]])            # the largest observed count
+        wrong, seen = [], {top}
+        for ij, note in [(partner, "The difference is the same size there, but it is divided by a larger expected count."),
+                         (biggest, "A large count is not a large departure from what was expected.")] + \
+                        [(ij, "Compare (observed − expected)² ÷ expected for each cell.") for ij in order[1:]]:
+            if ij not in seen:
+                seen.add(ij)
+                wrong.append((name(ij), note))
+        cells = [[f"{obs[i][j]} ({exp[i][j]})" for j in range(3)] for i in range(2)]
+        stim = _cs_stim(ctx, rows, cols, cells, "Observed counts, with expected counts in parentheses", totals=False)
+        return text(rng, f"A chi-square test of {ctx[4]} and {ctx[5]} gives a small P-value. Which cell contributes the "
+                         f"most to the chi-square statistic?", name(top), wrong[:4],
+                    sub="conclusions", tags=["chi_square", "follow_up"], stim=stim,
+                    why=f"For {name(top)}, ({obs[top[0]][top[1]]} − {exp[top[0]][top[1]]})² ÷ {exp[top[0]][top[1]]} = "
+                        f"{dec(part[top])}, the largest of the six contributions.")
+    ctx = rng.choice(_CS)
+    a, b = ctx[4], ctx[5]
+    stat, p = rng.choice(_CS_PVALUES)
+    lead = (f"A chi-square test for independence of {a} and {b}, from a random sample of {ctx[3]}, gives "
+            f"χ² = {dec(stat, 1)} with 2 degrees of freedom and a P-value of {dec(p, 3)}. ")
+    if d == "easy":
+        reject = p < 0.05
+        yes = f"Reject the null hypothesis: there is convincing evidence that {a} and {b} are associated"
+        no = f"Do not reject the null hypothesis: there is not convincing evidence that {a} and {b} are associated"
+        return text(rng, lead + "At the 0.05 level, what should be concluded?", yes if reject else no,
+                    [(no if reject else yes, "Compare the P-value with 0.05."),
+                     (f"Accept the null hypothesis: there is convincing evidence that {a} and {b} are independent", "A test cannot prove the null hypothesis."),
+                     (f"Reject the null hypothesis: there is convincing evidence that {a} causes differences in {b}", "An association in a sample survey does not show cause."),
+                     (f"Reject the null hypothesis: there is convincing evidence that {a} and {b} are independent", "Rejecting the null hypothesis is evidence against independence.")],
+                    sub="conclusions", tags=["chi_square", "conclusion"],
+                    why=f"The P-value {dec(p, 3)} is {'less' if reject else 'greater'} than 0.05, so the null hypothesis of no "
+                        f"association is {'rejected' if reject else 'not rejected'}.")
+    return text(rng, lead + "Which is a correct interpretation of the P-value?",
+                f"If {a} and {b} were independent, a statistic of {dec(stat, 1)} or more would occur with probability {dec(p, 3)}",
+                [(f"Given these data, the probability that {a} and {b} are independent in the population is {dec(p, 3)}", "A P-value is computed assuming the null hypothesis; it is not the chance that it is true."),
+                 (f"Given these data, the probability that {a} and {b} are associated in the population is {dec(1 - p, 3)}", "A P-value is not the probability of either hypothesis."),
+                 (f"A proportion {dec(p, 3)} of the {ctx[3]} in the sample do not fit the pattern of an association", "The P-value describes the statistic, not individuals."),
+                 (f"If {a} and {b} were associated, a statistic of {dec(stat, 1)} or less would occur with probability {dec(p, 3)}", "The P-value assumes independence and counts statistics this large or larger.")],
+                sub="conclusions", tags=["chi_square", "p_value"],
+                why="A P-value is the probability, computed assuming the null hypothesis, of a statistic at least as extreme as the one observed.")
+
+
 def p2_test(rng, d):
     """Pooled two-proportion z test."""
     n = rng.choice([100, 200, 400])
@@ -1444,6 +1638,7 @@ FAMILIES = table_of(
     ("stat_ci_proportion", [ci_prop, ci_interpret, ci_size]),
     ("stat_test_proportion", [tp_stat, tp_conclude, tp_errors]),
     ("stat_two_proportions", [p2_interval, p2_test, p2_design]),
+    ("stat_chi_square", [cs_counts, cs_setup, cs_conclude]),
     # Unit 4
     ("stat_t_intervals", [tm_interval, tm_conditions, tm_width]),
     ("stat_t_tests", [tt_stat, tt_two, tt_conclude]),

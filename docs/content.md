@@ -50,8 +50,13 @@ question_types: [multiple_choice, student_produced, passage_reading,
 timed_test:
   intro: "This mirrors the Digital SAT: ..."
   modules:
-    - { name: "Reading & Writing — Module 1", domain: reading_writing, count: 27, minutes: 32 }
+    - { name: "Reading & Writing — Module 1", domain: reading_writing, count: 27, minutes: 32,
+        shares: { craft_and_structure: 28, information_and_ideas: 26,
+                  standard_english_conventions: 26, expression_of_ideas: 20 } }
     # ...
+    # shares (optional): the official weight of each section of the module's domain. The
+    # module is dealt in these proportions whatever the bank holds; a short section is
+    # made up from the others. AP courses take theirs from UNIT_WEIGHTS in ap_exams.py.
 # Score scale: sat_1600 (200-800 per section, summed), act_36 (1-36 per
 # section, composite = rounded mean of composite_domains) or percent.
 scoring:

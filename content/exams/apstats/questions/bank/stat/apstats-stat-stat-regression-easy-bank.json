@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line has slope 0.5. The mean of x is 26 and the mean of y is 84. What is the y-intercept?",
+    "prompt": "A least-squares line is predicted height of a tree = 3 + 1.5(age). What is the predicted height of a tree when age is 12?",
     "choices": [
       {
         "id": "A",
-        "text": "3.23",
-        "rationale": "Use a = ȳ − b·x̄."
+        "text": "21",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "84",
-        "rationale": "The line passes through (x̄, ȳ); solve for the intercept."
+        "text": "10.5",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "C",
-        "text": "97",
-        "rationale": "Subtract: a = ȳ − b·x̄."
+        "text": "18",
+        "rationale": "Add the intercept."
       },
       {
         "id": "D",
-        "text": "71",
-        "rationale": "Correct."
+        "text": "4.5",
+        "rationale": "Multiply the slope by the x-value."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The line passes through (x̄, ȳ): a = 84 − 0.5(26) = 71.",
+    "correct_choice": "A",
+    "explanation": "3 + 1.5(12) = 21 feet.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "intercept",
-      "family:rg_line"
+      "prediction",
+      "family:rg_predict"
     ],
-    "answer_verification": "71"
+    "answer_verification": "21"
   },
   {
     "question_id": "apstats-stat-stat-regression-easy-b0002",
@@ -56,31 +56,76 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "The scatterplot shows height of a tree and age for six trees, with the least-squares line. According to the line, what is the predicted height of a tree when age (years) is 6?",
+    "prompt": "A least-squares line is predicted exam score = 40 + 5(hours studied). What is the correct interpretation of the slope?",
     "choices": [
       {
         "id": "A",
-        "text": "10 m",
+        "text": "For each additional point of exam score, hours studied increases by 5",
+        "rationale": "The slope is change in y per unit of x."
+      },
+      {
+        "id": "B",
+        "text": "When hours studied is 0, the predicted exam score is 5 points",
+        "rationale": "That describes an intercept."
+      },
+      {
+        "id": "C",
+        "text": "For each additional hour, the predicted exam score increases by 40 points",
+        "rationale": "That number is the intercept."
+      },
+      {
+        "id": "D",
+        "text": "For each additional hour, the predicted exam score increases by 5 points",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The slope is the predicted change in the response for a one-unit increase in the explanatory variable.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "slope",
+      "family:rg_slope"
+    ],
+    "answer_verification": "For each additional hour, the predicted exam score increases by 5 points"
+  },
+  {
+    "question_id": "apstats-stat-stat-regression-easy-b0003",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u5",
+    "skill": "stat_regression",
+    "lesson_id": "apstats-stat-stat-regression-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "regression",
+    "prompt": "The scatterplot shows height of a tree and age for six trees, with the least-squares line. According to the line, what is the predicted height of a tree when age (years) is 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7 m",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "20 m",
-        "rationale": "That is double the answer: check each step of the calculation."
+        "text": "9 m",
+        "rationale": "Read the line above 4, not above 6."
       },
       {
         "id": "C",
-        "text": "14 m",
-        "rationale": "Read the height of the line against the vertical scale."
+        "text": "7.8 m",
+        "rationale": "That is the observed value for the data point at 4. The prediction is the height of the line."
       },
       {
         "id": "D",
-        "text": "13 m",
-        "rationale": "Read the line above 6, not above 8."
+        "text": "5 m",
+        "rationale": "Read the line above 4, not above 2."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Above 6 on the horizontal axis, the line is at a height of 10 m.",
+    "explanation": "Above 4 on the horizontal axis, the line is at a height of 7 m.",
     "estimated_time_seconds": 90,
     "tags": [
       "regression",
@@ -100,8 +145,8 @@
         "y_label": "Height (m)",
         "x_min": 0,
         "x_max": 12,
-        "y_min": 0.0,
-        "y_max": 20.0,
+        "y_min": 2.0,
+        "y_max": 16.0,
         "x_ticks": [
           0,
           2,
@@ -112,23 +157,25 @@
           12
         ],
         "y_ticks": [
-          0,
+          2,
           4,
+          6,
           8,
+          10,
           12,
-          16,
-          20
+          14,
+          16
         ],
         "lines": [
           {
             "points": [
               [
                 0,
-                1.0
+                3.0
               ],
               [
                 12,
-                19.0
+                15.0
               ]
             ],
             "color": "ink"
@@ -137,42 +184,42 @@
         "points": [
           {
             "x": 2,
-            "y": 4.0,
+            "y": 4.6,
             "color": "accent"
           },
           {
             "x": 4,
-            "y": 7.0,
+            "y": 7.8,
             "color": "accent"
           },
           {
             "x": 6,
-            "y": 9.2,
+            "y": 8.6,
             "color": "accent"
           },
           {
             "x": 8,
-            "y": 14.6,
+            "y": 10.6,
             "color": "accent"
           },
           {
             "x": 10,
-            "y": 15.2,
+            "y": 13.8,
             "color": "accent"
           },
           {
             "x": 12,
-            "y": 19.0,
+            "y": 14.6,
             "color": "accent"
           }
         ],
-        "alt": "Scatterplot of 6 points: (2, 4), (4, 7), (6, 9.2), (8, 14.6), (10, 15.2), (12, 19). The line runs from (0, 1) to (12, 19). Horizontal axis: Age (years), 0 to 12. Vertical axis: Height (m), 0 to 20."
+        "alt": "Scatterplot of 6 points: (2, 4.6), (4, 7.8), (6, 8.6), (8, 10.6), (10, 13.8), (12, 14.6). The line runs from (0, 3) to (12, 15). Horizontal axis: Age (years), 0 to 12. Vertical axis: Height (m), 2 to 16."
       }
     },
-    "answer_verification": "10 m"
+    "answer_verification": "7 m"
   },
   {
-    "question_id": "apstats-stat-stat-regression-easy-b0003",
+    "question_id": "apstats-stat-stat-regression-easy-b0004",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -183,41 +230,168 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line has slope 1.5. The mean of x is 20 and the mean of y is 59. What is the y-intercept?",
+    "prompt": "A least-squares line has slope 1.5. The mean of x is 23 and the mean of y is 42. What is the y-intercept?",
     "choices": [
       {
         "id": "A",
-        "text": "21.75",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "B",
-        "text": "2.95",
+        "text": "1.83",
         "rationale": "Use a = ȳ − b·x̄."
       },
       {
+        "id": "B",
+        "text": "42",
+        "rationale": "The line passes through (x̄, ȳ); solve for the intercept."
+      },
+      {
         "id": "C",
-        "text": "14.5",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "7.5",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "29",
-        "rationale": "Correct."
+        "text": "76.5",
+        "rationale": "Subtract: a = ȳ − b·x̄."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The line passes through (x̄, ȳ): a = 59 − 1.5(20) = 29.",
+    "correct_choice": "C",
+    "explanation": "The line passes through (x̄, ȳ): a = 42 − 1.5(23) = 7.5.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "intercept",
       "family:rg_line"
     ],
-    "answer_verification": "29"
+    "answer_verification": "7.5"
   },
   {
-    "question_id": "apstats-stat-stat-regression-easy-b0004",
+    "question_id": "apstats-stat-stat-regression-easy-b0005",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u5",
+    "skill": "stat_regression",
+    "lesson_id": "apstats-stat-stat-regression-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "regression",
+    "prompt": "The scatterplot shows weekly sales and advertising for six weeks, with the least-squares line. What is the slope of the line?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "30 units per hundred dollars",
+        "rationale": "Divide the change in height between two points on the line by the distance between them."
+      },
+      {
+        "id": "B",
+        "text": "15 units per hundred dollars",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "90 units per hundred dollars",
+        "rationale": "That is the whole rise or fall of the line. Divide it by the run."
+      },
+      {
+        "id": "D",
+        "text": "−15 units per hundred dollars",
+        "rationale": "Check whether the line rises or falls from left to right."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The line passes through (0, 40) and (6, 130), so its slope is (130 − 40) ÷ 6 = 15 units per hundred dollars.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "regression",
+      "slope",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_regression",
+      "family:sf_regression"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Weekly sales and advertising",
+        "x_label": "Advertising (hundreds of dollars)",
+        "y_label": "Weekly sales (units)",
+        "x_min": 0,
+        "x_max": 6,
+        "y_min": 40.0,
+        "y_max": 140.0,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          40,
+          60,
+          80,
+          100,
+          120,
+          140
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                40.0
+              ],
+              [
+                6,
+                130.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 55.0,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": 62.0,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": 101.0,
+            "color": "accent"
+          },
+          {
+            "x": 4,
+            "y": 100.0,
+            "color": "accent"
+          },
+          {
+            "x": 5,
+            "y": 99.0,
+            "color": "accent"
+          },
+          {
+            "x": 6,
+            "y": 138.0,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (1, 55), (2, 62), (3, 101), (4, 100), (5, 99), (6, 138). The line runs from (0, 40) to (6, 130). Horizontal axis: Advertising (hundreds of dollars), 0 to 6. Vertical axis: Weekly sales (units), 40 to 140."
+      }
+    },
+    "answer_verification": "15 units per hundred dollars"
+  },
+  {
+    "question_id": "apstats-stat-stat-regression-easy-b0006",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -237,8 +411,8 @@
       },
       {
         "id": "B",
-        "text": "When engine size is 0, the predicted fuel used per 100 km is 2 liters",
-        "rationale": "That describes an intercept."
+        "text": "For each additional liter of fuel used per 100 km, engine size increases by 2",
+        "rationale": "The slope is change in y per unit of x."
       },
       {
         "id": "C",
@@ -247,8 +421,8 @@
       },
       {
         "id": "D",
-        "text": "For each additional liter of fuel used per 100 km, engine size increases by 2",
-        "rationale": "The slope is change in y per unit of x."
+        "text": "When engine size is 0, the predicted fuel used per 100 km is 2 liters",
+        "rationale": "That describes an intercept."
       }
     ],
     "correct_choice": "A",
@@ -262,7 +436,7 @@
     "answer_verification": "For each additional liter, the predicted fuel used per 100 km increases by 2 liters"
   },
   {
-    "question_id": "apstats-stat-stat-regression-easy-b0005",
+    "question_id": "apstats-stat-stat-regression-easy-b0007",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -273,168 +447,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line has slope 0.5. The mean of x is 13 and the mean of y is 54. What is the y-intercept?",
+    "prompt": "A least-squares line is predicted fuel used per 100 km = 4 + 2(engine size). What is the predicted fuel used per 100 km when engine size is 4?",
     "choices": [
       {
         "id": "A",
-        "text": "47.5",
-        "rationale": "Correct."
+        "text": "24",
+        "rationale": "Multiply only the slope by x."
       },
       {
         "id": "B",
-        "text": "60.5",
-        "rationale": "Subtract: a = ȳ − b·x̄."
+        "text": "8",
+        "rationale": "Add the intercept."
       },
       {
         "id": "C",
-        "text": "4.15",
-        "rationale": "Use a = ȳ − b·x̄."
+        "text": "12",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "54",
-        "rationale": "The line passes through (x̄, ȳ); solve for the intercept."
+        "text": "6",
+        "rationale": "Multiply the slope by the x-value."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The line passes through (x̄, ȳ): a = 54 − 0.5(13) = 47.5.",
+    "correct_choice": "C",
+    "explanation": "4 + 2(4) = 12 liters.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "intercept",
-      "family:rg_line"
+      "prediction",
+      "family:rg_predict"
     ],
-    "answer_verification": "47.5"
+    "answer_verification": "12"
   },
   {
-    "question_id": "apstats-stat-stat-regression-easy-b0006",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u5",
-    "skill": "stat_regression",
-    "lesson_id": "apstats-stat-stat-regression-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "regression",
-    "prompt": "The scatterplot shows daily heating cost and outdoor temperature for six winter days, with the least-squares line. What is the slope of the line?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−0.75 dollars per °C",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−1.5 dollars per °C",
-        "rationale": "Divide the change in height between two points on the line by the distance between them."
-      },
-      {
-        "id": "C",
-        "text": "−18 dollars per °C",
-        "rationale": "That is the whole rise or fall of the line. Divide it by the run."
-      },
-      {
-        "id": "D",
-        "text": "0.75 dollars per °C",
-        "rationale": "Check whether the line rises or falls from left to right."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The line passes through (0, 32) and (24, 14), so its slope is (14 − 32) ÷ 24 = −0.75 dollars per °C.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "regression",
-      "slope",
-      "statistics",
-      "figure",
-      "graph",
-      "fig:sf_regression",
-      "family:sf_regression"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Heating cost and outdoor temperature",
-        "x_label": "Temperature (°C)",
-        "y_label": "Heating cost (dollars)",
-        "x_min": 0,
-        "x_max": 24,
-        "y_min": 12.0,
-        "y_max": 32.0,
-        "x_ticks": [
-          0,
-          4,
-          8,
-          12,
-          16,
-          20,
-          24
-        ],
-        "y_ticks": [
-          12,
-          16,
-          20,
-          24,
-          28,
-          32
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                32.0
-              ],
-              [
-                24,
-                14.0
-              ]
-            ],
-            "color": "ink"
-          }
-        ],
-        "points": [
-          {
-            "x": 4,
-            "y": 29.0,
-            "color": "accent"
-          },
-          {
-            "x": 8,
-            "y": 26.0,
-            "color": "accent"
-          },
-          {
-            "x": 12,
-            "y": 23.8,
-            "color": "accent"
-          },
-          {
-            "x": 16,
-            "y": 18.4,
-            "color": "accent"
-          },
-          {
-            "x": 20,
-            "y": 17.8,
-            "color": "accent"
-          },
-          {
-            "x": 24,
-            "y": 14.0,
-            "color": "accent"
-          }
-        ],
-        "alt": "Scatterplot of 6 points: (4, 29), (8, 26), (12, 23.8), (16, 18.4), (20, 17.8), (24, 14). The line runs from (0, 32) to (24, 14). Horizontal axis: Temperature (°C), 0 to 24. Vertical axis: Heating cost (dollars), 12 to 32."
-      }
-    },
-    "answer_verification": "−0.75 dollars per °C"
-  },
-  {
-    "question_id": "apstats-stat-stat-regression-easy-b0007",
+    "question_id": "apstats-stat-stat-regression-easy-b0008",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -449,18 +496,18 @@
     "choices": [
       {
         "id": "A",
+        "text": "For each additional cone of ice cream cones sold, temperature increases by 8",
+        "rationale": "The slope is change in y per unit of x."
+      },
+      {
+        "id": "B",
         "text": "For each additional degree, the predicted ice cream cones sold increases by 20 cones",
         "rationale": "That number is the intercept."
       },
       {
-        "id": "B",
+        "id": "C",
         "text": "For each additional degree, the predicted ice cream cones sold increases by 8 cones",
         "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "For each additional cone of ice cream cones sold, temperature increases by 8",
-        "rationale": "The slope is change in y per unit of x."
       },
       {
         "id": "D",
@@ -468,7 +515,7 @@
         "rationale": "That describes an intercept."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "C",
     "explanation": "The slope is the predicted change in the response for a one-unit increase in the explanatory variable.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -477,134 +524,6 @@
       "family:rg_slope"
     ],
     "answer_verification": "For each additional degree, the predicted ice cream cones sold increases by 8 cones"
-  },
-  {
-    "question_id": "apstats-stat-stat-regression-easy-b0008",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u5",
-    "skill": "stat_regression",
-    "lesson_id": "apstats-stat-stat-regression-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "regression",
-    "prompt": "The scatterplot shows taxi fare and distance for six taxi rides, with the least-squares line. What is the slope of the line?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−1.5 dollars per km",
-        "rationale": "Check whether the line rises or falls from left to right."
-      },
-      {
-        "id": "B",
-        "text": "0.5 dollars per km",
-        "rationale": "Close, but not what the numbers give: work the last step again."
-      },
-      {
-        "id": "C",
-        "text": "1.5 dollars per km",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.75 dollars per km",
-        "rationale": "Divide the change in height between two points on the line by the distance between them."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The line passes through (0, 3) and (12, 21), so its slope is (21 − 3) ÷ 12 = 1.5 dollars per km.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "regression",
-      "slope",
-      "statistics",
-      "figure",
-      "graph",
-      "fig:sf_regression",
-      "family:sf_regression"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Taxi fare and distance",
-        "x_label": "Distance (km)",
-        "y_label": "Fare (dollars)",
-        "x_min": 0,
-        "x_max": 12,
-        "y_min": 0.0,
-        "y_max": 24.0,
-        "x_ticks": [
-          0,
-          2,
-          4,
-          6,
-          8,
-          10,
-          12
-        ],
-        "y_ticks": [
-          0,
-          4,
-          8,
-          12,
-          16,
-          20,
-          24
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                3.0
-              ],
-              [
-                12,
-                21.0
-              ]
-            ],
-            "color": "ink"
-          }
-        ],
-        "points": [
-          {
-            "x": 2,
-            "y": 6.0,
-            "color": "accent"
-          },
-          {
-            "x": 4,
-            "y": 9.8,
-            "color": "accent"
-          },
-          {
-            "x": 6,
-            "y": 10.4,
-            "color": "accent"
-          },
-          {
-            "x": 8,
-            "y": 15.8,
-            "color": "accent"
-          },
-          {
-            "x": 10,
-            "y": 18.0,
-            "color": "accent"
-          },
-          {
-            "x": 12,
-            "y": 21.0,
-            "color": "accent"
-          }
-        ],
-        "alt": "Scatterplot of 6 points: (2, 6), (4, 9.8), (6, 10.4), (8, 15.8), (10, 18), (12, 21). The line runs from (0, 3) to (12, 21). Horizontal axis: Distance (km), 0 to 12. Vertical axis: Fare (dollars), 0 to 24."
-      }
-    },
-    "answer_verification": "1.5 dollars per km"
   },
   {
     "question_id": "apstats-stat-stat-regression-easy-b0009",
@@ -618,38 +537,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line has slope 2. The mean of x is 23 and the mean of y is 47. What is the y-intercept?",
+    "prompt": "A least-squares line is predicted weekly sales = 120 + 15(advertising). What is the predicted weekly sales when advertising is 5?",
     "choices": [
       {
         "id": "A",
-        "text": "93",
-        "rationale": "Subtract: a = ȳ − b·x̄."
+        "text": "75",
+        "rationale": "Add the intercept."
       },
       {
         "id": "B",
-        "text": "47",
-        "rationale": "The line passes through (x̄, ȳ); solve for the intercept."
+        "text": "135",
+        "rationale": "Multiply the slope by the x-value."
       },
       {
         "id": "C",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "675",
+        "rationale": "Multiply only the slope by x."
       },
       {
         "id": "D",
-        "text": "2.04",
-        "rationale": "Use a = ȳ − b·x̄."
+        "text": "195",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The line passes through (x̄, ȳ): a = 47 − 2(23) = 1.",
+    "correct_choice": "D",
+    "explanation": "120 + 15(5) = 195 units.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "intercept",
-      "family:rg_line"
+      "prediction",
+      "family:rg_predict"
     ],
-    "answer_verification": "1"
+    "answer_verification": "195"
   },
   {
     "question_id": "apstats-stat-stat-regression-easy-b0010",
@@ -663,38 +582,121 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line is predicted height of a tree = 3 + 1.5(age). What is the predicted height of a tree when age is 7?",
+    "prompt": "The scatterplot shows test score and hours studied for six students, with the least-squares line. According to the line, what is the predicted test score when hours studied is 2?",
     "choices": [
       {
         "id": "A",
-        "text": "13.5",
-        "rationale": "Correct."
+        "text": "45 points",
+        "rationale": "Read the line above 2, not above 1."
       },
       {
         "id": "B",
-        "text": "4.5",
-        "rationale": "Multiply the slope by the x-value."
+        "text": "46 points",
+        "rationale": "That is the observed value for the data point at 2. The prediction is the height of the line."
       },
       {
         "id": "C",
-        "text": "31.5",
-        "rationale": "Multiply only the slope by x."
+        "text": "50 points",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "10.5",
-        "rationale": "Add the intercept."
+        "text": "55 points",
+        "rationale": "Read the line above 2, not above 3."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "3 + 1.5(7) = 13.5 feet.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Above 2 on the horizontal axis, the line is at a height of 50 points.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "statistics",
+      "regression",
       "prediction",
-      "family:rg_predict"
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_regression",
+      "family:sf_regression"
     ],
-    "answer_verification": "13.5"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Test score and hours studied",
+        "x_label": "Hours studied",
+        "y_label": "Test score (points)",
+        "x_min": 0,
+        "x_max": 6,
+        "y_min": 40.0,
+        "y_max": 70.0,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                40.0
+              ],
+              [
+                6,
+                70.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 47.0,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": 46.0,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": 55.0,
+            "color": "accent"
+          },
+          {
+            "x": 4,
+            "y": 64.0,
+            "color": "accent"
+          },
+          {
+            "x": 5,
+            "y": 63.0,
+            "color": "accent"
+          },
+          {
+            "x": 6,
+            "y": 70.0,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (1, 47), (2, 46), (3, 55), (4, 64), (5, 63), (6, 70). The line runs from (0, 40) to (6, 70). Horizontal axis: Hours studied, 0 to 6. Vertical axis: Test score (points), 40 to 70."
+      }
+    },
+    "answer_verification": "50 points"
   },
   {
     "question_id": "apstats-stat-stat-regression-easy-b0011",
@@ -708,35 +710,35 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "The scatterplot shows value of a used car and age for six used cars, with the least-squares line. According to the line, what is the predicted value of a used car when age (years) is 5?",
+    "prompt": "The scatterplot shows value of a used car and age for six used cars, with the least-squares line. What is the slope of the line?",
     "choices": [
       {
         "id": "A",
-        "text": "12 thousand dollars",
-        "rationale": "Read the line above 5, not above 4."
-      },
-      {
-        "id": "B",
-        "text": "10 thousand dollars",
+        "text": "−1 thousand dollars per year",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "−2 thousand dollars per year",
+        "rationale": "Divide the change in height between two points on the line by the distance between them."
+      },
+      {
         "id": "C",
-        "text": "8 thousand dollars",
-        "rationale": "Read the line above 5, not above 6."
+        "text": "1 thousand dollars per year",
+        "rationale": "Check whether the line rises or falls from left to right."
       },
       {
         "id": "D",
-        "text": "9.2 thousand dollars",
-        "rationale": "That is the observed value for the data point at 5. The prediction is the height of the line."
+        "text": "−6 thousand dollars per year",
+        "rationale": "That is the whole rise or fall of the line. Divide it by the run."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Above 5 on the horizontal axis, the line is at a height of 10 thousand dollars.",
+    "correct_choice": "A",
+    "explanation": "The line passes through (0, 20) and (6, 14), so its slope is (14 − 20) ÷ 6 = −1 thousand dollars per year.",
     "estimated_time_seconds": 90,
     "tags": [
       "regression",
-      "prediction",
+      "slope",
       "statistics",
       "figure",
       "graph",
@@ -752,7 +754,7 @@
         "y_label": "Value (thousands of dollars)",
         "x_min": 0,
         "x_max": 6,
-        "y_min": 8.0,
+        "y_min": 14.0,
         "y_max": 20.0,
         "x_ticks": [
           0,
@@ -764,12 +766,12 @@
           6
         ],
         "y_ticks": [
-          8,
-          10,
-          12,
           14,
+          15,
           16,
+          17,
           18,
+          19,
           20
         ],
         "lines": [
@@ -781,7 +783,7 @@
               ],
               [
                 6,
-                8.0
+                14.0
               ]
             ],
             "color": "ink"
@@ -790,39 +792,39 @@
         "points": [
           {
             "x": 1,
-            "y": 18.8,
+            "y": 19.2,
             "color": "accent"
           },
           {
             "x": 2,
-            "y": 14.4,
+            "y": 17.6,
             "color": "accent"
           },
           {
             "x": 3,
-            "y": 14.0,
+            "y": 17.2,
             "color": "accent"
           },
           {
             "x": 4,
-            "y": 13.6,
+            "y": 16.2,
             "color": "accent"
           },
           {
             "x": 5,
-            "y": 9.2,
+            "y": 14.6,
             "color": "accent"
           },
           {
             "x": 6,
-            "y": 8.0,
+            "y": 14.2,
             "color": "accent"
           }
         ],
-        "alt": "Scatterplot of 6 points: (1, 18.8), (2, 14.4), (3, 14), (4, 13.6), (5, 9.2), (6, 8). The line runs from (0, 20) to (6, 8). Horizontal axis: Age (years), 0 to 6. Vertical axis: Value (thousands of dollars), 8 to 20."
+        "alt": "Scatterplot of 6 points: (1, 19.2), (2, 17.6), (3, 17.2), (4, 16.2), (5, 14.6), (6, 14.2). The line runs from (0, 20) to (6, 14). Horizontal axis: Age (years), 0 to 6. Vertical axis: Value (thousands of dollars), 14 to 20."
       }
     },
-    "answer_verification": "10 thousand dollars"
+    "answer_verification": "−1 thousand dollars per year"
   },
   {
     "question_id": "apstats-stat-stat-regression-easy-b0012",
@@ -836,37 +838,119 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line is predicted exam score = 40 + 5(hours studied). What is the correct interpretation of the slope?",
+    "prompt": "The scatterplot shows energy used and time on a treadmill for six workouts, with the least-squares line. According to the line, what is the predicted energy used when time (minutes) is 15?",
     "choices": [
       {
         "id": "A",
-        "text": "For each additional hour, the predicted exam score increases by 40 points",
-        "rationale": "That number is the intercept."
-      },
-      {
-        "id": "B",
-        "text": "For each additional hour, the predicted exam score increases by 5 points",
+        "text": "500 kilojoules",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "580 kilojoules",
+        "rationale": "That is the observed value for the data point at 15. The prediction is the height of the line."
+      },
+      {
         "id": "C",
-        "text": "When hours studied is 0, the predicted exam score is 5 points",
-        "rationale": "That describes an intercept."
+        "text": "650 kilojoules",
+        "rationale": "Read the line above 15, not above 20."
       },
       {
         "id": "D",
-        "text": "For each additional point of exam score, hours studied increases by 5",
-        "rationale": "The slope is change in y per unit of x."
+        "text": "700 kilojoules",
+        "rationale": "Read the height of the line against the vertical scale."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The slope is the predicted change in the response for a one-unit increase in the explanatory variable.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Above 15 on the horizontal axis, the line is at a height of 500 kilojoules.",
+    "estimated_time_seconds": 90,
     "tags": [
+      "regression",
+      "prediction",
       "statistics",
-      "slope",
-      "family:rg_slope"
+      "figure",
+      "graph",
+      "fig:sf_regression",
+      "family:sf_regression"
     ],
-    "answer_verification": "For each additional hour, the predicted exam score increases by 5 points"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Energy used and time on a treadmill",
+        "x_label": "Time (minutes)",
+        "y_label": "Energy used (kilojoules)",
+        "x_min": 0,
+        "x_max": 30,
+        "y_min": 0.0,
+        "y_max": 1000.0,
+        "x_ticks": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "y_ticks": [
+          0,
+          200,
+          400,
+          600,
+          800,
+          1000
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                50.0
+              ],
+              [
+                30,
+                950.0
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 5,
+            "y": 280.0,
+            "color": "accent"
+          },
+          {
+            "x": 10,
+            "y": 190.0,
+            "color": "accent"
+          },
+          {
+            "x": 15,
+            "y": 580.0,
+            "color": "accent"
+          },
+          {
+            "x": 20,
+            "y": 650.0,
+            "color": "accent"
+          },
+          {
+            "x": 25,
+            "y": 800.0,
+            "color": "accent"
+          },
+          {
+            "x": 30,
+            "y": 950.0,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 6 points: (5, 280), (10, 190), (15, 580), (20, 650), (25, 800), (30, 950). The line runs from (0, 50) to (30, 950). Horizontal axis: Time (minutes), 0 to 30. Vertical axis: Energy used (kilojoules), 0 to 1000."
+      }
+    },
+    "answer_verification": "500 kilojoules"
   }
 ]

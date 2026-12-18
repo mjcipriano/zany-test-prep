@@ -130,6 +130,16 @@ TEACHING_AP2 = {
          "First decide the structure: one sample, two independent samples, or paired data."],
         "60 of 100 improve with a treatment and 40 of 100 with a placebo. Pooled p̂ = 100/200 = 0.5; "
         "SE = √(0.5 × 0.5 × (1/100 + 1/100)) = 0.0707; z = 0.20/0.0707 = 2.83."),
+    "stat_chi_square": card(
+        "Chi-Square Tests for Two-Way Tables",
+        "A chi-square test compares the counts in a two-way table with the counts expected if there were no association.",
+        ["Expected count = row total × column total ÷ table total.",
+         "χ² adds (observed − expected)² ÷ expected over every cell; df = (rows − 1)(columns − 1).",
+         "One sample classified on two variables: a test for independence. Separate samples from each group: a test for homogeneity.",
+         "Condition: every expected count is at least 5. Observed counts may be smaller.",
+         "A small P-value is evidence of an association; it does not show cause, and a large one does not prove independence."],
+        "200 students: 80 in grade 9, and 50 who choose pizza. Expected grade 9 and pizza = 80 × 50 ÷ 200 = 20. "
+        "If 26 were observed, that cell adds (26 − 20)² ÷ 20 = 1.8 to χ²."),
     "stat_t_intervals": card(
         "Confidence Intervals for a Mean",
         "When the population standard deviation is unknown, estimate a mean with a t interval.",

@@ -62,6 +62,66 @@ ContentBundle _bundle(Map<String, int> perDomain, {String? only}) =>
       ],
     });
 
+/// One domain, "d", whose sections hold the given numbers of questions,
+/// difficulties cycling easy/medium/hard within each section.
+ContentBundle _sectionedBundle(Map<String, int> perSection) =>
+    ContentBundle.fromJson({
+      'exam': {
+        'exam_id': 'x',
+        'exam_name': 'One domain whose sections differ in size',
+        'domains': ['d'],
+      },
+      'skills': {
+        'domains': [
+          {
+            'id': 'd',
+            'name': 'd',
+            'sections': [
+              for (final s in perSection.keys)
+                {
+                  'id': s,
+                  'name': s,
+                  'skills': [
+                    {'id': 'k$s', 'name': 'k$s'},
+                  ],
+                },
+            ],
+          },
+        ],
+      },
+      'lessons': [],
+      'questions': [
+        for (final e in perSection.entries)
+          for (var i = 0; i < e.value; i++)
+            {
+              'question_id': '${e.key}-$i',
+              'exam_id': 'x',
+              'domain': 'd',
+              'section': e.key,
+              'skill': 'k${e.key}',
+              'lesson_id': 'l',
+              'difficulty': _difficulties[i % 3],
+              'question_type': 'multiple_choice',
+              'estimated_time_seconds': 30,
+              'prompt': 'p',
+              'explanation': 'e',
+              'choices': [
+                {'id': 'A', 'text': 'a', 'rationale': 'r'},
+                {'id': 'B', 'text': 'b', 'rationale': 'r'},
+              ],
+              'correct_choice': 'A',
+            },
+      ],
+    });
+
+Map<String, int> _bySection(List<Question> qs) {
+  final out = <String, int>{};
+  for (final q in qs) {
+    out[q.section] = (out[q.section] ?? 0) + 1;
+  }
+  return out;
+}
+
 const _satModules = [
   TestModule(name: 'RW1', domain: 'reading_writing', count: 27, minutes: 32),
   TestModule(name: 'RW2', domain: 'reading_writing', count: 27, minutes: 32),
@@ -87,6 +147,161 @@ bool _ascending(List<Question> qs) {
 }
 
 void main() {
+  group('section shares', () {
+    const shares = {'a': 1.0, 'b': 2.0, 'c': 1.0};
+
+    test('a linear module is dealt in the shares, whatever the pool', () {
+      final bundle = _sectionedBundle({'a': 200, 'b': 20, 'c': 20});
+      final a = TestAssembler(
+        bundle.questions,
+        const TimedTestPlan(
+          modules: [
+            TestModule(
+              name: 'M',
+              domain: 'd',
+              count: 20,
+              minutes: 20,
+              shares: shares,
+            ),
+          ],
+        ),
+        Random(3),
+      );
+      final module = a.buildModule(0);
+      expect(_bySection(module), {'a': 5, 'b': 10, 'c': 5});
+      expect(module.map((q) => q.id).toSet(), hasLength(20));
+    });
+
+    test('without shares the pool decides, as before', () {
+      final bundle = _sectionedBundle({'a': 200, 'b': 20, 'c': 20});
+      final a = TestAssembler(
+        bundle.questions,
+        const TimedTestPlan(
+          modules: [
+            TestModule(name: 'Module', domain: 'd', count: 20, minutes: 20),
+          ],
+        ),
+        Random(3),
+      );
+      expect(_bySection(a.buildModule(0))['a'], greaterThan(10));
+    });
+
+    test('a section that runs short is made up from the others', () {
+      final bundle = _sectionedBundle({'a': 100, 'b': 4, 'c': 100});
+      final a = TestAssembler(
+        bundle.questions,
+        const TimedTestPlan(
+          modules: [
+            TestModule(
+              name: 'M',
+              domain: 'd',
+              count: 20,
+              minutes: 20,
+              shares: shares,
+            ),
+          ],
+        ),
+        Random(3),
+      );
+      final module = a.buildModule(0);
+      expect(module, hasLength(20));
+      expect(_bySection(module)['b'], 4);
+    });
+
+    test('adaptive modules keep the shares and the difficulty mix', () {
+      final bundle = _sectionedBundle({'a': 300, 'b': 30});
+      const even = {'a': 1.0, 'b': 1.0};
+      final a = TestAssembler(
+        bundle.questions,
+        const TimedTestPlan(
+          modules: [
+            TestModule(
+              name: 'M1',
+              domain: 'd',
+              count: 12,
+              minutes: 20,
+              shares: even,
+            ),
+            TestModule(
+              name: 'M2',
+              domain: 'd',
+              count: 12,
+              minutes: 20,
+              shares: even,
+            ),
+          ],
+          adaptive: AdaptiveSpec(enabled: true),
+        ),
+        Random(5),
+      );
+      final first = a.buildModule(0);
+      expect(_bySection(first), {'a': 6, 'b': 6});
+      expect(_mix(first), {
+        Difficulty.easy: 4,
+        Difficulty.medium: 4,
+        Difficulty.hard: 4,
+      });
+      expect(_ascending(first), isTrue);
+      final second = a.buildModule(1, route: SectionRoute.harder);
+      expect(_bySection(second), {'a': 6, 'b': 6});
+      expect(_mix(second), {
+        Difficulty.easy: 2,
+        Difficulty.medium: 4,
+        Difficulty.hard: 6,
+      });
+      expect(_ascending(second), isTrue);
+    });
+
+    test('uneven shares still give the module its size and its mix', () {
+      final bundle = _sectionedBundle({'a': 90, 'b': 90, 'c': 90, 'e': 90});
+      const sat = {'a': 28.0, 'b': 26.0, 'c': 26.0, 'e': 20.0};
+      final a = TestAssembler(
+        bundle.questions,
+        const TimedTestPlan(
+          modules: [
+            TestModule(
+              name: 'M1',
+              domain: 'd',
+              count: 27,
+              minutes: 32,
+              shares: sat,
+            ),
+            TestModule(
+              name: 'M2',
+              domain: 'd',
+              count: 27,
+              minutes: 32,
+              shares: sat,
+            ),
+          ],
+          adaptive: AdaptiveSpec(enabled: true),
+        ),
+        Random(7),
+      );
+      final module = a.buildModule(0);
+      expect(module, hasLength(27));
+      expect(_bySection(module), {'a': 8, 'b': 7, 'c': 7, 'e': 5});
+      expect(_mix(module), {
+        Difficulty.easy: 9,
+        Difficulty.medium: 9,
+        Difficulty.hard: 9,
+      });
+      expect(_ascending(module), isTrue);
+    });
+
+    test('shares are read from exam.yaml', () {
+      final m = TestModule.fromJson({
+        'name': 'M',
+        'domain': 'd',
+        'count': 10,
+        'minutes': 10,
+        'shares': {'a': 35, 'b': 15.5},
+      });
+      expect(m.shares, {'a': 35.0, 'b': 15.5});
+      expect(TestModule.fromJson({'domain': 'd'}).shares, isEmpty);
+    });
+  });
+
   group('linear plans (ACT) deal at random per domain', () {
     test('deals distinct questions into each module by domain', () {
       final bundle = _bundle({'math': 60, 'reading_writing': 60});

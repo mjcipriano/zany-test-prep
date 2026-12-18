@@ -26,7 +26,44 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.8.1)
+## Latest state (v3.9.0)
+
+Released from the branch `feat/test-weights`, merged at the owner's word ("fix and fill
+the gaps, release right after, don't wait") on 2026-12-18.
+
+- **Practice tests are dealt by the official weights** (gap A of the report). A module in
+  `exam.yaml` may carry `shares`, the weight of each section of its domain; the assembler
+  (`lib/domain/services/timed_test.dart`) deals each section its share by largest
+  remainder, in the module's difficulty mix on adaptive tests, makes up a short section
+  from the others, and shows the questions mixed. Without `shares` nothing changes. Set
+  for SAT, PSAT and PSAT 8/9 (the four content domains of each section; PSAT 8/9 Math has
+  its own weights), ACT English, Math and Science (midpoints of ACT's ranges) and 17 AP
+  courses (`UNIT_WEIGHTS`, midpoints of each unit's range). Before, an SAT Reading and
+  Writing section was about 44 grammar questions of 54; now 14. Dart unit tests cover a
+  linear module, an adaptive pair, a short section and the settings parser; a tooling
+  test checks that every share names a real section and that the bank can fill it.
+- **AP Statistics: chi-square tests for two-way tables** (Topics 3.14 and 3.15), a new
+  skill `stat_chi_square` with a lesson and 72 questions: expected counts, a cell's
+  contribution, the large-counts condition judged on expected counts, degrees of
+  freedom, independence against homogeneity, the null hypothesis, conclusions, the
+  meaning of the P-value, the cell that contributes most. Every answer is recomputed in
+  `tools/tests/test_report_fixes.py`. The course is now 1,220 questions.
+- **SAT, PSAT and ACT: a practice bank for circles, right triangles and trigonometry.**
+  These three skills had 24 lesson questions each and no bank, so about one practice
+  test in five met one of them. Each now has 60 a tier (40 on the PSAT) from its
+  existing seven, six and eight families, drawn from the skill's own stream
+  (`SkillSpec.own_bank`), so no existing question changed: 540 new questions on the
+  SAT, 360 on the PSAT, 540 on the ACT. The PSAT 8/9, which does not test circles or
+  trigonometry, keeps them as lessons only. The answer-key audit passes for all three
+  exams; fourteen samples were worked by hand.
+- **Checks.** Tooling suite passes (521 tests); validator: 23 of 23 exams pass with no
+  warnings; `automated_checks.py` reports no failures for SAT, PSAT and ACT. Flutter
+  tests run in CI.
+- **Not done.** Everything else in `docs/gap-report.md`: the reading, passage, source and
+  data content (C), reasoning families and a real hard tier (B, D), missing topics (E),
+  PSAT scope (F), free-response substitutes and calculator pools (H), the rest of E8.
+
+## State at v3.8.1
 
 Released from the branch `fix/report-errors`, merged at the owner's word ("fix and fill
 the gaps, release right after, don't wait") on 2026-12-18. It carries the gap report

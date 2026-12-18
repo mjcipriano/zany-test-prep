@@ -231,5 +231,139 @@ class SpellingTests(unittest.TestCase):
                     self.assertIsNone(british.search(blob), blob)
 
 
+class ChiSquareTests(unittest.TestCase):
+    """Chi-square tests for two-way tables (AP Statistics Topics 3.14 and 3.15): every
+    answer worked out again from the table as printed."""
+
+    def grid(self, body):
+        t = body["stimulus"]["table"]
+        cols = [h for h in t["headers"][1:] if h != "Total"]
+        rows = [r for r in t["rows"] if r[0] != "Total"]
+        return [r[0] for r in rows], cols, [[c for c in r[1:1 + len(cols)]] for r in rows]
+
+    def expected(self, cells):
+        rows, cols, n = [sum(r) for r in cells], [sum(c) for c in zip(*cells)], sum(map(sum, cells))
+        return [[r * c / n for c in cols] for r in rows]
+
+    def test_expected_counts_and_contributions(self):
+        for tier in ("easy", "medium"):
+            for body in draws(stats_gen.cs_counts, tier, 200, 101):
+                names, cols, cells = self.grid(body)
+                cells = [[int(v) for v in r] for r in cells]
+                exp = self.expected(cells)
+                row, col = re.search(r"(?:for|cell) ([^,?]+), ([^?]+?)(?:\?| contribute)", body["prompt"]).groups()
+                i, j = names.index(row), cols.index(col)
+                want = exp[i][j] if tier == "easy" else (cells[i][j] - exp[i][j]) ** 2 / exp[i][j]
+                self.assertAlmostEqual(number(right(body)), want, delta=0.006, msg=body["prompt"])
+                values = [number(c["text"]) for c in body["choices"]]
+                self.assertEqual(len(set(values)), 4, body["prompt"])
+
+    def test_the_condition_is_judged_on_expected_counts(self):
+        seen = set()
+        for body in draws(stats_gen.cs_counts, "hard", 200, 102):
+            names, cols, cells = self.grid(body)
+            exp = self.expected([[int(v) for v in r] for r in cells])
+            low = min(min(r) for r in exp)
+            i, j = next((a, b) for a in range(2) for b in range(3) if exp[a][b] == low)
+            key = right(body)
+            self.assertEqual(key.startswith("Yes"), low >= 5, key)
+            self.assertIn(f"{names[i]}, {cols[j]}", key)
+            self.assertAlmostEqual(number(re.search(r"is ([\d.]+), which", key).group(1)), low, delta=0.06)
+            seen.add(key.startswith("Yes"))
+        self.assertEqual(seen, {True, False})
+
+    def test_degrees_of_freedom(self):
+        for body in draws(stats_gen.cs_setup, "easy", 120, 103):
+            r, c = map(int, re.findall(r"\((\d) categories\)", body["prompt"]))
+            self.assertEqual(number(right(body)), (r - 1) * (c - 1), body["prompt"])
+
+    def test_the_test_and_its_null_hypothesis_follow_the_design(self):
+        for tier in ("medium", "hard"):
+            for body in draws(stats_gen.cs_setup, tier, 120, 104):
+                one = body["prompt"].startswith("One random sample")
+                self.assertNotEqual(one, body["prompt"].startswith("Separate random samples"))
+                key = right(body)
+                if tier == "medium":
+                    self.assertEqual(key, "A chi-square test for " + ("independence" if one else "homogeneity"))
+                else:
+                    self.assertEqual("independent" in key, one, key)
+                    self.assertEqual("same in the two populations" in key, not one, key)
+
+    def test_conclusions_follow_the_p_value(self):
+        for body in draws(stats_gen.cs_conclude, "easy", 200, 105):
+            p = number(re.search(r"P-value of ([\d.]+)\. ", body["prompt"]).group(1))
+            self.assertEqual(right(body).startswith("Reject the null hypothesis: there is convincing"), p < 0.05, body["prompt"])
+            self.assertEqual(right(body).startswith("Do not reject"), p >= 0.05, body["prompt"])
+
+    def test_p_values_are_those_of_two_degrees_of_freedom(self):
+        import math
+        for stat, p in stats_gen._CS_PVALUES:
+            self.assertAlmostEqual(math.exp(-stat / 2), p, delta=0.0006)
+
+    def test_the_cell_that_contributes_most(self):
+        for body in draws(stats_gen.cs_conclude, "hard", 200, 106):
+            names, cols, cells = self.grid(body)
+            part = {}
+            for i, r in enumerate(cells):
+                for j, cell in enumerate(r):
+                    o, e = map(float, re.fullmatch(r"(\d+) \((\d+)\)", cell).groups())
+                    part[f"{names[i]}, {cols[j]}"] = (o - e) ** 2 / e
+            best = max(part, key=part.get)
+            self.assertEqual(right(body), best, body["prompt"])
+            self.assertGreater(part[best] - sorted(part.values())[-2], 0.1)
+            self.assertEqual(len({c["text"] for c in body["choices"]}), 4)
+            self.assertLessEqual(max(len(" ".join(r)) for r in body["stimulus"]["table"]["rows"]), 34)
+
+    def test_expected_counts_printed_are_the_true_ones(self):
+        for body in draws(stats_gen.cs_conclude, "hard", 100, 107):
+            names, cols, cells = self.grid(body)
+            obs = [[int(c.split()[0]) for c in r] for r in cells]
+            shown = [[float(c.split("(")[1].rstrip(")")) for c in r] for r in cells]
+            for a, b in zip(self.expected(obs), shown):
+                for x, y in zip(a, b):
+                    self.assertAlmostEqual(x, y, places=9)
+
+
+class PracticeTestShareTests(unittest.TestCase):
+    """The practice test of each exam is dealt by the official weights (gap report, A)."""
+
+    def test_every_share_names_a_section_of_its_module_and_none_is_left_out(self):
+        import yaml
+        seen = 0
+        for exam_dir in sorted((helpers.ROOT / "content" / "exams").iterdir()):
+            exam = yaml.safe_load((exam_dir / "exam.yaml").read_text())
+            skills = yaml.safe_load((exam_dir / "skills.yaml").read_text())
+            sections = {d["id"]: {s["id"] for s in d["sections"]} for d in skills["domains"]}
+            for module in exam["timed_test"]["modules"]:
+                shares = module.get("shares")
+                if exam_dir.name in ("aplang", "aplit") or (exam_dir.name == "act" and module["domain"] == "reading"):
+                    self.assertIsNone(shares, f"{exam_dir.name}: dealt by passage set")
+                    continue
+                self.assertTrue(shares, f"{exam_dir.name} {module['name']}: no shares")
+                self.assertEqual(set(shares), sections[module["domain"]], f"{exam_dir.name} {module['name']}")
+                self.assertTrue(all(v > 0 for v in shares.values()))
+                self.assertAlmostEqual(sum(shares.values()), 100, delta=20, msg=exam_dir.name)
+                seen += 1
+        self.assertGreater(seen, 30)
+
+    def test_the_bank_can_fill_each_share_of_one_test(self):
+        """Each section holds at least as many questions as one practice test asks of it."""
+        import yaml
+        for exam_dir in sorted((helpers.ROOT / "content" / "exams").iterdir()):
+            exam = yaml.safe_load((exam_dir / "exam.yaml").read_text())
+            have = collections.Counter()
+            for path in exam_dir.glob("questions/**/*.json"):
+                for q in json.loads(path.read_text()):
+                    have[(q["domain"], q["section"])] += 1
+            need = collections.Counter()
+            for module in exam["timed_test"]["modules"]:
+                shares = module.get("shares") or {}
+                total = sum(shares.values())
+                for section, weight in shares.items():
+                    need[(module["domain"], section)] += module["count"] * weight / total
+            for key, n in need.items():
+                self.assertGreaterEqual(have[key], n, f"{exam_dir.name}: {key}")
+
+
 if __name__ == "__main__":
     unittest.main()

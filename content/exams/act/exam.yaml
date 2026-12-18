@@ -4,7 +4,7 @@ exam_name: "ACT"
 display_name: "ACT"
 tagline: "English, Math, Reading & Science"
 enabled: true
-content_version: "2.8.0"   # bump whenever content changes (tools/build_bundle.py enforces it)
+content_version: "2.9.0"   # bump whenever content changes (tools/build_bundle.py enforces it)
 description: >
   Original, ACT-style practice covering all four sections: English, Math,
   Reading, and Science. All content is original and contains no copyrighted
@@ -28,10 +28,17 @@ timed_test:
     This mirrors the ACT: four timed sections — English, Math, Reading, and
     Science — taken in order.
   modules:
-    - { name: "English", domain: english, count: 50, minutes: 35 }
-    - { name: "Math", domain: math, count: 45, minutes: 50 }
+    # shares: the official weight of each reporting category, as the midpoint of ACT's
+    # range (act.org, read December 2026). Each section is dealt in these proportions,
+    # whatever the number of questions each category has in the bank. Math's five
+    # categories are the parts of Preparing for Higher Math. Reading is dealt by passage.
+    - { name: "English", domain: english, count: 50, minutes: 35,
+        shares: { production_of_writing: 40.5, knowledge_of_language: 20.5, conventions_of_standard_english: 40.5 } }
+    - { name: "Math", domain: math, count: 45, minutes: 50,
+        shares: { number_and_quantity: 11, algebra: 18.5, functions: 18.5, geometry: 18.5, statistics_probability: 13.5 } }
     - { name: "Reading", domain: reading, count: 36, minutes: 40 }
-    - { name: "Science", domain: science, count: 40, minutes: 40 }
+    - { name: "Science", domain: science, count: 40, minutes: 40,
+        shares: { interpretation_of_data: 44, scientific_investigation: 25, evaluation_of_models: 31 } }
 # Reading reuses the shared authored passage pool (one item per passage per
 # skill), so its floor is lower than the generated domains'.
 validation:

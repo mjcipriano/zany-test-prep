@@ -92,6 +92,11 @@ SectionRoute routeFor(int correct, int total, AdaptiveSpec spec) {
 /// questions fill the rest. Adaptive (difficulty-mixed) modules use singles
 /// only, since a set spans several difficulties.
 ///
+/// A module that sets `shares` is dealt in those proportions by section (the
+/// official weights of the units or content domains), so a practice test is
+/// balanced like the real one however many questions each section has in
+/// the pool. A section that runs short is made up from the others.
+///
 /// All randomness comes from the injected [Random] (shuffled once, up front),
 /// so the same seed, pool and routes always produce the same test. No
 /// question is used twice in one test; a module is simply shorter when its
@@ -155,6 +160,7 @@ class TestAssembler {
       mix = null;
     }
 
+    final targets = _targets(m);
     final picked = <Question>[];
     void take(Iterable<Question> from, int n) {
       var left = n;
@@ -200,10 +206,21 @@ class TestAssembler {
       }
       final reserved = m.quotas.fold<int>(0, (sum, q) => sum + q.count);
       final quotaTags = {for (final q in m.quotas) q.tag};
-      take(
-        src.where((q) => !q.tags.any(quotaTags.contains)),
-        m.count - picked.length - reserved,
-      );
+      final open = src.where((q) => !q.tags.any(quotaTags.contains));
+      final from = picked.length;
+      // Each section up to its share first (sets already dealt count).
+      for (final e in targets.entries) {
+        final have = picked.where((q) => q.section == e.key).length;
+        final room = m.count - picked.length - reserved;
+        final need = min(e.value - have, room);
+        take(open.where((q) => q.section == e.key), need);
+      }
+      take(open, m.count - picked.length - reserved);
+      if (targets.isNotEmpty) {
+        // Dealt section by section; shown mixed, as on the test.
+        final singles = picked.sublist(from)..shuffle(_rng);
+        picked.replaceRange(from, picked.length, singles);
+      }
       for (final quota in m.quotas) {
         take(src.where((q) => q.tags.contains(quota.tag)), quota.count);
       }
@@ -211,18 +228,70 @@ class TestAssembler {
       return picked;
     }
     Iterable<Question> of(Difficulty d) => src.where((q) => q.difficulty == d);
+    // Each section gets its share, in this module's difficulty mix; a
+    // section short of one difficulty borrows from its nearest.
     final want = mix.allocate(m.count);
+    final split = {
+      for (final e in targets.entries) e.key: mix.allocate(e.value),
+    };
+    // Rounding section by section drifts from the module's mix: move single
+    // questions between difficulties, inside a section, until it agrees.
+    for (var i = 0; i < m.count && split.isNotEmpty; i++) {
+      int total(int d) => split.values.fold(0, (s, v) => s + v[d]);
+      final over = [0, 1, 2].where((d) => total(d) > want[d]).toList();
+      final under = [0, 1, 2].where((d) => total(d) < want[d]).toList();
+      if (over.isEmpty || under.isEmpty) break;
+      final o = over.first;
+      final from = split.values.reduce((a, b) => a[o] >= b[o] ? a : b);
+      from[o]--;
+      from[under.first]++;
+    }
+    for (final e in targets.entries) {
+      final before = picked.length;
+      for (final d in Difficulty.values) {
+        final n = split[e.key]![d.index];
+        take(of(d).where((q) => q.section == e.key), n);
+      }
+      for (final d in mix.fillOrder) {
+        final need = e.value - (picked.length - before);
+        take(of(d).where((q) => q.section == e.key), need);
+      }
+    }
     for (final d in Difficulty.values) {
-      take(of(d), want[d.index]);
+      final have = picked.where((q) => q.difficulty == d).length;
+      final room = m.count - picked.length;
+      take(of(d), min(want[d.index] - have, room));
     }
     // Borrow from the nearest difficulty if a bucket ran dry.
     for (final d in mix.fillOrder) {
       take(of(d), m.count - picked.length);
     }
+    if (targets.isNotEmpty) picked.shuffle(_rng);
     return [
       for (final d in Difficulty.values)
         ...picked.where((q) => q.difficulty == d),
     ];
+  }
+
+  /// How many of [m]'s questions each section gets when the module sets
+  /// `shares`: its count split in those proportions by largest remainder.
+  Map<String, int> _targets(TestModule m) {
+    final keys = m.shares.keys.toList();
+    final sum = m.shares.values.fold(0.0, (s, x) => s + x);
+    if (keys.isEmpty || sum <= 0) return const {};
+    final exact = [for (final k in keys) m.count * m.shares[k]! / sum];
+    final counts = [for (final e in exact) e.floor()];
+    var left = m.count - counts.fold(0, (s, c) => s + c);
+    final order = [for (var i = 0; i < keys.length; i++) i]
+      ..sort((a, b) {
+        final c = (exact[b] - counts[b]).compareTo(exact[a] - counts[a]);
+        return c != 0 ? c : a.compareTo(b);
+      });
+    for (final i in order) {
+      if (left-- <= 0) break;
+      counts[i]++;
+    }
+    return {for (var i = 0; i < keys.length; i++) keys[i]: counts[i]};
   }
 
   /// [size] questions of a set, in their authored order; which ones are left

@@ -4,7 +4,7 @@ exam_name: "PSAT 8/9"
 display_name: "PSAT 8/9"
 tagline: "Reading, Writing & Math"
 enabled: true
-content_version: "1.1.0"   # bump whenever content changes (tools/build_bundle.py enforces it)
+content_version: "1.2.0"   # bump whenever content changes (tools/build_bundle.py enforces it)
 description: >
   Original practice for the digital PSAT 8/9, covering the Reading and Writing
   section and the Math section. The sections, timing and question types are the
@@ -35,10 +35,17 @@ timed_test:
     Math modules, each timed. The questions are the same kinds as on the
     PSAT/NMSQT, pitched a step lower: the hardest PSAT material is left out.
   modules:
-    - { name: "Reading & Writing — Module 1", domain: reading_writing, count: 27, minutes: 32 }
-    - { name: "Reading & Writing — Module 2", domain: reading_writing, count: 27, minutes: 32 }
-    - { name: "Math — Module 1", domain: math, count: 22, minutes: 35 }
-    - { name: "Math — Module 2", domain: math, count: 22, minutes: 35 }
+    # shares: the official weight of each content domain (SAT Suite assessment framework,
+    # read December 2026). Each module is dealt in these proportions, whatever the
+    # number of questions each domain has in the bank.
+    - { name: "Reading & Writing — Module 1", domain: reading_writing, count: 27, minutes: 32,
+        shares: { craft_and_structure: 28, information_and_ideas: 26, standard_english_conventions: 26, expression_of_ideas: 20 } }
+    - { name: "Reading & Writing — Module 2", domain: reading_writing, count: 27, minutes: 32,
+        shares: { craft_and_structure: 28, information_and_ideas: 26, standard_english_conventions: 26, expression_of_ideas: 20 } }
+    - { name: "Math — Module 1", domain: math, count: 22, minutes: 35,
+        shares: { algebra: 42.5, advanced_math: 20, problem_solving_data: 25, geometry_trigonometry: 12.5 } }
+    - { name: "Math — Module 2", domain: math, count: 22, minutes: 35,
+        shares: { algebra: 42.5, advanced_math: 20, problem_solving_data: 25, geometry_trigonometry: 12.5 } }
 # How raw accuracy maps to the reported scale: each section 120-720, total =
 # sum of the two sections (240-1440).
 scoring:
