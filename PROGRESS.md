@@ -26,6 +26,16 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
+## Gap evaluation (after v3.8.0, 2026-12-18)
+
+On the branch `docs/gap-report`, not merged. Twenty-three independent evaluators, one per
+exam, each compared the content with the specification in force for the next sitting and
+wrote a report (`docs/gaps/<exam id>.md`); `docs/gap-report.md` draws them together:
+errors to fix first (wrong keys in four generator families, a give-away in all 673
+two-situation questions, a typed-answer tolerance fault), gaps that run across exams,
+and a suggested order of work. Docs only: no content, code or version changed, and
+nothing the report lists has been fixed.
+
 ## Latest state (v3.8.0)
 
 Released from the branch `content/diagrams-and-maps`, merged into `master` at the owner's

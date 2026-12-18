@@ -12,7 +12,9 @@ few repeats, passages that are original and do not read as machine-written. Add 
 when a review turns up a new rule.
 
 Other guides: `docs/content-authoring.md` (how the generators work, adding an exam),
-`docs/content.md` (schemas), `docs/roadmap.md` (known limits), `PROGRESS.md` (history).
+`docs/content.md` (schemas), `docs/roadmap.md` (known limits), `docs/gap-report.md` (each
+exam against its official specification, December 2026: errors to fix, gaps, order of
+work; one report per exam in `docs/gaps/`), `PROGRESS.md` (history).
 
 ## Working rules
 

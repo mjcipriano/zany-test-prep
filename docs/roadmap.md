@@ -2,6 +2,10 @@
 
 ## Known limitations
 
+A fuller, exam-by-exam evaluation against the official specifications (December 2026,
+version 3.8.0) is in `docs/gap-report.md`, with one report per exam in `docs/gaps/`. It
+lists errors to fix first, gaps that run across exams, and a suggested order of work.
+
 - **AP is multiple choice only.** The nineteen AP courses cover each course's units with
   original multiple-choice questions and estimate a 1–5 score from them. Free-response
   questions (about half of each exam, more for U.S. History) are not offered, because
