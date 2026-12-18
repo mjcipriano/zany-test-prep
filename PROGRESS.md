@@ -26,10 +26,10 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## On the branch `content/diagrams-and-maps` (not merged, not released)
+## Latest state (v3.8.0)
 
-Everything below is on the branch and waits for the owner's word before a merge to
-`master` and a version bump (3.8.0 is the next number).
+Released from the branch `content/diagrams-and-maps`, merged into `master` at the owner's
+word on 2026-12-18.
 
 - **Diagrams in AP Environmental Science.** Eight families in `env_figures.py`, in six
   topics: six food webs, an energy pyramid, the water, carbon and nitrogen cycles with
@@ -147,7 +147,7 @@ Everything below is on the branch and waits for the owner's word before a merge 
       its text names no regions, so there is nothing official to check a map against.
     - The seven European History claims listed only in the other account's session.
 
-## Latest state (v3.7.0)
+## State at v3.7.0
 
 - **European History checked to the end.** All 90 developments checked against sources
   and 15 corrected; 20 developments the course description expects were added (110);
