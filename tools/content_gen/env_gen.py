@@ -3,8 +3,9 @@ from __future__ import annotations
 
 from .ap_core import Degenerate, by_rank, dec, retrying, table_of, text
 from . import env_data
-from .concept_gen import topic
+from .concept_gen import CARDS as CONCEPT_CARDS, topic
 from .env_data import ed_age, ed_dose, ed_energy, ed_population, ed_trend, ed_water
+from . import env_figures as _ef
 from .teaching_ap import card
 
 TAGS = ["environmental_science"]
@@ -78,6 +79,12 @@ def _n(x, places=2):
     s = dec(x, places)
     whole, _, frac = s.partition(".")
     return f"{int(whole):,}" + ("." + frac if frac else "")
+
+
+# One slot of a topic's list can draw from several figure families, so that a
+# lesson shows a diagram about as often whichever of them it is.
+ef_energy_and_matter = _ef.mixed("ef_energy_and_matter", _ef.ef_energy_pyramid, _ef.ef_cycle, _ef.ef_cycle)
+ef_population_graphs = _ef.mixed("ef_population_graphs", _ef.ef_survivorship, _ef.ef_transition)
 
 
 # --------------------------------------------------------------------------- calculations
@@ -379,7 +386,7 @@ estuary | a partly enclosed body of water where a river's fresh water mixes with
 temperate grassland | a biome of grasses with hot summers, cold winters and too little rain to support forest | Grasses root deep in the black soil of the Ukrainian steppe, where summers are hot and winters freeze. | Bison once grazed a nearly treeless plain in the middle of North America that is now mostly wheat fields. | biomes
 temperate seasonal forest | a biome of broadleaf trees that drop their leaves in autumn, with warm summers, cold winters and rain all year | Beech and hickory woods in Ohio turn red and gold in October and stand bare through a snowy winter. | A forest in Germany is leafless for five months and green again each spring. | biomes
 wetland | an area where water covers the soil or keeps it saturated for all or part of the year | A marsh of cattails stands in shallow water each spring and soaks up a river's floodwater. | Soil in a low-lying swamp stays soaked for most of the year, and only water-tolerant trees grow there. | aquatic
-"""),
+""", extra=[_ef.ef_food_web]),
     _t("env_cycles", "Energy Flow & Matter Cycles",
        "Energy passes through an ecosystem once, losing most of its usable form at each step. Matter such as carbon, "
        "nitrogen, phosphorus and water is used again and again.", """
@@ -395,7 +402,7 @@ denitrification | the conversion of nitrates back into nitrogen gas by bacteria 
 phosphorus cycle | the movement of an element from weathered rock through soil, water and organisms, with no major gas phase | Rain slowly weathers rock, releasing phosphate that plants take up from the soil. | A nutrient reaches the sea in runoff and settles into sediment, never entering the air in any important amount. | cycles
 transpiration | the release of water vapor from the leaves of plants | A large oak moves hundreds of liters of water a day from its roots out through its leaves. | Clearing a forest reduces the water vapor that vegetation returns to the air. | cycles
 infiltration | the movement of water from the land surface down into the soil | Rain soaks into a forest floor instead of running off. | Pavement keeps rain from entering the ground, so less water reaches the aquifer. | cycles
-""", extra=[ev_trophic]),
+""", extra=[ev_trophic, ef_energy_and_matter]),
     _t("env_biodiversity", "Biodiversity & Ecological Change",
        "Biodiversity can be measured in genes, species and habitats. Ecosystems with more of it tend to recover faster "
        "from disturbance, and people depend on the services they provide.", """
@@ -433,7 +440,7 @@ age structure diagram | a graph showing the share of a population in each age gr
 density-dependent factor | a limit on population whose effect grows stronger as the population becomes more crowded | A virus spreads fastest through a seal colony in years when the animals are packed most tightly. | As a deer herd grows, each animal gets less food, and fewer fawns survive the winter. | growth
 biotic potential | the highest rate at which a population could grow if nothing limited it | With unlimited food and no predators, a pair of houseflies could have millions of descendants in one summer. | Biologists calculate how fast a bacterial colony would multiply if it never ran short of food or space. | growth
 infant mortality rate | the number of babies out of every 1,000 born alive who die before their first birthday | Of every 1,000 babies born alive in one country, 52 die within twelve months. | A health ministry reports that deaths in the first year of life fell from 90 to 25 per 1,000 births. | human
-""", extra=[ev_growth, ed_population, ed_age]),
+""", extra=[ev_growth, ed_population, ed_age, ef_population_graphs]),
     _t("env_earth", "Earth Systems & Resources",
        "Plate movements build the land, weathering turns rock into soil, and the sun's uneven heating drives wind and "
        "weather. These physical systems set the stage for everything living.", """
@@ -451,7 +458,7 @@ Coriolis effect | the deflection of moving air and water caused by Earth's rotat
 El Niño | a periodic warming of the eastern tropical Pacific that shifts weather around the world | Warm water off Peru suppresses upwelling, and the anchovy catch collapses. | In some years the Pacific's usual pattern reverses, bringing floods to Peru and drought to Australia. | atmosphere
 rain shadow | a dry region on the downwind side of a mountain range, which has taken the moisture out of the air | Forest covers the seaward slopes of the Cascade Range, and dry sagebrush plains lie just east of it. | Air sinks and warms after crossing the Sierra Nevada, leaving the land beyond with little rain. | atmosphere
 La Niña | a periodic cooling of the eastern tropical Pacific, with stronger trade winds, that shifts weather worldwide | Trade winds blow harder than usual, and extra cold, nutrient-rich water wells up off South America. | In some winters the eastern Pacific runs colder than normal, and the southern United States turns dry. | atmosphere
-"""),
+""", extra=[_ef.ef_layers]),
     _t("env_agriculture", "Agriculture & Food",
        "Modern farming feeds billions of people at a cost in soil, water and fossil fuel. Learn each practice with the "
        "problem it causes and the method that reduces the harm.", """
@@ -524,7 +531,7 @@ volatile organic compound | a carbon-based chemical that evaporates easily at ro
 noise pollution | sound at levels that harm human health or disrupt wildlife | Ship engines interfere with the calls whales use to find one another. | People living beside an airport show raised stress and hearing loss. | indoor
 carbon monoxide | a colorless, odorless gas from incomplete burning that keeps blood from carrying oxygen | A blocked chimney sends an invisible gas from a wood stove into a cabin, and the sleepers wake with headaches. | A detector near the bedrooms sounds when a generator is run inside a closed garage. | indoor
 asbestos | a mineral fiber once used for insulation and fireproofing, which can cause lung disease if inhaled | Workers in sealed suits strip old pipe insulation from a school so that no fibers reach the air. | Shipyard workers who sprayed fireproofing decades ago develop mesothelioma. | indoor
-"""),
+""", extra=[_ef.ef_inversion]),
     _t("env_pollution", "Water, Waste & Toxic Substances",
        "Pollutants reach water from pipes and from the whole landscape, and some grow more concentrated as they move up "
        "a food chain. This topic also covers what happens to the waste people throw away.", """
@@ -543,7 +550,7 @@ composting | the controlled breakdown of organic waste into a soil-like material
 thermal pollution | the release of heated water into a river or lake, which harms the organisms living there | A power plant returns its cooling water to a river ten degrees warmer, and trout leave that stretch. | Warm discharge from a factory lowers the oxygen that a lake's water can hold, and fish die. | water
 persistent organic pollutant | a synthetic carbon-based chemical that resists breakdown, builds up in fat and travels far from its source | PCBs banned decades ago are still found in the fat of Arctic wildlife, far from any factory. | DDT sprayed in the 1960s remains in lake sediments and in the tissues of fish. | toxics
 secondary treatment | the stage of sewage treatment in which bacteria break down organic matter in aerated tanks | Air is bubbled through tanks at a wastewater plant so that microbes can digest dissolved waste. | After its solids settle out, a city's sewage sits in tanks where bacteria consume its organic matter. | waste
-""", extra=[ed_water, ed_dose]),
+""", extra=[ed_water, ed_dose, _ef.ef_biomagnification]),
     _t("env_global", "Global Change",
        "Some environmental problems are worldwide: a thinner ozone layer, a warming climate, a more acidic ocean and a "
        "faster rate of extinction. Keep ozone loss and climate change apart; they have different causes.", """
@@ -562,6 +569,50 @@ endangered species | a species at serious risk of extinction | Fewer than 400 No
 hydrofluorocarbons | synthetic refrigerants that replaced ozone-destroying ones: they spare the ozone layer but trap heat strongly | New air conditioners use a coolant with no chlorine, which spares ozone but traps far more heat than CO2. | An amendment to the Montreal Protocol phases down the substitutes for the first ozone-destroying gases. | ozone
 """, extra=[ev_percent, ed_trend]),
 ]
+
+# A screen on reading its diagrams for each topic that has them.
+for _skill, _screen in {
+    "env_ecosystems": ("Reading a food web",
+                       "In a food web each arrow points from what is eaten to what eats it: it shows where the energy goes.",
+                       ["An organism with no arrow leading into it is a producer.",
+                        "Count steps from a producer: one step is a primary consumer, two a secondary consumer. An animal "
+                        "that eats from two levels feeds at both.",
+                        "If a species is lost, the first to suffer is one that eats nothing else."]),
+    "env_cycles": ("Energy pyramids and matter cycles",
+                   "A pyramid of energy shows how much is stored at each trophic level; a cycle diagram shows matter moving "
+                   "between stores.",
+                   ["About 10% of the energy at one level is stored at the next. From a pyramid, divide the upper level by the "
+                    "lower one to find the share really passed on.",
+                    "In a cycle diagram, name an arrow by what it joins: nitrate to nitrogen gas is denitrification; nitrogen gas "
+                    "to ammonium is fixation; ammonium to nitrate is nitrification."]),
+    "env_populations": ("Survivorship curves and the demographic transition",
+                        "A survivorship curve plots how many of a group are still alive against age, on a scale that goes up "
+                        "by a factor of ten at each line.",
+                        ["Type I stays high and drops late (humans, elephants). Type II is a straight line: the same fraction "
+                         "dies at every age. Type III drops at once and then levels off (oysters, oaks).",
+                         "Rate of natural increase = (birth rate − death rate) ÷ 10, when the rates are per 1,000. It is "
+                         "largest in stage 2 of the demographic transition, when deaths have fallen and births have not.",
+                         "Doubling time is about 70 ÷ the percent growth rate."]),
+    "env_earth": ("Soil horizons and the atmosphere",
+                  "From the surface down, a soil's horizons are O (litter), A (topsoil), E (leached), B (subsoil, where what was "
+                  "leached collects), C (parent material) and R (bedrock). Not every soil has every one.",
+                  ["From the ground up, the atmosphere's layers are the troposphere (to about 12 km), the stratosphere (to 50 "
+                   "km), the mesosphere (to about 85 km) and the thermosphere.",
+                   "Weather happens in the troposphere. The ozone layer is in the stratosphere, which is why that layer grows "
+                   "warmer with height."]),
+    "env_air": ("Reading a temperature inversion",
+                "Air normally cools with height, so warm air near the ground rises and carries pollutants away. In an "
+                "inversion a layer of warmer air lies over cooler air and holds it down.",
+                ["On a graph of temperature against altitude, the inversion is the stretch where temperature rises with height.",
+                 "Pollutants released at the ground are trapped below the inversion layer."]),
+    "env_pollution": ("Biomagnification",
+                      "A toxin that is stored in fat and not broken down becomes more concentrated at each step up a food chain.",
+                      ["The factor at one step is the higher concentration divided by the lower one.",
+                       "Factors multiply along the chain: steps of 10, 5 and 20 make 1,000 in all.",
+                       "If every step multiplies by the same factor, a middle level is the bottom value times that factor, "
+                       "not the average of its neighbours."]),
+}.items():
+    CONCEPT_CARDS[_skill]["screens"].append({"title": _screen[0], "body": _screen[1], "key_points": list(_screen[2])})
 
 # A topic that is all tables and graphs: the exam gives data and asks what it shows.
 FAMILIES = {**table_of(*TOPICS), "env_data": {d: list(env_data.FAMILIES) for d in ("easy", "medium", "hard")}}
