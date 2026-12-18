@@ -58,7 +58,17 @@ row and the two Biology signaling rows are rewritten; the rest of E8 is open. Fr
 "Out of date": ACT Math now has four options, AP U.S. Government has the four added
 documents (and the Declaration of Independence and free enterprise as concepts), and
 the removed AP Statistics families are replaced by two inside the revised Topics 2.8
-and 2.9. Everything else in this report is still open.
+and 2.9.
+
+**Status, version 3.9.0:** gap A is closed in the app: every practice test is dealt by
+the official weights of its content domains or units (`shares` on a module in
+`exam.yaml`; `UNIT_WEIGHTS` in `tools/content_gen/ap_exams.py` for the AP courses),
+whatever the size of each part of the bank. ACT Reading and the two AP English courses
+are still dealt by passage set. A weight cannot make a thin part of the bank varied:
+SAT Craft and Structure, ACT Production of Writing and ACT evaluation of models now
+come up in their true proportion and will repeat sooner, so C, E and F matter more, not
+less. AP Statistics has chi-square tests for two-way tables (its G1). Everything else
+in this report is still open.
 
 | # | What | Where | How many | Cause |
 |---|---|---|---|---|

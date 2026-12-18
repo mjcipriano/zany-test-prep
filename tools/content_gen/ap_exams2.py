@@ -8,6 +8,7 @@ STATS_TITLES = {
     "stat_random_variables": "Random Variables", "stat_binomial": "The Binomial Distribution",
     "stat_sampling_dist": "Sampling Distributions", "stat_ci_proportion": "Confidence Intervals for a Proportion",
     "stat_test_proportion": "Significance Tests for a Proportion", "stat_two_proportions": "Comparing Two Proportions",
+    "stat_chi_square": "Chi-Square Tests for Two-Way Tables",
     "stat_t_intervals": "Confidence Intervals for a Mean", "stat_t_tests": "Significance Tests for Means",
     "stat_correlation": "Scatterplots & Correlation", "stat_regression": "Least-Squares Regression",
 }
@@ -99,7 +100,7 @@ def courses(Course):
                 ("stat_u2", "Unit 2 · Probability & Random Variables",
                  ["stat_probability", "stat_random_variables", "stat_binomial", "stat_sampling_dist"]),
                 ("stat_u3", "Unit 3 · Inference for Proportions",
-                 ["stat_ci_proportion", "stat_test_proportion", "stat_two_proportions"]),
+                 ["stat_ci_proportion", "stat_test_proportion", "stat_two_proportions", "stat_chi_square"]),
                 ("stat_u4", "Unit 4 · Inference for Means", ["stat_t_intervals", "stat_t_tests"]),
                 ("stat_u5", "Unit 5 · Regression Analysis", ["stat_correlation", "stat_regression"])],
                [("Section I · Multiple choice", 42, 90)],
