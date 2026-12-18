@@ -817,14 +817,15 @@ def pg_tangent(rng, d):
     p = 1 / B                                                 # the period is pπ
     P = float(p) * math.pi
     f = lambda x: D + A * math.tan(float(B) * x) if abs(math.cos(float(B) * x)) > 1e-9 else None
-    ticks = [(i * P / 4, _pi(p * Fraction(i, 4)) if i else "0") for i in range(-4, 5)]
-    edge = math.ceil(1000 * P) / 1000                         # points are rounded to three places: keep them inside the axis
+    # Three quarters of a period each way: seven labels fit under the axis, where nine ran into each other.
+    ticks = [(i * P / 4, _pi(p * Fraction(i, 4)) if i else "0") for i in range(-3, 4)]
+    edge = math.ceil(750 * P) / 1000                          # points are rounded to three places: keep them inside the axis
     xa, yr = G.axis(-edge, edge, ticks=ticks), axes(-5, 5)
     mark = (P / 4, D + A)
     alt = (f"Tangent-shaped curve through (0, {n_(D)}) and ({_pi(p / 4)}, {n_(D + A)}), {'rising' if A > 0 else 'falling'} from left to right "
            f"in each branch, with dashed vertical asymptotes at x = −{_pi(p / 2)} and x = {_pi(p / 2)}. The point ({_pi(p / 4)}, {n_(D + A)}) is marked. "
-           f"Horizontal axis: x, −{_pi(p)} to {_pi(p)}, marked every {_pi(p / 4)}. Vertical axis: y, −5 to 5.")
-    fig = G.graph("Graph of f", "x", "y", xa, yr, lines=[G.fn("", f, -P, P, n=96, color="accent", label_at="none")],
+           f"Horizontal axis: x, −{_pi(p * Fraction(3, 4))} to {_pi(p * Fraction(3, 4))}, marked every {_pi(p / 4)}. Vertical axis: y, −5 to 5.")
+    fig = G.graph("Graph of f", "x", "y", xa, yr, lines=[G.fn("", f, -0.75 * P, 0.75 * P, n=96, color="accent", label_at="none")],
                   vlines=[{"x": -P / 2, "label": ""}, {"x": P / 2, "label": ""}], points=[G.point(mark[0], mark[1], color="ink")], alt=plain(alt))
     intro = "The graph of f, a transformation of the tangent function, is shown with its vertical asymptotes dashed. "
     if d == "easy":

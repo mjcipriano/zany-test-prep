@@ -40,10 +40,12 @@ no network.
     17 / 51 / 1,428 (with motion graphs, free-body diagrams and lab data);
     Chemistry 19 / 57 / 1,587; Biology 12 / 36 / 864; U.S. History 16 / 48 / 1,056;
     World History 15 / 45 / 1,048; U.S. Government 10 / 30 / 720; Psychology
-    13 / 39 / 936; Human Geography 11 / 33 / 792; English Language 10 / 30 / 396
+    13 / 39 / 936; Human Geography 11 / 33 / 792 (with maps of an invented country
+    to read in Unit 1); English Language 10 / 30 / 396
     (nine nonfiction passages and six student drafts, every question written by
-    hand); Environmental Science 12 / 36 / 864 (with data tables and graphs to
-    read); Macroeconomics 11 / 33 / 792 and Microeconomics 11 / 33 / 792 (with
+    hand); Environmental Science 12 / 36 / 864 (with data tables, graphs and
+    diagrams to read: food webs, matter cycles, soil and atmosphere layers);
+    Macroeconomics 11 / 33 / 792 and Microeconomics 11 / 33 / 792 (with
     graphs to read: supply and demand, monopoly, production possibilities,
     AD–AS, the money market, loanable funds, foreign exchange); Computer Science
     Principles 14 / 42 / 966 (programs in the exam's pseudocode, robot-grid

@@ -26,6 +26,53 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
+## On the branch `content/diagrams-and-maps` (not merged, not released)
+
+Everything below is on the branch and waits for the owner's word before a merge to
+`master` and a version bump (3.8.0 is the next number).
+
+- **Diagrams in AP Environmental Science.** Eight families in `env_figures.py`, in six
+  topics: six food webs, an energy pyramid, the water, carbon and nitrogen cycles with
+  lettered arrows, a soil profile and the layers of the atmosphere, survivorship curves on
+  a tenfold scale, the demographic transition, a temperature inversion and a pyramid of a
+  toxin's concentration. 82 of the 864 questions show one. A second computation
+  (`tools/audit/env_figures.py`) reworks every answer from the figure with its own copy of
+  each fact; each of the six mini-lessons gained a screen on reading its diagram (version
+  1.1.0). The facts in the figures (the order of soil horizons and of the layers of the
+  atmosphere, the steps of the nitrogen cycle) were checked against search results from
+  NASA, UCAR, FAO and university pages, not against the full pages.
+- **Maps in AP Human Geography.** Four families in `map_figures.py`, in Unit 1: a
+  choropleth map, a dot distribution map, a map of graduated circles and an isoline map
+  of an invented country, and a map of towns on a grid with a scale bar and a north
+  arrow. They ask for a class, a count, what the map does and does not support, a number
+  from dots, a share, a direction, a distance along and across the grid, the scale as a
+  ratio, and the kind of map with its use and its weakness. 26 of the 72 questions of
+  Unit 1 show a map (version 1.4.0). The maps are diagrams made of the existing elements,
+  so the app's drawing code did not change. A second computation
+  (`tools/audit/map_figures.py`) reads each answer back from the drawing: a province's
+  class from how it is filled and the key, dots counted by the outline they lie in,
+  distances from where the towns stand and the length of the scale bar. The border of a
+  province is drawn from what the map shows, so that two maps with the same data are one
+  drawing and not two questions. Not drawn: cartograms, and maps of real places.
+- **The graphs left over from 3.6.0.** Calculus: the chain rule from two graphs
+  (`gd_chain_graphs`) and a second form of the Mean Value Theorem question. Precalculus:
+  semi-log plots (`pg_semilog`) and tangent graphs (`pg_tangent`); the residual-plot
+  question now has three right answers of mixed length. Microeconomics: the long-run
+  average total cost curve (`mg_lratc`) and 2×2 payoff matrices shown as tables
+  (`mg_payoff`; the payoffs are made-up numbers). Versions: Calculus AB and BC and
+  Precalculus 1.4.0, Microeconomics 1.2.0, Statistics 1.4.0 (closer wrong answers in two
+  dot-plot questions; the influential-point item removed from the residual plots).
+- **Looked at as pictures.** The Screenshots workflow drew every new family; each picture
+  was worked by hand against its key. That found and fixed: a cycle's bottom label lying
+  across two boxes, a survivorship axis title lying across the label "1,000", a semi-log
+  axis title doing the same, and a tangent graph whose nine tick labels ran together
+  (it now shows three quarters of a period each way).
+- **A warning that is not new.** `validate_content.py` warns that in Statistics the right
+  answer is the longest option 46% of the time. It has done so since 3.7.0 (44% at
+  3.6.0): the graph questions offer four numbers of equal length, and the validator
+  counts a tie as "longest". With ties shared out, the figure is 21 to 34% by unit. Not
+  changed here.
+
 ## Latest state (v3.7.0)
 
 - **European History checked to the end.** All 90 developments checked against sources

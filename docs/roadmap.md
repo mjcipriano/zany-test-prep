@@ -7,8 +7,8 @@
   questions (about half of each exam, more for U.S. History) are not offered, because
   the app cannot grade written work. Calculus AB, Calculus BC and Precalculus have
   graph-reading questions (13 to 17% of each course); a question shows one graph and
-  four written choices, never four graphs to choose among, and the chain rule from two
-  graphs, semi-log plots and tangent graphs are not yet written. Physics 1 has motion,
+  four written choices, never four graphs to choose among. They include the chain rule
+  from two graphs, semi-log plots and tangent graphs. Physics 1 has motion,
   force, energy and momentum graphs, free-body and torque diagrams, fluid diagrams and
   best-fit lines through lab data in 15 of its 17 topics, about one question in four
   there. Statistics has histograms, dot plots, box plots, normal curves, the graph of a
@@ -22,7 +22,8 @@
   World History is built the same way with one passage per unit. U.S. Government,
   Psychology, Human Geography and most of Biology ask you to define concepts and
   recognize them in situations; the real exams lean much more on data, maps, graphs
-  and experimental design, which the app does not yet reproduce. These four are also
+  and experimental design, which the app does not yet reproduce (Human Geography has maps
+  in its first unit only, described below). These four are also
   the smallest courses (720 to 936 questions), so questions on a topic repeat the same
   concepts from different angles. In these courses a "which situation illustrates X"
   question still takes its wrong options from situations written for other terms.
@@ -46,9 +47,18 @@
   a tax, a competitive firm's cost curves, monopoly, monopolistic competition, a labor
   market with one employer, externalities, Lorenz curves, production possibilities, AD-AS,
   the money market, the market for reserves, loanable funds, the Phillips curve and
-  foreign exchange. Payoff matrices, long-run cost curves and bank balance sheets are not
-  drawn. Environmental Science includes data tables and line graphs, about one question
-  in seven; maps and diagrams are not drawn yet. AP CSP has robot-grid programs (the grid
+  foreign exchange, and in Microeconomics the long-run average total cost curve and 2×2
+  payoff matrices (shown as tables, with made-up payoffs). Bank balance sheets are not
+  drawn. Environmental Science includes data tables and line graphs, and diagrams in six
+  of its topics (food webs, an energy pyramid, the water, carbon and nitrogen cycles, a
+  soil profile, the layers of the atmosphere, survivorship curves, the demographic
+  transition, a temperature inversion, biomagnification), about one question in six
+  together; it has no maps. Human Geography has maps in Unit 1 only, about one question in
+  three there: a choropleth map, a dot distribution map, graduated circles, isolines and
+  a map with a scale bar. All of them show an invented country. Cartograms are not drawn,
+  and no course shows a map of a real place: the outline maps that the history exams and
+  the rest of Human Geography use (regions, migration routes, empires) would each need a
+  real outline and real figures checked against a source. AP CSP has robot-grid programs (the grid
   is drawn in text characters), a reading set and two-answer questions; a two-answer
   question is answered by choosing the right pair of statements from four pairs, because
   a question in the app takes one choice. European History has one source passage per

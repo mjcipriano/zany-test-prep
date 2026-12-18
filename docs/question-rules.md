@@ -213,6 +213,32 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   (`build/previews/figure_<name>.png`) and looked at in the light and the dark theme
   before release: labels that overlap, text cut off at the edge and symbols that
   cannot be recognised do not show up in a test that only checks for exceptions.
+- What a shade means is said without "darker" or "lighter". A light fill in the light
+  theme is a dark one in the dark theme: write "unshaded", "the strongest shading" and
+  "the class the key shows", and give the map a key.
+- A number that counts things in the figure (provinces in a class, dots in a region) is
+  offered among numbers that could be counts there: four whole numbers in a row inside
+  the possible range, with the right one at a random place. The general filler for
+  numeric options (double, half, a shifted decimal point) would offer "1.5 provinces" or
+  eight provinces out of six.
+- Two figures that show the same data are the same drawing. Whatever is random only for
+  looks (the wander of a border, where dots fall inside a region) is drawn from a
+  generator seeded with the data, not from the question's own stream; otherwise the bank
+  holds the same question twice with a different wobble.
+- A wrong statement is not the right one turned round. "A is higher than B" beside "B is
+  higher than A" tells the student that one of the pair is the answer; compare another
+  pair in the wrong option.
+- An axis title is short where the tick labels are wide. The title of the vertical axis is
+  drawn beside the middle tick: beside "1,000" on a tenfold scale it has room for one
+  word ("Survivors", "y"), and the unit goes in the prompt and the caption.
+- Tick labels that are fractions of π need room: seven across a graph, not nine.
+- A label for an arrow that runs between two boxes close together goes outside the pair
+  (`label_offset`), not on the arrow, where it lies across both boxes.
+- When one name in a stack is hidden for the student to supply, the whole stack is drawn:
+  with a layer left out, the hidden one could be either of two.
+- A map is of an invented place unless its outline and every figure on it have been
+  checked against a source. Invented names do not sound like real countries or states.
+  The `alt` of a map does not name the kind of map when a question asks for the kind.
 - Known gap: the geometry figures of the first exams (`right_triangle`, `rect`,
   `circle`, `box`, `cylinder`, `scatter`) carry no `alt` text; their prompts state the
   measurements. The validator counts them (`figures_without_alt`) and requires `alt`

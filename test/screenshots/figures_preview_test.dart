@@ -62,6 +62,7 @@ const _alsoDark = {
   'sectors',
   'particles_mix',
   'elements',
+  'map',
 };
 
 void main() {

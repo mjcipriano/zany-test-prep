@@ -303,7 +303,7 @@ _CYCLES = {
 def _cycle_fig(name, labels):
     caption, boxes, flows, fixed = _CYCLES[name]
     # the two boxes at the foot of the ring stand close together: the name of the arrow between them goes below them
-    arrows = [(a, b, labels.get(p, "")) for a, b, p, _ in flows] + [(a, b, name, {"label_offset": (0, 28)}) for a, b, name in fixed]
+    arrows = [(a, b, labels.get(p, "")) for a, b, p, _ in flows] + [(a, b, name, {"label_offset": (0, 33)}) for a, b, name in fixed]
     fig = F.cycle(boxes, arrows, caption=caption)
     # the description starts with what differs from one drawing of the cycle to the next
     fig["alt"] = "Arrow labels in order: " + ", ".join(labels.get(p, "") or "none" for _, _, p, _ in flows) + ". " + fig["alt"]
@@ -659,9 +659,9 @@ def ef_inversion(rng, d):
     if (rate * 2).denominator != 1 or rate == 1:
         raise Degenerate("an untidy rate, or the rate at which the air cools elsewhere")
     per = lambda v: f"{n_(v)}°C per 100 m"
-    wrong = [(Fraction(rise), "That is the whole rise. Divide it by the thickness of the layer in hundreds of metres."),
-             (Fraction(1), "That is the rate at which the air cools outside the inversion."), (rate * 2, "Divide the rise in temperature by the thickness of the layer in hundreds of metres."),
-             (rate / 2, "Divide the rise in temperature by the thickness of the layer in hundreds of metres."),
+    wrong = [(Fraction(rise), "That is the whole rise. Divide it by the thickness of the layer in hundreds of meters."),
+             (Fraction(1), "That is the rate at which the air cools outside the inversion."), (rate * 2, "Divide the rise in temperature by the thickness of the layer in hundreds of meters."),
+             (rate / 2, "Divide the rise in temperature by the thickness of the layer in hundreds of meters."),
              (Fraction(rise * 100, top), "Divide by the thickness of the inversion layer, not by its height above the ground."),
              (Fraction(t2 * 100, top), "Use the change in temperature across the layer, not the temperature at its top.")]
     return ask(rng, fig, f"{intro} In the inversion layer the air grows warmer with height. At what average rate does the "

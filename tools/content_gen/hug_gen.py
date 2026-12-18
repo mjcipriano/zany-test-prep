@@ -2,7 +2,8 @@
 from __future__ import annotations
 
 from .ap_core import table_of
-from .concept_gen import topic
+from .concept_gen import CARDS as CONCEPT_CARDS, topic
+from . import map_figures as _mf
 
 
 # Pairs of concepts too close to be offered against each other (one is a kind
@@ -25,9 +26,17 @@ OVERLAPS = {
 }
 
 
+# Two of the five places among the families of Unit 1 go to maps, the subject of its first topics: one to
+# reading a map (shading classes, dots, scale and direction) and one to maps of every kind, the question of
+# which kind a map is and what it can and cannot show among them.
+mf_reading_maps = _mf.mixed("mf_reading_maps", _mf.mf_choropleth, _mf.mf_dot_map, _mf.mf_scale)
+mf_kinds_of_map = _mf.mixed("mf_kinds_of_map", _mf.mf_map_type, _mf.mf_map_type, _mf.mf_scale, _mf.mf_choropleth, _mf.mf_dot_map)
+EXTRA = {"hug_thinking": [mf_reading_maps, mf_kinds_of_map]}
+
+
 def _t(skill, title, intro, block):
     return topic(skill, title, intro, block, prefix="hg_" + skill.split("_", 1)[1][:6], tags=["human_geography"],
-                 overlap=OVERLAPS.get(skill, ""))
+                 overlap=OVERLAPS.get(skill, ""), extra=EXTRA.get(skill, ()))
 
 
 TOPICS = [
@@ -213,6 +222,18 @@ comparative advantage | the ability to produce a good at a lower opportunity cos
 deindustrialization | the decline of manufacturing employment in a region | Steel mills close and a city's factory workforce shrinks. | A former textile town loses its mills to lower-cost producers elsewhere. | global
 """),
 ]
+
+# A screen on reading maps for the lesson of Unit 1, whose questions now include maps.
+CONCEPT_CARDS["hug_thinking"]["screens"].append({
+    "title": "Reading a map",
+    "body": "Read the key before the map. It tells you what a shade, a dot or a symbol stands for, and whether the map shows a "
+            "rate or a total. Then find the scale bar and the north arrow.",
+    "key_points": [
+        "Choropleth map: each area is shaded by the class its rate falls in. It cannot show totals or differences inside an area.",
+        "Dot distribution map: each dot stands for a fixed number. Count the dots and multiply; clusters show where the thing is concentrated.",
+        "Graduated symbol map: a bigger symbol means a bigger total at that place. Isoline map: each line joins places with the same value.",
+        "Scale bar: measure the distance on the map against the bar. A straight path across a grid is a hypotenuse, shorter than the path along the grid lines.",
+    ]})
 
 FAMILIES = table_of(*TOPICS)
 
