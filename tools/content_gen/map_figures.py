@@ -76,6 +76,15 @@ def _centre(corners):
     return (round(sum(x for x, _ in corners) / len(corners), 1), round(sum(y for _, y in corners) / len(corners), 1))
 
 
+def _name_at(corners):
+    """Where a province's name goes when its middle is taken: under its northern border, which slopes,
+    so the name is hung from the lowest point of the border above it."""
+    (x0, y0), (x1, y1) = corners[0], corners[1]
+    cx = _centre(corners)[0]
+    edge = lambda x: y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+    return (cx, round(max(edge(cx - 26), edge(cx + 26)) + 13, 1))
+
+
 def _inside(p, corners, margin=0.0):
     """Whether p lies inside a convex four-sided province, at least ``margin`` from every border."""
     sign = 0
@@ -202,14 +211,14 @@ def mf_choropleth(rng, d):
 
 def _scatter(rng, corners, count):
     """``count`` points inside a province, clear of its borders, of its name and of each other."""
-    cx, cy = _centre(corners)
+    nx, ny = _name_at(corners)
     xs, ys = [x for x, _ in corners], [y for _, y in corners]
     pts = []
     for _ in range(4000):
         if len(pts) == count:
             return pts
         p = (rng.uniform(min(xs), max(xs)), rng.uniform(min(ys), max(ys)))
-        if not _inside(p, corners, 6) or (abs(p[0] - cx) < 26 and abs(p[1] - (min(ys) + 15)) < 9):
+        if not _inside(p, corners, 6) or (abs(p[0] - nx) < 28 and abs(p[1] - ny) < 10):
             continue
         if all(math.hypot(p[0] - q[0], p[1] - q[1]) >= 8.5 for q in pts):
             pts.append((round(p[0], 1), round(p[1], 1)))
@@ -234,9 +243,7 @@ def _dot_map(rng, total=None):
     provinces, jit = _country(rng, (what, each, counts))
     els, said = [], []
     for (name, corners), k in zip(provinces, counts):
-        ys = [y for _, y in corners]
-        cx, _ = _centre(corners)
-        els.append(F.polygon(corners, name, stroke="ink", line_width=1.4, fill="surface", label_at=(cx, min(ys) + 15)))
+        els.append(F.polygon(corners, name, stroke="ink", line_width=1.4, fill="surface", label_at=_name_at(corners)))
         els.append(F.dots(_scatter(jit, corners, k), r=2.6, fill="accent"))
         said.append(f"{name}: {k} dot{'' if k == 1 else 's'}")
     els += [F.dots([(20, 180)], r=2.6, fill="accent"), F.text(28, 180, f"1 dot = {each:,} {what}", anchor="start", size="s", weight="normal")]
@@ -329,7 +336,8 @@ def _town_map(rng, pair):
             F.segment((x0 + _STEP, by - 3), (x0 + _STEP, by + 3), stroke="ink", line_width=1.2),
             F.segment((x0 + 2 * _STEP, by - 4), (x0 + 2 * _STEP, by + 4), stroke="ink", line_width=1.4),
             F.text(x0, by + 12, "0", size="s", weight="normal"), F.text(x0 + _STEP, by + 12, f"{unit}", size="s", weight="normal"),
-            F.text(x0 + 2 * _STEP, by + 12, f"{2 * unit} km", size="s", weight="normal")]
+            F.text(x0 + 2 * _STEP, by + 12, f"{2 * unit}", size="s", weight="normal"),
+            F.text(x0 + 2 * _STEP + F.text_width(f"{2 * unit}", 10.5, False) / 2 + 4, by + 12, "km", anchor="start", size="s", weight="normal")]
     els += _north(270, by - 4)
     sq = lambda k: f"{k} square{'' if k == 1 else 's'}"
     alt = ("; ".join(f"{n} is {sq(p[0])} east and {sq(p[1])} south of the map's northwest corner" for n, p in zip(names, spots))
@@ -426,7 +434,7 @@ def _graduated(rng):
     els = [F.polygon(c, stroke="ink", line_width=1.4, fill="surface") for _, c in provinces]
     for (name, c), r in zip(provinces, sizes):
         cx, cy = _centre(c)
-        els += [F.circle(cx, cy + 4, r, fill="accent", solid=True), F.text(cx, min(y for _, y in c) + 13, name, size="s")]
+        els += [F.circle(cx, cy + 6, r, fill="accent", solid=True), F.text(*_name_at(c), name, size="s")]
     els += [F.circle(22, 180, 4, fill="accent", solid=True), F.text(30, 180, "small city", anchor="start", size="s", weight="normal"),
             F.circle(118, 180, 11, fill="accent", solid=True), F.text(133, 180, "large city", anchor="start", size="s", weight="normal")]
     alt = ("Circles of radius " + ", ".join(str(r) for r in sizes) + " stand at the centers of six provinces: " + ", ".join(n for n, _ in provinces)
@@ -434,7 +442,7 @@ def _graduated(rng):
     return F.diagram(els, alt=alt, height=196, caption="The largest city of each province")
 
 
-_SPOTS = {"northwest": (104, 66), "north": (150, 62), "northeast": (196, 66), "southwest": (104, 104), "south": (150, 108), "southeast": (196, 104)}
+_SPOTS = {"northwest": (110, 66), "north": (150, 62), "northeast": (190, 66), "southwest": (110, 104), "south": (150, 108), "southeast": (190, 104)}
 
 
 def _isolines(rng):
@@ -445,10 +453,10 @@ def _isolines(rng):
     unit = "mm of rain a year" if base >= 200 else "°C in July"
     els = [F.rect(14, 10, 272, 150, stroke="ink", line_width=1.4, fill="surface")]
     said = []
-    for i, (rx, ry) in enumerate([(84, 46), (62, 34), (40, 22), (18, 10)]):
+    for i, (rx, ry) in enumerate([(88, 48), (66, 36), (44, 24), (22, 12)]):
         value = base + i * step
         els.append(F.ellipse(cx, cy, rx, ry, stroke="accent", line_width=1.4))
-        els.append(F.text(cx, cy - ry, f"{value:,}", size="s", halo=True))
+        els.append(F.text(cx, cy + (ry if i % 2 else -ry), f"{value:,}", size="s", halo=True))   # by turns above and below: side by side they run together
         said.append(f"{value:,}")
     els.append(F.text(150, 176, f"Lines join places with the same value ({unit})", size="s", weight="normal"))
     alt = ("Closed lines labelled " + ", ".join(said) + f", one inside another, rising toward a high point in the {where} of the map; each "

@@ -144,7 +144,8 @@ class Check:
         grid = sorted({e["from"][0] for e in els if e["type"] == "line" and e.get("stroke") == "muted" and e["from"][0] == e["to"][0]})
         step = grid[1] - grid[0]
         bar = next(e for e in els if e["type"] == "line" and e.get("line_width") == 2)
-        bar_km = next(P._f(re.match(NUM, e["text"]).group(0)) for e in els if e["type"] == "text" and e["text"].endswith(" km"))
+        expect(any(e["type"] == "text" and e["text"] == "km" for e in els), body, "the scale bar names no unit")
+        bar_km = next(P._f(e["text"]) for e in els if e["type"] == "text" and e["x"] == bar["to"][0] and e["y"] > bar["to"][1])
         unit = bar_km / ((bar["to"][0] - bar["from"][0]) / step)
         if "written as a ratio" in p:
             wide = grab(rf"each grid square is ({NUM}) cm wide", p)
