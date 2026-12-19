@@ -239,6 +239,26 @@ void main() {
     }
   });
 
+  test('the ACT English section opens with two essays', () {
+    final bundle = realBundle('act');
+    for (final seed in [1, 2, 3]) {
+      final module = TestAssembler(
+        bundle.questions,
+        bundle.exam.timedTest,
+        Random(seed),
+      ).buildModule(0);
+      expect(module, hasLength(50));
+      for (final start in [0, 10]) {
+        final essay = module.sublist(start, start + 10);
+        expect(essay.map((q) => q.passageSetId).toSet(), hasLength(1));
+        expect(essay.first.passageSetId, startsWith('essay-'));
+        expect(essay.every((q) => q.stimulus != null), isTrue);
+      }
+      final singles = module.sublist(20);
+      expect(singles.every((q) => q.passageSetId == null), isTrue);
+    }
+  });
+
   test(
     'the AP CSP practice test has a reading set and ends with two-answer questions',
     () {

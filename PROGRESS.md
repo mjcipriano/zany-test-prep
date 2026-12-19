@@ -26,7 +26,38 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.11.1)
+## Latest state (v3.12.0)
+
+Released from the branch `content/act-essays` on 2026-12-19, under the same word from
+the owner.
+
+- **ACT English essays** (ACT report G1, a start). `tools/content_gen/act_essays.py`
+  holds four original essays of 252 to 280 words: a narrative about a first job in a
+  bakery, an informative essay on Marie Tharp and the Mid-Atlantic rift, an argument for
+  replacing part of a lawn with native plants, and an informative essay on Sequoyah's
+  syllabary. Each has ten questions in the official mix (4 Conventions of Standard
+  English, 2 Knowledge of Language, 4 Production of Writing), 40 in all. Sixteen are
+  Production of Writing in forms that single sentences could not carry: whether to add a
+  sentence, whether to delete one, where a sentence belongs, the best conclusion, the
+  most specific evidence, a transition between sentences of a paragraph, and whether the
+  essay meets a stated goal.
+- **How they are shown.** Every question keeps the whole essay as its stimulus, with
+  tested portions marked `[3: wording as written]` and points in the text marked `[3]`.
+  The app needed no change: the essay is an ordinary passage stimulus.
+- **Practice test.** The English module in `content/exams/act/exam.yaml` has
+  `sets: [{count: 2}]`: the section opens with two essays (20 questions) and fills the
+  other 30 with single questions, dealt by the official shares with the essays counted.
+  Two essays, not five, so that four essays last two tests without a repeat.
+- **No existing question changed**: compared with master, 0 changed or removed, 40 added.
+- **Not done.** Four essays, where a full section on the real test has five scored ones;
+  a third practice test repeats essays. No blind second reading: each key rests on the
+  author's reading, checked by reading each essay with all right answers in place. Facts
+  about Tharp and Sequoyah were written from general knowledge and not looked up again.
+  The lessons do not yet teach the add, delete and placement forms. Tested portions are
+  shown in square brackets with a number, not underlined, and were not looked at on a
+  device.
+
+## State at v3.11.1
 
 Released from the branch `content/act-english` on 2026-12-19, under the same word from
 the owner.
