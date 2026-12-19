@@ -418,14 +418,14 @@ EVIDENCE = [
      "A side-by-side comparison in the same bed isolates the effect of the grounds."),
     ("medium", "Shell Beads",
      "Archaeologists found beads made from the shells of a sea snail at a site 400 kilometers inland. One researcher "
-     "argues that the beads were passed from group to group in trade, not carried inland by people who had "
-     "themselves visited the coast.",
+     "argues that the beads arrived as finished goods and were not made at the inland site from shells brought "
+     "there whole.",
      SUPPORT.format(whose="the researcher's argument"),
-     "Sites along the route hold fewer of the beads the farther they lie from the coast.",
-     [("The beads were pierced with stone drills like those found in quantity at the inland site.", "Where the beads were pierced does not show how the shells traveled."),
-      ("The snail whose shells were used is still common along that coast today.", "The snail's abundance today says nothing about ancient trade."),
-      ("People lived at the inland site, on and off, for a period of several centuries.", "The length of occupation does not distinguish trade from travel.")],
-     "Goods handed from group to group thin out steadily with distance from their source."),
+     "Half-finished beads and shell scraps are common at coastal sites and absent from the inland one.",
+     [("The beads were pierced with stone drills of a kind found at inland and coastal sites alike.", "A drill used in both places does not show where the beads were made."),
+      ("The snail whose shells were used is still common along that stretch of the coast today, as it was then.", "The snail's abundance says nothing about where its shells were worked."),
+      ("People lived at the inland site, on and off, for a period of several centuries.", "The length of occupation does not show where the beads were made.")],
+     "Making beads leaves waste. Waste at the coast and none inland means the beads were made at the coast."),
     ("medium", "The Four-Day Week",
      "A company adopted a four-day workweek last year. Its managers claim that the shorter week has made employees "
      "more productive, pointing to a rise in output per employee.",
