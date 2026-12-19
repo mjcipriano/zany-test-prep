@@ -144,6 +144,19 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   builder; every wrong answer has its own note. In a notes question the wrong answers
   are accurate sentences from the same notes that miss the goal, and none is word for
   word the right answer of the sibling question on the same notes.
+- Before writing a new batch of short texts, list the titles and topics of the earlier
+  batches and stay off them: the second batch first repeated four topics of the first
+  (lichens as clocks, wolves and willows, the Antikythera mechanism, birds singing over
+  noise) and each had to be replaced. A new batch goes after the old ones in
+  `short_texts.bodies`, never into the old lists, so the earlier questions keep their
+  ids and their order of options.
+- Measure both ends of rule 3 for a new batch: the right answer should be the shortest
+  option about as often as it is the longest. A batch written to avoid "longest" drifts
+  toward "never the shortest", which gives the answer away as surely.
+- Two short texts with one question (`PAIRS`): each text 25 to 80 words, at most 150
+  together; the question names who in Text 2 is responding and to what in Text 1; wrong
+  answers overstate the disagreement, reverse the two positions, or state something
+  neither text says.
 
 ## 7. Concept tables
 

@@ -26,7 +26,46 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.10.1)
+## Latest state (v3.11.0)
+
+Released from the branch `content/short-texts-3` on 2026-12-19, under the same word from
+the owner ("fix and fill the gaps, release right after, dont wait"; then "Keep going").
+
+- **A second batch of 87 SAT-suite short texts** (`tools/content_gen/short_texts2.py`):
+  18 blanks for the most precise word, 12 logical completions, 12 findings that support
+  or weaken a claim, 12 on main idea, purpose, structure and the function of one sentence
+  (five are short scenes of original fiction), and 9 sets of notes asked for two goals
+  each. 186 short texts in all on the SAT and PSAT, 123 on the PSAT 8/9.
+- **Paired short texts in the test's form.** 15 pairs, each text 33 to 60 words, asked
+  as "Based on the texts, how would ... (Text 2) most likely respond to ... in Text 1?",
+  with two "would agree" questions, one on a difference and one on which part of an
+  argument is challenged. The 42 older cross-text questions summarize opinion debates;
+  these are the first in the current stem. They use the existing `paired_passages`
+  stimulus, so the app needed no change.
+- **Lessons name the forms.** SAT, PSAT and PSAT 8/9 lessons for inferences, command of
+  evidence, text structure and purpose, and cross-text connections each gain one screen
+  ("Complete the text", "Support or weaken", "Poems, stories, one sentence", "How would
+  they respond?"). The ACT shares those cards and does not get the screens
+  (`Builder.build_lessons`; a test checks both).
+- **No existing question changed.** The second batch is dealt after the first from the
+  same stream: compared with master, 0 questions changed or removed, 87 added on the SAT
+  and PSAT and 58 on the PSAT 8/9.
+- **Balance.** Right answer longest / shortest, both batches together: blanks 0.27 /
+  0.16, completions 0.19 / 0.11, findings 0.27 / 0.06, ideas 0.19 / 0.10, notes 0.23 /
+  0.10, pairs 0.20 / 0.13. The first draft of the pairs had the right answer longest in
+  11 of 15; wrong answers were lengthened with specific detail.
+- **Repeats caught.** Four items of the first draft repeated topics of the first batch
+  and were replaced; the rule is now in `docs/question-rules.md`.
+- **Not done.** No blind second reading of either batch: each key rests on the author's
+  reading. Facts were written from general knowledge and kept to well-established ones
+  (the ice trade, the 1790 census, wood frogs, Sahara dust, the dodo, the island of
+  California, private lighthouses, the Rosetta Stone, the Gutenberg Bible, the bar-tailed
+  godwit, Hubble's repair, Phillis Wheatley); none was looked up again for this batch.
+  Researchers and studies named in the items are invented, though several follow the
+  shape of well-known findings. Not rendered on a device. Still no drama, no excerpts of
+  published prose, and no bar or line graphs in Reading and Writing.
+
+## State at v3.10.1
 
 Released from the branch `content/short-texts-2` on 2026-12-18, under the same word
 from the owner as v3.10.0.
