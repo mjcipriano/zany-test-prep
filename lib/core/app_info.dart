@@ -5,4 +5,4 @@
 /// pubspec.yaml when cutting a release (see docs/release.md).
 library;
 
-const String kAppVersion = '3.13.0';
+const String kAppVersion = '3.14.0';

@@ -336,6 +336,8 @@ class Builder:
             self.build_short_texts()
         if self.plan.english_essays:
             self.build_essay_sets()
+        if self.plan.science_sets:
+            self.build_science_sets()
 
     def build_short_texts(self):
         """Hand-written single-question texts (short_texts.py), each added to the practice
@@ -355,25 +357,33 @@ class Builder:
 
     def build_essay_sets(self):
         """ACT English essays (act_essays.py): one bank file per essay, its ten questions in
-        authored order, each filed under the lesson of the skill it tests. The options are
-        authored in their final order (NO CHANGE first), so nothing is shuffled or
-        transformed and no other question changes."""
+        authored order, each filed under the lesson of the skill it tests."""
         from content_gen import act_essays
+        self._authored_sets(act_essays.build_sets(), "english", "essay")
+
+    def build_science_sets(self):
+        """ACT Science passage sets (act_science_sets.py): one bank file per set."""
+        from content_gen import act_science_sets
+        self._authored_sets(act_science_sets.build_sets(), "science", "science set")
+
+    def _authored_sets(self, sets, domain_name, what):
+        """Hand-written sets whose options are in their final order: nothing is shuffled or
+        transformed, so adding a set changes no other question."""
         lesson_ids = {lesson["lesson_id"] for lesson in self.lessons}
-        util.set_option_count(self.plan.option_count_for("english"))
-        for eset in act_essays.build_sets():
+        util.set_option_count(self.plan.option_count_for(domain_name))
+        for aset in sets:
             qs, domain = [], None
-            for i, (skill, body) in enumerate(eset["questions"], 1):
+            for i, (skill, body) in enumerate(aset["questions"], 1):
                 domain, _ = self.skill_index[skill]
-                lid = self.lesson_id(SkillSpec(skill), eset["difficulty"])
+                lid = self.lesson_id(SkillSpec(skill), aset["difficulty"])
                 if lid not in lesson_ids:
-                    raise RuntimeError(f"essay {eset['id']}: no lesson {lid} to file it under")
+                    raise RuntimeError(f"{what} {aset['id']}: no lesson {lid} to file it under")
                 sig = item_signature(body)
                 if sig in self.seen:
-                    raise RuntimeError(f"essay {eset['id']}: duplicate item #{i}")
+                    raise RuntimeError(f"{what} {aset['id']}: duplicate item #{i}")
                 self.seen.add(sig)
-                stem = f"{self.plan.exam_id}-{self.plan.domain_slug[domain]}-{eset['id']}"
-                qs.append(self.finalize(body, skill, lid, f"{stem}-q{i:02d}", eset["difficulty"]))
+                stem = f"{self.plan.exam_id}-{self.plan.domain_slug[domain]}-{aset.get('file', aset['id'])}"
+                qs.append(self.finalize(body, skill, lid, f"{stem}-q{i:02d}", aset["difficulty"]))
             self.bank_files[stem] = (domain, qs)
 
     def build_passage_set_bank(self):

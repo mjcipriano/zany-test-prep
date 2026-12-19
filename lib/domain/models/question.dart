@@ -55,9 +55,10 @@ class Stimulus {
     this.textB,
     this.table,
     this.figure,
+    this.parts = const [],
   });
 
-  /// 'passage', 'table', 'paired_passages', 'figure' or 'code'.
+  /// 'passage', 'table', 'paired_passages', 'figure', 'code' or 'set'.
   final String type;
   final String? title;
   final String? text;
@@ -66,6 +67,14 @@ class Stimulus {
 
   /// Declarative diagram spec (kind + params) for `type == 'figure'`.
   final Map<String, dynamic>? figure;
+
+  /// The pieces of a `type == 'set'` stimulus, shown one under another: an
+  /// introduction, then tables or figures (an ACT Science passage). Each
+  /// piece is itself a passage, table or figure stimulus.
+  final List<Stimulus> parts;
+
+  /// Several pieces under one title; see [parts].
+  bool get isSet => type == 'set';
 
   bool get isPaired => type == 'paired_passages';
   bool get isTable => type == 'table';
@@ -111,6 +120,10 @@ class Stimulus {
         ? null
         : StimulusTable.fromJson(json['table'] as Map<String, dynamic>),
     figure: (json['figure'] as Map?)?.cast<String, dynamic>(),
+    parts: [
+      for (final part in (json['parts'] as List?) ?? const [])
+        Stimulus.fromJson((part as Map).cast<String, dynamic>()),
+    ],
   );
 }
 

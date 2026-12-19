@@ -26,7 +26,42 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.13.0)
+## Latest state (v3.14.0)
+
+Released from the branch `content/act-science-sets` on 2026-12-19; the owner said "Go"
+to a change in the question display and six Science sets.
+
+- **A stimulus can now hold several pieces.** `"type": "set"` with a list of `parts`
+  (each a passage, table or figure stimulus), shown one under another
+  (`Stimulus.parts`, `Stimulus.isSet`; `_StimulusView` in
+  `lib/features/lessons/question_view.dart`). The schema and `docs/content.md` describe
+  it. A widget test (`test/widget/set_stimulus_test.dart`) pumps a question with an
+  introduction and two tables.
+- **Six ACT Science passage sets, 36 questions** (ACT report G2, a start),
+  `tools/content_gen/act_science_sets.py`: Data Representation (oxygen in a lake by
+  depth and season; five planets), Research Summaries (a pendulum, three experiments;
+  yeast and sugar, two; insulation, two) and Conflicting Viewpoints (two students on why
+  a pond's frogs declined, with a table of surveys). Each set has at least one question
+  that needs two tables or two experiments, which no question in the bank did before.
+- **Practice test.** The Science module has `sets: [{count: 2}]`: the section opens with
+  two sets (12 questions) and fills the other 28 with single questions, dealt by the
+  official shares with the sets counted. Sets not yet met come first, so six sets give
+  three sections without a repeat.
+- **Numbers checked by test.** `tools/tests/test_act_science_sets.py` recomputes from
+  the tables every number a key rests on (differences, the interpolated values, the
+  percent of saturation, the pressure ratio, the pendulum formula, the trial shared by
+  two experiments).
+- **No existing question changed**: compared with master, 0 changed or removed, 36 added.
+- **Not done.** The new display was not seen on a device: the widget test shows that it
+  builds, lays out without error and contains both tables, not how it looks. A set with
+  three tables is long on a phone, and the student must scroll back up from the
+  question; there is no split view. Six sets, where one real section has six passages:
+  a full section of sets would be the same six every time. Tables only: no graph with
+  several curves, no bar chart. No blind second reading. The oxygen-saturation and
+  planet values were written from general knowledge and not looked up again; the other
+  data are invented. The lessons do not teach how to read a passage set.
+
+## State at v3.13.0
 
 Released from the branch `content/act-essays-2` on 2026-12-19; the owner said "Go" to
 the plan of more ACT essays.

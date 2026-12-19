@@ -258,6 +258,28 @@ void main() {
     }
   });
 
+  test('the ACT Science section opens with two passage sets', () {
+    final bundle = realBundle('act');
+    for (final seed in [1, 2, 3]) {
+      final module = TestAssembler(
+        bundle.questions,
+        bundle.exam.timedTest,
+        Random(seed),
+      ).buildModule(3);
+      expect(module, hasLength(40));
+      expect(module.every((q) => q.domain == 'science'), isTrue);
+      for (final start in [0, 6]) {
+        final set = module.sublist(start, start + 6);
+        expect(set.map((q) => q.passageSetId).toSet(), hasLength(1));
+        expect(set.first.passageSetId, startsWith('sci-'));
+        expect(set.every((q) => q.stimulus!.isSet), isTrue);
+        expect(set.first.stimulus!.parts.length, greaterThanOrEqualTo(3));
+      }
+      final singles = module.sublist(12);
+      expect(singles.every((q) => q.passageSetId == null), isTrue);
+    }
+  });
+
   test(
     'the AP CSP practice test has a reading set and ends with two-answer questions',
     () {
