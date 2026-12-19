@@ -94,7 +94,9 @@ Version 3.12.0 begins ACT G1: four original essays with ten questions each in th
 official mix (`act_essays.py`), with the Production of Writing forms the bank lacked
 (add or delete a sentence, where a sentence belongs, the best conclusion, specific
 evidence, the writer's goal), and the English practice section now opens with two of
-them. The report asks for essays enough to fill a section; four is a start.
+them. Version 3.13.0 adds six more essays (ten in all, 100 questions) and makes the
+English practice section five essays of ten questions, as on the test; passage sets
+the student has not met are now dealt first in every exam's practice test.
 A practice-test share may now name a skill, and the three Reading and Writing
 domains that the bank fills unevenly are divided among their official skills, so
 Information and Ideas is no longer six parts in seven graph questions. Everything else

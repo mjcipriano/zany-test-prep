@@ -104,8 +104,16 @@ SectionRoute routeFor(int correct, int total, AdaptiveSpec spec) {
 /// question is used twice in one test; a module is simply shorter when its
 /// domain runs out.
 class TestAssembler {
-  TestAssembler(Iterable<Question> questions, TimedTestPlan plan, Random rng)
-    : _rng = rng {
+  /// [seen] holds the ids of questions the student has already answered. It
+  /// only orders passage sets: a set with no seen question is dealt before
+  /// one the student has met, so a new test brings new passages while any are
+  /// left.
+  TestAssembler(
+    Iterable<Question> questions,
+    TimedTestPlan plan,
+    Random rng, {
+    Set<String> seen = const {},
+  }) : _rng = rng {
     final sets = <String, Map<String, List<Question>>>{};
     for (final q in questions) {
       final setId = q.passageSetId;
@@ -122,7 +130,9 @@ class TestAssembler {
       list.shuffle(rng);
     }
     for (final e in sets.entries) {
-      _sets[e.key] = e.value.values.toList()..shuffle(rng);
+      final all = e.value.values.toList()..shuffle(rng);
+      bool met(List<Question> group) => group.any((q) => seen.contains(q.id));
+      _sets[e.key] = [...all.where((g) => !met(g)), ...all.where(met)];
     }
     // Drop modules whose domain has no questions at all (domain absent).
     bool has(String d) =>

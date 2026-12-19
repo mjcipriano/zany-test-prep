@@ -239,7 +239,7 @@ void main() {
     }
   });
 
-  test('the ACT English section opens with two essays', () {
+  test('the ACT English section is five essays of ten questions', () {
     final bundle = realBundle('act');
     for (final seed in [1, 2, 3]) {
       final module = TestAssembler(
@@ -248,14 +248,13 @@ void main() {
         Random(seed),
       ).buildModule(0);
       expect(module, hasLength(50));
-      for (final start in [0, 10]) {
+      for (var start = 0; start < 50; start += 10) {
         final essay = module.sublist(start, start + 10);
         expect(essay.map((q) => q.passageSetId).toSet(), hasLength(1));
         expect(essay.first.passageSetId, startsWith('essay-'));
         expect(essay.every((q) => q.stimulus != null), isTrue);
       }
-      final singles = module.sublist(20);
-      expect(singles.every((q) => q.passageSetId == null), isTrue);
+      expect(module.map((q) => q.passageSetId).toSet(), hasLength(5));
     }
   });
 

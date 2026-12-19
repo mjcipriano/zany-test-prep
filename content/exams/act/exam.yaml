@@ -4,7 +4,7 @@ exam_name: "ACT"
 display_name: "ACT"
 tagline: "English, Math, Reading & Science"
 enabled: true
-content_version: "2.11.0"   # bump whenever content changes (tools/build_bundle.py enforces it)
+content_version: "2.12.0"   # bump whenever content changes (tools/build_bundle.py enforces it)
 description: >
   Original, ACT-style practice covering all four sections: English, Math,
   Reading, and Science. All content is original and contains no copyrighted
@@ -32,9 +32,11 @@ timed_test:
     # range (act.org, read December 2026). Each section is dealt in these proportions,
     # whatever the number of questions each category has in the bank. Math's five
     # categories are the parts of Preparing for Higher Math. Reading is dealt by passage.
-    # English opens with two essays of ten questions each (act_essays.py), then single
-    # questions; the essays' questions count toward the shares.
-    - { name: "English", domain: english, count: 50, minutes: 35, sets: [ { count: 2 } ],
+    # English is five essays of ten questions each, as on the test (act_essays.py). Each
+    # essay holds 4 Conventions, 2 Knowledge of Language and 4 Production of Writing
+    # questions, which is the official mix; the shares apply to any single questions
+    # dealt when essays run short. Essays the student has not met are dealt first.
+    - { name: "English", domain: english, count: 50, minutes: 35, sets: [ { count: 5 } ],
         shares: { production_of_writing: 40.5, knowledge_of_language: 20.5, conventions_of_standard_english: 40.5 } }
     - { name: "Math", domain: math, count: 45, minutes: 50,
         shares: { number_and_quantity: 11, algebra: 18.5, functions: 18.5, geometry: 18.5, statistics_probability: 13.5 } }

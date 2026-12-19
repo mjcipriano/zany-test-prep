@@ -26,7 +26,39 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.12.0)
+## Latest state (v3.13.0)
+
+Released from the branch `content/act-essays-2` on 2026-12-19; the owner said "Go" to
+the plan of more ACT essays.
+
+- **Six more ACT English essays**, ten in all (100 questions): narratives about a
+  grandmother's telescope and a community choir, informative essays on autumn leaf
+  color, the quilts of Gee's Bend and the Fresnel lens, and an argument for the right to
+  repair. Same form as the first four: 227 to 280 words, five paragraphs, ten questions
+  in the mix 4 / 2 / 4, each letter right two or three times, NO CHANGE right twice.
+  Three narratives, five informative essays, two arguments.
+- **The English practice section is now five essays of ten questions**, as on the test
+  (`sets: [{count: 5}]` in `content/exams/act/exam.yaml`). Each essay carries the
+  official mix, so the section does too.
+- **Passages not yet met are dealt first** (`TestAssembler`, new `seen` argument; the
+  test screen passes the ids in `progress.questionStats`). This applies to every exam's
+  passage sets, not only ACT English. With ten essays, a second English section brings
+  the five essays the first did not use, if the first test was finished.
+- **A wrong statement in the v3.12.0 notes, corrected here.** Those notes (and the
+  message to the owner) said two essays per test would make four essays "last two tests
+  without a repeat". The assembler then chose sets at random with no memory of earlier
+  tests, so a second test would usually have repeated an essay. It is true only from
+  this version on.
+- **No existing question changed**: compared with master, 0 changed or removed, 60 added.
+- **Not done.** No blind second reading of the essays. Facts about leaf pigments, Gee's
+  Bend (the 2002 exhibition in Houston and New York) and Fresnel (first lens at the
+  Cordouan lighthouse in 1823) were written from general knowledge and not looked up
+  again. The lessons do not yet teach the add, delete and placement forms. A third
+  English section repeats essays. Portions are marked with numbered square brackets, not
+  underlined, and were not looked at on a device. The `seen` ordering was not run
+  locally (no Dart SDK); it is covered by a unit test in CI.
+
+## State at v3.12.0
 
 Released from the branch `content/act-essays` on 2026-12-19, under the same word from
 the owner.
@@ -47,7 +79,8 @@ the owner.
 - **Practice test.** The English module in `content/exams/act/exam.yaml` has
   `sets: [{count: 2}]`: the section opens with two essays (20 questions) and fills the
   other 30 with single questions, dealt by the official shares with the essays counted.
-  Two essays, not five, so that four essays last two tests without a repeat.
+  (These notes first said that four essays would then "last two tests without a
+  repeat"; that was wrong, see v3.13.0.)
 - **No existing question changed**: compared with master, 0 changed or removed, 40 added.
 - **Not done.** Four essays, where a full section on the real test has five scored ones;
   a third practice test repeats essays. No blind second reading: each key rests on the
