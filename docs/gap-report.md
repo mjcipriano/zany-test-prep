@@ -88,7 +88,9 @@ the test's form ("how would ... in Text 2 respond to ... in Text 1"), the first
 cross-text questions of that kind. That makes 186 on the SAT and PSAT and 123 on the
 PSAT 8/9. SAT-suite lessons for four skills gain a screen that names these forms. Still
 open: about 400 more to reach the report's figure, drama, excerpts of published prose,
-and bar or line graphs in Reading and Writing. A practice-test share may now name a skill, and the three Reading and Writing
+and bar or line graphs in Reading and Writing. Version 3.11.1 fixes ACT G8 (a simple
+past that was also correct with "for several years": 19 questions on four exams).
+A practice-test share may now name a skill, and the three Reading and Writing
 domains that the bank fills unevenly are divided among their official skills, so
 Information and Ideas is no longer six parts in seven graph questions. Everything else
 in this report is still open.

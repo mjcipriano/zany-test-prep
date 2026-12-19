@@ -139,6 +139,10 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - Student drafts for revision questions have numbered sentences and planned faults.
 - A passage's questions are tagged `passage-set:<id>` when the practice test should deal
   them together.
+- When an item offers the simple past as a wrong answer to a present-perfect one, the
+  time phrase must begin with "since". With "for several years" the simple past is also
+  correct English ("it seemed fragile for several years"), so the item has two answers
+  (ACT report G8; 19 questions across four exams were rewritten).
 - Single-question short texts for the SAT suite (`short_texts.py`): 25 to 150 words; the
   item states its own tier; the right answer is written first and shuffled by the
   builder; every wrong answer has its own note. In a notes question the wrong answers
