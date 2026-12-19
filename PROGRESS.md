@@ -26,7 +26,24 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.11.0)
+## Latest state (v3.11.1)
+
+Released from the branch `content/act-english` on 2026-12-19, under the same word from
+the owner.
+
+- **A second right answer removed from 19 agreement questions** (ACT report G8). The hard
+  tier of `rw_gen.sva_of_phrase` asks for the present perfect and offers the simple past
+  as a wrong answer. One of its three time phrases was "for several years", with which
+  the simple past is also correct English. All three phrases now begin with "since"
+  (2019, last spring, the renovation), and the notes say why. Rewritten: SAT 14, ACT 3,
+  PSAT 1, PSAT 8/9 1; another 54 questions of the family changed in their notes only. No
+  other question changed, and none was added or removed.
+  `tools/tests/test_report_fixes.py` (`PresentPerfectAgreementTests`) checks the family
+  and the generated content.
+- **Not done.** The family's sentences are still stiff ("arrived late during the festival
+  since last spring"); only the fault in the key was fixed. The rest of E8 is open.
+
+## State at v3.11.0
 
 Released from the branch `content/short-texts-3` on 2026-12-19, under the same word from
 the owner ("fix and fill the gaps, release right after, dont wait"; then "Keep going").

@@ -372,5 +372,27 @@ class PracticeTestShareTests(unittest.TestCase):
                 self.assertGreaterEqual(have[key], n, f"{exam_dir.name}: {key}")
 
 
+class PresentPerfectAgreementTests(unittest.TestCase):
+    """ACT G8: hard agreement items offer the simple past beside the present perfect. With
+    'for several years' the simple past is also correct English, so the time phrase must
+    be one that begins with 'since'."""
+
+    def test_family_uses_since_whenever_the_simple_past_is_offered(self):
+        from content_gen import rw_gen
+        for body in draws(rw_gen.sva_of_phrase, "hard", 300, seed=11):
+            texts = [c["text"] for c in body["choices"]]
+            self.assertTrue(any(t.startswith(("has ", "have ")) for t in texts))
+            self.assertRegex(body["prompt"].split("\n")[0], r" since (2019|last spring|the renovation)\.$")
+
+    def test_generated_content(self):
+        """No generated question offers a bare simple past against 'for several years'."""
+        for exam in ("sat", "psat", "psat89", "act"):
+            for path in (helpers.ROOT / "content" / "exams" / exam / "questions").glob("**/*.json"):
+                for q in json.loads(path.read_text()):
+                    notes = " ".join(c.get("rationale") or "" for c in q.get("choices") or [])
+                    if "not the simple past" in notes:
+                        self.assertNotIn("for several years", q["prompt"], q["question_id"])
+
+
 if __name__ == "__main__":
     unittest.main()

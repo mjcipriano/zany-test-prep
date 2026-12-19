@@ -194,11 +194,11 @@ def _sva_opts(plural, verbs, hard_tense=False):
     if hard_tense:
         aux_r, aux_w = ("have", "has") if plural else ("has", "have")
         pp = past
-        correct = (f"{aux_r} {pp}", f"Correct. The subject is {num}, and 'since'/'for' "
-                   f"calls for the present perfect, so '{aux_r} {pp}' is right.")
+        correct = (f"{aux_r} {pp}", f"Correct. The subject is {num}, and 'since' marks a period that "
+                   f"reaches the present, which calls for the present perfect: '{aux_r} {pp}'.")
         ds = [(f"{aux_w} {pp}", f"Agreement error: '{aux_w}' is {anti}, but the subject is {num}."),
-              (past, "The time phrase describes a period reaching to the present, which "
-                     "needs the present perfect, not the simple past."),
+              (past, "'Since' describes a period reaching to the present, which needs the "
+                     "present perfect, not the simple past."),
               (f"{aux_w} been {ing}", f"'{aux_w}' is {anti}, so this form does not agree with the "
                                        f"{num} subject.")]
         return correct, ds, f"{aux_r} {pp}"
@@ -226,7 +226,9 @@ def sva_of_phrase(rng, difficulty):
     correct, ds, right = _sva_opts(plural, verbs, hard_tense=hard)
     tail = verbs[4]
     if hard:
-        tail = tail + " " + rng.choice(["since 2019", "for several years", "since the renovation"])
+        # 'since' only: with 'for several years' the simple past offered among the options is
+        # also correct English ("it seemed fragile for several years")
+        tail = tail + " " + rng.choice(["since 2019", "since last spring", "since the renovation"])
     head = subj.split(" of ")[0] if " of " in subj else " ".join(subj.split()[:2])
     text = f"{subj}{mid} ___ {tail}."
     return build(rng, fill(text, conv_stem(rng)), correct, ds,
