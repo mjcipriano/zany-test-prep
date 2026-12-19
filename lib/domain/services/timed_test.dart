@@ -95,7 +95,9 @@ SectionRoute routeFor(int correct, int total, AdaptiveSpec spec) {
 /// A module that sets `shares` is dealt in those proportions by section (the
 /// official weights of the units or content domains), so a practice test is
 /// balanced like the real one however many questions each section has in
-/// the pool. A section that runs short is made up from the others.
+/// the pool. A share may name a skill instead of a section, to divide a
+/// section among its skills. A share that runs short is made up from the
+/// rest of the domain.
 ///
 /// All randomness comes from the injected [Random] (shuffled once, up front),
 /// so the same seed, pool and routes always produce the same test. No
@@ -210,10 +212,10 @@ class TestAssembler {
       final from = picked.length;
       // Each section up to its share first (sets already dealt count).
       for (final e in targets.entries) {
-        final have = picked.where((q) => q.section == e.key).length;
+        final have = picked.where((q) => _within(q, e.key)).length;
         final room = m.count - picked.length - reserved;
         final need = min(e.value - have, room);
-        take(open.where((q) => q.section == e.key), need);
+        take(open.where((q) => _within(q, e.key)), need);
       }
       take(open, m.count - picked.length - reserved);
       if (targets.isNotEmpty) {
@@ -250,11 +252,11 @@ class TestAssembler {
       final before = picked.length;
       for (final d in Difficulty.values) {
         final n = split[e.key]![d.index];
-        take(of(d).where((q) => q.section == e.key), n);
+        take(of(d).where((q) => _within(q, e.key)), n);
       }
       for (final d in mix.fillOrder) {
         final need = e.value - (picked.length - before);
-        take(of(d).where((q) => q.section == e.key), need);
+        take(of(d).where((q) => _within(q, e.key)), need);
       }
     }
     for (final d in Difficulty.values) {
@@ -272,6 +274,11 @@ class TestAssembler {
         ...picked.where((q) => q.difficulty == d),
     ];
   }
+
+  /// Whether [q] counts toward the share named [key]: a section's id or,
+  /// for finer control inside a section, a skill's.
+  static bool _within(Question q, String key) =>
+      q.section == key || q.skill == key;
 
   /// How many of [m]'s questions each section gets when the module sets
   /// `shares`: its count split in those proportions by largest remainder.

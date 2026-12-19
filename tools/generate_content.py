@@ -24,7 +24,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from content_gen import registry, util, passages, rw_gen  # noqa: E402
+from content_gen import registry, util, passages, rw_gen, short_texts  # noqa: E402
 from content_gen.exam_plans import PLANS, ExamPlan, SkillSpec  # noqa: E402
 from content_gen.util import item_signature, item_signature_full, item_signature_stem  # noqa: E402
 
@@ -329,6 +329,24 @@ class Builder:
             self._in_bank = False
         if self.plan.long_passage_sets:
             self.build_passage_set_bank()
+        if self.plan.short_texts:
+            self.build_short_texts()
+
+    def build_short_texts(self):
+        """Hand-written single-question texts (short_texts.py), each added to the practice
+        bank of its skill and stated tier. They are shuffled by their own RNG and come
+        after everything else, so no other question changes."""
+        rng = random.Random(self.plan.seed ^ zlib.crc32(b"short_texts"))
+        specs = {s.skill: s for s in self.plan.skills}
+        for skill, diff, body in short_texts.bodies(rng, ceiling=self.plan.reading_ceiling):
+            spec = specs[skill]
+            domain, _ = self.skill_index[skill]
+            util.set_option_count(self.plan.option_count_for(domain))
+            lid = self.lesson_id(spec, diff)
+            _, qs = self.bank_files.get(f"{lid}-bank", (domain, []))
+            self.seen.add(item_signature(body))
+            qs.append(self.finalize(body, skill, lid, f"{lid}-b{len(qs) + 1:04d}", diff))
+            self.bank_files[f"{lid}-bank"] = (domain, qs)
 
     def build_passage_set_bank(self):
         """One bank file per long passage set (passages_long), questions kept in

@@ -209,7 +209,9 @@ class TestModule {
 
   /// The official weight of each section (a unit or content domain) of
   /// this module's domain, in any unit: the module is dealt in these
-  /// proportions as far as the pool allows. Empty: dealt as the pool falls.
+  /// proportions as far as the pool allows. A key may be a skill's id
+  /// instead, to divide a section among its skills. Empty: dealt as the
+  /// pool falls.
   final Map<String, double> shares;
 
   factory TestModule.fromJson(Map<String, dynamic> json) => TestModule(

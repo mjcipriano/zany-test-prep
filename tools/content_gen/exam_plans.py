@@ -86,6 +86,9 @@ class ExamPlan:
     # emit the long passage sets (passages_long) into the practice bank, one
     # file per set, each item filed under the reading skill it trains
     long_passage_sets: bool = False
+    # Add the hand-written single-question texts of short_texts.py to the practice bank
+    # (the SAT suite's current question forms).
+    short_texts: bool = False
     # Count a table or figure stimulus as part of an item's identity when
     # de-duplicating (new exams; see util.item_signature_full).
     full_signatures: bool = False
@@ -207,6 +210,7 @@ SAT_PLAN = ExamPlan(
     domain_slug={"reading_writing": "rw", "math": "math"},
     skill_titles=SKILL_TITLES,
     bank_per_kind={"math": 260, "reading_writing": 500},
+    short_texts=True,
     # Circles, right triangles and trigonometry have a practice bank of 60 a tier from
     # their own stream (SkillSpec.own_bank): half of the test's Geometry and Trigonometry
     # questions come from them. PSAT 8/9 does not test circles or trigonometry and keeps

@@ -70,7 +70,19 @@ come up in their true proportion and will repeat sooner, so C, E and F matter mo
 less. AP Statistics has chi-square tests for two-way tables (its G1). Circles, right
 triangles and trigonometry have a practice bank on the SAT, PSAT and ACT (SAT G4, in
 part: the families are the existing ones; unit-circle and more circle-equation forms
-are still to write). Everything else in this report is still open.
+are still to write).
+
+**Status, version 3.10.0:** a first set of single-question short texts in the SAT
+suite's current forms (SAT G2 and G3, in part): 84 hand-written items in
+`tools/content_gen/short_texts.py` (24 blanks for the most precise word, 15 logical
+completions, 12 findings that support or weaken a claim, 9 on main idea, purpose and
+structure, and 12 sets of notes asked for two goals each), on the SAT and PSAT, 56 of
+them on the PSAT 8/9. The report asks for 600 or more; this is the mechanism and the
+first seventh. No verse, drama or public-domain literature yet, and no bar or line
+graphs. A practice-test share may now name a skill, and the three Reading and Writing
+domains that the bank fills unevenly are divided among their official skills, so
+Information and Ideas is no longer six parts in seven graph questions. Everything else
+in this report is still open.
 
 | # | What | Where | How many | Cause |
 |---|---|---|---|---|

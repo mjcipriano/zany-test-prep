@@ -139,6 +139,11 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - Student drafts for revision questions have numbered sentences and planned faults.
 - A passage's questions are tagged `passage-set:<id>` when the practice test should deal
   them together.
+- Single-question short texts for the SAT suite (`short_texts.py`): 25 to 150 words; the
+  item states its own tier; the right answer is written first and shuffled by the
+  builder; every wrong answer has its own note. In a notes question the wrong answers
+  are accurate sentences from the same notes that miss the goal, and none is word for
+  word the right answer of the sibling question on the same notes.
 
 ## 7. Concept tables
 
