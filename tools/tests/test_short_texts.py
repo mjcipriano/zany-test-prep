@@ -26,6 +26,8 @@ def all_items():
         out.append(("evidence", tier, text, right, [w for w, _ in wrong], [n for _, n in wrong] + [why]))
     for skill, tier, title, text, ask, right, wrong, why in S.IDEAS:
         out.append(("idea", tier, text, right, [w for w, _ in wrong], [n for _, n in wrong] + [why]))
+    for skill, tier, key, ask, right, wrong, why in S.POEMS:
+        out.append(("poem", tier, S._poem(key)["text"], right, [w for w, _ in wrong], [n for _, n in wrong] + [why]))
     for tier, topic, notes, goals in S.NOTES:
         for goal, right, wrong in goals:
             out.append(("notes", tier, None, right, list(wrong), [goal]))
@@ -45,7 +47,7 @@ class ShapeTests(unittest.TestCase):
         for form in ("word", "completion", "evidence", "notes"):
             for tier in ("easy", "medium", "hard"):
                 self.assertGreaterEqual(seen[(form, tier)], 3, (form, tier))
-        self.assertGreaterEqual(len(all_items()), 84)
+        self.assertGreaterEqual(len(all_items()), 99)
 
     def test_texts_are_of_the_length_the_test_uses(self):
         """25 to 150 words, as the assessment framework gives for a Reading and Writing text."""
@@ -72,6 +74,38 @@ class ShapeTests(unittest.TestCase):
         british = re.compile(r"\b(colour|centre|labelled|neighbour|favour|behaviour|travell|programme|grey|metres?)\b", re.I)
         blob = json.dumps([S.WORDS, S.COMPLETIONS, S.EVIDENCE, S.IDEAS, S.NOTES], ensure_ascii=False)
         self.assertIsNone(british.search(blob))
+
+
+class PoemTests(unittest.TestCase):
+    """Poems are the texts held and credited for AP Literature, used whole and unchanged."""
+
+    def test_every_poem_is_public_domain_and_credited(self):
+        from content_gen import lit_texts, lit_texts2
+        keys = [key for _, _, key, *_ in S.POEMS]
+        self.assertEqual(len(keys), len(set(keys)))
+        for key in keys:
+            stim = S._poem(key)
+            held = lit_texts.TEXTS[key] if key in S._OLDER else lit_texts2.TEXTS[key]
+            self.assertEqual(stim["text"], held)
+            year = int(re.search(r"(\d{4})$", stim["title"]).group(1))
+            self.assertLessEqual(year, lit_texts2.PUBLIC_DOMAIN_THROUGH, key)
+            self.assertIn(" · ", stim["title"])
+
+    def test_older_credit_lines_match_the_ones_ap_literature_uses(self):
+        source = (helpers.ROOT / "tools" / "content_gen" / "lit_reading.py").read_text()
+        for key, line in S._OLDER.items():
+            title, credit = line.split(" · ")
+            self.assertIn(f'"{key}", "{title}", "{credit}"', source, key)
+
+    def test_quotations_in_the_notes_are_in_the_poem_word_for_word(self):
+        def plain(s):
+            return " ".join(s.replace("’", "'").split())
+        for _, _, key, ask, right, wrong, why in S.POEMS:
+            text = plain(S._poem(key)["text"])
+            for note in [why] + [n for _, n in wrong]:
+                for quoted in re.findall(r"'([^']{4,}?)'(?![a-z])", plain(note)):
+                    for part in quoted.split(" / "):
+                        self.assertIn(part.strip().rstrip(".,;:"), text, (key, part))
 
 
 class WrongAnswerTests(unittest.TestCase):
@@ -121,7 +155,7 @@ class LengthTests(unittest.TestCase):
         return longest / n, shortest / n
 
     def test_balance_by_form(self):
-        for form in ("word", "completion", "evidence", "idea", "notes"):
+        for form in ("word", "completion", "evidence", "idea", "poem", "notes"):
             longest, shortest = self.shares(form)
             self.assertLessEqual(longest, 0.25 + 0.08 + 0.005, form)
             self.assertLessEqual(shortest, 0.25 + 0.08 + 0.005, form)

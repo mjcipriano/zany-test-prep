@@ -795,6 +795,122 @@ NOTES = [
 ]
 
 
+# Public-domain poems already held, checked and credited for AP Literature
+# (lit_texts.py, lit_texts2.py), each short enough to stand as one SAT text.
+# (skill, tier, key, question, right, [(wrong, why)], explanation)
+_OLDER = {  # texts of the first batch, whose credit lines are in lit_reading.py
+    "ozymandias": "Ozymandias · Percy Bysshe Shelley, 1818",
+    "fears": "When I Have Fears That I May Cease to Be · John Keats, written 1818",
+    "sonnet73": "Sonnet 73 · William Shakespeare, 1609",
+    "death": "“Death, be not proud” · John Donne, published 1633",
+    "astronomer": "When I Heard the Learn’d Astronomer · Walt Whitman, 1865",
+    "mask": "We Wear the Mask · Paul Laurence Dunbar, 1896",
+}
+
+POEMS = [
+    ("main_idea", "easy", "mother", MAIN,
+     "A mother urges her son to keep going by telling him how she has kept climbing through hardship.",
+     [("A mother warns her son that the comforts she has enjoyed in her own life will not be there for him.", "Her life, she says, has been hard; she describes no comforts."),
+      ("A son recalls his mother's advice and regrets that he did not follow it when he was young.", "The mother is the speaker, and nothing expresses regret."),
+      ("A mother describes a grand house she once lived in and the day she was made to leave it.", "The stair is a figure for her life, not a house she lost.")],
+     "The stair with tacks and splinters is her hard life; her point is that she is still climbing, and so should he."),
+    ("structure", "easy", "uphill", STRUCTURE,
+     "It alternates a traveler's questions with reassuring answers from a second voice.",
+     [("It describes a journey first from a traveler's point of view and then from an innkeeper's.", "The two voices alternate line by line; the poem is not split into two accounts."),
+      ("It presents a traveler's complaint and then a friend's argument for turning back.", "The second voice promises rest at the end; it never advises turning back."),
+      ("It lists the hardships of a road in order from the least severe to the most severe.", "The poem is a set of questions and answers, not a list.")],
+     "Each question about the road and the inn is answered at once, and every answer reassures."),
+    ("main_idea", "easy", "astronomer", MAIN,
+     "The speaker finds more in looking silently at the stars than in a lecture that analyzes them.",
+     [("The speaker admires an astronomer whose lecture makes the night sky much easier for him to understand.", "The lecture leaves the speaker tired and sick, and he walks out."),
+      ("The speaker regrets that he lacks the training in mathematics to follow a lecture.", "He leaves because he is weary of the lecture, not because he cannot follow it."),
+      ("The speaker argues that an astronomer's charts and diagrams are usually inaccurate.", "Nothing questions the accuracy of the charts.")],
+     "He leaves the proofs and figures, goes out alone, and looks up in silence."),
+    ("main_idea", "easy", "ozymandias", MAIN,
+     "The wreck of a boastful king's statue shows how thoroughly time undoes worldly power.",
+     [("A traveler praises a sculptor whose statue has stood whole in the desert for centuries.", "The statue is a wreck: two legs and a shattered face."),
+      ("A king's inscription proves that his works outlasted those of the rulers who followed.", "Nothing of his works remains beside the statue."),
+      ("The emptiness of a desert leads a traveler to doubt that an ancient king ever lived.", "The statue and its inscription show that he lived; what has vanished is his power.")],
+     "The inscription boasts of works; around it there is only sand."),
+    ("main_idea", "medium", "road", MAIN,
+     "The speaker expects to claim one day that a choice between two nearly equal roads made all the difference.",
+     [("The speaker took a road that was plainly rougher and less traveled, and he was rewarded for doing so.", "The poem says the two roads were worn about the same."),
+      ("The speaker regrets that he did not travel both roads and wishes that he had stayed at home.", "He is sorry he cannot travel both, but nothing says he wishes he had stayed home."),
+      ("The speaker returns to the fork many years later and takes the road he had first passed by.", "He doubts he will ever come back.")],
+     "The roads were 'really about the same'; the claim of a great difference is what he will be 'telling' later."),
+    ("main_idea", "medium", "mask", MAIN,
+     "The speakers hide deep suffering behind a cheerful face that the world is content to accept.",
+     [("The speakers wear masks at a celebration and are amused that nobody there knows who they are.", "The mask is a figure for a hidden grief, not a costume."),
+      ("The speakers call on the world to look more closely at them and to see how much they suffer.", "They ask why the world should be 'over-wise' and choose to keep the mask on."),
+      ("The speakers have come through their suffering and no longer have anything they need to hide.", "The suffering is present: they smile over 'tears and sighs.'")],
+     "The grinning mask covers 'torn and bleeding hearts,' and the world is left to 'dream otherwise.'"),
+    ("structure", "medium", "mustdie", PURPOSE,
+     "To urge people who face a deadly attack to fight back and so die with honor",
+     [("To mourn companions who were killed after they had refused to defend themselves", "The poem looks ahead to a fight; it does not mourn one that is over."),
+      ("To persuade the attackers of an outnumbered group to show its members some mercy", "The speaker addresses his own side, his 'kinsmen,' not the attackers."),
+      ("To argue that it is pointless to resist an enemy who has far greater numbers", "The poem calls for resistance although 'far outnumbered.'")],
+     "'If we must die,' the speaker says to his own side, let it be 'fighting back.'"),
+    ("main_idea", "medium", "bird", MAIN,
+     "The speaker watches a bird's small, ordinary acts and then its graceful flight when she comes near.",
+     [("The speaker tames a wild bird over many mornings by patiently holding out crumbs to it.", "She offers one crumb, and the bird flies away."),
+      ("The speaker is frightened by a bird that attacks first a worm and then a passing beetle.", "The bird steps aside to let the beetle pass, and the speaker is not afraid."),
+      ("The speaker judges that a bird in flight moves less gracefully than butterflies or fish in water do.", "The comparisons to oars and butterflies praise the smoothness of its flight.")],
+     "Worm, dew, beetle, a nervous glance: then the offered crumb and a flight smoother than rowing."),
+    ("main_idea", "medium", "fears", MAIN,
+     "Fearing that he may die before he has written or loved fully, the speaker feels love and fame shrink to nothing.",
+     [("Certain that his books will be read after he is gone, the speaker feels that he has nothing to fear from death.", "His books are not yet written; that is the fear."),
+      ("Resolving to give up writing, the speaker plans to spend the time he has left with the person he loves.", "He makes no such plan; he stands alone and thinks."),
+      ("Mourning someone he loved, the speaker finds that writing poems has lost its power to console him.", "No one has died in the poem; he fears his own death.")],
+     "Three clauses beginning 'When' name the fears; the close leaves him alone until 'Love and Fame to nothingness do sink.'"),
+    ("structure", "hard", "sonnet73", STRUCTURE,
+     "It offers three images of something close to its end and then draws a conclusion about love.",
+     [("It describes three parts of a single day in order and then asks a listener to remember them.", "Only the second image is a day; the others are a season and a fire."),
+      ("It contrasts youth with age in each of its three parts and then advises a listener to stay young.", "Each image shows something ending, and the close is about love growing stronger, not about staying young."),
+      ("It tells the story of a fire in three scenes and then explains to a listener how the fire began.", "Only the third image is a fire.")],
+     "Late autumn, twilight, a dying fire; then the couplet: seeing this makes love 'more strong.'"),
+    ("main_idea", "hard", "death", MAIN,
+     "Death should not be feared, since it is weak, depends on others, and will itself come to an end.",
+     [("Death has earned its name for might, since nobody, however great, has ever escaped from it.", "The speaker tells Death that it is not 'Mighty and dreadful.'"),
+      ("Death ought to be welcomed by the old and the weary but resisted by people who are young.", "The poem draws no line between young and old."),
+      ("Death cannot be understood by the living, and so there is no more point in defying it than in fearing it.", "The whole poem defies Death.")],
+     "Death is 'slave to fate, chance, kings, and desperate men,' and at the end 'Death, thou shalt die.'"),
+    ("main_idea", "hard", "lips", MAIN,
+     "The speaker cannot recall her past lovers one by one, yet she feels the loss of the joy they brought.",
+     [("The speaker remembers each of her past lovers clearly and believes that some of them will come back to her.", "She has 'forgotten' whose lips and arms they were."),
+      ("The speaker is relieved to be alone at last after many years in which love made her unhappy.", "What she feels is 'a quiet pain,' not relief."),
+      ("The speaker watches birds leave a tree as winter comes and resolves to go south as they have.", "The tree is a figure for herself; she plans no journey.")],
+     "Like the winter tree that 'knows its boughs more silent than before,' she knows only that summer 'sang in me' and sings no more."),
+    ("main_idea", "hard", "marvel", MAIN,
+     "The speaker grants that God has reasons for much that is hard, yet marvels at being made a Black poet.",
+     [("The speaker decides that God must be cruel, since moles are blind and every human being has to die.", "He says he does not doubt that 'God is good.'"),
+      ("The speaker retells two Greek myths in order to show that the punishments described in them were deserved.", "Tantalus and Sisyphus are examples of what God could explain, not the subject."),
+      ("The speaker is surprised to find, on reflection, that God has given him so little to write about.", "What he marvels at is the charge to 'sing' at all, given what a Black poet faces.")],
+     "Twelve lines grant that God could explain; the last two name the one thing the speaker marvels at."),
+    ("main_idea", "hard", "margaret", MAIN,
+     "A child's sorrow over falling leaves is, the speaker suggests, unknowing grief for her own mortality.",
+     [("A child is scolded for weeping over fallen leaves when there are real misfortunes for her to weep about.", "The speaker is gentle and takes her grief seriously."),
+      ("A child will stop grieving over falling leaves once she has learned that they come back every spring.", "He says she will grieve still when she is older, and will know why."),
+      ("A speaker remembers the griefs of his own childhood and envies a young girl who seems to feel none.", "The girl is grieving as the poem opens.")],
+     "The last line names what she mourns: 'It is Margaret you mourn for.'"),
+    ("main_idea", "hard", "pulley", MAIN,
+     "God gives humankind every blessing but rest, so that weariness will draw people back to him.",
+     [("God withholds strength and beauty from humankind, so that people will not become proud.", "Strength and beauty are among the gifts poured out."),
+      ("God gives humankind rest before anything else, so that the other gifts can be enjoyed in peace.", "Rest is the one gift kept back."),
+      ("God comes to regret having made humankind and takes back the blessings that he had poured out.", "No gift is taken back; one is withheld from the start.")],
+     "Rest stays 'in the bottom' of the glass: 'If goodness lead him not, yet weariness / May toss him to My breast.'"),
+]
+
+
+def _poem(key):
+    """The stimulus for a poem: its text exactly as held for AP Literature, under its credit line."""
+    from . import lit_texts, lit_texts2
+    if key in _OLDER:
+        return _text(_OLDER[key], lit_texts.TEXTS[key])
+    c = lit_texts2.CREDITS[key]
+    assert c["year"] <= lit_texts2.PUBLIC_DOMAIN_THROUGH, key
+    return _text(f"{c['title']} · {c['author']}, {c['year']}", lit_texts2.TEXTS[key])
+
+
 def _shuffled(rng, right, wrong, why):
     """Options in a shuffled order, the index of the right one, and a note for each."""
     rows = [(right, "Correct. " + why)] + list(wrong)
@@ -842,6 +958,15 @@ def bodies(rng, ceiling=1.0):
         add(target, tier,
             mc(ask, options, ci, notes, subskill=sub, qtype="passage_reading", explanation=why,
                tags=["reading", tag, "short-text"], est=70, stimulus=_text(title, text)))
+    for skill, tier, key, ask, right, wrong, why in POEMS:
+        options, ci, notes = _shuffled(rng, right, wrong, why)
+        if skill == "main_idea":
+            target, sub, tag = "main_idea", "central_idea", "main-idea"
+        else:
+            target, sub, tag = "text_structure_purpose", "overall_structure", "structure"
+        add(target, tier,
+            mc(ask, options, ci, notes, subskill=sub, qtype="passage_reading", explanation=why,
+               tags=["reading", tag, "short-text", "form:poem", "literature"], est=85, stimulus=_poem(key)))
     for tier, topic, notes, goals in NOTES:
         block = "\n".join(f"• {n}" for n in notes)
         for goal, right, wrong in goals:
