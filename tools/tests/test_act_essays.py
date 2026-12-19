@@ -67,7 +67,9 @@ class EssayTests(unittest.TestCase):
     def test_ids_and_titles_are_distinct(self):
         self.assertEqual(len({e["id"] for e in A.ESSAYS}), len(A.ESSAYS))
         self.assertEqual(len({e["title"] for e in A.ESSAYS}), len(A.ESSAYS))
-        self.assertGreaterEqual(len(A.ESSAYS), 4)
+        self.assertGreaterEqual(len(A.ESSAYS), 10)
+        genres = {e["genre"] for e in A.ESSAYS}
+        self.assertEqual(genres, {"narrative", "informative", "argument"})
 
     def test_american_spelling(self):
         british = re.compile(r"\b(colour|centre|labelled|neighbour|favour|behaviour|travell|programme|grey|metres?)\b", re.I)
@@ -103,10 +105,11 @@ class BuildTests(unittest.TestCase):
             self.assertEqual([q["question_id"][-3:] for q in qs], [f"q{i:02d}" for i in range(1, 11)], tag)
             self.assertEqual(len({q["stimulus"]["text"] for q in qs}), 1, tag)
 
-    def test_the_practice_test_deals_two_essays_and_there_are_enough_for_two_tests(self):
+    def test_the_practice_test_deals_five_essays_and_there_are_enough_for_two_tests(self):
         exam = yaml.safe_load((helpers.ROOT / "content" / "exams" / "act" / "exam.yaml").read_text())
         module = next(m for m in exam["timed_test"]["modules"] if m["domain"] == "english")
-        self.assertEqual(module["sets"], [{"count": 2}])
+        self.assertEqual(module["sets"], [{"count": 5}])
+        self.assertEqual(module["count"], 50)
         self.assertGreaterEqual(len(A.ESSAYS), 2 * module["sets"][0]["count"])
 
 

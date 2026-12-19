@@ -79,10 +79,12 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
   List<TestModule> get _modules => _plan.modules;
 
   void _buildTest() {
+    final state = ref.read(appControllerProvider).valueOrNull!;
     _assembler = TestAssembler(
       _bundle.questions,
       _sourcePlan,
       widget.random ?? Random(),
+      seen: state.progress.questionStats.keys.toSet(),
     );
     _routes.clear();
     _moduleQs = List<List<Question>?>.filled(_modules.length, null);

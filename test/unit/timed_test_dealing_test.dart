@@ -189,5 +189,43 @@ void main() {
       expect(dealt.single, hasLength(20));
       expect(dealt.single.every((q) => q.passageSetId == null), isTrue);
     });
+
+    test('passages the student has not met are dealt first', () {
+      final bundle = _bundle(
+        {'english': 40},
+        setsPerDomain: {
+          'english': [10, 10, 10, 10],
+        },
+      );
+      const plan = TimedTestPlan(
+        modules: [
+          TestModule(
+            name: 'English',
+            domain: 'english',
+            count: 50,
+            minutes: 35,
+            sets: [SetRule(count: 2)],
+          ),
+        ],
+      );
+      for (final seed in [1, 2, 3, 4, 5]) {
+        final first = TestAssembler(
+          bundle.questions,
+          plan,
+          Random(seed),
+        ).buildModule(0);
+        final met = first.take(20).map((q) => q.passageSetId).toSet();
+        expect(met, hasLength(2));
+        final second = TestAssembler(
+          bundle.questions,
+          plan,
+          Random(seed + 10),
+          seen: first.map((q) => q.id).toSet(),
+        ).buildModule(0);
+        final fresh = second.take(20).map((q) => q.passageSetId).toSet();
+        expect(fresh, hasLength(2));
+        expect(fresh.intersection(met), isEmpty);
+      }
+    });
   });
 }
