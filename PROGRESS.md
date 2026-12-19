@@ -26,7 +26,50 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.9.0)
+## Latest state (v3.10.0)
+
+Released from the branch `content/short-texts`, merged at the owner's word ("fix and
+fill the gaps, release right after, don't wait"; then "keep going") on 2026-12-18.
+
+- **Short texts in the SAT suite's current forms** (`tools/content_gen/short_texts.py`,
+  gap report SAT G2 and G3). 84 hand-written single-question items: 24 texts with a
+  blank for the most logical and precise word, 15 texts to complete logically, 12
+  claims with a finding that would support or weaken them, 9 on main idea, purpose and
+  structure, and 12 sets of research notes each asked for two goals (wrong answers are
+  accurate sentences from the same notes that miss the goal). Texts run 25 to 71 words.
+  Each item states its tier and goes to the practice bank of its skill from its own
+  random stream (`ExamPlan.short_texts`, `Generator.build_short_texts`), so no existing
+  question changed: 84 new on the SAT and on the PSAT, 56 on the PSAT 8/9, which leaves
+  out the hard ones. Rhetorical synthesis goes from 33 questions to 57.
+- **Length.** The first draft had the right answer longest in 60 to 100% of items in
+  four of the six skills, as the rules predict. After rewriting wrong answers with
+  specific detail: longest share 0.20 to 0.33 by skill, shortest 0.00 to 0.15.
+  `tools/tests/test_short_texts.py` holds each form at chance plus 0.08 and checks
+  shape, text length, blanks, distinct options, that no wrong answer is another
+  item's right answer, and that every figure and name in a notes option is in the
+  notes.
+- **Facts.** Real-world statements were written from general knowledge and kept to
+  well-established ones (for example the 1854 cholera map, the 1977 vent communities,
+  the Molasses Flood figures, Katherine Johnson's career). They were not looked up
+  again one by one. People who are not historical figures are invented.
+- **A practice-test share may name a skill.** In SAT, PSAT and PSAT 8/9 Reading and
+  Writing, Craft and Structure, Information and Ideas and Expression of Ideas are now
+  divided evenly among their official skills (Command of Evidence split between textual
+  and quantitative). Before, a module's Information and Ideas questions were about six
+  in seven quantitative-evidence items, because that skill holds 1,572 of the domain's
+  1,839 questions. A 27-question module is now 3 words in context, 3 structure and
+  purpose, 2 cross-text, 2 main idea, 2 inference, 1 textual and 1 quantitative
+  evidence, 7 conventions, 3 synthesis and 3 transitions. The framework gives no
+  weights below the domain; the even split is the app's choice and is said so in
+  `exam.yaml`. Concision, which is not a skill of the test, no longer appears in
+  practice tests.
+- **Not done.** No second reader answered the new items blind (the practice used for AP
+  Literature), so each key rests on one author's reading. Lessons do not yet teach the
+  new forms by name. No verse, drama or public-domain literature, and no bar or line
+  graphs in Reading and Writing. About 500 more short texts to reach the report's
+  figure. Everything else listed under v3.9.0.
+
+## State at v3.9.0
 
 Released from the branch `feat/test-weights`, merged at the owner's word ("fix and fill
 the gaps, release right after, don't wait") on 2026-12-18.

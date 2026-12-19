@@ -4,7 +4,7 @@ exam_name: "PSAT 8/9"
 display_name: "PSAT 8/9"
 tagline: "Reading, Writing & Math"
 enabled: true
-content_version: "1.2.0"   # bump whenever content changes (tools/build_bundle.py enforces it)
+content_version: "1.3.0"   # bump whenever content changes (tools/build_bundle.py enforces it)
 description: >
   Original practice for the digital PSAT 8/9, covering the Reading and Writing
   section and the Math section. The sections, timing and question types are the
@@ -37,11 +37,19 @@ timed_test:
   modules:
     # shares: the official weight of each content domain (SAT Suite assessment framework,
     # read December 2026). Each module is dealt in these proportions, whatever the
-    # number of questions each domain has in the bank.
+    # number of questions each domain has in the bank. In Reading and Writing, three
+    # domains are divided among their official skills (a share may name a skill):
+    # evenly, with Command of Evidence split between textual and quantitative. The
+    # framework gives no weights below the domain, so the even split is the app's choice.
+    # Concision is not a skill of the test and is left out of practice tests.
     - { name: "Reading & Writing — Module 1", domain: reading_writing, count: 27, minutes: 32,
-        shares: { craft_and_structure: 28, information_and_ideas: 26, standard_english_conventions: 26, expression_of_ideas: 20 } }
+        shares: { words_in_context: 9.3, text_structure_purpose: 9.3, cross_text_connections: 9.3,
+                  main_idea: 8.7, inferences: 8.7, command_of_evidence: 4.35, quantitative_evidence: 4.35,
+                  standard_english_conventions: 26, rhetorical_synthesis: 10, transitions: 10 } }
     - { name: "Reading & Writing — Module 2", domain: reading_writing, count: 27, minutes: 32,
-        shares: { craft_and_structure: 28, information_and_ideas: 26, standard_english_conventions: 26, expression_of_ideas: 20 } }
+        shares: { words_in_context: 9.3, text_structure_purpose: 9.3, cross_text_connections: 9.3,
+                  main_idea: 8.7, inferences: 8.7, command_of_evidence: 4.35, quantitative_evidence: 4.35,
+                  standard_english_conventions: 26, rhetorical_synthesis: 10, transitions: 10 } }
     - { name: "Math — Module 1", domain: math, count: 22, minutes: 35,
         shares: { algebra: 42.5, advanced_math: 20, problem_solving_data: 25, geometry_trigonometry: 12.5 } }
     - { name: "Math — Module 2", domain: math, count: 22, minutes: 35,

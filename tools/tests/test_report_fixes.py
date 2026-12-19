@@ -333,14 +333,20 @@ class PracticeTestShareTests(unittest.TestCase):
         for exam_dir in sorted((helpers.ROOT / "content" / "exams").iterdir()):
             exam = yaml.safe_load((exam_dir / "exam.yaml").read_text())
             skills = yaml.safe_load((exam_dir / "skills.yaml").read_text())
-            sections = {d["id"]: {s["id"] for s in d["sections"]} for d in skills["domains"]}
+            sections = {d["id"]: {s["id"]: {k["id"] for k in s["skills"]} for s in d["sections"]}
+                        for d in skills["domains"]}
             for module in exam["timed_test"]["modules"]:
                 shares = module.get("shares")
                 if exam_dir.name in ("aplang", "aplit") or (exam_dir.name == "act" and module["domain"] == "reading"):
                     self.assertIsNone(shares, f"{exam_dir.name}: dealt by passage set")
                     continue
                 self.assertTrue(shares, f"{exam_dir.name} {module['name']}: no shares")
-                self.assertEqual(set(shares), sections[module["domain"]], f"{exam_dir.name} {module['name']}")
+                # a share names a section, or a skill of a section that is divided among its skills
+                for section, its_skills in sections[module["domain"]].items():
+                    named = (set(shares) & its_skills) - {section}    # ACT Math has a skill named like its section
+                    self.assertTrue((section in shares) != bool(named), f"{exam_dir.name} {module['name']}: {section}")
+                known = set(sections[module["domain"]]) | set().union(*sections[module["domain"]].values())
+                self.assertLessEqual(set(shares), known, f"{exam_dir.name} {module['name']}")
                 self.assertTrue(all(v > 0 for v in shares.values()))
                 self.assertAlmostEqual(sum(shares.values()), 100, delta=20, msg=exam_dir.name)
                 seen += 1
@@ -355,6 +361,7 @@ class PracticeTestShareTests(unittest.TestCase):
             for path in exam_dir.glob("questions/**/*.json"):
                 for q in json.loads(path.read_text()):
                     have[(q["domain"], q["section"])] += 1
+                    have[(q["domain"], q["skill"])] += 1
             need = collections.Counter()
             for module in exam["timed_test"]["modules"]:
                 shares = module.get("shares") or {}

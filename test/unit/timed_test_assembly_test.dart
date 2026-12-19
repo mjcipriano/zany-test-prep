@@ -289,6 +289,26 @@ void main() {
       expect(_ascending(module), isTrue);
     });
 
+    test('a share may name a skill instead of a section', () {
+      final bundle = _sectionedBundle({'a': 100, 'b': 100, 'c': 100});
+      final a = TestAssembler(
+        bundle.questions,
+        const TimedTestPlan(
+          modules: [
+            TestModule(
+              name: 'M',
+              domain: 'd',
+              count: 20,
+              minutes: 20,
+              shares: {'ka': 1.0, 'kb': 3.0},
+            ),
+          ],
+        ),
+        Random(3),
+      );
+      expect(_bySection(a.buildModule(0)), {'a': 5, 'b': 15});
+    });
+
     test('shares are read from exam.yaml', () {
       final m = TestModule.fromJson({
         'name': 'M',
