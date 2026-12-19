@@ -26,7 +26,26 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.10.0)
+## Latest state (v3.10.1)
+
+Released from the branch `content/short-texts-2` on 2026-12-18, under the same word
+from the owner as v3.10.0.
+
+- **Fifteen poems as SAT-suite short texts.** The poems are those already held,
+  checked against their first publication and credited for AP Literature
+  (`lit_texts.py`, `lit_texts2.py`): Hughes, Rossetti, Whitman, Shelley, Frost, Dunbar,
+  McKay, Dickinson, Keats, Shakespeare, Donne, Millay, Cullen, Hopkins, Herbert; 82 to
+  144 words; used whole and unchanged under the same credit lines. Each has one
+  question on main idea, purpose or structure. Tests check that each text is the held
+  one, that its year is within the public domain, that the older credit lines match AP
+  Literature's, and that every phrase quoted in a note is in the poem word for word
+  (three were corrected for capitals before the first build). Length: right answer
+  longest in 2 of 15, shortest share 0.17.
+- 99 short-text items in all: 99 on the SAT and PSAT, 65 on the PSAT 8/9.
+- **Not done.** As for v3.10.0: no blind second reading; no drama or prose fiction; the
+  questions on the Frost and Hopkins poems rest on the standard readings of them.
+
+## State at v3.10.0
 
 Released from the branch `content/short-texts`, merged at the owner's word ("fix and
 fill the gaps, release right after, don't wait"; then "keep going") on 2026-12-18.

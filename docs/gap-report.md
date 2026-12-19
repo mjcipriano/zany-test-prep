@@ -78,8 +78,9 @@ suite's current forms (SAT G2 and G3, in part): 84 hand-written items in
 completions, 12 findings that support or weaken a claim, 9 on main idea, purpose and
 structure, and 12 sets of notes asked for two goals each), on the SAT and PSAT, 56 of
 them on the PSAT 8/9. The report asks for 600 or more; this is the mechanism and the
-first seventh. No verse, drama or public-domain literature yet, and no bar or line
-graphs. A practice-test share may now name a skill, and the three Reading and Writing
+first seventh. Version 3.10.1 adds 15 poems (public domain, the texts already held and
+credited for AP Literature, each asked for its main idea, purpose or structure). No
+drama or prose fiction yet, and no bar or line graphs. A practice-test share may now name a skill, and the three Reading and Writing
 domains that the bank fills unevenly are divided among their official skills, so
 Information and Ideas is no longer six parts in seven graph questions. Everything else
 in this report is still open.
