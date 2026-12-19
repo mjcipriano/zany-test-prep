@@ -97,6 +97,11 @@ evidence, the writer's goal), and the English practice section now opens with tw
 them. Version 3.13.0 adds six more essays (ten in all, 100 questions) and makes the
 English practice section five essays of ten questions, as on the test; passage sets
 the student has not met are now dealt first in every exam's practice test.
+Version 3.14.0 begins ACT G2: six Science passage sets of six questions
+(`act_science_sets.py`; two Data Representation, three Research Summaries, one
+Conflicting Viewpoints), each an introduction with two or three tables, shown by a new
+`set` stimulus; the Science practice section opens with two of them. Still open under
+G2: more sets (a real section is six passages), graphs with several curves, bar charts.
 A practice-test share may now name a skill, and the three Reading and Writing
 domains that the bank fills unevenly are divided among their official skills, so
 Information and Ideas is no longer six parts in seven graph questions. Everything else

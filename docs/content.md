@@ -153,7 +153,7 @@ is typically `"Correct."`). Every choice must have a non-empty rationale.
 
 ```jsonc
 {
-  "type": "passage" | "table" | "paired_passages" | "figure" | "code",
+  "type": "passage" | "table" | "paired_passages" | "figure" | "code" | "set",
   "title": "optional title",
   "text": "passage text",          // primary passage / table intro
   "text_b": "second passage",      // only for paired_passages
@@ -162,9 +162,15 @@ is typically `"Correct."`). Every choice must have a non-empty rationale.
     "headers": ["Year", "Sales"],
     "rows": [["2019", "120"], ["2020", "98"]]
   },
-  "figure": { "kind": "graph", "alt": "..." }   // only for figure stimuli; see Figures below
+  "figure": { "kind": "graph", "alt": "..." },  // only for figure stimuli; see Figures below
+  "parts": [ { "type": "passage", ... }, { "type": "table", ... } ]   // only for set stimuli
 }
 ```
+
+A `set` stimulus is several pieces under one title, shown one under another: an
+introduction (a `passage` part with its own title), then `table` or `figure` parts. ACT
+Science passage sets use it (`tools/content_gen/act_science_sets.py`). Every question of
+a set carries the same stimulus and a `passage-set:<id>` tag.
 
 ### The `answer` object (student-produced / grid-in)
 

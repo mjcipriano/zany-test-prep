@@ -294,6 +294,18 @@ class _StimulusView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (stimulus.isSet) {
+      // An introduction and its tables or figures, one under another.
+      final pieces = <Widget>[];
+      for (final part in stimulus.parts) {
+        if (pieces.isNotEmpty) pieces.add(Gap.s);
+        pieces.add(_StimulusView(stimulus: part));
+      }
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: pieces,
+      );
+    }
     if (stimulus.isFigure && stimulus.figure != null) {
       return FigureView(figure: stimulus.figure!);
     }

@@ -38,7 +38,17 @@
       "additionalProperties": false,
       "required": ["type"],
       "properties": {
-        "type": { "enum": ["passage", "table", "paired_passages", "figure", "code"] },
+        "type": { "enum": ["passage", "table", "paired_passages", "figure", "code", "set"] },
+        "parts": {
+          "description": "Only for type 'set': the pieces shown one under another (an introduction, then tables or figures). Each is itself a passage, table or figure stimulus.",
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["type"],
+            "properties": { "type": { "enum": ["passage", "table", "figure"] } }
+          }
+        },
         "title": { "type": "string" },
         "text": { "type": "string" },
         "text_b": { "type": "string" },
