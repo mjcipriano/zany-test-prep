@@ -161,6 +161,16 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   together; the question names who in Text 2 is responding and to what in Text 1; wrong
   answers overstate the disagreement, reverse the two positions, or state something
   neither text says.
+- ACT English essays (`act_essays.py`): about 250 to 340 words in five paragraphs, ten
+  questions in the mix 4 Conventions, 2 Knowledge of Language, 4 Production of Writing.
+  A tested portion is written `[3: wording as written]`, a point in the text `[3]`,
+  and sentences are numbered `(1)` only where a question is about their order. Markers
+  run in the order of the questions. Options are authored in their final order with NO
+  CHANGE first; within an essay each letter is right two or three times and NO CHANGE is
+  right twice. Read the essay with every right answer in place (`act_essays.corrected`)
+  before generating: it must read as clean prose. A pronoun question needs one possible
+  antecedent: the first draft asked about "them" where both "the plot" and "the plants"
+  could be meant, and was rewritten.
 
 ## 7. Concept tables
 

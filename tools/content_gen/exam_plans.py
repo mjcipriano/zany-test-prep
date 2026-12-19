@@ -86,6 +86,7 @@ class ExamPlan:
     # emit the long passage sets (passages_long) into the practice bank, one
     # file per set, each item filed under the reading skill it trains
     long_passage_sets: bool = False
+    english_essays: bool = False   # ACT English essays with ten questions each (act_essays.py)
     # Add the hand-written single-question texts of short_texts.py to the practice bank
     # (the SAT suite's current question forms).
     short_texts: bool = False
@@ -351,6 +352,7 @@ ACT_PLAN = ExamPlan(
     exclude_family=_act_exclude,
     accept_body=_act_accept,
     long_passage_sets=True,
+    english_essays=True,
 )
 
 # The PSAT/NMSQT and PSAT 10 use the SAT's question types and layout on a
