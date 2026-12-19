@@ -925,7 +925,11 @@ def _text(title, text):
 
 def bodies(rng, ceiling=1.0):
     """Every short-text question as ``(skill, tier, body)``, in a fixed order. With a
-    reading ceiling below 1 (the PSAT 8/9) the hard ones are left out."""
+    reading ceiling below 1 (the PSAT 8/9) the hard ones are left out.
+
+    The first batch comes first and the second (short_texts2.py) after it, from the same
+    stream, so adding a batch leaves the questions of the earlier ones as they were."""
+    from . import short_texts2 as second
     out = []
 
     def add(skill, tier, body):
@@ -933,23 +937,35 @@ def bodies(rng, ceiling=1.0):
             return
         out.append((skill, tier, body))
 
-    for tier, title, text, right, wrong, why in WORDS:
+    _batch(rng, add, WORDS, COMPLETIONS, EVIDENCE, IDEAS, POEMS, NOTES)
+    _batch(rng, add, second.WORDS, second.COMPLETIONS, second.EVIDENCE, second.IDEAS, [], second.NOTES)
+    for tier, title, one, two, ask, right, wrong, why in second.PAIRS:
+        options, ci, notes = _shuffled(rng, right, wrong, why)
+        stimulus = {"type": "paired_passages", "title": title, "text": one, "text_b": two}
+        add("cross_text_connections", tier,
+            mc(ask, options, ci, notes, subskill="compare_viewpoints", qtype="passage_reading", explanation=why,
+               tags=["reading", "cross-text", "short-text", "form:pair"], est=90, stimulus=stimulus))
+    return out
+
+
+def _batch(rng, add, words, completions, evidence, ideas, poems, notes_sets):
+    for tier, title, text, right, wrong, why in words:
         options, ci, notes = _shuffled(rng, right, wrong, why)
         add("words_in_context", tier,
             mc(WIC_PROMPT, options, ci, notes, subskill="vocabulary", qtype="passage_reading", explanation=why,
                tags=["reading", "vocabulary", "short-text", "form:blank"], est=55, stimulus=_text(title, text)))
-    for tier, title, text, right, wrong, why in COMPLETIONS:
+    for tier, title, text, right, wrong, why in completions:
         options, ci, notes = _shuffled(rng, right, wrong, why)
         add("inferences", tier,
             mc(COMPLETE_PROMPT, options, ci, notes, subskill="implied_meaning", qtype="passage_reading", explanation=why,
                tags=["reading", "inference", "short-text", "form:completion"], est=70, stimulus=_text(title, text)))
-    for tier, title, text, ask, right, wrong, why in EVIDENCE:
+    for tier, title, text, ask, right, wrong, why in evidence:
         options, ci, notes = _shuffled(rng, right, wrong, why)
         form = "form:support" if "support" in ask else "form:weaken"
         add("command_of_evidence", tier,
             mc(ask, options, ci, notes, subskill="textual_evidence", qtype="passage_reading", explanation=why,
                tags=["reading", "evidence", "short-text", form], est=75, stimulus=_text(title, text)))
-    for skill, tier, title, text, ask, right, wrong, why in IDEAS:
+    for skill, tier, title, text, ask, right, wrong, why in ideas:
         options, ci, notes = _shuffled(rng, right, wrong, why)
         if skill == "main_idea":
             target, sub, tag = "main_idea", "central_idea", "main-idea"
@@ -958,7 +974,7 @@ def bodies(rng, ceiling=1.0):
         add(target, tier,
             mc(ask, options, ci, notes, subskill=sub, qtype="passage_reading", explanation=why,
                tags=["reading", tag, "short-text"], est=70, stimulus=_text(title, text)))
-    for skill, tier, key, ask, right, wrong, why in POEMS:
+    for skill, tier, key, ask, right, wrong, why in poems:
         options, ci, notes = _shuffled(rng, right, wrong, why)
         if skill == "main_idea":
             target, sub, tag = "main_idea", "central_idea", "main-idea"
@@ -967,7 +983,7 @@ def bodies(rng, ceiling=1.0):
         add(target, tier,
             mc(ask, options, ci, notes, subskill=sub, qtype="passage_reading", explanation=why,
                tags=["reading", tag, "short-text", "form:poem", "literature"], est=85, stimulus=_poem(key)))
-    for tier, topic, notes, goals in NOTES:
+    for tier, topic, notes, goals in notes_sets:
         block = "\n".join(f"• {n}" for n in notes)
         for goal, right, wrong in goals:
             why = f"The goal is to {goal}. Only this sentence uses the notes that do so."
@@ -979,4 +995,3 @@ def bodies(rng, ceiling=1.0):
             add("rhetorical_synthesis", tier,
                 mc(prompt, options, ci, rats, subskill="synthesize_notes", qtype="multiple_choice", explanation=why,
                    tags=["expression", "synthesis", "short-text", "form:notes"], est=75))
-    return out

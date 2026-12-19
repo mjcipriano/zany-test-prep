@@ -80,7 +80,15 @@ structure, and 12 sets of notes asked for two goals each), on the SAT and PSAT, 
 them on the PSAT 8/9. The report asks for 600 or more; this is the mechanism and the
 first seventh. Version 3.10.1 adds 15 poems (public domain, the texts already held and
 credited for AP Literature, each asked for its main idea, purpose or structure). No
-drama or prose fiction yet, and no bar or line graphs. A practice-test share may now name a skill, and the three Reading and Writing
+drama or prose fiction yet, and no bar or line graphs. Version 3.11.0 adds a second
+batch of 87 (`short_texts2.py`): 18 blanks, 12 completions, 12 findings, 12 on main idea,
+purpose, structure and the function of a sentence (five of them short scenes of original
+fiction), 9 sets of notes asked for two goals each, and 15 pairs of short texts asked in
+the test's form ("how would ... in Text 2 respond to ... in Text 1"), the first
+cross-text questions of that kind. That makes 186 on the SAT and PSAT and 123 on the
+PSAT 8/9. SAT-suite lessons for four skills gain a screen that names these forms. Still
+open: about 400 more to reach the report's figure, drama, excerpts of published prose,
+and bar or line graphs in Reading and Writing. A practice-test share may now name a skill, and the three Reading and Writing
 domains that the bank fills unevenly are divided among their official skills, so
 Information and Ideas is no longer six parts in seven graph questions. Everything else
 in this report is still open.

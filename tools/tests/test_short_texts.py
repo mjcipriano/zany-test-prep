@@ -12,25 +12,35 @@ import re
 import unittest
 
 from tools.tests import helpers
-from content_gen import short_texts as S, util
+from content_gen import short_texts as S, short_texts2 as T, util
+
+
+BATCHES = (S, T)
+
+
+def texts(name):
+    """The rows of one list (WORDS, NOTES, ...) from every batch."""
+    return [row for batch in BATCHES for row in getattr(batch, name, [])]
 
 
 def all_items():
     """(form, tier, text or None, right, [wrong texts], [notes]) for every item."""
     out = []
-    for tier, title, text, right, wrong, why in S.WORDS:
+    for tier, title, text, right, wrong, why in texts("WORDS"):
         out.append(("word", tier, text, right, [w for w, _ in wrong], [n for _, n in wrong] + [why]))
-    for tier, title, text, right, wrong, why in S.COMPLETIONS:
+    for tier, title, text, right, wrong, why in texts("COMPLETIONS"):
         out.append(("completion", tier, text, right, [w for w, _ in wrong], [n for _, n in wrong] + [why]))
-    for tier, title, text, ask, right, wrong, why in S.EVIDENCE:
+    for tier, title, text, ask, right, wrong, why in texts("EVIDENCE"):
         out.append(("evidence", tier, text, right, [w for w, _ in wrong], [n for _, n in wrong] + [why]))
-    for skill, tier, title, text, ask, right, wrong, why in S.IDEAS:
+    for skill, tier, title, text, ask, right, wrong, why in texts("IDEAS"):
         out.append(("idea", tier, text, right, [w for w, _ in wrong], [n for _, n in wrong] + [why]))
     for skill, tier, key, ask, right, wrong, why in S.POEMS:
         out.append(("poem", tier, S._poem(key)["text"], right, [w for w, _ in wrong], [n for _, n in wrong] + [why]))
-    for tier, topic, notes, goals in S.NOTES:
+    for tier, topic, notes, goals in texts("NOTES"):
         for goal, right, wrong in goals:
             out.append(("notes", tier, None, right, list(wrong), [goal]))
+    for tier, title, one, two, ask, right, wrong, why in T.PAIRS:
+        out.append(("pair", tier, one + " " + two, right, [w for w, _ in wrong], [n for _, n in wrong] + [why]))
     return out
 
 
@@ -44,10 +54,10 @@ class ShapeTests(unittest.TestCase):
 
     def test_every_tier_of_every_form_has_items(self):
         seen = collections.Counter((form, tier) for form, tier, *_ in all_items())
-        for form in ("word", "completion", "evidence", "notes"):
+        for form in ("word", "completion", "evidence", "notes", "pair"):
             for tier in ("easy", "medium", "hard"):
-                self.assertGreaterEqual(seen[(form, tier)], 3, (form, tier))
-        self.assertGreaterEqual(len(all_items()), 99)
+                self.assertGreaterEqual(seen[(form, tier)], 5, (form, tier))
+        self.assertGreaterEqual(len(all_items()), 186)
 
     def test_texts_are_of_the_length_the_test_uses(self):
         """25 to 150 words, as the assessment framework gives for a Reading and Writing text."""
@@ -56,23 +66,34 @@ class ShapeTests(unittest.TestCase):
                 self.assertTrue(25 <= len(text.split()) <= 150, (len(text.split()), text[:40]))
 
     def test_blanks(self):
-        for tier, title, text, right, wrong, why in S.WORDS:
+        for tier, title, text, right, wrong, why in texts("WORDS"):
             self.assertEqual(text.count("______"), 1, title)
             for word in [right] + [w for w, _ in wrong]:
                 self.assertRegex(word, r"^[a-z]+$", title)
-        for tier, title, text, right, wrong, why in S.COMPLETIONS:
+        for tier, title, text, right, wrong, why in texts("COMPLETIONS"):
             self.assertTrue(text.endswith("______"), title)
             for option in [right] + [w for w, _ in wrong]:
                 self.assertTrue(option.endswith("."), option)
                 self.assertTrue(option[0].islower(), option)
 
     def test_titles_are_distinct(self):
-        titles = [row[1] for row in S.WORDS + S.COMPLETIONS + S.EVIDENCE] + [row[2] for row in S.IDEAS]
+        titles = [row[1] for name in ("WORDS", "COMPLETIONS", "EVIDENCE", "PAIRS") for row in texts(name)]
+        titles += [row[2] for row in texts("IDEAS")]
         self.assertEqual(len(titles), len(set(titles)))
+
+    def test_paired_texts(self):
+        """Each of the two texts is short, the pair together stays within 150 words, and the
+        question is asked in a form the test uses."""
+        for tier, title, one, two, ask, right, wrong, why in T.PAIRS:
+            self.assertTrue(25 <= len(one.split()) <= 80, title)
+            self.assertTrue(25 <= len(two.split()) <= 80, title)
+            self.assertLessEqual(len((one + " " + two).split()), 150, title)
+            self.assertTrue(ask.startswith("Based on the texts,") or "Text 1 and Text 2" in ask, title)
 
     def test_american_spelling(self):
         british = re.compile(r"\b(colour|centre|labelled|neighbour|favour|behaviour|travell|programme|grey|metres?)\b", re.I)
-        blob = json.dumps([S.WORDS, S.COMPLETIONS, S.EVIDENCE, S.IDEAS, S.NOTES], ensure_ascii=False)
+        names = ("WORDS", "COMPLETIONS", "EVIDENCE", "IDEAS", "NOTES", "PAIRS")
+        blob = json.dumps([texts(name) for name in names] + [T.SCREENS], ensure_ascii=False)
         self.assertIsNone(british.search(blob))
 
 
@@ -120,7 +141,7 @@ class WrongAnswerTests(unittest.TestCase):
 
     def test_sentences_from_notes_state_only_what_the_notes_state(self):
         """Every figure and every capitalized name in an option is in the notes or the topic."""
-        for tier, topic, notes, goals in S.NOTES:
+        for tier, topic, notes, goals in texts("NOTES"):
             source = topic + " " + " ".join(notes)
             for goal, right, wrong in goals:
                 for option in [right] + list(wrong):
@@ -130,7 +151,7 @@ class WrongAnswerTests(unittest.TestCase):
                         self.assertIn(name[:4], source, (option, name))
 
     def test_each_set_of_notes_asks_for_two_different_things(self):
-        for tier, topic, notes, goals in S.NOTES:
+        for tier, topic, notes, goals in texts("NOTES"):
             self.assertEqual(len(goals), 2, topic)
             self.assertNotEqual(goals[0][0], goals[1][0])
             self.assertNotEqual(goals[0][1], goals[1][1])
@@ -155,7 +176,7 @@ class LengthTests(unittest.TestCase):
         return longest / n, shortest / n
 
     def test_balance_by_form(self):
-        for form in ("word", "completion", "evidence", "idea", "poem", "notes"):
+        for form in ("word", "completion", "evidence", "idea", "poem", "notes", "pair"):
             longest, shortest = self.shares(form)
             self.assertLessEqual(longest, 0.25 + 0.08 + 0.005, form)
             self.assertLessEqual(shortest, 0.25 + 0.08 + 0.005, form)
@@ -190,6 +211,35 @@ class BuildTests(unittest.TestCase):
                         self.assertIn("-b", q["question_id"])
             self.assertGreater(found["easy"], 15, exam)
             self.assertEqual(found["hard"] > 0, hard, exam)
+
+    def test_lessons_name_the_forms_on_the_sat_suite_only(self):
+        """The extra lesson screens are added to SAT-suite lessons; the ACT, which shares the
+        cards and has no such forms, does not get them."""
+        def titles(exam, skill):
+            out = []
+            for path in (helpers.ROOT / "content" / "exams" / exam / "lessons").glob("**/*.json"):
+                lesson = json.loads(path.read_text())
+                if lesson["skill"] == skill:
+                    out.append([s["title"] for s in lesson["teaching_card"].get("screens", [])])
+            return out
+        for skill, screen in T.SCREENS.items():
+            for exam in ("sat", "psat", "psat89"):
+                found = titles(exam, skill)
+                self.assertTrue(found, (exam, skill))
+                for screens in found:
+                    self.assertEqual(screens.count(screen["title"]), 1, (exam, skill))
+            for screens in titles("act", skill):
+                self.assertNotIn(screen["title"], screens, skill)
+
+    def test_the_first_batch_is_not_disturbed_by_the_second(self):
+        """The second batch comes after the first from the same stream, and each exam's
+        short-text questions keep their order: blanks of the first batch, then the rest."""
+        util.set_option_count(4)
+        bodies = S.bodies(random.Random(5))
+        first = len(S.WORDS)
+        self.assertEqual([b["stimulus"]["title"] for _, _, b in bodies[:first]], [row[1] for row in S.WORDS])
+        self.assertEqual(bodies[-1][0], "cross_text_connections")
+        self.assertEqual(bodies[-1][2]["stimulus"]["type"], "paired_passages")
 
 
 if __name__ == "__main__":
