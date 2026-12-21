@@ -151,7 +151,7 @@ PASSAGES4 = [
             "Snow, a physician who lived nearby, suspected the water, and he went door to door asking the "
             "families of the dead where they had drawn theirs. Nearly all of them had used the public pump on "
             "Broad Street. The exceptions interested him as much as the rule. A workhouse around the corner, "
-            "with more than five hundred inmates and its own well, lost only a handful. The men at the "
+            "with more than five hundred inmates and its own well, lost only a handful. The seventy men at the "
             "Broad Street brewery, who drank the beer they made, lost none. Snow took his tallies to the parish "
             "authorities, and on September 8 they removed the pump's handle. The story is usually told as "
             "though that ended the epidemic. Snow knew better. By the time the handle came off, he wrote, most "
@@ -581,7 +581,7 @@ PASSAGES4 += [
             "a while, then wedged one end of the wire against the base of the tube, pulled it into a bend with "
             "her beak, and lifted the bucket out. She did it again on nine of the next ten trials. The report "
             "became famous, because Betty had apparently never handled wire, and bending a tool to fit a task "
-            "she had just met looked a great deal like insight. Fourteen years later, a team watching wild New "
+            "she had just met looked a great deal like insight. Years later, a team watching wild New "
             "Caledonian crows saw them bending the twigs they use for digging out grubs, in much the same way "
             "and without any prompting. That does not make Betty less clever. It does suggest she may have been "
             "adapting a habit of her species rather than inventing something on the spot."),
@@ -607,7 +607,7 @@ PASSAGES4 += [
             "Novelty is what made the act look like insight."),
         "structure": q(STRUCTURE,
             "It describes an experiment and its fame, then a later observation that qualifies it.",
-            "Experiment, fame, and the finding “fourteen years later.”",
+            "Experiment, fame, and the finding “years later.”",
             [("It describes an experiment, explains why its results were faked, and calls for stricter rules.",
               "No fakery or call for rules appears."),
              ("It compares the intelligence of two crows and concludes that the male was the cleverer.",

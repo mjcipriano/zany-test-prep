@@ -236,8 +236,49 @@ workhouse in the Broad Street passage; the 25,000 streets, six miles, three or f
 years and sixteen drivers in "The Knowledge"; William Farr's part in "The Diagram"; and
 the 2016 report of wild crows bending twigs in "Betty's Hook". Only sentences with a
 name, date or figure were checked, so a plain general statement in a passage may still
-be unchecked. The 50 paired texts, the 12 long passages and the AP English Language
-passages are **not yet checked**.
+be unchecked. The paired texts, the long passages and the AP English Language passages
+are covered in the next entry.
+
+**Long passages, paired texts and AP English Language passages (after v3.15.1).** The
+nine informational long passages in `passages_long_sets.py` were checked the same way.
+Confirmed: live music for silent films and sound in the late 1920s (W: Silent film);
+Viollet-le-Duc's restorations and his aim of a "complete state" (W: Eugène
+Viollet-le-Duc); Ruskin's view that restoration was destruction (W: John Ruskin);
+Agassiz and the ice age, 1837 (W: Louis Agassiz); erratics, their Latin name and the
+flood explanation (W: Glacial erratic); quorum sensing in *Vibrio fischeri* and the
+Hawaiian bobtail squid (W: Quorum sensing). Nothing was changed. Not confirmed: the
+exact wording of the Ruskin quotation in "What Is an Old Building?". The other long
+passages state no names, dates or figures. The 29 paired texts are opinion pieces and
+the nine AP English Language passages are personal essays with invented particulars; a
+scan for names, dates and figures found nothing to check in either.
+
+**The details left open in v3.15.1, and AP Chemistry (v3.15.2).** Each detail that the
+earlier entries list as not confirmed was looked for again:
+
+| Detail | Result | Source |
+|---|---|---|
+| Coral cores read under X-ray, back centuries | Confirmed; left as written | UCAR Climate Data Guide, "Coral geochemical records"; Australian Institute of Marine Science, coral cores page |
+| Mints and tips: 3, 14 and 23 percent | Confirmed. The waiter's words are now "for you nice people", as the accounts give them | Strohmetz, Rind, Fisher and Lynn (2002), as reported in secondary accounts; the paper itself was not read |
+| Broad Street workhouse and brewery | Confirmed: 535 inmates, five deaths, its own pump-well; "above seventy" brewery men. "Seventy" is restored | John Snow's own account (Michigan State University John Snow archive) |
+| Deaths in the Broad Street outbreak | Snow wrote of "upwards of five hundred" fatal attacks in ten days; Wikipedia gives more than 300 deaths by 10 September. The passage says "more than three hundred", which both support | same archive; W: 1854 Broad Street cholera outbreak |
+| The Knowledge: 25,000 streets, six miles of Charing Cross, three or four years | Confirmed; left as written | W: Taxis of the United Kingdom; Transport for London, "Learn the Knowledge of London" |
+| A critic compared buttresses to crutches | Not found. Now "one nineteenth-century historian thought the buttresses destroyed the grace and harmony of the exterior", with "crutches" as the author's own image; three questions reworded | James Fergusson, *A History of Architecture* (1899 edition, Heidelberg University Library scan) |
+| Wild crows seen bending twigs "fourteen years later" | That wild crows shape hooked stick tools is confirmed; the year is not. Now "Years later" | W: Tool use by non-humans |
+| Ruskin's sentence on restoration | Wording not found. The quotation is replaced by a paraphrase, "itself a kind of destruction" | W: John Ruskin |
+| William Farr's part in "The Diagram" | **Still not confirmed** by any page read; left, because two answer explanations mention it | |
+| Sixteen drivers in Maguire's first study | **Still not confirmed**; left, because two wrong options mention it | |
+
+**AP Chemistry.** The 68 hand-written concept questions in `chem_gen.py` (intermolecular
+forces, gases, kinetics, thermochemistry, electrochemistry and free energy, bonding and
+solids) were turned into plain statements and checked against the chapter summaries of
+OpenStax *Chemistry 2e* (chapters 5, 7, 9, 11, 12, 16 and 17) and, where a summary was
+silent, against Wikipedia (Vapor pressure, Intermolecular force, Alloy, Ionic compound,
+Metallic bonding, Graphite, Kinetic theory of gases, Galvanic cell, Faraday's laws of
+electrolysis, Gibbs free energy, Specific heat capacity). About 45 statements were
+confirmed and none was contradicted; nothing was changed. Not found on the pages read:
+the paper chromatography item, the sign rules linking ΔG°, K and E°, the cell voltage
+reaching zero at equilibrium, and why ionic crystals are brittle. The computed
+questions in the course are covered by tests, not by this check.
 
 ## Left as invented, by design
 
