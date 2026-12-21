@@ -174,7 +174,7 @@ ESSAYS = [
             "a rift where the seafloor was pulling apart.",
             "Her colleague Bruce Heezen at first dismissed the idea. A rift implied that continents move, a theory "
             "that most American geologists of the time were opposed [5: against]. [6: For instance,] Tharp checked "
-            "her work and reached the same result. Months later, another researcher in the same laboratory mapped "
+            "her work and reached the same result. Later, another researcher in the same laboratory mapped "
             "the locations of undersea earthquakes. They fell along the very valley Tharp had drawn.",
             "In 1957 Tharp and Heezen published their first map of the North Atlantic floor. Painted by the "
             "Austrian artist Heinrich Berann, [7: Tharp and Heezen completed a map of the entire ocean floor twenty "
@@ -287,8 +287,8 @@ ESSAYS = [
             "Three years ago I replaced the back half of my yard with plants [5: that are native plants originally "
             "from this region]: coneflower, milkweed, and little bluestem grass. The first summer, the plot looked "
             "ragged, and one neighbor asked whether I had given up on the yard. By the second summer, however, the "
-            "plants had filled in. [6: I counted eleven kinds of butterflies in July.] Goldfinches came for the "
-            "coneflower seeds in the fall.",
+            "plants had filled in. [6: I counted eleven kinds of butterflies in July.] Goldfinches hung from the "
+            "seed heads in the fall.",
             "The native plot needs far less from me than the lawn did. Because these plants evolved here, they "
             "[7: survives] on rainfall once their roots are established. I do not fertilize them, and I cut them "
             "back only once a year. The change has had a visible [8: affect] on my water bill.",
@@ -391,13 +391,12 @@ ESSAYS = [
             "[4: the words were found by him to be] built from a limited set of syllables. He created one character "
             "for each syllable, [5: eighty-six in total number altogether].",
             "The work took about twelve years, and it was not admired. [6] Some neighbors suspected that the strange "
-            "marks were a kind of witchcraft. Sequoyah persisted, and in 1821 he was ready to show the system to the "
-            "leaders of the Cherokee Nation. He and his young daughter, Ayoka, were placed in separate rooms. Each "
-            "wrote down messages dictated by the leaders, and each read the other's messages aloud without error.",
+            "marks were a kind of witchcraft. Sequoyah persisted, and in the early 1820s he was ready to show the "
+            "system to Cherokee leaders. He asked them to say words aloud, and he wrote the words down. Then his "
+            "young daughter, Ayoka, who had been out of hearing, was called in and read them back.",
             "The syllabary spread with remarkable speed. Because each character stood for a sound that Cherokee "
-            "speakers already knew, a person could learn to read in weeks, far [7: more quicker] than was possible "
-            "in English. [8: Within a few years, thousands of Cherokee people could read and write their own "
-            "language.] In 1828 the Cherokee Phoenix, a newspaper printed in both Cherokee and English, began "
+            "speakers already knew, the system could be learned far [7: more quicker] than English spelling. "
+            "[8: By 1825, most Cherokees could read and write their own language.] In 1828 the Cherokee Phoenix, a newspaper printed in both Cherokee and English, began "
             "publication.",
             "Writing systems usually [9: develop] over centuries, shaped by many hands. Sequoyah's is one of the "
             "very few known to have been created by a single person who could not already read. It is still in use "
@@ -465,7 +464,7 @@ ESSAYS = [
              "written.)",
              [NC, "Sequoyah had worked on the characters for a long time.", "Many people found the characters handsome.",
               "Reading is a skill that is useful to almost everyone."], 0,
-             ["Correct. Thousands of readers within a few years is direct evidence of rapid spread.",
+             ["Correct. Most of a people reading and writing within a few years is direct evidence of rapid spread.",
               "How long the work took says nothing about how fast it spread.",
               "Whether people admired the characters does not show how fast their use spread.",
               "This is a general remark about reading, not evidence about the syllabary."],
@@ -484,7 +483,7 @@ ESSAYS = [
               "Yes, because it compares the Cherokee syllabary in detail with several other writing systems.",
               "No, because it is mainly a history of the Cherokee Phoenix newspaper.",
               "No, because it never explains what the characters of the syllabary stand for."], 0,
-             ["Correct. The essay moves from the idea, through the failed first attempt and the test of 1821, to thousands of readers.",
+             ["Correct. The essay moves from the idea, through the failed first attempt and the test before the leaders, to a people who could read.",
               "Other writing systems are mentioned only in one general sentence.",
               "The newspaper appears in a single sentence.",
               "The second paragraph says that each character stands for a syllable."],
@@ -776,8 +775,8 @@ ESSAYS = [
              "'Which' is the relative pronoun for things: shops, which once kept appliances running."),
             (7, "rhetorical_synthesis", "add",
              "At the point marked [7], the writer is considering adding the following true sentence:\n\n"
-             "A microwave oven, for instance, contains a part that can hold a dangerous charge even when the oven is "
-             "unplugged.\n\nShould the writer make this addition?",
+             "A microwave oven, for instance, contains a transformer and a capacitor that produce a very high "
+             "voltage.\n\nShould the writer make this addition?",
              ["Yes, because it gives a specific example of a product for which the manufacturers' concern is reasonable.",
               "Yes, because it proves that all repairs should be left to trained technicians.",
               "No, because it weakens the writer's argument so much that the essay fails.",
@@ -818,13 +817,13 @@ ESSAYS = [
     {
         "id": "quilts", "genre": "informative", "title": "Made to Be Used", "difficulty": "medium",
         "paragraphs": [
-            "Gee's Bend is a small community in Alabama, nearly surrounded by a deep curve of the Alabama River. "
-            "For most of the twentieth century, [1: it's only links] to the outside were a long road and an "
-            "unreliable ferry. In that isolation, generations of women made quilts [2: that were different from "
+            "Gee's Bend is a small community in Alabama, enclosed on three sides by a large bend of the Alabama "
+            "River. For years [1: it's only links] to the outside were a long road and a ferry, and from 1962 to "
+            "2006 the ferry did not run. In that isolation, generations of women made quilts [2: that were different from "
             "and unlike any others in the country].",
             "The quilts were made to be used. Winters in unheated houses were cold, and families needed covers. "
             "[3: Because cloth was scarce. The quilters] cut up what they had: [4: worn work shirts, the legs of "
-            "old trousers, flour sacks]. A faded patch of denim might sit beside a strip of bright corduroy.",
+            "old trousers, flour sacks]. A faded patch of denim might sit beside a strip of bright cotton.",
             "What sets the quilts apart is their design. Traditional American quilts often repeat a small pattern "
             "with exact regularity. [5: Likewise, the quilters of Gee's Bend] preferred to improvise. They would "
             "begin with a familiar pattern and then bend it, widening one stripe, tilting another, and [6: they "
@@ -1037,10 +1036,10 @@ ESSAYS = [
         "id": "fresnel", "genre": "informative", "title": "Rings of Glass", "difficulty": "medium",
         "paragraphs": [
             "Before the 1820s, a lighthouse was a weak thing. Its light came from oil lamps backed by metal "
-            "mirrors, and most of that light scattered uselessly into the sky or the sea. On a hazy night a ship "
+            "mirrors, and much of that light was lost. On a hazy night a ship "
             "might not see the beam until [1: they were] nearly on the rocks.",
             "The obvious remedy was a lens that would gather the [2: lamps light] and send it out in a single "
-            "beam. [3: But] a solid glass lens large enough for a lighthouse would have been several feet thick. It "
+            "beam. [3: But] a solid glass lens large enough for a lighthouse would have been extremely thick. It "
             "would have been enormously heavy, expensive to cast, and [4: its density meant that it absorbed] much "
             "of the light it was meant to deliver.",
             "A French physicist named Augustin-Jean Fresnel saw that most of that glass was [5: unnecessary and not "
@@ -1048,10 +1047,10 @@ ESSAYS = [
             "and removed the glass behind it, dividing the lens into a series of concentric rings. Each ring was a "
             "prism angled to bend the light in the same direction.",
             "The first Fresnel lens was installed in 1823 at the Cordouan lighthouse, on the west coast of France. "
-            "Sailors who [7: past] the coast reported seeing its beam from about twenty miles away. Within a few "
+            "Sailors who [7: past] the coast could see its beam from more than twenty miles away. Within a few "
             "decades, lenses of this design stood in lighthouses around the world.",
             "Most lighthouses are automated now, and many of the great glass lenses [8: sits] in museums. The idea "
-            "has outlived them. The ridged plastic over a car's headlight and the flat magnifying sheet sold for "
+            "has outlived them. The ridged plastic over a car's tail light and the flat magnifying sheet sold for "
             "reading small print are both Fresnel lenses, [9: bending light with rings instead of bulk].",
         ],
         "questions": [
@@ -1105,7 +1104,7 @@ ESSAYS = [
             (7, "usage_idioms", "confused-words", None,
              [NC, "pass", "passing", "passed"], 3,
              ["'Past' is not a verb; the clause 'who ... the coast' needs one.",
-              "'Pass' is present, but the sailors 'reported' in the past.",
+              "'Pass' is present, but the sailors 'could see' the beam in the past.",
               "'Passing' is not a full verb after 'who'.",
               "Correct. 'Passed' is the past tense of the verb 'pass'."],
              "'Passed' is the verb; 'past' is not."),
@@ -1193,3 +1192,30 @@ def build_sets() -> list:
             questions.append((skill, body))
         out.append({"id": set_id(essay), "difficulty": essay["difficulty"], "questions": questions})
     return out
+
+
+# One more lesson screen per skill, naming the forms that essay questions take (ACT only).
+SCREENS = {
+    "rhetorical_synthesis": {
+        "title": "Questions about the whole essay",
+        "body": ("On the ACT, English questions sit beside an essay. Some ask about a marked portion; others ask "
+                 "what to do with a sentence: add it, delete it, or move it. Decide first what the paragraph is "
+                 "doing. A sentence belongs only if it serves that job. In a 'Yes or No' question two choices "
+                 "say Yes and two say No, and each gives a reason; the right one gives a reason that is true of "
+                 "the essay. A question about the writer's goal is answered by what the essay mostly does, not "
+                 "by one detail it happens to mention."),
+        "key_points": ["Ask what the paragraph is doing before you judge a sentence.",
+                       "Yes or No is half the answer; the reason must fit the essay.",
+                       "The writer's goal is what the essay mostly does."],
+    },
+    "transitions": {
+        "title": "Transitions inside an essay",
+        "body": ("In an essay, a transition links a sentence to the one before it. Read both sentences without "
+                 "the transition and name the link yourself: a contrast, a result, an example, or one more of "
+                 "the same. Then choose the word for that link. NO CHANGE is an answer like any other: neither "
+                 "avoid it nor favor it."),
+        "key_points": ["Name the link before you read the choices.",
+                       "Contrast, result, example, addition: one of these four covers most cases.",
+                       "NO CHANGE is sometimes right."],
+    },
+}

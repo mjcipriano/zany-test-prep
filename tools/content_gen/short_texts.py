@@ -39,8 +39,8 @@ WORDS = [
       ("demanded", "Some residents worried beforehand; nothing says the public asked for the lamps.")],
      "Walking at night more often shows that people welcomed the new lamps: they embraced the change."),
     ("easy", "No Bones",
-     "The octopus has no skeleton, so its body is remarkably ______: an adult the size of a basketball can squeeze "
-     "through an opening no wider than a coin, as long as its hard beak fits.",
+     "The octopus has no skeleton, so its body is remarkably ______: even a large one can pass through a gap little "
+     "more than an inch wide.",
      "flexible",
      [("fragile", "Squeezing through a small opening shows that the body bends, not that it breaks easily."),
       ("rigid", "A rigid body could not pass through a hole much smaller than itself."),
@@ -117,13 +117,13 @@ WORDS = [
      "A cluster around one pump was too plain to ignore: the pattern was conspicuous."),
     ("medium", "The Waggle Dance",
      "Honeybees returning from a rich patch of flowers perform a 'waggle dance' whose angle and length tell other "
-     "workers where to fly. The dance is not perfectly accurate, and biologists long treated its errors as a flaw. "
-     "Some now suspect that the ______ is useful, since it spreads foragers across a whole patch instead of sending "
-     "them all to one flower.",
+     "workers where to fly. The dance is not perfectly accurate, and one might expect its errors to be a flaw. The "
+     "biologist Ana Ferreira has proposed that the ______ may be useful, since it would spread foragers across a "
+     "whole patch instead of sending them all to one flower.",
      "imprecision",
      [("persistence", "The text is about the dance's errors, not about how long bees keep dancing."),
       ("secrecy", "The dance tells other workers where to fly; it hides nothing."),
-      ("efficiency", "The blank names what was once treated as a flaw, which is the dance's inaccuracy.")],
+      ("efficiency", "The blank names what one might expect to be a flaw, which is the dance's inaccuracy.")],
      "The blank refers back to the dance's errors, so 'imprecision' is the word."),
     ("medium", "Better Dialogue",
      "The novelist's early reviewers praised her plots and complained about her dialogue, which they found stiff. "
@@ -206,8 +206,8 @@ WORDS = [
      "The loss weakens the coral until it starves, so it is debilitating."),
     ("hard", "A Coin-Flip Bet",
      "Economists once assumed that people weigh a gain and a loss of the same size equally. Experiments suggest "
-     "otherwise: most subjects refuse a coin-flip bet that would win them $110 or cost them $100. The pain of losing "
-     "appears to ______ the pleasure of winning.",
+     "otherwise: most subjects refuse a coin-flip bet that could cost them $100 unless it could win them about "
+     "$200. The pain of losing appears to ______ the pleasure of winning.",
      "outweigh",
      [("mirror", "If the two feelings matched, a bet with the larger prize would be accepted."),
       ("postpone", "The experiment compares the strength of two feelings, not their timing."),
@@ -271,9 +271,8 @@ COMPLETIONS = [
       ("written in an ink that never darkened.", "The ink described does darken, and darkening is not what makes holes.")],
      "Holes in place of letters point to an acid ink that has had centuries to work."),
     ("easy", "A Night's Rest",
-     "Hummingbirds must feed about every fifteen minutes during the day. At night, when they cannot feed, many species "
-     "let their body temperature fall and their heartbeat slow dramatically. This nightly state most likely serves to "
-     "______",
+     "A hummingbird may visit a thousand or more flowers in a day. At night, when it cannot feed, its body "
+     "temperature falls and its heartbeat slows dramatically. This nightly state most likely serves to ______",
      "save energy until the bird can feed again.",
      [("keep the bird warm when the night air turns cold.", "The bird's temperature falls in this state; it does not rise."),
       ("help the bird find flowers in the dark.", "The text says the birds cannot feed at night."),
@@ -337,23 +336,23 @@ COMPLETIONS = [
       ("been browsed more heavily.", "The elk began avoiding the streams.")],
      "Remove the browsing and, if browsing was the cause, the willows grow."),
     ("hard", "Sponges Under the Ice",
-     "Glass sponges on the Antarctic seafloor were thought to grow so slowly that a large one must be centuries old. "
-     "Then an ice shelf collapsed, sunlight reached water that had long been dark, and within a few years the sponges "
-     "there had roughly doubled in number. The finding implies that the sponges' slow growth had been ______",
+     "Glass sponges on the Antarctic seafloor were thought to grow and multiply very slowly. Then an ice shelf "
+     "collapsed, sunlight reached water that had long been dark, and between two surveys made four years apart the "
+     "sponges there roughly tripled in number. The finding implies that the sponges' slow growth had been ______",
      "a response to scarce food, not a fixed trait.",
      [("a fixed trait that no change in their surroundings could alter.", "The sponges grew quickly once conditions changed."),
       ("caused by too much light under the ice.", "The water under the ice shelf was dark."),
       ("a sign that the sponges were dying out.", "The sponges multiplied when conditions changed, which dying animals would not do.")],
      "Fast growth after the change shows that conditions, not the animals' nature, had held them back."),
     ("hard", "The Jar of Coins",
-     "In a well-known classroom auction, students bid for a jar of coins whose total value none of them knows. The "
-     "average of all the bids is usually close to the jar's true value, yet the winning bid is almost always too "
-     "high. The winner, in other words, tends to be ______",
+     "In a well-known classroom auction, students bid for a jar of coins whose total value none of them knows. In "
+     "one series of such auctions the students' average estimate of the jar's value was well below the true value, "
+     "yet the average winning bid was above it. The winner, in other words, tends to be ______",
      "the bidder who most overestimated the jar's worth.",
-     [("the bidder whose estimate was nearest the truth.", "The average bid is near the truth, but the highest bid is above it."),
+     [("the bidder whose estimate was nearest the truth.", "The winning bid was above the true value, so the winner had not judged the jar most accurately."),
       ("the bidder who knew the most about coins.", "Nothing links winning to knowledge; the winning bid is too high."),
       ("the bidder who placed the final bid.", "The winner is the highest bidder, whatever the order of bidding.")],
-     "The highest of many guesses scattered around the truth is the one that overshot furthest."),
+     "When most guesses fall low and the winning bid is still too high, the winner is the one who overshot furthest."),
     ("hard", "Roundabouts",
      "A city replaced the traffic signals on a four-lane avenue with roundabouts. Crashes at the intersections became "
      "slightly more frequent, but injuries fell by two thirds. Since vehicles pass through a roundabout slowly and "
@@ -509,14 +508,15 @@ STRUCTURE = "Which choice best describes the overall structure of the text?"
 #   skill is "main_idea" or "structure" (text structure and purpose)
 IDEAS = [
     ("main_idea", "easy", "Singing Dunes",
-     "People have reported for centuries that certain desert dunes hum or boom, sometimes loudly enough to be heard "
-     "for miles. The sound is not the wind. It begins when sand slides down a steep face, and a person scooting down "
-     "the slope can start it. Only dunes whose grains are dry, rounded, and nearly the same size will sing.",
+     "Certain desert dunes hum or boom, at times as loudly as 105 decibels. The sound does not come from the wind "
+     "itself: it accompanies sand slumping or sliding down the dune, whether the wind or a person walking near the "
+     "crest sets the sand moving. Only dunes whose grains are round, of a certain size, and at a certain humidity "
+     "will sing.",
      MAIN,
      "Some dunes make sound when sand of a particular kind slides down them.",
-     [("Wind blowing across the crests of desert dunes makes them hum.", "The text says the sound is not the wind."),
-      ("The booming of dunes can be heard for miles in every one of the world's deserts.", "Only certain dunes sing, and only sometimes so loudly."),
-      ("People sliding down dunes are the main cause of their sounds.", "A person can start the sound, but sliding sand of any cause does.")],
+     [("Wind blowing across the crests of desert dunes is itself what makes them hum.", "The text says the sound comes from sliding sand, not from the wind itself."),
+      ("The booming of dunes reaches 105 decibels in every one of the world's deserts.", "Only certain dunes sing, and only at times so loudly."),
+      ("People walking on dunes are the main cause of their sounds.", "A person can start the sound, but so can the wind.")],
      "The text explains what the sound is, what starts it, and which dunes can make it."),
     ("main_idea", "easy", "The Last Bookmobile",
      "Carmen Ibarra drives the last bookmobile in her county. Twice a month she parks at a crossroads store forty "
@@ -529,14 +529,14 @@ IDEAS = [
       ("Driving a bookmobile means working long hours after dark.", "She stays until dark, but her hours are not the subject.")],
      "The last sentence shows the van meeting a need that has nothing to do with books."),
     ("main_idea", "medium", "Paper Cuts",
-     "Paper cuts hurt more than their size suggests. Fingertips are crowded with nerve endings, and a sheet of paper, "
-     "which looks smooth, has a ragged edge under a microscope and tears the skin instead of slicing it. The cut is "
-     "also too shallow to bleed much, so no clot forms to cover the exposed nerves.",
+     "Paper cuts hurt more than their size suggests. Fingers are crowded with pain receptors, and the thin edge of a "
+     "sheet of paper stimulates many of them in a small area. The cut is also too shallow to bleed much, so the "
+     "receptors stay exposed to the air and go on hurting.",
      MAIN,
      "Several features of paper cuts combine to make them unusually painful.",
      [("Paper cuts are more dangerous than deeper wounds are.", "The text is about pain, not danger."),
       ("Fingertips heal more slowly than the skin on other parts of the body does.", "Nothing is said about healing."),
-      ("The edge of a sheet of paper is smoother than a knife's.", "The text says the edge is ragged.")],
+      ("The edge of a sheet of paper is sharper than a knife's.", "The text calls the edge thin; it compares it with nothing.")],
      "Each sentence after the first gives one reason for the pain."),
     ("main_idea", "hard", "What a Map Keeps",
      "A map is often praised for being accurate, as though accuracy were a single thing. But a subway map that showed "
@@ -550,8 +550,8 @@ IDEAS = [
       ("A map that distorts distance cannot be relied on for travel.", "The diagram distorts distance and is still what a rider needs.")],
      "The subway diagram is the example: it is useful because of what it leaves out."),
     ("structure", "medium", "Why Honey Keeps",
-     "The honey in a sealed jar found in an ancient tomb may still be fit to eat. Honey contains so little water, and "
-     "so much sugar, that bacteria landing in it dry out and die. Bees also add an enzyme that produces small amounts "
+     "Honey thousands of years old has been found by archaeologists and judged still fit to eat. Honey contains so "
+     "little water, and so much sugar, that most microbes cannot grow in it. Bees also add an enzyme that produces small amounts "
      "of hydrogen peroxide. Few foods are so thoroughly protected against spoilage.",
      "Which choice best describes the function of the second sentence in the text as a whole?",
      "It gives a first reason for the claim made in the opening sentence.",
@@ -560,26 +560,26 @@ IDEAS = [
       ("It names an exception to the statement made in the last sentence.", "It is an instance of that protection, not an exception.")],
      "The first sentence says honey can last; the second begins to explain why."),
     ("structure", "medium", "The Canal Opens",
-     "When the Erie Canal opened in 1825, a ton of flour could travel from Buffalo to New York City for about a tenth "
-     "of what the wagon journey had cost. Farmers hundreds of miles inland could suddenly sell to the coast. Within "
-     "fifteen years the port of New York was handling more goods than Boston, Baltimore, and New Orleans combined.",
+     "When the Erie Canal opened in 1825, the cost of moving goods between the Great Lakes and New York City fell by "
+     "about 95 percent. Farmers hundreds of miles inland could suddenly sell to the coast, and the port of New York "
+     "became, in effect, the Atlantic port for the whole Midwest.",
      PURPOSE,
      "To show how a drop in shipping costs changed where goods could be sold",
      [("To explain how the Erie Canal was dug and how New York State paid for it", "Neither the digging nor the financing is described."),
       ("To argue that canals were cheaper to build than roads were", "The text compares the cost of shipping, not of building."),
-      ("To compare the port of New York City with the port of Buffalo", "Buffalo is the start of the route, not a rival port in the text.")],
+      ("To compare the port of New York City with the ports of the Great Lakes", "The Great Lakes are where the goods came from; no ports there are compared.")],
      "Cost, then reach, then result: the text traces the effect of cheaper shipping."),
     ("structure", "medium", "After the Elms",
      "Elm trees once lined the streets of nearly every town in the eastern United States. A fungus carried by bark "
-     "beetles killed most of them between the 1930s and the 1970s. Cities that had planted nothing else found whole "
-     "avenues bare within a few summers. Foresters now advise that no single species make up more than a tenth of a "
-     "city's trees.",
+     "beetles killed most of them between the 1930s and the 1980s. Cities that had planted nothing else found whole "
+     "avenues bare within a few summers. The lesson usually drawn is that a street planted with a single kind of "
+     "tree can be emptied by a single disease.",
      "Which choice best describes the function of the last sentence in the text as a whole?",
      "It states a lesson drawn from the events described before it.",
      [("It explains how the fungus mentioned earlier is carried.", "The second sentence does that."),
       ("It offers evidence that the elms have since recovered.", "Recovery is not mentioned."),
-      ("It questions whether the losses were as severe as they were first reported to be.", "The advice takes the losses seriously.")],
-     "The advice follows from what happened to cities that planted only elms."),
+      ("It questions whether the losses were as severe as they were first reported to be.", "The lesson takes the losses seriously.")],
+     "The lesson follows from what happened to cities that planted only elms."),
     ("structure", "hard", "The Tongue Map",
      "For most of the twentieth century, textbooks showed a map of the tongue with separate zones for sweet, sour, "
      "salty, and bitter. The map grew out of a misreading of a German study of 1901, which had reported only slight "
@@ -626,17 +626,17 @@ NOTES = [
      ["Monarch butterflies east of the Rocky Mountains fly south each autumn to forests in central Mexico.",
       "The trip can be as long as 3,000 miles.",
       "No single butterfly makes the round trip; the return north takes several generations.",
-      "The butterflies that fly south live about eight months, several times as long as summer generations."],
+      "The butterflies that fly south live about eight times as long as the summer generations do."],
      [("emphasize the length of the monarchs' journey",
        "Each autumn, monarchs east of the Rockies fly as far as 3,000 miles to reach forests in central Mexico.",
-       ["The monarchs that fly south in autumn live about eight months, several times as long as summer generations.",
+       ["The monarchs that fly south in autumn live about eight times as long as the summer generations do.",
         "The monarchs' return north from the forests of central Mexico is completed over several generations.",
         "Monarchs east of the Rocky Mountains leave each autumn for forests that lie in central Mexico."]),
       ("contrast the generation that migrates south with other generations",
-       "Unlike summer monarchs, the generation that flies south in autumn lives about eight months.",
+       "Monarchs that fly south in autumn live about eight times as long as summer monarchs do.",
        ["Monarchs east of the Rockies fly as far as 3,000 miles each autumn to reach central Mexico.",
         "No single monarch completes the round trip between the north and the forests of central Mexico.",
-        "The monarchs' journey north from central Mexico is spread over several generations of butterflies."])]),
+        "The monarchs' journey north from central Mexico is not made by one butterfly but is spread over several generations."])]),
     ("easy", "the Appalachian Trail",
      ["The Appalachian Trail runs about 2,200 miles from Georgia to Maine.",
       "It was completed in 1937.",
@@ -701,20 +701,20 @@ NOTES = [
         "The asphalt and dark roofs of a city absorb sunlight during the day and then release the heat at night.",
         "Trees shade the surfaces beneath them and release water vapor, and both effects cool the surrounding air."])]),
     ("medium", "New Caledonian crows",
-     ["New Caledonian crows shape twigs and leaves into tools, some of them with hooks.",
-      "They use the tools to pull insect larvae out of holes in wood.",
-      "In experiments, crows raised alone, with no adult to copy, still made tools.",
-      "Young wild crows watch adults for months before their own tools work well."],
-     [("suggest that the crows' tool-making is partly inborn",
-       "In experiments, New Caledonian crows raised alone, with no adult to copy, still made tools.",
-       ["Young wild New Caledonian crows spend months watching adults before their tools work well.",
-        "New Caledonian crows shape twigs and leaves into tools for pulling insect larvae out of wood.",
-        "The tools that New Caledonian crows make, some with hooks, are used to reach larvae in holes."]),
-      ("suggest that learning plays a part in the crows' tool-making",
-       "Young wild New Caledonian crows watch adults for months before their own tools work well.",
-       ["New Caledonian crows raised alone in experiments made tools with no adult to copy.",
-        "New Caledonian crows make tools from twigs and leaves and use them to reach insect larvae.",
-        "With tools shaped from twigs and leaves, New Caledonian crows pull larvae out of holes in wood."])]),
+     ["New Caledonian crows live on New Caledonia, a group of islands in the South Pacific.",
+      "They shape twigs and leaves into tools, some of them with hooks.",
+      "They use the tools to pull insects and their larvae out of logs and crevices.",
+      "In one study, four crows raised by hand, none of which had seen an adult crow, all began to use twig tools."],
+     [("suggest that the crows' tool use is partly inborn",
+       "In one study, four New Caledonian crows raised by hand, none of which had seen an adult crow, all began to use twig tools.",
+       ["New Caledonian crows shape twigs and leaves into tools, which they use for pulling insects and their larvae out of logs.",
+        "The tools that New Caledonian crows make, some of them with hooks, are used to reach insects in crevices.",
+        "New Caledonian crows, which live on islands in the South Pacific, make some tools from twigs and others from leaves."]),
+      ("explain what the crows use their tools for",
+       "New Caledonian crows use the tools they make to pull insects and their larvae out of logs and crevices.",
+       ["New Caledonian crows, which live on a group of islands in the South Pacific, shape twigs and leaves into tools.",
+        "Some of the tools that New Caledonian crows shape from twigs and leaves have hooks.",
+        "Four New Caledonian crows raised by hand in one study all began to use twig tools."])]),
     ("medium", "kudzu",
      ["Kudzu is a vine native to East Asia.",
       "In the 1930s and 1940s the United States government paid Southern farmers to plant it to control erosion.",
@@ -763,20 +763,20 @@ NOTES = [
         "The Green Belt Movement, founded in Kenya in 1977, worked through rural women who planted seedlings."])]),
     ("hard", "the Dust Bowl",
      ["In the 1920s farmers plowed up millions of acres of grassland on the southern Great Plains to plant wheat.",
-      "A severe drought began in 1931.",
+      "An unusually dry period began in 1930.",
       "With no grass roots to hold it, the dry topsoil blew away in dust storms.",
-      "By 1940 about 2.5 million people had left the Plains states.",
+      "Between 1930 and 1940 about 3.5 million people moved out of the Plains states.",
       "In 1935 Congress created the Soil Conservation Service to teach farming methods that hold soil in place."],
      [("explain how farming contributed to the dust storms",
-       "Plowing up grassland for wheat left the topsoil with no roots to hold it, so it blew away when drought came.",
-       ["A severe drought began on the southern Great Plains in 1931, and by 1940 about 2.5 million people had left.",
+       "Plowing up grassland for wheat left the topsoil with no roots to hold it, so it blew away.",
+       ["A dry period began in 1930, and by 1940 about 3.5 million people had moved out of the Plains states.",
         "In 1935 Congress set up the Soil Conservation Service, which taught farmers methods that hold soil in place.",
         "Farmers planted wheat on millions of acres of the southern Great Plains in the 1920s, before the drought."]),
       ("describe the federal government's response",
        "In 1935 Congress created the Soil Conservation Service to teach farmers methods that hold soil in place.",
        ["In the 1920s farmers plowed up millions of acres of grassland on the southern Great Plains to plant wheat.",
-        "Dry topsoil with no grass roots to hold it blew away in dust storms after the drought began in 1931.",
-        "By 1940 about 2.5 million people had left the Plains states, where drought had begun in 1931."])]),
+        "Dry topsoil with no grass roots to hold it blew away in dust storms after the dry period began in 1930.",
+        "Between 1930 and 1940 about 3.5 million people moved out of the Plains states, where the dry period had begun."])]),
     ("hard", "the mathematician Katherine Johnson",
      ["Katherine Johnson worked as a mathematician at NASA and the agency that preceded it from 1953 to 1986.",
       "She calculated the trajectory for Alan Shepard's 1961 flight, the first by an American in space.",

@@ -540,7 +540,7 @@ repressor :: a protein that binds DNA and increases transcription | an RNA that 
 transcription factor :: an enzyme that joins RNA nucleotides into a strand along a DNA template | a protein that binds mRNA and controls how quickly it is translated
 epigenetic change :: a change in the DNA sequence that is passed to daughter cells | a change in gene expression that lasts only while a signal is present
 cell differentiation :: the process by which cells become specialized by losing the genes they do not need | the process by which a specialized cell divides to make identical copies of itself
-polymerase chain reaction :: a technique that separates DNA fragments by size | a technique that determines the order of bases in DNA
+polymerase chain reaction :: a technique that cuts DNA wherever a particular short sequence occurs | a technique that determines the order of bases in DNA
 gel electrophoresis :: a technique that copies a DNA segment many times with repeated heating | a technique that cuts DNA at specific sequences with enzymes
 restriction enzyme :: an enzyme that joins DNA fragments | an enzyme that copies RNA into DNA
 bacterial transformation :: the transfer of DNA by a virus | the transfer of DNA through a pilus

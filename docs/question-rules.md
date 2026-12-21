@@ -181,6 +181,23 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   it. Every number a key rests on is recomputed from the tables in
   `tools/tests/test_act_science_sets.py`; add the check when adding a set. Options that
   are numbers go in ascending order.
+- A time cue must fit one tense only. "Each day", "Routinely", "Every spring" and "Soon"
+  fit the past as well as the present or future ("Each day the farmers explored ..."), so
+  every option in a different tense was a second right answer (SAT report; 111 questions).
+  The cues in `rw_extra._VT_TIME` now name the present or the future outright.
+- Reported speech: after "said that", English allows either tense ("said that the train
+  is late" is standard), and a general truth may shift back or stay. A question on it
+  needs an anchor that leaves one tense: a past time named in the sentence ("the day
+  before", "in 1210"), or a present reporting verb for a general truth
+  (`rw_extra._REPORTED`; 319 questions were rewritten).
+- A concession item ("Although A, B") is wrong if "Because A, B" also makes sense:
+  "the museum is free / it relies entirely on donations" did, and so did the glacier and
+  the greener valley. Read each pair with "Because" before keeping it.
+- Facts are looked up, not remembered. Each hand-written claim about the real world is
+  checked against a source and entered in `docs/fact-checks.md`; where the source says
+  less than the draft, the draft is cut down to the source. A finding that follows the
+  shape of a real study but is not confirmed is given to an invented researcher, not
+  stated as what "experiments show".
 
 ## 7. Concept tables
 
