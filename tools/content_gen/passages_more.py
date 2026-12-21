@@ -2300,7 +2300,7 @@ PASSAGES3 = [
             "paint, called a lichen. A lichen is not one organism but two. A fungus provides the structure "
             "and anchors itself to bare rock; algae living inside it carry out photosynthesis and supply "
             "sugars to both. Neither partner could survive alone on stone, but together they can live where "
-            "there is no soil at all. Over decades the lichen secretes weak acids that etch the rock surface, "
+            "there is no soil at all. Over decades the lichen chemically etches the rock surface, "
             "and its own dead layers mix with windblown dust to form the first thin smear of soil. Mosses "
             "follow, then grasses, then shrubs whose roots pry the rock apart further. The lichen is long "
             "gone by the time trees arrive, shaded out by the forest it made possible. Ecologists call it a "
@@ -2321,19 +2321,19 @@ PASSAGES3 = [
             "It can reasonably be inferred that the fungus benefits from its partnership with algae by",
             ["receiving the sugars that the algae produce",
              "gaining protection from windblown dust",
-             "obtaining the weak acids needed to etch rock",
+             "obtaining the chemicals needed to etch rock",
              "being shaded from direct sunlight on the stone"],
             0,
             ["Correct. The algae 'supply sugars to both.'",
              "Dust is a soil ingredient, not a threat.",
-             "The lichen secretes acids; they are not supplied by the algae.",
+             "The lichen as a whole etches the rock; the passage does not say the algae supply anything for it.",
              "Shading is what eventually kills the lichen."],
             "Sugars from photosynthesis are the fungus's gain."),
         "structure": (
             "The author describes the lichen as not getting 'to enjoy what it built' in order to",
             ["argue that lichens deserve more legal protection than forests do",
              "end with a reflective note on the irony of the pioneer's fate",
-             "explain the chemical process by which acids etch stone",
+             "explain the chemical process by which lichens etch stone",
              "introduce the next stage of forest growth after trees"],
             1,
             ["No protection argument is made.",
@@ -2516,9 +2516,7 @@ PASSAGES3 = [
         "id": "pencil_lead", "title": "Not Lead at All",
         "text": (
             "The 'lead' in a pencil has never been lead. The substance is graphite, a soft "
-            "form of carbon, and the confusion dates to the 1560s, when a storm in "
-            "northern England uprooted a tree and exposed a deposit of shiny black "
-            "mineral beneath it. Shepherds used it to mark their sheep; they assumed it "
+            "form of carbon, and the confusion dates to the 1560s, when a deposit of shiny black mineral was found in northern England. Shepherds used it to mark their sheep; they assumed it "
             "was a kind of lead and called it so. The deposit turned out to be unusually "
             "pure, and for two centuries it was the only known source of graphite solid "
             "enough to be cut into sticks. The mine was guarded, flooded between "
@@ -2590,7 +2588,7 @@ PASSAGES3 = [
     {
         "id": "hot_streets", "title": "Islands of Heat",
         "text": (
-            "On a summer night, the center of a large city can be as much as seven degrees Celsius warmer "
+            "On a summer night, the center of a large city can be nearly three degrees Celsius warmer "
             "than the farmland an hour's drive away. Meteorologists call the phenomenon an urban heat island, "
             "and its causes are not mysterious. Asphalt and dark roofing absorb sunlight by day and release "
             "the heat slowly after dark. Buildings block the wind that would carry warmth away. Pavement "
@@ -2603,12 +2601,12 @@ PASSAGES3 = [
             "the streets with the fewest trees are the ones that stand to gain the most."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
-            ["Urban heat islands are caused mainly by the exhaust from engines and air conditioners, which raise temperatures by seven degrees.",
+            ["Urban heat islands are caused mainly by the exhaust from engines and air conditioners, which raise temperatures by three degrees.",
              "Meteorologists remain uncertain about why city centers are warmer at night than the surrounding countryside is.",
              "Planting trees in cities is too slow a process to have any measurable effect on summer temperatures in poor neighborhoods.",
              "Cities are hotter than their surroundings for known reasons, and the excess heat falls hardest on neighborhoods with few trees."],
             3,
-            ["Exhaust is one of several causes, and seven degrees is the total difference.",
+            ["Exhaust is one of several causes, and three degrees is the total difference.",
              "The text says the causes 'are not mysterious.'",
              "Studies suggest a mature canopy can erase much of the difference.",
              "Correct. The passage lists the causes and then turns to the uneven burden and the tree remedy."],
@@ -2650,7 +2648,7 @@ PASSAGES3 = [
             "Which detail best supports the claim that the burden of heat falls unevenly?",
             ["Neighborhoods with the fewest trees were four degrees warmer and almost always the poorest.",
              "Asphalt and dark roofing absorb sunlight by day and release it slowly at night.",
-             "City centers can be seven degrees warmer than farmland an hour's drive away.",
+             "City centers can be nearly three degrees warmer than farmland an hour's drive away.",
              "A mature tree canopy can erase much of the temperature difference between neighborhoods over time."],
             0,
             ["Correct. The temperature gap aligned with poverty is the unevenness.",

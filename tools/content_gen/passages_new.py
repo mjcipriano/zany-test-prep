@@ -25,7 +25,7 @@ PASSAGES4 = [
         "id": "wald_planes", "title": "Where the Holes Weren't",
         "text": (
             "During the Second World War, the American military put a practical question to a group of "
-            "statisticians at Columbia University. Bombers were coming back from missions over Europe with "
+            "statisticians at Columbia University. As the story is usually told, bombers were coming back from missions over Europe with "
             "bullet holes clustered in the wings, the tail, and the middle of the fuselage. Armor is heavy, and "
             "a plane can carry only so much of it. Where should it go? The officers' answer was the obvious one: "
             "put it where the planes were getting hit. Abraham Wald, a mathematician who had left Austria in "
@@ -95,7 +95,7 @@ PASSAGES4 = [
             "out how luminous it truly was, compare that with how faint it appeared, and calculate how far away "
             "it must be. Edwin Hubble did exactly this in the 1920s, with a variable star in Andromeda, and "
             "found that it lay far outside our own galaxy. Leavitt had died of cancer in 1921. A Swedish "
-            "mathematician who wrote to nominate her for a Nobel Prize in 1925 had not heard."),
+            "mathematician who wrote a few years later to nominate her for a Nobel Prize had not heard."),
         "main_idea": q(MAIN,
             "Doing work thought clerical, Leavitt found a pattern that lets astronomers measure distances.",
             "The passage pairs her low standing with the reach of what she found.",
@@ -147,11 +147,11 @@ PASSAGES4 = [
         "id": "snow_pump", "title": "The Pump on Broad Street",
         "text": (
             "In the last days of August 1854, cholera broke out in the Soho district of London and killed more "
-            "than five hundred people in ten days. Most doctors blamed bad air rising from the sewers. John "
+            "than three hundred people in ten days. Most doctors blamed bad air rising from the sewers. John "
             "Snow, a physician who lived nearby, suspected the water, and he went door to door asking the "
             "families of the dead where they had drawn theirs. Nearly all of them had used the public pump on "
             "Broad Street. The exceptions interested him as much as the rule. A workhouse around the corner, "
-            "with more than five hundred inmates and its own well, lost only a handful. The seventy men at the "
+            "with more than five hundred inmates and its own well, lost only a handful. The men at the "
             "Broad Street brewery, who drank the beer they made, lost none. Snow took his tallies to the parish "
             "authorities, and on September 8 they removed the pump's handle. The story is usually told as "
             "though that ended the epidemic. Snow knew better. By the time the handle came off, he wrote, most "
@@ -517,10 +517,10 @@ PASSAGES4 += [
             "his case when, in 1912, he told geologists that the continents move. His evidence was not trivial. "
             "The coast of Brazil fits against the coast of West Africa. Fossils of Mesosaurus, a small "
             "freshwater reptile that could not have swum an ocean, turn up on both sides of the South Atlantic "
-            "and nowhere else. Belts of ancient rock in Scotland seem to continue in eastern North America. "
+            "and nowhere else. "
             "Wegener proposed that all the land had once been joined in a single mass and had since drifted "
             "apart. What he could not supply was a force. He suggested that the continents plow through the "
-            "ocean floor, pushed by the Earth's rotation and by tides, and physicists showed without much "
+            "ocean floor, pushed by forces arising from the Earth's rotation, and physicists showed without much "
             "trouble that those pushes were far too weak. Most geologists, especially American ones, dismissed "
             "the whole idea along with its mechanism. Wegener died on the Greenland ice in 1930. Thirty years "
             "later, surveys of the sea floor showed new crust forming along mid-ocean ridges and spreading "
@@ -635,7 +635,7 @@ PASSAGES4 += [
     {
         "id": "nightingale", "title": "The Diagram",
         "text": (
-            "Florence Nightingale came back from the Crimean War in 1856 with a reputation as a nurse and a "
+            "Florence Nightingale came back from the Crimean War with a reputation as a nurse and a "
             "trunk full of numbers. During her first winter at the army hospital in Scutari, more than four "
             "thousand soldiers had died there, and when she and the statistician William Farr worked through "
             "the records, it turned out that wounds accounted for a small share of them. Typhus, cholera, and "
@@ -696,8 +696,7 @@ PASSAGES4 += [
     {
         "id": "maier", "title": "Storage Locker",
         "text": (
-            "In 2007 a young man named John Maloof, looking for old pictures of his Chicago neighborhood, paid "
-            "about four hundred dollars at an auction for a box of negatives from an abandoned storage locker. "
+            "In 2007 a young man named John Maloof, looking for old pictures of his Chicago neighborhood, bought at an auction a box of negatives from a storage locker whose rent had gone unpaid. "
             "He did not find what he wanted. What he found, once he began scanning the film, were street "
             "photographs: a boy on a curb with a filthy face, women in furs glaring at the camera, the "
             "photographer's own shadow falling across a lawn. They were good, and there were tens of thousands "
@@ -748,8 +747,8 @@ PASSAGES4 += [
             "It states directly that she kept the work private.",
             [("She worked for forty years as a nanny.",
               "Her job does not show whether she sought viewers."),
-             ("The box of negatives cost about four hundred dollars.",
-              "The price is unrelated to her wishes."),
+             ("The box of negatives was bought at an auction.",
+              "The sale is unrelated to her wishes."),
              ("Her work has hung in museums on several continents.",
               "This happened after her death and was not her doing.")],
             "The statement about showing her work is the direct evidence."),
@@ -758,12 +757,11 @@ PASSAGES4 += [
         "id": "gertie", "title": "Galloping Gertie",
         "text": (
             "The Tacoma Narrows Bridge opened on July 1, 1940, and was already famous for misbehaving. Its deck "
-            "was unusually slender, stiffened by solid steel girders only eight feet deep, and in even a "
+            "was unusually slender, stiffened by steel plate girders only eight feet deep, and in even a "
             "moderate wind it rose and fell in long waves. Workers had named it Galloping Gertie. Drivers "
             "crossed for the fun of watching the car ahead sink out of sight. On the morning of November 7, in "
             "a steady wind of about forty miles an hour, the motion changed. Instead of rolling, the deck began "
-            "to twist, one edge rising as the other dropped, and after about an hour of this a six-hundred-foot "
-            "section tore loose and fell into Puget Sound. For decades physics textbooks used the film of the "
+            "to twist, one edge rising as the other dropped, and at about eleven o'clock the center span tore loose and fell into Puget Sound. For decades physics textbooks used the film of the "
             "collapse to illustrate resonance, as if the wind had pushed the bridge in time with its natural "
             "swing the way a child pumps a swing. Engineers who have studied the failure describe something "
             "different. The gusts were not rhythmic. The twisting deck itself changed the way air flowed around "
@@ -807,7 +805,7 @@ PASSAGES4 += [
         "evidence": q("Which detail from the passage best supports the claim that the bridge showed signs of trouble before the day it fell?",
             "The deck rose and fell in waves in even a moderate wind.",
             "This describes its behavior from the time it opened.",
-            [("A six-hundred-foot section fell into Puget Sound.",
+            [("The center span fell into Puget Sound.",
               "This is the collapse itself."),
              ("The wind on November 7 blew at about forty miles an hour.",
               "This describes the final day."),

@@ -172,8 +172,8 @@ sharply from the late 1960s", since the pages give no figure and date the new se
 the bulk-reducing and bulk-gaining rule, and the plain vocabulary (push factor,
 toponym and the like), which was not looked up.
 
-**SAT, PSAT and ACT reading passages (first 60 of 84).** For each informational passage
-in `PASSAGES` numbers 0 to 59, the sentences that name a person, place, date or figure
+**SAT, PSAT and ACT reading passages (the 84 single passages).** For each informational
+passage in `PASSAGES`, the sentences that name a person, place, date or figure
 were checked against the subject's Wikipedia page (two against other sources, named
 below). Fiction and opinion pieces were skipped. Changed, with the questions that
 quoted them:
@@ -198,6 +198,16 @@ quoted them:
 | The Cold Sleep | must feed "every few minutes"; heart slows to "a few dozen" beats | "a thousand or more flowers a day"; "as few as fifty" | W: Hummingbird |
 | The Commuter's Bargain | several thousand households, twenty minutes each way, life satisfaction, a 19 percent raise | more than twenty thousand workers, twenty minutes a day, job satisfaction, a 19 percent pay cut | University of the West of England, Commuting and Wellbeing study (2017 press reports) |
 | The Moon's Hidden Side | locking took "hundreds of millions of years" | "a very long time" | W: Tidal locking gives no span |
+| First on the Stone | the lichen "secretes weak acids" | "chemically etches the rock" | W: Lichen, Weathering name no acids for lichens |
+| Not Lead at All | a storm "uprooted a tree and exposed" the graphite | "a deposit was found in northern England" | W: Pencil |
+| Islands of Heat | city centers "as much as seven degrees Celsius warmer" at night | "nearly three degrees" | W: Urban heat island (1.1 to 2.8 °C) |
+| Where the Holes Weren't | the bomber story told as plain fact | "As the story is usually told" | W: Abraham Wald, Survivorship bias confirm the group and the armor question, not the details |
+| Thirty Cents an Hour | the Nobel letter came "in 1925" | "a few years later" | W: Henrietta Swan Leavitt says 1924 |
+| The Pump on Broad Street | "more than five hundred" dead in ten days; "seventy" brewery men | "more than three hundred"; number removed | W: 1854 Broad Street cholera outbreak |
+| A Meteorologist's Geology | matching rock belts in Scotland and North America; pushed "by tides" | sentence cut; "forces arising from the Earth's rotation" | W: Alfred Wegener, Continental drift |
+| The Diagram | she came back "in 1856" | year removed | not on W: Florence Nightingale |
+| Storage Locker | "about four hundred dollars"; an "abandoned" locker | price removed; "a storage locker whose rent had gone unpaid" | W: Vivian Maier |
+| Galloping Gertie | "solid steel girders"; "after about an hour ... a six-hundred-foot section" fell | "steel plate girders"; "at about eleven o'clock the center span" | W: Tacoma Narrows Bridge (1940) |
 
 Confirmed as written: Gutenberg, the tardigrade, the draisine and the bicycle's steps,
 microplastics, fog nets, California as an island, the waggle dance's angle code and its
@@ -206,15 +216,28 @@ cargoes, pepper, the bat's 200 calls a second, zero in India, wetlands and Hurri
 Sandy ($625 million; Narayan and others, *Scientific Reports*, 2017), the Australian and
 British ballot dates, the Aswan dam and the Nile delta, Velcro, kelp, the sparrow's song
 window (Stanford "Vocal Development" essay), antifreeze fish, apprenticeships,
-carbon-14 and Luna 3.
+carbon-14, Luna 3, flying buttresses in the twelfth century, the hot-hand studies of
+1985 and 2018, Conté's pencil, Leavitt's pay and her 1912 result, the tulip mania and
+Goldgar's study, Mary Anning (the Geological Society admitted women in 1919), Wegener's
+1912 proposal and Mesosaurus, Betty the crow's wire, Nightingale's first winter and her
+election in 1858 (W: Royal Statistical Society), the taxi drivers' larger rear
+hippocampus (W: Hippocampus), and Seattle's later school start (University of
+Washington news release and the *Science Advances* paper, 2018).
 
 Not confirmed and left: coral cores read "under X-ray" and "back centuries" (the pages
 checked say only "multidecadal"; three questions rest on the claim). In "The Commuter's
 Bargain" the statement that commuters rarely got a matching raise is not in the study.
 "Switching Costs" (bilingual children) follows the shape of published meta-analyses but
 its figures are invented. The studies in "Measuring the Night", "Counting the Reef" and
-"The Flood as Remembered" are invented. Passages 60 to 83, the 50 paired texts, the 12
-long passages and the AP English Language passages are **not yet checked**.
+"The Flood as Remembered" are invented. Also not confirmed and left, because questions
+rest on them: the critic who compared buttresses to crutches ("Walls of Glass"); the
+mint experiment's figures of 3, 14 and 23 percent ("The Price of a Gift"); the
+workhouse in the Broad Street passage; the 25,000 streets, six miles, three or four
+years and sixteen drivers in "The Knowledge"; William Farr's part in "The Diagram"; and
+the 2016 report of wild crows bending twigs in "Betty's Hook". Only sentences with a
+name, date or figure were checked, so a plain general statement in a passage may still
+be unchecked. The 50 paired texts, the 12 long passages and the AP English Language
+passages are **not yet checked**.
 
 ## Left as invented, by design
 
