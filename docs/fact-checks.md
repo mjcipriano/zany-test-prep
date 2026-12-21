@@ -105,6 +105,42 @@ values in the Engineering ToolBox table. Planets: NASA Planetary Fact Sheet (dis
 Mars Fact Sheet (6.36 millibars, 95.1% carbon dioxide). The pendulum periods follow
 from T = 2π√(L/g), checked by test.
 
+## Second pass (21 December 2026): three AP courses
+
+**AP Psychology.** The definitions in `psych_gen.py` were compared with the key-terms
+pages of OpenStax *Psychology 2e* (chapters 2 to 12 and 14 to 16). About 95 of the 148
+terms appear there, and every one agrees in substance; nothing was changed. Not on those
+pages, and so not confirmed: perceptual set, the representativeness heuristic, social
+facilitation, insight, framing, reliability, validity, general intelligence, stereotype
+threat, growth mindset, the spacing effect, the serial position effect, theory of mind,
+scaffolding, working memory, selective attention, the coping terms, learned
+helplessness, resilience, gratitude, the two drug classes, the placebo effect and active
+listening. The claims that fluid intelligence declines with age and crystallized
+intelligence rises are not on the pages. Only definitions were compared, not the
+example situations.
+
+**AP Biology.** The definitions in `bio_gen.py` were compared with the key-terms pages
+of OpenStax *Biology 2e* (chapters 2 to 12, 14 to 16, 19 and 45). About 85 of the 129
+terms appear there, and every one agrees in substance; nothing was changed. One
+difference of usage: the app calls any nonprotein helper of an enzyme a cofactor, where
+OpenStax keeps "cofactor" for inorganic ions and "coenzyme" for organic ones. Not on
+those pages: noncompetitive inhibitor, DNA polymerase, semiconservative replication,
+frameshift mutation, polygenic inheritance, natural selection, parasitism, the
+speciation, signaling-feedback and community terms. Only definitions were compared.
+
+**AP World History.** The year of each of the 112 dated events in `world_gen.py` was
+checked against Wikipedia's century pages and timelines, and where those were silent,
+against the event's own article. All agree, with one change: the Spanish conquest of the
+Inca Empire is now dated 1532 (the capture of Atahualpa), as the sixteenth-century page
+has it, not 1533. Start years that the sources give as a range were left: Vasco da
+Gama's voyage (1497 to 1499; he reached India in 1498), the closing of Japan (edicts
+from 1633 to 1639; the app uses the edict of 1635), Peter the Great's reforms (the
+Grand Embassy of 1697 and 1698), the Boxer Rebellion (1899 to 1901), Watt's engine
+(conceived 1765, patented 1769), the World Wide Web (invented 1989, released outside
+CERN in 1991, public in 1993) and Pachacuti (1438 by the standard chronology). The 36
+undated developments, and the "what led to it" and "what followed" columns, were not
+checked.
+
 ## Left as invented, by design
 
 Studies, researchers, towns and characters in the short texts are invented unless named
