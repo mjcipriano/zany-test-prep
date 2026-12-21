@@ -236,8 +236,21 @@ workhouse in the Broad Street passage; the 25,000 streets, six miles, three or f
 years and sixteen drivers in "The Knowledge"; William Farr's part in "The Diagram"; and
 the 2016 report of wild crows bending twigs in "Betty's Hook". Only sentences with a
 name, date or figure were checked, so a plain general statement in a passage may still
-be unchecked. The 50 paired texts, the 12 long passages and the AP English Language
-passages are **not yet checked**.
+be unchecked. The paired texts, the long passages and the AP English Language passages
+are covered in the next entry.
+
+**Long passages, paired texts and AP English Language passages (after v3.15.1).** The
+nine informational long passages in `passages_long_sets.py` were checked the same way.
+Confirmed: live music for silent films and sound in the late 1920s (W: Silent film);
+Viollet-le-Duc's restorations and his aim of a "complete state" (W: Eugène
+Viollet-le-Duc); Ruskin's view that restoration was destruction (W: John Ruskin);
+Agassiz and the ice age, 1837 (W: Louis Agassiz); erratics, their Latin name and the
+flood explanation (W: Glacial erratic); quorum sensing in *Vibrio fischeri* and the
+Hawaiian bobtail squid (W: Quorum sensing). Nothing was changed. Not confirmed: the
+exact wording of the Ruskin quotation in "What Is an Old Building?". The other long
+passages state no names, dates or figures. The 29 paired texts are opinion pieces and
+the nine AP English Language passages are personal essays with invented particulars; a
+scan for names, dates and figures found nothing to check in either.
 
 ## Left as invented, by design
 
