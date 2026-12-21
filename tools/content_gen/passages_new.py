@@ -211,7 +211,7 @@ PASSAGES4 = [
             "Candidates memorize some 25,000 streets within six miles of Charing Cross, along with thousands of "
             "hotels, theaters, and hospitals, and examiners ask them to recite the shortest route between any "
             "two points. It takes most people three or four years, and many give up. In 2000 the neuroscientist "
-            "Eleanor Maguire scanned the brains of sixteen licensed drivers and found that a region involved in "
+            "Eleanor Maguire scanned the brains of a group of licensed drivers and found that a region involved in "
             "spatial memory, the rear part of the hippocampus, was larger in them than in other men of the same "
             "age. It was largest in those who had driven longest. That finding left open an awkward "
             "possibility: perhaps people born with a large hippocampus are simply the ones who pass. So "
@@ -230,11 +230,11 @@ PASSAGES4 = [
         "inference": q("The passage implies that the later study of trainees was needed because the 2000 study could not show whether",
             "the job changed the brain or the brain led to the job",
             "That is the “awkward possibility” the passage names.",
-            [("the sixteen drivers who were scanned had truly passed the examination",
+            [("the drivers who were scanned had truly passed the examination",
               "They are described as licensed; that was not in doubt."),
              ("the hippocampus has anything at all to do with remembering places",
               "The passage treats its role in spatial memory as established."),
-             ("sixteen drivers were enough to represent all the streets of London",
+             ("the drivers scanned were enough to represent all the streets of London",
               "The worry concerned cause and effect, not coverage of streets.")],
             "A difference found at one moment cannot show which came first."),
         "structure": q(STRUCTURE,
@@ -637,8 +637,7 @@ PASSAGES4 += [
         "text": (
             "Florence Nightingale came back from the Crimean War with a reputation as a nurse and a "
             "trunk full of numbers. During her first winter at the army hospital in Scutari, more than four "
-            "thousand soldiers had died there, and when she and the statistician William Farr worked through "
-            "the records, it turned out that wounds accounted for a small share of them. Typhus, cholera, and "
+            "thousand soldiers had died there, and when she worked through the records, it turned out that wounds accounted for a small share of them. Typhus, cholera, and "
             "dysentery had killed most. The deaths fell sharply after a sanitary commission cleaned out the "
             "sewers and improved the ventilation in the spring of 1855. Nightingale wanted the army's medical "
             "system reformed, and she doubted that the officials who could reform it would read a table. So she "
@@ -662,9 +661,9 @@ PASSAGES4 += [
             [("a diagram could be printed far more cheaply than a table",
               "Cost is never mentioned."),
              ("the figures were too uncertain to be set out exactly",
-              "The records were worked through with a statistician; uncertainty is not the issue."),
-             ("William Farr had advised her that tables were inaccurate",
-              "Farr helped analyze the records; no such advice is reported.")],
+              "The records were worked through; uncertainty is not the issue."),
+             ("a statistician had advised her that tables were inaccurate",
+              "No such advice is reported.")],
             "Her choice follows from her doubt about her readers."),
         "structure": q(STRUCTURE,
             "It reports what the records showed and how the finding was put to those in power.",

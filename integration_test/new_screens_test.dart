@@ -110,6 +110,18 @@ void main() {
     }
   });
 
+  testWidgets('ACT science sets and essays draw on a device', (tester) async {
+    final act = await load('act');
+    final sets = act.questions.where((q) => q.stimulus?.isSet ?? false);
+    final essays = act.questions.where((q) => askedMarker(q.prompt) != null);
+    expect(sets, isNotEmpty);
+    expect(essays, isNotEmpty);
+    for (final q in [...sets.take(6), ...essays.take(6)]) {
+      await show(tester, q);
+      expect(find.byType(QuestionView), findsOneWidget);
+    }
+  });
+
   testWidgets('graphs and diagrams of every type draw on a device', (
     tester,
   ) async {

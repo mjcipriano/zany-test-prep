@@ -265,8 +265,8 @@ earlier entries list as not confirmed was looked for again:
 | A critic compared buttresses to crutches | Not found. Now "one nineteenth-century historian thought the buttresses destroyed the grace and harmony of the exterior", with "crutches" as the author's own image; three questions reworded | James Fergusson, *A History of Architecture* (1899 edition, Heidelberg University Library scan) |
 | Wild crows seen bending twigs "fourteen years later" | That wild crows shape hooked stick tools is confirmed; the year is not. Now "Years later" | W: Tool use by non-humans |
 | Ruskin's sentence on restoration | Wording not found. The quotation is replaced by a paraphrase, "itself a kind of destruction" | W: John Ruskin |
-| William Farr's part in "The Diagram" | **Still not confirmed** by any page read; left, because two answer explanations mention it | |
-| Sixteen drivers in Maguire's first study | **Still not confirmed**; left, because two wrong options mention it | |
+| William Farr's part in "The Diagram" | Not confirmed by any page read; cut in v3.15.3 | |
+| Sixteen drivers in Maguire's first study | Not confirmed; cut in v3.15.3 | |
 
 **AP Chemistry.** The 68 hand-written concept questions in `chem_gen.py` (intermolecular
 forces, gases, kinetics, thermochemistry, electrochemistry and free energy, bonding and
@@ -279,6 +279,15 @@ confirmed and none was contradicted; nothing was changed. Not found on the pages
 the paper chromatography item, the sign rules linking ΔG°, K and E°, the cell voltage
 reaching zero at equilibrium, and why ionic crystals are brittle. The computed
 questions in the course are covered by tests, not by this check.
+
+**Last loose ends (v3.15.3).** The two details still unconfirmed were cut instead of
+left: "The Diagram" no longer names William Farr, and "The Knowledge" no longer gives
+the number of drivers scanned; the options that mentioned them were reworded. Two AP
+European History rows whose "what followed" only restated the event now give a
+consequence checked on Wikipedia: the Dutch Golden Age led to naval wars with England
+over trade (W: Anglo-Dutch Wars), and after Italian unification the pope refused for
+decades to recognize the kingdom (W: Roman Question). What has not been checked at all
+is listed, with sizes and sources to use, in `docs/handoff.md`.
 
 ## Left as invented, by design
 
