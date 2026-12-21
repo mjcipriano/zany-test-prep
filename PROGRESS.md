@@ -26,7 +26,44 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.14.0)
+## Latest state (v3.15.0)
+
+Released from the branch `content/fact-check` on 21 December 2026. The owner asked for
+work to continue until the app is ready for release, and for facts to be looked up and
+not written from memory.
+
+- **Facts checked against sources** (`docs/fact-checks.md`). Every claim about the real
+  world in the short texts, the ACT essays and the ACT Science sets was read against a
+  page: about a hundred pages fetched, most of them Wikipedia, with NASA's fact sheets,
+  the U.S. Forest Service, two journal pages and a California water-board table. Thirty
+  items changed. The one plain error was the coin-jar auction (the average estimate is
+  well below the jar's value, not near it). Others gave figures the sources do not
+  support (the Dust Bowl's dates and numbers, the Erie Canal's port claim, the Panama
+  Canal's mileage, the Hubble mirror, the godwit's fat, Sequoyah's demonstration) and
+  were cut down to what the source says.
+- **The rest of E8.** Two tense families had second right answers: a time cue such as
+  "Each day" fits the past as well as the present, and after "said that" either tense is
+  standard. 111 and 319 questions were rewritten with cues and anchors that fit one
+  tense. Two concession rows accepted "Because". Also fixed: the Haiti pattern item
+  (now the 1831 uprising in Jamaica), the Prague item, an AP Language sentence
+  combination, overlapping options in Human Geography and Biology, and three Psychology
+  rows.
+- **Question screen.** In an essay the markers are bold and the portion the question
+  asks about is tinted (`markedSpans`, `askedMarker`). The tables of a Science set have
+  shorter rows, and the lake set's five-column table became two three-column tables so
+  that nothing scrolls sideways. Both screens were redrawn in CI and looked at.
+- **ACT lessons** gain five screens on the essay and passage-set forms.
+- **Readiness.** `docs/release-readiness.md` is the checklist. Verdict at this version:
+  not yet ready by the owner's rule, because seven AP courses and the reading passages
+  have had no claim-by-claim source check, and no one has used a recent version on a
+  phone.
+- **Not done.** Those source checks. A blind second reading. The Open Offices study
+  itself could not be fetched, so its figures were removed. AP Biology and Human
+  Geography were largely redrawn by the overlap changes (862 of 864 and 529 of 792
+  questions changed from the same tables); the validator and tests pass, but the new
+  draws were not read one by one.
+
+## State at v3.14.0
 
 Released from the branch `content/act-science-sets` on 2026-12-19; the owner said "Go"
 to a change in the question display and six Science sets.
