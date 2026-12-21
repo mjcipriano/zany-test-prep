@@ -141,6 +141,37 @@ CERN in 1991, public in 1993) and Pachacuti (1438 by the standard chronology). T
 undated developments, and the "what led to it" and "what followed" columns, were not
 checked.
 
+**AP U.S. History.** The year of each of the 148 dated events in `apush_gen.py` was
+checked against Wikipedia's period timelines of United States history and, where those
+were silent, the event's own article. All agree; nothing was changed. Years the sources
+give as a span were left at the usual textbook year: Massachusetts Bay (settlers 1628,
+charter 1629, the Winthrop fleet 1630), the Pequot War (1636 to 1638; the app uses
+1637), the Valladolid debate (1550 to 1551), the Hartford Convention (December 1814 to
+January 1815), Shays' Rebellion (1786 to 1787), the Black Codes (1865 to 1866) and the
+Marshall Plan (proposed 1947, enacted 1948). The causes and effects were not checked.
+
+**AP U.S. Government.** The definitions in `gov_gen.py` were compared with the key-terms
+pages of OpenStax *American Government 3e* (chapters 2 to 7, 10 to 13, 15 and 16); every
+term found there agrees. The fourteen court decisions, the six Federalist and
+Anti-Federalist essays, the amendments, the pocket veto, cloture, the discharge
+petition, the War Powers Resolution, the two civil rights laws, the Emancipation
+Proclamation, the Gettysburg Address, the Letter from Birmingham Jail and *The Wealth of
+Nations* were each checked on Wikipedia; Federalist No. 39 against its text (Avalon
+Project) and Brutus No. 1 against Wikipedia's page on the essay. Nothing was changed.
+Not confirmed against a source: the voting-model terms (rational-choice, retrospective,
+prospective), tracking poll, logrolling, linkage institution, political efficacy and
+the example situations.
+
+**AP Human Geography.** There is no open textbook glossary for this course, so about 45
+of the 132 definitions in `hug_gen.py`, the ones that state something checkable (the
+models and theories, the indexes, the survey systems, the 200-mile zone, the rates and
+ratios, the diffusion types), were each checked on Wikipedia. All agree. One example
+situation was cut down: Indian wheat harvests "doubled in the 1960s" is now "rose
+sharply from the late 1960s", since the pages give no figure and date the new seeds to
+1966 to 1968. Not confirmed: the boundary types other than relic, sequent occupance,
+the bulk-reducing and bulk-gaining rule, and the plain vocabulary (push factor,
+toponym and the like), which was not looked up.
+
 ## Left as invented, by design
 
 Studies, researchers, towns and characters in the short texts are invented unless named

@@ -30,13 +30,14 @@ way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
 Released from the branch `content/fact-check-2` on 21 December 2026.
 
-- **Three AP courses checked against sources** (`docs/fact-checks.md`, second pass). AP
+- **Six AP courses checked against sources** (`docs/fact-checks.md`, second pass). AP
   Psychology and AP Biology definitions were compared with the OpenStax glossaries:
   about 95 of 148 and 85 of 129 terms appear there, and all agree. The years of the 112
   dated AP World History events were checked on Wikipedia; all agree, and one was moved
-  by a year (the conquest of the Inca Empire, 1532).
-- **Not done.** AP Human Geography, U.S. History, U.S. Government and Chemistry's
-  concept parts; the terms the glossaries lack; example situations; causes and effects;
+  by a year (the conquest of the Inca Empire, 1532). The 148 dated AP U.S. History
+  events, the AP U.S. Government definitions, cases and documents, and about 45 AP
+  Human Geography definitions were checked the same way; one example was cut down.
+- **Not done.** Chemistry's concept parts; the terms the glossaries lack; example situations; causes and effects;
   the reading passages. The readiness checklist still says "not yet ready".
 
 ## State at v3.15.0
