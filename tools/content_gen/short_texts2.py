@@ -95,7 +95,7 @@ WORDS = [
       ("predictable", "The example concerns length, not whether a reader can guess what will happen.")],
      "Scenes that run for pages and are crowded with detail make the early drafts expansive."),
     ("medium", "Deep Light",
-     "Sunlight fades quickly in seawater, and below about a thousand meters the ocean is dark. Yet the darkness is "
+     "Sunlight fades quickly in seawater, and below a few hundred meters the ocean is dark. Yet the darkness is "
      "not ______: many of the animals that live there make their own light, flashing it to find mates, to lure "
      "prey, or to startle predators.",
      "absolute",
@@ -104,14 +104,14 @@ WORDS = [
       ("lasting", "The animals' flashes interrupt the dark; they do not show that it will end.")],
      "'Yet' sets up a limit on 'dark': the animals' own light means the darkness is not complete."),
     ("medium", "Six Questions",
-     "When the United States took its first census, in 1790, the count was made by marshals who rode from house to "
-     "house, and the results were ______ by modern standards: the form asked only six questions, and whole "
-     "settlements on the frontier were probably missed.",
+     "When the United States took its first census, in 1790, the count was made by federal marshals, and the "
+     "results were ______ by modern standards: the form asked only six questions, and whole "
+     "people, the president among them, believed that many residents had been missed.",
      "crude",
      [("lavish", "A form with six questions is the opposite of lavish."),
       ("secret", "Nothing suggests that the results were hidden."),
       ("prompt", "The examples concern how rough the count was, not how quickly it was made.")],
-     "Few questions and missed settlements make the count rough and incomplete: crude."),
+     "Few questions and missed residents make the count rough and incomplete: crude."),
     ("medium", "Echo Maps",
      "Bats that hunt at night send out high-pitched calls and listen for the echoes. The delay before an echo "
      "returns tells the bat how far away an object is, and tiny shifts in the echo's pitch ______ whether the "
@@ -160,13 +160,13 @@ WORDS = [
       ("spontaneous", "A host going through the motions is the opposite of spontaneous.")],
      "He performs the gestures of welcome while his attention is elsewhere: the hospitality is perfunctory."),
     ("hard", "Coral Records",
-     "Like trees, some corals lay down yearly bands as they grow, and the chemistry of each band reflects the "
-     "temperature of the water in which it formed. Such records are valuable because they are ______: a single core "
-     "can give an unbroken account of sea temperatures reaching back centuries before the first thermometers.",
+     "Like trees, some corals lay down yearly bands as they grow, and the chemistry of each band holds clues to the "
+     "climate in which it formed. Such records are valuable because they are ______: a single core can give an "
+     "unbroken, year-by-year account of the past.",
      "continuous",
      [("speculative", "The bands are a physical record that can be measured."),
-      ("redundant", "The record covers centuries for which no thermometer readings exist, so it adds information."),
-      ("fleeting", "A record reaching back centuries is the opposite of fleeting.")],
+      ("redundant", "A year-by-year account of the past adds information; it does not repeat what is already known."),
+      ("fleeting", "A record that survives in the coral, band after band, is the opposite of fleeting.")],
      "'Unbroken' after the colon restates the word in the blank: the record is continuous."),
     ("hard", "A Merchant's Letters",
      "The letters of the merchant Tomás Reyes were long read as a plain record of prices and cargoes. A recent study "
@@ -445,7 +445,7 @@ IDEAS = [
     ("structure", "easy", "Why Onions Sting",
      "Cutting an onion makes people cry, but the onion's juice is not what stings. Slicing breaks the onion's cells "
      "and lets two substances that were stored apart mix. The mixture gives off a gas. When that gas reaches the "
-     "eye, it dissolves in the moisture there and forms a mild acid, and the eye makes tears to wash it away.",
+     "eye, it irritates the nerves there, and the eye makes tears to wash it away.",
      STRUCTURE,
      "It names a familiar effect and then traces, step by step, how it comes about.",
      [("It describes a problem and then compares several ways of solving it.", "No solutions are offered."),
@@ -540,8 +540,8 @@ IDEAS = [
       ("It describes a new method that has replaced the cameras.", "The cameras are still the method; there are simply more of them.")],
      "More cameras in more forests would photograph more tigers even if their number were unchanged."),
     ("main_idea", "hard", "The Island of California",
-     "Early printed maps often show California as an island, an error that persisted for more than a century after "
-     "explorers had reported otherwise. The mistake is usually told as a tale of stubbornness. It is better "
+     "Early printed maps often show California as an island, an error that persisted for more than a century "
+     "although explorers had reported otherwise long before. The mistake is usually told as a tale of stubbornness. It is better "
      "understood as a matter of copying: mapmakers seldom traveled, and each new map was drawn largely from older "
      "ones, so that an error, once engraved, was inherited rather than chosen.",
      MAIN,
@@ -590,18 +590,18 @@ NOTES = [
     ("easy", "the Panama Canal",
      ["The Panama Canal opened in 1914.",
       "It links the Atlantic and Pacific Oceans across the Isthmus of Panama.",
-      "Before it opened, ships sailing from New York to San Francisco went around South America.",
-      "The canal shortened that voyage by about 8,000 miles.",
-      "Ships are raised and lowered by locks, because much of the canal lies above sea level."],
+      "Ships that use it avoid the long voyage around the southern tip of South America.",
+      "Much of the route crosses Gatun Lake, which lies 85 feet above sea level.",
+      "Locks raise ships to the level of the lake and lower them again."],
      [("emphasize the canal's effect on travel by sea",
-       "The canal shortened the voyage from New York to San Francisco by about 8,000 miles.",
+       "Ships that use the canal avoid the long voyage around the southern tip of South America.",
        ["The Panama Canal, which opened in 1914, crosses the Isthmus of Panama from one ocean to the other.",
-        "Locks raise and lower the ships in the canal, because much of the canal lies above sea level.",
-        "Opened in 1914, the canal links the Atlantic and Pacific Oceans across the Isthmus of Panama."]),
+        "Locks raise the ships in the canal to the level of Gatun Lake, which lies 85 feet above sea level.",
+        "Opened in 1914, the canal crosses Gatun Lake on its way across the Isthmus of Panama."]),
       ("explain why the canal has locks",
-       "Because much of the canal lies above sea level, locks raise and lower the ships that pass through it.",
+       "The canal crosses a lake 85 feet above sea level, so locks raise and lower the ships.",
        ["The canal, which has locks, links the Atlantic and Pacific Oceans across the Isthmus of Panama.",
-        "Since 1914, ships sailing from New York to San Francisco have been able to avoid the voyage around South America.",
+        "Since 1914, ships have been able to avoid the long voyage around the southern tip of South America.",
         "The canal's locks have raised and lowered ships since it opened in 1914."])]),
 
     ("medium", "two kinds of volcano",
@@ -640,27 +640,27 @@ NOTES = [
      ["The bar-tailed godwit is a shorebird that breeds in Alaska.",
       "Each autumn it flies to New Zealand without stopping to eat or rest.",
       "The flight crosses about 7,000 miles of the Pacific Ocean and takes about eight days.",
-      "Before leaving, the bird nearly doubles its weight in fat.",
+      "Before leaving, the bird builds up the greatest load of fat of any migratory bird that has been studied.",
       "Its digestive organs shrink before the flight, which reduces the weight it must carry."],
      [("explain how the godwit's body prepares for the flight",
-       "Before the flight, the godwit nearly doubles its weight in fat, and its digestive organs shrink.",
+       "Before the flight, the godwit builds up a great load of fat, and its digestive organs shrink.",
        ["The godwit, which breeds in Alaska, flies to New Zealand each autumn without stopping to eat or rest.",
         "The godwit's flight crosses about 7,000 miles of the Pacific Ocean and takes the bird about eight days.",
         "The godwit does not stop to eat or rest during its flight to New Zealand, which takes about eight days."]),
       ("emphasize the distance of the godwit's flight",
        "Without stopping, the godwit flies about 7,000 miles across the Pacific Ocean, from Alaska to New Zealand.",
-       ["The godwit, a shorebird, nearly doubles its weight in fat before it leaves Alaska each autumn.",
+       ["The godwit, a shorebird, builds up a great load of fat before it leaves Alaska each autumn.",
         "The godwit's flight from Alaska to New Zealand takes about eight days, during which it does not eat or rest.",
         "Before its flight across the Pacific Ocean, the godwit's digestive organs shrink, reducing the weight it must carry."])]),
 
     ("hard", "the Hubble Space Telescope",
      ["The Hubble Space Telescope was launched in 1990.",
       "Its first images were blurred because its main mirror had been ground to slightly the wrong shape.",
-      "The error at the mirror's edge was about one-fiftieth the thickness of a human hair.",
+      "The edge of the mirror was too flat by about 0.002 millimeters.",
       "In 1993, astronauts installed corrective optics during a series of spacewalks.",
       "After the repair, the telescope produced the sharp images for which it is known."],
      [("emphasize how small the flaw in the mirror was",
-       "The error at the edge of Hubble's main mirror was about one-fiftieth the thickness of a human hair.",
+       "The edge of Hubble's main mirror was too flat by only about 0.002 millimeters.",
        ["Hubble's first images were blurred because its main mirror had been ground to slightly the wrong shape.",
         "Astronauts installed corrective optics on Hubble in 1993, during a series of spacewalks.",
         "Launched in 1990, Hubble produced sharp images only after it had been repaired."]),
@@ -668,7 +668,7 @@ NOTES = [
        "Astronauts solved the problem in 1993 by installing corrective optics during a series of spacewalks.",
        ["The problem was a main mirror that had been ground to slightly the wrong shape, which blurred the first images.",
         "The telescope, which was launched in 1990, is known for the sharp images that it produced after its repair.",
-        "The error in the mirror, about one-fiftieth the thickness of a human hair, was at the mirror's edge."])]),
+        "The mirror's error, about 0.002 millimeters, was at its edge, which was too flat."])]),
     ("hard", "a study of note-taking",
      ["Psychologist Lena Vasquez-Holt studied how 120 college students took notes during a lecture.",
       "Half typed their notes on laptops; half wrote by hand.",
@@ -752,13 +752,12 @@ PAIRS = [
      "When a company removes the walls between desks, people talk more. Ideas pass from one team to another in "
      "chance conversations that closed doors would prevent. The open office is, above all, a machine for "
      "collaboration.",
-     "Two researchers tracked employees at a firm before and after it moved to an open plan, using badges that "
-     "recorded who spoke with whom. Face-to-face conversation fell by more than half after the move, while "
-     "messages sent by computer rose. Surrounded by listeners, the employees seem to have retreated into their "
+     "Two researchers studied the employees of a firm before and after it moved to an open plan. Face-to-face "
+     "conversation fell sharply after the move, while messages sent by computer rose. Surrounded by listeners, the employees seem to have retreated into their "
      "screens.",
      RESPOND.format(who="the researchers in Text 2", what="the claim made in Text 1"),
      "At the firm they studied, removing walls reduced conversation instead of increasing it.",
-     [("Open offices work only when employees are given badges.", "The badges were a way of measuring, not a condition of success."),
+     [("Open offices work only in firms that forbid messages sent by computer.", "The researchers report what happened at one firm; they propose no rule."),
       ("Employees in open offices send fewer messages by computer.", "Messages sent by computer rose."),
       ("Chance conversations produce fewer ideas than planned meetings do.", "The researchers measured how much people talked, not the worth of their ideas.")],
      "Text 1 says that open plans make people talk more; the researchers measured the opposite."),
@@ -777,7 +776,8 @@ PAIRS = [
      "Text 1 describes a child moved by an elephant; Text 2 grants that 'zoos may stir feeling.'"),
 
     ("medium", "The Hand Axe",
-     "The stone hand axe changed little for over a million years. Many archaeologists take this sameness as a sign "
+     "The stone hand axe kept the same basic form for well over a million years. Some archaeologists have taken this "
+     "sameness as a sign "
      "that its makers lacked the capacity to innovate: they copied what they had seen and could imagine nothing "
      "else.",
      "Anthropologist Kwame Lindqvist warns against reading minds from stone. A design that works, he argues, need "
@@ -846,9 +846,10 @@ PAIRS = [
      "Languages divide the spectrum differently: some have one word covering both blue and green. It was once "
      "argued that speakers of such languages therefore perceive the two colors as the same. On this view, "
      "vocabulary sets the limits of what the eye can tell apart.",
-     "Experiments show that speakers whose language has a single word for blue and green can still sort blue "
-     "chips from green ones without error. Vocabulary does have an effect, but a subtle one: speakers with two "
-     "words are a fraction of a second faster at telling the colors apart when the shades are close.",
+     "In one experiment, speakers of a language that has a single word for blue and green sorted blue chips from "
+     "green ones without error. Vocabulary did have an effect, but a subtle one: speakers of a second language, "
+     "which has two words, were a fraction of a second faster at telling the colors apart when the shades were "
+     "close.",
      "Based on the texts, how would the author of Text 2 most likely characterize the view described in Text 1?",
      "As an overstatement: words affect how quickly colors are told apart, not whether they can be.",
      [("As correct: speakers with one word cannot distinguish blue from green.", "Those speakers sort the chips without error."),
@@ -872,16 +873,16 @@ PAIRS = [
      "Reading novels makes people kinder. Several experiments have found that subjects who read a passage of "
      "literary fiction scored higher, minutes later, on a test of recognizing emotions in photographs of faces "
      "than subjects who read nonfiction.",
-     "Attempts to repeat the best-known of these experiments with larger groups have often found no difference "
-     "between readers of fiction and readers of nonfiction. What does hold up is a link between a lifetime of "
-     "reading fiction and skill at reading faces, though whether the books build the skill or people with the "
-     "skill prefer the books is not known.",
+     "A large attempt to repeat the best-known of these experiments found no difference between readers of fiction "
+     "and readers of nonfiction. And even if lifelong readers of fiction should prove better at reading faces, "
+     "that would not show which came first: the books may build the skill, or people with the skill may prefer "
+     "the books.",
      RESPOND.format(who="the author of Text 2", what="the opening claim of Text 1"),
-     "The quick effect is doubtful, and the lasting link has more than one explanation.",
-     [("Reading nonfiction improves the recognition of emotions more than reading fiction does.", "The repeated experiments found no difference, not an advantage for nonfiction."),
-      ("Lifelong readers of fiction are no better than other people at recognizing emotions.", "Text 2 says that this link does hold up."),
-      ("The experiments prove the claim, but only for readers who already enjoy novels.", "Text 2 says that the experiments often could not be repeated.")],
-     "Text 2 doubts the short-term experiments and notes that the long-term link does not show which causes which."),
+     "The quick effect is doubtful, and a lasting link would have more than one explanation.",
+     [("Reading nonfiction improves the recognition of emotions more than reading fiction does.", "The repeated experiment found no difference, not an advantage for nonfiction."),
+      ("Lifelong readers of fiction are no better than other people at recognizing emotions.", "Text 2 leaves that question open; it says only what such a link would fail to show."),
+      ("The experiments prove the claim, but only for readers who already enjoy novels.", "Text 2 says that a large repetition of the best-known experiment found no difference.")],
+     "Text 2 doubts the short-term experiments and notes that a long-term link would not show which causes which."),
     ("hard", "Shared Pastures",
      "A pasture open to all will be ruined, the argument runs, because each herder gains the whole benefit of "
      "adding an animal while the cost of overgrazing is shared by everyone. Without private ownership or "

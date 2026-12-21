@@ -92,8 +92,10 @@ def _tail(rng, base):
     return rng.choice(_VT_TAILS_BY_VERB[base])
 _VT_TIME = {
     "past": ["Last year", "Yesterday", "A decade ago", "Last summer", "In 2009", "Two weeks ago"],
-    "present": ["Each day", "These days", "Every season", "Routinely", "Currently", "Every spring"],
-    "future": ["Next year", "Soon", "By next month", "In the coming weeks", "Tomorrow", "Later this year"],
+    # Cues that fit one tense only. "Each day", "Routinely" and "Every spring" were here and fit the
+    # past and the future as well ("Each day the farmers explored ..."); so did "Soon" among the future ones.
+    "present": ["At present", "These days", "Nowadays", "Today, as in past years", "Currently", "In the present day"],
+    "future": ["Next year", "Next month", "By next month", "In the coming weeks", "Tomorrow", "Later this year"],
 }
 _VT_NEED = {"past": "the past tense", "present": "the present tense",
             "future": "the future tense"}
@@ -1312,17 +1314,26 @@ def vt_future_perfect(rng, difficulty):
                  tags=["conventions", "verb-tense", "future-perfect"])
 
 
+# Each row is anchored so that one tense is right. Without the anchor a past reporting verb
+# allows either tense ("said that the train is late" is standard), and a general truth may shift
+# back or stay; the first version of this family had both faults.
 _REPORTED = [
-    ("{N} said that the train", "was", "late", ["is", "will be", "being"], "past"),
+    ("{N} said that the train", "was", "late the day before", ["is", "will be", "being"], "past"),
     ("The guide explained that the castle", "was built", "in 1210", ["is built", "builds", "has built"], "past"),
-    ("The forecaster warned that the storm", "would reach", "the coast by dawn", ["will reach", "reaches", "reaching"], "past"),
-    ("The curator told us that the mural", "had been", "restored twice", ["has been", "is", "being"], "past"),
-    ("{N} announced that the bakery", "would open", "a second shop", ["will open", "opens", "opening"], "past"),
-    ("The teacher reminded the class that water", "boils", "at 100 degrees Celsius", ["boiled", "would boil", "boiling"], "fact"),
-    ("The pilot reported that the runway", "was", "clear", ["is", "will be", "being"], "past"),
+    ("Before the storm struck, the forecaster warned that it", "would reach", "the coast by dawn",
+     ["will reach", "reaches", "reaching"], "past"),
+    ("The curator told us that the mural", "had been", "restored twice before the fire of 1890",
+     ["has been", "is", "being"], "past"),
+    ("In 2015 {N} announced that the bakery", "would open", "a second shop the following year",
+     ["will open", "opens", "opening"], "past"),
+    ("Every year the teacher reminds the class that water", "boils", "at 100 degrees Celsius at sea level",
+     ["boiled", "would boil", "boiling"], "fact"),
+    ("The pilot reported that the runway", "was", "clear when she landed an hour earlier",
+     ["is", "will be", "being"], "past"),
     ("The mayor admitted that the budget", "had run", "out in March", ["has run", "runs", "running"], "past"),
-    ("The lecturer noted that light", "travels", "faster than sound", ["traveled", "would travel", "traveling"], "fact"),
-    ("The coach said that the team", "had practiced", "in silence all week", ["has practiced", "practices", "practicing"], "past"),
+    ("The lecturer often notes that light", "travels", "faster than sound", ["traveled", "would travel", "traveling"], "fact"),
+    ("After the final, the coach said that the team", "had practiced", "in silence all the week before",
+     ["has practiced", "practices", "practicing"], "past"),
 ]
 
 
@@ -1334,14 +1345,15 @@ def vt_reported(rng, difficulty):
     name = rng.choice(_NAMES)
     text = f"{lead.format(N=name)} ___ {obj}."
     if kind == "past":
-        rule = ("After a past-tense reporting verb ('said', 'explained'), the reported verb shifts back "
-                "a tense as well.")
+        rule = ("The reporting verb is in the past and the sentence names a time that was already past, "
+                "so the reported verb shifts back as well.")
         correct = (right, f"Correct. {rule}")
-        ds = [(w, f"'{w}' does not shift back to match the past reporting verb.") for w in wrongs]
+        ds = [(w, f"'{w}' does not fit the past time that the sentence names.") for w in wrongs]
     else:
-        rule = "A general truth stays in the simple present even after a past reporting verb."
+        rule = "The reporting verb is in the present and the statement is a general truth, so the simple present is right."
         correct = (right, f"Correct. {rule}")
-        ds = [(w, f"'{w}' wrongly shifts a timeless fact out of the present tense.") for w in wrongs]
+        ds = [(w, f"'{w}' moves a general truth out of the present, though the sentence reports it in the present.")
+              for w in wrongs]
     if difficulty == "hard":
         text = text + " " + rng.choice(["Nobody questioned it.", "The remark was repeated later.",
                                         "The claim turned out to be right."])

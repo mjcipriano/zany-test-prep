@@ -455,10 +455,10 @@ SOURCES = dict([
           [("The Protestant Reformation", "That was a religious movement of the sixteenth century."), ("Mercantilism", "That was an economic policy."),
            ("The divine right of kings", "The revolutions rejected it.")],
           "Enlightenment thinkers wrote of natural rights and government by consent."),
-         ("Which later development best fits the pattern the author describes for Haiti?", "The British abolition of slavery in 1833",
+         ("Which later development best fits the pattern the author describes for Haiti?", "The uprising of enslaved workers in Jamaica in 1831",
           [("The unification of Germany", "That was a nationalist project led by Prussia."), ("The Tanzimat reforms", "Those were Ottoman reforms from above."),
            ("The Meiji Restoration", "That was led by Japanese elites.")],
-          "Abolition extended liberty to the enslaved, as the Haitian Revolution had.")),
+          "As in Haiti, the enslaved themselves rose to claim their freedom.")),
     _src("wh_imperialism",
          "Nineteenth-century empires were built with new tools. Steamships carried troops upriver, quinine protected "
          "them from malaria, and the machine gun made small forces overwhelming. But technology explains only how "

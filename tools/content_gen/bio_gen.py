@@ -10,10 +10,11 @@ TAGS = ["biology"]
 # Pairs of concepts too close to be offered against each other (one is a kind
 # of the other, or a situation showing one fairly shows both).
 OVERLAPS = {
-    "bio_chemistry": "hydrogen bond ~ cohesion",
+    "bio_chemistry": ("hydrogen bond ~ cohesion, nucleic acid; carbohydrate ~ dehydration synthesis; "
+                      "protein ~ primary structure, hydrolysis"),
     "bio_cells": "ribosome ~ rough endoplasmic reticulum; endosymbiosis ~ mitochondrion, chloroplast",
     "bio_membranes": ("phospholipid bilayer ~ selective permeability; aquaporin ~ facilitated diffusion, osmosis; "
-                      "active transport ~ sodium-potassium pump"),
+                      "active transport ~ sodium-potassium pump, selective permeability"),
     "bio_enzymes": ("active site ~ substrate, induced fit; allosteric regulation ~ noncompetitive inhibitor, feedback inhibition, cofactor"),
     "bio_energetics": ("light reactions ~ photolysis, electron transport chain; Calvin cycle ~ carbon fixation; "
                        "electron transport chain ~ chemiosmosis, final electron acceptor; glycolysis ~ fermentation"),

@@ -102,6 +102,12 @@ Version 3.14.0 begins ACT G2: six Science passage sets of six questions
 Conflicting Viewpoints), each an introduction with two or three tables, shown by a new
 `set` stimulus; the Science practice section opens with two of them. Still open under
 G2: more sets (a real section is six passages), graphs with several curves, bar charts.
+Version 3.15.0 closes the rest of E8 that could be re-tested: the reported-speech and
+time-cue tense families (two right answers), two concession rows, the three history and
+writing items named, the Human Geography and Biology overlaps, and the Psychology rows.
+It also records the first check of facts against sources (`docs/fact-checks.md`) and
+makes two changes to the question screen: the portion a question asks about is
+highlighted in an essay, and the tables of a Science set are more compact.
 A practice-test share may now name a skill, and the three Reading and Writing
 domains that the bank fills unevenly are divided among their official skills, so
 Information and Ideas is no longer six parts in seven graph questions. Everything else

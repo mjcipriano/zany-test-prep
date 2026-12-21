@@ -14,7 +14,9 @@ when a review turns up a new rule.
 Other guides: `docs/content-authoring.md` (how the generators work, adding an exam),
 `docs/content.md` (schemas), `docs/roadmap.md` (known limits), `docs/gap-report.md` (each
 exam against its official specification, December 2026: errors to fix, gaps, order of
-work; one report per exam in `docs/gaps/`), `PROGRESS.md` (history).
+work; one report per exam in `docs/gaps/`), `docs/fact-checks.md` (what was checked against sources, and what was not),
+`docs/release-readiness.md` (the checklist for calling a version ready), `PROGRESS.md`
+(history).
 
 ## Working rules
 
@@ -24,4 +26,8 @@ work; one report per exam in `docs/gaps/`), `PROGRESS.md` (history).
 - Flutter tests run in GitHub CI. Locally: the Python tooling tests, `dart format` and
   `dart analyze` (baseline: 8 issues, none new).
 - Do not copy questions or passages from real exams or copyrighted sources.
+- Look facts up; do not write them from memory (owner's rule, December 2026). Anything
+  hand-written that states a fact about the real world is checked against a source and
+  recorded in `docs/fact-checks.md`. If a claim cannot be confirmed, cut it down to what
+  the source says.
 - Say plainly what was not done or not verified.
