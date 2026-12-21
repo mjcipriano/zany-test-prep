@@ -22,7 +22,7 @@ PASSAGES = [
         "text": (
             "An octopus has no bones and, more surprisingly, almost no color of its own. What it has is "
             "control. In well under a second it can flush deep red or fade to the speckled gray of the stone "
-            "it is sitting on. Just beneath its skin lie millions of tiny sacs of pigment, each one ringed by "
+            "it is sitting on. Just beneath its skin lie great numbers of tiny sacs of pigment, each one ringed by "
             "muscle. When the muscles pull, a sac is stretched wide and its color shows; when they relax, the "
             "sac shrinks to a dot too small to notice. None of this would be so puzzling except that the "
             "octopus is colorblind. Its eyes have a single kind of light receptor, and it cannot see the hues "
@@ -444,8 +444,7 @@ PASSAGES = [
         "id": "soil", "title": "Gifts of the Volcano",
         "text": (
             "It seems strange that anyone would farm in the shadow of a volcano, but a great many people do. "
-            "The slopes of Etna in Sicily are terraced with vineyards and lemon groves; the land around "
-            "Merapi, on Java, is some of the most densely settled farmland in the world. The reason is "
+            "The slopes of Etna in Sicily are covered with vineyards and orchards; thousands of people live on the flanks of Merapi, on Java. The reason is "
             "underfoot. When a volcano erupts, it scatters ash rich in minerals such as potassium and "
             "phosphorus, and over years that ash breaks down into unusually fertile soil. Crops planted in it "
             "grow well, which is why slopes near certain volcanoes are crowded with farms and villages. The "
@@ -654,7 +653,7 @@ PASSAGES = [
     {
         "id": "alexandria", "title": "A House for Every Book",
         "text": (
-            "The library at Alexandria, founded under the Ptolemies around 300 BCE, aimed at something "
+            "The library at Alexandria, founded under the Ptolemies in the third century BCE, aimed at something "
             "audacious: a copy of every book in the world. The methods were not gentle. Ships docking at the "
             "harbor were searched, and any scrolls aboard were taken to be copied; ancient writers say the "
             "library sometimes kept the original and sent the copy back to the ship. Scholars came from "
@@ -662,8 +661,7 @@ PASSAGES = [
             "hundreds of thousands of scrolls. We know less than we would like about how the library "
             "declined. The popular story has it burning in a single great fire, and the usual suspects are "
             "Julius Caesar, a Christian mob, or an Arab general, depending on who is telling it. What the "
-            "evidence suggests is a slow loss across centuries, as funding shrank, scholars were expelled, "
-            "and papyrus rotted in a damp climate. The idea behind it lasted longer than the scrolls did. "
+            "evidence suggests is a slow loss across centuries, as funding shrank and scholars were expelled. The idea behind it lasted longer than the scrolls did. "
             "People have kept trying to build one place that holds everything."),
         "main_idea": (
             "Which choice best states the central idea of the passage?",
@@ -873,7 +871,7 @@ PASSAGES = [
             "against the pull of gravity, encodes the direction of the flowers relative to the sun: straight "
             "up the comb means fly toward the sun, and thirty degrees to the right of vertical means thirty "
             "degrees to the right of it. The length of the run signals distance. Karl von Frisch, the "
-            "Austrian zoologist who worked this out in the 1940s, tested it by moving feeding dishes and "
+            "Austrian zoologist who worked this out, tested it by moving feeding dishes and "
             "watching where the recruits turned up. Few of his colleagues believed him at first. An insect "
             "appeared to be using a symbol, with no sight or sound involved."),
         "main_idea": (
@@ -1012,8 +1010,7 @@ PASSAGES = [
             "see that it kept turning. Storms made the work dangerous and the isolation made it lonely; "
             "keepers on rock stations might go weeks without a supply boat. Ships depended on that faithful "
             "beam all the same. In the twentieth century automation arrived. Electric lamps, timers, and "
-            "remote sensors took over the tasks one by one, and the keepers were gradually withdrawn, nearly "
-            "all of those in the United States by the 1990s. The lights still shine, more reliably than ever. "
+            "remote sensors took over the tasks one by one, and the keepers were gradually withdrawn. The lights still shine, more reliably than ever. "
             "Nobody, though, is looking out from them now. A keeper could notice a boat in trouble, or a fog "
             "coming in before the instruments did, and an automatic lamp can only turn."),
         "main_idea": (
@@ -1077,15 +1074,12 @@ PASSAGES = [
     {
         "id": "seedbank", "title": "A Vault for Seeds",
         "text": (
-            "Inside a frozen mountain on the Norwegian island of Spitsbergen, about eight hundred miles from "
-            "the North Pole, a vault holds seeds. Hundreds of thousands of varieties of crops, sent by "
+            "Inside a frozen mountain on the Norwegian island of Spitsbergen, in the Arctic archipelago of Svalbard, a vault holds seeds. Hundreds of thousands of varieties of crops, sent by "
             "countries all over the world, rest there in sealed foil packets at temperatures far below "
             "freezing. The cold slows the seeds' aging to a crawl, so that even after decades they can still "
             "sprout. The vault is a backup. If a war, a flood, or a disease wipes out a crop collection "
             "somewhere, samples can be withdrawn and grown again. Its keepers hope it will rarely be needed, "
-            "the way one hopes never to use a fire extinguisher. It has been needed once so far: in 2015, "
-            "researchers who had been forced to abandon a seed bank near Aleppo, in Syria, asked for their "
-            "deposits back and replanted them in Lebanon and Morocco."),
+            "the way one hopes never to use a fire extinguisher. Only one depositor has needed it so far: in 2015 and again in 2017, researchers who could no longer maintain their seed bank in Syria because of the war there asked for deposits back and planted them in Lebanon and Morocco."),
         "main_idea": (
             "Which choice best states the central idea of the passage?",
             ["A frozen seed vault preserves crop diversity as a backup against future losses.",

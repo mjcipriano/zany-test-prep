@@ -325,7 +325,7 @@ PASSAGES3 = [
             "the duration of the waggling encodes distance: roughly one second of waggling "
             "for every kilometer. Other bees crowd around, touch the dancer with their "
             "antennae, and later fly out in the direction described. The system is "
-            "imperfect; recruits often land a hundred meters off target. But a forager who "
+            "imperfect; a recruit who misreads the angle by a few degrees can end up hundreds of meters off course. But a forager who "
             "dances for a good site sends many sisters toward it, and small errors are "
             "corrected when those sisters return and dance themselves."),
         "main_idea": (
@@ -345,15 +345,15 @@ PASSAGES3 = [
             ["about three times richer than an average site",
              "located three degrees from the sun's position",
              "roughly three kilometers from the hive",
-             "about a hundred meters from the hive"],
+             "a few hundred meters from the hive"],
             2,
             ["Duration encodes distance, not richness.",
              "Angle, not duration, encodes direction.",
              "Correct. At roughly one second per kilometer, three seconds signals about three kilometers.",
-             "A hundred meters is the typical recruit error, not the distance encoded."],
+             "Hundreds of meters is the possible recruit error, not the distance encoded."],
             "Applying the stated rate of one second per kilometer gives three kilometers."),
         "structure": (
-            "The author mentions that recruits 'often land a hundred meters off target' in order to",
+            "The author mentions that a recruit 'can end up hundreds of meters off course' in order to",
             ["argue that the dance has been misinterpreted by researchers",
              "acknowledge a limitation before explaining why it matters little",
              "show that older foragers dance more accurately than younger ones",
@@ -395,10 +395,9 @@ PASSAGES3 = [
             "minded, because few people traveled fast enough to notice. The railroads "
             "changed this. A train running on a timetable built from dozens of local "
             "noons was a train waiting to collide with another. In 1883, the major rail "
-            "companies divided the continent into four broad zones and declared that every "
+            "companies divided the country into four broad zones and declared that every "
             "clock within a zone would read the same. The federal government did not "
-            "endorse the scheme for another thirty-five years, and some towns refused "
-            "outright, keeping 'sun time' as a point of pride. But commerce followed the "
+            "endorse the scheme for another thirty-five years, and many small towns and cities objected, reluctant to give up 'sun time'. But commerce followed the "
             "trains. Within a few years, most people had quietly agreed to let a company's "
             "timetable, rather than the sky, tell them what time it was."),
         "main_idea": (
@@ -406,12 +405,12 @@ PASSAGES3 = [
             ["The federal government imposed four time zones on the railroads in 1883 over the strong objections of the major rail companies.",
              "Most American towns before the 1880s kept their clocks carefully synchronized with the clocks of neighboring cities.",
              "Railroads replaced local sun-based time with standard zones, and most people adopted the change before any official backing.",
-             "Towns that refused to adopt standard time were eventually forced to comply by the rail companies that served them."],
+             "Towns that objected to standard time were eventually forced to comply by the rail companies that served them."],
             2,
             ["The rail companies created the zones; the government did not endorse them for thirty-five years.",
              "Clocks differed from town to town, and nobody minded.",
              "Correct. The passage traces the shift from sun time to railroad zones and notes the public adopted it before the government did.",
-             "The text says some towns refused; it never says they were forced."],
+             "The text says some towns objected; it never says they were forced."],
             "The passage is about how railroad time displaced local time through practice rather than law."),
         "inference": (
             "The text most strongly suggests that before 1883, differences in local time",
@@ -447,17 +446,17 @@ PASSAGES3 = [
              "Correct. The government did not formally sanction the zones for decades."],
             "To endorse a scheme is to give it official approval."),
         "evidence": (
-            "Which quotation best supports the idea that the adoption of standard time was not universal?",
-            ["'some towns refused outright, keeping \"sun time\" as a point of pride'",
+            "Which quotation best supports the idea that standard time was not welcomed everywhere?",
+            ["'many small towns and cities objected, reluctant to give up \"sun time\"'",
              "'A traveler heading west ... could find the clocks a few minutes behind at each stop'",
-             "'the major rail companies divided the continent into four broad zones'",
+             "'the major rail companies divided the country into four broad zones'",
              "'most people had quietly agreed to let a company's timetable ... tell them what time it was'"],
             0,
-            ["Correct. The refusing towns show that adoption was incomplete.",
+            ["Correct. The objecting towns show that the change was not welcomed everywhere.",
              "This describes conditions before standard time existed.",
              "This describes the creation of the zones, not their reception.",
              "This shows widespread adoption, the opposite of the point."],
-            "The towns that kept sun time are the direct evidence of holdouts."),
+            "The towns that objected are the direct evidence."),
     },
     {
         "id": "library_case", "title": "More Than Books",
@@ -682,8 +681,7 @@ PASSAGES3 = [
     {
         "id": "fresco_clean", "title": "Scrubbing the Centuries",
         "text": (
-            "When restorers cleaned a famous ceiling fresco in the 1980s, removing five "
-            "hundred years of soot, candle smoke, and old varnish, they revealed colors so "
+            "When restorers cleaned a famous ceiling fresco in the 1980s, removing nearly five hundred years of soot, candle smoke, and old varnish, they revealed colors so "
             "bright that some critics refused to believe them. The pale blues and acid "
             "greens, the critics argued, could not be the painter's own; the cleaning must "
             "have stripped away a final layer of shading the artist had applied by hand. "
@@ -1124,11 +1122,11 @@ PASSAGES3 = [
         "text": (
             "A hummingbird burns energy faster, for its size, than almost any other "
             "vertebrate. Its heart can beat more than a thousand times a minute, and it "
-            "must feed every few minutes during the day simply to stay alive. Night poses "
+            "must visit a thousand or more flowers a day simply to stay alive. Night poses "
             "an obvious problem: twelve hours without nectar would exhaust a bird that "
             "weighs less than a coin. The solution is a state called torpor. As darkness "
             "falls, the bird's body temperature drops by twenty degrees or more, its heart "
-            "slows to a few dozen beats a minute, and its breathing becomes so faint that "
+            "slows to as few as fifty beats a minute, and its breathing becomes so faint that "
             "early naturalists sometimes mistook torpid hummingbirds for dead ones. Energy "
             "use falls by as much as ninety percent. Torpor is not without cost. A bird in "
             "deep torpor cannot flee a predator, and warming back up at dawn takes time "
@@ -1182,12 +1180,12 @@ PASSAGES3 = [
             "'Judiciously' means with good judgment, adjusting to circumstances."),
         "evidence": (
             "Which detail best supports the claim that torpor involves a dramatic drop in activity?",
-            ["The heart slows to a few dozen beats a minute from more than a thousand.",
+            ["The heart slows to as few as fifty beats a minute from more than a thousand.",
              "A hummingbird weighs less than a coin.",
              "Warming back up at dawn takes time and energy.",
-             "The bird must feed every few minutes throughout the day simply to stay alive."],
+             "The bird must visit a thousand or more flowers a day simply to stay alive."],
             0,
-            ["Correct. The fall from over a thousand beats to a few dozen is the drop in activity.",
+            ["Correct. The fall from over a thousand beats to about fifty is the drop in activity.",
              "Weight is not activity.",
              "This is a cost of torpor, not a measure of its depth.",
              "This describes daytime, not torpor."],
@@ -1495,10 +1493,7 @@ PASSAGES3 = [
             "who accepts a longer commute, for example, should be compensated by a larger "
             "house, a higher salary, or some other benefit that offsets the time lost in "
             "traffic. Survey data tell a more puzzling story. In one long-running study of "
-            "several thousand households, people whose commutes grew by twenty minutes "
-            "each way reported a decline in life satisfaction roughly equal to the gain "
-            "from a nineteen percent raise. Yet they rarely received anything close to "
-            "that raise, and most did not move. Researchers have offered several "
+            "more than twenty thousand workers, people whose commutes grew by twenty minutes a day reported a decline in job satisfaction roughly equal to the effect of a nineteen percent pay cut. Yet they rarely received anything close to that much in extra pay, and most did not move. Researchers have offered several "
             "explanations. Perhaps people misjudge how much they will mind a commute, "
             "imagining the first week rather than the thousandth. Perhaps the costs fall "
             "on one family member while the benefits are shared by all. Or perhaps the "
@@ -1512,7 +1507,7 @@ PASSAGES3 = [
              "Long commutes reduce well-being more than theory predicts, and researchers disagree about why.",
              "Most workers quickly adapt to longer commutes, exactly as economists have long predicted they would."],
             2,
-            ["They 'rarely received anything close to that raise.'",
+            ["They 'rarely received anything close to that much in extra pay.'",
              "This is one of three possible explanations, not the main idea.",
              "Correct. The passage presents the puzzle and three competing explanations.",
              "The text says the commute is something people 'seem unable to get used to.'"],
@@ -1522,7 +1517,7 @@ PASSAGES3 = [
             ["people's tendency to underestimate the cumulative burden of a repeated experience",
              "the amount of time it typically takes a worker to receive a raise",
              "the period during which a new commute is at its most unpleasant",
-             "the total number of households that were surveyed over the many years of the long-running study"],
+             "the total number of workers who were surveyed over the many years of the long-running study"],
             0,
             ["Correct. Imagining only the first week misses how the burden accumulates over many repetitions.",
              "Raises are not the subject of this phrase.",
@@ -1553,9 +1548,9 @@ PASSAGES3 = [
         "evidence": (
             "Which detail best supports the claim that the commuters' trade did not leave them better off?",
             ["Economists expect people to make trades that leave them better off.",
-             "The decline in satisfaction matched a nineteen percent raise, yet commuters rarely received anything close.",
+             "The decline in satisfaction matched a nineteen percent pay cut, yet commuters rarely received anything close in extra pay.",
              "The costs may fall on one family member while the benefits are shared.",
-             "The study followed several thousand households over many years."],
+             "The study followed more than twenty thousand workers over several years."],
             1,
             ["This is the expectation the data contradict.",
              "Correct. The loss was large and the compensation was not, so the trade left them worse off.",
@@ -2010,7 +2005,7 @@ PASSAGES3 = [
             "completes, so that the same hemisphere always faces us. This coincidence is not a coincidence. "
             "Early in its history the Moon spun faster, but Earth's gravity raised a slight bulge in its "
             "body, and that bulge, dragged along by the Moon's rotation, was pulled back by Earth's gravity "
-            "in a way that acted as a brake. Over hundreds of millions of years the spin slowed until the "
+            "in a way that acted as a brake. Over a very long time the spin slowed until the "
             "bulge pointed steadily at Earth and the braking stopped. Astronomers call the result tidal "
             "locking, and it is common: most large moons in the solar system show one face to their planets. "
             "Earth is subject to the same effect from the Moon. Our days are lengthening by about two "
@@ -2038,7 +2033,7 @@ PASSAGES3 = [
             ["Correct. The Moon rotates, but one rotation per orbit keeps the same hemisphere toward Earth.",
              "Sunlight is never discussed; 'far' does not mean dark.",
              "The locking is steady, with no periodic turning.",
-             "The slowing took hundreds of millions of years, long before any recorded history."],
+             "The slowing happened early in the Moon's history, long before any recorded history."],
             "Rotation matched to orbit hides one hemisphere permanently."),
         "structure": (
             "The author writes 'This coincidence is not a coincidence' in order to",
@@ -2305,7 +2300,7 @@ PASSAGES3 = [
             "paint, called a lichen. A lichen is not one organism but two. A fungus provides the structure "
             "and anchors itself to bare rock; algae living inside it carry out photosynthesis and supply "
             "sugars to both. Neither partner could survive alone on stone, but together they can live where "
-            "there is no soil at all. Over decades the lichen secretes weak acids that etch the rock surface, "
+            "there is no soil at all. Over decades the lichen chemically etches the rock surface, "
             "and its own dead layers mix with windblown dust to form the first thin smear of soil. Mosses "
             "follow, then grasses, then shrubs whose roots pry the rock apart further. The lichen is long "
             "gone by the time trees arrive, shaded out by the forest it made possible. Ecologists call it a "
@@ -2326,19 +2321,19 @@ PASSAGES3 = [
             "It can reasonably be inferred that the fungus benefits from its partnership with algae by",
             ["receiving the sugars that the algae produce",
              "gaining protection from windblown dust",
-             "obtaining the weak acids needed to etch rock",
+             "obtaining the chemicals needed to etch rock",
              "being shaded from direct sunlight on the stone"],
             0,
             ["Correct. The algae 'supply sugars to both.'",
              "Dust is a soil ingredient, not a threat.",
-             "The lichen secretes acids; they are not supplied by the algae.",
+             "The lichen as a whole etches the rock; the passage does not say the algae supply anything for it.",
              "Shading is what eventually kills the lichen."],
             "Sugars from photosynthesis are the fungus's gain."),
         "structure": (
             "The author describes the lichen as not getting 'to enjoy what it built' in order to",
             ["argue that lichens deserve more legal protection than forests do",
              "end with a reflective note on the irony of the pioneer's fate",
-             "explain the chemical process by which acids etch stone",
+             "explain the chemical process by which lichens etch stone",
              "introduce the next stage of forest growth after trees"],
             1,
             ["No protection argument is made.",
@@ -2521,9 +2516,7 @@ PASSAGES3 = [
         "id": "pencil_lead", "title": "Not Lead at All",
         "text": (
             "The 'lead' in a pencil has never been lead. The substance is graphite, a soft "
-            "form of carbon, and the confusion dates to the 1560s, when a storm in "
-            "northern England uprooted a tree and exposed a deposit of shiny black "
-            "mineral beneath it. Shepherds used it to mark their sheep; they assumed it "
+            "form of carbon, and the confusion dates to the 1560s, when a deposit of shiny black mineral was found in northern England. Shepherds used it to mark their sheep; they assumed it "
             "was a kind of lead and called it so. The deposit turned out to be unusually "
             "pure, and for two centuries it was the only known source of graphite solid "
             "enough to be cut into sticks. The mine was guarded, flooded between "
@@ -2595,7 +2588,7 @@ PASSAGES3 = [
     {
         "id": "hot_streets", "title": "Islands of Heat",
         "text": (
-            "On a summer night, the center of a large city can be as much as seven degrees Celsius warmer "
+            "On a summer night, the center of a large city can be nearly three degrees Celsius warmer "
             "than the farmland an hour's drive away. Meteorologists call the phenomenon an urban heat island, "
             "and its causes are not mysterious. Asphalt and dark roofing absorb sunlight by day and release "
             "the heat slowly after dark. Buildings block the wind that would carry warmth away. Pavement "
@@ -2608,12 +2601,12 @@ PASSAGES3 = [
             "the streets with the fewest trees are the ones that stand to gain the most."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
-            ["Urban heat islands are caused mainly by the exhaust from engines and air conditioners, which raise temperatures by seven degrees.",
+            ["Urban heat islands are caused mainly by the exhaust from engines and air conditioners, which raise temperatures by three degrees.",
              "Meteorologists remain uncertain about why city centers are warmer at night than the surrounding countryside is.",
              "Planting trees in cities is too slow a process to have any measurable effect on summer temperatures in poor neighborhoods.",
              "Cities are hotter than their surroundings for known reasons, and the excess heat falls hardest on neighborhoods with few trees."],
             3,
-            ["Exhaust is one of several causes, and seven degrees is the total difference.",
+            ["Exhaust is one of several causes, and three degrees is the total difference.",
              "The text says the causes 'are not mysterious.'",
              "Studies suggest a mature canopy can erase much of the difference.",
              "Correct. The passage lists the causes and then turns to the uneven burden and the tree remedy."],
@@ -2655,7 +2648,7 @@ PASSAGES3 = [
             "Which detail best supports the claim that the burden of heat falls unevenly?",
             ["Neighborhoods with the fewest trees were four degrees warmer and almost always the poorest.",
              "Asphalt and dark roofing absorb sunlight by day and release it slowly at night.",
-             "City centers can be seven degrees warmer than farmland an hour's drive away.",
+             "City centers can be nearly three degrees warmer than farmland an hour's drive away.",
              "A mature tree canopy can erase much of the temperature difference between neighborhoods over time."],
             0,
             ["Correct. The temperature gap aligned with poverty is the unevenness.",
