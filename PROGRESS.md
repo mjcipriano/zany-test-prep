@@ -26,7 +26,21 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.15.2)
+## Latest state (v3.15.3)
+
+Released from the branch `chore/final-handoff` on 21 December 2026. A tidy-up release.
+
+- The last two unconfirmed details in the reading passages were cut. Two AP European
+  History "result" questions now ask for a real consequence.
+- The device smoke test draws the ACT Science-set and essay screens and was rerun.
+- `docs/handoff.md` is new: what is left, in order, why each item is still open, how to
+  do it, and what was learned. The helper scripts that lived outside the repository
+  are now in `tools/dev/`.
+- **Still open** (all in the handoff): a blind second reading of the hand-written sets;
+  the rest of the fact check; a person using the app on a phone; the content gaps in
+  `docs/gap-report.md`.
+
+## State at v3.15.2
 
 Released from the branch `content/fact-check-3` on 21 December 2026.
 
