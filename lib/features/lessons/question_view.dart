@@ -32,7 +32,10 @@ class QuestionView extends StatelessWidget {
       padding: kPagePadding,
       children: [
         if (question.stimulus != null) ...[
-          _StimulusView(stimulus: question.stimulus!),
+          _StimulusView(
+            stimulus: question.stimulus!,
+            focus: askedMarker(question.prompt),
+          ),
           Gap.m,
         ],
         // Body face, not the display face: prompts carry maths symbols.
@@ -288,9 +291,50 @@ class _ProducedInput extends StatelessWidget {
   }
 }
 
+/// The number of the marker a prompt asks about ("the portion marked [7]",
+/// "the point marked [3]"), or null when it names none.
+int? askedMarker(String prompt) {
+  final m = RegExp(r'marked \[(\d+)\]').firstMatch(prompt);
+  return m == null ? null : int.parse(m.group(1)!);
+}
+
+/// A tested portion of an essay, written `[3: wording]`, or a point in it,
+/// written `[3]`.
+final _marker = RegExp(r'\[(\d+)(?:: [^\]]+)?\]');
+
+/// [text] as spans in which every marker is bold and the marker numbered
+/// [focus], the one the question asks about, also has a tinted background,
+/// so that it can be found in a long essay.
+List<InlineSpan> markedSpans(String text, {int? focus, required Color tint}) {
+  final spans = <InlineSpan>[];
+  var from = 0;
+  for (final m in _marker.allMatches(text)) {
+    if (m.start > from) {
+      spans.add(TextSpan(text: text.substring(from, m.start)));
+    }
+    final asked = int.parse(m.group(1)!) == focus;
+    final style = TextStyle(
+      fontWeight: FontWeight.w700,
+      backgroundColor: asked ? tint : null,
+    );
+    spans.add(TextSpan(text: m.group(0), style: style));
+    from = m.end;
+  }
+  if (from < text.length) {
+    spans.add(TextSpan(text: text.substring(from)));
+  }
+  return spans;
+}
+
 class _StimulusView extends StatelessWidget {
-  const _StimulusView({required this.stimulus});
+  const _StimulusView({required this.stimulus, this.focus, this.dense = false});
   final Stimulus stimulus;
+
+  /// The marker the question asks about, if the stimulus is a marked essay.
+  final int? focus;
+
+  /// Tables with shorter rows, for a set that stacks several of them.
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
@@ -299,7 +343,7 @@ class _StimulusView extends StatelessWidget {
       final pieces = <Widget>[];
       for (final part in stimulus.parts) {
         if (pieces.isNotEmpty) pieces.add(Gap.s);
-        pieces.add(_StimulusView(stimulus: part));
+        pieces.add(_StimulusView(stimulus: part, focus: focus, dense: true));
       }
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -336,6 +380,9 @@ class _StimulusView extends StatelessWidget {
               child: DataTable(
                 columnSpacing: 22,
                 horizontalMargin: 8,
+                headingRowHeight: dense ? 38 : null,
+                dataRowMinHeight: dense ? 34 : null,
+                dataRowMaxHeight: dense ? 38 : null,
                 columns: [
                   for (final h in t.headers)
                     DataColumn(
@@ -367,6 +414,7 @@ class _StimulusView extends StatelessWidget {
     return _PassageCard(
       title: stimulus.title ?? 'Passage',
       text: stimulus.text ?? '',
+      focus: focus,
     );
   }
 }
@@ -454,13 +502,20 @@ class CodeCard extends StatelessWidget {
 }
 
 class _PassageCard extends StatelessWidget {
-  const _PassageCard({required this.title, required this.text});
+  const _PassageCard({required this.title, required this.text, this.focus});
   final String title;
   final String text;
+  final int? focus;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    const style = TextStyle(fontSize: 15.5, height: 1.5);
+    final tint = scheme.primary.withValues(alpha: 0.22);
+    final spans = markedSpans(text, focus: focus, tint: tint);
+    final body = spans.length > 1
+        ? Text.rich(TextSpan(children: spans), style: style)
+        : Text(text, style: style);
     return AppCard(
       color: scheme.surfaceContainer,
       child: Column(
@@ -475,7 +530,7 @@ class _PassageCard extends StatelessWidget {
             ),
           ),
           Gap.s,
-          Text(text, style: const TextStyle(fontSize: 15.5, height: 1.5)),
+          body,
         ],
       ),
     );

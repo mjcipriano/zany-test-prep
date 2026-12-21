@@ -3370,12 +3370,12 @@ def trans_delete(rng, difficulty):
 
 _CONCESSION = [
     ("the trail is short", "it climbs nearly two thousand feet"),
-    ("the museum is free", "it relies entirely on donations"),
+    ("the museum is free", "few people in the neighborhood have visited it"),
     ("the recipe looks simple", "the sauce took three attempts to get right"),
     ("the novel received glowing reviews", "sales were disappointing"),
     ("the team lost its first six games", "it finished with a winning record"),
     ("the lighthouse was automated in 1987", "a keeper still lives on the island"),
-    ("the glacier has retreated a mile", "the valley below is greener than ever"),
+    ("the glacier has retreated a mile", "it still fills the head of the valley"),
     ("the forecast called for clear skies", "a thunderstorm rolled in by noon"),
     ("the bakery doubled its staff", "the lines grew even longer"),
     ("the tunnel shortens the drive by an hour", "most trucks still use the mountain road"),

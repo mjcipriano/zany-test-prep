@@ -44,41 +44,42 @@ SETS = [
         "parts": [
             _text("Introduction",
                   "Students measured the water temperature and the concentration of dissolved oxygen (DO) at five "
-                  "depths in Lake A, once in July and once in January. Table 1 shows their results. Table 2 shows "
-                  "the saturation concentration of DO in fresh water, which is the greatest concentration of oxygen "
+                  "depths in Lake A, once in July (Table 1) and once in January (Table 2). Table 3 shows the "
+                  "saturation concentration of DO in fresh water, which is the greatest concentration of oxygen "
                   "the water can hold, at six temperatures."),
-            _table("Table 1. Temperature and DO in Lake A",
-                   ["Depth (m)", "July temp. (°C)", "July DO (mg/L)", "Jan. temp. (°C)", "Jan. DO (mg/L)"],
-                   [[0, 24, "8.4", 2, "12.8"], [3, 23, "8.3", 3, "12.1"], [6, 17, "6.0", 4, "11.0"],
-                    [9, 11, "3.1", 4, "9.6"], [12, 8, "1.2", 4, "8.5"]]),
-            _table("Table 2. Saturation concentration of DO in fresh water",
+            _table("Table 1. Lake A in July", ["Depth (m)", "Temp. (°C)", "DO (mg/L)"],
+                   [[0, 24, "8.4"], [3, 23, "8.3"], [6, 17, "6.0"], [9, 11, "3.1"], [12, 8, "1.2"]]),
+            _table("Table 2. Lake A in January", ["Depth (m)", "Temp. (°C)", "DO (mg/L)"],
+                   [[0, 2, "12.8"], [3, 3, "12.1"], [6, 4, "11.0"], [9, 4, "9.6"], [12, 4, "8.5"]]),
+            _table("Table 3. Saturation concentration of DO in fresh water",
                    ["Temperature (°C)", "Saturation DO (mg/L)"],
                    [[0, "14.6"], [5, "12.8"], [10, "11.3"], [15, "10.1"], [20, "9.1"], [25, "8.3"]]),
         ],
         "questions": [
             ("data_representation", "table_lookup",
-             "According to Table 1, what was the DO concentration at a depth of 9 m in July?",
+             "According to Table 1, what was the DO concentration at a depth of 9 m?",
              ["1.2 mg/L", "3.1 mg/L", "6.0 mg/L", "9.6 mg/L"], 1,
-             ["This is the July value at 12 m.", "Correct. The row for 9 m gives a July DO of 3.1 mg/L.",
-              "This is the July value at 6 m.", "This is the January value at 9 m."],
-             "Find the row for 9 m and the column for July DO: 3.1 mg/L."),
+             ["This is the value at 12 m.", "Correct. The row for 9 m in Table 1 gives 3.1 mg/L.",
+              "This is the value at 6 m.", "This is the January value at 9 m, from Table 2."],
+             "Find the row for 9 m in Table 1: 3.1 mg/L."),
             ("data_representation", "trend_direction",
-             "According to Table 1, as depth increased from 0 m to 12 m in July, the water temperature:",
+             "According to Table 1, as depth increased from 0 m to 12 m, the water temperature:",
              ["decreased only.", "increased only.", "decreased, then increased.", "remained constant."], 0,
              ["Correct. The July temperatures are 24, 23, 17, 11 and 8°C: each lower than the one before.",
               "The temperature fell with depth; it did not rise.",
               "The temperature never rose from one depth to the next.",
               "The temperature fell from 24°C to 8°C."],
-             "Read down the July temperature column: 24, 23, 17, 11, 8."),
+             "Read down the temperature column of Table 1: 24, 23, 17, 11, 8."),
             ("data_representation", "compare_entries",
-             "At which of the following depths was the difference between the January DO and the July DO greatest?",
+             "Based on Tables 1 and 2, at which of the following depths was the difference between the January DO and the "
+             "July DO greatest?",
              ["0 m", "6 m", "9 m", "12 m"], 3,
              ["At 0 m the difference is 12.8 − 8.4 = 4.4 mg/L.", "At 6 m the difference is 11.0 − 6.0 = 5.0 mg/L.",
               "At 9 m the difference is 9.6 − 3.1 = 6.5 mg/L.",
               "Correct. At 12 m the difference is 8.5 − 1.2 = 7.3 mg/L, the largest in the table."],
              "Subtract July from January at each depth: 4.4, 3.8, 5.0, 6.5 and 7.3 mg/L."),
             ("trends_extrapolation", "interpolation",
-             "Based on Table 2, the saturation concentration of DO in fresh water at 12°C is most likely closest to:",
+             "Based on Table 3, the saturation concentration of DO in fresh water at 12°C is most likely closest to:",
              ["10.8 mg/L", "11.6 mg/L", "12.2 mg/L", "13.0 mg/L"], 0,
              ["Correct. 12°C lies between 10°C (11.3 mg/L) and 15°C (10.1 mg/L), so the value lies between those two.",
               "This is greater than the value at 10°C, but saturation DO falls as temperature rises.",
@@ -86,25 +87,25 @@ SETS = [
               "This is greater than the value at 5°C."],
              "The value at 12°C must fall between 11.3 mg/L (10°C) and 10.1 mg/L (15°C)."),
             ("trends_extrapolation", "proportional_reasoning",
-             "Based on Tables 1 and 2, in July the water at a depth of 0 m held approximately what percent of the "
+             "Based on Tables 1 and 3, in July the water at a depth of 0 m held approximately what percent of the "
              "greatest DO concentration it could hold at its temperature?",
              ["50%", "75%", "100%", "125%"], 2,
              ["Half of saturation at 24°C would be about 4 mg/L; the water held 8.4 mg/L.",
               "Three-quarters of saturation at 24°C would be about 6.3 mg/L.",
               "Correct. At 24°C the saturation value is a little above 8.3 mg/L, and the water held 8.4 mg/L.",
               "That would be about 10.6 mg/L, more than the 8.4 mg/L the water held."],
-             "Table 1 gives 24°C and 8.4 mg/L at 0 m in July; Table 2 puts saturation at 24°C between 9.1 and 8.3 mg/L, "
+             "Table 1 gives 24°C and 8.4 mg/L at 0 m in July; Table 3 puts saturation at 24°C between 9.1 and 8.3 mg/L, "
              "close to 8.4."),
             ("experimental_design", "hypothesis_support",
              "A student hypothesized that in January the water at a depth of 12 m was saturated with oxygen. Do "
-             "Tables 1 and 2 support this hypothesis?",
+             "Tables 2 and 3 support this hypothesis?",
              ["Yes; at 12 m the January DO was greater than the July DO.",
               "Yes; at 12 m the January DO equaled the saturation concentration at 4°C.",
               "No; at 12 m the January DO was well below the saturation concentration at 4°C.",
               "No; at 12 m the January temperature was higher than the July temperature."], 2,
              ["True, but being greater than in July does not make the water saturated.",
               "At 4°C the saturation value is about 13 mg/L; the water held 8.5 mg/L.",
-              "Correct. Table 2 puts saturation at 4°C between 14.6 and 12.8 mg/L; the water held only 8.5 mg/L.",
+              "Correct. Table 3 puts saturation at 4°C between 14.6 and 12.8 mg/L; the water held only 8.5 mg/L.",
               "At 12 m the January temperature (4°C) was lower than the July temperature (8°C)."],
              "Compare the measured DO (8.5 mg/L at 4°C) with the saturation value for that temperature (about 13 mg/L)."),
         ],
@@ -514,3 +515,39 @@ def build_sets() -> list:
         out.append({"id": set_id(sset), "file": f"set-{sset['id']}", "difficulty": sset["difficulty"],
                     "questions": questions})
     return out
+
+
+# One more lesson screen per skill, on reading a passage set (ACT only).
+SCREENS = {
+    "data_representation": {
+        "title": "Passages with several tables",
+        "body": ("On the ACT, Science questions come in sets about one passage: an introduction and two or three "
+                 "tables or figures. Skim the introduction to learn what was measured, then go to the questions; "
+                 "each one names the table to use. When a question names two tables, find the value that links "
+                 "them: the same temperature, the same trial, the same year."),
+        "key_points": ["Read what each table measures, not every number.",
+                       "The question names the table; go there.",
+                       "For two tables, find the value they share."],
+    },
+    "experimental_design": {
+        "title": "Several experiments, one passage",
+        "body": ("A research passage describes two or three experiments. For each, find the one thing that was "
+                 "changed and the one thing that was measured; everything else was held the same. A question "
+                 "about a new trial is answered by combining them: if one experiment shows that a factor does "
+                 "not matter, ignore it and read the answer from the experiment in which the other factor "
+                 "changes."),
+        "key_points": ["One factor changed, one result measured, the rest held the same.",
+                       "A trial that two experiments share should give the same result in both.",
+                       "A factor shown not to matter can be ignored."],
+    },
+    "conflicting_viewpoints": {
+        "title": "Two explanations of the same facts",
+        "body": ("Some passages give two students or scientists who explain the same facts differently. Before "
+                 "the questions, put each view in one line and note what the two agree on. A finding supports a "
+                 "view when that view predicted it. It weakens a view when it shows the view's cause without "
+                 "the effect, or the effect without the cause."),
+        "key_points": ["Put each view in one line.",
+                       "Note what both accept; the questions ask about it.",
+                       "Cause without effect, or effect without cause, weakens a view."],
+    },
+}

@@ -607,7 +607,7 @@ SOURCES = dict([
            ("the Polish Corridor", "That was Polish territory separating East Prussia from Germany.")],
           "The Sudetenland was the border region of Czechoslovakia ceded to Germany at Munich."),
          ("Why does the author treat the entry into Prague as the end of appeasement?",
-          "It showed Hitler taking land where no Germans lived, so his aims were not limited",
+          "It showed Hitler taking a land whose people were Czechs, not Germans, so his aims were not limited",
           [("It was the first time Germany had broken the Treaty of Versailles", "Germany had broken it repeatedly since 1935."),
            ("It brought the Soviet Union into a military alliance with Germany against the western democracies", "The pact with Stalin came later, in August 1939."),
            ("It led Britain to declare war on Germany that same week", "Britain declared war in September, after the invasion of Poland.")],

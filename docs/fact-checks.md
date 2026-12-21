@@ -1,0 +1,113 @@
+# Fact checks
+
+The owner's rule (December 2026): facts in content are looked up, not written from
+memory. This file records what was checked, where, and what changed. Add to it whenever
+hand-written content states something about the real world.
+
+Scope of the first pass (21 December 2026): the hand-written SAT-suite short texts
+(`short_texts.py`, `short_texts2.py`), the ACT English essays (`act_essays.py`) and the
+ACT Science sets (`act_science_sets.py`). Each claim was read against the page named.
+"W:" is the English Wikipedia article of that title, as served on the day.
+
+**Not covered by this pass:** the generated question families and the concept tables of
+the nineteen AP courses, the reading passages in `passages*.py`, and the older science
+scenarios. Those were written before the rule and have had specification reviews
+(`docs/gap-report.md`) but no claim-by-claim source check.
+
+## Changed because the source disagreed or did not support the claim
+
+| Item | Was | Now | Source |
+|---|---|---|---|
+| Short text "The Jar of Coins" | The average bid is close to the jar's true value | The average estimate was well below the true value and the average winning bid above it | Bazerman and Samuelson (1983) as reported: jars worth $8.00, average estimate $5.13, average winning bid $10.01 |
+| Notes "the Dust Bowl" | Drought began in 1931; 2.5 million had left by 1940 | A dry period began in 1930; about 3.5 million moved out between 1930 and 1940 | W: Dust Bowl |
+| "Sponges Under the Ice" | Sponges doubled in number within a few years; a large one "must be centuries old" | Roughly tripled between two surveys four years apart; "thought to grow and multiply very slowly" | Fillinger et al. (2013), abstract and the Alfred Wegener Institute release |
+| "A Night's Rest" | Hummingbirds feed about every fifteen minutes | May visit a thousand or more flowers a day | W: Hummingbird |
+| "A Coin-Flip Bet" | Most refuse a bet to win $110 or lose $100 | Most refuse unless the win is about twice the loss | W: Loss aversion (losses weigh about twice as much) |
+| "No Bones" | An adult the size of a basketball passes through a coin-sized opening | Even a large octopus passes through a gap little more than an inch wide | W: Octopus |
+| "Singing Dunes" | Heard for miles; "not the wind"; a person scooting down starts it; grains dry | Up to 105 decibels; the sound comes from slumping sand, set off by wind or by a person walking near the crest; grains round, of a certain size, at a certain humidity | W: Singing sand |
+| "Paper Cuts" | Paper has a ragged edge that tears the skin | The thin edge stimulates many pain receptors in a small area; the cut bleeds little, so they stay exposed | W: Paper cut |
+| "Why Honey Keeps" | Honey in a sealed jar from an ancient tomb | Honey thousands of years old found by archaeologists | W: Honey (which notes that none has been found edible in Egyptian tombs) |
+| "The Canal Opens" | A tenth of the wagon cost; New York out-shipped three ports combined within fifteen years | Costs fell by about 95 percent; New York became in effect the Atlantic port of the Midwest | W: Erie Canal |
+| "After the Elms" | Most elms died between the 1930s and the 1970s; the "one tenth" planting rule | Between the 1930s and the 1980s; the lesson stated without a figure | W: Dutch elm disease (over 75% lost by 1989); W: Ulmus americana |
+| "The Waggle Dance" | "Some now suspect" the errors are useful | The proposal is given to an invented biologist | W: Waggle dance does not state the hypothesis |
+| Notes "monarch butterflies" | The migrating generation lives about eight months | Lives about eight times as long as summer generations | W: Monarch butterfly migration |
+| Notes "New Caledonian crows" | Young wild crows watch adults for months | Replaced by the hand-raising study: four juveniles that never saw an adult all used twig tools | Kenward et al., Nature 433 (2005) |
+| "Six Questions" | Marshals "rode from house to house"; frontier settlements missed | Federal marshals; contemporaries, the president among them, believed many were missed | W: 1790 United States census |
+| "Deep Light" | Dark below about a thousand meters | Below a few hundred meters | W: Aphotic zone (200 to 800 m by definition) |
+| "Coral Records" | Bands record water temperature for centuries before thermometers | Bands hold clues to climate; an unbroken year-by-year account | W: Sclerochronology |
+| "Why Onions Sting" | The gas forms a mild acid in the eye | The gas irritates the nerves of the eye | W: Onion |
+| Pair "Open Offices" | Badges; conversation fell by more than half | Method not named; conversation "fell sharply" | W: Open plan (the paper itself could not be fetched) |
+| Pair "Novels and Faces" | A lifetime link between fiction and reading faces "holds up" | Only the failed replication is asserted; the link is posed as a possibility | Camerer et al., Nature Human Behaviour (2018): the replication of Kidd and Castano failed |
+| Pair "Blue and Green" | "Experiments show" | "In one experiment" (an invented one) | W: Linguistic relativity and the color naming debate does not report it |
+| Pair "The Hand Axe" | Changed little for over a million years | Kept the same basic form for well over a million years | W: Acheulean (1.95 million to 130,000 years ago, with later refinement) |
+| Notes "the Panama Canal" | Shortened New York to San Francisco by about 8,000 miles | No figure; the route crosses Gatun Lake, 85 feet above sea level | W: Panama Canal (two pages gave no mileage) |
+| Notes "the bar-tailed godwit" | Nearly doubles its weight in fat | Builds up the greatest fat load of any migratory bird studied | W: Bar-tailed godwit |
+| Notes "the Hubble Space Telescope" | Error one-fiftieth the thickness of a hair | Edge too flat by about 0.002 millimeters | W: Hubble Space Telescope (2,200 nanometers) |
+| Essay "Eighty-Six Characters" | Demonstration in 1821 with father and daughter in separate rooms; learned "in weeks"; thousands of readers | Early 1820s; leaders spoke words, he wrote them, his daughter read them back; "by 1825, most Cherokees could read and write" | W: Sequoyah; W: Cherokee syllabary |
+| Essay "Rings of Glass" | Car headlight; "most" light scattered; beam seen about twenty miles away; lens "several feet thick" | Car tail light; "much" was lost; more than twenty miles; "extremely thick" | W: Fresnel lens |
+| Essay "Made to Be Used" | Links for most of the century were a road and an unreliable ferry; corduroy | The ferry did not run from 1962 to 2006; cotton | W: Boykin, Alabama; W: Quilts of Gee's Bend |
+| Essay "Fix It First", added sentence | A microwave part holds a charge when unplugged | A transformer and capacitor produce a very high voltage | W: Microwave oven |
+| Essay "Half a Lawn" | Goldfinches came for coneflower seeds | Goldfinches hung from the seed heads | W: American goldfinch |
+| Essay "Exploring on Paper" | "Months later" the earthquakes were mapped | "Later" | W: Marie Tharp |
+
+## Confirmed as written
+
+Telephone numbers in Lowell in 1879 (W: Telephone number). The Great Molasses Flood:
+date, 2.3 million gallons, 21 dead, 150 injured, thin steel, oversight by licensed
+architects and engineers (W: Great Molasses Flood). Hydrothermal vents seen in 1977 on
+the Galápagos Rift (W: Hydrothermal vent). Appalachian Trail: almost 2,200 miles, 1937,
+trail clubs and volunteers, about a quarter of thru-hikes succeed (W: Appalachian
+Trail). Hilma af Klint: 1862 to 1944, 1906, twenty years, over 600,000 visitors.
+Katherine Johnson: 1953 to 1986, Shepard's trajectory, Glenn's request, 2015. Svalbard
+Global Seed Vault: 2008, mountain and permafrost, 2015 withdrawal for the Syrian gene
+bank. Kudzu: planted for erosion control in the 1930s with government payment, a foot a
+day, shades out other plants. Antikythera mechanism: 1901, sponge divers, at least 30
+gears, about 2,100 years old, inscriptions read by X-ray tomography, nothing comparable
+for well over a thousand years. Green Belt Movement: 1977, Kenya, more than 51 million
+trees; a small stipend per seedling and the first African woman to win the Nobel Peace
+Prize, 2004 (W: Wangari Maathai). Tongue map: Hänig 1901, misread. Mary Anning. Iron
+gall ink: standard for some 1,400 years, darkens, can eat through the page. John Snow
+and the Broad Street pump, 1854. Safety bicycle and the penny-farthing. The British
+boycott of slave-grown sugar from 1791 (W: Free-produce movement). Lichenometry. Coral
+bleaching. Sea otters, urchins and kelp. Palimpsests under ultraviolet light. Ice kept
+under straw or sawdust. Tide pools. Bats: echo delay for distance, Doppler shift for
+movement. The ice trade to Calcutta in 1833, packed in sawdust (W: Frederic Tudor).
+Wood frogs: 65 to 70 percent of body water frozen, no heartbeat. Via Salaria. Agloe, New
+York. Caloric theory. Tree rings and cross-dating. Saharan dust and Amazon phosphorus.
+The dodo's image and its leg bones. California drawn as an island from 1603 into the
+eighteenth century, after Ulloa (1539). Coase on private English lighthouses. The
+recognition heuristic. Tigers' stripes unique to each animal; camera traps used to
+estimate populations. Rosetta Stone: 196 BC, three scripts, 1799, 1822. Giant sequoia:
+western Sierra Nevada, largest by volume, bark to 3 feet, cones closed up to 20 years,
+fire. Gutenberg Bible: Mainz, 1454 or 1455, 160 to 185 copies, 49 survive, most on
+paper. Godwit: 11,680 km (7,260 miles) in eight days without feeding, organs shrink.
+Hubble: 1990, 1993 repair in spacewalks. Phillis Wheatley: 1761, London 1773, first book
+of poetry by an African American, Boston publishers declined, freed soon after. Shield
+volcanoes and stratovolcanoes; Mauna Loa; Mount Fuji. Dinosaur color from melanosomes
+(Anchiornis crest, Sinosauropteryx tail bands). Hardin and Ostrom on the commons. Marie
+Tharp: women barred from the ships, 1952, about six profiles, Heezen's dismissal, the
+earthquake epicenters, 1957, 1977, Berann, her name left off papers. Sequoyah: a
+silversmith who never learned English, twelve years, 86 characters, suspicion of
+witchcraft, the Cherokee Phoenix in 1828. Fresnel: the Cordouan lighthouse in 1823,
+earlier reflectors. Gee's Bend: the bend of the river, work clothes and flour sacks,
+Houston in 2002 and then the Whitney. Autumn leaf color: carotenoids always present,
+chlorophyll production stops, veins close and trap sugars, anthocyanins, warm sunny days
+and cool nights (U.S. Forest Service, "Science of Fall Colors"; W: Autumn leaf color).
+Right-to-repair laws in several states (W: Electronics right to repair). The lunar
+terminator and crater shadows.
+
+ACT Science sets. Saturation of dissolved oxygen in fresh water at 0, 5, 10, 15, 20 and
+25 °C (14.6, 12.8, 11.3, 10.1, 9.1, 8.3 mg/L), and 10.8 at 12 °C and 8.4 at 24 °C:
+California State Water Resources Control Board, DO fact sheet 3.1.1.0, and the same
+values in the Engineering ToolBox table. Planets: NASA Planetary Fact Sheet (distances
+57.9, 108.2, 149.6, 228.0 and 778.5 million km; periods 88.0, 224.7, 365.2, 687.0 and
+4,331 days; mean temperatures 167, 464, 15, −65 and −110 °C; Venus 92 bars) and the NASA
+Mars Fact Sheet (6.36 millibars, 95.1% carbon dioxide). The pendulum periods follow
+from T = 2π√(L/g), checked by test.
+
+## Left as invented, by design
+
+Studies, researchers, towns and characters in the short texts are invented unless named
+above. Several follow the shape of well-known findings (the testing effect, chess
+memory, the sunk-cost theater tickets); none is presented under a real researcher's
+name.

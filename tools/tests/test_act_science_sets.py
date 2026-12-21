@@ -67,7 +67,8 @@ class ShapeTests(unittest.TestCase):
             if sset["kind"] == "CV":
                 continue
             both = [q for q in sset["questions"]
-                    if "Tables 1 and 2" in q[2] or "Experiments 1 and 2" in q[2] or "Experiment 1?" in q[2]
+                    if "Tables 1 and " in q[2] or "Tables 2 and 3" in q[2] or "Experiments 1 and 2" in q[2]
+                    or "Experiment 1?" in q[2]
                     or "experiment or experiments" in q[2]]
             self.assertTrue(both, sset["id"])
 
@@ -88,17 +89,20 @@ class NumberTests(unittest.TestCase):
     def test_lake(self):
         s = BY_ID["lake-oxygen"]
         depth = column(s, 0, "Depth (m)")
-        july, january = column(s, 0, "July DO (mg/L)"), column(s, 0, "Jan. DO (mg/L)")
+        self.assertEqual(depth, column(s, 1, "Depth (m)"))
+        july, january = column(s, 0, "DO (mg/L)"), column(s, 1, "DO (mg/L)")
         self.assertEqual(right(s, 1), f"{july[depth.index(9)]} mg/L")
-        temps = column(s, 0, "July temp. (°C)")
+        temps = column(s, 0, "Temp. (°C)")
         self.assertEqual(temps, sorted(temps, reverse=True))
         gaps = [round(b - a, 1) for a, b in zip(july, january)]
         self.assertEqual(right(s, 3), f"{int(depth[gaps.index(max(gaps))])} m")
         self.assertEqual(sorted(gaps).count(max(gaps)), 1)
-        sat_t, sat = column(s, 1, "Temperature (°C)"), column(s, 1, "Saturation DO (mg/L)")
+        sat_t, sat = column(s, 2, "Temperature (°C)"), column(s, 2, "Saturation DO (mg/L)")
         self.assertEqual(sat, sorted(sat, reverse=True))
+        # the published values for fresh water at sea level (docs/fact-checks.md)
+        self.assertEqual(dict(zip(sat_t, sat)), {0: 14.6, 5: 12.8, 10: 11.3, 15: 10.1, 20: 9.1, 25: 8.3})
         value = float(right(s, 4).split()[0])
-        self.assertTrue(sat[sat_t.index(15)] < value < sat[sat_t.index(10)])
+        self.assertEqual(value, 10.8)   # the published value at 12 degrees
         wrong = [float(o.split()[0]) for o in s["questions"][3][3] if o != right(s, 4)]
         self.assertTrue(all(not (sat[sat_t.index(15)] < w < sat[sat_t.index(10)]) for w in wrong))
         at24 = sat[sat_t.index(20)] + (sat[sat_t.index(25)] - sat[sat_t.index(20)]) * 4 / 5
@@ -189,6 +193,19 @@ class BuildTests(unittest.TestCase):
         for tag, qs in found.items():
             self.assertEqual([q["question_id"][-3:] for q in qs], [f"q{i:02d}" for i in range(1, 7)], tag)
             self.assertEqual(len({json.dumps(q["stimulus"], sort_keys=True) for q in qs}), 1, tag)
+
+    def test_act_lessons_teach_the_set_and_essay_forms(self):
+        from content_gen import act_essays
+        for table in (S.SCREENS, act_essays.SCREENS):
+            for skill, screen in table.items():
+                found = 0
+                for path in (helpers.ROOT / "content" / "exams" / "act" / "lessons").glob("**/*.json"):
+                    lesson = json.loads(path.read_text())
+                    if lesson["skill"] == skill:
+                        titles = [s["title"] for s in lesson["teaching_card"].get("screens", [])]
+                        self.assertEqual(titles.count(screen["title"]), 1, (skill, path.name))
+                        found += 1
+                self.assertEqual(found, 3, skill)
 
     def test_the_practice_test_deals_two_sets(self):
         exam = yaml.safe_load((helpers.ROOT / "content" / "exams" / "act" / "exam.yaml").read_text())
