@@ -26,7 +26,21 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.15.1)
+## Latest state (v3.15.2)
+
+Released from the branch `content/fact-check-3` on 21 December 2026.
+
+- **The source check is finished as far as one pass can take it** (`docs/fact-checks.md`).
+  The nine long passages, the paired texts and the AP English Language passages were
+  covered; AP Chemistry's 68 concept questions were checked (none contradicted); and
+  eight of the ten details left open in v3.15.1 were either confirmed from a better
+  source or rewritten to what a source supports.
+- **Still open.** Two details (William Farr, the sixteen drivers); terms the glossaries
+  lack; example situations in the concept courses; causes and effects in the two
+  history courses; general statements in passages that carry no name, date or figure.
+  A blind second reading and use on a phone have not happened.
+
+## State at v3.15.1
 
 Released from the branch `content/fact-check-2` on 21 December 2026.
 

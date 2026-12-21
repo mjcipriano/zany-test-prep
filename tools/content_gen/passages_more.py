@@ -2155,9 +2155,7 @@ PASSAGES3 = [
             "called flying buttresses, leaned against the upper walls from the exterior, "
             "catching the outward thrust and carrying it down to massive piers set well "
             "away from the building. Freed from holding up the roof, the walls between "
-            "the piers could become little more than frames for glass. Contemporaries "
-            "were not universally impressed; one critic complained that the cathedrals "
-            "looked as though they were held up by crutches. But the crutches worked. "
+            "the piers could become little more than frames for glass. Later critics were not universally impressed; one nineteenth-century historian thought the buttresses destroyed the grace and harmony of the exterior, and it is true that they can look like crutches. But the crutches worked. "
             "Churches that would have collapsed under their own ambition instead stood "
             "for eight centuries, their interiors lit like no stone buildings before "
             "them."),
@@ -2166,7 +2164,7 @@ PASSAGES3 = [
             ["Flying buttresses resolved the conflict between tall, light-filled walls and stability by moving support outside.",
              "Twelfth-century cathedrals were praised by everyone who saw them for the elegance of their exterior supports.",
              "Medieval builders abandoned the goal of large windows because thick walls were required to support vaulted ceilings.",
-             "The critics who compared flying buttresses to crutches were correct that the structures were dangerously unstable."],
+             "The critics of flying buttresses were correct that the structures were dangerously unstable."],
             0,
             ["Correct. The passage states the contradiction and explains how external supports resolved it.",
              "The text says contemporaries 'were not universally impressed.'",
@@ -2186,11 +2184,11 @@ PASSAGES3 = [
              "Such a building would have fallen, not admitted more light."],
             "Large windows weaken a wall against outward thrust."),
         "structure": (
-            "The author includes the critic's complaint about 'crutches' in order to",
-            ["argue that medieval critics understood engineering better than builders did",
+            "The author includes a critic's complaint and the image of 'crutches' in order to",
+            ["argue that the critics understood engineering better than the builders did",
              "suggest that the buttresses were a temporary fix that was later removed",
              "explain the origin of the term 'flying buttress' in medieval usage",
-             "acknowledge contemporary skepticism before affirming the solution's success"],
+             "acknowledge skepticism before affirming the solution's success"],
             3,
             ["The critic is answered by 'But the crutches worked.'",
              "The buttresses remained and the churches stood for centuries.",
@@ -2227,8 +2225,7 @@ PASSAGES3 = [
             "something, even something trivial and unrequested, feels obliged to give something back. In one "
             "field experiment, waiters who left a single mint with the bill saw tips rise by about three "
             "percent. Two mints raised tips by fourteen percent. The most striking result came when the "
-            "waiter left one mint, began to walk away, then turned back and offered a second 'for you "
-            "especially.' Tips rose by twenty-three percent, though the customers received exactly what the "
+            "waiter left one mint, began to walk away, then turned back and offered a second 'for you nice people.' Tips rose by twenty-three percent, though the customers received exactly what the "
             "two-mint group had received. The difference lay in the apparent intention. A gift that seems "
             "personal creates a larger debt than one that seems routine. The obligation operates below the "
             "level of argument; customers who were later told about the experiment generally insisted the "
@@ -2247,7 +2244,7 @@ PASSAGES3 = [
              "Tasting is not the explanation the text gives; reciprocity is."],
             "Reciprocity, intensified by perceived intention and operating unconsciously, is the thesis."),
         "inference": (
-            "The text suggests that the 'for you especially' group tipped more than the two-mint group because",
+            "The text suggests that the 'for you nice people' group tipped more than the two-mint group because",
             ["the second mint appeared to reflect a personal decision rather than a policy",
              "they received a greater number of mints than the two-mint group had received",
              "the waiter spent more time at their table than at the other tables",

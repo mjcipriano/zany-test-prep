@@ -1404,8 +1404,7 @@ LONG_PASSAGES = [
             "would have built, had they been able.",
 
             "On the other side stood the English critic John Ruskin, for whom this approach was "
-            "not merely mistaken but destructive. Restoration, Ruskin argued, was “the most total "
-            "destruction which a building can suffer,” because it replaced the actual marks of "
+            "not merely mistaken but destructive. Restoration, Ruskin argued, was itself a kind of destruction, because it replaced the actual marks of "
             "the original builders, including their particular chisel strokes, their "
             "irregularities, and the wear of centuries, with a modern imitation. The value of an "
             "old building lay precisely in its age and in the labor of the specific people who "
