@@ -37,7 +37,11 @@ Released from the branch `content/fact-check-2` on 21 December 2026.
   by a year (the conquest of the Inca Empire, 1532). The 148 dated AP U.S. History
   events, the AP U.S. Government definitions, cases and documents, and about 45 AP
   Human Geography definitions were checked the same way; one example was cut down.
-- **Not done.** Chemistry's concept parts; the terms the glossaries lack; example situations; causes and effects;
+- **Reading passages.** The first 60 of the 84 SAT, PSAT and ACT passages were checked
+  claim by claim; eighteen were corrected, with the questions that quoted them. The
+  list is in `docs/fact-checks.md`.
+- **Not done.** Reading passages 60 to 83, the paired texts and the long passages;
+  Chemistry's concept parts; the terms the glossaries lack; example situations; causes and effects;
   the reading passages. The readiness checklist still says "not yet ready".
 
 ## State at v3.15.0

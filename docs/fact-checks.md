@@ -172,6 +172,50 @@ sharply from the late 1960s", since the pages give no figure and date the new se
 the bulk-reducing and bulk-gaining rule, and the plain vocabulary (push factor,
 toponym and the like), which was not looked up.
 
+**SAT, PSAT and ACT reading passages (first 60 of 84).** For each informational passage
+in `PASSAGES` numbers 0 to 59, the sentences that name a person, place, date or figure
+were checked against the subject's Wikipedia page (two against other sources, named
+below). Fiction and opinion pieces were skipped. Changed, with the questions that
+quoted them:
+
+| Passage | Was | Now | Source |
+|---|---|---|---|
+| The Color of Thought | "millions" of pigment sacs | "great numbers" | W: Chromatophore gives no count |
+| Gifts of the Volcano | Etna "terraced with vineyards and lemon groves"; Merapi "some of the most densely settled farmland in the world" | "vineyards and orchards"; "thousands of people live on the flanks of Merapi" | W: Mount Etna, Mount Merapi |
+| A House for Every Book | founded "around 300 BCE"; "papyrus rotted in a damp climate" | "in the third century BCE"; the papyrus clause is cut | W: Library of Alexandria |
+| Dances in the Dark | von Frisch worked it out "in the 1940s" | decade removed | W: Karl von Frisch dates the work earlier |
+| Keeping the Light | nearly all U.S. keepers withdrawn "by the 1990s" | clause cut | not on W: Lighthouse or Lighthouse keeper |
+| A Vault for Seeds | "about eight hundred miles from the North Pole"; needed "once", in 2015, by a seed bank "near Aleppo" | "in the Arctic archipelago of Svalbard"; one depositor, in 2015 and again in 2017, a seed bank in Syria | W: Svalbard Global Seed Vault |
+| First on the Rock | lichens "release weak acids that crack the rock" | "slowly break down the minerals in the rock" | W: Lichen |
+| The Number That Was Nothing | zero "met resistance from merchants who trusted Roman numerals" | "only gradually displaced Roman numerals" | W: 0, Arabic numerals (Italian merchants adopted them early) |
+| The Quiet Buffer | "most of the original tidal marsh" of San Francisco Bay is gone | "more than a third of the original bay was filled in" | W: San Francisco Bay |
+| The Secret Ballot | American states began "in the late 1880s" | "in the 1880s" | W: Secret ballot (1884 to 1891) |
+| Bubbles of Old Air | "the longest continuous record" | "one continuous record" | W: Ice core (800,000 years is given, "longest" is not) |
+| When Noon Moved | "a few cities held out for years" | cut | not on W: Standard time |
+| Dancing Directions | recruits "often land a hundred meters off target" | a few degrees of error "can end up hundreds of meters off course" | W: Bee learning and communication |
+| Noon by Agreement | the railroads divided "the continent" into four zones; "some towns refused outright" | "the country"; "many small towns and cities objected" | W: Time in the United States, History of time in the United States |
+| Scrubbing the Centuries | "five hundred years of soot" | "nearly five hundred years" | W: Restoration of the Sistine Chapel frescoes |
+| The Cold Sleep | must feed "every few minutes"; heart slows to "a few dozen" beats | "a thousand or more flowers a day"; "as few as fifty" | W: Hummingbird |
+| The Commuter's Bargain | several thousand households, twenty minutes each way, life satisfaction, a 19 percent raise | more than twenty thousand workers, twenty minutes a day, job satisfaction, a 19 percent pay cut | University of the West of England, Commuting and Wellbeing study (2017 press reports) |
+| The Moon's Hidden Side | locking took "hundreds of millions of years" | "a very long time" | W: Tidal locking gives no span |
+
+Confirmed as written: Gutenberg, the tardigrade, the draisine and the bicycle's steps,
+microplastics, fog nets, California as an island, the waggle dance's angle code and its
+rate of about one second per kilometre (University of Sussex LASI pamphlet), canal
+cargoes, pepper, the bat's 200 calls a second, zero in India, wetlands and Hurricane
+Sandy ($625 million; Narayan and others, *Scientific Reports*, 2017), the Australian and
+British ballot dates, the Aswan dam and the Nile delta, Velcro, kelp, the sparrow's song
+window (Stanford "Vocal Development" essay), antifreeze fish, apprenticeships,
+carbon-14 and Luna 3.
+
+Not confirmed and left: coral cores read "under X-ray" and "back centuries" (the pages
+checked say only "multidecadal"; three questions rest on the claim). In "The Commuter's
+Bargain" the statement that commuters rarely got a matching raise is not in the study.
+"Switching Costs" (bilingual children) follows the shape of published meta-analyses but
+its figures are invented. The studies in "Measuring the Night", "Counting the Reef" and
+"The Flood as Remembered" are invented. Passages 60 to 83, the 50 paired texts, the 12
+long passages and the AP English Language passages are **not yet checked**.
+
 ## Left as invented, by design
 
 Studies, researchers, towns and characters in the short texts are invented unless named

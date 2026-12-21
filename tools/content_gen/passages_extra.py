@@ -169,8 +169,7 @@ PASSAGES2 = [
             "settle on it is often a lichen. A lichen is not one organism but two, a fungus and an alga "
             "living as a single body. The fungus grips the stone and gathers what moisture there is; the "
             "alga, sheltered inside, makes food from sunlight. Together they need no soil at all, which is "
-            "the whole of their advantage. They grow slowly, some kinds less than a millimeter a year. As a "
-            "lichen grows it releases weak acids that crack the rock surface, and when parts of it die, the "
+            "the whole of their advantage. They grow slowly, some kinds less than a millimeter a year. As a lichen grows it slowly breaks down the minerals in the rock surface, and when parts of it die, the "
             "dead tissue mixes with grit to form the first thin crumbs of soil. Years later, mosses and then "
             "small plants can take root in that beginning. They do not return the favor. Taller plants shade "
             "the rock, and the lichen will likely be crowded out by the very community it made possible."),
@@ -226,14 +225,14 @@ PASSAGES2 = [
             'Which detail best supports the claim that lichens help create soil?',
             ['the statement that the alga makes food from sunlight while sheltered inside',
               'the statement that the lichen is later crowded out by the very community it made possible',
-              'the statement that acids from the lichen crack the rock and its dead tissue mixes with grit',
+              'the statement that the lichen breaks down the rock and its dead tissue mixes with grit',
               'the statement that a lichen is a partnership of fungus and alga living as one'],
             2,
             ["The alga's feeding explains survival, not soil formation.",
               'Being crowded out is the outcome, not the soil-making process.',
               'Correct. Cracking rock and leaving tissue that mixes into grit directly forms soil.',
               'The partnership detail explains what a lichen is, not soil-making.'],
-            'Soil formation is supported by the acid-and-tissue detail.'),
+            'Soil formation is supported by the rock-and-tissue detail.'),
     },
     {
         "id": 'spice_route', "title": 'The Price of Pepper',
@@ -392,7 +391,7 @@ PASSAGES2 = [
             "mathematicians were treating zero as a number in its own right, one that could be added, "
             "subtracted, and used to hold a place in larger figures. With zero, the difference between 5 and "
             "50 could be written clearly, and long calculations grew far simpler. The idea reached Europe by "
-            "way of Arabic scholars, and met resistance there from merchants who trusted Roman numerals. A "
+            "way of Arabic scholars, and only gradually displaced Roman numerals there. A "
             "concept that once felt like a riddle is now the hinge on which our whole way of writing numbers "
             "turns."),
         'main_idea': (
@@ -461,8 +460,7 @@ PASSAGES2 = [
         "text": (
             "Where the land meets the sea, a salt marsh can look like wasteland: flat, muddy, cut by winding "
             "channels, and smelling of sulfur at low tide. For a long time that is how it was treated. "
-            "Marshes were drained for pasture and filled for ports and housing without much thought; around "
-            "San Francisco Bay, most of the original tidal marsh is gone. What was lost turned out to be "
+            "Marshes were drained for pasture and filled for ports and housing without much thought; around San Francisco Bay, more than a third of the original bay was filled in. What was lost turned out to be "
             "useful. Dense marsh grasses slow incoming waves, blunting the force of storms before they reach "
             "homes inland. The same grasses trap sediment, letting the marsh build itself upward as the sea "
             "slowly rises. Beneath the mud, roots store carbon that might otherwise warm the air. After "
@@ -613,7 +611,7 @@ PASSAGES2 = [
             "against a landlord. Votes were also easy to buy when the buyer could watch what he was paying "
             "for. Reformers pushed for a printed ballot, marked alone and dropped in a box, so that no one "
             "need fear retaliation for an honest vote. Several Australian colonies adopted one in 1856, "
-            "Britain followed in 1872, and American states began to in the late 1880s. Opponents called "
+            "Britain followed in 1872, and American states began to in the 1880s. Opponents called "
             "secret voting cowardly and unmanly. The change looks minor, a matter of paper and a curtain, yet "
             "it shifted real power toward the ordinary voter, who could now decide without an audience."),
         'main_idea': (
@@ -685,8 +683,7 @@ PASSAGES2 = [
             "drilling deep into the ice is a way of drilling back through time. Trapped in the bubbles is a "
             "sample of the very atmosphere that existed when the snow fell, including the carbon dioxide and "
             "methane it carried. By analyzing cores pulled from kilometers down, researchers can compare "
-            "today's air with the air of tens of thousands of years ago; the longest continuous record, from "
-            "a site in East Antarctica, reaches back about eight hundred thousand years. Dating a given slice "
+            "today's air with the air of tens of thousands of years ago; one continuous record, from a site in East Antarctica, reaches back about eight hundred thousand years. Dating a given slice "
             "takes work. Near the surface the yearly layers can be counted like tree rings, but deep in the "
             "sheet they are squeezed too thin to see, and ages have to be estimated from how ice flows and "
             "checked against layers of ash from known volcanic eruptions."),
@@ -909,8 +906,7 @@ PASSAGES2 = [
             "one for each line that used it. The confusion was more than a nuisance: where two trains shared "
             "a single track, a missed connection or a misread timetable could be a matter of life and death. "
             "So the railways carved the land into broad zones, each agreeing to share a single time. People "
-            "grumbled at first about clocks that no longer matched the sun, and a few cities held out for "
-            "years. The convenience won out, and noon stopped being something you could check by looking up."),
+            "grumbled at first about clocks that no longer matched the sun. The convenience won out, and noon stopped being something you could check by looking up."),
         'main_idea': (
             'Which choice best states the central idea of the passage?',
             ['Railroads drove the shift from local sun time to shared, standardized time zones.',
