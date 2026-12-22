@@ -8,7 +8,7 @@ full section, a second long essay and a second document-based question. Governme
 question types of its Section II and a second Argument Essay.
 
 ``SOURCES`` holds the quoted texts. Each was cut by script from a public-domain edition and compared
-with it (``docs/fragments/frq-history.md`` names the edition). A few sixteenth- and
+with it (``docs/fact-checks/frq-history.md`` names the edition). A few sixteenth- and
 seventeenth-century texts have modern spelling, and their source lines say so.
 """
 from __future__ import annotations
@@ -279,7 +279,7 @@ def _leq(id, title, skill, statement, prompt, thesis, context, two, support, rea
 
 # ------------------------------------------------------------------------------------ the numbers
 #
-# Read on the pages named in docs/fragments/frq-history.md.
+# Read on the pages named in docs/fact-checks/frq-history.md.
 
 IMMIGRANTS = {1880: 457257, 1882: 788992, 1884: 518592, 1886: 334203, 1888: 546889, 1890: 455302, 1892: 579663, 1894: 285631,
               1896: 343267, 1898: 229299, 1900: 448572, 1902: 648743, 1904: 812870, 1906: 1100735, 1908: 782870, 1910: 1041570,
