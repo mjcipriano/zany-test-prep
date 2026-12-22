@@ -97,3 +97,35 @@ Four passages were written for the app: bread-and-silver, dutch-pictures, greek-
 Standard course knowledge used in explanations and notes of wrong options: the Poor Law of 1601, the Corn Laws of
 1815, royal intendants, the Dawes Plan and the American stance on the League and war debts, the Suez Canal (1869),
 the Napoleonic Code (1804), the discoveries in physics around 1900, image breaking in the Low Countries.
+
+## Blind reading (22 December 2026)
+
+All 72 questions were answered from the sheet by a reader who had not seen the keys: 72 of 72 agree. The doubts led to
+these changes. The number of questions is the same, and no key changed.
+
+| Set | Change |
+|---|---|
+| bread-and-silver | Four wrong options that gave themselves away replaced (rye through the Alps, a Peru to Danzig fleet, pepper and German ports, a church ban on serfdom); one note claimed more than the passage says |
+| vasari-properzia | "Because she was a woman" left the test piece defensible as a second answer; the question now asks for a limit that a man of equal skill would not have met |
+| luther-teresa | The question now asks where "these two passages" disagree, since faith and works is the better-known quarrel |
+| veronese-inquisition | An option in the third question named the Council of Trent and its concern with images, the answer to the first; replaced |
+| ireland-census | An option in the second question named the potato blight, the answer to the first; replaced, with the option on a two-child law |
+| gandhi-home-rule | The Ottomans in northern India replaced by the Marathas |
+| truman-1951 | Two options that the source line or the text refuted at a glance replaced |
+| guest-workers | An option contradicted its own question ("in the same decades", "after the end of the Cold War"); replaced. "A Turk" is now "a Turkish worker" |
+
+Pages read for the changes (through WebFetch, which summarizes; no quotation rests on it):
+
+| Claim | Page | Result |
+|---|---|---|
+| Inquisition in Venice abolished in 1797; three lay members named by the state | W: Venetian Holy Inquisition | confirmed |
+| Veronese ordered to change the picture; title changed, inscription added | W: The Feast in the House of Levi | confirmed |
+| Land War from 1879; rent strikes and boycotts | W: Land War | confirmed |
+| Plantations with English and Scottish settlers, 1550s to the 1600s | W: Plantations of Ireland | confirmed |
+| Marathas: great power, not all of India, rival chiefs | Wikiwand copy of W: Maratha Empire | confirmed |
+| French agreements with Italy (1946) and Spain (1963) | bpb.de, country profile France | confirmed |
+| London Transport in Barbados from 1956, with the government's help | ltmuseum.co.uk | confirmed |
+| The Dutch carried most Baltic grain | W: Baltic maritime trade | confirmed; the page is silent on Venice, Spain and Portugal, whose notes rest on course knowledge |
+
+The new options have not had a blind reading of their own. Not changed: three of the four passages written for the app end on a
+balanced closing line, and the last lines of greek-revolt nearly state the answer to its first question.
