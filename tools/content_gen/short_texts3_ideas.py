@@ -6,7 +6,7 @@ answer comes first and the builder shuffles). The subjects are astronomy and phy
 climate, archaeology and ancient history, linguistics, painting and photography, law and
 government, and short scenes of fiction, all written for the app.
 
-Claims about the real world were checked against the pages listed in docs/fragments/sat-ideas.md.
+Claims about the real world were checked against the pages listed in docs/fact-checks/sat-ideas.md.
 Studies that could not be tied to a source have invented researchers, towns or sites, and
 nothing is attributed to a real person that a source does not give.
 

@@ -3,7 +3,7 @@
 24 sets of three questions: 14 on a primary text, 4 on a short passage written for this app in a
 historian's voice, 3 on data, 3 on a pair of texts. Every primary text was extracted from a Project
 Gutenberg edition first published in 1930 or earlier, or is a work of the United States government;
-the copies read and the claims checked are listed in docs/fragments/hist-eu.md. A cut is marked "..."
+the copies read and the claims checked are listed in docs/fact-checks/hist-eu.md. A cut is marked "..."
 and an explanation added by us stands in square brackets.
 """
 from __future__ import annotations

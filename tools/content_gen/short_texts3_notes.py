@@ -5,7 +5,7 @@ The rules are those of short_texts.py: written for the app, nothing taken from a
 test; the right answer first; a note for every wrong answer. The subjects are inventions,
 explorers and scientists of the past, museums and crafts, dance and theater, mathematics,
 journalism, anthropology and space missions. Every statement about the real world in the
-notes was read on a page named in docs/fragments/sat-notes.md. Studies and their authors,
+notes was read on a page named in docs/fact-checks/sat-notes.md. Studies and their authors,
 and every person and town in PAIRS, are invented.
 
 In a hard set of notes the goal has two parts, and most wrong sentences meet one of them.

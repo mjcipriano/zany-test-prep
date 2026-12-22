@@ -1,7 +1,7 @@
 """Free-response tasks for AP Calculus AB, AP Calculus BC, AP Precalculus and AP Statistics.
 
 Each course has one whole Section II in the order and format of the May 2027 exam, and one task
-more. ``free_response.py`` describes the shape of a task; ``docs/fragments/frq-math.md`` records
+more. ``free_response.py`` describes the shape of a task; ``docs/fact-checks/frq-math.md`` records
 where each format was read. A rubric row is worth one point here, always.
 
 * Calculus: six questions of 9 points in 90 minutes; the first two need a graphing calculator.

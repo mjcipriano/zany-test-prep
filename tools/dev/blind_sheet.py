@@ -65,7 +65,7 @@ def compare(out, answers) -> int:
     bad = 0
     for n, (key, letter) in enumerate(zip(ids, given), 1):
         q = bank[tuple(key)]
-        keys = [q["correct_choice"]] if q.get("choices") else [str(q["answer"]["value"]), *map(str, q["answer"].get("acceptable", []))]
+        keys = [q["correct_choice"]] if q.get("choices") else [str(q["answer"]["value"]), *map(str, q["answer"].get("accepted", []))]
         if letter not in keys:
             bad += 1
             print(f"\n{n} {q['question_id']}: answered {letter}, key {' or '.join(keys)}\n{q['prompt']}\n{q['explanation']}")

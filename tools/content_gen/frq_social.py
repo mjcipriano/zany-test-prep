@@ -1,7 +1,7 @@
 """Free-response tasks for AP Macroeconomics, Microeconomics, Psychology and Human Geography.
 
 One complete Section II for each exam in the format in force for May 2027, plus one extra task.
-See ``free_response.py`` for the format, ``docs/fragments/frq-social.md`` for the official pages
+See ``free_response.py`` for the format, ``docs/fact-checks/frq-social.md`` for the official pages
 read and the facts checked, and ``tools/tests/test_frq_social.py`` for the numbers worked again.
 
 - Economics: a long question (10 points) and two short ones (5 points each); 60 minutes, reading

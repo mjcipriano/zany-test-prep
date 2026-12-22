@@ -7,7 +7,7 @@ the rules; the right answer comes first and the builder shuffles.
 
 Written for the app; nothing is taken from a real test. Subjects: biology and ecology, music,
 architecture and engineering, economics, sport, food, and scenes of daily life. Claims about the real
-world were checked, and the pages read are listed in docs/fragments/sat-craft.md. Researchers, critics,
+world were checked, and the pages read are listed in docs/fact-checks/sat-craft.md. Researchers, critics,
 shopkeepers, and characters who are not named there are invented. An option here may be a phrase, as on
 the test, and not only a single word.
 

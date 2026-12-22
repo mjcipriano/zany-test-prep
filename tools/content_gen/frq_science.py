@@ -3,7 +3,7 @@
 Biology: 2 long (9 points) and 4 short (4). Chemistry: 3 long (10) and 4 short (4). Physics 1: the four
 named types (10, 12, 10, 8). Environmental Science: 3 of 10 points. The extra task is another graphing
 question, another long question, another Translation Between Representations and another calculation
-question. The format was read on the College Board's pages (docs/fragments/frq-science.md).
+question. The format was read on the College Board's pages (docs/fact-checks/frq-science.md).
 
 Every experiment, town and data set is invented. The numbers behind tables, graphs and answers are the
 constants below; tools/tests/test_frq_science.py works the answers out again from them. The app cannot

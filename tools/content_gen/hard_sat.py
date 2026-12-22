@@ -3,7 +3,7 @@
 The families are in ``hard_sat_algebra`` (which also holds the shared parts), ``_advanced``,
 ``_data`` and ``_geometry``; this module says which exam takes which. Each family joins two or
 more ideas, works backward from a result, or leaves a constant to be found, as the top score
-bands of the official Skills Insight list do (docs/fragments/hard-sat.md). A draw picks the
+bands of the official Skills Insight list do (docs/fact-checks/hard-sat.md). A draw picks the
 answer first and builds the numbers around it, and each wrong option is the result of one named
 slip. ``number`` spreads the rank of the right answer among the options and turns about three
 numeric questions in ten into typed ones, a fifth of the whole.

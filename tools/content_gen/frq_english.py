@@ -1,7 +1,7 @@
 """Free-response practice for AP English Language, AP English Literature and AP CSP.
 
 ``ITEMS`` follows ``free_response.py``. What the formats rest on, and where each text was
-taken from, is recorded in ``docs/fragments/frq-english.md``.
+taken from, is recorded in ``docs/fact-checks/frq-english.md``.
 
 The public-domain passages in ``TEXTS`` were cut by script from the Project Gutenberg
 editions named beside them (GITenberg mirrors): only line wrapping, quotation marks, dashes

@@ -13,7 +13,7 @@ least one that misreads it. Two displays hold real figures and name their source
 places. A number an option takes from a graph lies on a grid line.
 
 ``tools/tests/test_short_texts3_evidence.py`` works out every reading again from the stored
-display. Facts checked against sources are listed in docs/fragments/sat-evidence.md.
+display. Facts checked against sources are listed in docs/fact-checks/sat-evidence.md.
 """
 from __future__ import annotations
 

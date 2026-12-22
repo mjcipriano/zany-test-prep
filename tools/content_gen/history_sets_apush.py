@@ -2,7 +2,7 @@
 
 Fourteen primary texts, three pairs, four secondary passages written for the app, and three
 sets of figures. Every primary text was cut by script from a digital copy, never typed from
-memory; docs/fragments/hist-us.md says which copy, and records what was looked up. The cuts are
+memory; docs/fact-checks/hist-us.md says which copy, and records what was looked up. The cuts are
 marked "...", double hyphens are printed as dashes, and italics are dropped.
 """
 from __future__ import annotations
