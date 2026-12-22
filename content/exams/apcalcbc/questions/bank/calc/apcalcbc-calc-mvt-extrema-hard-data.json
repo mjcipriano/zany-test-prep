@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "Which function satisfies the hypotheses of the Mean Value Theorem on the closed interval [2, 8]?",
+    "prompt": "Which function satisfies the hypotheses of the Mean Value Theorem on the closed interval [−1, 3]?",
     "choices": [
       {
         "id": "A",
-        "text": "f(x) = (x − 7)^(2/3)",
-        "rationale": "At x = 7, inside the interval, it has a cusp, so it is not differentiable there."
+        "text": "f(x) = x^(2/3)",
+        "rationale": "At x = 0, inside the interval, it has a cusp, so it is not differentiable there."
       },
       {
         "id": "B",
-        "text": "f(x) = 1/(x − 10)²",
-        "rationale": "Correct."
+        "text": "f(x) = |x − 1|",
+        "rationale": "At x = 1, inside the interval, it has a corner, so it is not differentiable there."
       },
       {
         "id": "C",
-        "text": "f(x) = |x − 3|",
-        "rationale": "At x = 3, inside the interval, it has a corner, so it is not differentiable there."
+        "text": "f(x) = (x + 1)^(1/3)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "f(x) = (x − 5)^(1/3)",
-        "rationale": "At x = 5, inside the interval, its tangent line is vertical, so it is not differentiable there."
+        "text": "f(x) = 1/(x − 2)",
+        "rationale": "At x = 2, inside the interval, it is not continuous."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The theorem needs f to be continuous on [2, 8] and differentiable on (2, 8). Only f(x) = 1/(x − 10)² is both. The point where it would fail lies outside the interval.",
+    "correct_choice": "C",
+    "explanation": "The theorem needs f to be continuous on [−1, 3] and differentiable on (−1, 3). Only f(x) = (x + 1)^(1/3) is both. Its tangent is vertical only at the endpoint x = −1, where the theorem does not ask for a derivative.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:mvt_functions"
     ],
-    "answer_verification": "f(x) = 1/(x − 10)²"
+    "answer_verification": "f(x) = (x + 1)^(1/3)"
   },
   {
     "question_id": "apcalcbc-calc-mvt-extrema-hard-d0002",
@@ -59,27 +59,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "f′(c) = 14 for some c with 8 < c < 9",
-        "rationale": "The average rate of change from x = 8 to x = 9 is 11. The table does not force a slope of 14 there."
-      },
-      {
-        "id": "B",
-        "text": "f(c) = 11 for some c with 9 < c < 11",
+        "text": "f′(c) = 1 for some c with 1 < c < 2",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "f(c) = 14 for some c with 2 < c < 9",
+        "rationale": "14 is not between values of f in that part of the table. f might reach it, but nothing guarantees it."
+      },
+      {
         "id": "C",
-        "text": "f(c) = −3 for some c with 4 < c < 8",
-        "rationale": "−3 is not between values of f in that part of the table. f might reach it, but nothing guarantees it."
+        "text": "f′(c) = −1 for some c with 1 < c < 2",
+        "rationale": "The average rate of change from x = 1 to x = 2 is 1. The table does not force a slope of −1 there."
       },
       {
         "id": "D",
-        "text": "f′(c) = 2 for some c with 4 < c < 8",
-        "rationale": "The average rate of change from x = 4 to x = 8 is 3/4. The table does not force a slope of 2 there."
+        "text": "f′(c) = −2 for some c with 1 < c < 2",
+        "rationale": "The average rate of change from x = 1 to x = 2 is 1. The table does not force a slope of −2 there."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "A differentiable function is continuous, and 11 lies between f(9) = 12 and f(11) = 7. The Intermediate Value Theorem gives the value c.",
+    "correct_choice": "A",
+    "explanation": "f is differentiable, so the Mean Value Theorem applies: (f(2) − f(1))/(2 − 1) = 1, and f′ takes that value between them.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -95,16 +95,16 @@
         ],
         "rows": [
           [
-            "4",
-            "−2"
+            "1",
+            "11"
           ],
           [
-            "8",
-            "1"
+            "2",
+            "12"
           ],
           [
             "9",
-            "12"
+            "6"
           ],
           [
             "11",
@@ -113,6 +113,6 @@
         ]
       }
     },
-    "answer_verification": "f(c) = 11 for some c with 9 < c < 11"
+    "answer_verification": "f′(c) = 1 for some c with 1 < c < 2"
   }
 ]

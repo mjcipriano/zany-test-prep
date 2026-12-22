@@ -33,6 +33,33 @@ Each has a test in `tools/tests/test_second_reading.py`.
 |---|---|---|---|---|
 | Six ACT Science sets with graphs (`act_science_sets2.py`) | 3.16.0 | 36 | 36 | Three: the water for the fizzing tablets is now saturated with carbon dioxide first, since plain water would dissolve some of the gas; "with each further 10°C"; an option about the spacing of the boulder sites |
 
+### v3.19.0 (22 December 2026)
+
+Everything hand-written, and one draw or more of every computed form, was answered from a
+sheet without keys by a session that had not written it.
+
+| Set | Questions | Agree | What the reader changed |
+|---|---|---|---|
+| Short texts: words and structure | 110 | 110 | Five wordings that let a second option in |
+| Short texts: main ideas, inferences, literature | 110 | 110 | Three wrong options no one would choose |
+| Short texts: evidence and graphs | 95 | 95 | Three texts that did not match their table exactly, one rival cause |
+| Short texts: notes and pairs | 90 | 90 | Seven wordings; a reason of its own for each of 180 wrong options |
+| AP U.S. History source sets | 72 | 72 | 12 wrong options; a cut that had lost a sentence |
+| AP World History source sets | 72 | 72 | 14 wrong options; one contestable key and one inexact key reworded |
+| AP European History source sets | 72 | 72 | 11 wrong options, two of which gave another answer away |
+| Several steps: ACT Math | 246 | 246 | Options ruled out by sign; impossible settings |
+| Several steps: SAT | 192 | 192 | Impossible photo sizes and margins of error; right answers of one rank |
+| Several steps: Chemistry, Biology, Physics 1, Environmental Science | 232 | 232 | Six stems that contradicted themselves or nature; notes for about 170 forms |
+| Several steps: Calculus AB and BC, Precalculus | 222 | 222 | Options and notes in many forms; settings; signs |
+| Several steps: Statistics | 74 | 74 | A form that ranked P-values by t, wrong in 9 of 3,000 draws; two defensible options |
+| **All** | **1,587** | **1,587** | |
+
+The options written during a reading have not themselves been read blind, except in the four
+sciences. The 100 free-response tasks were each solved again by a second session before or
+beside their scoring guides: two wrong values, five false or contradictory statements in model
+answers and about a dozen rows that refused correct work were fixed
+(`docs/fact-checks/frq-*.md`).
+
 ## Limits
 
 - One reader, once. The reader was a new Claude session that had not seen the keys, and

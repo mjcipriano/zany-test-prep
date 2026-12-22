@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "Which is a valid argument about the series ∑ 5n/(n² + 3), summed from n = 1 to ∞?",
+    "prompt": "Which is a valid argument about the series ∑ 1/(n² + 2n), summed from n = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "It diverges, by limit comparison with ∑ 1/n.",
-        "rationale": "Correct."
+        "text": "It diverges, by comparison with ∑ 1/n².",
+        "rationale": "∑ 1/n² converges, so it cannot show that another series diverges."
       },
       {
         "id": "B",
-        "text": "It diverges, by the nth term test.",
-        "rationale": "The terms approach 0, so that test decides nothing."
+        "text": "It converges, because its terms approach 0.",
+        "rationale": "Terms that approach 0 are not enough: the harmonic series has them too."
       },
       {
         "id": "C",
-        "text": "It converges, by limit comparison with ∑ 1/n².",
-        "rationale": "The terms behave like n/n² = 1/n, not like 1/n²."
+        "text": "It converges, by comparison with ∑ 1/n².",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "It converges, because its terms approach 0.",
-        "rationale": "Terms that approach 0 are not enough: the harmonic series has them too."
+        "text": "It diverges, by comparison with ∑ 1/(2n).",
+        "rationale": "The terms are less than 1/(2n). Being smaller than a divergent series shows nothing."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "For large n the terms behave like 5n/n² = 5/n. The ratio of the terms to 1/n approaches 5, and ∑ 1/n diverges.",
+    "correct_choice": "C",
+    "explanation": "Each term is less than 1/n², and ∑ 1/n² converges.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:series_by_comparison"
     ],
-    "answer_verification": "It diverges, by limit comparison with ∑ 1/n."
+    "answer_verification": "It converges, by comparison with ∑ 1/n²."
   },
   {
     "question_id": "apcalcbc-calc-series-convergence-hard-d0002",
@@ -55,12 +55,12 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "Which is a valid argument about the series ∑ n!/60ⁿ, summed from n = 1 to ∞?",
+    "prompt": "Which is a valid argument about the series ∑ n!/80ⁿ, summed from n = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "It converges, by comparison with ∑ 1/n².",
-        "rationale": "The terms grow without bound, so they are not less than 1/n²."
+        "text": "It converges, by the ratio test.",
+        "rationale": "The ratio of successive terms grows without bound."
       },
       {
         "id": "B",
@@ -69,17 +69,17 @@
       },
       {
         "id": "C",
-        "text": "It converges, by the ratio test.",
-        "rationale": "The ratio of successive terms grows without bound."
+        "text": "It diverges, as a geometric series with ratio n/80.",
+        "rationale": "The ratio of successive terms is not constant, so the series is not geometric."
       },
       {
         "id": "D",
-        "text": "It diverges, as a geometric series with ratio n/60.",
-        "rationale": "The ratio of successive terms is not constant, so the series is not geometric."
+        "text": "It converges, by comparison with ∑ 1/n².",
+        "rationale": "The terms grow without bound, so they are not less than 1/n²."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The ratio of successive terms is (n + 1)/60, which grows without bound.",
+    "explanation": "The ratio of successive terms is (n + 1)/80, which grows without bound.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -99,37 +99,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "Which is a valid argument about the series ∑ 6n/(7n + 4), summed from n = 1 to ∞?",
+    "prompt": "Which is a valid argument about the series ∑ (−1)ⁿ/√(n + 9), summed from n = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "It converges, because its terms approach 6/7.",
-        "rationale": "For a series to converge its terms must approach 0."
+        "text": "It converges, by the alternating series test.",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "It diverges, by the ratio test, with a limit of 1.",
-        "rationale": "The ratio of successive terms approaches 1, so that test decides nothing."
+        "text": "It converges, as a p-series with p = 1/2.",
+        "rationale": "A p-series has positive terms, and it diverges when p = 1/2."
       },
       {
         "id": "C",
-        "text": "It converges, as a geometric series with ratio 6/7.",
-        "rationale": "The ratio of successive terms is not constant, so the series is not geometric."
+        "text": "It diverges, by the nth term test.",
+        "rationale": "The terms approach 0."
       },
       {
         "id": "D",
-        "text": "It diverges, by the nth term test.",
-        "rationale": "Correct."
+        "text": "It converges, because its absolute values form a convergent series.",
+        "rationale": "The absolute values behave like 1/√n, and that series diverges."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The terms approach 6/7, which is not 0, so the series diverges.",
+    "correct_choice": "A",
+    "explanation": "The signs alternate, and 1/√(n + 9) decreases to 0. The series converges, though not absolutely.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:series_by_terms"
     ],
-    "answer_verification": "It diverges, by the nth term test."
+    "answer_verification": "It converges, by the alternating series test."
   },
   {
     "question_id": "apcalcbc-calc-series-convergence-hard-d0004",
@@ -143,37 +143,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "For which values of p does the series ∑ 1/n^(4p − 2), summed from n = 1 to ∞, converge?",
+    "prompt": "For which positive integers p does the series ∑ n²/(nᵖ + 9), summed from n = 1 to ∞, converge?",
     "choices": [
       {
         "id": "A",
-        "text": "p > 1",
-        "rationale": "The whole exponent, not p, must be greater than 1."
+        "text": "p ≥ 3",
+        "rationale": "At p = 3 the terms behave like 1/n, and the series diverges."
       },
       {
         "id": "B",
-        "text": "p ≥ 3/4",
-        "rationale": "At that value the series is the harmonic series, which diverges."
+        "text": "p ≥ 5",
+        "rationale": "At p = 4 the terms behave like 1/n², and the series converges."
       },
       {
         "id": "C",
-        "text": "p > 3/4",
-        "rationale": "Correct."
+        "text": "p ≤ 3",
+        "rationale": "A larger p makes the terms smaller."
       },
       {
         "id": "D",
-        "text": "p < 3/4",
-        "rationale": "A larger exponent makes the terms smaller."
+        "text": "p ≥ 4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "A p-series converges only when its exponent is greater than 1: 4p − 2 > 1, so p > 3/4.",
+    "correct_choice": "D",
+    "explanation": "For large n the terms behave like 1/n^(p − 2). By limit comparison with that p-series, the series converges when p − 2 > 1. For integers that means p ≥ 4.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:converge_parameters"
     ],
-    "answer_verification": "p > 3/4"
+    "answer_verification": "p ≥ 4"
   },
   {
     "question_id": "apcalcbc-calc-series-convergence-hard-d0005",
@@ -191,26 +191,26 @@
     "choices": [
       {
         "id": "A",
+        "text": "p < 7/4",
+        "rationale": "A larger exponent makes the terms smaller."
+      },
+      {
+        "id": "B",
         "text": "p ≥ 7/4",
         "rationale": "At that value the series is the harmonic series, which diverges."
       },
       {
-        "id": "B",
+        "id": "C",
         "text": "p > 7/4",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "p > 1",
-        "rationale": "The whole exponent, not p, must be greater than 1."
-      },
-      {
         "id": "D",
-        "text": "p < 7/4",
-        "rationale": "A larger exponent makes the terms smaller."
+        "text": "p > 3/2",
+        "rationale": "It is not enough for the terms to approach 0."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "C",
     "explanation": "A p-series converges only when its exponent is greater than 1: 4p − 6 > 1, so p > 7/4.",
     "estimated_time_seconds": 120,
     "tags": [
@@ -231,37 +231,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "For which values of p does the series ∑ (−1)ⁿ/n^(p − 4), summed from n = 1 to ∞, converge conditionally?",
+    "prompt": "For which values of p does the series ∑ (−1)ⁿ/n^(p − 5), summed from n = 1 to ∞, converge conditionally?",
     "choices": [
       {
         "id": "A",
-        "text": "4 ≤ p ≤ 5",
-        "rationale": "At p = 4 the terms are ±1 and do not approach 0."
+        "text": "5 < p ≤ 6",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "p > 4",
-        "rationale": "For p > 5 the convergence is absolute."
+        "text": "5 < p < 6",
+        "rationale": "At p = 6 the series is the alternating harmonic series, which converges conditionally."
       },
       {
         "id": "C",
-        "text": "4 < p ≤ 5",
-        "rationale": "Correct."
+        "text": "5 ≤ p ≤ 6",
+        "rationale": "At p = 5 the terms are ±1 and do not approach 0."
       },
       {
         "id": "D",
         "text": "0 < p ≤ 1",
-        "rationale": "The exponent is p − 4, not p."
+        "rationale": "The exponent is p − 5, not p."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The alternating series test needs p − 4 > 0. The series of absolute values diverges when p − 4 ≤ 1. Both hold when 4 < p ≤ 5.",
+    "correct_choice": "A",
+    "explanation": "The alternating series test needs p − 5 > 0. The series of absolute values diverges when p − 5 ≤ 1. Both hold when 5 < p ≤ 6.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:converge_parameters"
     ],
-    "answer_verification": "4 < p ≤ 5"
+    "answer_verification": "5 < p ≤ 6"
   },
   {
     "question_id": "apcalcbc-calc-series-convergence-hard-d0007",
@@ -275,37 +275,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "What is the sum of the series ∑ 5/(n(n + 2)), summed from n = 1 to ∞?",
+    "prompt": "The sum of the series ∑ (−1)ⁿ⁺¹·1/n², summed from n = 1 to ∞, is approximated by the sum of its first N terms. What is the least N for which the alternating series error bound guarantees an error of less than 1/50?",
     "choices": [
       {
         "id": "A",
-        "text": "15/4",
+        "text": "7",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "5/2",
-        "rationale": "More than one term is left when the series collapses."
+        "text": "4",
+        "rationale": "Compare the first term left out with the error allowed."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "The terms approach 0, but the sum does not."
+        "text": "8",
+        "rationale": "The bound is the first term left out, so that term itself is not needed in the sum."
       },
       {
         "id": "D",
-        "text": "5/3",
-        "rationale": "That is only the first term."
+        "text": "6",
+        "rationale": "The first term left out is still too large."
       }
     ],
     "correct_choice": "A",
-    "explanation": "By partial fractions, 5/(n(n + 2)) = (5/2)(1/n − 1/(n + 2)). In the partial sums everything cancels except the first 2 terms 1/n, so the sum is (5/2)·3/2 = 15/4.",
+    "explanation": "The error is less than the first term left out. For N = 7 that term has absolute value 1/64, less than 1/50. For N = 6 it is 1/49, which is not.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:series_values"
     ],
-    "answer_verification": "15/4"
+    "answer_verification": "7"
   },
   {
     "question_id": "apcalcbc-calc-series-convergence-hard-d0008",
@@ -319,36 +319,36 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "What is the sum of the series ∑ 3/(n(n + 1)), summed from n = 1 to ∞?",
+    "prompt": "The nth partial sum of the series ∑ aₙ, summed from n = 1 to ∞, is Sₙ = 5n/(n + 2). What is the sum of all the terms after the first 5?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "5/3",
+        "rationale": "One term too few has been removed."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "Only the first term is left when the series collapses."
+        "text": "25/7",
+        "rationale": "That is the sum of the first 5 terms."
       },
       {
         "id": "C",
-        "text": "1",
-        "rationale": "The terms cancel in pairs."
+        "text": "10/7",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "9/2",
-        "rationale": "The terms cancel in pairs."
+        "text": "5",
+        "rationale": "That is the sum of the whole series."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "By partial fractions, 3/(n(n + 1)) = 3(1/n − 1/(n + 1)). In the partial sums everything cancels except the first term 1/n, so the sum is 3.",
+    "correct_choice": "C",
+    "explanation": "The sum of the series is the limit of Sₙ, which is 5. The first 5 terms add to S₅ = 25/7, so the rest add to 10/7.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:series_values"
     ],
-    "answer_verification": "3"
+    "answer_verification": "10/7"
   }
 ]

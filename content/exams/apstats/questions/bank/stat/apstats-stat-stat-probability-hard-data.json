@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "A scanner checks parts on an assembly line. About 20% of the parts are defective. The device flags 80% of the parts that are defective and 10% of those that are not. About what percent of the parts it flags are actually defective?",
+    "prompt": "A camera checks apples on a belt. About 20% of the apples are bruised. The camera flags 90% of the apples that are bruised and 4% of those that are not. About what percent of the apples it flags are actually bruised?",
     "choices": [
       {
         "id": "A",
-        "text": "24%",
-        "rationale": "That is the percent of all parts that are flagged."
+        "text": "18%",
+        "rationale": "That is the percent of all apples that are both bruised and flagged."
       },
       {
         "id": "B",
-        "text": "16%",
-        "rationale": "That is the percent of all parts that are both defective and flagged."
+        "text": "96%",
+        "rationale": "That is the percent of the other apples that pass."
       },
       {
         "id": "C",
-        "text": "33%",
-        "rationale": "That is the percent of flagged parts that are not defective."
+        "text": "90%",
+        "rationale": "That is the percent of bruised apples that are flagged. The question reverses the condition."
       },
       {
         "id": "D",
-        "text": "67%",
+        "text": "85%",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Of 10,000 parts, 2,000 are defective and 1,600 of these are flagged. Of the other 8,000, 800 are flagged. So 1,600 of 2,400 flagged parts are defective, about 66.7%.",
+    "explanation": "Of 10,000 apples, 2,000 are bruised and 1,800 of these are flagged. Of the other 8,000, 320 are flagged. So 1,800 of 2,120 flagged apples are bruised, about 84.9%.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:reverse_conditional"
     ],
-    "answer_verification": "67%"
+    "answer_verification": "85%"
   },
   {
     "question_id": "apstats-stat-stat-probability-hard-d0002",
@@ -55,31 +55,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "multistep",
-    "prompt": "One of the 100 in the table is chosen at random. Are the events “Fern” and “Flowered” independent?",
+    "prompt": "One of the 250 students in the table is chosen at random. Are the events “Junior” and “Has a job” independent?",
     "choices": [
       {
         "id": "A",
-        "text": "No, they are not independent, because the proportion with “Flowered” is different in the two rows.",
-        "rationale": "The proportions are 10/40 = 0.25 and 15/60 = 0.25."
+        "text": "Yes, they are independent, because the proportion with “Has a job” is the same in the two rows.",
+        "rationale": "The proportions are 60/100 = 0.6 and 80/150 = 0.533."
       },
       {
         "id": "B",
-        "text": "Yes, they are independent, because the two events cannot happen together.",
-        "rationale": "They can: 10 of the 100 are in both."
-      },
-      {
-        "id": "C",
-        "text": "Yes, they are independent, because the proportion with “Flowered” is the same in the two rows.",
+        "text": "No, they are not independent, because the proportion with “Has a job” is different in the two rows.",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "Yes, they are independent, because the two events can happen together.",
+        "rationale": "Overlapping events can be independent or not. The proportions are 60/100 = 0.6 and 80/150 = 0.533."
+      },
+      {
         "id": "D",
-        "text": "No, they are not independent, because the number with “Flowered” is different in the two rows.",
-        "rationale": "Independence is about proportions, not counts. The proportions are 10/40 = 0.25 and 15/60 = 0.25."
+        "text": "No, they are not independent, because the two events cannot happen together.",
+        "rationale": "They can: 60 of the 250 are in both."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The proportions are 10/40 = 0.25 and 15/60 = 0.25. Knowing the row does not change the probability of “Flowered”.",
+    "correct_choice": "B",
+    "explanation": "The proportions are 60/100 = 0.6 and 80/150 = 0.533. Knowing the row changes the probability of “Has a job”.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -90,28 +90,28 @@
       "table": {
         "caption": "Counts",
         "headers": [
-          "Plant",
-          "Flowered",
-          "Did not",
+          "Student",
+          "Has a job",
+          "No job",
           "Total"
         ],
         "rows": [
           [
-            "Fern",
-            "10",
-            "30",
-            "40"
+            "Junior",
+            "60",
+            "40",
+            "100"
           ],
           [
-            "Cactus",
-            "15",
-            "45",
-            "60"
+            "Senior",
+            "80",
+            "70",
+            "150"
           ]
         ]
       }
     },
-    "answer_verification": "Yes, they are independent, because the proportion with “Flowered” is the same in the two rows."
+    "answer_verification": "No, they are not independent, because the proportion with “Has a job” is different in the two rows."
   },
   {
     "question_id": "apstats-stat-stat-probability-hard-d0003",
@@ -129,27 +129,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "56",
-        "rationale": "The rows must have the same proportions, not the same differences."
-      },
-      {
-        "id": "B",
-        "text": "16",
+        "text": "30",
         "rationale": "Equal counts are not equal proportions: the rows have different totals."
       },
       {
-        "id": "C",
-        "text": "24",
+        "id": "B",
+        "text": "45",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "15",
+        "rationale": "That is the count for Senior that would not be “Has a job”."
+      },
+      {
         "id": "D",
-        "text": "60",
-        "rationale": "Independence does not mean that each row splits in half."
+        "text": "10",
+        "rationale": "That is the count for Junior that is not “Has a job”."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "In the first row the proportion for Open Sunday is 16/80 = 0.2. For independence the second row needs the same proportion: 0.2·120 = 24.",
+    "correct_choice": "B",
+    "explanation": "In the first row the proportion for “Has a job” is 30/40 = 0.75. For independence the second row needs the same proportion: 0.75·60 = 45.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -160,25 +160,25 @@
       "table": {
         "caption": "Counts",
         "headers": [
-          "Shop",
-          "Open Sunday",
+          "Student",
+          "Has a job",
           "Total"
         ],
         "rows": [
           [
-            "Downtown",
-            "16",
-            "80"
+            "Junior",
+            "30",
+            "40"
           ],
           [
-            "Mall",
+            "Senior",
             "?",
-            "120"
+            "60"
           ]
         ]
       }
     },
-    "answer_verification": "24"
+    "answer_verification": "45"
   },
   {
     "question_id": "apstats-stat-stat-probability-hard-d0004",
@@ -192,36 +192,36 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "One of the voters in a county is chosen at random. Let A be the event that the person reads the news online and B the event that the person reads a printed newspaper. If P(A) = 0.2, P(A or B) = 0.67 and P(B | A) = 0.4, what is P(B)?",
+    "prompt": "One of the students at a school is chosen at random. Let A be the event that the person plays a sport and B the event that the person plays an instrument. If P(A) = 0.2, P(A or B) = 0.35 and P(B | A) = 0.25, what is P(B)?",
     "choices": [
       {
         "id": "A",
-        "text": "0.08",
-        "rationale": "That is P(A and B)."
+        "text": "0.2",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.47",
-        "rationale": "P(B) includes the people for whom both are true."
+        "text": "0.65",
+        "rationale": "That is the probability that neither A nor B happens."
       },
       {
         "id": "C",
-        "text": "0.87",
-        "rationale": "Multiply the conditional probability by P(A) before you use it."
+        "text": "0.25",
+        "rationale": "That is P(B | A), the probability of B among those in A only."
       },
       {
         "id": "D",
-        "text": "0.55",
-        "rationale": "Correct."
+        "text": "0.4",
+        "rationale": "Multiply the conditional probability by P(A) before you use it."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "P(A and B) = 0.2·0.4 = 0.08. From P(A or B) = P(A) + P(B) − P(A and B), P(B) = 0.67 − 0.2 + 0.08 = 0.55.",
+    "correct_choice": "A",
+    "explanation": "P(A and B) = 0.2·0.25 = 0.05. From P(A or B) = P(A) + P(B) − P(A and B), P(B) = 0.35 − 0.2 + 0.05 = 0.2.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:union_backward"
     ],
-    "answer_verification": "0.55"
+    "answer_verification": "0.2"
   }
 ]

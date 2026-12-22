@@ -1,6 +1,6 @@
 # Handoff: where the project stands and what to do next
 
-Written at v3.15.3 and updated at v3.18.0 (22 December 2026) for whoever picks the work up next, person or
+Written at v3.15.3 and updated at v3.19.0 (22 December 2026) for whoever picks the work up next, person or
 agent. Read `CLAUDE.md` first for the working rules; this file is the to-do list and
 the things learned the hard way. Keep it current: strike an item when it is done and
 say where the evidence is.
@@ -11,8 +11,7 @@ say where the evidence is.
 - The app builds, installs and passes its tests in CI; the Release workflow publishes a
   signed APK on every push to `master` that carries a new version.
 - `docs/release-readiness.md` is the checklist for calling a version ready. Its verdict
-  is still "not yet ready": one line needs a person with a phone, and part of the fact
-  check is unfinished.
+  is still "not yet ready": one line needs a person with a phone.
 - `docs/fact-checks.md` is the ledger of what was checked against a source, what was
   changed, and what could not be confirmed.
 - `docs/gap-report.md` (and one file per exam in `docs/gaps/`) compares each exam with
@@ -27,29 +26,20 @@ were found and fixed. The record and its limits are in `docs/second-reading.md`.
 reader was another Claude session, so a teacher's reading would still add something. Use
 `tools/dev/blind_sheet.py` for any new hand-written set.
 
-### 2. The rest of the fact check (closes line 3)
+### 2. The rest of the fact check: done (v3.19.0)
 
-Why it was not done: what remains is several hundred separate lookups with no single
-page to check them against, and the first passes went to the claims most likely to be
-wrong (dates, figures, named people and studies). None of what remains has been found
-wrong; it has not been looked at.
-
-| What | Where | Size | Suggested source |
-|---|---|---|---|
-| Terms the glossaries lacked | resilience, selective attention and gratitude in `psych_gen.py` | 3 | Wikipedia, one page per term |
-| Plain vocabulary in Human Geography | `hug_gen.py` (about 85 definitions not yet looked up) | about 85 | an open human-geography textbook glossary, or Wikipedia one term at a time |
-| Example situations | the two situation columns in `psych_gen.py`, `bio_gen.py`, `hug_gen.py`, `gov_gen.py` | about 1,000 short sentences; most are invented scenes, so first sort out the ones that state a real-world fact | the term's Wikipedia page |
-| Causes and effects in history | the "what led to it" and "what followed" columns in `world_gen.py` (148 rows) and `apush_gen.py` (155 rows) | about 600 clauses | the event's Wikipedia page, one fetch per row with both clauses in the prompt |
-| General statements in reading passages | `passages*.py`; only sentences with a name, date or figure were checked | 84 passages | pass the whole passage to the subject's page (see the method below) |
-| Items "not found on the pages read" | listed per course in the ledger (for example the ΔG°, K and E° sign rules in Chemistry) | several dozen | a section page of the OpenStax book, not the chapter summary |
-
-Done when: each row above has an entry in `docs/fact-checks.md` and line 3 of the
-readiness checklist says "Met" with its limits.
+Every row of the old table has its notes in `docs/fact-checks/` (`fact-us.md`,
+`fact-world.md`, `fact-terms.md`, `fact-scenes.md`) and a line in `docs/fact-checks.md`.
+Each file ends with what was not found or not looked up; those lists are what is left, and
+nothing on them has been found wrong. One tell remains in the two histories: the right
+description, cause or effect is almost never the shortest option (3 to 7%), though the
+rule asks for 20 to 30%.
 
 ### 3. A person uses it on a phone (closes line 6)
 
 Only the owner can do this. Install the latest release, take one ACT English essay,
-one ACT Science set, one SAT Reading and Writing module and one AP lesson, and report
+one ACT Science set, one SAT Reading and Writing module, one AP lesson, one AP history
+practice test and one free-response task with documents, and report
 anything hard to read, scroll or tap. The emulator smoke test
 (`.github/workflows/device-smoke.yml`) now also draws the ACT set and essay screens;
 it does not replace a hand on a screen.
@@ -57,12 +47,19 @@ it does not replace a hand on a screen.
 ### 4. The content gaps in `docs/gap-report.md`
 
 Follow "A suggested order of work" there. Done since: ACT Science at the test's six sets
-(v3.16.0); data questions for five AP courses (v3.17.0);
-reasoning questions for Physics 1, economics and Computer Science Principles (v3.18.0). The largest open items: about 400
-more SAT short texts, a PSAT and PSAT 8/9 that differ from the SAT in more than length, a
-hard tier that is harder in kind, source sets for the three AP histories, several data
-questions on one study (and any for Environmental Science beyond its tables and graphs),
-and free-response practice.
+(v3.16.0); data questions for five AP courses (v3.17.0); reasoning questions for four
+(v3.18.0); 405 more SAT short texts, source sets for the three histories, questions of
+several steps, and free-response tasks for every AP course (v3.19.0). The largest open items,
+in the order I would take them:
+
+1. Lessons for the hard tier: nothing yet teaches how to plan a problem of several steps.
+2. A PSAT and PSAT 8/9 that differ from the SAT in more than length.
+3. Several data questions on one study (Biology, Chemistry, Psychology, Government), and
+   images or maps as history sources.
+4. More history source sets: 24 a course is two practice tests.
+5. Calculator-active items for the calculus courses and Precalculus, and the topics the
+   per-exam reports list as missing.
+
 Everything new that states a fact is looked up first (rule in `CLAUDE.md`).
 
 ### 5. Housekeeping the last session could not do
@@ -75,6 +72,20 @@ Everything new that states a fact is looked up first (rule in `CLAUDE.md`).
   a branch, copy the method in "Looking at a screen" below.
 
 ## Things learned the hard way
+
+**Several writers at once (v3.19.0)**
+
+- Shared code first, then one module and one test file for each writer, each in its own
+  `git worktree` and branch, with a written brief. Shared files (`exam.yaml`,
+  `skills.yaml`, the ledger) belong to whoever merges. There was one text conflict in 40
+  branches.
+- Generated content is not committed on a writer's branch; it is regenerated once after merging.
+- The most useful step was a second session that had not written the work, given a sheet
+  without keys. Agreement was total, and it still found faults in almost every set.
+- Look at the shipped content drawn on a phone, not at fixtures:
+  `test/screenshots/real_content_preview_test.dart`. It found tables that no test covered.
+- Subscripts, arrows and Δ show as boxes in those pictures because the test fonts lack them;
+  a phone falls back to its system font.
 
 **Content changes**
 
@@ -94,7 +105,7 @@ Everything new that states a fact is looked up first (rule in `CLAUDE.md`).
 
 **Checks before a push**
 
-- `python3 -m unittest discover -s tools/tests -t .` (571 tests, about four minutes)
+- `python3 -m unittest discover -s tools/tests -t .` (@TESTS@ tests, about ten minutes)
 - `python3 tools/validate_content.py` (must report all 23 exams passing)
 - `python3 tools/audit/automated_checks.py --exam sat` and `--exam act`
 - There is no Dart SDK in the cloud workspace. Dart is checked only in CI (about nine

@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "The function f is twice differentiable, and f″(x) < 0 for all x. If f(5) = 2 and f′(5) = −5, which statement about the tangent line approximation of f(5.3) at x = 5 is true?",
+    "prompt": "The function f is twice differentiable, and the graph of f is concave down everywhere. If f(3) = 4 and f′(3) = 4, which statement about the tangent line approximation of f(3.2) at x = 3 is true?",
     "choices": [
       {
         "id": "A",
-        "text": "It is 3.5, which is greater than f(5.3)",
-        "rationale": "The change in x is 0.3, so the estimate is 2 + (−5)·0.3."
+        "text": "It is 3.2, which is greater than f(3.2)",
+        "rationale": "The change in x is 0.2, so the estimate is 4 + 4·0.2."
       },
       {
         "id": "B",
-        "text": "It is 0.5, which is less than f(5.3)",
+        "text": "It is 4.8, which is less than f(3.2)",
         "rationale": "The graph is concave down, so it lies below its tangent lines."
       },
       {
         "id": "C",
-        "text": "It is 3.5, which is less than f(5.3)",
+        "text": "It is 3.2, which is less than f(3.2)",
         "rationale": "Check both the arithmetic and the concavity."
       },
       {
         "id": "D",
-        "text": "It is 0.5, which is greater than f(5.3)",
+        "text": "It is 4.8, which is greater than f(3.2)",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The line gives 2 + (−5)·0.3 = 0.5. The graph is concave down, so it lies below the tangent line and the estimate is too large.",
+    "explanation": "The line gives 4 + 4·0.2 = 4.8. The graph is concave down, so it lies below the tangent line and the estimate is too large.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:linear_bound"
     ],
-    "answer_verification": "It is 0.5, which is greater than f(5.3)"
+    "answer_verification": "It is 4.8, which is greater than f(3.2)"
   },
   {
     "question_id": "apcalcbc-calc-linearization-lhopital-hard-d0002",
@@ -53,58 +53,38 @@
     "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "The functions f and g are differentiable, with the values in the table. What is the limit of (f(x) − 6)/(g(x) + 2) as x approaches 4?",
+    "prompt": "The differentiable function f satisfies f(5) = 4 and f′(5) = −1. What is the limit of ([f(x)]² − 16)/(x − 5) as x approaches 5?",
     "choices": [
       {
         "id": "A",
-        "text": "−3",
-        "rationale": "Subtract the constants before you divide."
+        "text": "−4",
+        "rationale": "The derivative of the square brings down a factor of 2."
       },
       {
         "id": "B",
-        "text": "−9/2",
-        "rationale": "Use the derivatives alone."
+        "text": "8",
+        "rationale": "Multiply by f′(c): the chain rule."
       },
       {
         "id": "C",
-        "text": "2/3",
-        "rationale": "The quotient is upside down."
+        "text": "0",
+        "rationale": "Both the numerator and the denominator approach 0."
       },
       {
         "id": "D",
-        "text": "3/2",
+        "text": "−8",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "f(x) − 6 and g(x) + 2 both approach 0, so L'Hôpital's rule applies: the limit is f′(4)/g′(4) = 3/2.",
+    "explanation": "The form is 0/0. Differentiating the numerator and the denominator gives 2f(x)·f′(x)/1, which approaches 2·4·(−1) = −8.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:lhopital_choice"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values at x = 4",
-        "headers": [
-          "f",
-          "f′",
-          "g",
-          "g′"
-        ],
-        "rows": [
-          [
-            "6",
-            "−3",
-            "−2",
-            "−2"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "3/2"
+    "answer_verification": "−8"
   }
 ]

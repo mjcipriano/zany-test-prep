@@ -26,7 +26,26 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.18.0)
+## Latest state (v3.19.0)
+
+Branch `content/big-projects`, 22 December 2026. Written by many agents at once, each in its
+own module, and read again by others (`docs/handoff.md`, "Several writers at once").
+
+- **Free response for all nineteen AP courses**: 100 tasks (`frq_*.py`), each with the exam's
+  point structure as a checklist, a model answer and, in economics, drawn graphs. New screens
+  (`lib/features/free_response/`): a list by kind, a clock, sources that fold, drafts that are
+  kept, and scoring by the student. 20 XP a task a day whatever the score.
+- **Source sets for the three histories**: 24 each, three questions a set
+  (`history_sets_*.py`). A practice test opens with twelve.
+- **405 more SAT short texts** (`short_texts3_*.py`), 50 of them with a table, bar chart or
+  line graph; the total is 591.
+- **1,184 questions of several steps** in the hard tiers of twelve exams (`hard_*.py`). The
+  harder second math module of the SAT suite takes 4 to 6, ACT Math 8, eight AP courses 6 to 8.
+- **The fact check is finished** (`docs/fact-checks/`): about 170 statements reworded, 75 wrong
+  causes and effects replaced because a historian could defend them.
+- **Test dealing**: passage sets are chosen by the shares a module still needs.
+
+## Earlier: v3.18.0
 
 Branch `content/reasoning`, 22 December 2026.
 

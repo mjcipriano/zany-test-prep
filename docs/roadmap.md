@@ -6,10 +6,13 @@ A fuller, exam-by-exam evaluation against the official specifications (December 
 version 3.8.0) is in `docs/gap-report.md`, with one report per exam in `docs/gaps/`. It
 lists errors to fix first, gaps that run across exams, and a suggested order of work.
 
-- **AP is multiple choice only.** The nineteen AP courses cover each course's units with
-  original multiple-choice questions and estimate a 1–5 score from them. Free-response
-  questions (about half of each exam, more for U.S. History) are not offered, because
-  the app cannot grade written work. Calculus AB, Calculus BC and Precalculus have
+- **Free response is marked by the student.** Since v3.19.0 every AP course has three to
+  eight free-response tasks (100 in all) with a scoring guide and a model answer. The app
+  cannot grade writing: the student ticks the rows of the guide, a row is all or nothing,
+  and the 1–5 estimate still comes from multiple choice alone. The courses hold about one
+  full free-response section each, two for the histories' essays. The rubric rows follow the
+  official point structure in the app's own words; no teacher has read them.
+- **AP multiple choice.** Calculus AB, Calculus BC and Precalculus have
   graph-reading questions (13 to 17% of each course); a question shows one graph and
   four written choices, never four graphs to choose among. They include the chain rule
   from two graphs, semi-log plots and tangent graphs. Physics 1 has motion,
@@ -20,10 +23,11 @@ lists errors to fix first, gaps that run across exams, and a suggested order of 
   fit and residual plots in six of its sixteen topics, about one question in ten over the
   course; two-way tables are shown as text tables, and its inference topics have no
   graphs. Chemistry and Biology still describe in words what the exams show as a graph or
-  a diagram. AP U.S. History questions are mostly direct
-  questions on causes, effects and chronology with one short secondary-source set per
-  topic; the real exam ties every question to a source, including images and maps.
-  World History is built the same way with one passage per unit. U.S. Government,
+  a diagram. Each history course has 24 sets of three questions on a source since v3.19.0
+  (documents, historians' passages, charts, tables), and a practice test takes 36 of its 55
+  questions from them, so two tests use them up. The rest are direct questions on causes,
+  effects and chronology; the real exam ties every question to a source, including images
+  and maps. U.S. Government,
   Psychology, Human Geography and most of Biology ask you to define concepts and
   recognize them in situations. Since v3.17.0 each also has 147 to 213 questions on a
   table, graph or diagram, and so has Chemistry; they stand alone, where the real exams
@@ -34,12 +38,17 @@ lists errors to fix first, gaps that run across exams, and a suggested order of 
   question still takes its wrong options from situations written for other terms.
 - **Reasoning questions are a start.** Physics 1, both economics courses and Computer
   Science Principles have 93 to 204 each since v3.18.0. Most of each bank is still
-  calculation or term matching, and Statistics and Precalculus have none of this kind.
+  calculation or term matching.
+- **Questions of several steps are few.** 1,184 since v3.19.0: SAT 192, PSAT 138,
+  PSAT 8/9 80, ACT Math 246, Calculus AB 71, BC 81, Precalculus 70, Statistics 74,
+  Chemistry 64, Biology 58, Physics 1 60, Environmental Science 50. Practice tests set 4 to
+  8 places aside for them. The rest of each hard tier is unchanged, the lessons do not teach
+  how to plan a problem of several steps, and Psychology, Government, Human Geography, the
+  histories, both English courses and economics have none.
 - **AP English Language is small.** Nine reading passages and six drafts give 396
   questions, all written by hand; the real section has five passages and 45 questions,
   so a practice test repeats material after a few sittings. A practice test deals two
-  reading passages and three drafts, 45 questions, as the real section does. The three
-  essays are not offered.
+  reading passages and three drafts, 45 questions, as the real section does.
 - **AP English Literature stops at 1930.** Forty-two texts, 21 poems and 21 passages of
   fiction or drama, from Shakespeare, Herbert and Donne to Hughes, McKay, Cullen, Eliot,
   Woolf, Hemingway, Fitzgerald, Larsen and Faulkner, give 504 reading questions; another
@@ -125,8 +134,8 @@ lists errors to fix first, gaps that run across exams, and a suggested order of 
   voiceover yet.
 - **Single-file persistence.** State is JSON in `shared_preferences`. This is robust at
   the current scale (hundreds of entries) but is not a query-able database.
-- **Content breadth.** SAT: 126 curated lessons + practice bank (32,565 questions);
-  ACT: 156 lessons + bank (23,370 questions). The AP courses are smaller (720 to 2,496
+- **Content breadth.** SAT: 126 curated lessons + practice bank (33,888 questions);
+  ACT: 156 lessons + bank (24,328 questions). The AP courses are smaller (396 to 2,577
   questions each, 15 to 26 topics): AP Physics 1, Chemistry and U.S. History mix generators with
   hand-written pools, so their practice banks hold fewer questions per skill. Every generated skill mixes several
   question families per difficulty. Passage-based reading comprehension is authored

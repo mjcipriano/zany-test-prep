@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "multistep",
-    "prompt": "The function f has a continuous derivative, with the values in the table. If the integral from 0 to 3 of f(x) dx is 1, what is the integral from 0 to 3 of x·f′(x) dx?",
+    "prompt": "The function f has a continuous second derivative, with the values in the table. What is the integral from 0 to 3 of x·f″(x) dx?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "Correct."
+        "text": "20",
+        "rationale": "Integration by parts subtracts the second integral."
       },
       {
         "id": "B",
-        "text": "−2",
-        "rationale": "u·v is x·f(x), so multiply each value of f by its x."
+        "text": "4",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "v is f(x), the antiderivative of f′(x)."
+        "text": "6",
+        "rationale": "Subtract the value at the lower limit."
       },
       {
         "id": "D",
-        "text": "−8",
-        "rationale": "Check which way the subtraction goes."
+        "text": "12",
+        "rationale": "That is u·v. Subtract the integral of v du, which is f(b) − f(a)."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Let u = x and dv = f′(x) dx, so v = f(x). The integral is [x·f(x)] from 0 to 3 minus the integral of f: 9 − 0 − 1 = 8.",
+    "correct_choice": "B",
+    "explanation": "Let u = x and dv = f″(x) dx, so v = f′(x). The integral is [x·f′(x) − f(x)] from 0 to 3 = (12 − 6) − (0 − (−2)) = 4.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -53,18 +53,18 @@
         "rows": [
           [
             "0",
-            "4",
-            "4"
+            "−2",
+            "−3"
           ],
           [
             "3",
-            "3",
-            "1"
+            "6",
+            "4"
           ]
         ]
       }
     },
-    "answer_verification": "8"
+    "answer_verification": "4"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-d0002",
@@ -78,37 +78,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "For a constant k > 0, the integral from 0 to ∞ of xe^(−kx) dx equals 1/4. What is the value of k?",
+    "prompt": "For a constant k > 0, the integral from 0 to ∞ of xe^(−kx) dx equals 1/36. What is the value of k?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
+        "text": "6",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1/2",
-        "rationale": "Solve 1/k² for k, not for its reciprocal."
+        "text": "36",
+        "rationale": "Integration by parts gives 1/k², not 1/k."
       },
       {
         "id": "C",
-        "text": "1/4",
-        "rationale": "That is the value of the integral."
+        "text": "18",
+        "rationale": "Take the square root."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "Integration by parts gives 1/k², not 1/k."
+        "text": "12",
+        "rationale": "The integral is 1/k², with no factor of 2."
       }
     ],
     "correct_choice": "A",
-    "explanation": "By parts, the integral is the limit of [−(x/k)e^(−kx) − (1/k²)e^(−kx)] from 0 to b, which is 1/k². So k² = 4 and k = 2.",
+    "explanation": "By parts, the integral is the limit of [−(x/k)e^(−kx) − (1/k²)e^(−kx)] from 0 to b, which is 1/k². So k² = 36 and k = 6.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:improper_parameters"
     ],
-    "answer_verification": "2"
+    "answer_verification": "6"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-d0003",
@@ -122,37 +122,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "For which values of p does the integral from 1 to ∞ of 1/x^(2p − 4) dx converge?",
+    "prompt": "For which values of p does the integral from 1 to ∞ of 1/x^(3p − 4) dx converge?",
     "choices": [
       {
         "id": "A",
-        "text": "p < 5/2",
-        "rationale": "The integral from 0 to 1 behaves that way. Here x grows without bound."
+        "text": "p > 1",
+        "rationale": "The exponent, not p itself, must exceed 1."
       },
       {
         "id": "B",
-        "text": "p > 5/2",
-        "rationale": "Correct."
+        "text": "p > 4/3",
+        "rationale": "It is not enough for the integrand to approach 0: the exponent must exceed 1."
       },
       {
         "id": "C",
-        "text": "p ≥ 5/2",
-        "rationale": "At that value the integrand is 1/x, and the integral diverges."
+        "text": "p > 5/3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "p > 1",
-        "rationale": "The exponent, not p itself, must exceed 1."
+        "text": "p ≥ 5/3",
+        "rationale": "At that value the integrand is 1/x, and the integral diverges."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The integral of 1/xᵃ from 1 to ∞ converges only when a > 1. So 2p − 4 > 1, which gives p > 5/2.",
+    "correct_choice": "C",
+    "explanation": "The integral of 1/xᵃ from 1 to ∞ converges only when a > 1. So 3p − 4 > 1, which gives p > 5/3.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:improper_parameters"
     ],
-    "answer_verification": "p > 5/2"
+    "answer_verification": "p > 5/3"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-d0004",
@@ -166,36 +166,36 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "What is the indefinite integral of (−7x − 7)/(x² + x − 12) dx?",
+    "prompt": "What is the indefinite integral of (x + 7)/(x² + 2x − 3) dx?",
     "choices": [
       {
         "id": "A",
-        "text": "−4 ln|x − 3| − 3 ln|x + 4| + C",
-        "rationale": "Correct."
+        "text": "2 ln|x + 3| − ln|x − 1| + C",
+        "rationale": "The two constants are attached to the wrong factors."
       },
       {
         "id": "B",
-        "text": "4 ln|x − 3| − 3 ln|x + 4| + C",
-        "rationale": "Check the constants: put x equal to each zero of the denominator."
+        "text": "−ln|x + 3| − 2 ln|x − 1| + C",
+        "rationale": "After the denominators are cleared, x = 1 gives the second constant: 2, not −2."
       },
       {
         "id": "C",
-        "text": "−4 ln|x − 3| + 3 ln|x + 4| + C",
-        "rationale": "Check the constants: put x equal to each zero of the denominator."
+        "text": "−ln|x − 3| + 2 ln|x + 1| + C",
+        "rationale": "The denominator is 0 at x = −3 and x = 1, so its factors are (x + 3) and (x − 1)."
       },
       {
         "id": "D",
-        "text": "−3 ln|x − 3| − 4 ln|x + 4| + C",
-        "rationale": "The two constants are attached to the wrong factors."
+        "text": "−ln|x + 3| + 2 ln|x − 1| + C",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The denominator is (x − 3)(x + 4). Writing the fraction as A/(x − 3) + B/(x + 4) and clearing denominators, x = 3 gives A = −4 and x = −4 gives B = −3. Each term integrates to a logarithm.",
+    "correct_choice": "D",
+    "explanation": "The denominator is (x + 3)(x − 1). Writing the fraction as A/(x + 3) + B/(x − 1) and clearing denominators, x = −3 gives A = −1 and x = 1 gives B = 2. Each term integrates to a logarithm.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:partial_fractions"
     ],
-    "answer_verification": "−4 ln|x − 3| − 3 ln|x + 4| + C"
+    "answer_verification": "−ln|x + 3| + 2 ln|x − 1| + C"
   }
 ]

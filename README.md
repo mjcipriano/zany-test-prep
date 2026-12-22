@@ -22,39 +22,45 @@ no network.
 - **Content:** every question is original and generated from a library of
   **question families** — many distinct forms per skill, mixed within each lesson
   so nothing feels like one template with new numbers.
-  - SAT: 126 lessons, 32,565 questions
-    (17,700 Math, 14,865 Reading & Writing).
-  - ACT: 156 lessons, 23,370 questions
-    (6,603 English, 14,652 Math, 615 Reading incl.
-    15 ACT-length passage sets, 1,500 Science), with 4-choice Math and NO CHANGE-style English.
-  - PSAT: 126 lessons, 7,155 questions, with the SAT's question types and test
+  - SAT: 126 lessons, 33,888 questions
+    (18,432 Math, 15,456 Reading & Writing, 591 of them on a short text of their own).
+  - ACT: 156 lessons, 24,328 questions
+    (6,703 English, 15,438 Math, 615 Reading incl.
+    15 ACT-length passage sets, 1,572 Science), with 4-choice Math and NO CHANGE-style English.
+  - PSAT: 126 lessons, 8,244 questions, with the SAT's question types and test
     layout and a 320–1520 score estimate.
-  - PSAT 8/9: 126 lessons, 7,015 questions of its own, the same layout and a
+  - PSAT 8/9: 126 lessons, 7,481 questions of its own, the same layout and a
     240–1440 estimate, pitched a step below the PSAT/NMSQT (its medium and hard
     tiers draw on easier forms, and the densest reading passages are left out).
-  - AP (topics / lessons / questions): Precalculus 15 / 45 / 1,614; Calculus AB
-    20 / 60 / 1,920; Calculus BC 26 / 78 / 2,496 (all three with graphs to
-    read); Statistics 16 / 48 / 1,148
+  - AP (topics / lessons / questions): Precalculus 15 / 45 / 1,684; Calculus AB
+    20 / 60 / 1,991; Calculus BC 26 / 78 / 2,577 (all three with graphs to
+    read); Statistics 16 / 48 / 1,294
     (the five-unit course examined from May 2027, with histograms, box plots,
     normal curves, scatterplots and residual plots to read); Physics 1
-    17 / 51 / 1,428 (with motion graphs, free-body diagrams and lab data);
-    Chemistry 19 / 57 / 1,587; Biology 12 / 36 / 864; U.S. History 16 / 48 / 1,056 (with a map of the states in 1861);
-    World History 15 / 45 / 1,048; U.S. Government 10 / 30 / 720; Psychology
-    13 / 39 / 936; Human Geography 11 / 33 / 792 (with maps to read: an invented
+    17 / 51 / 1,692 (with motion graphs, free-body diagrams and lab data);
+    Chemistry 19 / 57 / 1,822; Biology 12 / 36 / 1,129; U.S. History 16 / 48 / 1,128 (with a map of the states in 1861);
+    World History 15 / 45 / 1,120; U.S. Government 10 / 30 / 867; Psychology
+    13 / 39 / 1,149; Human Geography 11 / 33 / 954 (with maps to read: an invented
     country in Unit 1, real states and the organizations they belong to in
     Unit 4); English Language 10 / 30 / 396
     (nine nonfiction passages and six student drafts, every question written by
-    hand); Environmental Science 12 / 36 / 864 (with data tables, graphs and
+    hand); Environmental Science 12 / 36 / 914 (with data tables, graphs and
     diagrams to read: food webs, matter cycles, soil and atmosphere layers);
-    Macroeconomics 11 / 33 / 792 and Microeconomics 11 / 33 / 792 (with
+    Macroeconomics 11 / 33 / 907 and Microeconomics 11 / 33 / 904 (with
     graphs to read: supply and demand, monopoly, production possibilities,
     AD–AS, the money market, loanable funds, foreign exchange); Computer Science
-    Principles 14 / 42 / 966 (programs in the exam's pseudocode, robot-grid
+    Principles 14 / 42 / 1,059 (programs in the exam's pseudocode, robot-grid
     programs, reading sets and two-answer questions); European History
-    10 / 30 / 720 (with a map of the European Union's growth); English Literature 10 / 30 / 792 (21 poems and 21 passages
+    10 / 30 / 792 (with a map of the European Union's growth); English Literature 10 / 30 / 792 (21 poems and 21 passages
     of fiction and drama, from Shakespeare to Faulkner, all in the public domain,
     every question written by hand).
-    Free-response questions are not covered.
+    The three histories have 24 source sets each (a document, a historian's passage, a
+    chart or a table with three questions). Eight math and science courses, the SAT suite and ACT Math have
+    questions of several steps that practice tests set aside as their hardest.
+  - **Free response:** 100 tasks across all nineteen AP courses (document-based questions,
+    essays, long and short problems, investigations), each with the exam's point structure
+    as a checklist and a model answer. The student marks the work; the app does not grade
+    writing.
   - No copyrighted College Board or ACT, Inc. material.
 - **Learning:** an optional placement check at onboarding, "Recommended for you"
   picks and Smart practice that adapts difficulty, per-question lesson resume, an

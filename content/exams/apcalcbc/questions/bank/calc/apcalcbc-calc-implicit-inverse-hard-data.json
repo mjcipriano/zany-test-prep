@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "At which points is the line tangent to the curve x² − xy + y² = 12 horizontal?",
+    "prompt": "At which points is the line tangent to the curve x² − xy + y² = 3 horizontal?",
     "choices": [
       {
         "id": "A",
-        "text": "(2, −4) and (−2, 4)",
-        "rationale": "Check the sign: these points are not on the curve."
-      },
-      {
-        "id": "B",
-        "text": "(2, 4) and (−2, −4)",
+        "text": "(1, 2) and (−1, −2)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "(1, −2) and (−1, 2)",
+        "rationale": "At (1, −2) the left side of the equation is 7, so these points are not on the curve."
+      },
+      {
         "id": "C",
-        "text": "(4, 2) and (−4, −2)",
-        "rationale": "At these points the denominator of dy/dx is 0, so the tangent is vertical."
+        "text": "(2, −1) and (−2, 1)",
+        "rationale": "At (2, −1) the left side of the equation is 7, so these points are not on the curve."
       },
       {
         "id": "D",
-        "text": "(4, −2) and (−4, 2)",
-        "rationale": "Check the sign: these points are not on the curve."
+        "text": "(2, 1) and (−2, −1)",
+        "rationale": "At these points the denominator of dy/dx is 0, so the tangent is vertical."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Implicit differentiation gives dy/dx = −(2x − y)/(−x + 2y). The tangent is horizontal where 2x − y = 0, so y = 2x. Substituting in the curve gives 3x² = 12, and the points are (2, 4) and (−2, −4).",
+    "correct_choice": "A",
+    "explanation": "Implicit differentiation gives dy/dx = −(2x − y)/(−x + 2y). The tangent is horizontal where 2x − y = 0, so y = 2x. Substituting in the curve gives 3x² = 3, and the points are (1, 2) and (−1, −2).",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:implicit_tangents"
     ],
-    "answer_verification": "(2, 4) and (−2, −4)"
+    "answer_verification": "(1, 2) and (−1, −2)"
   },
   {
     "question_id": "apcalcbc-calc-implicit-inverse-hard-d0002",
@@ -55,37 +55,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "If x² + y² = 25, what is d²y/dx² at the point (3, 4)?",
+    "prompt": "If y² = 6x, what is d²y/dx² at the point (3/2, 3)?",
     "choices": [
       {
         "id": "A",
-        "text": "−3/4",
-        "rationale": "That is dy/dx."
-      },
-      {
-        "id": "B",
-        "text": "25/64",
-        "rationale": "Check the sign: this half of the circle bends the other way."
-      },
-      {
-        "id": "C",
-        "text": "−25/64",
+        "text": "−1/3",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "−4/3",
+        "rationale": "dy/dx is 6/(2y)."
+      },
+      {
+        "id": "C",
+        "text": "1/3",
+        "rationale": "Check the sign: differentiating 1/y gives −1/y²."
+      },
+      {
         "id": "D",
-        "text": "−1/4",
-        "rationale": "y also changes with x: use the quotient rule on −x/y."
+        "text": "1/9",
+        "rationale": "Square the constant and check the sign."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "dy/dx = −x/y and d²y/dx² = −(y − x·y′)/y² = −(x² + y²)/y³. At the point this is −25/64.",
+    "correct_choice": "A",
+    "explanation": "dy/dx = 3/y and d²y/dx² = −(3/y²)·y′ = −9/y³. At the point this is −1/3.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:implicit_second"
     ],
-    "answer_verification": "−25/64"
+    "answer_verification": "−1/3"
   },
   {
     "question_id": "apcalcbc-calc-implicit-inverse-hard-d0003",
@@ -99,31 +99,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "multistep",
-    "prompt": "The differentiable function f is increasing, and selected values are given in the table. Let g be the inverse of f. What value does the line tangent to the graph of g at x = 2 give as an approximation of g(2.3)?",
+    "prompt": "The differentiable function f is increasing, and selected values are given in the table. Let g be the inverse of f. What value does the line tangent to the graph of g at x = 7 give as an approximation of g(7.2)?",
     "choices": [
       {
         "id": "A",
-        "text": "1.15",
-        "rationale": "The slope is 1/f′(g(2)) = 1/f′(1), not 1/f′(2)."
-      },
-      {
-        "id": "B",
-        "text": "1.075",
+        "text": "2.05",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "7.05",
+        "rationale": "g(7) is the input at which f equals 7."
+      },
+      {
         "id": "C",
-        "text": "2.075",
-        "rationale": "g(2) is the input at which f equals 2."
+        "text": "2.04",
+        "rationale": "The slope is 1/f′(g(7)) = 1/f′(2), not 1/f′(7)."
       },
       {
         "id": "D",
-        "text": "2.2",
+        "text": "2.8",
         "rationale": "The slope of the inverse is the reciprocal of f′."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f(1) = 2, so g(2) = 1 and g′(2) = 1/f′(1) = 1/4. The line gives 1 + 0.3/4 = 1.075.",
+    "correct_choice": "A",
+    "explanation": "f(2) = 7, so g(7) = 2 and g′(7) = 1/f′(2) = 1/4. The line gives 2 + 0.2/4 = 2.05.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -140,23 +140,23 @@
         ],
         "rows": [
           [
-            "1",
             "2",
+            "7",
             "4"
           ],
           [
-            "2",
-            "8",
-            "2"
+            "7",
+            "13",
+            "5"
           ],
           [
-            "3",
-            "13",
-            "3"
+            "8",
+            "19",
+            "5"
           ]
         ]
       }
     },
-    "answer_verification": "1.075"
+    "answer_verification": "2.05"
   }
 ]

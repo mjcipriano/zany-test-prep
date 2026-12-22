@@ -379,6 +379,33 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   measurements. The validator counts them (`figures_without_alt`) and requires `alt`
   on every graph and diagram.
 
+## Rules from the second readings of December 2026
+
+- **A set of questions on one source** never lets one question answer another: no wrong
+  option names the event that is the next question's answer, and the stem of one does not
+  state the answer of another. The right letters of a set are drawn independently.
+- **Numeric options:** no option is ruled out by its sign alone, by being negative where a
+  length or a count is asked, or by being the only whole number; the right answer is not
+  always the largest or the smallest. "Farthest" and "greatest" need more than one candidate.
+  Every option uses the number the question asks about, and P-values are ranked by P, not by t.
+- **A question of several steps** joins ideas; it is not one idea with more arithmetic. Its
+  setting must be possible: check speeds, prices, sizes, and that a printed P-value or margin
+  of error fits the printed sample size.
+- **Every wrong option has its own note** that says what choosing it would mean in this
+  question. "This is accurate, but does not..." repeated is not a note.
+- **A wrong cause must be wrong.** An option that a historian could defend as a contributing
+  cause is replaced.
+- **Invented people** have ordinary names; double-barreled surnames in every text read as
+  machine-written. Texts and model answers do not end on a maxim, and "not X but Y" is rare.
+- **Free response:** the rubric accepts every correct method and says so; it names the common
+  answer that does not earn the point; a later part says whether it accepts work that follows
+  from an earlier slip. The model answer earns every row, and a quotation in it is checked.
+- **A table fits a phone:** about 320 by the estimate in `test_ap_data.py`. Put the long
+  names in rows and the short ones in columns. A chart with nine years is a line graph: bar
+  labels break when a slot is narrower than the word.
+- **A folded list of sources** shows only titles, so every part of a set of four or more has
+  one, and it does not clash with the numbers the task uses ("Source 2").
+
 ## Checklist before a content change is done
 
 ```bash
