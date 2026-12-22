@@ -250,7 +250,7 @@ def demand_schedule(rng, d):
     if MR[k - 1] - MR[k] < 3 or MR[k - 1] < 3:
         raise Degenerate
     c = rng.randint(max(1, MR[k] + 1), MR[k - 1] - 1)
-    return ask(rng, f"Each unit costs the monopolist ${c} to make, and it charges one price. Which price earns the most profit?", f"${P[k - 1]}", [(f"${P[j]}", f"There the profit is ${(P[j] - c) * (j + 1)}." if P[j] >= c else "There it would sell below cost.") for j in range(6) if j != k - 1 and abs(j - k + 1) <= 2] + [(f"${c}", "At that price the profit is zero.")],
+    return ask(rng, f"Each unit costs the monopolist ${c} to make, and it charges one price. Which price earns the most profit?", f"${P[k - 1]}", [(f"${P[j]}", f"There the profit is ${(P[j] - c) * (j + 1)}." if P[j] >= c else "There it would sell below cost.") for j in range(6) if j != k - 1],
                f"Marginal revenue is ${MR[k - 1]} for unit {k} and ${MR[k]} for the next, against a cost of ${c}. It sells {k} units at ${P[k - 1]}.".replace("$-", "−$"), stim, rank=False)
 
 
