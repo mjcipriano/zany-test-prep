@@ -733,7 +733,7 @@ class OrderTests(unittest.TestCase):
         code = ("import random, sys, zlib; sys.path.insert(0, 'tools')\n"
                 "from content_gen import ap_data, registry\n"
                 "rng = random.Random(5)\n"
-                "out = [repr(registry.run_family(fn, rng, d)) for rows in ap_data.load().values() for _, fn, _ in rows for d in registry.DIFFICULTIES for _ in range(3)]\n"
+                "out = [repr(registry.run_family(fn, rng, d)) for rows in ap_data.load().values() for _, fn, n in rows for d in registry.DIFFICULTIES if not isinstance(n, dict) or n.get(d) for _ in range(3)]\n"
                 "print(zlib.crc32(''.join(out).encode()))")
         runs = {subprocess.run([sys.executable, "-c", code], cwd=helpers.ROOT, env={**os.environ, "PYTHONHASHSEED": seed}, capture_output=True, text=True, check=True).stdout for seed in ("1", "2", "3")}
         self.assertEqual(len(runs), 1, runs)

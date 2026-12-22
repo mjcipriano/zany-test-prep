@@ -116,6 +116,12 @@ tables and diagrams for Biology, Chemistry, Psychology, Government and Human Geo
 (`ap_data*.py`), and practice tests that set aside a share for them (27 of 60, 20 of 60,
 24 of 75, 18 of 55 and 18 of 60). They are single questions, not sets of four or five on
 one experiment. Environmental Science and the histories are unchanged.
+Version 3.18.0 begins D: 524 questions for Physics 1 (functional dependence, answers in
+symbols, claims with reasons), Microeconomics and Macroeconomics (chains of cause and
+effect, schedules, a price basket, a GDP table, a bank's balance sheet) and Computer
+Science Principles (programs to complete, test and compare), and practice tests that set
+aside a share for them (14 of 42, 18 of 60, 18 of 60 and 12 of 70). Statistics,
+Precalculus and the wording-only parts of D are unchanged.
 A practice-test share may now name a skill, and the three Reading and Writing
 domains that the bank fills unevenly are divided among their official skills, so
 Information and Ideas is no longer six parts in seven graph questions. Everything else

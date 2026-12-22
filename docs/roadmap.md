@@ -32,6 +32,9 @@ lists errors to fix first, gaps that run across exams, and a suggested order of 
   described below). These four are also among the smallest courses, so questions on a topic repeat the same
   concepts from different angles. In these courses a "which situation illustrates X"
   question still takes its wrong options from situations written for other terms.
+- **Reasoning questions are a start.** Physics 1, both economics courses and Computer
+  Science Principles have 93 to 204 each since v3.18.0. Most of each bank is still
+  calculation or term matching, and Statistics and Precalculus have none of this kind.
 - **AP English Language is small.** Nine reading passages and six drafts give 396
   questions, all written by hand; the real section has five passages and 45 questions,
   so a practice test repeats material after a few sittings. A practice test deals two

@@ -26,7 +26,22 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.17.0)
+## Latest state (v3.18.0)
+
+Branch `content/reasoning`, 22 December 2026.
+
+- **524 reasoning questions**: AP Physics 1 (204), Microeconomics (112), Macroeconomics
+  (115) and Computer Science Principles (93): `ap_reason*.py`. Practice tests set aside 14,
+  18, 18 and 12 for them. 13 lessons' skills gained a screen on the method. No earlier
+  question changed.
+- **Checked by another route** (`test_ap_reason.py`): each formula against numbers found
+  another way, each scaling exponent against its printed law, most cause-and-effect chains
+  against a solved market, every table by brute force, every program by running it. This
+  found a hiring question whose best answer was to hire no one; fixed.
+- The chains that are not one market (crowding out, exchange rates, long-run adjustment)
+  were checked by reading only.
+
+## Earlier: v3.17.0
 
 Branch `content/ap-data`, 22 December 2026.
 

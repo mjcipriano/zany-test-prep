@@ -247,9 +247,10 @@ COURSES = [
             ("oscillations", "Unit 7 · Oscillations", ["shm_period", "shm_energy"]),
             ("fluids", "Unit 8 · Fluids", ["pressure_buoyancy", "fluid_flow"])],
            # 42 questions in 85 minutes from the May 2027 exam on (40 in 80 before).
-           [("Section I · Multiple choice", 42, 85)],
+           [("Section I · Multiple choice", 42, 85, {"quotas": [{"tag": "reasoning", "count": 14}]})],
            "This mirrors the multiple-choice section of the exam: 42 questions in 85 minutes, calculator allowed. "
-           "The free-response section is not included.\n", bank_per_tier=16, stems=True),
+           "The last 14 ask for reasoning rather than a calculation: how one quantity depends on another, answers "
+           "in symbols, and claims with their reasons. The free-response section is not included.\n", bank_per_tier=16, stems=True),
     Course("apchem", "AP Chem", "AP Chemistry", "Atoms to electrochemistry", 20261205,
            ("chemistry", "Chemistry"), "chem",
            [("atomic_structure", "Unit 1 · Atomic Structure & Properties",

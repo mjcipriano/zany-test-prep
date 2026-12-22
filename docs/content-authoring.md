@@ -132,6 +132,11 @@ It prefers a new question or a new answer to the same one over new numbers. Ever
 carries the tag `data-question`; the course's module sets a number of them aside with
 `quotas`, and the app counts those toward their units' shares and shows them last.
 
+`ap_reason.py` and its three modules hold reasoning questions for Physics 1, economics and
+Computer Science Principles, registered the same way with the tag `reasoning`. The count in
+a row may be a dictionary of tiers. `tools/tests/test_ap_reason.py` checks them: formulas on
+numbers, markets by solving them, programs by running them.
+
 A new family also needs a rule in `tools/tests/test_ap_data.py`, which works the key out a
 second time from the stored table or figure.
 

@@ -1,6 +1,6 @@
 # Handoff: where the project stands and what to do next
 
-Written at v3.15.3 and updated at v3.17.0 (22 December 2026) for whoever picks the work up next, person or
+Written at v3.15.3 and updated at v3.18.0 (22 December 2026) for whoever picks the work up next, person or
 agent. Read `CLAUDE.md` first for the working rules; this file is the to-do list and
 the things learned the hard way. Keep it current: strike an item when it is done and
 say where the evidence is.
@@ -57,7 +57,8 @@ it does not replace a hand on a screen.
 ### 4. The content gaps in `docs/gap-report.md`
 
 Follow "A suggested order of work" there. Done since: ACT Science at the test's six sets
-(v3.16.0); data questions for five AP courses (v3.17.0). The largest open items: about 400
+(v3.16.0); data questions for five AP courses (v3.17.0);
+reasoning questions for Physics 1, economics and Computer Science Principles (v3.18.0). The largest open items: about 400
 more SAT short texts, a PSAT and PSAT 8/9 that differ from the SAT in more than length, a
 hard tier that is harder in kind, source sets for the three AP histories, several data
 questions on one study (and any for Environmental Science beyond its tables and graphs),

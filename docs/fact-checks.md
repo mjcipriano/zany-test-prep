@@ -347,6 +347,12 @@ threat. That page reports a dispute over how large the effect is outside the lab
 "can lower performance" is now "may lower performance". Resilience, selective attention and
 gratitude were not looked up.
 
+**Reasoning questions (v3.18.0).** They rest on textbook laws and models: the Physics 1
+equations, supply and demand, aggregate demand and supply, loanable funds, the money and
+currency markets, Boolean algebra. The formulas, tables and programs were checked by
+computing them; none of the laws was looked up separately. The market data, firms and banks
+are invented.
+
 ## Left as invented, by design
 
 Studies, researchers, towns and characters in the short texts are invented unless named

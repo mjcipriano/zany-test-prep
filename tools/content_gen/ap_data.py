@@ -20,9 +20,11 @@ from .ap_core import Degenerate, by_rank, numeric_values, retrying, text
 TAG = "data-question"
 SUB = "data_analysis"
 DATA: dict = {}
+# The subskill of the courses whose questions here are reasoning, not data (ap_reason.py).
+SUB_OF = {"apphysics1": "reasoning", "apmicro": "reasoning", "apmacro": "reasoning", "apcsp": "reasoning"}
 
 
-def ask(rng, prompt, right, wrong, why, stim, *, tags=(), est=90, rank=True):
+def ask(rng, prompt, right, wrong, why, stim=None, *, tags=(), est=90, rank=True, tag=TAG, sub=SUB, qtype="data_interpretation"):
     """A question on ``stim``. ``wrong`` holds ``(option, note)`` pairs, best first; ones that
     repeat the answer or each other are dropped, and a draw left with fewer than three is
     drawn again. ``rank=False`` keeps to the wrong answers given, where a slip of the decimal
@@ -42,8 +44,8 @@ def ask(rng, prompt, right, wrong, why, stim, *, tags=(), est=90, rank=True):
         if len(set(values)) < len(values):
             raise Degenerate("two options are equal")
         kept = by_rank(rng, right, kept)
-    return text(rng, prompt, right, kept, sub=SUB, why=why, est=est, tags=[TAG, *tags], stim=stim,
-                qtype="data_interpretation")
+    return text(rng, prompt, right, kept, sub=sub, why=why, est=est, tags=[tag, *tags], stim=stim,
+                qtype=qtype)
 
 
 def both_ways(verdicts, reasons, right_verdict, right_reason, notes):
@@ -55,6 +57,8 @@ def both_ways(verdicts, reasons, right_verdict, right_reason, notes):
 
 
 def course(exam_id, *rows):
+    """Register ``(skill, family, count)`` rows; ``count`` is a number for every tier or a
+    dictionary of tiers."""
     DATA.setdefault(exam_id, []).extend((skill, retrying(fn), n) for skill, fn, n in rows)
 
 
@@ -106,9 +110,37 @@ SCREENS = {
                     ["Lower flat part: melting. Upper flat part: boiling.", "For one mole, the length of a flat part is the enthalpy of that change.", "On a flat part potential energy rises; average kinetic energy does not."]),
     "buffers_titrations": ("Reading a titration curve", "Find the steepest part first. Its middle is the equivalence point, where moles of base equal moles of acid.",
                            ["Halfway to the equivalence point of a weak acid, pH = pKa.", "Weak acid with strong base: pH above 7 at the equivalence point.", "Strong acid with strong base: pH 7 there."]),
+    # Physics 1, economics and Computer Science Principles (ap_reason.py)
+    "work_power": ("Reasoning with proportions", "Many questions give no numbers. Write the law, then ask what each change does to it.",
+                   ["K = ½mv²: double v and K is 4 times as large; double m and K doubles.", "Two changes at once: multiply the two factors.", "To keep a quantity the same, the second change must cancel the first.", "A variable that is not in the law does not matter."]),
+    "circular_gravity": ("Squares and inverse squares", "In F = Gm₁m₂/r² the distance is squared and in the denominator.",
+                         ["Double r: F is 1/4 of what it was.", "Measure r from the center of a planet, not from its surface.", "In F = mv²/r, double v and F is 4 times as large; double r and F is halved."]),
+    "shm_period": ("Square roots in a law", "In T = 2π√(m/k) and T = 2π√(L/g) the changes come under a square root.",
+                   ["4 times the mass on a spring: 2 times the period.", "The amplitude does not change the period.", "The mass of a pendulum's bob does not change its period."]),
+    "mic_markets": ("When both curves shift", "Take one shift at a time and write down what it does to price and to quantity.",
+                    ["Demand and supply both rise: quantity rises, price uncertain.", "Demand rises and supply falls: price rises, quantity uncertain.", "Where the two shifts pull apart, the larger one decides."]),
+    "mic_production": ("Reading a production schedule", "Marginal product is the change in output from one more worker.",
+                       ["Diminishing returns begin with the first worker who adds less than the one before.", "Hire while marginal product × price is at least the wage."]),
+    "mic_costs": ("Reading a cost schedule", "The cost of making nothing is the fixed cost.",
+                  ["Marginal cost: the change in total cost from one more unit.", "Average variable cost: (total − fixed) ÷ quantity.", "A price-taking firm keeps producing while price is at least marginal cost, if the price covers average variable cost."]),
+    "mic_imperfect": ("Reading a demand schedule", "A monopolist with one price must lower it on every unit to sell one more.",
+                      ["Total revenue = price × quantity.", "Marginal revenue is the change in total revenue, and it is less than the price.", "Produce while marginal revenue is at least marginal cost, then charge what buyers will pay for that quantity."]),
+    "mac_monetary": ("Following a chain", "A policy moves one market, whose result moves the next.",
+                     ["Policy rate falls → market interest rates fall → bond prices rise.", "Lower interest rates → more investment → aggregate demand shifts right.", "Lower returns → funds leave → the currency loses value → net exports rise."]),
+    "mac_basics": ("When both curves shift", "Take one shift at a time and write down what it does to price and to quantity.",
+                   ["Demand and supply both rise: quantity rises, price uncertain.", "Demand rises and supply falls: price rises, quantity uncertain."]),
+    "mac_money": ("Reading a bank's balance sheet", "Assets are what the bank owns; liabilities are what it owes. The two sides add to the same total once the owners' equity is counted.",
+                  ["Required reserves = the requirement × deposits.", "Excess reserves = reserves − required reserves. One bank can lend this much.", "The whole system can create up to excess reserves ÷ the requirement."]),
+    "csp_development": ("Choosing a test", "A program can pass many tests and still be wrong. Look for the input where it would go wrong.",
+                        ["Test the boundary: at 18, is the condition > 18 or ≥ 18?", "Test lists of negative numbers when a program starts from 0.", "A test shows an error only if the program's answer differs from the right one."]),
+    "csp_tracing": ("Conditions that mean the same", "Two conditions are the same if they agree for every combination of true and false.",
+                    ["NOT(a AND b) is the same as (NOT a) OR (NOT b).", "NOT(a OR b) is the same as (NOT a) AND (NOT b).", "NOT(n > 5) is the same as n ≤ 5."]),
+    "csp_algorithms": ("Steps at the same time", "Independent steps can run at the same time on several processors.",
+                       ["One processor: add up the steps.", "Two processors: the time is the longer of the two loads.", "A step that must come first cannot be shared; it is added to the rest."]),
 }
 
 
 def load():
-    from . import ap_data_bio, ap_data_chem, ap_data_psych, ap_data_social  # noqa: F401  (each fills DATA)
+    from . import (ap_data_bio, ap_data_chem, ap_data_psych, ap_data_social, ap_reason_csp,  # noqa: F401  (each fills DATA)
+                   ap_reason_econ, ap_reason_physics)  # noqa: F401
     return DATA

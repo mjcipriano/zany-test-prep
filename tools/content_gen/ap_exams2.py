@@ -55,26 +55,28 @@ CONCEPT_COURSES = [
      "graphs. The real exam also uses maps and diagrams, which are not drawn here. The free-response section is "
      "not included.\n", {}),
     ("macro_gen", "apmacro", "AP Macro", "AP Macroeconomics", "Output, prices, money & trade", 20261222,
-     ("macroeconomics", "Macroeconomics"), "mac", [("Section I · Multiple choice", 60, 70)],
+     ("macroeconomics", "Macroeconomics"), "mac", [("Section I · Multiple choice", 60, 70, {"quotas": [{"tag": "reasoning", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
      "concepts, recognize them in situations, do the course's standard calculations and read its graphs: "
      "production possibilities, aggregate demand and supply, the money market, the market for reserves, loanable "
-     "funds, the Phillips curve and foreign exchange. Bank balance sheets are not drawn. The free-response "
-     "section is not included.\n", {}),
+     "funds, the Phillips curve and foreign exchange. The last 18 follow a change through one market or several, "
+     "or work from a table. The free-response section is not included.\n", {}),
     ("micro_gen", "apmicro", "AP Micro", "AP Microeconomics", "Markets, firms & market failure", 20261223,
-     ("microeconomics", "Microeconomics"), "mic", [("Section I · Multiple choice", 60, 70)],
+     ("microeconomics", "Microeconomics"), "mic", [("Section I · Multiple choice", 60, 70, {"quotas": [{"tag": "reasoning", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
      "concepts, recognize them in situations, do the course's standard calculations and read its graphs: supply "
      "and demand, price controls, a tax, a competitive firm's cost curves, monopoly, monopolistic competition, "
      "a labor market with one employer, externalities and Lorenz curves. Payoff matrices and long-run cost "
-     "curves are not drawn. The free-response section is not included.\n", {}),
+     "curves are not drawn. The last 18 follow a change to its results, or work from a table. The free-response "
+     "section is not included.\n", {}),
     ("csp_gen", "apcsp", "AP CSP", "AP Computer Science Principles", "Programs, data & the Internet", 20261224,
      ("computer_science", "Computer Science"), "csp",
      [("End-of-course exam · Multiple choice", 70, 120,
-       {"sets": [{"tag": "reading", "count": 1, "size": 5}], "quotas": [{"tag": "select-two", "count": 8}]})],
+       {"sets": [{"tag": "reading", "count": 1, "size": 5}], "quotas": [{"tag": "reasoning", "count": 12}, {"tag": "select-two", "count": 8}]})],
      "This mirrors the end-of-course exam: 70 questions in 120 minutes, four choices each. As on the exam, one set "
      "of five questions follows a passage about a computing innovation, 57 single questions cover the five big "
-     "ideas (programs in the exam's pseudocode and robot programs among them), and the last eight ask for two "
+     "ideas (programs in the exam's pseudocode and robot programs among them; the last 12 ask you to complete, "
+     "test and compare programs or to reason about a design), and the final eight ask for two "
      "correct answers. On the exam you tick two options; here the four statements are numbered and you choose "
      "the pair. The Create performance task is not included.\n", {}),
 ]
