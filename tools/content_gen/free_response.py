@@ -38,6 +38,17 @@ def items(exam_id) -> list:
     return out
 
 
+def _figure_problems(stim) -> list:
+    """Every fault the figure builder's checker finds in a stimulus or the parts of a set."""
+    from . import figures
+    if not stim:
+        return []
+    out = list(figures.validate(stim["figure"])) if stim.get("figure") else []
+    for part in stim.get("parts", []):
+        out += _figure_problems(part)
+    return out
+
+
 def problems(exam_id, tasks, skills=None) -> list:
     """What is wrong with the shape of an exam's tasks, as a list of sentences."""
     bad, seen = [], set()
@@ -55,10 +66,12 @@ def problems(exam_id, tasks, skills=None) -> list:
             bad.append(f"{where}: minutes")
         if not t["parts"]:
             bad.append(f"{where}: no parts")
+        bad += [f"{where}: {e}" for e in _figure_problems(t.get("stimulus"))]
         for p in t["parts"]:
             if set(p) - {"answer_stimulus"} != {"label", "prompt", "rubric", "answer"} or not all(str(p[k]).strip() for k in ("prompt", "answer")):
                 bad.append(f"{where} part {p.get('label')}: needs label, prompt, rubric and answer")
-            elif not p["rubric"] or any(set(r) != {"points", "text"} or r["points"] < 1 or not r["text"].strip() for r in p["rubric"]):
+            bad += [f"{where} part {p.get('label')}: {e}" for e in _figure_problems(p.get("answer_stimulus"))]
+            if not p.get("rubric") or any(set(r) != {"points", "text"} or r["points"] < 1 or not r["text"].strip() for r in p["rubric"]):
                 bad.append(f"{where} part {p['label']}: rubric rows need points and text")
     return bad
 

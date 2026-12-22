@@ -5,7 +5,7 @@ exams = sys.argv[1:] or sorted(os.path.basename(p).split('.')[0] for p in glob.g
 for ex in exams:
     d = json.load(open(root + ex + '.bundle.json'))
     qs = d['questions'] if isinstance(d['questions'], list) else list(d['questions'].values())
-    mc = [q for q in qs if q.get('question_type') == 'multiple_choice']
+    mc = [q for q in qs if q.get('question_type') == 'multiple_choice' or 'source-set' in q.get('tags', [])]
     right = collections.defaultdict(set)
     for q in mc:
         c = next(ch['text'] for ch in q['choices'] if ch['id'] == q['correct_choice'])
