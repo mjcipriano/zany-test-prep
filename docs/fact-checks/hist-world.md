@@ -77,7 +77,7 @@ summaries of them, so nothing was quoted. Ibn Battuta is reported in a secondary
 | Owen on treatment and profit | W: Robert Owen | confirmed |
 | Opium balanced Britain's tea purchases; terms of 1842 | W: History of opium in China; W: Treaty of Nanking; W: Lin Zexu | confirmed |
 | Treaty texts, signatures, wars, confiscations | W: Treaty of Waitangi | confirmed |
-| Khama in London, 1895; Samori; Yaa Asantewaa | W: Khama III; W: Samori Ture; W: Yaa Asantewaa | confirmed |
+| Khama in London, 1895; Yaa Asantewaa | W: Khama III; W: Yaa Asantewaa | confirmed |
 | War of 1899 to 1902, at least 200,000 civilian deaths | W: Philippine–American War | confirmed |
 | Native Hawaiians about 71,000 in 1853; disease | W: Demographic history of Hawaii; W: Native Hawaiians | confirmed; "smallpox in 1853" cut |
 | Contract labor after abolition | W: Coolie | confirmed; it does not mention Hawaii |
@@ -103,3 +103,47 @@ New Deal, the Nuremberg Laws, the Luddites and Chartists, Menelik at Adwa, Brazi
 Chernobyl, Bhopal, the WTO's date, the oil embargo, and Muhammad Ali's state industry.
 That sugar planters in Hawaii first brought in Chinese contract workers in the 1850s rests on the
 king's own speech.
+
+## Blind reading (December 22, 2026)
+
+All 72 questions were answered from the sheet by a reader who had not seen the keys: 72 of 72 agree. The doubts led to
+these changes. The number of questions is the same. One key was reworded because it could be contested (equiano-traders)
+and one because it was inexact (un-membership); no other key changed in meaning.
+
+| Set | Change |
+|---|---|
+| inca-resettlement | The third question said "loyal colonists", a hint at the first answer, and "a later empire", which ruled out two options by date; it now asks for another state between 1450 and 1750 |
+| song-loyalist-prison | An option in the third question named the Mongols, the answer to the second; reworded |
+| envoy-at-vijayanagara | The Delhi Sultanate is "of northern India", not "to its north": the Bahmani Sultanate lay between |
+| desert-as-a-road | A stock phrase in the passage ("in the middle of nowhere") replaced |
+| safavid-conversion | Isabella and Columbus had nothing to do with religion; replaced by Charles V and the peace of 1555 |
+| da-gama-gifts | The third question repeated the answer to the first (few goods that merchants wanted); reworded |
+| equiano-traders | The crops are named, since cotton on Equiano's list is not evidence of American plants. The third key said the trade did not rest on "African custom", but he says his own people sold captives under their rules; the key is now that Africans had laws and the traders broke them |
+| manufacturing-shares | An option on epidemics killing half of India replaced |
+| osaka-mill-girls | An option that the source refuted at a glance replaced by a true but lesser limit |
+| lin-opium-letter | Two options nobody would choose replaced |
+| waitangi-debate | All three wrong leaders fought Europeans, so the key stood out; Samori replaced by Lobengula, who made a bargain |
+| depression-latin-america | "Walked to the cities to look for bread" cut to what the page says: they left for the cities |
+| presidents-on-asia | Two options that gave themselves away replaced (Vietnam under Japan, Soviet pride in "colonial") |
+| un-membership | New members "joined" the Non-Aligned Movement; five leaders founded it |
+| green-revolution-india | Three wrong options that the passage refuted word for word replaced by misreadings of it |
+| aids-relief-2003 | Three far-fetched options in the first and third questions replaced |
+
+Pages read for the changes (through WebFetch, which summarizes; no quotation rests on it):
+
+| Claim | Page | Result |
+|---|---|---|
+| 46,459 people left Chile's nitrate fields for the cities, 1930 to 1931 | W: Great Depression in Latin America | confirmed |
+| Peace of Augsburg: princes chose Lutheran or Catholic; Ferdinand negotiated for Charles V | W: Peace of Augsburg | confirmed |
+| United States recognized the State of Vietnam, February 7, 1950 | W: State of Vietnam | confirmed |
+| UN vote on Afghanistan, January 1980: Bulgaria, Czechoslovakia, East Germany, Hungary and Poland among the 18 against; Romania absent or not voting | Christian Science Monitor, January 16, 1980 | confirmed |
+| Lobengula gave Rudd's party mining rights for money and weapons, then protested to the queen | W: Lobengula | confirmed |
+| Raw Indian cotton shipped to British mills | W: Economy of India under the British Raj | confirmed; it does not say how much cotton India grew |
+| Opium banned in China from 1729 and 1796; low demand for European goods | W: First Opium War | confirmed; that no treaty covered the trade is inferred from its account of refused embassies |
+| Non-Aligned Movement founded at Belgrade, 1961; African states joined in 1961, 1964 and later | W: Non-Aligned Movement | confirmed |
+| Bahmani Sultanate between Delhi and Vijayanagara, 1347 to 1527 | W: Bahmani Sultanate | confirmed |
+| Askia Muhammad, 1493 to 1528, allied with Timbuktu's scholars | W: Askia Muhammad I | confirmed |
+| The speech of January 28, 2003 turned from AIDS to Iraq | W: 2003 State of the Union Address | confirmed |
+
+The new options have not had a blind reading of their own. Still open: in the easy sets, a few questions (Calicut's wealth,
+Lin's moral appeal) can be answered by a careful reader of the options alone.
