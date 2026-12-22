@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "The mean of 11 numbers is 54. When 3 of the numbers are removed, the mean of the remaining numbers is 51. What is the mean of the 3 numbers that were removed?",
+    "prompt": "The mean of 13 numbers is 21. When 3 of the numbers are removed, the mean of the remaining numbers is 27. What is the mean of the 3 numbers that were removed?",
     "choices": [
       {
         "id": "A",
-        "text": "51",
-        "rationale": "This is the mean of the numbers that remain."
-      },
-      {
-        "id": "B",
-        "text": "87",
-        "rationale": "Divide the difference between the sums by 3."
-      },
-      {
-        "id": "C",
-        "text": "186",
+        "text": "3",
         "rationale": "This is the sum of the 3 numbers."
       },
       {
-        "id": "D",
-        "text": "62",
+        "id": "B",
+        "text": "1",
         "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "15",
+        "rationale": "This would be right if half of the numbers were removed."
+      },
+      {
+        "id": "D",
+        "text": "27",
+        "rationale": "This is the mean of the numbers that remain."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "All the numbers add to 11 × 54 = 594, and the 8 that remain add to 8 × 51 = 408. The removed ones add to 594 − 408 = 186, so their mean is 186/3 = 62.",
+    "correct_choice": "B",
+    "explanation": "All the numbers add to 13 × 21 = 273, and the 10 that remain add to 10 × 27 = 270. The removed ones add to 273 − 270 = 3, so their mean is 3/3 = 1.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:st_mean"
     ],
-    "answer_verification": "62"
+    "answer_verification": "1"
   },
   {
     "question_id": "psat89-math-statistics-hard-d0002",
@@ -55,7 +55,7 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "35, 37, 26, 58, 13, 14, 40\nIn the given data set, the greatest value, 58, is replaced by 67. Which of the mean, the median and the range change?",
+    "prompt": "46, 37, 24, 27, 30\nIn the given data set, the least value, 24, is replaced by 22. Which of the mean, the median and the range change?",
     "choices": [
       {
         "id": "A",
@@ -64,22 +64,22 @@
       },
       {
         "id": "B",
+        "text": "The mean only",
+        "rationale": "The range changes too."
+      },
+      {
+        "id": "C",
         "text": "The mean, the median and the range",
         "rationale": "The median stays the same."
       },
       {
-        "id": "C",
+        "id": "D",
         "text": "The mean and the median only",
         "rationale": "The median stays the same. The range changes too."
-      },
-      {
-        "id": "D",
-        "text": "The mean only",
-        "rationale": "The range changes too."
       }
     ],
     "correct_choice": "A",
-    "explanation": "In order, the values are 13, 14, 26, 35, 37, 40, 58 before and 13, 14, 26, 35, 37, 40, 67 after. The mean goes from 31.9 to 33.1, the median is 35 both times, and the range goes from 45 to 54.",
+    "explanation": "In order, the values are 24, 27, 30, 37, 46 before and 22, 27, 30, 37, 46 after. The mean goes from 32.8 to 32.4, the median is 30 both times, and the range goes from 22 to 24.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -97,33 +97,18 @@
     "lesson_id": "psat89-math-statistics-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "student_produced",
     "subskill": "multistep",
-    "prompt": "The table shows the number of goals for a group of games, where n is a positive integer. The median number of goals is 4. What is the greatest possible value of n?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10",
-        "rationale": "With this value the median is no longer 4."
-      },
-      {
-        "id": "B",
-        "text": "24",
-        "rationale": "This adds the frequencies on the same side as n instead of subtracting them."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "13",
-        "rationale": "This leaves out the 4 games with exactly 4 goals."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "There are 13 games on one side of 4, 4 at 4, and 7 + n on the other side. The median stays at 4 while 7 + n is less than 13 + 4 = 17. The greatest whole number that allows this is n = 9.",
+    "prompt": "The table shows the number of pets for a group of households, where n is a positive integer. The median number of pets is 2. What is the greatest possible value of n?",
+    "answer": {
+      "type": "numeric",
+      "value": 4,
+      "accepted": [
+        "4"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "There are 4 households on one side of 2, 6 at 2, and 5 + n on the other side. The median stays at 2 while 5 + n is less than 4 + 6 = 10. The greatest whole number that allows this is n = 4.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -132,36 +117,35 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Number of goals and how many games had that number",
+        "caption": "Number of pets and how many households had that number",
         "headers": [
-          "Goals",
-          "Games"
+          "Pets",
+          "Households"
         ],
         "rows": [
           [
-            "2",
-            "n"
-          ],
-          [
-            "3",
-            "7"
-          ],
-          [
-            "4",
+            "1",
             "4"
           ],
           [
-            "5",
-            "7"
+            "2",
+            "6"
           ],
           [
-            "6",
-            "6"
+            "3",
+            "2"
+          ],
+          [
+            "4",
+            "3"
+          ],
+          [
+            "5",
+            "n"
           ]
         ]
       }
-    },
-    "answer_verification": "9"
+    }
   },
   {
     "question_id": "psat89-math-statistics-hard-d0004",
@@ -175,36 +159,36 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "A data set consists of the 4 numbers 10, 40, 34, 27 and one more number, x. The mean of all 5 numbers is 24. What value is the range of the 5 numbers?",
+    "prompt": "A data set consists of the 4 numbers 25, 33, 10, 30 and one more number, x. The mean of all 5 numbers is 23. What does the range of all 5 numbers equal?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "This is the value of x."
+        "text": "33",
+        "rationale": "This is the greatest value. Subtract the least one."
       },
       {
         "id": "B",
-        "text": "31",
-        "rationale": "Correct."
+        "text": "13",
+        "rationale": "This is the distance from the least value to the mean."
       },
       {
         "id": "C",
-        "text": "24",
-        "rationale": "This is the mean."
+        "text": "23",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "15",
-        "rationale": "This is the distance from the least value to the mean."
+        "text": "10",
+        "rationale": "This is the distance from the mean to the greatest value."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The 5 values add to 5 × 24 = 120, and the known ones add to 111, so x = 120 − 111 = 9. The greatest value is 40 and the least is 9, so the range is 40 − 9 = 31.",
+    "correct_choice": "C",
+    "explanation": "The 5 values add to 5 × 23 = 115, and the known ones add to 98, so x = 115 − 98 = 17. The greatest value is 33 and the least is 10, so the range is 33 − 10 = 23.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:st_center"
     ],
-    "answer_verification": "31"
+    "answer_verification": "23"
   }
 ]

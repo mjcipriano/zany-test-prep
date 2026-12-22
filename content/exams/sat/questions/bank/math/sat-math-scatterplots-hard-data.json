@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "A line of best fit for a scatterplot is y = 9m + 21, where y is the savings, in dollars, of a club, and m is the time in months. Which equation is the same line when t, the time in years, is used instead?",
+    "prompt": "A line of best fit for a scatterplot is y = 72t + 45, where y is the savings, in dollars, of a club, and t is the time in years. Which equation is the same line when m, the time in months, is used instead?",
     "choices": [
       {
         "id": "A",
-        "text": "y = 9t + 21",
-        "rationale": "There are 12 months in one of the years, so y changes more for each."
+        "text": "y = 864m + 45",
+        "rationale": "A month is shorter than a year, so y changes less for each."
       },
       {
         "id": "B",
-        "text": "y = 108t + 21",
-        "rationale": "Correct."
+        "text": "y = 72m + 540",
+        "rationale": "The slope depends on the unit of time, and the starting value, 45, does not."
       },
       {
         "id": "C",
-        "text": "y = (9/12)t + 21",
-        "rationale": "One of the years is longer than one of the months, so the slope is larger, not smaller."
+        "text": "y = 6m + 45",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "y = 108t + 252",
-        "rationale": "The starting value, 21, does not depend on the unit of time."
+        "text": "y = 6m + 15/4",
+        "rationale": "The starting value, 45, does not depend on the unit of time."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "There are 12 months in one of the years, so m is 12t. The slope becomes 9 × 12 = 108, and the value at time 0 stays 21.",
+    "correct_choice": "C",
+    "explanation": "There are 12 months in a year, so t is m/12. The slope becomes 72/12 = 6, and the value at time 0 stays 45.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:sp_units"
     ],
-    "answer_verification": "y = 108t + 21"
+    "answer_verification": "y = 6m + 45"
   },
   {
     "question_id": "sat-math-scatterplots-hard-d0002",
@@ -53,39 +53,23 @@
     "lesson_id": "sat-math-scatterplots-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "multistep",
-    "prompt": "A line of best fit for a scatterplot passes through the points (2, 42) and (6, 62). For the data point with x-coordinate 8, the actual y-value is 1 greater than the value the line predicts. What is the actual y-value of this data point?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "103",
-        "rationale": "The change of 20 is over 4, not over 1."
-      },
-      {
-        "id": "B",
-        "text": "53",
-        "rationale": "This starts at the first point but counts the distance from the second."
-      },
-      {
-        "id": "C",
-        "text": "71",
-        "rationale": "The actual value is greater than the predicted one."
-      },
-      {
-        "id": "D",
-        "text": "73",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The slope is (62 − 42)/(6 − 2) = 5. At x = 8 the line predicts 62 + 5 × 2 = 72. The actual value is 72 + 1 = 73.",
+    "prompt": "A line of best fit for a scatterplot passes through the points (4, 70) and (6, 84). For the data point with x-coordinate 17, the actual y-value is 3 greater than the value the line predicts. What is the actual y-value of this data point?",
+    "answer": {
+      "type": "numeric",
+      "value": 164,
+      "accepted": [
+        "164"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "The slope is (84 − 70)/(6 − 4) = 7. At x = 17 the line predicts 84 + 7 × 11 = 161. The actual value is 161 + 3 = 164.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:sp_residual"
-    ],
-    "answer_verification": "73"
+    ]
   },
   {
     "question_id": "sat-math-scatterplots-hard-d0003",
@@ -97,23 +81,39 @@
     "lesson_id": "sat-math-scatterplots-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "A line of best fit for a scatterplot passes through the points (4, 30) and (10, 66). For the data point with x-coordinate 11, the actual y-value is 6 less than the value the line predicts. What is the actual y-value of this data point?",
-    "answer": {
-      "type": "numeric",
-      "value": 66,
-      "accepted": [
-        "66"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "The slope is (66 − 30)/(10 − 4) = 6. At x = 11 the line predicts 66 + 6 × 1 = 72. The actual value is 72 − 6 = 66.",
+    "prompt": "A line of best fit for a scatterplot passes through the points (2, 38) and (5, 44). For the data point with x-coordinate 8, the actual y-value is 1 less than the value the line predicts. What is the actual y-value of this data point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "49",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "59",
+        "rationale": "From the second point, x changes by 3, not by 8."
+      },
+      {
+        "id": "C",
+        "text": "15",
+        "rationale": "This leaves out the y-intercept of the line, 34."
+      },
+      {
+        "id": "D",
+        "text": "51",
+        "rationale": "The actual value is less than the predicted one."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The slope is (44 − 38)/(5 − 2) = 2. At x = 8 the line predicts 44 + 2 × 3 = 50. The actual value is 50 − 1 = 49.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:sp_residual"
-    ]
+    ],
+    "answer_verification": "49"
   },
   {
     "question_id": "sat-math-scatterplots-hard-d0004",
@@ -127,31 +127,320 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "multistep",
-    "prompt": "The scatterplot shows the practice times, in hours, and scores of nine players, with a line of best fit. For how many of the nine is the actual score greater than the score that the line predicts?",
+    "prompt": "The scatterplot shows the masses, in grams, and lengths, in centimeters, of nine fish, with a line of best fit. For how many of the nine is the actual length greater than the length that the line predicts?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "One more point is on this side of the line."
+        "text": "4",
+        "rationale": "Two more points are on this side of the line."
       },
       {
         "id": "B",
-        "text": "4",
+        "text": "3",
+        "rationale": "These points are below the line."
+      },
+      {
+        "id": "C",
+        "text": "7",
+        "rationale": "One of these points is on the other side of the line."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The actual value is greater than the predicted one for each point above the line. The number of such points is 6.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "multistep",
+      "family:sp_points"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Length and mass, with a line of best fit",
+        "x_label": "Mass",
+        "y_label": "Length",
+        "x_min": 0,
+        "x_max": 10,
+        "y_min": 0,
+        "y_max": 28,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "y_ticks": [
+          0,
+          4,
+          8,
+          12,
+          16,
+          20,
+          24,
+          28
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                10,
+                22
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 6.8,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": 3.2,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": 12.2,
+            "color": "accent"
+          },
+          {
+            "x": 4,
+            "y": 12.1,
+            "color": "accent"
+          },
+          {
+            "x": 5,
+            "y": 16.2,
+            "color": "accent"
+          },
+          {
+            "x": 6,
+            "y": 11.2,
+            "color": "accent"
+          },
+          {
+            "x": 7,
+            "y": 18.1,
+            "color": "accent"
+          },
+          {
+            "x": 8,
+            "y": 20.1,
+            "color": "accent"
+          },
+          {
+            "x": 9,
+            "y": 15.8,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 9 points: (1, 6.8), (2, 3.2), (3, 12.2), (4, 12.1), (5, 16.2), (6, 11.2), (7, 18.1), (8, 20.1), (9, 15.8). The line runs from (0, 2) to (10, 22). Horizontal axis: Mass, 0 to 10. Vertical axis: Length, 0 to 28."
+      }
+    },
+    "answer_verification": "6"
+  },
+  {
+    "question_id": "sat-math-scatterplots-hard-d0005",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "sat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "multistep",
+    "prompt": "The scatterplot shows the ages, in years, and heights, in feet, of nine trees, with a line of best fit. What is the age, in years, of the tree whose actual height differs the most from the height that the line predicts?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9",
+        "rationale": "The point at 9 is the highest on the graph, but it is only 4 above the line."
+      },
+      {
+        "id": "B",
+        "text": "2",
         "rationale": "Correct."
       },
       {
         "id": "C",
+        "text": "3",
+        "rationale": "The point at 3 is 4 above the line."
+      },
+      {
+        "id": "D",
+        "text": "7",
+        "rationale": "The point at 7 is 4 below the line."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Compare the vertical distance from each point to the line. The greatest is 6, for the point at 2 on the horizontal axis.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "multistep",
+      "family:sp_points"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Height and age, with a line of best fit",
+        "x_label": "Age",
+        "y_label": "Height",
+        "x_min": 0,
+        "x_max": 10,
+        "y_min": 0,
+        "y_max": 40,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "y_ticks": [
+          0,
+          4,
+          8,
+          12,
+          16,
+          20,
+          24,
+          28,
+          32,
+          36,
+          40
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                6
+              ],
+              [
+                10,
+                36
+              ]
+            ],
+            "color": "ink"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 6.0,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": 6.0,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": 19.0,
+            "color": "accent"
+          },
+          {
+            "x": 4,
+            "y": 22.0,
+            "color": "accent"
+          },
+          {
+            "x": 5,
+            "y": 24.0,
+            "color": "accent"
+          },
+          {
+            "x": 6,
+            "y": 21.0,
+            "color": "accent"
+          },
+          {
+            "x": 7,
+            "y": 23.0,
+            "color": "accent"
+          },
+          {
+            "x": 8,
+            "y": 27.0,
+            "color": "accent"
+          },
+          {
+            "x": 9,
+            "y": 37.0,
+            "color": "accent"
+          }
+        ],
+        "alt": "Scatterplot of 9 points: (1, 6), (2, 6), (3, 19), (4, 22), (5, 24), (6, 21), (7, 23), (8, 27), (9, 37). The line runs from (0, 6) to (10, 36). Horizontal axis: Age, 0 to 10. Vertical axis: Height, 0 to 40."
+      }
+    },
+    "answer_verification": "2"
+  },
+  {
+    "question_id": "sat-math-scatterplots-hard-d0006",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "sat-math-scatterplots-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "multistep",
+    "prompt": "The scatterplot shows the practice times, in hours, and scores of nine players, with a line of best fit. For how many of the nine is the actual score less than the score that the line predicts?",
+    "choices": [
+      {
+        "id": "A",
         "text": "2",
         "rationale": "Two more points are on this side of the line."
       },
       {
+        "id": "B",
+        "text": "3",
+        "rationale": "One more point is on this side of the line."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "9",
-        "rationale": "The points are not all on the same side of the line."
+        "text": "5",
+        "rationale": "These points are above the line."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The actual value is greater than the predicted one for each point above the line. The number of such points is 4.",
+    "correct_choice": "C",
+    "explanation": "The actual value is less than the predicted one for each point below the line. The number of such points is 4.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -217,322 +506,49 @@
           },
           {
             "x": 2,
-            "y": 2.0,
-            "color": "accent"
-          },
-          {
-            "x": 3,
-            "y": 8.0,
-            "color": "accent"
-          },
-          {
-            "x": 4,
-            "y": 17.0,
-            "color": "accent"
-          },
-          {
-            "x": 5,
-            "y": 13.0,
-            "color": "accent"
-          },
-          {
-            "x": 6,
-            "y": 26.0,
-            "color": "accent"
-          },
-          {
-            "x": 7,
-            "y": 17.0,
-            "color": "accent"
-          },
-          {
-            "x": 8,
-            "y": 30.0,
-            "color": "accent"
-          },
-          {
-            "x": 9,
-            "y": 26.0,
-            "color": "accent"
-          }
-        ],
-        "alt": "Scatterplot of 9 points: (1, 8), (2, 2), (3, 8), (4, 17), (5, 13), (6, 26), (7, 17), (8, 30), (9, 26). The line runs from (0, 2) to (10, 32). Horizontal axis: Hours, 0 to 10. Vertical axis: Score, 0 to 40."
-      }
-    },
-    "answer_verification": "4"
-  },
-  {
-    "question_id": "sat-math-scatterplots-hard-d0005",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "sat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "multistep",
-    "prompt": "The scatterplot shows the ages, in years, and heights, in feet, of nine trees, with a line of best fit. For one of the nine, the actual height differs from the height that the line predicts by more than for any of the others. What is the value on the horizontal axis for that one?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "This point is only 2.1 from the line, measured up or down."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "This point is only 2.8 from the line, measured up or down."
-      },
-      {
-        "id": "C",
-        "text": "7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "This point is only 2.8 from the line, measured up or down."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Compare the vertical distance from each point to the line. The greatest is 4.2, for the point whose value on the horizontal axis is 7.",
-    "estimated_time_seconds": 120,
-    "tags": [
-      "multistep",
-      "family:sp_points"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Height and age, with a line of best fit",
-        "x_label": "Age",
-        "y_label": "Height",
-        "x_min": 0,
-        "x_max": 10,
-        "y_min": 0,
-        "y_max": 28,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10
-        ],
-        "y_ticks": [
-          0,
-          4,
-          8,
-          12,
-          16,
-          20,
-          24,
-          28
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                2
-              ],
-              [
-                10,
-                22
-              ]
-            ],
-            "color": "ink"
-          }
-        ],
-        "points": [
-          {
-            "x": 1,
-            "y": 6.8,
-            "color": "accent"
-          },
-          {
-            "x": 2,
-            "y": 3.9,
-            "color": "accent"
-          },
-          {
-            "x": 3,
-            "y": 10.1,
-            "color": "accent"
-          },
-          {
-            "x": 4,
-            "y": 12.1,
-            "color": "accent"
-          },
-          {
-            "x": 5,
-            "y": 14.8,
-            "color": "accent"
-          },
-          {
-            "x": 6,
-            "y": 16.1,
-            "color": "accent"
-          },
-          {
-            "x": 7,
-            "y": 11.8,
-            "color": "accent"
-          },
-          {
-            "x": 8,
-            "y": 15.2,
-            "color": "accent"
-          },
-          {
-            "x": 9,
-            "y": 22.8,
-            "color": "accent"
-          }
-        ],
-        "alt": "Scatterplot of 9 points: (1, 6.8), (2, 3.9), (3, 10.1), (4, 12.1), (5, 14.8), (6, 16.1), (7, 11.8), (8, 15.2), (9, 22.8). The line runs from (0, 2) to (10, 22). Horizontal axis: Age, 0 to 10. Vertical axis: Height, 0 to 28."
-      }
-    },
-    "answer_verification": "7"
-  },
-  {
-    "question_id": "sat-math-scatterplots-hard-d0006",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "sat-math-scatterplots-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "multistep",
-    "prompt": "The scatterplot shows the masses, in grams, and lengths, in centimeters, of nine fish, with a line of best fit. For how many of the nine is the actual length less than the length that the line predicts?",
-    "answer": {
-      "type": "numeric",
-      "value": 6,
-      "accepted": [
-        "6"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "The actual value is less than the predicted one for each point below the line. The number of such points is 6.",
-    "estimated_time_seconds": 120,
-    "tags": [
-      "multistep",
-      "family:sp_points"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Length and mass, with a line of best fit",
-        "x_label": "Mass",
-        "y_label": "Length",
-        "x_min": 0,
-        "x_max": 10,
-        "y_min": 0,
-        "y_max": 40,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10
-        ],
-        "y_ticks": [
-          0,
-          4,
-          8,
-          12,
-          16,
-          20,
-          24,
-          28,
-          32,
-          36,
-          40
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                6
-              ],
-              [
-                10,
-                26
-              ]
-            ],
-            "color": "ink"
-          }
-        ],
-        "points": [
-          {
-            "x": 1,
-            "y": 5.0,
-            "color": "accent"
-          },
-          {
-            "x": 2,
-            "y": 16.0,
-            "color": "accent"
-          },
-          {
-            "x": 3,
-            "y": 18.0,
-            "color": "accent"
-          },
-          {
-            "x": 4,
-            "y": 11.0,
-            "color": "accent"
-          },
-          {
-            "x": 5,
-            "y": 10.0,
-            "color": "accent"
-          },
-          {
-            "x": 6,
             "y": 14.0,
             "color": "accent"
           },
           {
-            "x": 7,
+            "x": 3,
+            "y": 14.0,
+            "color": "accent"
+          },
+          {
+            "x": 4,
+            "y": 20.0,
+            "color": "accent"
+          },
+          {
+            "x": 5,
+            "y": 14.0,
+            "color": "accent"
+          },
+          {
+            "x": 6,
             "y": 16.0,
             "color": "accent"
           },
           {
+            "x": 7,
+            "y": 20.0,
+            "color": "accent"
+          },
+          {
             "x": 8,
-            "y": 19.0,
+            "y": 20.0,
             "color": "accent"
           },
           {
             "x": 9,
-            "y": 28.0,
+            "y": 32.0,
             "color": "accent"
           }
         ],
-        "alt": "Scatterplot of 9 points: (1, 5), (2, 16), (3, 18), (4, 11), (5, 10), (6, 14), (7, 16), (8, 19), (9, 28). The line runs from (0, 6) to (10, 26). Horizontal axis: Mass, 0 to 10. Vertical axis: Length, 0 to 40."
+        "alt": "Scatterplot of 9 points: (1, 8), (2, 14), (3, 14), (4, 20), (5, 14), (6, 16), (7, 20), (8, 20), (9, 32). The line runs from (0, 2) to (10, 32). Horizontal axis: Hours, 0 to 10. Vertical axis: Score, 0 to 40."
       }
-    }
+    },
+    "answer_verification": "4"
   },
   {
     "question_id": "sat-math-scatterplots-hard-d0007",
@@ -550,27 +566,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "y = 290 − 39x",
-        "rationale": "Correct."
+        "text": "y = 160 − 29x",
+        "rationale": "This line falls, and the values rise."
       },
       {
         "id": "B",
-        "text": "y = 290 + 39x",
-        "rationale": "This line rises, and the values fall."
-      },
-      {
-        "id": "C",
-        "text": "y = 39 − 290x",
+        "text": "y = 29 + 160x",
         "rationale": "The starting value and the change for each 1 in x are swapped."
       },
       {
-        "id": "D",
-        "text": "y = 290(0.87)^x",
+        "id": "C",
+        "text": "y = 160(1.18)^x",
         "rationale": "This function fits the first two rows, but the values change by about the same amount from row to row, not by the same factor."
+      },
+      {
+        "id": "D",
+        "text": "y = 160 + 29x",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The values change by about the same amount each time (−36, −45, −38, −35), so the model is linear with first value 290 and slope about −39.",
+    "correct_choice": "D",
+    "explanation": "The values change by about the same amount each time (31, 27, 32, 26), so the model is linear with first value 160 and slope about 29.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -579,7 +595,7 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Mass of a sample after x days (grams)",
+        "caption": "Water in a tank after x hours (liters)",
         "headers": [
           "x",
           "y"
@@ -587,28 +603,28 @@
         "rows": [
           [
             "0",
-            "290"
+            "160"
           ],
           [
             "1",
-            "254"
+            "191"
           ],
           [
             "2",
-            "209"
+            "218"
           ],
           [
             "3",
-            "171"
+            "250"
           ],
           [
             "4",
-            "136"
+            "276"
           ]
         ]
       }
     },
-    "answer_verification": "y = 290 − 39x"
+    "answer_verification": "y = 160 + 29x"
   },
   {
     "question_id": "sat-math-scatterplots-hard-d0008",
@@ -626,27 +642,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "y = 130 + 42x",
+        "text": "y = 70(1.5)^x",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "y = 42 + 130x",
-        "rationale": "The starting value and the change for each 1 in x are swapped."
+        "text": "y = 70 + 35x",
+        "rationale": "This line fits the first two rows, but the values do not change by the same amount from row to row."
       },
       {
         "id": "C",
-        "text": "y = 130(1.32)^x",
-        "rationale": "This function fits the first two rows, but the values change by about the same amount from row to row, not by the same factor."
+        "text": "y = 70 + 71x",
+        "rationale": "This line meets the first and last rows, but misses the ones between."
       },
       {
         "id": "D",
-        "text": "y = 130 − 42x",
-        "rationale": "This line falls, and the values rise."
+        "text": "y = 70(0.5)^x",
+        "rationale": "This function falls, and the values rise."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The values change by about the same amount each time (44, 37, 42, 45), so the model is linear with first value 130 and slope about 42.",
+    "explanation": "Each value is about 1.5 times the one before (the ratios are 1.49, 1.52, 1.47, 1.52), so the model is exponential with first value 70.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -663,27 +679,27 @@
         "rows": [
           [
             "0",
-            "130"
+            "70"
           ],
           [
             "1",
-            "174"
+            "104"
           ],
           [
             "2",
-            "211"
+            "158"
           ],
           [
             "3",
-            "253"
+            "233"
           ],
           [
             "4",
-            "298"
+            "354"
           ]
         ]
       }
     },
-    "answer_verification": "y = 130 + 42x"
+    "answer_verification": "y = 70(1.5)^x"
   }
 ]
