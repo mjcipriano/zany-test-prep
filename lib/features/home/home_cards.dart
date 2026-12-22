@@ -5,6 +5,7 @@ import '../../design/theme.dart';
 import '../../design/widgets.dart';
 import '../../domain/models/content_bundle.dart';
 import '../../domain/models/lesson.dart';
+import '../../domain/models/progress.dart';
 import '../../domain/services/recommendation_engine.dart';
 
 /// The "what next" card layout shared by Home's call-to-action cards: a
@@ -220,6 +221,39 @@ class ContinueCard extends StatelessWidget {
       title: lesson.title,
       onTap: () => context.push('/lesson/${lesson.id}'),
       detail: Text(_detail()),
+    );
+  }
+}
+
+/// Opens the free-response tasks. Shown only when the exam has some.
+class FreeResponseCard extends StatelessWidget {
+  const FreeResponseCard({
+    super.key,
+    required this.bundle,
+    required this.progress,
+  });
+
+  final ContentBundle bundle;
+  final AppProgress progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final tasks = bundle.freeResponse;
+    final scored = tasks
+        .where((t) => progress.freeResponseScore(bundle.exam.id, t.id) != null)
+        .length;
+    final count = '${tasks.length} task${tasks.length == 1 ? '' : 's'}';
+    return _ActionCard(
+      key: const Key('free-response-card'),
+      color: scheme.tertiaryContainer,
+      onColor: scheme.onTertiaryContainer,
+      accent: scheme.tertiary,
+      icon: Icons.edit_note_rounded,
+      eyebrow: 'Write, then score it yourself',
+      title: 'Free response',
+      onTap: () => context.push('/free-response'),
+      detail: Text(scored == 0 ? count : '$count • $scored scored'),
     );
   }
 }

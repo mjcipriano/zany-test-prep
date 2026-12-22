@@ -873,7 +873,7 @@ PASSAGES = [
             "degrees to the right of it. The length of the run signals distance. Karl von Frisch, the "
             "Austrian zoologist who worked this out, tested it by moving feeding dishes and "
             "watching where the recruits turned up. Few of his colleagues believed him at first. An insect "
-            "appeared to be using a symbol, with no sight or sound involved."),
+            "appeared to be using a symbol, and doing it in the dark."),
         "main_idea": (
             "Which choice best states the central idea of the passage?",
             ["The honeybee's waggle dance is a symbolic code for a food source's direction and distance.",
@@ -882,7 +882,7 @@ PASSAGES = [
              "The honeybee's waggle dance carries no consistent or reliable meaning at all."],
             0,
             ["Correct. The passage explains how the dance encodes direction and distance.",
-             "The passage stresses communication 'without sound.'",
+             "The passage describes a dance, not vocal sounds.",
              "The dance communicates location, not luck.",
              "The dance reliably encodes specific information."],
             "The passage frames the waggle dance as a precise symbolic language."),
@@ -924,12 +924,12 @@ PASSAGES = [
             ["the statement that the length of the bee's straight run signals distance",
              "the statement that the bee dances on a vertical comb in total darkness",
              "the statement that other bees crowd around the dancer and follow its movements closely",
-             "the statement that no sight or sound is involved in the dance"],
+             "the statement that an insect appeared to be using a symbol"],
             0,
             ["Correct. Run length signaling distance directly supports the distance claim.",
              "The setting does not address distance.",
              "Followers show interest, not the distance code.",
-             "Absence of sound concerns the medium, not distance."],
+             "Being a symbol is a general point; it does not say what stands for distance."],
             "Distance is supported by the 'length of the run' detail."),
     },
     {

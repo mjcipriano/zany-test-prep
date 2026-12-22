@@ -2,10 +2,10 @@
 exam.yaml and skills.yaml derived from it.
 
 Each AP exam is a single domain whose *sections* are the course's units; the
-app shows the units as sub-headings on the path. Only the multiple-choice
-section is modeled (the app cannot grade free-response answers), so the
-practice test mirrors Section I and the 1–5 score is an estimate from
-multiple choice alone.
+app shows the units as sub-headings on the path. The practice test mirrors the
+multiple-choice section, and the 1–5 score is an estimate from it alone: the app
+cannot grade writing, so free-response tasks (free_response.py) are practiced
+separately and scored by the student with a guide.
 
 ``python tools/scaffold_exams.py`` writes content/exams/<id>/skills.yaml (and
 exam.yaml when it does not exist yet) from this file.
@@ -162,7 +162,8 @@ class Course:
             "tagline": self.tagline, "enabled": True, "content_version": "1.0.0", "unit_headings": True,
             "description": (f"Original, AP-style multiple-choice practice for {self.display}, organized by the "
                             f"course's units. All content is original and contains no copyrighted {self.owner} "
-                            f"material. Free-response questions are not included."),
+                            f"material. Free-response tasks are practiced separately and scored by "
+                            f"the student with a guide."),
             "domains": [d],
             "difficulties": ["easy", "medium", "hard"],
             "question_types": ["multiple_choice", "data_interpretation", "multi_step_math", "passage_reading"],
@@ -207,10 +208,10 @@ _CALC_BC_UNITS = _CALC_U1_5 + [
 ]
 # Section I as it runs from the May 2027 exams on (29 + 13 questions; before
 # that it was 30 + 15 for Calculus and 28 + 12 for Precalculus).
-_CALC_MODULES = [("Section I, Part A · no calculator", 29, 62), ("Section I, Part B · calculator", 13, 38)]
+_CALC_MODULES = [("Section I, Part A · no calculator", 29, 62, {"quotas": [{"tag": "multistep", "count": 5}]}), ("Section I, Part B · calculator", 13, 38, {"quotas": [{"tag": "multistep", "count": 2}]})]
 _CALC_INTRO = ("This mirrors the multiple-choice section of the exam: Part A (29 questions, 62 minutes, no "
-               "calculator) and Part B (13 questions, 38 minutes, graphing calculator). The free-response "
-               "section is not included.\n")
+               "calculator) and Part B (13 questions, 38 minutes, graphing calculator). The last five questions of Part A and the "
+               "last two of Part B take several steps. Free-response tasks are practiced separately, from the home screen.\n")
 
 COURSES = [
     Course("apcalcab", "AP Calc AB", "AP Calculus AB", "Limits, derivatives & integrals", 20261201,
@@ -228,9 +229,10 @@ COURSES = [
             ("trigonometric_polar", "Unit 3 · Trigonometric & Polar Functions",
              ["unit_circle_trig", "sinusoidal_functions", "inverse_trig_equations", "trig_identities",
               "polar_functions"])],
-           [("Section I, Part A · no calculator", 29, 65), ("Section I, Part B · calculator", 13, 40)],
+           [("Section I, Part A · no calculator", 29, 65, {"quotas": [{"tag": "multistep", "count": 5}]}), ("Section I, Part B · calculator", 13, 40, {"quotas": [{"tag": "multistep", "count": 2}]})],
            "This mirrors the multiple-choice section of the exam: Part A (29 questions, 65 minutes, no calculator) "
-           "and Part B (13 questions, 40 minutes, graphing calculator). The free-response section is not included.\n",
+           "and Part B (13 questions, 40 minutes, graphing calculator). The last five questions of Part A and the last two of "
+           "Part B take several steps. Free-response tasks are practiced separately, from the home screen.\n",
            bank_per_tier=24,
            titles={"polynomials": "Polynomial Algebra", "exponential": "Exponential Functions",
                    "sequences": "Sequences", "logarithms": "Logarithms"}),
@@ -247,10 +249,10 @@ COURSES = [
             ("oscillations", "Unit 7 · Oscillations", ["shm_period", "shm_energy"]),
             ("fluids", "Unit 8 · Fluids", ["pressure_buoyancy", "fluid_flow"])],
            # 42 questions in 85 minutes from the May 2027 exam on (40 in 80 before).
-           [("Section I · Multiple choice", 42, 85, {"quotas": [{"tag": "reasoning", "count": 14}]})],
+           [("Section I · Multiple choice", 42, 85, {"quotas": [{"tag": "reasoning", "count": 14}, {"tag": "multistep", "count": 6}]})],
            "This mirrors the multiple-choice section of the exam: 42 questions in 85 minutes, calculator allowed. "
-           "The last 14 ask for reasoning rather than a calculation: how one quantity depends on another, answers "
-           "in symbols, and claims with their reasons. The free-response section is not included.\n", bank_per_tier=16, stems=True),
+           "The last 20 are 14 that ask for reasoning rather than a calculation (how one quantity depends on another, "
+           "answers in symbols, and claims with their reasons) and six that take several steps. Free-response tasks are practiced separately, from the home screen.\n", bank_per_tier=16, stems=True),
     Course("apchem", "AP Chem", "AP Chemistry", "Atoms to electrochemistry", 20261205,
            ("chemistry", "Chemistry"), "chem",
            [("atomic_structure", "Unit 1 · Atomic Structure & Properties",
@@ -265,11 +267,11 @@ COURSES = [
             ("acids_bases", "Unit 8 · Acids & Bases", ["ph_weak_acids", "buffers_titrations"]),
             ("thermodynamics", "Unit 9 · Thermodynamics & Electrochemistry",
              ["entropy_free_energy", "electrochemistry"])],
-           [("Section I · Multiple choice", 60, 90, {"quotas": [{"tag": "data-question", "count": 20}]})],
+           [("Section I · Multiple choice", 60, 90, {"quotas": [{"tag": "data-question", "count": 20}, {"tag": "multistep", "count": 8}]})],
            "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes, calculator allowed. The "
-           "last 20 use graphs, spectra, particle diagrams and tables. "
-           "Any constants or molar masses a question needs are given in it. The free-response section is not "
-           "included.\n", bank_per_tier=16, stems=True, numeric=False),
+           "last 28 are 20 that use graphs, spectra, particle diagrams and tables, and eight that take several steps. "
+           "Any constants or molar masses a question needs are given in it. Free-response tasks are practiced "
+           "separately, from the home screen.\n", bank_per_tier=16, stems=True, numeric=False),
     Course("apush", "APUSH", "AP U.S. History", "1491 to the present, period by period", 20261206,
            ("us_history", "U.S. History"), "ush",
            [("period_1", "Period 1 · 1491–1607", ["apush_period_1"]),
@@ -281,10 +283,11 @@ COURSES = [
             ("period_7", "Period 7 · 1890–1945", ["apush_p7_progressive_era", "apush_p7_depression_war"]),
             ("period_8", "Period 8 · 1945–1980", ["apush_p8_cold_war", "apush_p8_rights_reform"]),
             ("period_9", "Period 9 · 1980–present", ["apush_period_9"])],
-           [("Section I, Part A · Multiple choice", 55, 55)],
-           "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Questions "
-           "test causes, effects, chronology and short source passages; the real exam ties every question to a "
-           "source. The short-answer and essay parts are not included.\n",
+           [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 12, "size": 3}]})],
+           "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Thirty-six of "
+           "them come in twelve sets of three, each on a source: a document, a passage by a historian, a chart or a table. "
+           "The rest test causes, effects, chronology and short source passages. On the real exam every question belongs "
+           "to a set. The short-answer and essay parts are practiced separately, from the home screen.\n",
            bank_per_tier=10, stems=True, numeric=False),
 ]
 

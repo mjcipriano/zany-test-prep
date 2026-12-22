@@ -1,3 +1,4 @@
+import 'fingerprint.dart';
 import 'question.dart';
 import 'safe_json.dart';
 
@@ -221,8 +222,7 @@ class LessonResumeBook {
 /// attempt meaningful: ids and order, prompts, choices, and answer keys. A
 /// change to any of them invalidates in-progress state for that lesson.
 ///
-/// FNV-1a (32-bit) over a canonical string, so it is identical across runs and
-/// platforms (unlike [String.hashCode]).
+/// [fnv1a] over a canonical string.
 String lessonFingerprint(String lessonId, List<Question> questions) {
   final buf = StringBuffer(lessonId);
   for (final q in questions) {
@@ -251,12 +251,5 @@ String lessonFingerprint(String lessonId, List<Question> questions) {
         ..write(answer.tolerance);
     }
   }
-  var hash = 0x811c9dc5;
-  for (final unit in buf.toString().codeUnits) {
-    hash ^= unit;
-    // hash * 0x01000193 split as (hash * 0x193) + (hash << 24) so the
-    // intermediate stays exact on the web (53-bit doubles) too.
-    hash = (hash * 0x193 + ((hash << 24) & 0xffffffff)) & 0xffffffff;
-  }
-  return hash.toRadixString(16).padLeft(8, '0');
+  return fnv1a(buf.toString());
 }

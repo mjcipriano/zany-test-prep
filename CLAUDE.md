@@ -14,7 +14,7 @@ when a review turns up a new rule.
 Other guides: `docs/content-authoring.md` (how the generators work, adding an exam),
 `docs/content.md` (schemas), `docs/roadmap.md` (known limits), `docs/gap-report.md` (each
 exam against its official specification, December 2026: errors to fix, gaps, order of
-work; one report per exam in `docs/gaps/`), `docs/fact-checks.md` (what was checked against sources, and what was not),
+work; one report per exam in `docs/gaps/`), `docs/fact-checks.md` (what was checked against sources, and what was not; notes by batch in `docs/fact-checks/`),
 `docs/release-readiness.md` (the checklist for calling a version ready),
 `docs/handoff.md` (what is left to do, in order, and what was learned doing the rest:
 start here when picking the work up), `PROGRESS.md` (history).

@@ -164,6 +164,10 @@ class HomeScreen extends ConsumerWidget {
               ),
             ],
           ),
+          if (bundle.freeResponse.isNotEmpty) ...[
+            Gap.m,
+            FreeResponseCard(bundle: bundle, progress: progress),
+          ],
           for (final (i, domain) in bundle.domainIds.indexed)
             ..._domainPath(
               title: bundle.domainName(domain),

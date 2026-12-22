@@ -298,17 +298,20 @@ void main() {
     }
   });
 
-  test('eight AP practice tests end with their data or reasoning questions and '
-      'keep every unit near its share', () {
+  test('ten AP practice tests end with their data, reasoning or multi-step '
+      'questions and keep every unit near its share', () {
+    // How many of each kind, in the order they are shown.
     const counts = {
-      'apbio': 27,
-      'apchem': 20,
-      'appsych': 24,
-      'apgov': 18,
-      'aphug': 18,
-      'apphysics1': 14,
-      'apmicro': 18,
-      'apmacro': 18,
+      'apbio': [27, 6],
+      'apchem': [20, 8],
+      'appsych': [24],
+      'apgov': [18],
+      'aphug': [18],
+      'apphysics1': [14, 6],
+      'apmicro': [18],
+      'apmacro': [18],
+      'apes': [8],
+      'apstats': [7],
     };
     for (final entry in counts.entries) {
       final bundle = realBundle(entry.key);
@@ -322,16 +325,88 @@ void main() {
         ).buildModule(0);
         expect(module, hasLength(spec.count), reason: entry.key);
         expect(module.map((q) => q.id).toSet(), hasLength(spec.count));
-        final cut = spec.count - entry.value;
-        final tag = spec.quotas.single.tag;
-        bool setAside(Question q) => q.tags.contains(tag);
-        expect(module.sublist(0, cut).any(setAside), isFalse);
-        expect(module.sublist(cut).every(setAside), isTrue);
+        expect(spec.quotas.map((q) => q.count), entry.value);
+        final tags = [for (final q in spec.quotas) q.tag];
+        var from = spec.count - entry.value.fold<int>(0, (s, n) => s + n);
+        bool setAside(Question q) => q.tags.any(tags.contains);
+        expect(module.sublist(0, from).any(setAside), isFalse);
+        for (final quota in spec.quotas) {
+          final group = module.sublist(from, from += quota.count);
+          expect(group.every((q) => q.tags.contains(quota.tag)), isTrue);
+        }
         for (final share in spec.shares.entries) {
           final want = spec.count * share.value / total;
           final got = module.where((q) => q.section == share.key).length;
           expect(got, closeTo(want, 1.01), reason: '${entry.key} $share');
         }
+      }
+    }
+  });
+
+  test('only the harder math module of the SAT suite takes multi-step '
+      'questions; ACT Math ends with eight', () {
+    bool several(Question q) => q.tags.contains('multistep');
+    const counts = {'sat': 6, 'psat': 5, 'psat89': 4};
+    for (final entry in counts.entries) {
+      final bundle = realBundle(entry.key);
+      for (final route in [SectionRoute.harder, SectionRoute.easier]) {
+        final test = TestAssembler(
+          bundle.questions,
+          bundle.exam.timedTest,
+          Random(5),
+        );
+        expect(test.buildModule(2).any(several), isFalse, reason: entry.key);
+        final second = test.buildModule(3, route: route);
+        final want = route == SectionRoute.harder ? entry.value : 0;
+        expect(second.where(several), hasLength(want), reason: entry.key);
+      }
+    }
+    final act = realBundle('act');
+    final math = TestAssembler(
+      act.questions,
+      act.exam.timedTest,
+      Random(5),
+    ).buildModule(1);
+    expect(math.sublist(0, 37).any(several), isFalse);
+    expect(math.sublist(37).every(several), isTrue);
+  });
+
+  test('the AP history practice tests open with twelve sets of three', () {
+    for (final exam in ['apush', 'apworld', 'apeuro']) {
+      final bundle = realBundle(exam);
+      for (final seed in [1, 2, 3]) {
+        final module = TestAssembler(
+          bundle.questions,
+          bundle.exam.timedTest,
+          Random(seed),
+        ).buildModule(0);
+        expect(module, hasLength(55), reason: exam);
+        final sets = module.sublist(0, 36);
+        expect(sets.every((q) => q.tags.contains('source-set')), isTrue);
+        for (var i = 0; i < 36; i += 3) {
+          final one = sets.sublist(i, i + 3);
+          expect(one.map((q) => q.passageSetId).toSet(), hasLength(1));
+        }
+        expect(sets.map((q) => q.passageSetId).toSet(), hasLength(12));
+        final rest = module.sublist(36);
+        expect(rest.any((q) => q.tags.contains('source-set')), isFalse);
+      }
+    }
+  });
+
+  test('the calculus-style tests end each part with multi-step questions', () {
+    for (final exam in ['apcalcab', 'apcalcbc', 'apprecalc']) {
+      final bundle = realBundle(exam);
+      final test = TestAssembler(
+        bundle.questions,
+        bundle.exam.timedTest,
+        Random(4),
+      );
+      for (final (i, count) in [5, 2].indexed) {
+        final module = test.buildModule(i);
+        bool several(Question q) => q.tags.contains('multistep');
+        expect(module.where(several), hasLength(count), reason: exam);
+        expect(module.reversed.take(count).every(several), isTrue);
       }
     }
   });

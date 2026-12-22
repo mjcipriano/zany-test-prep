@@ -18,6 +18,7 @@ Keys:
 | `progress.v1`  | `AppProgress` (see below)                  |
 | `onboarded.v1` | `"true"` once onboarding is complete       |
 | `lessonResume.v1` | In-progress lessons (`LessonResumeBook`, see below) |
+| `freeResponseDrafts.v1` | Free-response writing and marks (`FreeResponseDrafts`, see below) |
 
 ## `AppProgress` shape
 
@@ -31,7 +32,8 @@ Keys:
   "lessons":       { "<lessonId>": { "completed": true, "bestCorrect": 18, "total": 20, "stars": 3, "timesCompleted": 2, "lastCompletedDay": "..." } },
   "questionStats": { "<questionId>": { "attempts": 3, "correct": 2, "lastCorrect": true, "totalResponseMs": 12000 } },
   "skillMastery":  { "<skillId>": { "mastery": 62.0 } },
-  "reviewQueue":   [ { "questionId": "...", "skillId": "...", "priority": 4, "lastReviewedDay": "..." } ]
+  "reviewQueue":   [ { "questionId": "...", "skillId": "...", "priority": 4, "lastReviewedDay": "..." } ],
+  "freeResponse":  { "<exam>/<taskId>": { "best": 5, "last": 4, "total": 7, "lastDay": "2026-12-22", "xpDay": "2026-12-22" } }
 }
 ```
 
@@ -65,6 +67,34 @@ attempt: `lib/domain/models/lesson_resume.dart`, held by `lessonResumeProvider`
   granting XP, so a crash can lose an attempt but never pay it out twice.
 - Reset and backup import remove the key; backups do not include it.
 - Reviews and practice sessions are not saved.
+
+## Free response: scores and drafts
+
+Scores are in `progress.v1` under `freeResponse` (above): the best and the last score the
+student gave themselves, out of `total`. If a content update changes what a task is worth,
+the best starts over. `xpDay` is the last day the task paid XP (once a day). A save from
+before the field existed loads with none.
+
+Drafts are in `freeResponseDrafts.v1`, held by `freeResponseDraftsProvider`
+(`lib/app/free_response_controller.dart`):
+
+```jsonc
+{ "schema": 1, "drafts": [ {
+  "exam": "apush", "task": "dbq-railroads",
+  "responses": { "A": "The student's text" },   // by part label
+  "seconds": 1312, "scoring": true,              // clock; scoring guide opened
+  "guide": "1a2b3c4d", "marks": ["A.0", "A.2"],  // ticked rows, "<label>.<row>"
+  "saved": false } ] }                           // these marks are already a saved score
+```
+
+- Written 0.6 s after typing or marking stops, when the scoring guide opens, on leaving
+  the screen, and when the app goes to the background.
+- `guide` is a hash of the rubric. If the shipped guide changes, the marks are dropped
+  (they might sit beside other rows) and the writing is kept.
+- There is no cap on the number of drafts, and backups include them (optional key
+  `freeResponseDrafts`): unlike a half-done lesson, they are the student's own work.
+- A blank draft is removed. **Start over** and Reset remove drafts; importing a backup
+  replaces them with the backup's.
 
 ## When it is written
 
@@ -126,8 +156,8 @@ and imports it on another device or after a reinstall.
 
 ## Reset
 
-**Settings → Reset progress** calls `ProgressRepository.resetAll()`, which removes all
-three keys. The router then redirects to onboarding.
+**Settings → Reset progress** calls `ProgressRepository.resetAll()`, which removes
+every key above. The router then redirects to onboarding.
 
 ## Testing
 

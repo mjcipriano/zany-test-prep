@@ -4,13 +4,31 @@ The owner's rule (December 2026): facts in content are looked up, not written fr
 memory. This file records what was checked, where, and what changed. Add to it whenever
 hand-written content states something about the real world.
 
+**Notes by batch.** From v3.19.0 each batch of work has its own notes in
+[`docs/fact-checks/`](fact-checks/), with every page read, every change and what was not
+confirmed. This page holds the earlier passes and the summary.
+
+| Notes | What was looked up | Result |
+|---|---|---|
+| `fact-us.md` | all 465 descriptions, causes and effects of the 155 AP U.S. History events; the 930 wrong ones read, doubtful ones looked up | 407 confirmed, 52 reworded, 6 not found in some part; 40 wrong options replaced because they had contributed to the event |
+| `fact-world.md` | the same 444 clauses of the 148 AP World History events | 378 found, 39 reworded, 23 found in part, 4 not found; 35 wrong options replaced |
+| `fact-terms.md` | 105 Human Geography definitions, the terms the glossaries lacked, and the items earlier passes left unconfirmed | 5 definitions reworded, one Psychology definition changed, no key changed |
+| `fact-scenes.md` | the 1,080 example situations of four AP courses, and the general statements of the 84 single passages | 22 situations and 12 passages reworded, no key changed; about 30 details not found |
+| `hist-us.md`, `hist-eu.md`, `hist-world.md` | the texts and the claims of the AP history source sets | listed there |
+| `sat-craft.md`, `sat-ideas.md`, `sat-evidence.md`, `sat-notes.md` | the third batch of SAT-suite short texts | listed there |
+| `frq-*.md` | the official format of each free-response section, and claims in tasks and model answers | listed there |
+| `hard-*.md` | the formulas and settings of the questions that need several steps | listed there |
+
+The pages were read through a tool that summarizes a stored copy and sees the first
+100,000 characters of a long article. Most are Wikipedia articles.
+
 Scope of the first pass (21 December 2026): the hand-written SAT-suite short texts
 (`short_texts.py`, `short_texts2.py`), the ACT English essays (`act_essays.py`) and the
 ACT Science sets (`act_science_sets.py`). Each claim was read against the page named.
 "W:" is the English Wikipedia article of that title, as served on the day.
 
 **Not covered by this pass:** the generated question families and the concept tables of
-the nineteen AP courses, the reading passages in `passages*.py`, and the older science
+the nineteen AP courses (checked later, below and in the notes), the reading passages in `passages*.py`, and the older science
 scenarios. Those were written before the rule and have had specification reviews
 (`docs/gap-report.md`) but no claim-by-claim source check.
 
@@ -148,7 +166,8 @@ give as a span were left at the usual textbook year: Massachusetts Bay (settlers
 charter 1629, the Winthrop fleet 1630), the Pequot War (1636 to 1638; the app uses
 1637), the Valladolid debate (1550 to 1551), the Hartford Convention (December 1814 to
 January 1815), Shays' Rebellion (1786 to 1787), the Black Codes (1865 to 1866) and the
-Marshall Plan (proposed 1947, enacted 1948). The causes and effects were not checked.
+Marshall Plan (proposed 1947, enacted 1948). The causes and effects were
+checked later (`fact-checks/fact-world.md`).
 
 **AP U.S. Government.** The definitions in `gov_gen.py` were compared with the key-terms
 pages of OpenStax *American Government 3e* (chapters 2 to 7, 10 to 13, 15 and 16); every

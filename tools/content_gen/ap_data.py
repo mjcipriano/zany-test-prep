@@ -15,6 +15,9 @@ listed in docs/fact-checks.md.
 """
 from __future__ import annotations
 
+import importlib
+from pathlib import Path
+
 from .ap_core import Degenerate, by_rank, numeric_values, retrying, text
 
 TAG = "data-question"
@@ -140,7 +143,14 @@ SCREENS = {
 }
 
 
+# Modules of multi-step questions for the hard tier (hard_tasks.py), in order. Append new ones.
+HARD = ["hard_sat", "hard_act", "hard_calc", "hard_stats", "hard_science"]
+
+
 def load():
     from . import (ap_data_bio, ap_data_chem, ap_data_psych, ap_data_social, ap_reason_csp,  # noqa: F401  (each fills DATA)
                    ap_reason_econ, ap_reason_physics)  # noqa: F401
+    for name in HARD:
+        if (Path(__file__).parent / f"{name}.py").exists():
+            importlib.import_module(f"{__package__}.{name}")
     return DATA

@@ -57,6 +57,12 @@ timed_test:
     # shares (optional): the official weight of each section of the module's domain. The
     # module is dealt in these proportions whatever the bank holds; a short section is
     # made up from the others. AP courses take theirs from UNIT_WEIGHTS in ap_exams.py.
+    # sets (optional): how passage sets are dealt into a linear module. With shares, each
+    # next set is the one that best makes up what the sections are still short of.
+    # quotas (optional), e.g. [ { tag: reasoning, count: 12 } ]: in a linear module, how
+    # many tagged single questions it holds. On an adaptive plan, the most tagged
+    # questions the harder second module takes among its hard ones; everywhere else in
+    # that domain a tagged question is dealt only when its section has no other left.
 # Score scale: sat_1600 (200-800 per section, summed), act_36 (1-36 per
 # section, composite = rounded mean of composite_domains) or percent.
 scoring:
@@ -367,6 +373,30 @@ Defined in `content/schemas/lesson.schema.json`. The app model is `Lesson` in
 The `teaching_card` is the short concept explainer shown before the questions.
 `prerequisite_lesson_ids` + `unlock_xp` drive the unlock logic (see
 [gamification.md](gamification.md)).
+
+## Free-response tasks
+
+An exam may have `content/exams/<id>/free_response.json`, a list of tasks that
+`tools/build_bundle.py` copies into the bundle under the optional key `free_response`.
+The app shows them under **Free response** (home screen); an exam without the key has no
+such entry. The tasks are written in `tools/content_gen/frq_<group>.py`; the docstring of
+`tools/content_gen/free_response.py` is the contract and its `problems()` the check.
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Unique within the exam. Scores and drafts are stored under it, so never reuse one. |
+| `kind` | The exam's own name for the task type. The list groups tasks by it, in the order kinds first appear. |
+| `title`, `minutes`, `skill` | Title, suggested time (the clock never stops the student), skill id. |
+| `calculator` | Optional `true`/`false`: shows "Calculator" or "No calculator". |
+| `directions` | Optional text above the sources. |
+| `stimulus` | Optional; any stimulus above. A `set` of more than three parts is shown as a list of titles that open in place, so give each part a `title` ("Document 3: ..."). |
+| `parts[]` | `label`, `prompt`, `rubric`, `answer`. One part means an essay: its label is not shown. |
+| `parts[].answer_stimulus` | Optional; any stimulus, shown under the model answer when it is opened (a correctly labeled graph, a program). |
+| `parts[].rubric[]` | `points` and `text`. A row is one checkbox, all or nothing: split what can be earned separately. |
+| `tips` | Optional common mistakes, shown with the scoring guide. |
+
+The student marks their own work; the app adds up the ticked rows and never judges the
+writing. Text is plain: line breaks are kept, Markdown is not interpreted.
 
 ## The pipeline: generate → validate → bundle
 

@@ -402,6 +402,8 @@ def solve_function(q) -> Optional[Expect]:
     p = q["prompt"]
     if q.get("stimulus"):
         return None
+    if re.search(r" for [a-z] [<>≤≥] .+? and [a-z]\([a-z]\) = .+? for [a-z] [<>≤≥]", p):
+        return None                         # defined in pieces, one rule for each part of the domain
     defs = _function_defs(p)
     if not defs:
         return None

@@ -1,0 +1,794 @@
+[
+  {
+    "id": "stat-bus-waits",
+    "kind": "Multi-Focus on Practices 1 and 2",
+    "title": "Waiting for the bus",
+    "minutes": 22,
+    "skill": "stat_experiments",
+    "calculator": true,
+    "directions": "Calculator with statistics functions allowed. Show your methods and explain in the context of the problem.",
+    "stimulus": {
+      "type": "passage",
+      "title": "Waiting for the bus",
+      "text": "A regional bus agency runs 40 routes. It wants to learn how long riders wait at the stop on a weekday, and whether text alerts can shorten the wait.\nPlan 1. The agency numbers the 40 routes, picks 4 of the numbers at random, and asks every rider who boards a bus on those 4 routes on one Tuesday how long the rider waited.\nPlan 2. The agency puts one question in its phone app for a week: “Are you tired of waiting? Tell us how long you waited today.” Anyone who opens the app may answer.\nExperiment. Sixty commuters who ride the bus every weekday volunteer to take part. For four weeks, half of them will get a text message when their bus is five minutes from the stop, and half will not. Each commuter will record the waiting time each day, and the agency will compute the commuter's mean waiting time in minutes."
+    },
+    "parts": [
+      {
+        "label": "A(i)",
+        "prompt": "Name the sampling method used in Plan 1.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Names cluster sampling (the routes are the clusters). “Stratified” does not earn the point, because only 4 of the 40 routes are used, and “simple random sample” does not, because riders are not picked one by one."
+          }
+        ],
+        "answer": "Plan 1 is a cluster random sample. The routes are the clusters: 4 routes are chosen at random and every rider on them is asked."
+      },
+      {
+        "label": "A(ii)",
+        "prompt": "Explain why the mean waiting time from Plan 2 is likely to be a biased estimate of the mean waiting time of all the agency's weekday riders. Include the likely direction of the bias.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Explains the source of the bias in context: riders choose for themselves whether to answer, or only riders who use the app can answer, or the wording pushes toward complaints, so those who answer probably differ from riders as a whole."
+          },
+          {
+            "points": 1,
+            "text": "Gives a direction that follows from the reason: riders with long waits are more likely to answer, so the estimate is likely to be too high. “Too low” earns the point only with a reason that leads there, such as app users who time their arrival and wait less. “It is biased” without a direction does not earn this point."
+          }
+        ],
+        "answer": "Riders decide for themselves whether to answer, and the question begins by asking whether they are tired of waiting. Riders who have just had a long wait are more likely to answer than riders whose bus came quickly. The waiting times that are collected will tend to be longer than those of riders in general, so the mean from Plan 2 is likely to be greater than the true mean waiting time of all weekday riders."
+      },
+      {
+        "label": "B(i)",
+        "prompt": "For the experiment, identify the explanatory variable and the response variable, and state whether each one is categorical or quantitative.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Explanatory: whether the commuter gets text alerts, categorical. Response: the commuter's mean waiting time in minutes, quantitative. All four parts are needed."
+          }
+        ],
+        "answer": "The explanatory variable is whether or not a commuter gets the text alerts. It is categorical. The response variable is the commuter's mean waiting time, in minutes. It is quantitative."
+      },
+      {
+        "label": "B(ii)",
+        "prompt": "Describe a way to assign the 60 commuters at random to two groups of 30, so that another person could carry it out.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives each commuter a different label (1 to 60, or names on equal slips) and uses a chance method on the labels: a random number generator with repeats ignored, or mixing and drawing slips."
+          },
+          {
+            "points": 1,
+            "text": "Says how the result makes the groups: the first 30 chosen get the alerts and the other 30 do not. Tossing a coin for each commuter does not earn this point, because the groups may not have 30 each."
+          }
+        ],
+        "answer": "Number the commuters from 1 to 60. Use a random number generator to produce whole numbers from 1 to 60, ignoring repeats, until 30 different numbers have come up. The commuters with those numbers get the text alerts. The other 30 commuters do not."
+      },
+      {
+        "label": "C",
+        "prompt": "Some of the volunteers ride routes with a bus every 10 minutes. The others ride routes with a bus every 30 minutes. A planner suggests using a randomized block design. Should the blocks be formed by how often the bus runs, or by whether the commuter's phone is older or newer than two years? Explain your choice.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Chooses how often the bus runs, because waiting times probably differ a lot between the two kinds of route, so comparing alerts with no alerts inside each block removes that source of variation. A reason that never links the blocks to waiting time does not earn the point."
+          }
+        ],
+        "answer": "The blocks should be formed by how often the bus runs. Waiting times are likely to be longer and more spread out on routes with a bus every 30 minutes than on routes with a bus every 10 minutes. If commuters are assigned at random to alerts or no alerts within each of these blocks, this difference between routes does not hide the effect of the alerts. The age of a phone has no clear connection with waiting time, so blocking on it would not help."
+      },
+      {
+        "label": "D",
+        "prompt": "Write an investigative question that the experiment could answer. It should name the quantity to be compared and the population of interest.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Asks about a comparison of mean waiting times with the alerts and without them."
+          },
+          {
+            "points": 1,
+            "text": "Names the population: commuters like those who volunteered (weekday bus commuters served by this agency). A question about “the 60 commuters” or “the sample” does not earn this point."
+          }
+        ],
+        "answer": "For weekday bus commuters like those who volunteered, is the mean waiting time at the stop shorter when they get a text alert five minutes before the bus arrives than when they get no alert?"
+      },
+      {
+        "label": "E",
+        "prompt": "Suppose the mean waiting time is significantly shorter in the group that gets the alerts. The agency's director says, “This shows that text alerts would cause shorter waits for all of our riders.” Is this conclusion justified? Explain.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Says that the conclusion goes too far, with both halves explained: cause and effect is supported because the treatments were assigned at random, but the result does not extend to all riders because the commuters were volunteers and not a random sample of riders."
+          }
+        ],
+        "answer": "The conclusion is only partly justified. The alerts were assigned at random, so it is reasonable to say that they caused the shorter waits for commuters like those in the experiment. But the 60 commuters volunteered and all ride every weekday. They were not a random sample of the agency's riders, so the result should not be extended to all riders."
+      }
+    ],
+    "tips": [
+      "Clusters: some groups, everyone in them. Strata: every group, some people from each.",
+      "Random assignment supports cause and effect. Random selection supports going from the sample to the population. A question about conclusions often wants both.",
+      "A bias answer has three parts: who is over-represented, how they differ, and which way that moves the estimate."
+    ]
+  },
+  {
+    "id": "stat-robot-runs",
+    "kind": "Multi-Focus on Practices 3 and 4",
+    "title": "Two sensors for a maze robot",
+    "minutes": 23,
+    "skill": "stat_describing",
+    "calculator": true,
+    "directions": "Calculator with statistics functions allowed. Show your methods and explain in the context of the problem.",
+    "stimulus": {
+      "type": "set",
+      "title": "Two sensors for a maze robot",
+      "parts": [
+        {
+          "type": "passage",
+          "title": "The runs",
+          "text": "A robotics club is choosing between two sensors for a robot that finds its way through a maze. The club times 20 runs with Sensor A and 20 runs with Sensor B. The dot plot shows the times for Sensor A. The box plot shows the times for Sensor B, which had no outliers. For Sensor A the mean is 25.95 seconds and the standard deviation is 4.29 seconds. For Sensor B the mean is 26.0 seconds and the standard deviation is 2.05 seconds."
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "kind": "graph",
+            "caption": "Sensor A: times for 20 runs",
+            "x_label": "Time (seconds)",
+            "x_min": 20,
+            "x_max": 40,
+            "x_ticks": [
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40
+            ],
+            "dots": {
+              "values": [
+                [
+                  21,
+                  1
+                ],
+                [
+                  22,
+                  2
+                ],
+                [
+                  23,
+                  3
+                ],
+                [
+                  24,
+                  4
+                ],
+                [
+                  25,
+                  2
+                ],
+                [
+                  26,
+                  2
+                ],
+                [
+                  27,
+                  1
+                ],
+                [
+                  28,
+                  1
+                ],
+                [
+                  29,
+                  1
+                ],
+                [
+                  31,
+                  1
+                ],
+                [
+                  34,
+                  1
+                ],
+                [
+                  38,
+                  1
+                ]
+              ]
+            },
+            "alt": "1 dot at 21, 2 dots at 22, 3 dots at 23, 4 dots at 24, 2 dots at 25, 2 dots at 26, 1 dot at 27, 1 dot at 28, 1 dot at 29, 1 dot at 31, 1 dot at 34 and 1 dot at 38, stacked above a number line (a dot plot). Horizontal axis: Time (seconds), 20 to 40."
+          }
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "kind": "graph",
+            "caption": "Sensor B: times for 20 runs",
+            "x_label": "Time (seconds)",
+            "x_min": 20,
+            "x_max": 40,
+            "x_ticks": [
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40
+            ],
+            "boxes": [
+              {
+                "label": "B",
+                "min": 22,
+                "q1": 24.5,
+                "median": 26,
+                "q3": 27.5,
+                "max": 30
+              }
+            ],
+            "alt": "B: minimum 22, first quartile 24.5, median 26, third quartile 27.5, maximum 30. Box plots on one axis. Horizontal axis: Time (seconds), 20 to 40."
+          }
+        }
+      ]
+    },
+    "parts": [
+      {
+        "label": "A",
+        "prompt": "Describe the distribution of times for Sensor A.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Shape: skewed to the right (toward longer times), or a single peak near 24 with a long tail to the right."
+          },
+          {
+            "points": 1,
+            "text": "Center and variability: gives a measure of each with its value, such as a median of 24.5 seconds and a range of 17 seconds, an IQR of 4.5 seconds or a standard deviation of 4.29 seconds."
+          },
+          {
+            "points": 1,
+            "text": "Context: says that the values are times, in seconds, of maze runs with Sensor A, and mentions the unusually long run of 38 seconds or the gap below it."
+          }
+        ],
+        "answer": "The distribution of the times of the 20 maze runs with Sensor A is skewed to the right, with a single peak at 24 seconds. The median time is 24.5 seconds. The times vary from 21 to 38 seconds, a range of 17 seconds, and the middle half of them span 4.5 seconds, from 23 to 27.5. One run took 38 seconds, well apart from the next longest run at 34 seconds."
+      },
+      {
+        "label": "B",
+        "prompt": "Use the 1.5 × IQR rule to determine whether there are any outliers among the times for Sensor A. Show your work.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Finds Q1 = 23, Q3 = 27.5 and the fences 23 − 1.5(4.5) = 16.25 and 27.5 + 1.5(4.5) = 34.25. One wrong quartile, carried through correctly, still earns this point."
+          },
+          {
+            "points": 1,
+            "text": "Concludes that 38 seconds is an outlier and that no other time is, since 34 is below 34.25 and no time is below 16.25."
+          }
+        ],
+        "answer": "Q1 = 23 and Q3 = 27.5, so IQR = 4.5 and 1.5 × IQR = 6.75.\nLower fence: 23 − 6.75 = 16.25. Upper fence: 27.5 + 6.75 = 34.25.\nThe run of 38 seconds is above 34.25, so it is an outlier. The next longest time, 34 seconds, is below the upper fence, and no time is below 16.25, so there are no other outliers."
+      },
+      {
+        "label": "C",
+        "prompt": "Compare the center and the variability of the times for the two sensors.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Compares the centers with a comparing word: the median for Sensor A (24.5 seconds) is less than the median for Sensor B (26 seconds). Saying that the two means are about the same is also accepted."
+          },
+          {
+            "points": 1,
+            "text": "Compares the variability with a comparing word: the times for Sensor A vary more (IQR 4.5 against 3, range 17 against 8, or standard deviation 4.29 against 2.05). Quartiles read from the box plot to within about half a second are accepted. Two lists of numbers with no comparison earn neither point."
+          }
+        ],
+        "answer": "The median time for Sensor A, 24.5 seconds, is less than the median time for Sensor B, 26 seconds, so a typical run was faster with Sensor A. The times for Sensor A vary more than those for Sensor B: the IQR is 4.5 seconds for A and only 3 seconds for B, and the range is 17 seconds for A and 8 seconds for B."
+      },
+      {
+        "label": "D",
+        "prompt": "A club member says, “The two means are almost the same, so the sensors are equally fast in a typical run.” Is the mean a good measure of a typical run for Sensor A? Explain.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Says no, because the mean for Sensor A is pulled up by the long tail or by the outlier of 38 seconds, so the median, which is resistant, describes a typical run better."
+          }
+        ],
+        "answer": "No. The distribution for Sensor A is skewed to the right and has an outlier at 38 seconds. These few long runs pull the mean up to 25.95 seconds, though 12 of the 20 runs took 25 seconds or less. The median of 24.5 seconds is resistant to the long runs and is a better measure of a typical run."
+      },
+      {
+        "label": "E",
+        "prompt": "A run of 31 seconds would be slow with either sensor. Use the means and standard deviations to determine for which sensor a run of 31 seconds is more unusual. Show your work and interpret your result.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Finds both z-scores with work shown: about 1.18 for Sensor A and about 2.44 for Sensor B."
+          },
+          {
+            "points": 1,
+            "text": "Concludes that 31 seconds is more unusual for Sensor B, because it is about 2.44 standard deviations above the mean for B and only about 1.18 above the mean for A."
+          }
+        ],
+        "answer": "Sensor A: z = (31 − 25.95)/4.29 ≈ 1.18. Sensor B: z = (31 − 26.0)/2.05 ≈ 2.44.\nA run of 31 seconds is about 2.44 standard deviations above the mean for Sensor B but only about 1.18 standard deviations above the mean for Sensor A. It is more unusual for Sensor B."
+      }
+    ],
+    "tips": [
+      "A description of a distribution covers shape, center, variability and unusual values, in context.",
+      "To compare, use “less than,” “more than” or “about the same.” Do not leave the numbers side by side for the reader.",
+      "Skewed to the right means that the long tail is on the right, not the peak."
+    ]
+  },
+  {
+    "id": "stat-swimsuit-test",
+    "kind": "Inference",
+    "title": "Does the new suit save time?",
+    "minutes": 22,
+    "skill": "stat_t_tests",
+    "calculator": true,
+    "directions": "Calculator with statistics functions allowed. Show your methods and explain in the context of the problem.",
+    "stimulus": {
+      "type": "set",
+      "title": "Does the new suit save time?",
+      "parts": [
+        {
+          "type": "passage",
+          "title": "The study",
+          "text": "A swimming league has 160 swimmers who race the 500-yard freestyle. A coach chooses 10 of them at random. Each swimmer swims the race twice, a week apart, once in the old suit and once in the new suit. A coin toss decides which suit each swimmer wears first. The table gives the times in seconds and the difference, old minus new. The coach wants to know whether there is convincing evidence, at the α = 0.05 level, that the league's swimmers are faster, on average, in the new suit."
+        },
+        {
+          "type": "table",
+          "table": {
+            "caption": "Times (s) for 10 swimmers",
+            "headers": [
+              "Swimmer",
+              "Old",
+              "New",
+              "Diff."
+            ],
+            "rows": [
+              [
+                "1",
+                "312",
+                "308",
+                "4"
+              ],
+              [
+                "2",
+                "298",
+                "295",
+                "3"
+              ],
+              [
+                "3",
+                "341",
+                "333",
+                "8"
+              ],
+              [
+                "4",
+                "327",
+                "329",
+                "−2"
+              ],
+              [
+                "5",
+                "305",
+                "299",
+                "6"
+              ],
+              [
+                "6",
+                "356",
+                "347",
+                "9"
+              ],
+              [
+                "7",
+                "319",
+                "315",
+                "4"
+              ],
+              [
+                "8",
+                "333",
+                "326",
+                "7"
+              ],
+              [
+                "9",
+                "290",
+                "291",
+                "−1"
+              ],
+              [
+                "10",
+                "348",
+                "340",
+                "8"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "kind": "graph",
+            "caption": "Difference in time, old minus new",
+            "x_label": "Difference (seconds)",
+            "x_min": -4,
+            "x_max": 12,
+            "x_ticks": [
+              -4,
+              -2,
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ],
+            "dots": {
+              "values": [
+                [
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  9,
+                  1
+                ]
+              ]
+            },
+            "alt": "1 dot at −2, 1 dot at −1, 1 dot at 3, 2 dots at 4, 1 dot at 6, 1 dot at 7, 2 dots at 8 and 1 dot at 9, stacked above a number line (a dot plot). Horizontal axis: Difference (seconds), −4 to 12."
+          }
+        }
+      ]
+    },
+    "parts": [
+      {
+        "label": "A",
+        "prompt": "Explain why the data should be analyzed as matched pairs and not as two independent samples.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Says that the two times in each pair come from the same swimmer, so the old-suit and new-suit times are not independent. “There are 10 in each group” does not earn the point."
+          }
+        ],
+        "answer": "Each swimmer swam in both suits, so every old-suit time is paired with a new-suit time from the same person. A fast swimmer is fast in both suits, so the two sets of times are not independent."
+      },
+      {
+        "label": "B",
+        "prompt": "Name the procedure for an appropriate hypothesis test. State the hypotheses and define the parameter.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Names a one-sample t-test for a mean difference (a paired t-test). A two-sample t-test or a z-test does not earn the point."
+          },
+          {
+            "points": 1,
+            "text": "States H₀: μ = 0 and Hₐ: μ > 0 for the mean of the differences old minus new (or Hₐ: μ < 0 if the differences are said to be new minus old)."
+          },
+          {
+            "points": 1,
+            "text": "Defines μ as the mean difference in time, old minus new, for all 160 swimmers in the league. A definition about the 10 swimmers does not earn the point."
+          }
+        ],
+        "answer": "A paired t-test: a one-sample t-test for a population mean difference.\nLet μ be the mean difference in 500-yard time (old suit minus new suit), in seconds, for all the swimmers in the league who race this event.\nH₀: μ = 0\nHₐ: μ > 0"
+      },
+      {
+        "label": "C",
+        "prompt": "Check the conditions for inference and carry out the test. Give the test statistic, the degrees of freedom and the p-value.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Randomness: the 10 swimmers were chosen at random from the league, and 10 is not more than 10% of 160. “Random: yes” does not earn the point."
+          },
+          {
+            "points": 1,
+            "text": "Shape: the sample is small, and the dot plot of the differences shows no strong skewness and no outliers, so a t-test is reasonable. The comment must be about the differences."
+          },
+          {
+            "points": 1,
+            "text": "Gives t ≈ 3.85 with 9 degrees of freedom and a p-value of about 0.002."
+          }
+        ],
+        "answer": "Random: the swimmers were a random sample from the league, and the order of the suits was decided by chance. The sample of 10 is less than 10% of the 160 swimmers.\nShape: n = 10 is small, but the dot plot of the 10 differences shows no strong skewness and no outliers, so it is reasonable to use a t-distribution.\nThe mean of the differences is 4.6 seconds and their standard deviation is about 3.777 seconds.\nt = (4.6 − 0)/(3.777/√10) ≈ 3.85 with df = 10 − 1 = 9. The p-value is P(t ≥ 3.85) ≈ 0.002."
+      },
+      {
+        "label": "D",
+        "prompt": "What conclusion should the coach reach? Justify your answer.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Compares the p-value with α = 0.05 and rejects H₀."
+          },
+          {
+            "points": 1,
+            "text": "Concludes in context that there is convincing evidence that the mean time of the league's swimmers is less in the new suit. “This proves that the new suit is faster” does not earn the point."
+          }
+        ],
+        "answer": "Because the p-value of about 0.002 is less than α = 0.05, we reject H₀. There is convincing evidence that, for all swimmers in the league who race this event, the mean 500-yard time is less in the new suit than in the old suit."
+      },
+      {
+        "label": "E",
+        "prompt": "Given your conclusion in part D, which type of error could the coach have made, Type I or Type II? Describe a consequence of that error in this context.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Names a Type I error with a consequence that fits: the league pays for new suits that do not lower the mean time. If the student's conclusion in part D was “fail to reject,” a Type II error with a fitting consequence is accepted."
+          }
+        ],
+        "answer": "The coach could have made a Type I error, because H₀ was rejected. That would mean that the new suit does not lower the mean time, but the coach concluded that it does. The league might spend money on new suits that give no advantage."
+      }
+    ],
+    "tips": [
+      "With pairs, everything after the first line is about one list: the differences. That includes the graph you check.",
+      "Tie the direction of Hₐ to the order of subtraction. Old minus new is positive when the new suit is faster.",
+      "A conclusion has three parts: the comparison with α, the decision, and a sentence in context about the population."
+    ]
+  },
+  {
+    "id": "stat-lemonade-stand",
+    "kind": "Multi-Focus on Practices 2, 3, and 4",
+    "title": "Lemonade at the market",
+    "minutes": 23,
+    "skill": "stat_regression",
+    "calculator": true,
+    "directions": "Calculator with statistics functions allowed. Show your methods and explain in the context of the problem.",
+    "stimulus": {
+      "type": "passage",
+      "title": "Lemonade at the market",
+      "text": "A food truck sells lemonade at an outdoor market. For 24 market days last summer, the owner recorded the day's high temperature x, in degrees Fahrenheit, and the number of cups of lemonade sold, y. The high temperatures were between 68 and 96 degrees. A scatterplot of the data shows a linear pattern. The least-squares regression line is ŷ = −62 + 2.4x, and the coefficient of determination is r² = 0.71."
+    },
+    "parts": [
+      {
+        "label": "A(i)",
+        "prompt": "Interpret the slope of the regression line in context.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Says that for each increase of 1 degree Fahrenheit in the high temperature, the predicted number of cups sold increases by 2.4. “Predicted,” “estimated” or “on average” is needed."
+          }
+        ],
+        "answer": "For each increase of 1 degree Fahrenheit in the day's high temperature, the predicted number of cups of lemonade sold increases by 2.4."
+      },
+      {
+        "label": "A(ii)",
+        "prompt": "Interpret the coefficient of determination in context.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Says that about 71% of the variation in the number of cups sold is explained by the linear relationship with the high temperature. “71% of the points are on the line” does not earn the point."
+          }
+        ],
+        "answer": "About 71% of the variation in the number of cups of lemonade sold is explained by the linear relationship between cups sold and the day's high temperature."
+      },
+      {
+        "label": "B",
+        "prompt": "On one of the 24 days the high temperature was 85 degrees and the truck sold 131 cups. Calculate the residual for this day, and explain what it says about the prediction.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Finds the predicted value, −62 + 2.4(85) = 142 cups, with work shown."
+          },
+          {
+            "points": 1,
+            "text": "Gives the residual, 131 − 142 = −11, and says that the line predicted 11 cups more than the truck sold."
+          }
+        ],
+        "answer": "Predicted: ŷ = −62 + 2.4(85) = 142 cups.\nResidual = actual − predicted = 131 − 142 = −11.\nOn this day the truck sold 11 fewer cups than the regression line predicts, so the line overestimated the sales."
+      },
+      {
+        "label": "C",
+        "prompt": "Over the summer, 35% of lemonade orders included mint. Suppose 6 orders are selected at random, and each one includes mint with probability 0.35, independently of the others. Find the probability that at least 2 of the 6 orders include mint. Show your work.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Names the binomial distribution with n = 6 and p = 0.35 and the event X ≥ 2, or writes 1 − [(0.65)⁶ + 6(0.35)(0.65)⁵]. Calculator syntax alone, with no labels for its numbers, does not earn this point."
+          },
+          {
+            "points": 1,
+            "text": "Gives 0.681 (0.68 is accepted)."
+          }
+        ],
+        "answer": "Let X be the number of the 6 orders that include mint. X has a binomial distribution with n = 6 and p = 0.35.\nP(X ≥ 2) = 1 − P(X = 0) − P(X = 1) = 1 − (0.65)⁶ − 6(0.35)(0.65)⁵ ≈ 1 − 0.0754 − 0.2437 ≈ 0.681."
+      },
+      {
+        "label": "D",
+        "prompt": "The owner takes a random sample of 150 receipts from the 4,200 receipts of the summer. In the sample, 60 customers paid in cash. Construct and interpret a 95% confidence interval for the proportion of all the summer's receipts that were paid in cash.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Names a one-sample z-interval for a proportion and checks its conditions with numbers: a random sample, 150 is less than 10% of 4,200, and the 60 cash and 90 other receipts are both at least 10."
+          },
+          {
+            "points": 1,
+            "text": "Gives the interval (0.322, 0.478). Endpoints rounded to two places, 0.32 and 0.48, are accepted if the formula is shown."
+          },
+          {
+            "points": 1,
+            "text": "Interprets it with the confidence level, both endpoints and the population: we are 95% confident that the interval from 0.322 to 0.478 captures the proportion of all the summer's receipts paid in cash. “There is a 95% probability that the proportion is in the interval” does not earn the point."
+          }
+        ],
+        "answer": "Use a one-sample z-interval for a population proportion. The receipts are a random sample, 150 is less than 10% of 4,200, and there are 60 cash receipts and 90 others, both at least 10.\nThe sample proportion is 60/150 = 0.40. The interval is 0.40 ± 1.96√(0.40(0.60)/150) = 0.40 ± 0.078, or (0.322, 0.478).\nWe are 95% confident that the interval from 0.322 to 0.478 captures the proportion of all the summer's receipts that were paid in cash."
+      },
+      {
+        "label": "E",
+        "prompt": "The owner believes that half of all the summer's receipts were paid in cash. Based on your interval in part D, is there convincing evidence against this belief? Explain.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Says yes, because 0.5 is not in the interval (every value in it is below 0.5). Accept an answer that follows from the student's own interval."
+          }
+        ],
+        "answer": "Yes. All the values in the interval from 0.322 to 0.478 are less than 0.5. Since 0.5 is not a plausible value for the proportion, there is convincing evidence that the proportion of all the summer's receipts paid in cash is not one half."
+      }
+    ],
+    "tips": [
+      "A residual is actual minus predicted. A negative residual means that the line guessed too high.",
+      "“95% confident” describes the interval. It is not the probability that one proportion lies in one interval."
+    ]
+  },
+  {
+    "id": "stat-library-formats",
+    "kind": "Inference",
+    "title": "Age and favorite format",
+    "minutes": 23,
+    "skill": "stat_chi_square",
+    "calculator": true,
+    "directions": "Calculator with statistics functions allowed. Show your methods and explain in the context of the problem.",
+    "stimulus": {
+      "type": "set",
+      "title": "Age and favorite format",
+      "parts": [
+        {
+          "type": "passage",
+          "title": "The survey",
+          "text": "A county library has about 26,000 adult members. It takes a simple random sample of 300 of them and asks each one which format the member uses most: print, e-book or audiobook. The table shows the results by age group. The library wants to know whether there is convincing evidence, at the α = 0.05 level, of an association between age group and format."
+        },
+        {
+          "type": "table",
+          "table": {
+            "caption": "Members in the sample, by age and format",
+            "headers": [
+              "Age",
+              "Print",
+              "E-book",
+              "Audio"
+            ],
+            "rows": [
+              [
+                "Under 30",
+                "34",
+                "27",
+                "29"
+              ],
+              [
+                "30 to 59",
+                "66",
+                "38",
+                "31"
+              ],
+              [
+                "60 or over",
+                "41",
+                "20",
+                "14"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "parts": [
+      {
+        "label": "A",
+        "prompt": "Identify the two variables, and state whether each one is categorical or quantitative as it is recorded here.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Names age group and format, and says that both are categorical. Calling age quantitative does not earn the point, because it is recorded in groups."
+          }
+        ],
+        "answer": "The variables are the member's age group and the format the member uses most. Both are categorical, since age is recorded only as one of three groups."
+      },
+      {
+        "label": "B",
+        "prompt": "Name the procedure for an appropriate hypothesis test and state the hypotheses.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Names a chi-square test for independence (or association). “Homogeneity” does not earn the point, because there is one sample, not a separate sample from each age group."
+          },
+          {
+            "points": 1,
+            "text": "States H₀: there is no association between age group and format, and Hₐ: there is an association."
+          },
+          {
+            "points": 1,
+            "text": "Refers the hypotheses to all adult members of the library, not to the 300 in the sample."
+          }
+        ],
+        "answer": "A chi-square test for independence.\nH₀: Among all adult members of the library, age group and the format used most are not associated (they are independent).\nHₐ: Among all adult members of the library, age group and the format used most are associated."
+      },
+      {
+        "label": "C",
+        "prompt": "Find the expected count for members aged 60 or over who use audiobooks most. Show your work.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Shows 75 × 74/300 and gives 18.5."
+          }
+        ],
+        "answer": "Expected count = (row total × column total)/(table total) = (75 × 74)/300 = 18.5."
+      },
+      {
+        "label": "D",
+        "prompt": "Check the conditions for the test. Give the test statistic, the degrees of freedom and the p-value.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Checks both conditions: a random sample (300 is less than 10% of 26,000), and every expected count is at least 5, with the smallest, 18.5, named or all nine listed. Observed counts do not serve for this point."
+          },
+          {
+            "points": 1,
+            "text": "Gives χ² ≈ 6.17 with 4 degrees of freedom."
+          },
+          {
+            "points": 1,
+            "text": "Gives a p-value of about 0.187."
+          }
+        ],
+        "answer": "The members are a simple random sample, and 300 is less than 10% of 26,000. The expected counts are 42.3, 25.5 and 22.2 for members under 30; 63.45, 38.25 and 33.3 for ages 30 to 59; and 35.25, 21.25 and 18.5 for ages 60 or over. All are at least 5.\nχ² = ∑ (observed − expected)²/expected ≈ 6.17 with df = (3 − 1)(3 − 1) = 4.\nThe p-value is P(χ² ≥ 6.17) ≈ 0.187."
+      },
+      {
+        "label": "E",
+        "prompt": "What conclusion should the library reach? Justify your answer.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Compares the p-value with α = 0.05 and fails to reject H₀."
+          },
+          {
+            "points": 1,
+            "text": "Concludes in context that there is not convincing evidence of an association between age group and format among all adult members. “There is no association” or “we accept H₀” does not earn the point."
+          }
+        ],
+        "answer": "Because the p-value of about 0.187 is greater than α = 0.05, we fail to reject H₀. There is not convincing evidence of an association between age group and the format used most among all adult members of the library."
+      }
+    ],
+    "tips": [
+      "One sample sorted by two variables calls for independence. Separate samples from each group call for homogeneity.",
+      "The condition is about the expected counts, so you have to find them, or at least the smallest one.",
+      "A large p-value does not show that H₀ is true. Write “not convincing evidence,” never “no association.”"
+    ]
+  }
+]

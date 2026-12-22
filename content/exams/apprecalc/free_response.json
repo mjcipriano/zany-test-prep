@@ -1,0 +1,969 @@
+[
+  {
+    "id": "pre-function-concepts",
+    "kind": "Function Concepts",
+    "title": "A table and a cubic",
+    "minutes": 17,
+    "skill": "function_composition_inverses",
+    "calculator": true,
+    "directions": "Graphing calculator required, in radian mode. Show the work that leads to each answer. Do not round until the end, then give decimals correct to three places after the decimal point.",
+    "stimulus": {
+      "type": "set",
+      "title": "Two functions",
+      "parts": [
+        {
+          "type": "passage",
+          "title": "The functions",
+          "text": "The function f is decreasing for all real numbers. The table gives values of f(x) at selected values of x. The function g is given by g(x) = 0.5x³ − 4x² + 5x + 3."
+        },
+        {
+          "type": "table",
+          "table": {
+            "caption": "Selected values of f",
+            "headers": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "1",
+                "162"
+              ],
+              [
+                "3",
+                "54"
+              ],
+              [
+                "5",
+                "18"
+              ],
+              [
+                "7",
+                "6"
+              ],
+              [
+                "9",
+                "2"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "parts": [
+      {
+        "label": "A(i)",
+        "prompt": "Let h(x) = g(f(x)). What is h(7)? If h(7) does not exist, say so.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives −3, with f(7) = 6 used as the input of g. Multiplying f(7) by g(7) does not earn the point."
+          }
+        ],
+        "answer": "h(7) = g(f(7)) = g(6) = 0.5(6)³ − 4(6)² + 5(6) + 3 = 108 − 144 + 30 + 3 = −3."
+      },
+      {
+        "label": "A(ii)",
+        "prompt": "What is f⁻¹(18)? If it does not exist, say so.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives 5. The reciprocal 1/18, or f(18), does not earn the point."
+          }
+        ],
+        "answer": "f(5) = 18, and f is decreasing, so 5 is the only input with output 18. f⁻¹(18) = 5."
+      },
+      {
+        "label": "B(i)",
+        "prompt": "Use your calculator to find every real zero of g, or state that g has none.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives all three zeros: −0.438, 2.193 and 6.245 (6.244 is accepted). Two of the three do not earn the point."
+          }
+        ],
+        "answer": "The graph of g crosses the x-axis three times. g(x) = 0 at x ≈ −0.438, x ≈ 2.193 and x ≈ 6.245."
+      },
+      {
+        "label": "B(ii)",
+        "prompt": "What happens to g(x) as x decreases without bound? Write your answer as a limit.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Writes lim (x→−∞) g(x) = −∞. The limit notation is needed: “g goes down” does not earn the point."
+          }
+        ],
+        "answer": "g is a cubic with a positive leading coefficient, so lim (x→−∞) g(x) = −∞."
+      },
+      {
+        "label": "C(i)",
+        "prompt": "Which kind of function fits the table for f best: linear, quadratic, exponential or logarithmic?",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Answers exponential."
+          }
+        ],
+        "answer": "An exponential function best models f."
+      },
+      {
+        "label": "C(ii)",
+        "prompt": "Defend your choice in part C(i). Use values from the table, and say how the outputs change as the inputs change.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Says that over equal-length input intervals (each of length 2) the outputs change by a constant ratio of 1/3, and shows it with values from the table. The equal steps and the constant ratio are both needed. “It decreases fast” does not earn the point."
+          }
+        ],
+        "answer": "The input values rise in equal steps of 2. Over each step the output is multiplied by the same number: 54/162 = 18/54 = 6/18 = 2/6 = 1/3. Output values that are proportional over equal-length input intervals are a sign of an exponential function."
+      }
+    ],
+    "tips": [
+      "In g(f(7)), work from the inside: read f(7) in the table first, then put it into g.",
+      "Set the calculator window wide enough to see every zero. A cubic can have three.",
+      "A reason about a table names both the input steps and what the outputs do over those steps."
+    ]
+  },
+  {
+    "id": "pre-exhibit-attendance",
+    "kind": "Modeling a Non-Periodic Context",
+    "title": "Attendance at a train exhibit",
+    "minutes": 18,
+    "skill": "exp_log_models",
+    "calculator": true,
+    "directions": "Graphing calculator required, in radian mode. Show the work that leads to each answer. Do not round until the end, then give decimals correct to three places after the decimal point.",
+    "stimulus": {
+      "type": "passage",
+      "title": "Attendance at a train exhibit",
+      "text": "A small museum opens an exhibit of model trains. The exhibit is popular at first, and then attendance falls. One week after the opening (t = 1), attendance is 5,200 visitors per week. Five weeks after the opening (t = 5), it is 3,400 visitors per week.\nAttendance can be modeled by the function V given by V(t) = a · bᵗ, where V(t) is the attendance, in visitors per week, t weeks after the opening."
+    },
+    "parts": [
+      {
+        "label": "A(i)",
+        "prompt": "Turn the two attendance figures into two equations in a and b.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Writes both equations: ab¹ = 5200 and ab⁵ = 3400."
+          }
+        ],
+        "answer": "V(1) = 5200 gives a · b¹ = 5200.\nV(5) = 3400 gives a · b⁵ = 3400."
+      },
+      {
+        "label": "A(ii)",
+        "prompt": "Solve your equations for a and b. Give decimals.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives a ≈ 5782.750 and b ≈ 0.899. Values that come from a rounded b (such as a = 5784.205, from 5200/0.899) do not earn the point."
+          }
+        ],
+        "answer": "Divide the second equation by the first: b⁴ = 3400/5200, so b = (3400/5200)^(1/4) ≈ 0.899.\na = 5200/b ≈ 5782.750, with the full value of b kept in the calculator.\nSo V(t) ≈ 5782.750(0.899)ᵗ."
+      },
+      {
+        "label": "B(i)",
+        "prompt": "Find the average rate of change of the attendance from t = 1 to t = 5, in visitors per week per week. Show the computation.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Shows (3400 − 5200)/(5 − 1) and gives −450. The quotient must be shown."
+          }
+        ],
+        "answer": "(V(5) − V(1))/(5 − 1) = (3400 − 5200)/4 = −450 visitors per week per week."
+      },
+      {
+        "label": "B(ii)",
+        "prompt": "What does your answer to part B(i) tell the museum about its attendance?",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Says that from t = 1 to t = 5 weeks, attendance fell by 450 visitors per week, on average, for each week that passed. The statement needs the interval, the direction and the idea of an average."
+          }
+        ],
+        "answer": "From 1 week to 5 weeks after the opening, attendance decreased, on average, by 450 visitors per week for each week that passed."
+      },
+      {
+        "label": "C(i)",
+        "prompt": "The museum plans to close the exhibit when the model predicts 1,500 visitors per week. According to the model, how many weeks after the opening will that be? Write the equation you solve.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Sets a · bᵗ equal to 1500 and gives t ≈ 12.704 (12.703 is accepted). The equation must be written. Accept a value that follows from the student's own a and b."
+          }
+        ],
+        "answer": "5782.750(0.899226)ᵗ = 1500\nt = ln(1500/5782.750)/ln(0.899226) ≈ 12.704.\nThe exhibit closes about 12.704 weeks after the opening."
+      },
+      {
+        "label": "C(ii)",
+        "prompt": "For what values of t does it make sense to use V? Use the opening of the exhibit and your answer to part C(i) to explain both ends of the domain.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Says that the model should be used only from t = 0 to t ≈ 12.704, because there is no attendance to model before the exhibit opens or after it closes. Both ends need a reason in the context."
+          }
+        ],
+        "answer": "The exhibit opens at t = 0, so there are no visitors to count before that time. It closes at t ≈ 12.704, so there are no visitors after that time, even though the formula still gives values there. In this context the domain of V should be 0 ≤ t ≤ 12.704."
+      }
+    ],
+    "tips": [
+      "Store b in the calculator. Rounding it to 0.899 before finding a changes a by more than 1.",
+      "The average rate of change uses the two data points and has units of visitors per week per week."
+    ]
+  },
+  {
+    "id": "pre-carousel-horse",
+    "kind": "Modeling a Periodic Context",
+    "title": "A horse on a carousel",
+    "minutes": 17,
+    "skill": "sinusoidal_functions",
+    "calculator": false,
+    "directions": "No calculator. The inputs of trigonometric functions are in radians. Show the work that leads to each answer.",
+    "stimulus": {
+      "type": "set",
+      "title": "A horse on a carousel",
+      "parts": [
+        {
+          "type": "passage",
+          "title": "The horse",
+          "text": "A horse on a carousel moves up and down on its pole as the carousel turns. The height of its saddle above the platform varies between 36 inches and 52 inches. The saddle goes from its lowest height up to its greatest height and back to its lowest height every 6 seconds. At time t = 0 seconds, the saddle is at its lowest height.\nThe sinusoidal function h models the height of the saddle above the platform, in inches, as a function of time t, in seconds."
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "kind": "graph",
+            "caption": "Graph of h",
+            "x_label": "t",
+            "y_label": "h(t)",
+            "x_min": 0,
+            "x_max": 12,
+            "y_min": 0,
+            "y_max": 60,
+            "x_ticks": [
+              0
+            ],
+            "y_ticks": [
+              0
+            ],
+            "lines": [
+              {
+                "label": "",
+                "points": [
+                  [
+                    0,
+                    36
+                  ],
+                  [
+                    0.25,
+                    36.27
+                  ],
+                  [
+                    0.5,
+                    37.07
+                  ],
+                  [
+                    0.75,
+                    38.34
+                  ],
+                  [
+                    1,
+                    40
+                  ],
+                  [
+                    1.25,
+                    41.93
+                  ],
+                  [
+                    1.5,
+                    44
+                  ],
+                  [
+                    1.75,
+                    46.07
+                  ],
+                  [
+                    2,
+                    48
+                  ],
+                  [
+                    2.25,
+                    49.66
+                  ],
+                  [
+                    2.5,
+                    50.93
+                  ],
+                  [
+                    2.75,
+                    51.73
+                  ],
+                  [
+                    3,
+                    52
+                  ],
+                  [
+                    3.25,
+                    51.73
+                  ],
+                  [
+                    3.5,
+                    50.93
+                  ],
+                  [
+                    3.75,
+                    49.66
+                  ],
+                  [
+                    4,
+                    48
+                  ],
+                  [
+                    4.25,
+                    46.07
+                  ],
+                  [
+                    4.5,
+                    44
+                  ],
+                  [
+                    4.75,
+                    41.93
+                  ],
+                  [
+                    5,
+                    40
+                  ],
+                  [
+                    5.25,
+                    38.34
+                  ],
+                  [
+                    5.5,
+                    37.07
+                  ],
+                  [
+                    5.75,
+                    36.27
+                  ],
+                  [
+                    6,
+                    36
+                  ],
+                  [
+                    6.25,
+                    36.27
+                  ],
+                  [
+                    6.5,
+                    37.07
+                  ],
+                  [
+                    6.75,
+                    38.34
+                  ],
+                  [
+                    7,
+                    40
+                  ],
+                  [
+                    7.25,
+                    41.93
+                  ],
+                  [
+                    7.5,
+                    44
+                  ],
+                  [
+                    7.75,
+                    46.07
+                  ],
+                  [
+                    8,
+                    48
+                  ],
+                  [
+                    8.25,
+                    49.66
+                  ],
+                  [
+                    8.5,
+                    50.93
+                  ],
+                  [
+                    8.75,
+                    51.73
+                  ],
+                  [
+                    9,
+                    52
+                  ],
+                  [
+                    9.25,
+                    51.73
+                  ],
+                  [
+                    9.5,
+                    50.93
+                  ],
+                  [
+                    9.75,
+                    49.66
+                  ],
+                  [
+                    10,
+                    48
+                  ],
+                  [
+                    10.25,
+                    46.07
+                  ],
+                  [
+                    10.5,
+                    44
+                  ],
+                  [
+                    10.75,
+                    41.93
+                  ],
+                  [
+                    11,
+                    40
+                  ],
+                  [
+                    11.25,
+                    38.34
+                  ],
+                  [
+                    11.5,
+                    37.07
+                  ],
+                  [
+                    11.75,
+                    36.27
+                  ],
+                  [
+                    12,
+                    36
+                  ]
+                ],
+                "curve": true
+              }
+            ],
+            "points": [
+              {
+                "x": 0,
+                "y": 36,
+                "label": "F",
+                "label_pos": "se"
+              },
+              {
+                "x": 1.5,
+                "y": 44,
+                "label": "G",
+                "label_pos": "se"
+              },
+              {
+                "x": 3,
+                "y": 52,
+                "label": "J",
+                "label_pos": "n"
+              },
+              {
+                "x": 4.5,
+                "y": 44,
+                "label": "K",
+                "label_pos": "ne"
+              },
+              {
+                "x": 6,
+                "y": 36,
+                "label": "P",
+                "label_pos": "s"
+              }
+            ],
+            "hlines": [
+              {
+                "y": 44,
+                "label": "Midline"
+              }
+            ],
+            "alt": "Two full cycles of a wave that stays above the horizontal axis, with a dashed midline. It starts on the vertical axis at a lowest point, F. The next marked points in order are G on the midline going up, J at a highest point, K on the midline going down, and P at the next lowest point. Only 0 is marked on each axis."
+          }
+        }
+      ]
+    },
+    "parts": [
+      {
+        "label": "A",
+        "prompt": "The figure shows two full cycles of the graph of h and its midline. Only 0 is marked on the axes. Give coordinates (t, h(t)) that fit each of the labeled points F, G, J, K and P.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives the heights in order: 36, 44, 52, 44, 36."
+          },
+          {
+            "points": 1,
+            "text": "Gives times that fit one cycle of 6 seconds in four equal steps: 0, 1.5, 3, 4.5, 6. The same times all shifted by a whole number of cycles do not fit here, because F is on the vertical axis."
+          }
+        ],
+        "answer": "The midline is halfway between 36 and 52, at 44. One cycle takes 6 seconds, so the points are 1.5 seconds apart.\nF(0, 36), G(1.5, 44), J(3, 52), K(4.5, 44), P(6, 36)."
+      },
+      {
+        "label": "B",
+        "prompt": "Write h(t) in the form a sin(b(t + c)) + d by finding a, b, c and d.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives the vertical constants: a = 8 and d = 44. Accept a = −8 if the shift in the next row fits it."
+          },
+          {
+            "points": 1,
+            "text": "Gives the horizontal constants: b = π/3 and c = −1.5. Accept c = −1.5 plus any whole multiple of 6. Accept a = −8 with c = 1.5 (plus any multiple of 6) if the four constants together give the graph."
+          }
+        ],
+        "answer": "a = (52 − 36)/2 = 8 and d = (52 + 36)/2 = 44.\nThe period is 6, so 2π/b = 6 and b = π/3.\nThe sine function crosses its midline going up when its input is 0. The graph of h does this at G, where t = 1.5, so c = −1.5.\nh(t) = 8 sin((π/3)(t − 1.5)) + 44."
+      },
+      {
+        "label": "C(i)",
+        "prompt": "Let t₁ be the time at F and t₂ the time at G on the graph of h. Which statement about h is true for t₁ < t < t₂?\n(a) h is positive and increasing.\n(b) h is positive and decreasing.\n(c) h is negative and increasing.\n(d) h is negative and decreasing.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Answers (a), or “positive and increasing.”"
+          }
+        ],
+        "answer": "(a) h is positive and increasing."
+      },
+      {
+        "label": "C(ii)",
+        "prompt": "For t₁ < t < t₂, is the graph of h concave up or concave down? Is the rate of change of h increasing or decreasing?",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Says that the graph is concave up and that the rate of change is increasing. Both are needed."
+          }
+        ],
+        "answer": "On (t₁, t₂) the graph of h is concave up, and the rate of change of h is increasing."
+      }
+    ],
+    "tips": [
+      "Below the midline is not the same as negative. The height is never less than 36 inches.",
+      "The sign in t + c catches many people: a shift of 1.5 to the right means c = −1.5.",
+      "Concave up and “the rate of change is increasing” go together. So do concave down and decreasing."
+    ]
+  },
+  {
+    "id": "pre-symbolic",
+    "kind": "Symbolic Manipulations",
+    "title": "Rewriting and solving",
+    "minutes": 18,
+    "skill": "trig_identities",
+    "calculator": false,
+    "directions": "No calculator. The inputs of trigonometric functions are in radians. Show the work that leads to each answer. Give exact values: an answer such as ln 2 or π/5 is left in that form.",
+    "parts": [
+      {
+        "label": "A(i)",
+        "prompt": "Let g(x) = 3 log₅ x − (1/2) log₅(16x⁴) for x > 0. Write g(x) as one logarithm with base 5 and no negative exponents.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives log₅(x/4). Accept log₅(x³/(4x²)). An answer with two logarithms or with a negative exponent does not earn the point."
+          }
+        ],
+        "answer": "g(x) = log₅(x³) − log₅((16x⁴)^(1/2)) = log₅(x³) − log₅(4x²) = log₅(x³/(4x²)) = log₅(x/4), for x > 0."
+      },
+      {
+        "label": "A(ii)",
+        "prompt": "Let h(x) = (1 − cos² x)(sec x)/tan x. Simplify h(x) until it contains sin x once and no other trigonometric function.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives sin x, with work that uses 1 − cos² x = sin² x. The values where the first form is undefined need not be named."
+          }
+        ],
+        "answer": "h(x) = sin² x · (1/cos x) ÷ (sin x/cos x) = sin² x · (1/cos x) · (cos x/sin x) = sin x, wherever sec x is defined and tan x is not 0."
+      },
+      {
+        "label": "B(i)",
+        "prompt": "Let j(x) = 2cos² x + 3cos x + 1. Find every x in the interval [0, 2π) with j(x) = 0.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives x = 2π/3, x = π and x = 4π/3, and no others."
+          }
+        ],
+        "answer": "(2cos x + 1)(cos x + 1) = 0, so cos x = −1/2 or cos x = −1.\nOn [0, 2π), cos x = −1/2 at x = 2π/3 and x = 4π/3, and cos x = −1 at x = π.\nThe solutions are x = 2π/3, x = π and x = 4π/3."
+      },
+      {
+        "label": "B(ii)",
+        "prompt": "Let k(x) = e^(2x) − eˣ. Find every real number x with k(x) = 12.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives x = ln 4 only. The equation eˣ = −3 must not produce a second answer."
+          }
+        ],
+        "answer": "e^(2x) − eˣ − 12 = 0\n(eˣ − 4)(eˣ + 3) = 0\neˣ = 4 or eˣ = −3. Since eˣ is always positive, eˣ = −3 has no solution.\nx = ln 4."
+      },
+      {
+        "label": "C",
+        "prompt": "Let m(x) = 4 sin(3x) + 1. Find all real numbers x for which m(x) = −1.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Reaches sin(3x) = −1/2 and names the two angles in one turn: 3x = 7π/6 and 3x = 11π/6 (or equal angles, such as −π/6)."
+          },
+          {
+            "points": 1,
+            "text": "Gives every solution: x = 7π/18 + 2πk/3 and x = 11π/18 + 2πk/3, where k is any integer. Adding 2πk after dividing by 3 does not earn this point."
+          }
+        ],
+        "answer": "4 sin(3x) + 1 = −1, so sin(3x) = −1/2.\n3x = 7π/6 + 2πk or 3x = 11π/6 + 2πk, where k is any integer.\nx = 7π/18 + 2πk/3 or x = 11π/18 + 2πk/3, where k is any integer."
+      }
+    ],
+    "tips": [
+      "The factor 1/2 in front of the logarithm acts on 16 as well as on x⁴.",
+      "Add 2πk while the angle is still 3x. Then divide everything by 3.",
+      "“In the interval [0, 2π)” asks for a short list. “All real numbers x” asks for a formula with k."
+    ]
+  },
+  {
+    "id": "pre-lawn-sprinkler",
+    "kind": "Modeling a Periodic Context",
+    "title": "A lawn sprinkler swings",
+    "minutes": 17,
+    "skill": "sinusoidal_functions",
+    "calculator": false,
+    "directions": "No calculator. The inputs of trigonometric functions are in radians. Show the work that leads to each answer.",
+    "stimulus": {
+      "type": "set",
+      "title": "A lawn sprinkler swings",
+      "parts": [
+        {
+          "type": "passage",
+          "title": "The sprinkler",
+          "text": "The head of a lawn sprinkler swings back and forth. Its direction is given by an angle, measured in degrees from a line painted on the lawn. An angle to the right of the line is positive, and an angle to the left is negative. The head swings between 80 degrees to the right and 40 degrees to the left. It takes 20 seconds to go from its farthest position on the right to its farthest position on the left and back again. At time t = 0 seconds, the head is at its farthest position on the right.\nThe sinusoidal function A models the angle, in degrees, as a function of time t, in seconds."
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "kind": "graph",
+            "caption": "Graph of A",
+            "x_label": "t",
+            "y_label": "A(t)",
+            "x_min": 0,
+            "x_max": 40,
+            "y_min": -60,
+            "y_max": 100,
+            "x_ticks": [
+              0
+            ],
+            "y_ticks": [
+              0
+            ],
+            "lines": [
+              {
+                "label": "",
+                "points": [
+                  [
+                    0,
+                    80
+                  ],
+                  [
+                    0.83,
+                    78
+                  ],
+                  [
+                    1.67,
+                    72
+                  ],
+                  [
+                    2.5,
+                    62.4
+                  ],
+                  [
+                    3.33,
+                    50
+                  ],
+                  [
+                    4.17,
+                    35.5
+                  ],
+                  [
+                    5,
+                    20
+                  ],
+                  [
+                    5.83,
+                    4.5
+                  ],
+                  [
+                    6.67,
+                    -10
+                  ],
+                  [
+                    7.5,
+                    -22.4
+                  ],
+                  [
+                    8.33,
+                    -32
+                  ],
+                  [
+                    9.17,
+                    -38
+                  ],
+                  [
+                    10,
+                    -40
+                  ],
+                  [
+                    10.83,
+                    -38
+                  ],
+                  [
+                    11.67,
+                    -32
+                  ],
+                  [
+                    12.5,
+                    -22.4
+                  ],
+                  [
+                    13.33,
+                    -10
+                  ],
+                  [
+                    14.17,
+                    4.5
+                  ],
+                  [
+                    15,
+                    20
+                  ],
+                  [
+                    15.83,
+                    35.5
+                  ],
+                  [
+                    16.67,
+                    50
+                  ],
+                  [
+                    17.5,
+                    62.4
+                  ],
+                  [
+                    18.33,
+                    72
+                  ],
+                  [
+                    19.17,
+                    78
+                  ],
+                  [
+                    20,
+                    80
+                  ],
+                  [
+                    20.83,
+                    78
+                  ],
+                  [
+                    21.67,
+                    72
+                  ],
+                  [
+                    22.5,
+                    62.4
+                  ],
+                  [
+                    23.33,
+                    50
+                  ],
+                  [
+                    24.17,
+                    35.5
+                  ],
+                  [
+                    25,
+                    20
+                  ],
+                  [
+                    25.83,
+                    4.5
+                  ],
+                  [
+                    26.67,
+                    -10
+                  ],
+                  [
+                    27.5,
+                    -22.4
+                  ],
+                  [
+                    28.33,
+                    -32
+                  ],
+                  [
+                    29.17,
+                    -38
+                  ],
+                  [
+                    30,
+                    -40
+                  ],
+                  [
+                    30.83,
+                    -38
+                  ],
+                  [
+                    31.67,
+                    -32
+                  ],
+                  [
+                    32.5,
+                    -22.4
+                  ],
+                  [
+                    33.33,
+                    -10
+                  ],
+                  [
+                    34.17,
+                    4.5
+                  ],
+                  [
+                    35,
+                    20
+                  ],
+                  [
+                    35.83,
+                    35.5
+                  ],
+                  [
+                    36.67,
+                    50
+                  ],
+                  [
+                    37.5,
+                    62.4
+                  ],
+                  [
+                    38.33,
+                    72
+                  ],
+                  [
+                    39.17,
+                    78
+                  ],
+                  [
+                    40,
+                    80
+                  ]
+                ],
+                "curve": true
+              }
+            ],
+            "points": [
+              {
+                "x": 0,
+                "y": 80,
+                "label": "F",
+                "label_pos": "ne"
+              },
+              {
+                "x": 5,
+                "y": 20,
+                "label": "G",
+                "label_pos": "ne"
+              },
+              {
+                "x": 10,
+                "y": -40,
+                "label": "J",
+                "label_pos": "s"
+              },
+              {
+                "x": 15,
+                "y": 20,
+                "label": "K",
+                "label_pos": "se"
+              },
+              {
+                "x": 20,
+                "y": 80,
+                "label": "P",
+                "label_pos": "n"
+              }
+            ],
+            "hlines": [
+              {
+                "y": 20,
+                "label": "Midline"
+              }
+            ],
+            "alt": "Two full cycles of a wave with a dashed midline above the horizontal axis. It starts on the vertical axis at a highest point, F. The next marked points in order are G on the midline going down, J at a lowest point, which is below the horizontal axis, K on the midline going up, and P at the next highest point. Only 0 is marked on each axis."
+          }
+        }
+      ]
+    },
+    "parts": [
+      {
+        "label": "A",
+        "prompt": "The figure shows two full cycles of the graph of A and its midline. Only 0 is marked on the axes. Give coordinates (t, A(t)) that fit each of the labeled points F, G, J, K and P.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives the angles in order: 80, 20, −40, 20, 80."
+          },
+          {
+            "points": 1,
+            "text": "Gives times that fit one cycle of 20 seconds in four equal steps: 0, 5, 10, 15, 20."
+          }
+        ],
+        "answer": "The midline is halfway between 80 and −40, at 20. One cycle takes 20 seconds, so the points are 5 seconds apart.\nF(0, 80), G(5, 20), J(10, −40), K(15, 20), P(20, 80)."
+      },
+      {
+        "label": "B",
+        "prompt": "Write A(t) in the form a sin(b(t + c)) + d by finding a, b, c and d.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives the vertical constants: a = 60 and d = 20. Accept a = −60 if the shift in the next row fits it."
+          },
+          {
+            "points": 1,
+            "text": "Gives the horizontal constants: b = π/10 and c = 5. Accept c = 5 plus any whole multiple of 20, such as −15. Accept a = −60 with c = −5 (plus any multiple of 20) if the four constants together give the graph."
+          }
+        ],
+        "answer": "a = (80 − (−40))/2 = 60 and d = (80 + (−40))/2 = 20.\nThe period is 20, so 2π/b = 20 and b = π/10.\nThe graph crosses its midline going up at K, where t = 15, and one cycle earlier, at t = −5. So c = 5 works.\nA(t) = 60 sin((π/10)(t + 5)) + 20."
+      },
+      {
+        "label": "C(i)",
+        "prompt": "Let t₁ be the time at F and t₂ the time at G on the graph of A. Which statement about A is true for t₁ < t < t₂?\n(a) A is positive and increasing.\n(b) A is positive and decreasing.\n(c) A is negative and increasing.\n(d) A is negative and decreasing.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Answers (b), or “positive and decreasing.”"
+          }
+        ],
+        "answer": "(b) A is positive and decreasing."
+      },
+      {
+        "label": "C(ii)",
+        "prompt": "For t₁ < t < t₂, is the graph of A concave up or concave down? Is the rate of change of A increasing or decreasing?",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Says that the graph is concave down and that the rate of change is decreasing. Both are needed. “The angle is decreasing” does not answer the question about the rate."
+          }
+        ],
+        "answer": "On (t₁, t₂) the graph of A is concave down, and the rate of change of A is decreasing. (It starts near 0 and becomes more and more negative.)"
+      }
+    ],
+    "tips": [
+      "The midline is the average of the greatest and least values, and one of them is negative here.",
+      "Check your formula at t = 0. It should give 80."
+    ]
+  }
+]

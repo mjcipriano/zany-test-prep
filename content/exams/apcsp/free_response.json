@@ -1,0 +1,231 @@
+[
+  {
+    "id": "written-response-1-streaks",
+    "kind": "Written Response 1",
+    "title": "Practice Streaks: Design and Users",
+    "minutes": 15,
+    "skill": "csp_development",
+    "directions": "On the exam these questions are about your own Create performance task program, and you can look at your Personalized Project Reference (your procedure and list code) while you write. Here, answer them about the sample program shown. The prompts are worded so that you can also answer them about your own program, which is the best practice of all. The two questions on the exam share 60 minutes; the split used here is a suggestion.",
+    "stimulus": {
+      "type": "set",
+      "title": "Sample program: Practice Streaks",
+      "parts": [
+        {
+          "type": "passage",
+          "title": "About the program",
+          "text": "Practice Streaks is for students who are learning an instrument. The user types in how many minutes they practiced on each day, in order, and then a daily goal. The program displays the longest streak: the greatest number of days in a row on which the user met the goal.\n\nExample: with the minutes 30, 45, 10, 40, 50, 35, 0 and a goal of 30, the program displays 3, for the fourth, fifth and sixth days."
+        },
+        {
+          "type": "code",
+          "title": "Full program",
+          "text": "PROCEDURE longestStreak(goal)\n{\n   best ← 0\n   current ← 0\n   FOR EACH minutes IN practiceLog\n   {\n      IF(minutes ≥ goal)\n      {\n         current ← current + 1\n         IF(current > best)\n         {\n            best ← current\n         }\n      }\n      ELSE\n      {\n         current ← 0\n      }\n   }\n   RETURN(best)\n}\n\npracticeLog ← []\nDISPLAY(\"Days to enter?\")\ndays ← INPUT()\nREPEAT days TIMES\n{\n   DISPLAY(\"Minutes that day?\")\n   APPEND(practiceLog, INPUT())\n}\nDISPLAY(\"Daily goal, in minutes?\")\ngoal ← INPUT()\nDISPLAY(\"Longest streak:\")\nDISPLAY(longestStreak(goal))"
+        },
+        {
+          "type": "code",
+          "title": "Project reference: Procedure, part (i)",
+          "text": "PROCEDURE longestStreak(goal)\n{\n   best ← 0\n   current ← 0\n   FOR EACH minutes IN practiceLog\n   {\n      IF(minutes ≥ goal)\n      {\n         current ← current + 1\n         IF(current > best)\n         {\n            best ← current\n         }\n      }\n      ELSE\n      {\n         current ← 0\n      }\n   }\n   RETURN(best)\n}"
+        },
+        {
+          "type": "code",
+          "title": "Project reference: Procedure, part (ii)",
+          "text": "DISPLAY(longestStreak(goal))"
+        },
+        {
+          "type": "code",
+          "title": "Project reference: List, part (i)",
+          "text": "practiceLog ← []\nDISPLAY(\"Days to enter?\")\ndays ← INPUT()\nREPEAT days TIMES\n{\n   DISPLAY(\"Minutes that day?\")\n   APPEND(practiceLog, INPUT())\n}"
+        },
+        {
+          "type": "code",
+          "title": "Project reference: List, part (ii)",
+          "text": "FOR EACH minutes IN practiceLog\n{\n   IF(minutes ≥ goal)\n   {\n      current ← current + 1\n      IF(current > best)\n      {\n         best ← current\n      }\n   }\n   ELSE\n   {\n      current ← 0\n   }\n}"
+        }
+      ]
+    },
+    "parts": [
+      {
+        "label": "1",
+        "prompt": "Program Design, Function, and Purpose. Before making the next version of a program, a developer can find out what its users need. Describe one specific way you could collect information from the people who would use this program. Then explain how something you might learn that way could lead you to change one particular feature of the program.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "The response does all of this: names a workable way of collecting information from expected users of this program (a survey, an interview, watching someone use it); states something that could be learned that way; and connects it to a change in a particular feature, such as an input, a display or what the procedure computes. Accept any reasonable finding. Do not accept “ask people if they like it” with no change described, a change unrelated to the finding, or a way of testing the code that involves no users."
+          }
+        ],
+        "answer": "I would watch three or four music students use the program at the end of a real practice week, without helping them, and then ask each of them what was confusing or annoying.\n\nI might see that students do not remember their minutes for the whole week and start making numbers up, because the program asks for every day at once. That would lead me to change the input. Instead of asking “Days to enter?” and then collecting all the minutes in one sitting, the next version would ask for one day’s minutes each time it is opened and keep the earlier days saved between uses. The streak would then be worked out from numbers the user entered while they were still fresh, so the result would be more accurate and the program would fit the way its users practice."
+      }
+    ],
+    "tips": [
+      "Tie every sentence to this program. An answer that would fit any program does not earn the point.",
+      "Users are the people who run the program. A classmate who reads your code is a collaborator, not a user."
+    ]
+  },
+  {
+    "id": "written-response-2-streaks",
+    "kind": "Written Response 2",
+    "title": "Practice Streaks: Algorithm, Testing, Abstraction",
+    "minutes": 45,
+    "skill": "csp_procedures",
+    "directions": "On the exam these questions are about your own Create performance task program, and you can look at your Personalized Project Reference (your procedure and list code) while you write. Here, answer them about the sample program shown. The prompts are worded so that you can also answer them about your own program, which is the best practice of all. The two questions on the exam share 60 minutes; the split used here is a suggestion.",
+    "stimulus": {
+      "type": "set",
+      "title": "Sample program: Practice Streaks",
+      "parts": [
+        {
+          "type": "passage",
+          "title": "About the program",
+          "text": "Practice Streaks is for students who are learning an instrument. The user types in how many minutes they practiced on each day, in order, and then a daily goal. The program displays the longest streak: the greatest number of days in a row on which the user met the goal.\n\nExample: with the minutes 30, 45, 10, 40, 50, 35, 0 and a goal of 30, the program displays 3, for the fourth, fifth and sixth days."
+        },
+        {
+          "type": "code",
+          "title": "Full program",
+          "text": "PROCEDURE longestStreak(goal)\n{\n   best ← 0\n   current ← 0\n   FOR EACH minutes IN practiceLog\n   {\n      IF(minutes ≥ goal)\n      {\n         current ← current + 1\n         IF(current > best)\n         {\n            best ← current\n         }\n      }\n      ELSE\n      {\n         current ← 0\n      }\n   }\n   RETURN(best)\n}\n\npracticeLog ← []\nDISPLAY(\"Days to enter?\")\ndays ← INPUT()\nREPEAT days TIMES\n{\n   DISPLAY(\"Minutes that day?\")\n   APPEND(practiceLog, INPUT())\n}\nDISPLAY(\"Daily goal, in minutes?\")\ngoal ← INPUT()\nDISPLAY(\"Longest streak:\")\nDISPLAY(longestStreak(goal))"
+        },
+        {
+          "type": "code",
+          "title": "Project reference: Procedure, part (i)",
+          "text": "PROCEDURE longestStreak(goal)\n{\n   best ← 0\n   current ← 0\n   FOR EACH minutes IN practiceLog\n   {\n      IF(minutes ≥ goal)\n      {\n         current ← current + 1\n         IF(current > best)\n         {\n            best ← current\n         }\n      }\n      ELSE\n      {\n         current ← 0\n      }\n   }\n   RETURN(best)\n}"
+        },
+        {
+          "type": "code",
+          "title": "Project reference: Procedure, part (ii)",
+          "text": "DISPLAY(longestStreak(goal))"
+        },
+        {
+          "type": "code",
+          "title": "Project reference: List, part (i)",
+          "text": "practiceLog ← []\nDISPLAY(\"Days to enter?\")\ndays ← INPUT()\nREPEAT days TIMES\n{\n   DISPLAY(\"Minutes that day?\")\n   APPEND(practiceLog, INPUT())\n}"
+        },
+        {
+          "type": "code",
+          "title": "Project reference: List, part (ii)",
+          "text": "FOR EACH minutes IN practiceLog\n{\n   IF(minutes ≥ goal)\n   {\n      current ← current + 1\n      IF(current > best)\n      {\n         best ← current\n      }\n   }\n   ELSE\n   {\n      current ← 0\n   }\n}"
+        }
+      ]
+    },
+    "parts": [
+      {
+        "label": "2(a)",
+        "prompt": "Algorithm Development. Consider the first selection statement in part (i) of the Procedure section. Suppose its condition were replaced by the opposite condition, so that it is true whenever the original is false. Choose one specific call to the procedure, with specific values for any data the procedure uses. State the result of the call before the change and after it, and explain why the result is different.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "The response identifies the first selection statement, IF(minutes ≥ goal), and its opposite, minutes < goal or NOT(minutes ≥ goal); gives a specific goal and specific list values; states the correct result both before and after the change; and explains the difference by saying which days each version counts. The two results must be different. Do not accept minutes ≤ goal as the opposite, results with no explanation, or an answer about the inner IF(current > best)."
+          }
+        ],
+        "answer": "The first selection statement is IF(minutes ≥ goal). Its opposite is IF(minutes < goal).\n\nTake the call longestStreak(30) when practiceLog is [30, 45, 10, 40, 50, 35, 0]. Before the change, the procedure returns 3. The first two days meet the goal, so current reaches 2; the 10 sets current back to 0; and 40, 50 and 35 take it to 3, which is stored in best. The final 0 resets current, and best stays 3.\n\nAfter the change, the procedure returns 1. Now a day is counted only when its minutes are below 30. The third day (10) makes current 1, but the fourth day (40) makes the condition false, so the ELSE block sets current back to 0. The last day (0) makes current 1 again. No two days below the goal are next to each other, so best never passes 1. The changed procedure measures the longest run of missed days, where the original measures the longest run of days on which the goal was met."
+      },
+      {
+        "label": "2(b)",
+        "prompt": "Errors and Testing. A test is useful if it would fail when the code is wrong. For the procedure in part (i) of the Procedure section, write one specific call, with specific values for any data the procedure uses, and state the result you expect. Then describe one mistake that a programmer could have made in writing the procedure that this test would reveal, and explain what the test would show.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "The response gives a specific call and list; states the correct expected result; describes a particular mistake in the procedure’s code; and explains what the faulty version would do with this same test (the wrong value it returns, or the error that stops it) and why. The faulty result must be different from the expected one. Do not accept a mistake that this test would miss, or a mistake outside the procedure, such as in the input code."
+          }
+        ],
+        "answer": "Test: practiceLog is [30, 30] and the call is longestStreak(30). The expected result is 2, because practicing for exactly the goal counts as meeting it and the two days are in a row.\n\nThis test would reveal a programmer’s mistake of writing IF(minutes > goal) in place of IF(minutes ≥ goal). With that mistake, 30 > 30 is false on both days, so the ELSE block runs each time, current never goes above 0, and the procedure returns 0. The tester would see 0 where 2 was expected. A list such as [45, 50] would not reveal the mistake, since both versions return 2 for it. The useful test is the one that uses a value exactly equal to the goal."
+      },
+      {
+        "label": "2(c)",
+        "prompt": "Data and Procedural Abstraction. Look at the procedure in part (i) of the Procedure section and its parameter. Describe what the parameter makes it possible to do without changing the procedure’s code, using two calls with different arguments as examples. Then explain what the programmer would have to write if the procedure had no parameter, and how the parameter helps manage the complexity of the program.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "The response says what the parameter goal stands for; gives two calls with different arguments and what each finds; describes what would be needed without the parameter (a separate procedure for each goal, editing the code for every new goal, or setting a variable outside the procedure before every call); and explains how that would make the program more complex. Do not accept “it makes the code shorter” without saying what would be repeated or changed."
+          }
+        ],
+        "answer": "The parameter goal stands for the number of minutes that counts as a successful day. Because it is a parameter, one procedure can answer the question for any goal. longestStreak(30) finds the longest run of days with at least 30 minutes. longestStreak(45) finds the longest run of days with at least 45 minutes in the same list. For the list [30, 45, 10, 40, 50, 35, 0] the first call returns 3 and the second returns 1.\n\nWithout a parameter, the programmer would have two choices. One is to write the goal into the condition, for example IF(minutes ≥ 30). Then every other goal needs another procedure, such as longestStreak45, with the same loop and the same two counters copied into it, and a mistake found in one copy has to be corrected in all of them. No set of copies would cover every goal a user might type in. The other choice is to have the procedure read a variable that is set outside it. The two calls above would become four statements, with the variable set to 30 before the first call and to 45 before the second, and a programmer who forgot to set it would get the streak for the wrong goal. With the parameter, the goal is given in the call itself, the algorithm is written and tested once, and the rest of the program only needs to know that longestStreak takes a goal and returns a number of days."
+      }
+    ],
+    "tips": [
+      "Name real values. “If the input is wrong, it breaks” earns nothing; “longestStreak(30) with the list [30, 30] returns 0” does.",
+      "Trace the code by hand before you state a result.",
+      "Answer every part of the prompt. Each response is worth one point, and it is all or nothing."
+    ]
+  },
+  {
+    "id": "written-response-2-ferry",
+    "kind": "Written Response 2",
+    "title": "Ferry Line: Algorithm, Testing, Abstraction",
+    "minutes": 45,
+    "skill": "csp_algorithms",
+    "directions": "On the exam these questions are about your own Create performance task program, and you can look at your Personalized Project Reference (your procedure and list code) while you write. Here, answer them about the sample program shown. The prompts are worded so that you can also answer them about your own program, which is the best practice of all. The two questions on the exam share 60 minutes; the split used here is a suggestion.",
+    "stimulus": {
+      "type": "set",
+      "title": "Sample program: Ferry Line",
+      "parts": [
+        {
+          "type": "passage",
+          "title": "About the program",
+          "text": "Ferry Line is for the captain of a small tour boat. Groups wait in line, and a group must not be split between two trips. The captain types in the size of each group in order, then 0 to stop, and then the number of seats on the boat. The program displays how many trips are needed if the groups board in order and nobody jumps the line. It does not check what is typed: it assumes that there is at least one group and that every group is small enough for the boat.\n\nExample: with groups of 4, 3, 5, 2 and 6 people and a boat with 8 seats, the program displays 3. The first trip carries 4 and 3, the second carries 5 and 2, and the third carries 6."
+        },
+        {
+          "type": "code",
+          "title": "Full program",
+          "text": "PROCEDURE countTrips(limit)\n{\n   trips ← 1\n   load ← 0\n   i ← 1\n   REPEAT UNTIL(i > LENGTH(groups))\n   {\n      IF(load + groups[i] > limit)\n      {\n         trips ← trips + 1\n         load ← 0\n      }\n      load ← load + groups[i]\n      i ← i + 1\n   }\n   RETURN(trips)\n}\n\ngroups ← []\nDISPLAY(\"Group size? (0 to stop)\")\nsize ← INPUT()\nREPEAT UNTIL(size = 0)\n{\n   APPEND(groups, size)\n   size ← INPUT()\n}\nDISPLAY(\"Seats on the boat?\")\nseats ← INPUT()\nDISPLAY(\"Trips needed:\")\nDISPLAY(countTrips(seats))"
+        },
+        {
+          "type": "code",
+          "title": "Project reference: Procedure, part (i)",
+          "text": "PROCEDURE countTrips(limit)\n{\n   trips ← 1\n   load ← 0\n   i ← 1\n   REPEAT UNTIL(i > LENGTH(groups))\n   {\n      IF(load + groups[i] > limit)\n      {\n         trips ← trips + 1\n         load ← 0\n      }\n      load ← load + groups[i]\n      i ← i + 1\n   }\n   RETURN(trips)\n}"
+        },
+        {
+          "type": "code",
+          "title": "Project reference: Procedure, part (ii)",
+          "text": "DISPLAY(countTrips(seats))"
+        },
+        {
+          "type": "code",
+          "title": "Project reference: List, part (i)",
+          "text": "groups ← []\nDISPLAY(\"Group size? (0 to stop)\")\nsize ← INPUT()\nREPEAT UNTIL(size = 0)\n{\n   APPEND(groups, size)\n   size ← INPUT()\n}"
+        },
+        {
+          "type": "code",
+          "title": "Project reference: List, part (ii)",
+          "text": "REPEAT UNTIL(i > LENGTH(groups))\n{\n   IF(load + groups[i] > limit)\n   {\n      trips ← trips + 1\n      load ← 0\n   }\n   load ← load + groups[i]\n   i ← i + 1\n}"
+        }
+      ]
+    },
+    "parts": [
+      {
+        "label": "2(a)",
+        "prompt": "Algorithm Development. Consider the first iteration statement in part (i) of the Procedure section, and choose one variable whose value changes in its body. For one specific call, with specific values for any data the procedure uses, state the value of that variable before the loop begins, after the first time through the body, and after the loop ends. Then explain what the variable keeps track of.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "The response names a variable that changes in the body of REPEAT UNTIL(i > LENGTH(groups)), which can be trips, load or i; gives a specific limit and list; states all three values correctly for that call; and says what the variable means in the program (for load, the number of people on the trip now being filled; for trips, the trips started so far; for i, the position in the list of the next group to load, which ends one past the length of the list). Do not accept groups or limit, which the loop does not change."
+          }
+        ],
+        "answer": "The first iteration statement is REPEAT UNTIL(i > LENGTH(groups)). I choose the variable load, and the call countTrips(8) when groups is [4, 3, 5, 2, 6].\n\nBefore the loop begins, load is 0. After the first time through the body it is 4: the condition 0 + 4 > 8 is false, so no new trip is started, and the first group is added. The next groups make load 7, then 5 (because 7 + 5 > 8 starts a new trip and sets load back to 0 first), then 7. For the last group, 7 + 6 > 8 starts another trip, so after the loop ends load is 6.\n\nThe variable load keeps track of how many people are on the trip that is being filled. The procedure compares it with the limit to decide whether the next group still fits."
+      },
+      {
+        "label": "2(b)",
+        "prompt": "Errors and Testing. Choose two statements in the procedure in part (i) of the Procedure section whose order matters. Suppose another programmer swapped them. Describe what would happen in one specific call, and explain whether the change causes a logic error, a run-time error or both.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "The response identifies two particular statements and the swap; gives a specific call and list; describes correctly what the changed procedure does with them; and names the kind of error with a reason. A run-time error stops the program while it is running; a logic error lets it finish, or carry on, with a wrong result. If the changed procedure stops with an error before it returns, as it does when the last two statements of the loop are swapped, the answer must name the run-time error; it may mention a logic error as well but need not. Do not accept a swap that changes nothing, such as exchanging trips ← 1 and load ← 0."
+          }
+        ],
+        "answer": "The order of the last two statements in the loop matters: load ← load + groups[i] and then i ← i + 1. Suppose they are swapped, so that i goes up before the group is added.\n\nTake countTrips(8) when groups is [4, 3, 5, 2, 6]. The first time through, i is 1, so the condition looks at the first group, but i then becomes 2 and the procedure adds groups[2], which is 3. The first group is checked and never loaded, and each group after it is added one step early. That is a logic error: the program keeps running, but load no longer matches the people on the boat.\n\nThe swap also causes a run-time error. The fifth time through, i starts at 5 and becomes 6 before groups[6] is read. The list has only 5 elements, and using an index greater than the length of the list produces an error message and ends the program. So the captain never sees a number of trips."
+      },
+      {
+        "label": "2(c)",
+        "prompt": "Data and Procedural Abstraction. Think of one new piece of information that could be found by going through the list in the List section, and that the program does not find now. Explain, in detailed steps, an algorithm that would find it. Your explanation must be detailed enough for someone else to write the code, and it must say what is returned or displayed at the end.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "The response names a result that depends on the elements of the list groups and that the program does not already produce; describes the starting value of any variable; explains what is done with each element, including any condition; and says when the algorithm stops and what it returns or displays. Accept clear English, pseudocode or both. Do not accept “loop through the list and find the largest” with no steps, or an algorithm that gives a wrong result."
+          }
+        ],
+        "answer": "The program does not check whether every group can fit on the boat at all. A new procedure could return the size of the largest group, so that the captain can compare it with the number of seats.\n\n1. Create a variable called largest and set it to 0.\n2. Go through the list groups from the first element to the last, one element at a time.\n3. For each element, compare it with largest. If the element is greater than largest, set largest to the value of that element. Otherwise, leave largest as it is.\n4. When every element has been compared, return largest.\n\nFor groups [4, 3, 5, 2, 6], largest changes from 0 to 4, stays 4 at the second group, becomes 5, stays 5, and becomes 6, so the procedure returns 6. The main program could then display a warning if this number is greater than seats. Starting at 0 is safe because a group always has at least one person."
+      }
+    ],
+    "tips": [
+      "Make a small table of the variables and fill in a row for each time through the loop.",
+      "A list index must be from 1 to the length of the list. Check the first and the last time through.",
+      "In 2(c), read your steps as if you had never seen the program. If you have to guess, add a step."
+    ]
+  }
+]

@@ -8,12 +8,12 @@ WRONG = {}
 WRONG.update(history("""
 # the Columbian Exchange
 d: The trade in spices, silk and porcelain that linked Spain directly to Asia by a westward sea route after 1492 | A treaty under which Spain and Native nations agreed to exchange land for European trade goods | The system of Spanish fleets that carried American silver to Europe each year under naval escort
-c: A formal trade agreement between Spain and the Aztec Empire | Portuguese efforts to plant sugar colonies along the coast of North America | English and French demand for furs from Native trading partners
+c: A formal trade agreement between Spain and the Aztec Empire | Portuguese efforts to plant sugar colonies along the coast of North America | The discovery of a northwest sea passage from Europe to Asia
 e: Native populations grew rapidly as European livestock and grains improved diets across the Americas | European populations fell sharply as diseases from the Americas spread through the Eastern Hemisphere | Native societies gained immunity to European diseases through trade contact before colonization began
 
 # the encomienda system
 d: A Spanish colonial arrangement granting Native communities title to their land in exchange for conversion | A Spanish policy that paid wages to free Native workers who chose to labor in colonial silver mines | A Spanish trading company that held a royal monopoly on bringing enslaved Africans to the colonies
-c: Pressure from Catholic clergy to end the enslavement of Native people | Spain's need to defend its colonies against English and French attacks | Native leaders' requests for Spanish military protection against rival nations
+c: Pressure from Catholic clergy to end the enslavement of Native people | Spain's need to defend its colonies against English and French attacks | The crown's wish to replace Native workers with paid laborers brought from Spain
 e: Native communities gained legal ownership of the mines and plantations where they worked | Colonists were barred from using Native labor and came to rely on European indentured servants | Most Native workers received wages and land grants, and few colonists sought other sources of labor
 
 # Columbus's first voyage
@@ -151,7 +151,7 @@ e: South Carolina began a program of gradual emancipation | Spain returned all p
 # the trial of John Peter Zenger
 d: A court case in which a Boston lawyer challenged British writs of assistance | A court case in which a New York printer was convicted of libel and jailed for life | A trial in which British soldiers were defended by a colonial lawyer after a street shooting
 c: Parliament's passage of a tax on colonial newspapers and pamphlets | A colonial assembly's attempt to license all printers and their presses | A governor's order closing the colony's churches and meeting houses
-e: The colonies passed laws guaranteeing complete freedom of the press from any prosecution | Royal governors gained the power to shut down newspapers | Truth was rejected as a defense in later colonial libel cases
+e: The colonies passed laws guaranteeing complete freedom of the press from any prosecution | Royal governors gained the power to shut down newspapers | Zenger was tried a second time, convicted and driven out of New York
 """))
 
 WRONG.update(history("""
@@ -172,7 +172,7 @@ e: Colonists accepted the tax with little protest, and Parliament soon extended 
 
 # the Boston Massacre
 d: A clash in which colonial militia fired on British troops marching to seize weapons | A protest in which colonists dumped a cargo of tea into a harbor | A clash in which British warships shelled a colonial port, killing dozens
-c: Colonists' anger at a new law favoring one British tea company over colonial merchants | British attempts to arrest Patriot leaders in the countryside | A British order dissolving the Massachusetts assembly
+c: Colonists' anger at a new law favoring one British tea company over colonial merchants | British attempts to arrest Patriot leaders in the countryside | A British order closing the port of Boston to all trade
 e: The soldiers were hanged, and Britain formally apologized to the colony | Parliament closed the port of Boston and suspended the colony's charter | The colonies declared independence within the year
 
 # the Boston Tea Party
@@ -187,17 +187,17 @@ e: Loyalist support for the king increased throughout the colonies | Congress po
 
 # the Declaration of Independence
 d: A document establishing the first national government with a weak central authority | A petition asking the king to protect the colonies' rights and restore peace | A document listing the amendments that protect individual liberties from federal power
-c: France's promise of military and financial support if the colonies broke with Britain | Parliament's offer to repeal all taxes on the colonies | The colonies' victory over the British army at Yorktown
+c: A French declaration of war on Britain and the landing of a French army in New England | Parliament's offer to repeal all taxes on the colonies | The colonies' victory over the British army at Yorktown
 e: Britain recognized American independence without further fighting | Slavery was abolished in every state within a decade | The colonies agreed on a strong central government with the power to tax and to raise a standing army
 
 # the Battle of Saratoga
 d: An American victory in Virginia that forced the surrender of the main British army and ended major fighting | An American defeat in New York that forced Washington's army to retreat across New Jersey | A surprise American attack on Hessian troops after a winter crossing of the Delaware River
-c: A British plan to capture the Continental Congress in Philadelphia | An American invasion of Canada | A French fleet's blockade of the British army
+c: A British plan to land an army in Virginia and march on Yorktown | An American invasion of Canada | A French fleet's blockade of the British army
 e: Britain recognized American independence and opened peace talks | Spain ceded Florida to the United States in a separate treaty | The British army abandoned New York City and sailed for Canada
 
 # the Treaty of Paris of 1783
 d: The agreement that ended the French and Indian War and removed France from North America | The agreement that created a military alliance between France and the United States | The agreement that ended the War of 1812 and restored prewar boundaries
-c: The American victory at Saratoga | The British capture of Charleston | Spain's entry into the war on the British side
+c: The American capture of Quebec | The British capture of Charleston | Spain's entry into the war on the British side
 e: Britain kept all land west of the Appalachian Mountains | The United States gained Florida and Canada | France regained its former lands east of the Mississippi River, including the Ohio Valley
 
 # the Articles of Confederation
@@ -237,7 +237,7 @@ e: Britain agreed to stop seizing American sailors, and the treaty won wide prai
 
 # Washington's Farewell Address
 d: A message from the first president urging a permanent alliance with France | A message from the first president proposing a national bank, a protective tariff and federal assumption of state debts | A message warning European powers against further colonization in the Americas
-c: The outbreak of an uprising against the federal tax on whiskey | Washington's wish to build support for a third term | Congress's request for a plan to expand the army
+c: The passage of the Alien and Sedition Acts by a Federalist Congress | Washington's wish to build support for a third term | Congress's request for a plan to expand the army
 e: The United States joined Britain in its war against France | Political parties disappeared from American politics for a generation | The Constitution was amended at once to limit presidents to two terms
 
 # the Alien and Sedition Acts
@@ -269,7 +269,7 @@ e: Britain and France quickly agreed to respect American neutral rights and stop
 
 # the War of 1812
 d: An undeclared naval conflict with France over attacks on American shipping | A conflict with Mexico over the southern border of Texas | A conflict with Britain over the boundary of the Oregon Country
-c: New England merchants' demands for war to protect their trade with Britain and the Caribbean | Britain's refusal to recognize the Louisiana Purchase | A British attempt to retake its former colonies by invasion
+c: New England merchants' demands for war to protect their trade with Britain and the Caribbean | Britain's purchase of Florida from the Spanish crown | A British attempt to retake its former colonies by invasion
 e: The United States annexed Canada | The Federalist Party gained popularity for having opposed the war and won back control of Congress and the presidency | Britain agreed to pay for the ships and sailors it had seized
 
 # the Hartford Convention
@@ -309,12 +309,12 @@ e: Virginia adopted a plan of gradual emancipation | Southern states loosened th
 
 # the founding of The Liberator
 d: The launch of an abolitionist newspaper, the North Star, by Frederick Douglass, who had escaped from slavery | The launch of a society that sent free Black Americans to a colony in West Africa | The publication of a best-selling novel that portrayed the cruelty of slavery
-c: The passage of a stricter federal fugitive slave law | The Supreme Court's ruling that Black Americans could not be citizens | Southern planters' proposals for gradual, compensated emancipation
+c: The passage of a stricter federal fugitive slave law | The Supreme Court's ruling that Black Americans could not be citizens | The outbreak of war between the United States and Mexico over Texas
 e: Most northerners quickly embraced the immediate abolition of slavery | Southern states opened public debate on ending slavery | Congress banned slavery in the District of Columbia within a year
 
 # the Nullification Crisis
 d: A confrontation in which New England states threatened to leave the Union over a war | A confrontation in which Georgia defied a Supreme Court ruling on Cherokee lands | A confrontation in which South Carolina seceded after a presidential election
-c: Northern demands for the abolition of slavery in the territories and the District of Columbia | Jackson's veto of the national bank's recharter | Western anger at the high price of public land
+c: The Supreme Court's ruling that a state had no power to tax a branch of the national bank | Jackson's veto of the national bank's recharter | Jackson's order moving the Cherokee out of Georgia
 e: South Carolina left the Union, fought a brief war with federal troops and was readmitted under a new state constitution | Congress abolished all tariffs on manufactured goods | The Supreme Court ruled that states could void federal laws
 
 # the Bank War
@@ -329,12 +329,12 @@ e: The Cherokee won the right to return to their homeland in Georgia soon after 
 
 # the Second Great Awakening
 d: A wave of colonial revivals in the 1730s and 1740s led by traveling preachers such as George Whitefield | A philosophical movement stressing reason, science and doubt about organized religion | A movement of writers who sought truth through nature and individual intuition
-c: State governments' efforts to require church attendance | The spread of Enlightenment distrust of emotion in religion among ordinary churchgoers | A sharp decline in the number of Protestant denominations
+c: State governments' efforts to require church attendance | An act of Congress giving public money to churches that sent missionaries to the frontier | A sharp decline in the number of Protestant denominations
 e: Church membership fell as Americans turned to secular philosophy | Reformers concluded that social problems were beyond human power to change | Established state churches regained their legal privileges
 
 # the Seneca Falls Convention
 d: A meeting in New York that founded the first national antislavery society | A meeting that nominated the first woman to run for president | A meeting in New York that called for the nationwide prohibition of the sale of alcoholic drinks
-c: The passage of a constitutional amendment giving Black men, but not women, the right to vote | Women factory workers' strikes for higher wages | The founding of the first women's colleges
+c: The passage of a constitutional amendment giving Black men, but not women, the right to vote | Women factory workers' strikes for higher wages | An act of Congress closing colleges to women
 e: Women won the right to vote in national elections within a decade | Congress passed an amendment guaranteeing equal pay for women | Every state at once granted married women full property rights
 
 # the rise of the Lowell mills
@@ -376,7 +376,7 @@ e: The Whig Party revived as the main opponent of slavery's expansion, and calm 
 
 # the Dred Scott decision
 d: A Supreme Court ruling that enslaved people who reached a free state became free | A Supreme Court ruling that upheld separate but equal facilities | A Supreme Court ruling that free states could not block the return of fugitives from slavery and that Congress must fund their capture
-c: Congress's request that the Court settle the status of Kansas | A free Black man's lawsuit for the right to vote | A slaveholder's lawsuit to recover a fugitive who had escaped to a free state
+c: Congress's vote to admit Kansas to the Union as a slave state | A free Black man's lawsuit for the right to vote | A slaveholder's lawsuit to recover a fugitive who had escaped to a free state
 e: The Republican Party collapsed soon after its platform was ruled unconstitutional by the Court | The question of slavery in the territories was settled, and tension eased | Free Black northerners were recognized as citizens
 
 # John Brown's raid on Harpers Ferry
@@ -406,7 +406,7 @@ e: Slavery ended at once in every state, including the loyal border states, and 
 
 # the Battle of Gettysburg
 d: A Union victory on the Mississippi River that split the Confederacy in two after a siege of several weeks | A one-day battle in Maryland that preceded the Emancipation Proclamation | A Confederate victory in Virginia that opened the way to an invasion of the North
-c: Grant's campaign to capture the Confederate capital | A Union plan to seize control of the Mississippi River | Sherman's march through Georgia
+c: Grant's campaign to capture the Confederate capital | A Confederate plan to capture New York City by sea | Sherman's march through Georgia
 e: Lee surrendered his army within a month | Britain recognized the Confederacy | Confederate forces regrouped, crossed the Potomac again and went on to capture the city of Washington.
 
 # the Thirteenth Amendment
@@ -421,7 +421,7 @@ e: Most freed families received forty acres of confiscated plantation land along
 
 # the Black Codes
 d: Laws passed by Congress to protect the civil rights of freed people | Laws passed by southern states decades later requiring racial segregation in public places | Laws passed by northern states barring the return of fugitives from slavery
-c: The withdrawal of federal troops from the South | Freed people's demands for the right to vote | Northern investors' plans to buy southern plantations and hire freed people for wages
+c: The withdrawal of federal troops from the South | An act of Congress requiring states to pass labor laws | Northern investors' plans to buy southern plantations and hire freed people for wages
 e: Congress readmitted the southern states without conditions | President Johnson's lenient plan for Reconstruction gained wide support in the North | Freed people gained the right to own land and vote across the South
 
 # the Fourteenth Amendment
@@ -448,7 +448,7 @@ e: Bison herds on the Plains recovered as wagon traffic declined | Western towns
 
 # the Great Railroad Strike
 d: A nationwide railroad boycott in 1894 that began in a company town near Chicago and was broken by federal troops | A violent lockout at a Carnegie steel plant near Pittsburgh | A wave of walkouts by textile workers in New England mill towns
-c: A federal law banning railroad unions | The jailing of the leader of the railway workers' union | Competition from immigrant workers brought in from China
+c: A federal law banning railroad unions | The jailing of the leader of the railway workers' union | A court order requiring railroads to hire only union members
 e: Railroads restored wages and recognized the workers' unions | Congress placed the railroads under government ownership | Congress passed a law guaranteeing workers the right to strike and bargain with their employers
 
 # the formation of the Standard Oil trust
@@ -463,7 +463,7 @@ e: Chinese immigrants already in the country were granted citizenship | Immigrat
 
 # the Pendleton Act
 d: A law setting up a federal commission to oversee railroad rates | A law requiring that all federal jobs go to supporters of the winning party | A law giving voters the power to elect senators directly
-c: Populist demands for government ownership of railroads | A scandal over bribes paid to members of Congress by a railroad construction company | Voters' anger at the disputed election of 1876
+c: Populist demands for government ownership of railroads | A Supreme Court ruling that presidents could not dismiss any federal worker from office | Party bosses' demand for more jobs to hand out
 e: Party bosses gained more control over federal hiring | Every federal job was at once removed from political appointment by the president | Presidents lost the power to choose their own cabinet members
 
 # the founding of the American Federation of Labor
@@ -498,7 +498,7 @@ e: The largest trusts were promptly dissolved | Labor unions were shielded from 
 
 # the massacre at Wounded Knee
 d: The killing of Cheyenne and Arapaho villagers by Colorado militia at Sand Creek | The defeat of Custer's cavalry by Lakota and Cheyenne warriors | The surrender of the Nez Perce after a long retreat toward Canada
-c: The discovery of gold in the Black Hills | A Lakota attack on settlers along the Oregon Trail | The building of the transcontinental railroad across Lakota land
+c: The killing of an Army general at peace talks | A Lakota attack on settlers along the Oregon Trail | A Lakota plan to lease reservation land to a railroad company
 e: The Lakota regained the Black Hills by treaty | Congress ended the reservation system | The Ghost Dance movement spread rapidly across the reservations of the West
 
 # the Homestead Strike
@@ -508,7 +508,7 @@ e: Carnegie Steel recognized the union and raised wages | Steelworkers won an ei
 
 # the Omaha Platform
 d: A statement of Progressive Party demands including women's suffrage, the direct primary and the recall of judges | A statement by craft unions rejecting politics in favor of bargaining | A speech by William Jennings Bryan attacking the gold standard
-c: Industrial workers' strikes in eastern cities | Bankers' calls for a stronger gold standard | The closing of the frontier to new homesteads and the end of free western land
+c: Manufacturers' demands for a higher tariff | Voters' demand for war with Spain over Cuba | A Supreme Court ruling that farmers could not form groups to sell their crops
 e: The Populists won the presidency in 1892 | The gold standard was abandoned at once | Farmers withdrew from politics after the party's quick collapse, and none of its proposals ever became law
 
 # the Pullman Strike
@@ -545,12 +545,12 @@ e: The factory's owners were sentenced to long prison terms | Congress passed a 
 
 # the Federal Reserve Act
 d: A law creating federal insurance for bank deposits | A law separating commercial banking from the trading of securities | A law creating a single government-owned national bank in Washington
-c: The stock market crash of 1929 and the wave of bank failures that followed it | Farmers' demand for the free coinage of silver | The federal government's need to finance World War I
+c: The stock market crash of 1929 and the wave of bank failures that followed it | The need to pay for building the Panama Canal | The federal government's need to finance World War I
 e: Bank deposits were insured by the federal government | The gold standard was abolished | Private banks were placed under the ownership of the states in which they operated
 
 # American entry into World War I
 d: The decision by Congress to declare war on Japan after an attack on a naval base | The decision by President Wilson to send troops into Mexico in pursuit of Pancho Villa | The decision by Congress to join the League of Nations
-c: The assassination of an Austrian archduke in Sarajevo | Britain's seizure of American ships bound for neutral ports in northern Europe | A German attack on an American naval base
+c: A German landing of troops on the coast of Mexico | Britain's seizure of American ships bound for neutral ports in northern Europe | A German attack on an American naval base
 e: The war ended within weeks of the first American troops' arrival | Germany won a negotiated peace on the Western Front | The United States joined the League of Nations
 
 # the Senate's rejection of the Treaty of Versailles
@@ -565,7 +565,7 @@ e: Women quickly won half the seats in Congress | The Equal Rights Amendment was
 
 # the Immigration Act of 1924
 d: A law barring the immigration of Chinese laborers for ten years | A law abolishing national-origins quotas in favor of a system based on family ties and job skills, opening the door to Asia and Latin America | A law requiring immigrants to pass a literacy test
-c: A shortage of factory jobs during the Great Depression | Labor unions' campaign to recruit immigrant workers | The outbreak of World War I in Europe
+c: A shortage of factory jobs during the Great Depression | Labor unions' campaign to recruit immigrant workers | A treaty with Italy limiting emigration
 e: Immigration from Mexico and Canada was barred | Arrivals from southern and eastern Europe rose sharply over the next decade | Asian immigrants were granted citizenship
 
 # the Scopes Trial
@@ -590,7 +590,7 @@ e: All workers, including farm and domestic workers, were covered from the start
 
 # the Wagner Act
 d: A law setting up pensions for the elderly and insurance for the unemployed | A law restricting the powers of labor unions and outlawing the closed shop | A law setting codes of fair competition for each industry
-c: Business leaders' requests for federal help in breaking strikes | Employers' campaign for the open shop | World War II's demand for factory labor
+c: Business leaders' requests for federal help in breaking strikes | The repeal of the Social Security Act | World War II's demand for factory labor
 e: Strikes were made illegal | Union membership fell sharply | Employers were allowed to fire workers for joining unions
 
 # the court-packing plan
@@ -620,7 +620,7 @@ e: Unemployment soared as veterans returned | Benefits reached Black and white v
 
 # the dropping of atomic bombs on Japan
 d: The firebombing of Tokyo by American aircraft using conventional weapons | The testing of the first hydrogen bomb in the Pacific | The use of a new weapon against German cities in the last months of the war
-c: Germany's refusal to surrender | A Soviet demand that the United States use the bomb before the Red Army invaded Japan | Congress's vote to end funding for the war
+c: A Japanese landing in California | A Soviet demand that the United States use the bomb before the Red Army invaded Japan | Congress's vote to end funding for the war
 e: Japan fought on for another year | The United States and the Soviet Union agreed to ban nuclear weapons | The Soviet Union gave up its claims in Eastern Europe
 """))
 
@@ -632,7 +632,7 @@ e: The United States withdrew its forces from Europe | The United Nations took o
 
 # the Marshall Plan
 d: A pledge of American military aid to nations resisting communist pressure | A military alliance of the United States, Canada and Western European nations | A program of American loans to Britain and the Soviet Union during World War II
-c: The need to supply West Berlin by air during a Soviet blockade of the city's roads and rails | European governments' demands for German reparations | The outbreak of war in Korea
+c: The need to supply West Berlin by air during a Soviet blockade of the city's roads and rails | American farmers' demands for cheap European grain | The outbreak of war in Korea
 e: Western European nations turned toward the Soviet Union for trade | Eastern European nations accepted the aid and left the Soviet bloc within a few years | European recovery stalled, and American exports to Europe fell
 
 # the Korean War
@@ -647,7 +647,7 @@ e: Southern schools desegregated quickly and with little opposition, and the rul
 
 # the Montgomery Bus Boycott
 d: A series of sit-ins at segregated lunch counters begun by four Black college students | Bus journeys through the South by activists testing desegregation rulings | A mass march from Selma to demand voting rights
-c: The assassination of a civil rights leader in Mississippi | A federal law banning segregation on buses | The arrival of Freedom Riders in Alabama
+c: A Supreme Court ruling upholding segregated seating on buses | A federal law banning segregation on buses | The arrival of Freedom Riders in Alabama
 e: The city ended the boycott by arresting its leaders, and segregated seating continued | Congress passed the Civil Rights Act within a year | The federal government took over the bus company
 
 # the Interstate Highway Act
@@ -667,7 +667,7 @@ e: The United States cut spending on science and defense | The Soviet Union agre
 
 # the Cuban Missile Crisis
 d: A failed invasion of Cuba by American-trained exiles at the Bay of Pigs | A tense standoff over a Soviet blockade of West Berlin | A crisis over the downing of an American spy plane over the Soviet Union
-c: An American invasion of North Vietnam | The building of the Berlin Wall | The United States' decision to station troops in Cuba
+c: An American invasion of North Vietnam | The assassination of President Kennedy | The United States' decision to station troops in Cuba
 e: The United States invaded Cuba and removed Fidel Castro, and the Soviet Union broke off relations in protest | The Soviet Union kept its missiles in Cuba and added a naval base on the island | The superpowers broke off diplomatic relations
 
 # the March on Washington
@@ -682,12 +682,12 @@ e: Literacy tests for voting were abolished | Discrimination in the sale and ren
 
 # the Gulf of Tonkin Resolution
 d: A congressional measure limiting the president's power to send troops abroad without its approval | A congressional declaration of war on North Vietnam | A treaty ending American involvement in the Vietnam War
-c: The Tet Offensive's attacks on South Vietnamese cities and the American embassy | The French defeat at Dien Bien Phu | A North Vietnamese invasion of Cambodia
+c: The Tet Offensive's attacks on South Vietnamese cities and the American embassy | The capture of Saigon by communist forces | A North Vietnamese invasion of Cambodia
 e: Congress formally declared war on North Vietnam for the first time | American troops were withdrawn from South Vietnam over the next two years | Congress cut off funding for the war
 
 # the Voting Rights Act of 1965
 d: A law prohibiting discrimination in hotels, restaurants and hiring | A constitutional amendment lowering the voting age to eighteen | A constitutional amendment giving the District of Columbia electoral votes in presidential elections
-c: The murder of Emmett Till in Mississippi | Sit-ins at segregated lunch counters | A Supreme Court ruling that struck down all literacy tests
+c: The assassination of Martin Luther King Jr. | Southern states' own repeal of poll taxes | A Supreme Court ruling that struck down all literacy tests
 e: Poll taxes and literacy tests remained in use across the South | Black voter turnout in the South declined | Southern states lost their seats in Congress
 
 # the creation of Medicare
@@ -729,7 +729,7 @@ e: The issue of abortion faded from national politics | The Equal Rights Amendme
 WRONG.update(history("""
 # the election of 1980
 d: A presidential contest in which Jimmy Carter defeated Gerald Ford | A presidential contest decided by a Supreme Court ruling on a Florida recount | A presidential contest in which Richard Nixon won a narrow victory
-c: The Watergate scandal, Nixon's resignation and public anger at his pardon by Gerald Ford | The end of the Cold War | Opposition to the war in Vietnam
+c: The deficits that followed Reagan's cuts in federal income tax rates and his military buildup | The end of the Cold War | A run of federal budget surpluses
 e: Democrats gained large majorities in Congress | The New Deal coalition was strengthened | Federal spending on social programs rose sharply
 
 # the Economic Recovery Tax Act
@@ -739,7 +739,7 @@ e: The federal budget was balanced for the first time in more than twenty years 
 
 # the Iran–Contra affair
 d: A crisis in which Iranian students held American diplomats hostage for more than a year in Tehran | A scandal over a break-in at Democratic Party offices | A covert operation to overthrow the government of Cuba
-c: Congress's formal request that the president arm rebels in Nicaragua with money raised from sales to Iran | An Iranian invasion of Iraq | A treaty of alliance with Iran
+c: Congress's formal request that the president arm rebels in Nicaragua with money raised from sales to Iran | A Soviet invasion of Iran | A treaty of alliance with Iran
 e: President Reagan was impeached by the House and removed from office after a trial in the Senate | Congress approved the arms sales and voted new aid for the rebels | The administration's public standing rose
 
 # the INF Treaty
@@ -784,7 +784,7 @@ e: Government surveillance powers were reduced | Civil liberties groups uniforml
 
 # the invasion of Iraq
 d: A conflict in which an American-led coalition expelled Iraq's army from Kuwait | A military campaign that overthrew the Taliban government | A NATO air campaign against Serbia over Kosovo
-c: Iraq's invasion of Kuwait | Proof that Iraq had planned the September 11 attacks | A United Nations order to remove Saddam Hussein
+c: Iraq's invasion of Israel | Proof that Iraq had planned the September 11 attacks | A United Nations order to remove Saddam Hussein
 e: Weapons of mass destruction were found in large quantities | American troops left within months as peace took hold and a stable new government formed | Public support for the war grew steadily
 
 # the financial crisis of 2008

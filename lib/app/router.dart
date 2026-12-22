@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../features/achievements/achievements_screen.dart';
 import '../features/diagnostic/diagnostic_screen.dart';
+import '../features/free_response/free_response_list_screen.dart';
+import '../features/free_response/free_response_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/lessons/lesson_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
@@ -75,6 +77,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/test',
         builder: (context, state) => const TimedTestScreen(),
+      ),
+      GoRoute(
+        path: '/free-response',
+        builder: (context, state) => const FreeResponseListScreen(),
+      ),
+      GoRoute(
+        path: '/free-response/:id',
+        builder: (context, state) =>
+            FreeResponseScreen(taskId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: '/skills',

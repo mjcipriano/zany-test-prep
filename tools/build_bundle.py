@@ -167,6 +167,9 @@ def build_exam(exam_id: str) -> dict:
         "lessons": lessons,
         "questions": questions,
     }
+    # Free-response tasks with their scoring guides (docs/content.md), when the exam has them.
+    if (exam_dir / "free_response.json").exists():
+        bundle["free_response"] = json.loads((exam_dir / "free_response.json").read_text())
     bundle["exam"]["content_fingerprint"] = content_fingerprint(bundle)
     return bundle
 

@@ -19,7 +19,7 @@ import yaml
 from jsonschema import Draft7Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from content_gen import figures  # noqa: E402
+from content_gen import figures, free_response  # noqa: E402
 from content_gen.registry import family_of  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -299,6 +299,12 @@ def validate_exam(exam_id, rep: Report):
         else:
             prompt_index[sig] = qid
 
+    frq = CONTENT / "exams" / exam_id / "free_response.json"
+    if frq.exists():
+        tasks = load_json(frq)
+        for problem in free_response.problems(exam_id, tasks, set(subskills)):
+            rep.err(problem)
+        rep.stats["free_response_tasks"] = len(tasks)
     for skill, sub in sorted(unknown_subskills):
         rep.warn(f"{skill}: subskill {sub!r} is not listed in skills.yaml")
 

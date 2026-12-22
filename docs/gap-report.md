@@ -315,6 +315,13 @@ linearization questions in Physics 1; balance and tone in the histories and Gove
 
 This is one reading of the reports, for the owner to change.
 
+**Done by v3.19.0 (22 December 2026):** 1; 2; 3; most of 4 (591 short texts, with tables,
+bar charts and line graphs; ACT English essays and Science sets; the scope and level of the
+PSATs are still the SAT's); most of 5 (source sets for the histories; data questions for the
+other courses, which still stand alone); part of 6 (reasoning families for four courses and
+1,184 questions of several steps; no lessons for a tier); 8 except the calculator-tagged
+pools and reference screens. Open: 7, and the parts named here.
+
 1. **Errors E1 to E7 and E9** (S each): generator fixes with a test that recomputes the
    answer, regenerate, release. E6 changes 673 questions' options.
 2. **Out of date** (S to M): ACT Math to four options; the four Government documents;

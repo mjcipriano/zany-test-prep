@@ -12,6 +12,7 @@ library;
 import 'dart:convert';
 
 import '../../core/app_info.dart';
+import 'free_response_draft.dart';
 import 'profile.dart';
 import 'progress.dart';
 import 'safe_json.dart';
@@ -23,17 +24,22 @@ const String kBackupFormat = 'zany-test-prep-backup';
 /// profile/progress schemas, which carry their own versions).
 const int kBackupFormatVersion = 1;
 
-/// The three pieces of local state a backup carries.
+/// The pieces of local state a backup carries.
 class BackupData {
   const BackupData({
     required this.profile,
     required this.progress,
     required this.onboarded,
+    this.drafts = const FreeResponseDrafts(),
   });
 
   final UserProfile? profile;
   final AppProgress progress;
   final bool onboarded;
+
+  /// The student's free-response writing (none in backups made before it
+  /// existed).
+  final FreeResponseDrafts drafts;
 }
 
 /// A short, human-readable summary of a backup, shown before importing so the
@@ -110,6 +116,7 @@ String encodeBackup(
     'onboarded': data.onboarded,
     'profile': data.profile?.toJson(),
     'progress': data.progress.toJson(),
+    if (!data.drafts.isEmpty) 'freeResponseDrafts': data.drafts.toJson(),
   };
   return const JsonEncoder.withIndent('  ').convert(envelope);
 }
@@ -158,6 +165,7 @@ BackupParse decodeBackup(String raw) {
       profile: profile,
       progress: progress,
       onboarded: onboarded,
+      drafts: FreeResponseDrafts.fromJson(asMap(env['freeResponseDrafts'])),
     );
   } catch (_) {
     return BackupParse.failure(BackupError.parseFailed);

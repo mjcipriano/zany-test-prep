@@ -50,7 +50,7 @@ def sheet(exam, tag, out):
         for q in group:
             ids.append([exam, q["question_id"]])
             lines.append(f"{len(ids)}. {q['prompt']}")
-            lines += [f"   {c['id']}) {c['text']}" for c in q["choices"]]
+            lines += [f"   {c['id']}) {c['text']}" for c in q.get("choices", [])] or ["   (typed answer)"]
     Path(out + ".txt").write_text("\n".join(lines))
     Path(out + ".ids.json").write_text(json.dumps(ids))
     print(f"{len(ids)} questions on {len(groups)} stimuli: {out}.txt")
@@ -65,9 +65,10 @@ def compare(out, answers) -> int:
     bad = 0
     for n, (key, letter) in enumerate(zip(ids, given), 1):
         q = bank[tuple(key)]
-        if q["correct_choice"] != letter:
+        keys = [q["correct_choice"]] if q.get("choices") else [str(q["answer"]["value"]), *map(str, q["answer"].get("accepted", []))]
+        if letter not in keys:
             bad += 1
-            print(f"\n{n} {q['question_id']}: answered {letter}, key {q['correct_choice']}\n{q['prompt']}\n{q['explanation']}")
+            print(f"\n{n} {q['question_id']}: answered {letter}, key {' or '.join(keys)}\n{q['prompt']}\n{q['explanation']}")
     print(f"{len(ids)} answered, {bad} disagree with the key")
     return 1 if bad else 0
 

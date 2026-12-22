@@ -4,7 +4,7 @@ exam_name: "SAT"
 display_name: "Digital SAT"
 tagline: "Reading, Writing & Math"
 enabled: true
-content_version: "2.18.0"   # bump whenever content changes (tools/build_bundle.py enforces it)
+content_version: "2.19.0"   # bump whenever content changes (tools/build_bundle.py enforces it)
 description: >
   Original, SAT-style practice for the Digital SAT, covering the Reading and
   Writing section and the Math section. All content is original and contains no
@@ -47,9 +47,11 @@ timed_test:
         shares: { words_in_context: 9.3, text_structure_purpose: 9.3, cross_text_connections: 9.3,
                   main_idea: 8.7, inferences: 8.7, command_of_evidence: 4.35, quantitative_evidence: 4.35,
                   standard_english_conventions: 26, rhetorical_synthesis: 10, transitions: 10 } }
+    # quotas: on the harder route, module 2 takes up to this many of its hard questions from
+    # those that need several steps (hard_sat.py); they stay out of every other module.
     - { name: "Math — Module 1", domain: math, count: 22, minutes: 35,
         shares: { algebra: 35, advanced_math: 35, problem_solving_data: 15, geometry_trigonometry: 15 } }
-    - { name: "Math — Module 2", domain: math, count: 22, minutes: 35,
+    - { name: "Math — Module 2", domain: math, count: 22, minutes: 35, quotas: [ { tag: multistep, count: 6 } ],
         shares: { algebra: 35, advanced_math: 35, problem_solving_data: 15, geometry_trigonometry: 15 } }
 # How raw accuracy maps to the reported scale: each section 200-800, total =
 # sum of the two sections (400-1600).

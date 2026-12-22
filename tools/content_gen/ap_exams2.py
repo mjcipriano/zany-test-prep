@@ -21,54 +21,56 @@ CONCEPT_COURSES = [
      ("psychology", "Psychology"), "psy", [("Section I · Multiple choice", 75, 90, {"quotas": [{"tag": "data-question", "count": 24}]})],
      "This mirrors the multiple-choice section of the exam: 75 questions in 90 minutes, four choices each. The first "
      "51 ask you to define concepts and apply them to situations; the last 24 give you a study, a table or a graph. "
-     "The free-response section is not included.\n", {}),
+     "Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("hug_gen", "aphug", "AP Human Geo", "AP Human Geography", "People, places & patterns", 20261216,
      ("human_geography", "Human Geography"), "hug", [("Section I · Multiple choice", 60, 60, {"quotas": [{"tag": "data-question", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 60 minutes. The first 42 ask you to define "
      "concepts, apply them to places and situations and read maps; the last 18 use tables and graphs. The real exam "
-     "also uses photographs and satellite images. The free-response section is not included.\n", {}),
+     "also uses photographs and satellite images. Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("gov_gen", "apgov", "AP Gov", "AP U.S. Government & Politics", "Constitution, institutions & participation", 20261217,
      ("us_government", "U.S. Government"), "gov", [("Section I · Multiple choice", 55, 80, {"quotas": [{"tag": "data-question", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 55 questions in 80 minutes. The first 37 ask you to define "
      "concepts, recognize them in situations and recall landmark cases and documents; the last 18 use tables and "
-     "charts. The real exam also uses text excerpts and political cartoons. The free-response section is not "
-     "included.\n", {}),
+     "charts. The real exam also uses text excerpts and political cartoons. Free-response tasks are practiced "
+     "separately, from the home screen.\n", {}),
     ("world_gen", "apworld", "AP World", "AP World History: Modern", "1200 to the present", 20261218,
-     ("world_history", "World History"), "wh", [("Section I, Part A · Multiple choice", 55, 55)],
-     "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Questions test "
-     "causes, effects, chronology and short source passages; the real exam ties every question to a source. The "
-     "short-answer and essay parts are not included.\n", {}),
+     ("world_history", "World History"), "wh", [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 12, "size": 3}]})],
+     "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Thirty-six of "
+     "them come in twelve sets of three, each on a source: a document, a passage by a historian, a chart or a table. "
+     "The rest test causes, effects, chronology and short source passages. On the real exam every question belongs "
+     "to a set. The short-answer and essay parts are practiced separately, from the home screen.\n", {}),
     ("euro_gen", "apeuro", "AP Euro", "AP European History", "1450 to the present", 20261225,
-     ("european_history", "European History"), "eu", [("Section I, Part A · Multiple choice", 55, 55)],
-     "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Questions test "
-     "causes, effects, chronology and short source passages; the real exam ties every question to a source. The "
-     "short-answer and essay parts are not included.\n", {}),
+     ("european_history", "European History"), "eu", [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 12, "size": 3}]})],
+     "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Thirty-six of "
+     "them come in twelve sets of three, each on a source: a document, a passage by a historian, a chart or a table. "
+     "The rest test causes, effects, chronology and short source passages. On the real exam every question belongs "
+     "to a set. The short-answer and essay parts are practiced separately, from the home screen.\n", {}),
     ("bio_gen", "apbio", "AP Bio", "AP Biology", "Cells, genes, evolution & ecology", 20261219,
-     ("biology", "Biology"), "bio", [("Section I · Multiple choice", 60, 90, {"quotas": [{"tag": "data-question", "count": 27}]})],
-     "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes. The first 33 ask you to define "
-     "concepts, apply them to situations and do the course's standard calculations; the last 27 use tables, graphs, "
-     "pedigrees and cladograms. The free-response section is not included.\n", {}),
+     ("biology", "Biology"), "bio", [("Section I · Multiple choice", 60, 90, {"quotas": [{"tag": "data-question", "count": 27}, {"tag": "multistep", "count": 6}]})],
+     "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes. The first 27 ask you to define "
+     "concepts, apply them to situations and do the course's standard calculations; the next 27 use tables, graphs, "
+     "pedigrees and cladograms; the last six take several steps. Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("env_gen", "apes", "AP Enviro", "AP Environmental Science", "Ecosystems, resources & pollution", 20261221,
-     ("environmental_science", "Environmental Science"), "env", [("Section I · Multiple choice", 80, 90)],
+     ("environmental_science", "Environmental Science"), "env", [("Section I · Multiple choice", 80, 90, {"quotas": [{"tag": "multistep", "count": 8}]})],
      "This mirrors the multiple-choice section of the exam: 80 questions in 90 minutes. Questions ask you to define "
      "concepts, recognize them in situations, do the course's standard calculations and read data tables and "
-     "graphs. The real exam also uses maps and diagrams, which are not drawn here. The free-response section is "
-     "not included.\n", {}),
+     "graphs; the last eight take several steps. The real exam also uses maps and diagrams, which are not drawn here. Free-response tasks are practiced "
+     "separately, from the home screen.\n", {}),
     ("macro_gen", "apmacro", "AP Macro", "AP Macroeconomics", "Output, prices, money & trade", 20261222,
      ("macroeconomics", "Macroeconomics"), "mac", [("Section I · Multiple choice", 60, 70, {"quotas": [{"tag": "reasoning", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
      "concepts, recognize them in situations, do the course's standard calculations and read its graphs: "
      "production possibilities, aggregate demand and supply, the money market, the market for reserves, loanable "
      "funds, the Phillips curve and foreign exchange. The last 18 follow a change through one market or several, "
-     "or work from a table. The free-response section is not included.\n", {}),
+     "or work from a table. Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("micro_gen", "apmicro", "AP Micro", "AP Microeconomics", "Markets, firms & market failure", 20261223,
      ("microeconomics", "Microeconomics"), "mic", [("Section I · Multiple choice", 60, 70, {"quotas": [{"tag": "reasoning", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
      "concepts, recognize them in situations, do the course's standard calculations and read its graphs: supply "
      "and demand, price controls, a tax, a competitive firm's cost curves, monopoly, monopolistic competition, "
      "a labor market with one employer, externalities and Lorenz curves. Payoff matrices and long-run cost "
-     "curves are not drawn. The last 18 follow a change to its results, or work from a table. The free-response "
-     "section is not included.\n", {}),
+     "curves are not drawn. The last 18 follow a change to its results, or work from a table. Free-response tasks are practiced "
+     "separately, from the home screen.\n", {}),
     ("csp_gen", "apcsp", "AP CSP", "AP Computer Science Principles", "Programs, data & the Internet", 20261224,
      ("computer_science", "Computer Science"), "csp",
      [("End-of-course exam · Multiple choice", 70, 120,
@@ -78,7 +80,8 @@ CONCEPT_COURSES = [
      "ideas (programs in the exam's pseudocode and robot programs among them; the last 12 ask you to complete, "
      "test and compare programs or to reason about a design), and the final eight ask for two "
      "correct answers. On the exam you tick two options; here the four statements are numbered and you choose "
-     "the pair. The Create performance task is not included.\n", {}),
+     "the pair. The Create performance task is not included; written-response tasks "
+     "like the exam's are practiced separately, from the home screen.\n", {}),
 ]
 
 
@@ -106,10 +109,11 @@ def courses(Course):
                  ["stat_ci_proportion", "stat_test_proportion", "stat_two_proportions", "stat_chi_square"]),
                 ("stat_u4", "Unit 4 · Inference for Means", ["stat_t_intervals", "stat_t_tests"]),
                 ("stat_u5", "Unit 5 · Regression Analysis", ["stat_correlation", "stat_regression"])],
-               [("Section I · Multiple choice", 42, 90)],
+               [("Section I · Multiple choice", 42, 90, {"quotas": [{"tag": "multistep", "count": 7}]})],
                "This mirrors the multiple-choice section of the exam as it runs from May 2027: 42 questions in 90 "
                "minutes, four choices each. Critical values and normal areas a question needs are given in it. The "
-               "free-response section is not included.\n",
+               "last seven take several steps. Free-response tasks are practiced "
+               "separately, from the home screen.\n",
                bank_per_tier=12, stems=True, numeric=False, titles=titles),
     ]
     return stats + built + [_lang(Course), _lit(Course)]
@@ -131,8 +135,8 @@ def _lit(Course):
         "whose sets run from 8 to 13 questions. The reading questions cover 42 public-domain texts, 21 poems and "
         "21 passages of fiction or drama, from Shakespeare and Herbert to Hughes, Woolf, Hemingway and Faulkner. "
         "Every one was first published in 1930 or earlier, because later writing is still in copyright in the "
-        "United States; the exam also draws on recent work. The three essays of the free-response section are "
-        "not included.\n",
+        "United States; the exam also draws on recent work. The three essays are "
+        "practiced separately, from the home screen.\n",
         bank_per_tier=0, stems=True, numeric=False,
         titles={**concept_gen.TITLES, **lit_gen.TITLES}, tiers=dict(lit_gen.TIERS), bank=dict(lit_gen.BANK))
 
@@ -148,7 +152,7 @@ def _lang(Course):
             {"tag": "reading", "count": 2, "size": 12}, {"tag": "writing", "count": 3, "size": 7}]})],
         "This mirrors the multiple-choice section: 45 questions in 60 minutes. Two nonfiction passages come first, "
         "with twelve reading questions each, then three student drafts with seven writing questions each. The exam "
-        "has the same split: 23 to 25 reading questions and 20 to 22 writing questions. The three essays of the "
-        "free-response section are not included.\n",
+        "has the same split: 23 to 25 reading questions and 20 to 22 writing questions. The three essays are "
+        "practiced separately, from the home screen.\n",
         bank_per_tier=0, stems=True, numeric=False,
         titles={**concept_gen.TITLES, **lang_gen.TITLES}, tiers=dict(lang_gen.TIERS), bank=dict(lang_gen.BANK))
