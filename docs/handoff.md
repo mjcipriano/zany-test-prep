@@ -105,7 +105,7 @@ Everything new that states a fact is looked up first (rule in `CLAUDE.md`).
 
 **Checks before a push**
 
-- `python3 -m unittest discover -s tools/tests -t .` (@TESTS@ tests, about ten minutes)
+- `python3 -m unittest discover -s tools/tests -t .` (826 tests, about ten minutes)
 - `python3 tools/validate_content.py` (must report all 23 exams passing)
 - `python3 tools/audit/automated_checks.py --exam sat` and `--exam act`
 - There is no Dart SDK in the cloud workspace. Dart is checked only in CI (about nine

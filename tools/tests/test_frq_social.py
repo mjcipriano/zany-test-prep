@@ -123,11 +123,11 @@ class Economics(unittest.TestCase):
 
     def test_tavara(self):
         rows = {r[0]: float(r[1].split()[0].rstrip("%")) for r in task("short-phillips-tavara")["stimulus"]["table"]["rows"]}
-        e, u, out = rows["Employed"], rows["Unemployed"], rows["Adults not in labor force"]
+        e, u, out = rows["Employed"], rows["Unemployed"], rows["Not in labor force"]
         rate = 100 * u / (e + u)
         self.assertEqual(rate, 5)
         self.assertEqual((round(100 * u / (e + u + out), 1), round(100 * u / e, 1)), (3.1, 5.3))
-        self.assertLess(rate, rows["Natural unemployment rate"])                # so inflation is above what was expected
+        self.assertLess(rate, rows["Natural jobless rate"])                # so inflation is above what was expected
         self.assertGreater(rows["Actual inflation"], rows["Expected inflation"])
         self.assertEqual(round(100 * (1 - 1.03 / 1.05)), 2)
 

@@ -1114,7 +1114,8 @@ def reciprocal_crosses(q):
                 out.append(t if mode == "rec" else r)
         return out
     names = {"recessive, on the X": "xrec", "dominant, on a": "dom", "recessive, on a": "rec", "mitochondria": "mito"}
-    return lambda o: all(young(lookup(names, o), row[1], row[2]) == row[3:] for row in q.rows)
+    crosses = [[r[i] for r in q.rows] for i in (1, 2)]          # mother, father, daughters, sons
+    return lambda o: all(young(lookup(names, o), c[0], c[1]) == c[2:] for c in crosses)
 
 
 @check

@@ -345,8 +345,8 @@ MACRO = [
 
     _econ("short-phillips-tavara", SHORT, "Unemployment and Inflation in Tavara", "mac_longrun", 15, stimulus=table(
         "The economy of Tavara this year", ["Measure", "Value"],
-        [["Employed", "47.5 million"], ["Unemployed", "2.5 million"], ["Adults not in labor force", "30 million"],
-         ["Natural unemployment rate", "6.5%"], ["Actual inflation", "5%"], ["Expected inflation", "3%"]]), parts=[
+        [["Employed", "47.5 million"], ["Unemployed", "2.5 million"], ["Not in labor force", "30 million"],
+         ["Natural jobless rate", "6.5%"], ["Actual inflation", "5%"], ["Expected inflation", "3%"]]), parts=[
         _part("A", "Calculate the unemployment rate in Tavara. Show your work.",
               "Labor force = 47.5 million + 2.5 million = 50 million. Unemployment rate = 2.5 million ÷ 50 million × 100 = 5%.",
               "5%, with 2.5 divided by 50 shown. Do not accept 3.1%, which divides by all adults, or 5.3%, which divides by the employed."),
