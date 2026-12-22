@@ -197,7 +197,7 @@ external locus of control | the belief that one's outcomes are determined by cha
 eustress | stress that is experienced as positive and motivating | An athlete feels keyed up and focused before a championship game. | A bride finds planning her wedding demanding but exciting. | stress
 tend-and-befriend response | a reaction to stress marked by seeking and giving social support | After a disaster, neighbors gather to comfort one another and look after the children. | Under pressure at work, a woman calls her friends and checks on her family. | stress
 resilience | the ability to adapt well and recover after adversity | A teenager who loses a parent grieves but continues to do well at school and with friends. | After losing his business, a man rebuilds his life and regains his sense of purpose. | wellbeing
-gratitude | appreciation for what one has, a practice linked to greater well-being | Each night a woman writes down three good things that happened that day. | A man regularly thanks the people who have helped him and reports feeling happier. | wellbeing
+gratitude | thankful appreciation for what one receives, a habit linked to greater well-being | Each night a woman writes down three good things that happened that day. | A man regularly thanks the people who have helped him and reports feeling happier. | wellbeing
 """),
     _t("psy_disorders", "Psychological Disorders",
        "A psychological disorder is a pattern of thoughts, feelings or behaviors that causes significant distress or "

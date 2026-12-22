@@ -282,7 +282,7 @@ Gender Inequality Index :: a measure of the share of a country's wealth held by 
 Rostow's stages of growth :: a model in which countries are locked into core and periphery roles and cannot all develop in the same way | a model in which birth and death rates fall in a set order as a country moves from farming to industry
 dependency theory :: the argument that poor countries will become rich by following the same path as today's rich ones | the argument that countries prosper by specializing in whatever they produce most cheaply
 world-systems theory :: a theory that every country passes through the same five stages of economic growth | a theory that explains the location of factories by the weight of their inputs
-microfinance :: large loans from international banks to governments | grants of food and medicine during emergencies
+microfinance :: large loans from international banks to the governments of poor countries | grants of food and medicine during emergencies
 fair trade :: a system that removes all tariffs and quotas so that goods move freely between countries | a system in which governments set high tariffs to protect their own farmers from foreign competition
 sustainable development :: development that maximizes present income by using resources as quickly as markets will buy them | development that halts all economic growth in order to return the environment to its natural state
 ecotourism :: travel to large resorts that are owned by international companies | travel to cities to visit museums and historic buildings

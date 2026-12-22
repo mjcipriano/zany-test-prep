@@ -1493,7 +1493,7 @@ PASSAGES3 = [
             "who accepts a longer commute, for example, should be compensated by a larger "
             "house, a higher salary, or some other benefit that offsets the time lost in "
             "traffic. Survey data tell a more puzzling story. In one long-running study of "
-            "more than twenty thousand workers, people whose commutes grew by twenty minutes a day reported a decline in job satisfaction roughly equal to the effect of a nineteen percent pay cut. Yet they rarely received anything close to that much in extra pay, and most did not move. Researchers have offered several "
+            "more than twenty thousand workers, people whose commutes grew by twenty minutes a day reported a decline in job satisfaction roughly equal to the effect of a nineteen percent pay cut. In a separate study, people who had longer commutes also reported lower well-being overall. Researchers have offered several "
             "explanations. Perhaps people misjudge how much they will mind a commute, "
             "imagining the first week rather than the thousandth. Perhaps the costs fall "
             "on one family member while the benefits are shared by all. Or perhaps the "
@@ -1507,7 +1507,7 @@ PASSAGES3 = [
              "Long commutes reduce well-being more than theory predicts, and researchers disagree about why.",
              "Most workers quickly adapt to longer commutes, exactly as economists have long predicted they would."],
             2,
-            ["They 'rarely received anything close to that much in extra pay.'",
+            ["The nineteen percent figure measures the loss people felt, not a raise they received.",
              "This is one of three possible explanations, not the main idea.",
              "Correct. The passage presents the puzzle and three competing explanations.",
              "The text says the commute is something people 'seem unable to get used to.'"],
@@ -1548,15 +1548,15 @@ PASSAGES3 = [
         "evidence": (
             "Which detail best supports the claim that the commuters' trade did not leave them better off?",
             ["Economists expect people to make trades that leave them better off.",
-             "The decline in satisfaction matched a nineteen percent pay cut, yet commuters rarely received anything close in extra pay.",
+             "Satisfaction fell about as much as it would after a nineteen percent pay cut.",
              "The costs may fall on one family member while the benefits are shared.",
              "The study followed more than twenty thousand workers over several years."],
             1,
             ["This is the expectation the data contradict.",
-             "Correct. The loss was large and the compensation was not, so the trade left them worse off.",
+             "Correct. People who had gained by the trade would not report being less satisfied.",
              "This is a proposed explanation, not the evidence of the gap.",
              "Sample size does not show the trade was bad."],
-            "The mismatch between loss and compensation is the evidence."),
+            "A trade that made up for the lost time would not leave people less satisfied."),
     },
     {
         "id": "deep_end", "title": "Learning Late",
