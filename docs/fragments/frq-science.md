@@ -43,20 +43,20 @@ Released prompts were looked at only for topic and structure, to stay off them.
 | Indicator ranges (descaler) | W: PH indicator | Confirmed |
 | SO₂Cl₂ decomposition is first order at 320°C (593 K); k = 2.2 × 10⁻⁵ s⁻¹ | sulphur.atomistry.com; k from a textbook problem on pearson.com | Order confirmed; k is a textbook value |
 | ΔH° = +58.0 kJ/mol, ΔS° = +160 J/(mol·K) (sulfuryl chloride) | NIST-JANAF tables for SO₂Cl₂, SO₂ and Cl₂ | Confirmed: +57.96 and +160.2, computed in the test |
-| Zinc-air: 2 Zn + O₂ → 2 ZnO, 1.65 V, hearing aids (zinc-air) | W: Zinc–air battery; W: Standard electrode potential (data page) | 1.65 V and oxygen +0.40 V confirmed; the ZnO half-reaction's −1.25 V is the page's value for the zincate step |
+| Zinc-air: 2 Zn + O₂ → 2 ZnO, hearing aids; ZnO half-reaction −1.26 V, oxygen +0.40 V (zinc-air) | W: Zinc–air battery; batterydesign.net, standard electrode potentials | **Changed** by the second reader: −1.25 V was the zincate value. ZnO + H₂O + 2 e⁻ → Zn + 2 OH⁻ is −1.260 V and oxygen +0.401 V, so the task now has −1.26 V and 1.66 V |
 | Acetone and 2-methylpropane: boiling points, molar masses, vapor pressure 30.6 kPa, spray cans | W: Acetone; W: Isobutane | Confirmed |
 | Cobalt(II) chloride hexahydrate 237.9 g/mol, pink; read at 510 nm | W: Cobalt(II) chloride; MIT lab on LibreTexts | Confirmed. The absorptivity of 4.8 was not found and is part of the invented data |
-| KCl dissolves endothermically, about +17 kJ/mol | W: Potassium chloride | Not on the page; the temperatures are invented data and the value was not confirmed |
+| KCl dissolves endothermically, about +17 kJ/mol | NIST, publication NSRDS-NBS 2 | Confirmed by the second reader: 4,115 ± 10 cal/mol at 25°C and infinite dilution, which is 17.2 kJ/mol. The temperatures are invented data that give 17 |
 | Baking soda gives Na₂CO₃, H₂O and CO₂ when heated | W: Sodium bicarbonate | Confirmed. No equilibrium pressure was found, so the task no longer names the temperature |
 | Eggshell is about 95% CaCO₃ | W: Eggshell | Confirmed (95 to 97%) |
-| Ksp of CaCO₃ 3.4 × 10⁻⁹ | University of Wisconsin table | That table has 3.8 × 10⁻⁹; tables differ, and the task states its own value |
+| Ksp of CaCO₃ 3.4 × 10⁻⁹ | LibreTexts table E3; Engineering ToolBox table | Confirmed by the second reader: 3.36 × 10⁻⁹ (calcite) at 25°C in both. The University of Wisconsin table has 3.8 × 10⁻⁹ |
 | Spinning ride whose floor drops | W: Rotor (ride) | Confirmed; the task uses symbols only |
 | Buffers and nitrate (streams) | EPA, *Riparian Buffer Width* (2005); W: Riparian buffer | **Changed**: removal from groundwater is not clearly related to width, removal from surface runoff is, about 50% at 34 m. The data are now for runoff and fall 45% over 30 m |
-| Stream food web | W: Caddisfly; W: Mayfly; W: Mottled sculpin; W: Belted kingfisher | Confirmed for insects in general; no page names sculpin eating caddisflies or kingfishers eating these two fish |
+| Stream food web | W: Caddisfly; W: Mayfly; Michigan DNR Fisheries Research Reports 1801 (Hannuksela, 1973) and 1839 (Alexander, 1976); USGS 70162101 (slimy sculpin) | Confirmed by the second reader. 1801: rainbow trout took baetid mayfly nymphs and mottled sculpin chose caddisflies. USGS: caddisflies are a main food of slimy sculpin. 1839: kingfishers on streams ate trout, and its Table 2 lists sculpins under Belted Kingfisher |
 | Effects of pumping too much groundwater | USGS Water Science School | Confirmed |
 | Drip irrigation: gains and drawbacks; salt from irrigation | W: Drip irrigation; W: Soil salinity | Confirmed |
 | Sorghum needs less irrigation than corn | Oklahoma State abstract (OWRC 6219) | Confirmed |
-| Diesel 10.21 kg CO₂ per gallon; grid average 818 lb per MWh (0.37 kg per kWh) | EPA emission factors hub (2022) | Confirmed; the invented city's grid is 0.40 |
+| Diesel 10.21 kg CO₂ per gallon; grid average 818 lb per MWh (0.37 kg per kWh) | EPA emission factors hub (2022) | Confirmed; the invented city's grid is 0.40. Coal was added to that grid by the second reader (see below) |
 | Diesel bus 4.8 miles per gallon, electric 2.0 kWh per mile | Union of Concerned Scientists blog | Confirmed |
 | Photochemical smog from NO₂, sunlight and VOCs | W: Smog | Confirmed |
 | Schooling and lower fertility, and why | IZA World of Labor | Confirmed; the page adds that the effect varies by country |
@@ -67,4 +67,22 @@ Released prompts were looked at only for topic and structure, to stay off them.
 - The figures were checked by the builder and in a rough plot, not in the app's own renderer. Four are new layouts: the
   spinning ride, the cylinder, the ramp and the plank.
 - Textbook science in rubrics (Lewis diagrams, first-order kinetics, torque and so on) was not looked up claim by claim.
-- No second reader has scored a student answer with these guides.
+- Nobody has scored a real student's answer with these guides.
+
+## Second reader
+
+22 December 2026. All 24 tasks were read by someone who had not written them, and each was solved from the prompt and stimulus
+before the guide was opened. Numbers were worked out by hand and by the test file. Pages were read through a summarizing reader.
+
+| Task | Problem | Change |
+|---|---|---|
+| `formic-descaler` D | The answer said −log(5.7 × 10⁻³) = 2.25. It is 2.24 (2.25 comes from the quadratic formula) | Answer and guide say 2.24; 2.24 to 2.26 is still accepted; test corrected |
+| `zinc-air-cell` | −1.25 V for the ZnO half-reaction is a value for another half-reaction | −1.26 V, E° = 1.66 V, ΔG° = −641 kJ/mol; B(iii) accepts work that follows from B(ii) |
+| `electric-buses` | A grid of gas, nuclear and wind cannot well give 0.40 kg per kWh: EIA has 0.96 lb (0.44 kg) for gas alone | Coal added to the grid |
+| `two-carts-stop` A | The guide shut out a correct argument: same work, so same distance, and the slower cart takes longer | Accepted in both rows |
+| `walk-the-plank` B | The rows named only torques about the left end | Torques about the right support accepted |
+| `rolling-mystery` A, B | Starting from several points on one fixed ramp is a sound procedure and was not covered; 1/t² against h is then not straight | Accepted, with the graphs that work |
+| `frog-pigment-cells` | The answer to B(ii) says that everything was given in buffer; the stem did not say so for all groups | Stem says so |
+
+No fault was found in the other 17 tasks. All four claims the writer could not confirm are now confirmed or replaced (table above).
+Kingfishers eating sculpin rests on one table in a scanned report, whose columns were partly garbled in the copy read.

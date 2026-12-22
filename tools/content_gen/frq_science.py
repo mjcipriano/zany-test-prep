@@ -48,7 +48,7 @@ BEETLE = [(0, (12, 4), (12, 4)), (2, (21, 5), (13, 4)), (4, (38, 6), (11, 4)), (
 FORMIC = {"Ka": 1.8e-4, "acid_mL": 25.00, "base_M": 0.150, "base_mL": 30.00, "buffer_pH": 4.00}
 SULF = {"k": 2.2e-5, "times": [0, 10000, 20000, 30000, 40000], "P": [0.800, 0.642, 0.515, 0.413, 0.332],
         "ln": [-0.223, -0.443, -0.664, -0.884, -1.103], "dH": 58.0, "dS": 160.0}
-ZINC = {"E_zinc": -1.25, "E_oxygen": 0.40, "mA": 1.50, "hours": 400}
+ZINC = {"E_zinc": -1.26, "E_oxygen": 0.40, "mA": 1.50, "hours": 400}
 COBALT = {"conc": [0, 0.025, 0.050, 0.075, 0.100], "A": [0, 0.12, 0.24, 0.36, 0.48], "mass": 0.595, "L": 0.05000, "sample_A": 0.24}
 KCL = {"mass": 8.00, "water": 100.0, "T0": 22.0, "T1": 17.9, "c": 4.18}
 SODA = {"P_total": 0.96, "P_CO2_new": 0.80}
@@ -90,7 +90,7 @@ BIO = [
                   "adenylyl cyclase, the enzyme that makes cyclic AMP (cAMP), and cAMP activates protein kinase A."),
             _text("The experiment",
                   "Researchers grew melanophores in dishes and gave each group of dishes one of five treatments for 30 "
-                  "minutes: buffer only; MSH in buffer; melatonin, another hormone, in buffer; MSH together with a "
+                  "minutes, all in the same buffer: buffer only; MSH; melatonin, another hormone; MSH together with a "
                   "blocker that enters the cells and keeps protein kinase A from working; or forskolin, a drug that "
                   "enters cells and switches on adenylyl cyclase directly. They then measured the cAMP in the cells and "
                   "the percent of each cell's area that was covered by pigment. Table 1 shows the results."),
@@ -490,10 +490,11 @@ CHEM = [
                "0.00450 mol ÷ 0.02500 L = 0.180 M."),
             _p("D", "Calculate the pH of the diluted solution before any NaOH is added.",
                ["Sets up the equilibrium correctly: 1.8 × 10⁻⁴ = x² ÷ 0.180 (or with 0.180 − x), using the concentration from part C.",
-                "Gets a pH of 2.25 from [H₃O⁺] = 5.7 × 10⁻³ M. Accept 2.24 to 2.26, and an answer that follows correctly from a wrong "
+                "Gets a pH of 2.24 from [H₃O⁺] = 5.7 × 10⁻³ M. Accept 2.24 to 2.26 (the quadratic formula gives 2.25), "
+                "and an answer that follows correctly from a wrong "
                 "concentration in part C."],
                "Let x = [H₃O⁺] = [HCOO⁻]. Then Ka = x² ÷ (0.180 − x) ≈ x² ÷ 0.180 = 1.8 × 10⁻⁴, so x = 5.7 × 10⁻³ M. This is about 3% "
-               "of 0.180, so the approximation is reasonable. pH = −log(5.7 × 10⁻³) = 2.25, to the precision of the data."),
+               "of 0.180, so the approximation is reasonable. pH = −log(5.7 × 10⁻³) = 2.24."),
             _p("E", "Determine the pH of the solution when 15.00 mL of the NaOH has been added. Justify your answer.",
                "pH = 3.74, with the reason that 15.00 mL is half of the equivalence volume, where [HCOOH] = [HCOO⁻] and so pH = pKa. A "
                "correct Henderson-Hasselbalch calculation also earns the point.",
@@ -597,7 +598,7 @@ CHEM = [
                   "through small holes in the case. As the cell discharges, zinc is turned into solid zinc oxide. Assume that the zinc oxide "
                   "and all of the water stay inside the case."),
             _table("Table 1. Standard reduction potentials in base", ["Half-reaction", "E° (V)"],
-                   [("O₂ + 2 H₂O + 4 e⁻ → 4 OH⁻", "+0.40"), ("ZnO + H₂O + 2 e⁻ → Zn + 2 OH⁻", "−1.25")])),
+                   [("O₂ + 2 H₂O + 4 e⁻ → 4 OH⁻", "+0.40"), ("ZnO + H₂O + 2 e⁻ → Zn + 2 OH⁻", "−1.26")])),
         "parts": [
             _p("A", "Write the complete ground-state electron configuration of the Zn²⁺ ion.",
                "1s²2s²2p⁶3s²3p⁶3d¹⁰. Accept [Ar]3d¹⁰. Do not accept a configuration that keeps the 4s electrons.",
@@ -607,12 +608,12 @@ CHEM = [
                "The zinc half-reaction is reversed and doubled, then added to the oxygen half-reaction. The 4 electrons, the 4 OH⁻ and the "
                "2 H₂O cancel, which leaves 2 Zn(s) + O₂(g) → 2 ZnO(s)."),
             _p("B(ii)", "Calculate the standard cell potential, E°.",
-               "+1.65 V, from 0.40 − (−1.25). A potential must not be multiplied by a coefficient.",
-               "E° = E°(cathode) − E°(anode) = 0.40 V − (−1.25 V) = +1.65 V."),
+               "+1.66 V, from 0.40 − (−1.26). A potential must not be multiplied by a coefficient.",
+               "E° = E°(cathode) − E°(anode) = 0.40 V − (−1.26 V) = +1.66 V."),
             _p("B(iii)", "Calculate ΔG° for the overall reaction, in kJ per mole of O₂ consumed.",
-               "−637 kJ/mol (accept −640), from −nFE° with n = 4. An answer of −318 with n = 2 does not earn the point, since that is per mole "
-               "of Zn.",
-               "One mole of O₂ takes up 4 moles of electrons. ΔG° = −nFE° = −(4)(96,485 C/mol)(1.65 J/C) = −637,000 J/mol = −637 kJ/mol."),
+               "−641 kJ/mol (accept −640), from −nFE° with n = 4. Accept an answer that follows correctly from part B(ii). An answer of −320 "
+               "with n = 2 does not earn the point, since that is per mole of Zn.",
+               "One mole of O₂ takes up 4 moles of electrons. ΔG° = −nFE° = −(4)(96,485 C/mol)(1.66 J/C) = −641,000 J/mol = −641 kJ/mol."),
             _p("C(i)", "A cell delivers a constant current of 1.50 mA for 400. hours. Calculate the number of moles of electrons that pass "
                        "through the hearing aid.",
                "0.0224 mol, from (0.00150 A)(400 × 3600 s) ÷ 96,485 C/mol.",
@@ -1026,7 +1027,7 @@ PHYS = [
             _p("A", "The first group has only the ramp, some books to raise it, a meterstick and a stopwatch. Describe a procedure for collecting data "
                     "that would let the group find b from a graph. Include the quantities to be measured and one way to reduce the uncertainty.",
                ["Describes releasing the object from rest and measuring the height h of the ramp, its length L and the time t to roll down it, for "
-                "several different heights.",
+                "several different heights. Accept several starting points on a ramp of fixed slope, if h and L are measured from each one.",
                 "Gives a sensible way to reduce the uncertainty, such as timing several trials at each height and taking the mean, or using a long "
                 "ramp so that the times are longer."],
                "Measure the length L of the ramp with the meterstick. Raise one end on a book and measure the vertical height h from the bottom to the "
@@ -1035,11 +1036,13 @@ PHYS = [
             _p("B(i)", "The object's acceleration down the ramp is constant, so its final speed is v = 2L/t. Indicate two quantities that the first "
                        "group could graph to get a straight line whose slope can be used to find b.",
                "Names a pair that gives a straight line, such as 1/t² against h, (2L/t)² against h, or v² against h with v = 2L/t. Accept the axes the "
-               "other way round. Do not accept t against h or v against h.",
+               "other way round. If the procedure in part A changed L as well as h, 1/t² against h is not a straight line, but (2L/t)² against h and t² "
+               "against L are. Do not accept t against h or v against h.",
                "The group could graph 1/t² on the vertical axis against h on the horizontal axis."),
             _p("B(ii)", "Describe how b could be found from the slope of that graph.",
                "Relates the slope to b correctly for the quantities chosen. For 1/t² against h, slope = g/(2L²(1 + b)), so b = g/(2L² × slope) − 1. For "
-               "v² against h, slope = 2g/(1 + b), so b = 2g/slope − 1.",
+               "v² against h, slope = 2g/(1 + b), so b = 2g/slope − 1. For t² against L on a ramp of fixed slope, slope = 2(1 + b)L/(gh), where h/L is "
+               "the same for every starting point.",
                "Putting v = 2L/t into v² = 2gh/(1 + b) gives 4L²/t² = 2gh/(1 + b), so 1/t² = [g/(2L²(1 + b))]h. The slope is g/(2L²(1 + b)), and "
                "therefore b = g/(2L² × slope) − 1."),
             _p("C(i)", "The second group uses a motion sensor to measure the speed v at the bottom for several heights h. Its results are in Table 1. The "
@@ -1083,9 +1086,9 @@ PHYS = [
                     "calculating with equations.",
                ["Indicates that tY is greater than tX.",
                 "Says that with equal kinetic energy, the cart with more mass has the greater momentum. (It is slower, but not by enough to make up for "
-                "its mass.)",
+                "its mass.) Accept instead that both carts stop in the same distance, because the same force has to do the same amount of work.",
                 "Links momentum to time: the force is the same, so the cart with more momentum to lose needs a longer time (a greater impulse) to "
-                "stop."],
+                "stop. Accept instead that cart Y, which has more mass and so is slower, takes longer to cover that same distance."],
                "tY is greater than tX. Cart Y has more mass, so to have the same kinetic energy it must be moving more slowly. Kinetic energy depends "
                "more strongly on speed than on mass, so cart Y is not slower by as large a factor as it is heavier, and it still has the "
                "greater momentum. To stop a cart, the force has to remove all of its momentum. Both forces are the same size and remove momentum at "
@@ -1133,7 +1136,8 @@ PHYS = [
                     "physical constants. Begin with a fundamental principle.",
                ["States that the net torque on the plank is zero, and applies it about a named point. (The left end is the simplest choice.)",
                 "Includes the torque of the plank's own weight, with the correct lever arm: MgL/2 about the left end.",
-                "Includes the torque of the person, 2Mgx, and that of the right support, F2(3L/4), with opposite signs.",
+                "Includes the torque of the person, 2Mgx, and that of the right support, F2(3L/4), with opposite signs. Accept torques "
+                "about the right support instead: MgL/4 for the plank, 2Mg(3L/4 − x) for the person and F1(3L/4), followed by F2 = 3Mg − F1.",
                 "Gets F2 = (2/3)Mg + (8/3)Mgx/L, or an equivalent form such as (2/3)Mg(1 + 4x/L)."],
                "The plank is in rotational equilibrium, so the net torque about its left end is zero. F1 acts at that point and has no torque about it. "
                "The other three forces give F2(3L/4) − Mg(L/2) − 2Mgx = 0. Dividing by 3L/4 gives F2 = (4/3)(Mg/2 + 2Mgx/L) = (2/3)Mg + (8/3)Mgx/L."),
@@ -1312,8 +1316,8 @@ ENV = [
             "Diesel or Electric?",
             _text("The scenario",
                   "A city runs 40 diesel buses, and each one travels 30,000 miles a year. The city council is thinking of replacing all of them with electric "
-                  "buses that would travel the same distance. The electric buses would be charged from a power grid that uses natural gas, nuclear power "
-                  "and wind."),
+                  "buses that would travel the same distance. The electric buses would be charged from a power grid that uses coal, natural gas, "
+                  "nuclear power and wind."),
             _table("Table 1. Data for the city's buses", ["Quantity", "Value"],
                    [("Diesel bus", "4.8 miles per gallon"), ("CO₂ from diesel", "10.2 kg per gallon"),
                     ("Electric bus", "2.0 kWh per mile"), ("CO₂ from the grid", "0.40 kg per kWh")])),
