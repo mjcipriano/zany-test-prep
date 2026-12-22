@@ -20,7 +20,7 @@ from . import figures as fig
 from .ap_core import Degenerate, m, pi, poly, root, sg, sup, table
 from .hard_tasks import ask, hard
 
-EACH = 1
+EACH = 2
 NAMES = ["Amara", "Ben", "Carla", "Deshawn", "Elena", "Farid", "Grace", "Hugo", "Imani", "Jonah", "Keiko", "Luis"]
 
 
