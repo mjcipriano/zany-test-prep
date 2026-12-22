@@ -513,8 +513,10 @@ def _(q):
 @solver("chain_parameters")
 def _(q):
     if "d²y/dx²" in q.p:
-        f, n = re.search(r"function y = (.*), with.*= −(\d+)y", q.p).groups()
-        return where(lambda o: N(o) > 0 and close(der2(lambda x: ev(f, x=x, k=N(o)), 0.7), -N(n) * ev(f, x=0.7, k=N(o)), 1e-3))(q)
+        n, slope = re.search(r"function y = A sin\(kx\), with A > 0 and k > 0, .*= −(\d+)y .* at x = 0 is (\d+)\.", q.p).groups()
+        k = [v for v in range(1, 12) if close(der2(lambda x: math.sin(v * x), 0.7), -N(n) * math.sin(0.7 * v), 1e-3)]
+        assert len(k) == 1, k
+        return value(N(slope) / der(lambda x: math.sin(k[0] * x), 0), 1e-4)(q)
     f, = re.search(r"Let f\(x\) = (.*?), where", q.p).groups()
     c = q.need(r"If f′\(#\)")[0]
     v = N(re.search(r"\) = (\S+), what is", q.p).group(1))
@@ -613,8 +615,8 @@ def _(q):
 
 @solver("mixed_rates")
 def _(q):
-    if "balloon" in q.p:
-        D, v, h = q.need(r"ground # meters.*rises at # meters.*balloon is # meters high")
+    if "balloon" in q.p or "rocket" in q.p:
+        D, v, h = q.need(r"ground # meters.*rises at # meters.*(?:balloon|rocket) is # meters high")
         return value(der(lambda t: math.atan((h + v * t) / D), 0), 1e-4)(q)
     if "street light" in q.p:
         p, v, Ht = q.need(r"person # feet tall walks at # feet.*light that is # feet high")
@@ -760,7 +762,7 @@ def _(q):
         V, p, r = q.need(r"hold # cubic.*base costs \$# per.*sides costs \$# per")
         return value(least(lambda x: p * x * x + 4 * r * V / x, 0.01, 200)[0], 1e-4)(q)
     if "fenced" in q.p:
-        A, n = q.need(r"field of # square meters.*divided by (one|\d) fence")
+        A, n = q.need(r"garden of # square meters.*divided by (one|\d) fence")
         n = 2 + (1 if n == "one" else n)
         return value(least(lambda x: 2 * x + n * A / x, 0.01, 2000)[0], 1e-4)(q)
     if "rectangle has its base" in q.p:
@@ -1400,7 +1402,7 @@ def _(q):
     r1, a, r2 = q.need(r"costs \$# .*? for the first # .*? and \$# ")
     cost = lambda x: sum(r1 if i < a else r2 for i in range(int(x)))
     if "How many" in q.p:
-        T, = q.need(r"order is \$#\.")
+        T, = q.need(r"(?:order|month) is \$#\.")
         return where(lambda o: N(o) == int(N(o)) and cost(N(o)) == T)(q)
     return where(lambda o: all(close(ev(o.split(" = ")[1], x=x), cost(x)) for x in (a + 1, a + 7, a + 40)))(q)
 
@@ -1475,8 +1477,8 @@ def _(q):
 @solver("growth_period")
 def _(q):
     if "%" in q.o[0]:
-        P, n = q.need(r"increases by #% every # ")
-        return where(lambda o: close((1 + N(o[:-1]) / 100) ** n, 1 + P / 100, 1e-6))(q)
+        P, n, k = q.need(r"increases by #% every # .* increase every (?:# )?\w+\?")
+        return where(lambda o: close((1 + N(o[:-1]) / 100) ** (n / (k or 1)), 1 + P / 100, 1e-6))(q)
     f = fn(re.search(r"Let f\(t\) = (.*?), where", q.p).group(1), "t")
     m, = q.need(r"increases by #\?")
     return value(f(1.7 + m) / f(1.7), 1e-6)(q)
@@ -1499,8 +1501,8 @@ def _(q):
 @solver("log_scaling")
 def _(q):
     if "value of b" in q.p:
-        n, k = q.need(r"increases by # whenever the input is multiplied by #\.")
-        return where(lambda o: N(o) > 0 and N(o) != 1 and close(math.log(k) / math.log(N(o)), n))(q)
+        a, n, k = q.need(r"Let f\(x\) = # log_b x\. .* increases by # whenever the input is multiplied by #\.")
+        return where(lambda o: N(o) > 0 and N(o) != 1 and close(a * math.log(k) / math.log(N(o)), n))(q)
     if "By what factor" in q.p:
         f = fn(re.search(r"Let f\(x\) = (.*?)\. By", q.p).group(1))
         inc, = q.need(r"increase by #\?")
@@ -1761,7 +1763,50 @@ class HardCalcTests(unittest.TestCase):
                     self.assertTrue(all(len(n) > 12 for n in notes))
                     self.assertFalse(any("Recheck the arithmetic" in n for n in notes))
                     shown = " ".join([b["prompt"], b["explanation"], *texts, *notes])
-                    self.assertNotRegex(shown, r"--|−−|\+ −|− −|\+ \+|[{}]|None|Fraction|(?<![\d.])1x|(?<![\d.])1√|(?<![\d.])1 ln|\.\.|  ")
+                    self.assertNotRegex(shown, r"(?<![A-Za-z])-\d|--|−−|\+ −|− −|\+ \+|[{}]|None|Fraction|(?<![\d.])1x|(?<![\d.])1√|(?<![\d.])1 ln|\.\.|  ")
+
+    def test_sign_of_the_answer(self):
+        """The answer is never the only positive or the only negative number among the options."""
+        for name, bodies in self.drawn.items():
+            for b in bodies:
+                q = Q(b)
+                if any(", " in o for o in q.o):              # points
+                    continue
+                try:
+                    sizes = {o: N(o.replace("%", "")) for o in q.o}
+                except (ValueError, KeyError, IndexError, TypeError, AttributeError, AssertionError):
+                    continue                                 # words, intervals or formulas
+                with self.subTest(family=name, prompt=q.p, options=q.o):
+                    if all(isinstance(v, (int, float)) for v in sizes.values()) and sizes[q.key]:
+                        self.assertTrue(any((v > 0) == (sizes[q.key] > 0) for o, v in sizes.items() if o != q.key))
+
+    def test_settings_make_sense(self):
+        """No option that the first sentence rules out, no water above its boiling point, no sine above 1."""
+        for b in self.drawn["accumulation_extreme"]:
+            q = Q(b)
+            start, = q.need(r"holds # ")
+            for o in q.o:
+                with self.subTest(prompt=q.p, option=o):
+                    self.assertTrue(N(o) >= start if "greatest" in q.p else 0 < N(o) <= start)
+        for b in self.drawn["cooling_ratio"]:
+            q = Q(b)
+            room, first = q.need(r"kept at # degrees.*temperature is # degrees")
+            with self.subTest(prompt=q.p, options=q.o):
+                self.assertTrue(18 <= room <= 80 and 0 < first <= (100 if room < 30 else 200))
+                self.assertTrue(all(min(room, first) <= N(o) <= max(room, first) for o in q.o))
+        for b in self.drawn["angle_sum"]:
+            q = Q(b)
+            with self.subTest(prompt=q.p, options=q.o):
+                self.assertTrue(all(abs(N(o)) <= 1 for o in q.o))
+
+    def test_notes_say_something(self):
+        """No note that would fit any wrong number."""
+        for name, bodies in self.drawn.items():
+            for b in bodies:
+                for c in b["choices"]:
+                    if c["id"] != b["correct_choice"]:
+                        with self.subTest(family=name, prompt=b["prompt"], option=c["text"]):
+                            self.assertNotRegex(c["rationale"], r"Substitute (this )?back|to check\.$|^Check the (exponent|arithmetic|signs?|slope|range)\.$|another row|is too (large|small)\.$")
 
     def test_variety(self):
         """A family does not ask one thing over and over, and its answers move around."""
