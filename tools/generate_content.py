@@ -25,7 +25,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_gen import registry, util, passages, rw_gen, short_texts, short_texts2  # noqa: E402
-from content_gen import act_essays, act_science_sets  # noqa: E402
+from content_gen import act_essays, act_science_sets, ap_data  # noqa: E402
 from content_gen.exam_plans import PLANS, ExamPlan, SkillSpec  # noqa: E402
 from content_gen.util import item_signature, item_signature_full, item_signature_stem  # noqa: E402
 
@@ -268,6 +268,9 @@ class Builder:
                     if wanted and spec.skill in screens:
                         # how the ACT asks its questions beside an essay or a passage set
                         tcard["screens"] = list(tcard.get("screens", [])) + [screens[spec.skill]]
+                if self.plan.exam_id in ap_data.load() and spec.skill in ap_data.SCREENS:
+                    title, body, points = ap_data.SCREENS[spec.skill]
+                    tcard["screens"] = list(tcard.get("screens", [])) + [{"title": title, "body": body, "key_points": list(points)}]
                 tcard["title"] = f"{tcard['title']} ({DIFF_LABEL[diff]})"
                 lesson = {
                     "lesson_id": lid, "exam_id": self.plan.exam_id,
@@ -336,6 +339,7 @@ class Builder:
                 if qs:
                     self.bank_files[f"{lid}-bank"] = (domain, qs)
             self._in_bank = False
+        self.build_data_bank()
         if self.plan.long_passage_sets:
             self.build_passage_set_bank()
         if self.plan.short_texts:
@@ -344,6 +348,39 @@ class Builder:
             self.build_essay_sets()
         if self.plan.science_sets:
             self.build_science_sets()
+
+    def build_data_bank(self):
+        """Questions on data and figures for the concept-table AP courses (ap_data.py). One
+        bank file per lesson, drawn from a random stream of their own after everything
+        else, so no other question changes."""
+        rng = random.Random(self.plan.seed ^ zlib.crc32(b"data"))
+        for skill, fn, count in ap_data.load().get(self.plan.exam_id, []):
+            domain, _ = self.skill_index[skill]
+            util.set_option_count(self.plan.option_count_for(domain))
+            for diff in ("easy", "medium", "hard"):
+                lid = self.lesson_id(SkillSpec(skill), diff)
+                _, qs = self.bank_files.get(f"{lid}-data", (domain, []))
+                made = 0
+                asked: Dict[str, int] = {}  # the same question and answer over new data
+                for attempt in range(count * 90):
+                    if made == count:
+                        break
+                    body = registry.run_family(fn, rng, diff)
+                    keys = {item_signature_stem(body), item_signature_full(body)}
+                    if keys & self.seen:
+                        continue
+                    # Prefer another question, or another answer, to a repeat over new data.
+                    right = next(c["text"] for c in body["choices"] if c["id"] == body["correct_choice"])
+                    ask = f"{body['prompt']}|{right}"
+                    if asked.get(ask, 0) > attempt // (count * 30):
+                        continue
+                    asked[ask] = asked.get(ask, 0) + 1
+                    self.seen |= keys
+                    qs.append(self.finalize(body, skill, lid, f"{lid}-d{len(qs) + 1:04d}", diff))
+                    made += 1
+                if made < count:
+                    raise RuntimeError(f"{self.plan.exam_id}: {fn.__name__}/{diff} gave {made} different questions of {count}")
+                self.bank_files[f"{lid}-data"] = (domain, qs)
 
     def build_short_texts(self):
         """Hand-written single-question texts (short_texts.py), each added to the practice

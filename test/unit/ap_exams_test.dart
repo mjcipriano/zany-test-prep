@@ -4,6 +4,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zany_test_prep/domain/models/exam.dart';
+import 'package:zany_test_prep/domain/models/question.dart';
 import 'package:zany_test_prep/domain/services/scoring.dart';
 import 'package:zany_test_prep/domain/services/timed_test.dart';
 import 'package:zany_test_prep/features/home/skill_path.dart';
@@ -294,6 +295,41 @@ void main() {
       expect(sets, hasLength(6));
       final singles = module.sublist(36);
       expect(singles.every((q) => q.passageSetId == null), isTrue);
+    }
+  });
+
+  test('five AP practice tests end with their data questions and keep every '
+      'unit near its share', () {
+    const counts = {
+      'apbio': 27,
+      'apchem': 20,
+      'appsych': 24,
+      'apgov': 18,
+      'aphug': 18,
+    };
+    for (final entry in counts.entries) {
+      final bundle = realBundle(entry.key);
+      final spec = bundle.exam.timedTest.modules.single;
+      final total = spec.shares.values.fold(0.0, (s, x) => s + x);
+      for (final seed in [1, 2, 3]) {
+        final module = TestAssembler(
+          bundle.questions,
+          bundle.exam.timedTest,
+          Random(seed),
+        ).buildModule(0);
+        expect(module, hasLength(spec.count), reason: entry.key);
+        expect(module.map((q) => q.id).toSet(), hasLength(spec.count));
+        final cut = spec.count - entry.value;
+        bool isData(Question q) => q.tags.contains('data-question');
+        expect(module.sublist(0, cut).any(isData), isFalse);
+        expect(module.sublist(cut).every(isData), isTrue);
+        expect(module.sublist(cut).every((q) => q.stimulus != null), isTrue);
+        for (final share in spec.shares.entries) {
+          final want = spec.count * share.value / total;
+          final got = module.where((q) => q.section == share.key).length;
+          expect(got, closeTo(want, 1.01), reason: '${entry.key} $share');
+        }
+      }
     }
   });
 

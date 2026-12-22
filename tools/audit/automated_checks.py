@@ -138,6 +138,8 @@ def check_structure(q: dict):
 
 
 def _norm_choice(t: str) -> str:
+    if re.fullmatch(r"\s*([A-Za-z])\1\s*", str(t), re.I):
+        return str(t).strip()              # genotypes: Aa, AA and aa differ only in case
     s = str(t).lower().replace("−", "-").replace("–", "-").replace("’", "'")
     s = re.sub(r"\s+", " ", s).strip().rstrip(".")
     return s

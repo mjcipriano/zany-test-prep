@@ -264,8 +264,9 @@ COURSES = [
             ("acids_bases", "Unit 8 · Acids & Bases", ["ph_weak_acids", "buffers_titrations"]),
             ("thermodynamics", "Unit 9 · Thermodynamics & Electrochemistry",
              ["entropy_free_energy", "electrochemistry"])],
-           [("Section I · Multiple choice", 60, 90)],
-           "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes, calculator allowed. "
+           [("Section I · Multiple choice", 60, 90, {"quotas": [{"tag": "data-question", "count": 20}]})],
+           "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes, calculator allowed. The "
+           "last 20 use graphs, spectra, particle diagrams and tables. "
            "Any constants or molar masses a question needs are given in it. The free-response section is not "
            "included.\n", bank_per_tier=16, stems=True, numeric=False),
     Course("apush", "APUSH", "AP U.S. History", "1491 to the present, period by period", 20261206,
