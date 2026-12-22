@@ -44,6 +44,9 @@ const _ids = {
   'set_pendulum': 'act-science-set-pendulum-q05',
   'set_lake': 'act-science-set-lake-oxygen-q05',
   'set_frogs': 'act-science-set-marsh-frogs-q04',
+  'set_soils': 'act-science-set-drying-soils-q04',
+  'set_block': 'act-science-set-sliding-block-q03',
+  'set_duckweed': 'act-science-set-duckweed-q03',
   'essay_lawn': 'act-english-essay-lawn-q09',
   'essay_tharp': 'act-english-essay-tharp-q07',
 };

@@ -258,7 +258,7 @@ void main() {
     }
   });
 
-  test('the ACT Science section opens with two passage sets', () {
+  test('the ACT Science section is six passage sets in the test\'s mix', () {
     final bundle = realBundle('act');
     for (final seed in [1, 2, 3]) {
       final module = TestAssembler(
@@ -268,14 +268,31 @@ void main() {
       ).buildModule(3);
       expect(module, hasLength(40));
       expect(module.every((q) => q.domain == 'science'), isTrue);
-      for (final start in [0, 6]) {
+      final kinds = <String, int>{};
+      for (var start = 0; start < 36; start += 6) {
         final set = module.sublist(start, start + 6);
         expect(set.map((q) => q.passageSetId).toSet(), hasLength(1));
         expect(set.first.passageSetId, startsWith('sci-'));
         expect(set.every((q) => q.stimulus!.isSet), isTrue);
         expect(set.first.stimulus!.parts.length, greaterThanOrEqualTo(3));
+        for (final kind in [
+          'data-representation',
+          'research-summaries',
+          'conflicting-viewpoints',
+        ]) {
+          if (set.first.tags.contains(kind)) {
+            kinds[kind] = (kinds[kind] ?? 0) + 1;
+          }
+        }
       }
-      final singles = module.sublist(12);
+      expect(kinds, {
+        'data-representation': 2,
+        'research-summaries': 3,
+        'conflicting-viewpoints': 1,
+      });
+      final sets = module.sublist(0, 36).map((q) => q.passageSetId).toSet();
+      expect(sets, hasLength(6));
+      final singles = module.sublist(36);
       expect(singles.every((q) => q.passageSetId == null), isTrue);
     }
   });

@@ -108,6 +108,9 @@ writing items named, the Human Geography and Biology overlaps, and the Psycholog
 It also records the first check of facts against sources (`docs/fact-checks.md`) and
 makes two changes to the question screen: the portion a question asks about is
 highlighted in an essay, and the tables of a Science set are more compact.
+Version 3.16.0 adds six more Science sets with line graphs of two or three curves and bar
+charts (twelve sets, 72 questions), and the Science practice section is six passages in the
+official mix (G2 closed but for size).
 A practice-test share may now name a skill, and the three Reading and Writing
 domains that the bank fills unevenly are divided among their official skills, so
 Information and Ideas is no longer six parts in seven graph questions. Everything else

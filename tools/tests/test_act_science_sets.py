@@ -14,7 +14,7 @@ import jsonschema
 import yaml
 
 from tools.tests import helpers
-from content_gen import act_science_sets as S, util
+from content_gen import act_science_sets as S, act_science_sets2 as S2, util
 
 BY_ID = {s["id"]: s for s in S.SETS}
 
@@ -32,15 +32,16 @@ def right(sset, n):
 
 class ShapeTests(unittest.TestCase):
     def test_kinds_and_sizes(self):
-        """Two Data Representation, three Research Summaries, one Conflicting Viewpoints,
-        as on the test; six questions each; at least two tables except where the passage
+        """In the test's proportions, two Data Representation to three Research Summaries to one
+        Conflicting Viewpoints, enough for two sections without a repeat; six questions each; at least two tables except where the passage
         is an argument between two students."""
         kinds = collections.Counter(s["kind"] for s in S.SETS)
-        self.assertEqual(dict(kinds), {"DR": 2, "RS": 3, "CV": 1})
+        self.assertEqual(dict(kinds), {"DR": 4, "RS": 6, "CV": 2})
         for sset in S.SETS:
             self.assertEqual(len(sset["questions"]), 6, sset["id"])
             self.assertEqual(sset["parts"][0]["type"], "passage", sset["id"])
-            self.assertGreaterEqual(len(S.tables(sset)), 1 if sset["kind"] == "CV" else 2, sset["id"])
+            shown = [p for p in sset["parts"] if p["type"] in ("table", "figure")]
+            self.assertGreaterEqual(len(shown), 1 if sset["kind"] == "CV" else 2, sset["id"])
             self.assertGreaterEqual(len(sset["parts"]), 3, sset["id"])
             for t in S.tables(sset):
                 self.assertTrue(t["caption"].startswith("Table "), sset["id"])
@@ -67,7 +68,8 @@ class ShapeTests(unittest.TestCase):
             if sset["kind"] == "CV":
                 continue
             both = [q for q in sset["questions"]
-                    if "Tables 1 and " in q[2] or "Tables 2 and 3" in q[2] or "Experiments 1 and 2" in q[2]
+                    if "Figure 1 and Table 1" in q[2] or "Table 1 and Figure 1" in q[2] or "Figures 1 and 2" in q[2]
+                    or "Tables 1 and " in q[2] or "Tables 2 and 3" in q[2] or "Experiments 1 and 2" in q[2]
                     or "Experiment 1?" in q[2]
                     or "experiment or experiments" in q[2]]
             self.assertTrue(both, sset["id"])
@@ -171,6 +173,85 @@ class NumberTests(unittest.TestCase):
         self.assertGreater(min(ph), 5.5)
 
 
+class SecondBatchTests(unittest.TestCase):
+    """The sets of act_science_sets2.py: every key that rests on a number, from the plotted data."""
+
+    def test_graphs_show_the_data(self):
+        """What the tests recompute from is what the figure draws."""
+        drawn = {"drying-soils": S2.SOIL, "two-harbors": S2.TIDE, "duckweed": S2.DUCKWEED, "fizzing-tablets": S2.TABLET}
+        for sid, data in drawn.items():
+            fig = [p["figure"] for p in BY_ID[sid]["parts"] if p["type"] == "figure"][-1]
+            self.assertEqual({ln["label"]: [y for _, y in ln["points"]] for ln in fig["lines"]}, data, sid)
+
+    def test_soils(self):
+        s, days = BY_ID["drying-soils"], S2.SOIL_DAYS
+        self.assertEqual(right(s, 1), f"{S2.SOIL['Loam'][days.index(4)]}%")
+        lost = {k: v[0] - v[-1] for k, v in S2.SOIL.items()}
+        self.assertEqual(right(s, 2), max(lost, key=lost.get))
+        sand = S2.SOIL["Sand"]
+        drops = [a - b for a, b in zip(sand, sand[1:])]
+        self.assertEqual(right(s, 3), f"Day {days[drops.index(max(drops))]} to day {days[drops.index(max(drops)) + 1]}")
+        self.assertEqual(right(s, 4), f"day {next(d for d, w in zip(days, sand) if w <= S2.WILT['Sand'])}.")
+        loam = S2.SOIL["Loam"]
+        nxt = loam[-1] - (loam[-2] - loam[-1])
+        self.assertTrue(10 < nxt < 15)
+        usable = {k: v[0] - S2.WILT[k] for k, v in S2.SOIL.items()}
+        self.assertEqual(max(S2.SOIL, key=lambda k: S2.SOIL[k][0]), "Clay")
+        self.assertEqual(max(usable, key=usable.get), "Loam")
+
+    def test_harbors(self):
+        s, hours = BY_ID["two-harbors"], S2.TIDE_HOURS
+        a, b = S2.TIDE["Harbor A"], S2.TIDE["Harbor B"]
+        self.assertEqual(right(s, 1), f"{a[hours.index(6)]} m.")
+        self.assertEqual((max(a) - min(a)) / (max(b) - min(b)), 4)
+        self.assertEqual([k for k, v in S2.SHIPS.items() if v <= min(b)], ["Fishing boat", "Ferry"])
+        self.assertTrue(max(b) < S2.SHIPS["Tanker"] <= a[hours.index(12)] and a[hours.index(6)] < S2.SHIPS["Tanker"])
+        self.assertEqual(right(s, 5), f"{a[hours.index(30 - 12)]} m.")
+        # the straight pieces from hour 3 to 6 and 6 to 9 cross at hours 4 and 8
+        self.assertAlmostEqual(3 + 3 * (a[1] - b[1]) / ((a[1] - b[1]) - (a[2] - b[2])), 4)
+        self.assertAlmostEqual(6 + 3 * (b[2] - a[2]) / ((b[2] - a[2]) + (a[3] - b[3])), 8)
+
+    def test_block(self):
+        s = BY_ID["sliding-block"]
+        mass, force = column(s, 0, "Total mass (kg)"), column(s, 0, "Force (N)")
+        for m, f in zip(mass, force):
+            self.assertAlmostEqual(f, 0.3 * m * 9.8, delta=0.06)
+        self.assertEqual(right(s, 2), f"{0.3 * 6 * 9.8:.1f} N.")
+        self.assertEqual(right(s, 3), f"{mass[force.index(float(S2.FRICTION['Wood']))]:.0f} kg.")
+        self.assertEqual(right(s, 4), f"{2 * float(S2.FRICTION['Carpet']):.1f} N.")
+        area = column(s, 1, "Force (N)")
+        self.assertLess(max(area) - min(area), 0.2)
+
+    def test_duckweed(self):
+        s = BY_ID["duckweed"]
+        light, days = S2.DUCKWEED_LIGHT, S2.DUCKWEED_DAYS
+        self.assertEqual(right(s, 1), f"{min(light, key=light.get).lower()} light.")
+        self.assertEqual(right(s, 2), f"{S2.DUCKWEED['20 mg/L'][2] - S2.DUCKWEED['20 mg/L'][1]}.")
+        same = [k for k, v in S2.DUCKWEED.items() if v[days.index(14)] == light["White"]]
+        self.assertEqual([f"{k}." for k in same], [right(s, 3)])
+        none = S2.DUCKWEED["0 mg/L"]
+        steps = [b - a for a, b in zip(none, none[1:])]
+        self.assertEqual(steps, sorted(steps, reverse=True))
+        self.assertTrue(none[-1] < float(right(s, 6)) <= none[-1] + steps[-1])
+
+    def test_tablets(self):
+        s, temps = BY_ID["fizzing-tablets"], S2.TABLET_TEMPS
+        whole, crushed = S2.TABLET["Whole"], S2.TABLET["Crushed"]
+        self.assertEqual(right(s, 1), f"{whole[temps.index(30)]} s")
+        drops = [a - b for a, b in zip(whole, whole[1:])]
+        self.assertEqual(drops, sorted(set(drops), reverse=True))
+        time = dict(zip(column(s, 0, "Water (mL)"), column(s, 0, "Time (s)")))
+        self.assertEqual(right(s, 3), f"{temps[whole.index(time[100])]}°C.")
+        self.assertLessEqual(max(time.values()) - min(time.values()), 2)
+        self.assertEqual(right(s, 4), f"{crushed[temps.index(50)]} s.")
+
+    def test_boulders(self):
+        s = BY_ID["tanner-boulders"]
+        size, far = column(s, 0, "Largest boulder (m)"), column(s, 0, "Distance from mountains (km)")
+        self.assertEqual(far, sorted(far))
+        self.assertGreater(size[-1], size[0])       # no fall with distance
+
+
 class BuildTests(unittest.TestCase):
     def test_bodies_fit_the_schema(self):
         util.set_option_count(4)
@@ -207,11 +288,15 @@ class BuildTests(unittest.TestCase):
                         found += 1
                 self.assertEqual(found, 3, skill)
 
-    def test_the_practice_test_deals_two_sets(self):
+    def test_the_practice_test_deals_six_sets(self):
         exam = yaml.safe_load((helpers.ROOT / "content" / "exams" / "act" / "exam.yaml").read_text())
-        module = next(m for m in exam["timed_test"]["modules"] if m["domain"] == "science")
-        self.assertEqual(module["sets"], [{"count": 2}])
-        self.assertGreaterEqual(len(S.SETS), 3 * module["sets"][0]["count"])
+        science = next(m for m in exam["timed_test"]["modules"] if m["name"] == "Science")
+        rules = {r["tag"]: r["count"] for r in science["sets"]}
+        self.assertEqual(rules, {"data-representation": 2, "research-summaries": 3, "conflicting-viewpoints": 1})
+        have = collections.Counter(S.KIND_TAG[s["kind"]] for s in S.SETS)
+        for tag, n in rules.items():
+            self.assertGreaterEqual(have[tag], 2 * n, "two sections without a repeat")
+        self.assertLessEqual(6 * sum(rules.values()), science["count"])
 
 
 if __name__ == "__main__":

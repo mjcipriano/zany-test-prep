@@ -26,7 +26,19 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.15.4)
+## Latest state (v3.16.0)
+
+Branch `content/science-sets-2`, 22 December 2026. The owner said to merge and keep
+releasing finished rounds during this session.
+
+- **Six more ACT Science sets, 36 questions** (`act_science_sets2.py`), the first with line
+  graphs of two or three curves and bar charts. Twelve sets in all.
+- **The Science practice section is six passages** in the test's mix (two Data
+  Representation, three Research Summaries, one Conflicting Viewpoints) and four single
+  questions; two sections pass without a repeat.
+- Read blind before release by a second reader: 36 of 36 agree, three wordings changed.
+
+## State at v3.15.4
 
 Prepared on the branch `content/second-reading` on 22 December 2026.
 
