@@ -49,7 +49,7 @@ def turnout(rng, d):
     rest = sorted(votes)
     if rest[-1] - rest[-2] < 12 or (k == mid.index(max(mid)) and rng.random() < 0.7):
         raise Degenerate
-    stim = table(f"Midterm election in {state}", ["Age", "Eligible voters (thousands)", "Turnout (%)"], [[a, e, m] for a, e, m in zip(AGES, elig, mid)])
+    stim = table(f"Midterm election in {state} (eligible voters in thousands)", ["Age", "Eligible", "Turnout (%)"], [[a, e, m] for a, e, m in zip(AGES, elig, mid)])
     return _gov(rng, "Which age group cast the most votes?", AGES[k],
                 [(AGES[i], f"About {votes[i]} thousand of them voted, fewer than {votes[k]} thousand.") for i in range(4) if i != k],
                 f"Votes cast are eligible voters times turnout: about {', '.join(map(str, votes))} thousand. The group with the highest turnout or the most people is not always the one with the most votes.", stim)
@@ -102,11 +102,11 @@ def electoral_votes(rng, d):
     if A in (0, total) or A * 2 == total:
         raise Degenerate
     if d == "easy":
-        stim = table("Results in five states", ["State", "Electoral votes", "Candidate A (%)", "Candidate B (%)"], [[s, e, p, 100 - p] for s, e, p in zip(states, ev, pct)])
+        stim = table("Results in five states: electoral votes, and each candidate's share of the popular vote", ["State", "Electoral", "A (%)", "B (%)"], [[s, e, p, 100 - p] for s, e, p in zip(states, ev, pct)])
         return _gov(rng, "Each state gives all of its electoral votes to the candidate with the most popular votes. How many of these electoral votes does Candidate A win?", A,
                     [(total - A, "Those go to Candidate B."), (total, "That is every electoral vote in the table."), (sum(p > 50 for p in pct), "That is the number of states won."), (round(total * popA / 100), "The votes are not divided in proportion.")],
                     f"Candidate A leads in {', '.join(s for s, p in zip(states, pct) if p > 50)}: {' + '.join(str(e) for e, p in zip(ev, pct) if p > 50)} = {A}.", stim)
-    stim = table("Results in five states", ["State", "Electoral votes", "Popular votes (thousands)", "Candidate A (%)"], [[s, e, v, p] for s, e, v, p in zip(states, ev, votes, pct)])
+    stim = table("Results in five states: electoral votes, popular votes (thousands) and Candidate A's share of the popular vote", ["State", "Electoral", "Popular", "A (%)"], [[s, e, v, p] for s, e, v, p in zip(states, ev, votes, pct)])
     if d == "medium":
         if abs(popA - 50) < 1.5:
             raise Degenerate
@@ -238,16 +238,16 @@ def court_votes(rng, d):
     conc = maj - lead
     if split and maj != 5 and rng.random() < 0.5:
         raise Degenerate
-    rows = [["Opinion 1", "For Reyes", lead]]
+    rows = [["Opinion 1", "Reyes", lead]]
     if conc:
-        rows.append(["Opinion 2", "For Reyes, for a different reason", conc])
-    rows.append([f"Opinion {len(rows) + 1}", "For the state", 9 - maj])
+        rows.append(["Opinion 2", "Reyes, other reason", conc])
+    rows.append([f"Opinion {len(rows) + 1}", "State", 9 - maj])
     side = rng.choice(["Reyes", "the state"])
     if side == "the state":
         for r in rows:
-            r[1] = r[1].replace("For Reyes", "X").replace("For the state", "For Reyes").replace("X", "For the state")
+            r[1] = r[1].replace("Reyes", "X").replace("State", "Reyes").replace("X", "State")
     loser = "the state" if side == "Reyes" else "Reyes"
-    stim = table("Reyes v. State: how nine justices voted", ["Opinion", "Side taken", "Justices"], rows)
+    stim = table("Reyes v. State: the side each opinion took, and the justices who signed it", ["Opinion", "Side", "Justices"], rows)
     if d == "easy":
         return _gov(rng, "How did the Court decide?", f"For {side}, by {maj} to {9 - maj}", [(f"For {loser}, by {maj} to {9 - maj}", "Add the justices on each side."), (f"For {side}, by {lead} to {9 - lead}", "Justices who agree for a different reason still vote for that side.") if conc else (f"For {side}, by 9 to 0", "Some justices took the other side."), (f"For {loser}, by {9 - maj} to {maj}", "The side with more justices wins.")],
                     f"{maj} justices sided with {side}" + (f" ({lead} + {conc})" if conc else "") + f" and {9 - maj} with {loser}.", stim)
@@ -300,7 +300,7 @@ def amendments(rng, d):
         stim = table("One proposed amendment", ["Step", "Votes for"], [["House (435 members)", rng.randint(292, 330)], ["Senate (100 members)", rng.randint(68, 80)], ["States that have ratified", have]])
         return _gov(rng, "How many more states must ratify the proposal before it becomes part of the Constitution?", 38 - have, [(26 - have if have < 26 else 50 - have, "Three fourths of the states are needed."), (34 - have if have < 34 else 45 - have, "Two thirds of the states can call for a convention; ratifying takes three fourths."), (50 - have, "Not every state is needed."), (38, "Take away the states that have already ratified.")],
                     f"Three fourths of 50 states is 38 (37.5, rounded up): 38 − {have} = {38 - have}.", stim, rank=False)
-    stim = table("Votes on four proposed amendments (every member voted)", ["", "House, of 435", "Senate, of 100", "States, of 50"], show)
+    stim = table("Votes for four proposed amendments. All 435 House members and all 100 senators voted; there are 50 states.", ["", "House", "Senate", "States"], show)
     if d == "medium":
         i = order.index(0)
         return _gov(rng, "Which proposal became part of the Constitution?", names[i], [(n, "It missed a two-thirds vote in one chamber." if r[2] is None else f"Only {r[2]} states ratified it, short of 38.") for n, r in zip(names, rows) if n != names[i]],
@@ -381,7 +381,7 @@ def migration_flows(rng, d):
         rows = [[rng.randint(5, 40), rng.randint(5, 40), rng.choice([200, 250, 400, 500])] for _ in names]
         if len({a - b for a, b, _ in rows}) < 4 or any(a == b for a, b, _ in rows):
             raise Degenerate
-        stim = table("Migration in one year (thousands of people)", ["City", "Moved in", "Moved out", "Population"], [[n, *r] for n, r in zip(names, rows)])
+        stim = table("People who moved in and out in one year (thousands)", ["City", "In", "Out", "Population"], [[n, *r] for n, r in zip(names, rows)])
         i = rng.randrange(4)
         a, b, p = rows[i]
         sg = lambda v: (f"+{dec(v, 1)}" if v > 0 else f"−{dec(-v, 1)}" if v < 0 else "0")
@@ -396,7 +396,7 @@ def migration_flows(rng, d):
     if top[0] < top[1] * 1.25 or len(set(zip(pops, dist))) < 4 or (pops[pull.index(top[0])] == max(pops) and dist[pull.index(top[0])] == min(dist)):
         raise Degenerate
     k = pull.index(top[0])
-    stim = table("Four cities that might attract migrants from Hill Town", ["City", "Population (millions)", "Distance (hundreds of km)"], [[n, p, q] for n, p, q in zip(names, pops, dist)])
+    stim = table("Four cities that might attract migrants from Hill Town (population in millions, distance in hundreds of km)", ["City", "Population", "Distance"], [[n, p, q] for n, p, q in zip(names, pops, dist)])
     return _hug(rng, "The gravity model divides a city's population by the square of its distance. To which city does it predict the most migration from Hill Town?", names[k], [(names[i], f"{pops[i]} ÷ {dist[i]}² = {dec(pull[i])}, less than {dec(pull[k])}.") for i in range(4) if i != k],
                 f"{pops[k]} ÷ {dist[k]}² = {dec(pull[k])}, the largest of the four. Size draws migrants, but distance counts twice over because it is squared.", stim)
 
@@ -417,7 +417,7 @@ def diffusion_table(rng, d):
     for i in rank:
         year[i] = y
         y += rng.choice([2, 3, 4])
-    stim = table(f"When {thing} that began in Port City reached five towns", ["Town", "Distance (km)", "Population (thousands)", "Year"], [[t, a, p, v] for t, a, p, v in zip(towns, dist, pop, year)])
+    stim = table(f"When {thing} that began in Port City reached five towns (distance from Port City in km, people in thousands)", ["Town", "Distance", "People", "Year"], [[t, a, p, v] for t, a, p, v in zip(towns, dist, pop, year)])
     if d == "easy":
         return _hug(rng, "Which town was reached first?", towns[rank[0]], [(towns[i], f"It was reached in {year[i]}.") for i in rank[1:]], f"The earliest year in the table, {year[rank[0]]}, belongs to {towns[rank[0]]}.", stim)
     if d == "medium":
@@ -437,13 +437,13 @@ def languages(rng, d):
         raise Degenerate
     kids = rng.sample([6, 34, 41, 47], 4)
     if d == "hard":
-        stim = table("Languages of a country", ["Language", "First-language speakers (millions)", "Children who learn it at home (%)"], [[n, a, k] for n, a, k in zip(names, first, kids)])
+        stim = table("Languages of a country: first-language speakers (millions), and the share of their children who learn it at home (%)", ["Language", "Speakers", "Children (%)"], [[n, a, k] for n, a, k in zip(names, first, kids)])
         i = kids.index(6)
         if first[i] == min(first):
             raise Degenerate
         return _hug(rng, "Which language is most at risk of dying out in the long run?", names[i], [(n, "Children are still learning it at home in good numbers." if first[j] != min(first) else "It has the fewest speakers today, but children are still learning it at home.") for j, n in enumerate(names) if j != i],
                     f"A language lives on through children. Only {kids[i]}% learn {names[i]} at home, though it has {first[i]} million speakers now. A small number of speakers alone is not the best sign.", stim)
-    stim = table("Languages of a country (millions of speakers)", ["Language", "First language", "Second language"], [[n, a, b] for n, a, b in zip(names, first, second)])
+    stim = table("Millions of people who speak each language of a country as a first or a second language", ["Language", "First", "Second"], [[n, a, b] for n, a, b in zip(names, first, second)])
     i = second.index(max(second))
     if d == "medium":
         return _hug(rng, "Which language most likely serves as a lingua franca?", names[i], [(n, "Few people learn it in addition to their own language." + (" It has the most native speakers, which is not the same thing." if first[j] == max(first) else "")) for j, n in enumerate(names) if j != i],
@@ -524,9 +524,10 @@ def development_table(rng, d):
             [rng.randint(6, 11), rng.choice([2.9, 3.1, 3.3]), rng.randint(24, 36), rng.randint(78, 88)], [rng.randint(1, 3), rng.choice([4.6, 5.0, 5.4]), rng.randint(58, 72), rng.randint(42, 60)]]
     order = rng.sample(range(4), 4)
     rows = [prof[i] for i in order]
-    heads = ["", "Income per person ($ thousands)", "Children per woman", "Workers in farming (%)", "Adults who can read (%)"]
+    heads = ["", "Income", "Births", "Farm", "Read"]
+    key = "income per person ($ thousands), births per woman, workers in farming (%) and adults who can read (%)"
     if d == "easy":
-        stim = table("Four countries", heads, [[n, *r] for n, r in zip(LANDS, rows)])
+        stim = table(f"Four countries: {key}", heads, [[n, *r] for n, r in zip(LANDS, rows)])
         want, k = rng.choice([("most", 0), ("least", 3)])
         i = order.index(k)
         return _hug(rng, f"Which country is most likely the {want} developed?", LANDS[i], [(LANDS[j], "Compare all four measures: income and literacy rise with development, while family size and farm work fall.") for j in range(4) if j != i],
@@ -535,7 +536,7 @@ def development_table(rng, d):
         col = rng.choice([1, 2])
         hide = order.index(rng.choice([2, 3]))               # the two richer countries are too alike to tell apart
         shown = [[n, *("?" if (j == col and i == hide) else v for j, v in enumerate(r))] for i, (n, r) in enumerate(zip(LANDS, rows))]
-        stim = table("Four countries, with one value missing", heads, shown)
+        stim = table(f"Four countries, with one value missing: {key}", heads, shown)
         val = rows[hide][col]
         unit = "%" if col == 2 else " children"
         return _hug(rng, f"Which is the most likely value for the missing number for {LANDS[hide]}?", f"{val}{unit}", [(f"{p[col]}{unit}", "Match the country's other measures: this value goes with a different level of development.") for p in prof if p[col] != val],
@@ -606,7 +607,7 @@ def scale_and_density(rng, d):
     ar, ph = [r[0] / r[1] for r in rows], [r[0] / r[2] for r in rows]
     if len(set(ar)) < 3 or len(set(ph)) < 3 or any(v != int(v) for v in ph):
         raise Degenerate
-    stim = table("Three countries (thousands)", ["", "People", "Land (km²)", "Farmland (km²)", "Farmers"], [[n, *(f"{v:,}" for v in r)] for n, r in zip(names, rows)])
+    stim = table("Three countries: people and farmers (thousands), land and the part of it that is farmland (thousands of km²)", ["", "People", "Land", "Farmed", "Farmers"], [[n, *(f"{v:,}" for v in r)] for n, r in zip(names, rows)])
     i = rng.randrange(3)
     p, a, f, w = rows[i]
     if d == "easy":

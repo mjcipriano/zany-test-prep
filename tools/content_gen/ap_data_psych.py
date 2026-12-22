@@ -45,7 +45,7 @@ def study_design(rng, d):
     chance = rng.random() < 0.5
     how = "A coin toss decided which group each person joined." if chance else "Each person chose which group to join."
     label = "People who agreed" if unit == "people" else f"Mean ({unit})"
-    stim = table(f"Results: {dv}", ["Group", "People", label], [[g, n, x] for g, x in zip(groups, m)])
+    stim = table(f"Results: {dv} ({n} people in each group)", ["Group", label], [[g, x] for g, x in zip(groups, m)])
     intro = f"Researchers compared two groups of {who}: “{groups[0]}” and “{groups[1]}.” {how} "
     if d == "easy":
         ask_dv = rng.random() < 0.5
@@ -337,7 +337,7 @@ def signal_detection(rng, d):
         h, fa = h[::-1], fa[::-1]
     rows = [["A", h[0] * n // 100, fa[0] * n // 100], ["B", h[1] * n // 100, fa[1] * n // 100]]
     who = "AB"[i]
-    stim = table(f"Reports by two {job[0].lower() + job[1:]}", ["Observer", f"“Yes” on {n} trials with {thing}", f"“Yes” on {n} trials without"], rows)
+    stim = table(f"Times two {job[0].lower() + job[1:]} said “yes” on {n} trials with {thing} and on {n} trials without", ["Observer", "With", "Without"], rows)
     if d == "easy":
         k = rng.choice([1, 2])
         hits, false = rows[i][1], rows[i][2]
@@ -366,7 +366,7 @@ def weber(rng, d):
     std = rng.sample([100, 200, 300, 400, 500], 3)
     std.sort()
     j = [round(s * k, 2) for s in std]
-    stim = table(f"Smallest noticeable difference in {sense}", [f"Starting value ({unit})", f"Just noticeable difference ({unit})"], [[s, dec(x)] for s, x in zip(std, j)])
+    stim = table(f"Smallest noticeable difference in {sense}", [f"Start ({unit})", f"Difference ({unit})"], [[s, dec(x)] for s, x in zip(std, j)])
     if d == "easy":
         i = rng.randrange(3)
         return _ask(rng, f"Starting from {std[i]} {unit}, by what percent must the {sense} change for people to notice half of the time?", f"{dec(k * 100)}%",
@@ -425,7 +425,7 @@ def practice_schedules(rng, d):
     topic = rng.choice(["Spanish words", "bones of the hand", "capital cities", "piano pieces", "chemical symbols"])
     now = [rng.choice([84, 86, 88, 90]), rng.choice([80, 82, 84])]
     wk = [rng.choice([36, 40, 44, 48]), rng.choice([62, 66, 70, 72])]
-    stim = table(f"Recall of {topic} (%)", ["Study plan", "Same day", "One week later"], [["4 hours in one evening", now[0], wk[0]], ["1 hour on each of 4 days", now[1], wk[1]]])
+    stim = table(f"Recall of {topic} (%) after four hours of study: all in one evening, or one hour on each of four days", ["Studied", "Same day", "A week later"], [["One evening", now[0], wk[0]], ["Four days", now[1], wk[1]]])
     if d == "easy":
         i = rng.randrange(2)
         who = ["studied in one evening", "studied over four days"][i]
@@ -523,7 +523,7 @@ def twin_table(rng, d):
     dz = [max(2, m - g) for m, g in zip(mz, gap)]
     if len({m - z for m, z in zip(mz, dz)}) < 4 or mz.index(max(mz)) == gap.index(30):
         raise Degenerate
-    stim = table("When one twin has a disorder, how often does the other? (%)", ["Disorder", "Identical twins", "Fraternal twins"], [[n, a, b] for n, a, b in zip(names, mz, dz)])
+    stim = table("When one twin has a disorder, how often does the other? (%)", ["Disorder", "Identical", "Fraternal"], [[n, a, b] for n, a, b in zip(names, mz, dz)])
     i = gap.index(30)
     if d == "easy":
         k = rng.randrange(4)
@@ -579,7 +579,7 @@ def arousal_curves(rng, d):
     bell = lambda top, c: (lambda x: top * math.exp(-((x - c) / 2.8) ** 2))
     easy_one = rng.choice([1, 2])                 # the easier task peaks at higher arousal
     E, H = f"Task {easy_one}", f"Task {3 - easy_one}"
-    stim = F.stimulus(F.graph("Arousal and performance on two tasks", "Level of arousal", "Performance", (0, 10, 2), (0, 100, 20), lines=sorted([F.fn(E, bell(pe, e), 0, 10, n=40), F.fn(H, bell(ph, h), 0, 10, n=40, style="dashed")], key=lambda ln: ln["label"]), legend=True))
+    stim = F.stimulus(F.graph("Arousal and performance on two tasks", "Level of arousal", "Performance", (0, 10, 2), (0, 100, 20), lines=[F.fn(n, bell(t, c), 0, 10, n=40, **s) for (n, t, c), s in zip(sorted([(E, pe, e), (H, ph, h)]), ({}, {"style": "dashed"}))], legend=True))
     if d == "easy":
         who, c, o = rng.choice([(easy_one, e, h), (3 - easy_one, h, e)])
         return _ask(rng, f"At about what level of arousal is performance on Task {who} best?", c, [(o, "That is the other task."), (0, "Performance is low when arousal is lowest."), (10, "Performance has fallen by then."), ((e + h) / 2 if (e + h) % 2 else (e + h) // 2, "Neither curve peaks there.")], f"The curve for Task {who} is highest at about {c}.", stim, rank=False)

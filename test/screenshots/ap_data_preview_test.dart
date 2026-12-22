@@ -46,6 +46,7 @@ const _ids = {
     'signal_response': 'apbio-bio-bio-signaling-medium-d0001',
   },
   'apchem': {
+    'reaction_heat': 'apchem-chem-enthalpy-medium-d0001',
     'particle_boxes': 'apchem-chem-stoichiometry-medium-d0001',
     'photoelectron': 'apchem-chem-atomic-structure-trends-medium-d0001',
     'titrations': 'apchem-chem-buffers-titrations-medium-d0001',
@@ -53,6 +54,8 @@ const _ids = {
     'heating_curves': 'apchem-chem-calorimetry-medium-d0001',
   },
   'appsych': {
+    'practice_schedules': 'appsych-psy-psy-memory-medium-d0004',
+    'signal_detection': 'appsych-psy-psy-perception-medium-d0001',
     'hypnogram': 'appsych-psy-psy-brain-medium-d0001',
     'action_potential': 'appsych-psy-psy-neurons-medium-d0001',
     'normal_scores': 'appsych-psy-psy-intelligence-medium-d0001',
@@ -60,11 +63,15 @@ const _ids = {
     'conditioning_curve': 'appsych-psy-psy-learning-medium-d0001',
   },
   'apgov': {
+    'court_votes': 'apgov-gov-gov-judiciary-medium-d0001',
+    'electoral_votes': 'apgov-gov-gov-elections-medium-d0001',
     'grants': 'apgov-gov-gov-federalism-medium-d0001',
     'turnout': 'apgov-gov-gov-participation-medium-d0001',
     'districts': 'apgov-gov-gov-congress-medium-d0007',
   },
   'aphug': {
+    'diffusion_table': 'aphug-hug-hug-culture-medium-d0001',
+    'scale_and_density': 'aphug-hug-hug-thinking-medium-d0001',
     'bid_rent': 'aphug-hug-hug-agriculture-medium-d0001',
     'age_structure': 'aphug-hug-hug-population-medium-d0007',
     'development_table': 'aphug-hug-hug-development-medium-d0001',

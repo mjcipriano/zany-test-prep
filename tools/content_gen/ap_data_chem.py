@@ -68,7 +68,7 @@ def speed_curves(rng, d):
     top = 100
     f = lambda v: (lambda x: top * math.e * (x / v) ** 2 * math.exp(-(x / v) ** 2) * va / v)
     lab = rng.sample(["Curve 1", "Curve 2"], 2)
-    lines = sorted([F.fn(lab[0], f(va), 0, 1800, n=48), F.fn(lab[1], f(vb), 0, 1800, n=48, style="dashed")], key=lambda q: q["label"])
+    lines = [F.fn(n, f(v), 0, 1800, n=48, **s) for (n, v), s in zip(sorted([(lab[0], va), (lab[1], vb)]), ({}, {"style": "dashed"}))]
     stim = F.stimulus(F.graph(cap, "Speed (m/s)", "Number of particles", (0, 1800, 300), F.axis(0, 110, ticks=[(0, "0")]), lines=lines, legend=True))
     if d == "easy":
         right, wrong = both_ways([lab[1], lab[0]], ["its particles have the higher average speed", "its peak is taller"], lab[1], "its particles have the higher average speed", lambda v, r: "Temperature sets the average kinetic energy. Look at where the curve sits along the axis, not at its height.")
@@ -280,6 +280,10 @@ def heating_curves(rng, d):
     return _ask(rng, "What happens along a flat part of the curve?", right, wrong, "The heat goes into pulling particles apart against their attractions, which raises potential energy. The average kinetic energy, and so the temperature, stays the same.", stim)
 
 
+# Subscripts cannot be checked in the headless previews, so a label inside a figure has none.
+PLAIN = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
+
+
 def particle_boxes(rng, d):
     if d != "hard":
         # A2 + B2 style reactions with a leftover
@@ -290,7 +294,7 @@ def particle_boxes(rng, d):
         if na + nb > 14 or na < 2 or xa >= ra * 2 or xb >= rb * 2:
             raise Degenerate
         A, B, P = names
-        stim = F.stimulus(F.particles([("Before the reaction", {A: na, B: nb})], seed=rng.randrange(1000)))
+        stim = F.stimulus(F.particles([("Before the reaction", {A.translate(PLAIN): na, B.translate(PLAIN): nb})], seed=rng.randrange(1000)))
         co = lambda n: "" if n == 1 else str(n)
         eq = f"{co(ra)}{A} + {co(rb)}{B} → {co(rp)}{P}"
         intro = f"The box shows a mixture before the reaction {eq} goes to completion. "
@@ -354,7 +358,7 @@ def weak_bases(rng, d):
 def reaction_heat(rng, d):
     rxns = [("combustion of methane, CH₄", "CH₄", 16.0, -890), ("combustion of propane, C₃H₈", "C₃H₈", 44.1, -2220), ("combustion of ethanol, C₂H₅OH", "C₂H₅OH", 46.1, -1370), ("decomposition of CaCO₃", "CaCO₃", 100.1, 178), ("combustion of carbon, C", "C", 12.0, -394)]
     pick = rng.sample(rxns, 4)
-    stim = table("Enthalpy changes, per mole of the substance named", ["Reaction", "ΔH° (kJ/mol)"], [[a[0].upper() + a[1:], f"{v:+,}".replace("-", "−")] for a, _, _, v in pick])
+    stim = table("Enthalpy changes (kJ per mole of the substance named)", ["Reaction", "ΔH°"], [[a[0].upper() + a[1:], f"{v:+,}".replace("-", "−")] for a, _, _, v in pick])
     i = rng.randrange(4)
     name, f, M, h = pick[i]
     if d == "easy":
@@ -373,7 +377,7 @@ def reaction_heat(rng, d):
     if len(fuels) < 4:
         raise Degenerate
     best = max(fuels, key=lambda x: x[4])
-    stim = table("Heats of combustion", ["Fuel", "Molar mass (g/mol)", "Heat released (kJ/mol)"], [[b, m, f"{-v:,}"] for _, b, m, v, _ in fuels])
+    stim = table("Molar mass (g/mol) and heat released by burning (kJ/mol)", ["Fuel", "g/mol", "kJ/mol"], [[b, m, f"{-v:,}"] for _, b, m, v, _ in fuels])
     order = sorted(fuels, key=lambda x: -x[4])
     which = rng.choice([0, -1])
     t = order[which]

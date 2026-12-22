@@ -321,6 +321,32 @@ The basic science that four other questions of the new sets rest on (balanced fo
 steady speed, chlorophyll and green light, surface area and reaction rate, a control) is
 textbook material and was not looked up separately. All the data are invented.
 
+**Data questions for five AP courses (v3.17.0).** The data are invented. The published
+values and rules they are measured against, and where each was looked up (W: Wikipedia):
+
+- Chi-square at p = 0.05: 3.84, 5.99 and 7.81 for one, two and three degrees of freedom
+  (W: Chi-squared distribution). The draft had 7.82 for three.
+- Heats of combustion of methane, propane, ethanol and carbon: 890.7, 2,219.2, 1,367 and
+  393.5 kJ/mol, used as 890, 2,220, 1,370 and 394 (W: Heat of combustion). Decomposition of
+  CaCO₃: +178 kJ/mol, from the heats of formation −1,206.9, −635.1 and −393.5 (W: Standard
+  enthalpy of formation).
+- Cloture: 60 votes (W: Cloture). Rank-size rule: the city of rank n has about 1/n of the
+  largest city's people, and a primate city breaks the rule (W: Rank–size distribution).
+- Yerkes–Dodson: performance rises with arousal and then falls, and peaks at a lower level
+  for harder tasks (W: Yerkes–Dodson law).
+- *Not looked up separately, as textbook rules:* the genetic code, base pairing, R, h and c,
+  the 68 and 95% rule, two thirds to override a veto or propose an amendment and three
+  fourths of the states to ratify one, von Thünen's rings, the 70 rule for doubling time and
+  the 100 ÷ √n estimate of a margin of error.
+
+**Terms the glossaries lacked (v3.17.0).** Eleven of the 14 left open in v3.15.4 now agree
+with a page read: DNA polymerase, polygenic inheritance (W: Polygene), perceptual set (W:
+Set (psychology)), insight, framing, general intelligence (W: G factor), growth mindset (W:
+Mindset), the spacing effect, scaffolding, working memory and, with a change, stereotype
+threat. That page reports a dispute over how large the effect is outside the laboratory, so
+"can lower performance" is now "may lower performance". Resilience, selective attention and
+gratitude were not looked up.
+
 ## Left as invented, by design
 
 Studies, researchers, towns and characters in the short texts are invented unless named

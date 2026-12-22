@@ -26,7 +26,24 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.16.0)
+## Latest state (v3.17.0)
+
+Branch `content/ap-data`, 22 December 2026.
+
+- **900 questions on tables, graphs and diagrams** for AP Biology (207), Chemistry (171),
+  Psychology (213), Government (147) and Human Geography (162): `ap_data*.py`. 23 lessons'
+  skills gained a screen on the method their data questions need. No earlier question
+  changed except where "stereotype threat" is defined.
+- **Practice tests of those courses set a share aside for them** (27, 20, 24, 18 and 18).
+  The app's assembler now counts set-aside questions toward their units' shares; before,
+  the last units of a course would have been squeezed out. AP CSP's eight two-answer
+  questions gain from the same fix.
+- **Every key that follows from the numbers was worked out twice**: `test_ap_data.py`
+  reads the stored table or figure and recomputes it. That and a reading of samples found a
+  poll with −2% undecided and a 50–50 Senate keyed as a majority; both fixed.
+- 11 of the 14 definitions left open were confirmed; one was softened.
+
+## Earlier: v3.16.0
 
 Branch `content/science-sets-2`, 22 December 2026. The owner said to merge and keep
 releasing finished rounds during this session.

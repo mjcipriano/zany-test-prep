@@ -9,8 +9,11 @@ import collections
 import itertools
 import json
 import math
+import os
 import re
 import statistics
+import subprocess
+import sys
 import unittest
 
 import yaml
@@ -187,8 +190,8 @@ def biology(i):
         return cladogram(i)
     if "By what factor" in p:
         return num(i.by["Lactose"][0]) / num(i.by["No lactose"][0])
-    if "Which conclusion do the data support" in p and "Mutant + repressor gene" in i.by:
-        none = num(i.by["Mutant + repressor gene"][0])
+    if "Which conclusion do the data support" in p and "Mutant + repressor" in i.by:
+        none = num(i.by["Mutant + repressor"][0])
         return "The repressor gene is mutated, because a working repressor restores" if none < 50 else "The operator is mutated, because a working repressor does not"
 
 
@@ -332,7 +335,7 @@ def chemistry(i):
             return top_ - (pr if "reverse" in p else r)
         if "By how much" in p:
             return abs(top_ - max(q[1] for q in i.fig["lines"][1]["points"]))
-    if "ΔH° (kJ/mol)" in i.heads:
+    if "ΔH°" in i.heads:
         n = re.search(r"when ([\d.]+) (mol|g) of (.+?) (?:reacts|of it)", p)
         f = n[3] if n[2] == "mol" else re.search(r"molar mass of (\S+) is", p)[1]
         h = next(num(r[1]) for r in i.rows if r[0].endswith((", " + f, "of " + f)))
@@ -402,11 +405,11 @@ def psychology(i):
             return min(i.options, key=lambda o: abs(num(o) - r))
         return "A person's place" if abs(r) < 0.3 else "People high on one measure tend to be high" if r > 0 else "People high on one measure tend to be low"
     if m := i.find(r"How many (hits|misses|false alarms|correct rejections) did Observer (\w)"):
-        n = int(re.search(r"on (\d+) trials", i.heads[1])[1])
+        n = int(re.search(r"on (\d+) trials", i.caption)[1])
         hit, fa = map(num, i.by[m[1]])
         return {"hits": hit, "misses": n - hit, "false alarms": fa, "correct rejections": n - fa}[m[0]]
     if m := i.find(r"What was the (hit|false alarm) rate of Observer (\w)"):
-        n = int(re.search(r"on (\d+) trials", i.heads[1])[1])
+        n = int(re.search(r"on (\d+) trials", i.caption)[1])
         return 100 * num(i.by[m[1]][0 if m[0] == "hit" else 1]) / n
     if i.caption.startswith("Smallest noticeable"):
         f = {num(r[1]) / num(r[0]) for r in i.rows}
@@ -426,7 +429,7 @@ def psychology(i):
         c = i.col(1)
         return c["Drug"] - c["Placebo pill"] if "drug itself" in p else c["Placebo pill"] - c["No treatment"]
     if "group that studied over four days" in p or "spread its study out" in p:
-        a, b = (list(map(num, i.by[k])) for k in ("4 hours in one evening", "1 hour on each of 4 days"))
+        a, b = (list(map(num, i.by[k])) for k in ("One evening", "Four days"))
         return b[0] - b[1] if "fall" in p else b[1] - a[1]
     if m := i.find(r"How much (?:lower|higher) is the bar for (\S+) than the bar for (\S+)\?"):
         b = next(iter(i.bars().values()))
@@ -511,8 +514,8 @@ def government(i):
         if "Which conclusion" in p:
             return "Vega has a clear lead, because the two candidates' ranges do not" if a - moe > b + moe else "The race is too close to call, because the two candidates' ranges overlap"
         return None
-    if "Electoral votes" in i.heads:
-        A, ev = i.col(i.heads.index("Candidate A (%)")), i.col(1)
+    if "Electoral" in i.heads:
+        A, ev = i.col(i.heads.index("A (%)")), i.col(1)
         won = sum(ev[s] for s in ev if A[s] > 50)
         if "How many of these electoral votes" in p:
             return won
@@ -522,7 +525,7 @@ def government(i):
             q = "A" if sum(v[s] * A[s] for s in v) > 50 * sum(v.values()) else "B"
             return f"Candidate {e} wins both" if e == q else f"Candidate {e} wins the electoral votes and Candidate {q} the popular"
     if m := i.find(r"one additional state would have put Candidate (\w) ahead"):
-        A, ev, t = i.col(i.heads.index("Candidate A (%)")), i.col(1), 0
+        A, ev, t = i.col(i.heads.index("A (%)")), i.col(1), 0
         mine = [s for s in ev if (A[s] > 50) == (m[0] == "A")]
         t = sum(ev[s] for s in mine)
         ok = [s for s in ev if s not in mine and 2 * (t + ev[s]) > sum(ev.values())]
@@ -543,7 +546,7 @@ def government(i):
         for _, side, n in i.rows:
             c[side.split(",")[0]] += int(n)
         side, n = i.by[m[0]]
-        return "dissenting" if side.split(",")[0] != c.most_common()[0][0] else "concurring" if "different reason" in side else "majority"
+        return "dissenting" if side.split(",")[0] != c.most_common()[0][0] else "concurring" if "other reason" in side else "majority"
     if "Which statement does the graph support" in p:
         y = [q[1] for q in i.line()]
         true = {"Approval was below 50% in at least one quarter": min(y) < 50, "Approval was lower in quarter 8 than in quarter 1": y[7] < y[0], "Approval was higher in quarter 8 than in quarter 1": y[7] > y[0],
@@ -577,7 +580,7 @@ def government(i):
     if "How did the Court decide" in p:
         c = collections.Counter()
         for _, side, n in i.rows:
-            c[side.split(",")[0].replace("For ", "")] += int(n)
+            c[side.split(",")[0].replace("State", "the state")] += int(n)
         (w, x), (_, y) = c.most_common()
         return f"For {w}, by {x} to {y}"
     if "reasoning as precedent" in p:
@@ -616,13 +619,12 @@ def geography(i):
     if "dependency ratio" in p:
         a, w, o = map(num, i.by[land[1]])
         return 100 * (a + o) / w
-    if "Farmland (km²)" in i.heads:
+    if "Farmed" in i.heads:
         v = {k: dict(zip(i.heads[1:], map(num, r))) for k, r in i.by.items()}
-        f = {"arithmetic": lambda c: c["People"] / c["Land (km²)"] * 1, "physiological": lambda c: c["People"] / c["Farmland (km²)"], "agricultural": lambda c: c["Farmers"] / c["Farmland (km²)"]}
-        thousand = 1000 if "km² " in i.caption and False else 1
+        f = {"arithmetic": lambda c: c["People"] / c["Land"], "physiological": lambda c: c["People"] / c["Farmed"], "agricultural": lambda c: c["Farmers"] / c["Farmed"]}
         for k, fn in f.items():
             if f"{k} density" in p and land:
-                return fn(v[land[1]]) * thousand
+                return fn(v[land[1]])
         if "presses hardest" in p or "press hardest" in p:
             return top({k: f["physiological"](c) for k, c in v.items()})
     if m := i.find(r"net migration (rate )?of (\w+)"):
@@ -720,6 +722,18 @@ class KeyTests(unittest.TestCase):
                 self.assertGreaterEqual(checked / total, REACH[exam], f"REACHED {exam}: {checked} of {total}")
 
 
+class OrderTests(unittest.TestCase):
+    def test_the_same_questions_every_run(self):
+        """No family leans on the order of a set of strings, which Python changes from run to run."""
+        code = ("import random, sys, zlib; sys.path.insert(0, 'tools')\n"
+                "from content_gen import ap_data, registry\n"
+                "rng = random.Random(5)\n"
+                "out = [repr(registry.run_family(fn, rng, d)) for rows in ap_data.load().values() for _, fn, _ in rows for d in registry.DIFFICULTIES for _ in range(3)]\n"
+                "print(zlib.crc32(''.join(out).encode()))")
+        runs = {subprocess.run([sys.executable, "-c", code], cwd=helpers.ROOT, env={**os.environ, "PYTHONHASHSEED": seed}, capture_output=True, text=True, check=True).stdout for seed in ("1", "2", "3")}
+        self.assertEqual(len(runs), 1, runs)
+
+
 class ShapeTests(unittest.TestCase):
     def test_every_question_has_data_and_four_options(self):
         for exam in COURSES:
@@ -729,6 +743,18 @@ class ShapeTests(unittest.TestCase):
                     texts = [c["text"] for c in q["choices"]]
                     self.assertEqual(len(set(texts)), 4, texts)
                     self.assertEqual(q["subskill"], ap_data.SUB)
+
+    def test_tables_fit_a_phone(self):
+        """A table wider than the card scrolls sideways, which hides the columns to compare.
+        The estimate is set from rendered screens: 8.2 pixels a letter in a header, 7.4 in a
+        cell, 18 a column, and about 330 of these to a 360-pixel phone."""
+        for exam in COURSES:
+            for i in map(Item, questions(exam)):
+                if i.rows:
+                    cols = zip(i.heads, *i.rows)
+                    width = sum(max(8.2 * len(h), *(7.4 * len(str(c)) for c in cells)) + 18 for h, *cells in cols)
+                    with self.subTest(question=i.q["question_id"]):
+                        self.assertLessEqual(width, 350, i.heads)
 
     def test_enough_for_two_practice_tests_and_every_skill_named(self):
         for exam, share in COURSES.items():

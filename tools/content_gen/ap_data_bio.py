@@ -93,7 +93,7 @@ def cell_size(rng, d):
     order = sorted(r, reverse=True)
     if order[0] - order[1] < 0.15 * order[0]:
         raise Degenerate
-    stim = table("Dimensions of four box-shaped cells", ["Cell", "Length (µm)", "Width (µm)", "Height (µm)"],
+    stim = table("Dimensions of four box-shaped cells (µm)", ["Cell", "Length", "Width", "Height"],
                  [[i + 1, *b] for i, b in enumerate(boxes)])
     if d == "medium":
         k = r.index(order[0])
@@ -254,7 +254,7 @@ def signal_response(rng, d):
     err = [rng.randint(3, 5), rng.randint(5, 8), rng.randint(5, 8), rng.randint(3, 5)]
     lo, hi = [m - e for m, e in zip(means, err)], [m + e for m, e in zip(means, err)]
     apart = lambda i, j: lo[i] > hi[j] or lo[j] > hi[i]
-    stim = table(f"{out[0].upper() + out[1:]} in {cell} cells", ["Treatment", f"Mean ± 2 SE ({unit})"], [[n, f"{m} ± {e}"] for n, m, e in zip(names, means, err)])
+    stim = table(f"{out[0].upper() + out[1:]} in {cell} cells ({unit})", ["Treatment", "Mean ± 2 SE"], [[n, f"{m} ± {e}"] for n, m, e in zip(names, means, err)])
     intro = f"Cultured {cell} cells were given {ligand} (the signal), a drug (the inhibitor) that may block the pathway, both or neither. "
     if d == "easy":
         i = rng.randrange(4)
@@ -266,7 +266,7 @@ def signal_response(rng, d):
         order = rng.sample(range(4), 4)                       # unnamed treatments, so the pair cannot be guessed
         names, means, err = [f"Treatment {i}" for i in (1, 2, 3, 4)], [means[i] for i in order], [err[i] for i in order]
         lo, hi = [m - e for m, e in zip(means, err)], [m + e for m, e in zip(means, err)]
-        stim = table(f"{out[0].upper() + out[1:]} in {cell} cells", ["Treatment", f"Mean ± 2 SE ({unit})"], [[i + 1, f"{m} ± {e}"] for i, (m, e) in enumerate(zip(means, err))])
+        stim = table(f"{out[0].upper() + out[1:]} in {cell} cells ({unit})", ["Treatment", "Mean ± 2 SE"], [[i + 1, f"{m} ± {e}"] for i, (m, e) in enumerate(zip(means, err))])
         intro = f"Cultured {cell} cells were given four different treatments. "
         pairs = list(itertools.combinations(range(4), 2))
         diff = [p for p in pairs if apart(*p)]
@@ -599,7 +599,7 @@ def lac_operon(rng, d):
     fixed = rng.random() < 0.5
     a, b = on["normal"] if fixed else on["always on"]
     stim = table("β-galactosidase activity (units)", ["Strain", "No lactose", "Lactose"],
-                 [["Normal", lo, hi], ["Mutant", j(hi), j(hi)], ["Mutant + repressor gene", j(a), j(b)]])
+                 [["Normal", lo, hi], ["Mutant", j(hi), j(hi)], ["Mutant + repressor", j(a), j(b)]])
     right, wrong = both_ways(["The repressor gene is mutated", "The operator is mutated"],
                              ["a working repressor restores control", "a working repressor does not restore control"],
                              "The repressor gene is mutated" if fixed else "The operator is mutated",
@@ -675,7 +675,7 @@ def cladograms(rng, d):
         return _ask(rng, f"Which species is most closely related to Species {x}?", f"Species {top[0]}",
                     [(f"Species {n}", f"Its last common ancestor with Species {x} is farther back.") for n in score if n != top[0]],
                     f"Relatedness is read from the last shared branching point, not from which names stand next to each other. Species {x} and {top[0]} share the most recent one.", stim)
-    real = set(clades.values())
+    real = list(dict.fromkeys(clades.values()))       # in a fixed order: a set's order changes from run to run
     sub = lambda c: "Species " + ", ".join(sorted(c)[:-1]) + f" and {sorted(c)[-1]}"
     good = rng.choice([c for c in real if 2 <= len(c) <= 4])
     bad = [frozenset(c) for c in itertools.combinations(names, len(good)) if frozenset(c) not in real]
