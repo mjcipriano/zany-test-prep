@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import importlib
 import json
+import re
 from pathlib import Path
 
 MODULES = ["frq_history", "frq_science", "frq_math", "frq_social", "frq_english"]
@@ -35,7 +36,23 @@ def items(exam_id) -> list:
     for name in MODULES:
         if (Path(__file__).parent / f"{name}.py").exists():
             out += importlib.import_module(f"{__package__}.{name}").ITEMS.get(exam_id, [])
-    return out
+    return [_named(t) for t in out]
+
+
+FOLDED = 4      # the app folds a set of this many parts or more into a list of titles (task_sources.dart)
+
+
+def _named(task) -> dict:
+    """The task with "Table 1" or "Figure 1" as the title of any untitled part of a folded set
+    whose caption starts that way."""
+    stim = task.get("stimulus") or {}
+    if len(stim.get("parts", [])) < FOLDED:
+        return task
+    parts = []
+    for p in stim["parts"]:
+        name = re.match(r"(Table|Figure) \d+(?=\.)", (p.get("table") or p.get("figure") or {}).get("caption", ""))
+        parts.append({**p, "title": name[0]} if name and not p.get("title") else p)
+    return {**task, "stimulus": {**stim, "parts": parts}}
 
 
 def _figure_problems(stim) -> list:
@@ -52,7 +69,7 @@ def _figure_problems(stim) -> list:
 def problems(exam_id, tasks, skills=None) -> list:
     """What is wrong with the shape of an exam's tasks, as a list of sentences."""
     bad, seen = [], set()
-    for t in tasks:
+    for t in map(_named, tasks):
         where = f"{exam_id} {t.get('id')}"
         if NEEDED - set(t) or set(t) - KEYS:
             bad.append(f"{where}: missing {sorted(NEEDED - set(t))}, unknown {sorted(set(t) - KEYS)}")
@@ -67,6 +84,9 @@ def problems(exam_id, tasks, skills=None) -> list:
         if not t["parts"]:
             bad.append(f"{where}: no parts")
         bad += [f"{where}: {e}" for e in _figure_problems(t.get("stimulus"))]
+        parts = (t.get("stimulus") or {}).get("parts", [])
+        if len(parts) >= FOLDED and not all(p.get("title") for p in parts):
+            bad.append(f"{where}: every part of a long set needs a title")
         for p in t["parts"]:
             if set(p) - {"answer_stimulus"} != {"label", "prompt", "rubric", "answer"} or not all(str(p[k]).strip() for k in ("prompt", "answer")):
                 bad.append(f"{where} part {p.get('label')}: needs label, prompt, rubric and answer")

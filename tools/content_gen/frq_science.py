@@ -531,9 +531,9 @@ CHEM = [
         "id": "sulfuryl-chloride", "kind": "Long Question", "title": "Sulfuryl Chloride Comes Apart", "minutes": 23,
         "skill": "rate_laws", "calculator": True, "directions": _CHEM_DIR,
         "stimulus": _set(
-            "SO₂Cl₂(g) → SO₂(g) + Cl₂(g)",
+            "Sulfuryl Chloride",
             _text("The scenario",
-                  "Sulfuryl chloride, SO₂Cl₂, breaks down when it is heated. A chemist puts a sample of SO₂Cl₂(g) into an evacuated rigid "
+                  "Sulfuryl chloride breaks down when it is heated: SO₂Cl₂(g) → SO₂(g) + Cl₂(g). A chemist puts a sample of SO₂Cl₂(g) into an evacuated rigid "
                   "container kept at 593 K and follows the partial pressure of SO₂Cl₂ as it decomposes. At this temperature the reaction "
                   "goes essentially to completion. For the reaction, ΔH° = +58.0 kJ/mol and ΔS° = +160. J/(mol·K). Assume that these "
                   "values do not change with temperature."),

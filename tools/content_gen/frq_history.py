@@ -294,7 +294,7 @@ REICHSTAG = {"May 1928": {"Nazi": 12, "Social Democrat": 153, "Communist": 54, "
              "Sept 1930": {"Nazi": 107, "Social Democrat": 143, "Communist": 77, "all": 577},
              "July 1932": {"Nazi": 230, "Social Democrat": 133, "Communist": 89, "all": 608},
              "Nov 1932": {"Nazi": 196, "Social Democrat": 121, "Communist": 100, "all": 584}}
-VETOES = [("Reagan", "1981–89", 78, 9), ("G. H. W. Bush", "1989–93", 44, 1), ("Clinton", "1993–2001", 37, 2), ("G. W. Bush", "2001–09", 12, 4),
+VETOES = [("Reagan", "1981–89", 78, 9), ("G.H.W. Bush", "1989–93", 44, 1), ("Clinton", "1993–2001", 37, 2), ("G.W. Bush", "2001–09", 12, 4),
           ("Obama", "2009–17", 12, 1), ("Trump", "2017–21", 10, 1), ("Biden", "2021–25", 13, 0)]
 
 
@@ -1153,9 +1153,9 @@ APEURO = [
           _text("Document 3", "John Locke, English philosopher, Second Treatise of Government, published after the Revolution of 1688", "locke"),
           _text("Document 4", "Louis de Rouvroy, duke of Saint-Simon, French nobleman, memoirs of the court of Louis XIV, written about thirty years after the events and not published in his lifetime", "simon"),
           _text("Document 5", "Voltaire, French writer who had lived in England from 1726 to 1729, Letters on England, 1733", "voltaire"),
-          _table("Document 6", "Kings and representative assemblies, 1614–1772", ["Country", "Year", "Event"],
-                 [["France", "1614", "Last Estates-General until 1789"], ["England", "1629", "11 years without Parliament"], ["Denmark", "1665", "Royal Law: absolute rule"],
-                  ["England", "1689", "Bill of Rights"], ["Sweden", "1693", "King named sole ruler"], ["Sweden", "1719", "Estates regain power"], ["Sweden", "1772", "King's coup against Estates"]]),
+          _table("Document 6", "Kings and representative assemblies, 1614–1772. The Estates were the assemblies of France and Sweden", ["Country", "Year", "Event"],
+                 [["France", "1614", "Last Estates until 1789"], ["England", "1629", "No Parliament to 1640"], ["Denmark", "1665", "King made absolute"],
+                  ["England", "1689", "Bill of Rights"], ["Sweden", "1693", "King named sole ruler"], ["Sweden", "1719", "Estates regain power"], ["Sweden", "1772", "King's coup"]]),
           _text("Document 7", "Jean-Jacques Rousseau, writer born in Geneva, The Social Contract, 1762, translated by G. D. H. Cole", "rousseau")],
          """Makes a claim that can be defended about how far ideas changed, with a line of reasoning. Example: “Ideas about the basis of royal power changed greatly, from God's choice to the people's consent, but
          most kings ruled much as before.” Do not accept “Ideas about kings changed during the Enlightenment.”""",
@@ -1242,8 +1242,8 @@ APGOV = [
      "tips": ["Use the facts in the scenario. The narrow majorities matter in part B.", "“Explain” needs a because: say how one thing leads to the other."]},
 
     {"id": "quant-vetoes", "kind": "Quantitative Analysis", "title": "Presidential vetoes and overrides", "minutes": 20, "skill": "gov_presidency", "directions": SHORT_TIME,
-     "stimulus": _table("Data", "Vetoes by president, 1981–2025, and how many Congress overrode. Pocket vetoes are included: the president leaves a bill unsigned after Congress has adjourned, and Congress cannot override. Trump's figures are for his first term. Source: U.S. Senate",
-                        ["President", "Years", "Vetoes", "Overridden"], VETOES),
+     "stimulus": _table("Data", "Vetoes by presidents who took office from 1981 to 2021, and how many Congress overrode. “From” is the year of taking office. Pocket vetoes are included: the president leaves a bill unsigned after Congress has adjourned, and Congress cannot override. Trump's figures are for his first term. Source: U.S. Senate",
+                        ["President", "From", "Vetoes", "Overrides"], [(name, years[:4], n, over) for name, years, n, over in VETOES]),
      "parts": [
          _part("A", "Identify the president in the table who had the most vetoes overridden.",
                "Ronald Reagan had the most vetoes overridden: 9.",

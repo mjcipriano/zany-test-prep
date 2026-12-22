@@ -280,11 +280,11 @@ SETS = [
 
     {"id": "slave-arrivals-table", "difficulty": "easy",
      "source": table(
-         "Enslaved Africans landed in three regions, in thousands. “Mainland” is British mainland North America; “Saint-Dom.” is Saint-Domingue, a French colony in the Caribbean. Source: National Park Service, from figures published by David Eltis in 2001",
-         ["Years", "Mainland", "Barbados", "Saint-Dom."],
-         [["1701–1725", "37.4", "91.8", "44.5"],
-          ["1726–1750", "96.8", "73.6", "144.9"],
-          ["1751–1775", "116.9", "120.9", "247.5"],
+         "Enslaved Africans landed in three regions, in thousands. “Mainland” is British mainland North America; “S.-D.” is Saint-Domingue, a French colony in the Caribbean. Source: National Park Service, from figures published by David Eltis in 2001",
+         ["Years", "Mainland", "Barbados", "S.-D."],
+         [["1701–25", "37.4", "91.8", "44.5"],
+          ["1726–50", "96.8", "73.6", "144.9"],
+          ["1751–75", "116.9", "120.9", "247.5"],
           ["1776–1800", "24.4", "28.5", "345.8"]]),
      "questions": [
          ("wh_colonial", "source_analysis",

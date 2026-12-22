@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,11 +39,18 @@ ContentRepository repositoryWithTasks({bool tasks = true}) => ContentRepository(
 /// screen, wherever the page was before.
 Future<void> reveal(WidgetTester tester, Finder finder) async {
   final page = find.byType(Scrollable).first;
+  final position = tester.state<ScrollableState>(page).position;
   if (finder.evaluate().isEmpty) {
-    tester.state<ScrollableState>(page).position.jumpTo(0);
+    position.jumpTo(0);
     await tester.pump();
   }
-  await tester.scrollUntilVisible(finder, 150, scrollable: page);
+  // Moved directly, not dragged: a long passage scrolls inside its own panel,
+  // which would take a drag that starts on it.
+  while (finder.evaluate().isEmpty &&
+      position.pixels < position.maxScrollExtent) {
+    position.jumpTo(min(position.pixels + 300, position.maxScrollExtent));
+    await tester.pump();
+  }
   await Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
   await tester.pumpAndSettle();
 }

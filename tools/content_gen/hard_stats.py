@@ -901,7 +901,7 @@ def chi_two_by_two(rng, d):
     return say(rng, f"Random samples of {n} {who} are taken for each {var}, with the results in the table. The critical value of chi-square for 1 degree of freedom at α = 0.05 is 3.84. What does the chi-square test show?", O(chi, yes),
                [(O(chi, not yes), f"Compare the statistic with 3.84: a larger value is evidence against H₀."), (O(half, yes), "Add the contributions of all four cells."), (O(half, not yes), "Add the contributions of all four cells, then compare the sum with 3.84.")],
                f"The expected counts are {n_(e)} and {n_(n - e)} in each row. Every observed count is {n_(abs(a - e))} away from its expected count, so χ² = 2·{n_((a - e) ** 2)}/{n_(e)} + 2·{n_((a - e) ** 2)}/{n_(n - e)} = {D(chi)}, which is {'greater' if yes else 'less'} than 3.84.",
-               table("Observed counts", [var[0].upper() + var[1:], *noun], [[x, str(a), str(n - a)], [y, str(b), str(n - b)]]))
+               table("Observed counts", [var.split()[-1].capitalize(), *noun], [[x, str(a), str(n - a)], [y, str(b), str(n - b)]]))
 
 
 # =========================================================================== Unit 4

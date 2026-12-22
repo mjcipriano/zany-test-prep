@@ -841,7 +841,7 @@ def split_into_small(q):
 @check
 def hardest_hit(q):
     col = 1 + next(i for i, w in enumerate(["ribosomes from attaching", "steroids", "electron transport", "acidic"]) if w in q.p)
-    v = q.col(col)
+    v = [num(c) for c in q.rows[col - 1][1:]]
     return f"Cell type {v.index(max(v)) + 1}"
 
 
@@ -1349,7 +1349,7 @@ def who_limits_whom(q):
     kind = re.search(r"keeps (\w+) (\w) out of the (\w+) zone", q.p)
     who, zone = kind[2], kind[3].capitalize()
     other = "B" if who == "A" else "A"
-    row = dict(zip(q.head, next(r for r in q.rows if r[0] == zone)))
+    row = {r[0]: r[q.head.index(zone)] for r in q.rows}
     alone, both = num(row[f"{who} alone"]), num(row[f"{who} with {other}"])
     if alone > 30 and alone > 4 * both:
         return lambda o: o.startswith("Competition") and "does well there when it is alone" in o

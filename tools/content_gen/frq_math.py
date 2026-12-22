@@ -264,7 +264,7 @@ AB = [
     {
         "id": "ab-graph-of-derivative", "kind": "Free Response, Part B (no calculator)",
         "title": "Reading f from the graph of f′", "minutes": 15, "skill": "curve_analysis", "calculator": False, "directions": NO_CALC,
-        "stimulus": together("The graph of f′",
+        "stimulus": together("A graph and a function",
                              words("The function", "The function f is differentiable on the closed interval [−4, 6] and satisfies f(2) = 3. The "
                                    "graph of f′, the derivative of f, is shown. It consists of a semicircle and two line segments."),
                              G.stimulus(_f_prime())),
@@ -490,7 +490,7 @@ BC = [
         "id": "bc-graph-of-f", "kind": "Free Response, Part B (no calculator)",
         "title": "A function defined by an integral", "minutes": 15, "skill": "fundamental_theorem", "calculator": False,
         "directions": NO_CALC,
-        "stimulus": together("The graph of f",
+        "stimulus": together("A graph and an integral",
                              words("The functions", "The continuous function f is defined on the closed interval [−4, 8]. The graph of f consists of "
                                    "four line segments, as shown. Let g be the function given by g(x) = ∫ f(t) dt from t = 0 to t = x."),
                              G.stimulus(_f_segments())),

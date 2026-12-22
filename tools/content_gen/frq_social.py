@@ -27,6 +27,11 @@ def _part(label, prompt, answer, *rows, drawn=None):
     return part
 
 
+def _titled(title, part):
+    """A table or graph with the name it goes by in a folded list of sources."""
+    return {**part, "title": title}
+
+
 def _set(title, *parts):
     return {"type": "set", "title": title, "parts": list(parts)}
 
@@ -629,16 +634,16 @@ PSYCH = [
         passage("The participants were 96 first-year nursing students at one community college in the Midwest. They answered a notice posted "
                 "in the nursing building and were paid $30. All were native speakers of English, and none had studied Haitian Creole or French.",
                 "Participants"),
-        table("Who took part (96 people)", ["Group", "People"], [[f"{k}: {name}", n] for k, rows in WORDS_GROUPS.items() for name, n in rows]),
+        _titled("Participants: table", table("Who took part (96 people)", ["Group", "People"], [[f"{k}: {name}", n] for k, rows in WORDS_GROUPS.items() for name, n in rows])),
         passage("Each participant read and signed a form that described the study, its length and the right to stop at any time without losing "
                 "the payment. A computer then assigned 48 people at random to each of two groups. Both groups practiced the same 40 Haitian Creole "
                 "words and phrases with the same flash-card program for 40 minutes in all. One group did so in one 40-minute session. The other did "
                 "four 10-minute sessions, two or three days apart. Everyone took a typed test the day after the last session and "
                 "another three weeks after it. On each test participants saw the 40 English words and typed the translations. An "
                 "assistant who did not know who was in which group counted the correct answers. Scores were stored under code numbers.", "Method"),
-        F.stimulus(F.bar_chart("Mean number of words recalled (of 40)", "Test", "Words", list(WORDS_MEANS),
+        _titled("Results: graph", F.stimulus(F.bar_chart("Mean number of words recalled (of 40)", "Test", "Words", list(WORDS_MEANS),
                                [(g, [WORDS_MEANS[t][g] for t in WORDS_MEANS]) for g in ("One session", "Four sessions")],
-                               y=(0, 40, 10), show_values=True)),
+                               y=(0, 40, 10), show_values=True))),
         passage("On the next-day test the one-session group (M = 35.2, SD = 4.2) and the four-session group (M = 33.8, SD = 4.6) did not differ "
                 "significantly (p = .12). Three weeks later the four-session group recalled "
                 "more words (M = 21.4, SD = 6.0) than the one-session group (M = 17.2, SD = 5.8), a statistically significant difference "
@@ -693,20 +698,20 @@ PSYCH = [
      "stimulus": _set(
          "Saving water in a dry summer",
          passage("Question: What is an effective way for a town to get households to use less water in a dry summer?\n\n"
-                 "The three studies below were invented for practice. The researchers, the towns and the results are not real."),
+                 "The three studies below were invented for practice. The researchers, the towns and the results are not real.", "The question"),
          passage("Researchers worked with the water department of a town of 30,000 people. They picked 600 single-family homes and assigned "
                  "200 at random to each of three groups. One group got no letter. The second got a monthly letter with ten tips for saving water. The third "
                  "got the same tips and a chart that set the home's water use beside the average for 100 similar homes nearby. The researchers "
                  "read the meters from June through August and compared them with the same months a year earlier. The comparison group cut its use "
                  "more than either of the others did (p < .01). In the next summer, when no letters were sent, homes in the comparison group "
                  "still used 5% less than at the start.", "Source 1: A field experiment with letters"),
-         table("Change in water use, June to August", ["Group", "Change"], [["No letter", "−1%"], ["Tips", "−3%"], ["Tips and comparison", "−9%"]]),
+         _titled("Source 1: results", table("Change in water use, June to August", ["Group", "Change"], [["No letter", "−1%"], ["Tips", "−3%"], ["Tips and comparison", "−9%"]])),
          passage("In another town, researchers assigned 240 homes at random to two groups of 120. For three months, homes in the credit group "
                  "had $10 taken off the water bill in any month when they cut their use by at least 10%. The other homes paid the usual bill. "
                  "The researchers also read the meters for three months after the credits had ended. In interviews at the end, many people in the "
                  "credit group said that they had stopped taking shorter showers once there was “nothing in it” for them.",
                  "Source 2: A field experiment with bill credits"),
-         table("Change in water use from the same months a year earlier", ["Group", "During", "After"], [["Credit", "−12%", "−1%"], ["No credit", "−2%", "−2%"]]),
+         _titled("Source 2: results", table("Change in water use from the same months a year earlier", ["Group", "During", "After"], [["Credit", "−12%", "−1%"], ["No credit", "−2%", "−2%"]])),
          passage("Researchers mailed a survey to homes in four towns with watering limits, and 412 adults returned it and allowed the "
                  "researchers to see their water records. People rated from 1 to 7 how worried they were about the drought and how sure they were that "
                  "they could cut their own household's use. The surer people were that they could do it, the more their use had fallen (r = .41, "
@@ -765,7 +770,7 @@ PSYCH = [
                 "(such as “Someone at my school would cover for me in an emergency”) from 1 to 5, and the ratings were added to give a score from 12 "
                 "to 60. Twelve matching statements measured support from family. A ten-item scale of stress in the past month gave a score from "
                 "0 to 40. The last page listed a free counseling service for teachers.", "Method"),
-        table("Stress by level of colleague support", ["Support", "Teachers", "Stress"], [["Low", 71, 24.7], ["Middle", 72, 21.5], ["High", 71, 18.3]]),
+        _titled("Results: table", table("Stress by level of colleague support", ["Support", "Teachers", "Stress"], [["Low", 71, 24.7], ["Middle", 72, 21.5], ["High", 71, 18.3]])),
         passage("The table shows the mean stress score of teachers in the lowest, middle and highest third of colleague support. Across all 214 "
                 "teachers, colleague support and stress were negatively correlated (r = −.46, p < .001). Family support and stress were not "
                 "significantly correlated (r = −.09, p = .19). The researchers wrote that teachers under great stress may also withdraw from the people "

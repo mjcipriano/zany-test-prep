@@ -180,7 +180,7 @@ def hydrate_formula(rng, d):
     wrong = [(w, t) for w, t in wrong if w >= 1]
     return num(rng, f"A student heats the hydrate of a salt Q, written Q·xH₂O, until its mass no longer changes. The table gives the masses. What is the value of x? (Molar masses: Q {M}, H₂O 18.0 g/mol)",
                x, wrong, f"Water lost: {m1:.2f} − {m2:.2f} = {lost:.2f} g, or {lost / 18:.3f} mol. Dry Q: {m2:.2f} − {cruc:.2f} = {dry:.2f} g, or {dry / M:.3f} mol. The ratio is {x} to 1.",
-               table("Heating a hydrate", ["Object", "Mass (g)"], [["Empty crucible", f"{cruc:.2f}"], ["Crucible + hydrate", f"{m1:.2f}"], ["Crucible + solid after heating", f"{m2:.2f}"]]), f, gap=0.0, check=share, **CHEM)
+               table("Heating a hydrate", ["Object", "Mass (g)"], [["Empty crucible", f"{cruc:.2f}"], ["Crucible + hydrate", f"{m1:.2f}"], ["Crucible + dry solid", f"{m2:.2f}"]]), f, gap=0.0, check=share, **CHEM)
 
 
 HYDRATE_SLIPS = [
@@ -1468,7 +1468,7 @@ def labeled_fractions(rng, d):
         return t.replace("Starch hold", "Starch holds").replace("Starch do not", "Starch does not").replace("and do not", "and does not") if k == "Starch" else t
     return words(rng, f"Plant cells were grown with radioactive phosphorus and radioactive sulfur, and four kinds of molecule were separated from them, one kind in each fraction. What is Fraction {ask_i + 1}?", right, [(k, note(k)) for k in others],
                  f"Nucleic acids and phospholipids contain phosphorus, and proteins contain sulfur. Starch and triglycerides contain neither. Lipids are the ones that dissolve in an oily solvent. Fraction {ask_i + 1} fits {right[0].lower() + right[1:]}.",
-                 table("Four fractions", ["Fraction", "P label", "S label", "Oily solvent"], [[i + 1, yes(FRACTIONS[k][0]), yes(FRACTIONS[k][1]), "dissolves" if FRACTIONS[k][2] else "does not"] for i, k in enumerate(kinds)]), **BIO)
+                 table("Radioactive phosphorus (P), radioactive sulfur (S), and what each fraction does in an oily solvent", ["Fraction", "P", "S", "In oil"], [[i + 1, yes(FRACTIONS[k][0]), yes(FRACTIONS[k][1]), "dissolves" if FRACTIONS[k][2] else "does not"] for i, k in enumerate(kinds)]), **BIO)
 
 
 def second_change(rng, d):
@@ -1555,7 +1555,7 @@ def hardest_hit(rng, d):
     name, drug, why = ORGANELLES[k]
     return words(rng, f"The table compares four types of cell from one animal. Which type is likely to be harmed most by a drug that {drug}?", cells[i],
                  [(cells[j], f"It is rich in {ORGANELLES[who[j]][0]}, and little of its volume is {name}." .replace("Rough", "rough").replace("Smooth", "smooth").replace("Mitochondria", "mitochondria").replace("Lysosomes", "lysosomes")) for j in range(4) if j != i],
-                 f"{why} {cells[i]} has by far the most of them.".replace("the most of them", "the largest share of its volume in " + (name[0].lower() + name[1:])), table("Percent of cell volume", ["Type", *[o[0] for o in ORGANELLES]], rows), **BIO)
+                 f"{why} {cells[i]} has by far the most of them.".replace("the most of them", "the largest share of its volume in " + (name[0].lower() + name[1:])), table("Percent of cell volume", ["Cell type", "1", "2", "3", "4"], [[o[0], *[r[j + 1] for r in rows]] for j, o in enumerate(ORGANELLES)]), **BIO)
 
 
 def pressure_at_rest(rng, d):
@@ -2073,7 +2073,7 @@ def reciprocal_crosses(rng, d):
     notes = {"It is recessive, on the X chromosome": f"Then a mother with {r} would have only sons with {r} and only daughters with {t}.", "It is dominant, on a chromosome other than X or Y": f"Then every one of the young would show {r} in both crosses.", "It is recessive, on a chromosome other than X or Y": f"Then every one of the young would show {t} in both crosses.", "It is in the DNA of mitochondria, not on a chromosome": f"Then all of the young would be like their mother in both crosses."}
     return words(rng, f"In a species of {org} in which females are XX and males are XY, true-breeding animals with {t} and with {r} were crossed in both directions. The table shows all of the young. What do the results show about the allele for {r}?", k, [(o, notes[o]) for o in modes if o != k],
                  {"It is recessive, on the X chromosome": f"The two crosses differ, and in Cross 2 sons differ from daughters. Sons get their only X from their mother, so all show {r}; daughters also get an X from a father with {t}.", "It is dominant, on a chromosome other than X or Y": f"The direction of the cross and the sex of the young make no difference, and the young, which have one allele of each kind, show {r}.", "It is recessive, on a chromosome other than X or Y": f"The direction of the cross and the sex of the young make no difference, and the young, which have one allele of each kind, show {t}.", "It is in the DNA of mitochondria, not on a chromosome": "The two crosses differ, but sons and daughters do not. In each cross all of the young are like their mother, who supplies the mitochondria."}[k],
-                 table("Two crosses", ["Cross", "Mother", "Father", "Daughters", "Sons"], [[1, t.split()[0], r.split()[0], m[1][0].split()[0], m[1][1].split()[0]], [2, r.split()[0], t.split()[0], m[2][0].split()[0], m[2][1].split()[0]]]), **BIO)
+                 table("Two crosses", ["", "Mother", "Father", "Daughters", "Sons"], [[1, t.split()[0], r.split()[0], m[1][0].split()[0], m[1][1].split()[0]], [2, r.split()[0], t.split()[0], m[2][0].split()[0], m[2][1].split()[0]]]), **BIO)
 
 
 # ------------------------------------------------------------------- Unit 6
@@ -2535,7 +2535,7 @@ def who_limits_whom(rng, d):
     if flip:
         a, b = b, a
     first, second = sorted([(a, alone_a, both_a), (b, alone_b, both_b)])
-    stim = table("Percent of the ground covered", ["Zone", f"{first[0][-1]} alone", f"{second[0][-1]} alone", f"{first[0][-1]} with {second[0][-1]}", f"{second[0][-1]} with {first[0][-1]}"], [[z, first[1][i], second[1][i], first[2][i], second[2][i]] for i, z in enumerate(zones)])
+    stim = table("Percent of the ground covered", ["", *zones], [[f"{first[0][-1]} alone", *first[1]], [f"{second[0][-1]} alone", *second[1]], [f"{first[0][-1]} with {second[0][-1]}", *first[2]], [f"{second[0][-1]} with {first[0][-1]}", *second[2]]])
     kind = {"Barnacle": "barnacle", "Grass": "grass", "Ant": "ant", "Mussel": "mussel"}[a[:-2]]
     if rng.random() < 0.5:
         return grid(rng, f"Two species of {kind} live in zones along a slope. Plots were cleared and started with one species alone or with both together. What keeps {a} out of the low zone, and what is the evidence?",
@@ -3823,7 +3823,7 @@ def momentum_of_youth(rng, d):
                 (k, j), ("more of its people have yet to reach the age of having children", "a larger share of its people are old and living longer"),
                 "Compare the share of people under 15. They will become parents in the next 30 years.", "Old people do not add births; a large share of them means more deaths.",
                 f"With {young}% of its people under 15, {k} will have many new parents for decades. Even at about two children each, births will outnumber deaths until the age groups even out.",
-                table("Two countries: children for each woman, and percent of people under 15 and over 64", ["", "Children", "Under 15", "Over 64"], rows), **ENV)
+                table("Two countries: children for each woman, and percent of people under 15 and over 64", ["", "Children", "< 15", "> 64"], rows), **ENV)
 
 
 def life_table(rng, d):
@@ -4427,7 +4427,7 @@ def total_and_each(rng, d):
     if tot[o[0]] < 1.1 * tot[o[1]] or o[0] == 0:
         raise Degenerate
     sh = sorted(range(4), key=lambda i: names[i])
-    stim = table("Carbon dioxide from four countries", ["Country", "People (millions)", "Total (million t)"], [[names[i][-1], pop[i], f"{tot[i]:,.0f}"] for i in sh])
+    stim = table("People, in millions, and carbon dioxide emitted in a year, in millions of tons", ["Country", "People", "CO₂"], [[names[i][-1], pop[i], f"{tot[i]:,.0f}"] for i in sh])
     if rng.random() < 0.5:
         i = 0
         return words(rng, "A treaty asks that every person in the world be allowed the same yearly emissions of carbon dioxide. By this standard, which of the four countries has the most to cut for each of its people?", names[i],

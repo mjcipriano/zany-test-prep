@@ -11,32 +11,32 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "multistep",
-    "prompt": "The table shows how much a fish stock adds in a year at different sizes. At what size should the stock be kept for the fleet to take the largest catch that can be repeated year after year?",
+    "prompt": "The table shows how much a fish stock adds in a year at different sizes. The stock now stands at 1,500 t, and the fleet takes 545 t every year from now on. What will happen to the stock?",
     "choices": [
       {
         "id": "A",
-        "text": "400 t",
-        "rationale": "A small stock adds few fish each year."
+        "text": "It will shrink until the fishery collapses, because a smaller stock adds more fish each year",
+        "rationale": "Compare the rows below 1,500 t in size: growth is greatest at 2,500 t."
       },
       {
         "id": "B",
-        "text": "600 t",
-        "rationale": "At that size the stock adds 252 t, less than 300 t."
+        "text": "It will shrink and then hold steady, because a smaller stock adds fewer fish each year",
+        "rationale": "The catch is 545 t, a little more than the 525 t added now. Read what the stock adds as it gets smaller."
       },
       {
         "id": "C",
-        "text": "1,000 t",
-        "rationale": "Correct."
+        "text": "It will shrink and then hold steady, because a smaller stock adds more fish each year",
+        "rationale": "The catch is 545 t, a little more than the 525 t added now. Read what the stock adds as it gets smaller. Compare the rows below 1,500 t in size: growth is greatest at 2,500 t."
       },
       {
         "id": "D",
-        "text": "1,800 t",
-        "rationale": "A stock near its limit adds few fish each year."
+        "text": "It will shrink until the fishery collapses, because a smaller stock adds fewer fish each year",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "A catch can be repeated if it is no more than what the stock adds. That is greatest, 300 t, at 1,000 t, half of the largest size that the waters can hold.",
-    "estimated_time_seconds": 120,
+    "correct_choice": "D",
+    "explanation": "The catch is larger than the 525 t that is added now, so the stock shrinks. Below 1,500 t it adds even less, 400 t at 1,000 t, so the shortfall grows every year.",
+    "estimated_time_seconds": 130,
     "tags": [
       "multistep",
       "environmental_science",
@@ -52,29 +52,29 @@
         ],
         "rows": [
           [
-            "400",
-            "192"
-          ],
-          [
-            "600",
-            "252"
-          ],
-          [
             "1,000",
-            "300"
+            "400"
           ],
           [
-            "1,400",
-            "252"
+            "1,500",
+            "525"
           ],
           [
-            "1,800",
-            "108"
+            "2,500",
+            "625"
+          ],
+          [
+            "3,500",
+            "525"
+          ],
+          [
+            "4,500",
+            "225"
           ]
         ]
       }
     },
-    "answer_verification": "1,000 t"
+    "answer_verification": "It will shrink until the fishery collapses, because a smaller stock adds fewer fish each year"
   },
   {
     "question_id": "apes-env-env-land-hard-d0002",
@@ -88,38 +88,38 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "An aquifer holds 240 million m³ of water. Farms pump 20 million m³ from it each year, and rain adds 10 million. By what percent must the pumping be cut for the amount of water in the aquifer to stay the same?",
+    "prompt": "An aquifer holds 400 million m³ of water. Farms pump 20 million m³ from it each year, and rain adds 8 million. Pumping gets too costly when only 25% of the water is left. How long until then?",
     "choices": [
       {
         "id": "A",
-        "text": "50%",
-        "rationale": "Correct."
+        "text": "8.3 years",
+        "rationale": "25% is what is left, not what is used."
       },
       {
         "id": "B",
-        "text": "62%",
-        "rationale": "The pumping must come down to the amount that rain adds."
+        "text": "25 years",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "4%",
-        "rationale": "Compare the cut with the pumping, not with the water in the aquifer."
+        "text": "15 years",
+        "rationale": "Water is added to the aquifer while it is pumped."
       },
       {
         "id": "D",
-        "text": "100%",
-        "rationale": "Some pumping can go on, because rain adds water."
+        "text": "11 years",
+        "rationale": "Rain adds water; it does not take it away."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Pumping must fall from 20 to 10 million m³, a cut of 10: 10 ÷ 20 = 50%.",
+    "correct_choice": "B",
+    "explanation": "Each year the aquifer loses 20 − 8 = 12 million m³. It can lose 75% of 400, or 300 million. 300 ÷ 12 = 25 years.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "environmental_science",
       "family:falling_water_table"
     ],
-    "answer_verification": "50%"
+    "answer_verification": "25 years"
   },
   {
     "question_id": "apes-env-env-land-hard-d0003",
@@ -133,38 +133,38 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "A country has 20 million people. Its land and waters can renew the resources of 2.4 global hectares for each of them, and each uses the output of 7.5. How many people living the same way could the country support without drawing on other places or on its own reserves?",
+    "prompt": "A country's land and waters can now renew the resources of 2 global hectares for each of its people, and each uses the output of 6. Its population is expected to grow by 25% while the land stays the same. By what percent will each person's use have to fall for the country to live within its means?",
     "choices": [
       {
         "id": "A",
-        "text": "6.4 million",
+        "text": "73%",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "63 million",
-        "rationale": "The ratio is upside down: people use more than the country can renew."
+        "text": "67%",
+        "rationale": "The larger population leaves less land for each person."
       },
       {
         "id": "C",
-        "text": "20 million",
-        "rationale": "Each person now uses more than the country renews."
+        "text": "33%",
+        "rationale": "That is the share of its use that the country can now renew."
       },
       {
         "id": "D",
-        "text": "14 million",
-        "rationale": "That is the number of people beyond what the country can support."
+        "text": "27%",
+        "rationale": "That is the share of use that can go on."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The country can renew 20 × 2.4 = 48 million global hectares. At 7.5 for each person that supports 48 ÷ 7.5 = 6.4 million.",
+    "explanation": "With 25% more people, the capacity is 2 ÷ 1.25 = 1.6 global hectares each. Use must fall from 6 to that, a cut of 73%.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "environmental_science",
       "family:footprint"
     ],
-    "answer_verification": "6.4 million"
+    "answer_verification": "73%"
   },
   {
     "question_id": "apes-env-env-land-hard-d0004",
@@ -182,26 +182,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "Many fish of other species are caught and thrown away at harvest",
-        "rationale": "That happens with nets in open water. Here the harvest is only the fish in the pens."
-      },
-      {
-        "id": "B",
-        "text": "Waste and disease from the crowded fish can spread to wild ones",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "It takes more land and fresh water than raising cattle would",
         "rationale": "Net pens take little land and no fresh water."
       },
       {
+        "id": "B",
+        "text": "Many fish of other species are caught and thrown away at harvest",
+        "rationale": "That happens with nets in open water. Here the harvest is only the fish in the pens."
+      },
+      {
+        "id": "C",
+        "text": "It takes more feed for each kilogram of meat than raising cattle does",
+        "rationale": "Salmon turn feed into meat far better than cattle do."
+      },
+      {
         "id": "D",
-        "text": "It takes more fuel than catching the same fish at sea",
-        "rationale": "Boats do not have to search for the fish."
+        "text": "Waste and disease from the crowded fish can spread to wild ones",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "D",
     "explanation": "Many fish in a small space leave much waste, and disease passes easily among them and to wild fish outside. Fish that escape can also compete with wild ones.",
     "estimated_time_seconds": 80,
     "tags": [

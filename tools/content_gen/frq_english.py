@@ -301,8 +301,8 @@ def _passage(title, body, note=""):
     return {"type": "passage", "title": title, "text": body + (f"\n\n{note}" if note else "")}
 
 
-def _figure(spec):
-    return {"type": "figure", "figure": spec}
+def _figure(spec, title):
+    return {"type": "figure", "title": title, "figure": spec}
 
 
 def _code(title, *lines):
@@ -374,7 +374,7 @@ STREETLIGHTS = _set(
              "alone. Residents would have a number to call, and any lamp could be put back to full power within a day.",
              "Memorandum from Ruth Okafor, town manager, to the Alder Falls Town Council. Written for this practice task; the town and its figures "
              "are invented, and the British study is real."),
-    _figure(fg.bar_chart("Source C: People on foot, average weeknight, two streets in Alder Falls", "Two-hour period, 9 p.m. to 7 a.m.",
+    _figure(title="Source C: People on Foot", spec=fg.bar_chart("Source C: People on foot, average weeknight, two streets in Alder Falls", "Two-hour period, 9 p.m. to 7 a.m.",
                             "People", HOURS, list(FOOT_COUNT.items()), y=(0, 120, 20), show_values=True)),
     _passage("Source D: Whitlock",
              "My shift at the hospital ends at 11:30. The bus lets me off at Mill and Orchard at five to midnight, and from there I walk nine "
@@ -403,7 +403,7 @@ STREETLIGHTS = _set(
              "first half of October, after midnight, when the thrushes come through.",
              "Theo Marsh, “What the Light Does,” in the newsletter of the Alder Valley Nature Club. Written for this practice task; the writer and "
              "the firefly count are invented, and the New York research is real."),
-    _figure(LEAFLET),
+    _figure(LEAFLET, "Source F: Night Sky Club"),
 )
 
 SYNTHESIS = {

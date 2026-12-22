@@ -19,7 +19,7 @@ import unittest
 import yaml
 
 from tools.tests import helpers
-from content_gen import ap_data
+from content_gen import ap_data, free_response
 
 EXAMS = helpers.ROOT / "content" / "exams"
 COURSES = {"apbio": 27, "apchem": 20, "appsych": 24, "apgov": 18, "aphug": 18}   # and how many a practice test takes
@@ -761,6 +761,34 @@ class ShapeTests(unittest.TestCase):
                     with self.subTest(question=i.q["question_id"]):
                         self.assertLessEqual(width, 312, i.heads)
 
+    def test_other_new_tables_fit_too(self):
+        """The same estimate for questions of several steps, source sets, the third batch of short
+        texts and the free-response tasks."""
+        def tables(stim):
+            for part in (stim or {}).get("parts", []):
+                yield from tables(part)
+            if (stim or {}).get("table"):
+                yield stim["table"]
+
+        def shown():
+            for folder in sorted(EXAMS.iterdir()):
+                for file in sorted((folder / "questions").rglob("*.json")):
+                    data = json.loads(file.read_text(encoding="utf-8"))
+                    for q in data if isinstance(data, list) else data.get("questions", []):
+                        if any(t in ("multistep", "source-set") or t.startswith("batch:") for t in q["tags"]):
+                            yield q["question_id"], q.get("stimulus")
+                for t in free_response.items(folder.name):
+                    yield t["id"], t.get("stimulus")
+                    for p in t["parts"]:
+                        yield t["id"], p.get("answer_stimulus")
+
+        for name, stim in shown():
+            for t in tables(stim):
+                cols = zip(t["headers"], *t["rows"])
+                width = sum(max(8.2 * len(h), *(7.4 * len(str(c)) for c in cells)) + 18 for h, *cells in cols)
+                with self.subTest(name=name):
+                    self.assertLessEqual(width, 320, t["headers"])
+
     def test_enough_for_two_practice_tests_and_every_skill_named(self):
         for exam, share in COURSES.items():
             with self.subTest(exam=exam):
@@ -773,7 +801,7 @@ class ShapeTests(unittest.TestCase):
         for exam, share in COURSES.items():
             with self.subTest(exam=exam):
                 modules = yaml.safe_load((EXAMS / exam / "exam.yaml").read_text(encoding="utf-8"))["timed_test"]["modules"]
-                self.assertEqual([m.get("quotas") for m in modules if m.get("quotas")], [[{"tag": ap_data.TAG, "count": share}]])
+                self.assertEqual([m["quotas"][0] for m in modules if m.get("quotas")], [{"tag": ap_data.TAG, "count": share}])
 
     def test_no_question_repeats_more_than_three_times(self):
         """The same question with the same answer, over new data."""

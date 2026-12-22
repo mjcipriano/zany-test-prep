@@ -727,11 +727,12 @@ SETS = [
     # ------------------------------------------------------------------ Unit 6
     {
         "id": "ireland-census", "difficulty": "easy",
-        "source": figure(bar_chart(
-            "Population of Ireland at each census, 1821 to 1901, in millions (rounded). Source: censuses of Ireland.",
-            "Census year", "Millions",
-            ["1821", "1831", "1841", "1851", "1861", "1871", "1881", "1891", "1901"],
-            [6.8, 7.8, 8.2, 6.6, 5.8, 5.4, 5.2, 4.7, 4.5], y=(0, 10, 2), show_values=True)),
+        "source": figure(line_graph(
+            "Population of Ireland at each census from 1821 to 1901. A census was taken every ten years. "
+            "Source: censuses of Ireland.",
+            "Census year", "Millions", (1821, 1901, 20), (0, 10, 2),
+            [("Ireland", [(1821, 6.8), (1831, 7.8), (1841, 8.2), (1851, 6.6), (1861, 5.8), (1871, 5.4), (1881, 5.2),
+                          (1891, 4.7), (1901, 4.5)])])),
         "questions": [
             ("eu_industry", "causation",
              "The change shown between the censuses of 1841 and 1851 followed most directly from which event?",
