@@ -86,7 +86,6 @@ Statistics). `tools/dev/measure.py` reads hand-written lists only, so this was m
 * In a sampling-plan item, check a cluster option: if each cluster crosses the variable that matters, it is
   a good plan.
 
-<<<<<<< HEAD
 ## Blind reading (Calculus AB, Calculus BC, Precalculus)
 
 A second reader answered the 71, 81 and 70 generated questions from a sheet without keys, before opening the
@@ -118,7 +117,6 @@ were skimmed with their keys in view, not answered blind.
 Left as they are: a few forms stay close to one idea (a limit of f(g(x)) with g constant, a value of k for which
 a rational equation has no solution, a vertical shift of a logarithm); in `speeding_up` the right answer is always
 two intervals; in `series_by_terms` the nth term test is right in two draws of three.
-=======
 ## Blind reading: Statistics
 
 22 December 2026. All 74 generated Statistics questions were answered from a sheet without keys, by a reader who
@@ -149,4 +147,3 @@ answer is the longest option in 0.20 and the shortest in 0.21. The regenerated q
 person who changed the module, not by a second blind reader. The settings are invented. Their ranges (sprouting rates,
 weights of loaves, swimming times) were set by judgment and not looked up. The questions assume that rents and
 daily breakfasts are more common in the younger group; the numbers printed are invented.
->>>>>>> agent/rd-hardstats
