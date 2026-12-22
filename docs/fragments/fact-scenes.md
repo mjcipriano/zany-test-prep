@@ -98,7 +98,7 @@ skipped. Names, dates and figures had been checked before; this pass took the ge
 | Stones Out of Place | "Farmers once called such stones 'erratics'" | "Geologists call ..." | W: Glacial erratic |
 | The Cold Sleep | torpor deepest "on cold nights or when their fat reserves are low" | entered more readily "when their reserves of fat are low" | Contradicted, asked twice: W: Hummingbird: "unrelated to nighttime temperature". One question asked about a mild night and now asks about ample fat |
 | The Otter's Shadow | "within a decade fish returned" | "the fish it shelters returned" | No page gives a time; higher fish biomass with otters: Ecological Society of America 2014 abstract |
-| The Price of a Gift | customers told of the experiment "insisted the mints had not affected them" | few diners "would think to mention a mint at all" | An invented result attached to a real study; now the author's own remark. Four questions reworded |
+| The Price of a Gift | customers told of the experiment "insisted the mints had not affected them" | few diners "would think to mention a mint at all" | An invented result attached to a real study; now the author's own remark. Three questions reworded |
 | First on the Stone | "Neither partner could survive alone on stone" | "The fungus could not survive alone on stone" | W: Lichen: many of the algae can live independently |
 
 No answer key moved. The new texts were cut to length so that no passage changes its place in the
@@ -130,10 +130,12 @@ Amsterdam canal" (W: Tulip mania has a bulb at five times an average house); the
 corrected hot hand; call and response between jazz players (the page names jazz only in a list);
 Wald's advice about engines (told "as the story is usually told").
 
-Not put to a page again in this pass: "Noon by Agreement" and "When Noon Moved" (one page, the local
+Not put to a page again in this pass: "A Vault for Seeds", "The Edge of the Map", "The Commuter's
+Bargain", "Noon by Agreement" and "When Noon Moved" (one page, the local
 times only), "The Knowledge", "A Meteorologist's Geology", "Betty's Hook", "The Diagram", "Storage
-Locker", "Galloping Gertie", "The Carpenter's Daughter" and "Fifty-Five Minutes". Nearly every
-sentence in them has a name, date or figure and was in the earlier check.
+Locker", "Galloping Gertie", "The Carpenter's Daughter" and "Fifty-Five Minutes". Most of
+their sentences have a name, date or figure and were in the earlier check; their other sentences are
+still unchecked.
 
 ## 3. The long passages
 
@@ -153,10 +155,11 @@ The ledger recorded names and dates only, so the general statements were checked
 
 ## Counts
 
-- Situations: 1,080 read; 22 changed (17 for fact or wording, 5 for a poor illustration); about 110
+- Situations: 1,080 read; 22 changed (16 for fact, 4 for a poor illustration, 2 for wording); about 110
   put to a page and confirmed in substance; 10 not found and left. The others are invented scenes or
   restate a definition, and were judged by reading only.
-- Single passages: 12 changed; about 31 confirmed; 12 details not found; 10 passages not put to a page again.
+- Single passages: 12 changed; 32 confirmed; about a dozen details not found; 13 passages not
+  put to a page again.
 - Long passages: 0 changed; 8 details not found.
 - Pages could not be fetched for: Britannica (spice trade), PubMed 30212878, a University of Michigan
   record on hypothalamic stimulation, a National Park Service page on trails.
