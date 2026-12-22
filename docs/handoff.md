@@ -1,6 +1,6 @@
 # Handoff: where the project stands and what to do next
 
-Written at v3.15.3 (21 December 2026) for whoever picks the work up next, person or
+Written at v3.15.3 and updated at v3.15.4 (22 December 2026) for whoever picks the work up next, person or
 agent. Read `CLAUDE.md` first for the working rules; this file is the to-do list and
 the things learned the hard way. Keep it current: strike an item when it is done and
 say where the evidence is.
@@ -11,8 +11,8 @@ say where the evidence is.
 - The app builds, installs and passes its tests in CI; the Release workflow publishes a
   signed APK on every push to `master` that carries a new version.
 - `docs/release-readiness.md` is the checklist for calling a version ready. Its verdict
-  is still "not yet ready": one line needs a person with a phone, one limit needs a
-  reader who has not seen the answer keys, and part of the fact check is unfinished.
+  is still "not yet ready": one line needs a person with a phone, and part of the fact
+  check is unfinished.
 - `docs/fact-checks.md` is the ledger of what was checked against a source, what was
   changed, and what could not be confirmed.
 - `docs/gap-report.md` (and one file per exam in `docs/gaps/`) compares each exam with
@@ -20,23 +20,12 @@ say where the evidence is.
 
 ## What is left, in the order I would do it
 
-### 1. A blind second reading of the hand-written sets (closes the limit on line 2)
+### 1. A blind second reading of the hand-written sets: done (v3.15.4)
 
-Why it matters: these sets were written and keyed by the same author, so a wrong or
-second-right answer can survive every automated check. Why it was not done: it needs a
-reader who has not seen the keys or explanations. The author cannot be that reader.
-
-- What to read: the SAT-suite short texts (`short_texts.py`, `short_texts2.py`, 186
-  texts), the ten ACT essays (`act_essays.py`, 100 questions), the six ACT
-  Science sets (`act_science_sets.py`, 36 questions), the AP Literature texts added
-  after the first 216 questions (`lit_texts2.py`, `lit_reading2.py`).
-- How: give a fresh agent each stimulus, prompt and the options only, in shuffled
-  order, with no key. It answers and marks any item where two options look defensible
-  or none does. Compare with the key. Every disagreement is read by a third pass and
-  either the question is fixed (add a guard to `tools/tests/test_report_fixes.py`) or
-  the reason the key stands is written down.
-- Done when: every set has been answered blind and the disagreements are closed and
-  listed in `docs/fact-checks.md` or a new `docs/second-reading.md`.
+All 610 questions were answered blind and all 610 agreed with the key; six other flaws
+were found and fixed. The record and its limits are in `docs/second-reading.md`. The
+reader was another Claude session, so a teacher's reading would still add something. Use
+`tools/dev/blind_sheet.py` for any new hand-written set.
 
 ### 2. The rest of the fact check (closes line 3)
 
@@ -47,7 +36,7 @@ wrong; it has not been looked at.
 
 | What | Where | Size | Suggested source |
 |---|---|---|---|
-| Terms the glossaries lacked | `psych_gen.py` (about 50 terms, named in the ledger), `bio_gen.py` (about 45; fetch OpenStax *Biology 2e* key terms for chapters 13, 17, 18, 46 first) | about 95 | OpenStax key-terms pages, then Wikipedia |
+| Terms the glossaries lacked | 12 in `psych_gen.py` and 2 in `bio_gen.py`, named in the ledger's v3.15.4 entry | 14 | Wikipedia, one page per term |
 | Plain vocabulary in Human Geography | `hug_gen.py` (about 85 definitions not yet looked up) | about 85 | an open human-geography textbook glossary, or Wikipedia one term at a time |
 | Example situations | the two situation columns in `psych_gen.py`, `bio_gen.py`, `hug_gen.py`, `gov_gen.py` | about 1,000 short sentences; most are invented scenes, so first sort out the ones that state a real-world fact | the term's Wikipedia page |
 | Causes and effects in history | the "what led to it" and "what followed" columns in `world_gen.py` (148 rows) and `apush_gen.py` (155 rows) | about 600 clauses | the event's Wikipedia page, one fetch per row with both clauses in the prompt |
@@ -103,7 +92,7 @@ Everything new that states a fact is looked up first (rule in `CLAUDE.md`).
 
 **Checks before a push**
 
-- `python3 -m unittest discover -s tools/tests -t .` (566 tests, about four minutes)
+- `python3 -m unittest discover -s tools/tests -t .` (571 tests, about four minutes)
 - `python3 tools/validate_content.py` (must report all 23 exams passing)
 - `python3 tools/audit/automated_checks.py --exam sat` and `--exam act`
 - There is no Dart SDK in the cloud workspace. Dart is checked only in CI (about nine

@@ -376,7 +376,7 @@ COMPLETIONS = [
      "1791 and concludes that the merchant joined that year's boycott of sugar grown by enslaved workers. The other "
      "observes that the book's later pages are water-damaged and partly illegible. The second historian's point "
      "matters because it suggests that ______",
-     "the missing sugar entries may reflect lost pages, not a choice.",
+     "the missing sugar entries may reflect unreadable pages, not a choice.",
      [("the merchant sold more sugar after 1791 than before.", "Illegible pages cannot show that sales rose."),
       ("the boycott began earlier than the first historian assumed.", "The damage concerns what can be read in the book, not the date of the boycott."),
       ("the account book was kept by a clerk and not by the merchant himself.", "Water damage says nothing about who kept the book.")],

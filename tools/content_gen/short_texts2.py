@@ -105,8 +105,8 @@ WORDS = [
      "'Yet' sets up a limit on 'dark': the animals' own light means the darkness is not complete."),
     ("medium", "Six Questions",
      "When the United States took its first census, in 1790, the count was made by federal marshals, and the "
-     "results were ______ by modern standards: the form asked only six questions, and whole "
-     "people, the president among them, believed that many residents had been missed.",
+     "results were ______ by modern standards: the form asked only six questions, and some "
+     "leaders, the president among them, believed that many residents had been missed.",
      "crude",
      [("lavish", "A form with six questions is the opposite of lavish."),
       ("secret", "Nothing suggests that the results were hidden."),

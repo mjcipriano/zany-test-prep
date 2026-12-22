@@ -289,6 +289,30 @@ over trade (W: Anglo-Dutch Wars), and after Italian unification the pope refused
 decades to recognize the kingdom (W: Roman Question). What has not been checked at all
 is listed, with sizes and sources to use, in `docs/handoff.md`.
 
+**Terms the glossaries lacked (v3.15.4).** Section pages of OpenStax *Biology 2e* (6.5,
+14.3, 14.6, 17.1, 33.3, 45.6 and the chapter 18 key terms) and *Psychology 2e* (2.3, 7.3,
+9.2, 9.3, 14.4 and 16.2), and four Wikipedia pages, were read for terms that the second
+pass could not confirm.
+
+- *Biology, now confirmed:* noncompetitive inhibitor, semiconservative replication,
+  frameshift mutation, natural selection, allopatric and sympatric speciation, negative
+  and positive feedback, mutualism, commensalism, parasitism (including that the host is
+  not usually killed quickly), keystone species, invasive species, and trophic cascade
+  (W: Trophic cascade). Still not confirmed: DNA polymerase and polygenic inheritance.
+- *Psychology, now confirmed:* reliability, validity, the placebo effect, the
+  representativeness heuristic, theory of mind, problem-focused and emotion-focused
+  coping, learned helplessness, the two drug classes, active listening, social
+  facilitation (W: Social facilitation) and the serial position effect (W: Serial-position
+  effect). Still not confirmed: perceptual set, insight, framing, general intelligence,
+  stereotype threat, growth mindset, the spacing effect, scaffolding, working memory,
+  selective attention, resilience and gratitude.
+- *Changed:* crystallized intelligence "tends to increase with age" is now "tends to hold
+  steady or grow through most of adulthood". The page has it rising, then level, then
+  declining after about 65 (W: Fluid and crystallized intelligence). The same page
+  confirms that fluid intelligence declines.
+
+Only definitions were compared, not the example situations.
+
 ## Left as invented, by design
 
 Studies, researchers, towns and characters in the short texts are invented unless named

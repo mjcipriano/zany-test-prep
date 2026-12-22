@@ -26,7 +26,21 @@ publishes the GitHub Release (see docs/release.md). Never push tags by hand — 
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.15.3)
+## Latest state (v3.15.4)
+
+Prepared on the branch `content/second-reading` on 22 December 2026.
+
+- **Blind second reading done** (`docs/second-reading.md`): 610 hand-written questions
+  answered without the keys, 610 in agreement. Six flaws noticed along the way are fixed
+  and tested: three ACT essay items, one AP Literature stem, two SAT-suite short texts.
+- **Fact check:** all but 14 of the Biology and Psychology terms the glossaries lacked
+  are now confirmed; the crystallized-intelligence definition was cut down to its source.
+- `tools/dev/blind_sheet.py` makes a sheet without keys and compares answers.
+- **Not done.** The 14 terms, the example situations, causes and effects in the two
+  history courses, general statements in passages, use on a phone, the content gaps. The
+  second reader was a Claude session, not a teacher.
+
+## State at v3.15.3
 
 Released from the branch `chore/final-handoff` on 21 December 2026. A tidy-up release.
 

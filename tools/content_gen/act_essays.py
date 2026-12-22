@@ -293,7 +293,7 @@ ESSAYS = [
             "[7: survives] on rainfall once their roots are established. I do not fertilize them, and I cut them "
             "back only once a year. The change has had a visible [8: affect] on my water bill.",
             "(1) I am not asking anyone to give up grass entirely. (2) But most yards have a corner that no one "
-            "uses. (3) Children need somewhere to play, and a lawn is good for that. (4) Planting that corner with "
+            "uses. (3) Children, after all, need somewhere to play, and a lawn is good for that. (4) Planting that corner with "
             "natives costs little, saves work, and gives the neighborhood's wildlife a place to live.",
         ],
         "questions": [
@@ -361,7 +361,7 @@ ESSAYS = [
              "For the sake of logic and cohesion, Sentence 3 of the last paragraph should be placed:",
              ["where it is now.", "before Sentence 1.", "after Sentence 1.", "after Sentence 4."], 2,
              ["Where it is, it separates 'a corner that no one uses' from 'that corner' in Sentence 4.",
-              "Placed first, it would give a reason for keeping grass before the writer has said that grass may be kept.",
+              "'After all' supports something already said; placed first, the sentence would have nothing to support.",
               "Correct. It gives the reason for Sentence 1, and it lets 'But most yards have a corner' lead straight into 'that corner'.",
               "Placed last, it would end an argument for native plants with a point in favor of lawns."],
              "Sentence 3 explains why no one is asked to give up grass, and Sentences 2 and 4 belong together."),
@@ -676,11 +676,11 @@ ESSAYS = [
               "'Which form from sugars ...' is not a complete sentence."],
              "A pronoun matches the noun it stands for: anthocyanins are 'they'."),
             (8, "usage_idioms", "comparative", None,
-             [NC, "more vivider", "most vivid", "vividest of all the"], 2,
+             [NC, "more vivider", "most vivid", "most vividly"], 2,
              ["'Most' and '-est' both mark the superlative; only one is needed.",
               "'More' and '-er' both mark the comparative, and a comparative does not fit 'the ... reds' of all.",
               "Correct. 'The most vivid reds' is the superlative, marked once.",
-              "'Vividest of all the reds' is wordy and awkward where 'most vivid' will do."],
+              "'Vividly' is an adverb and cannot describe the noun 'reds'."],
              "Mark a superlative once: most vivid."),
             (9, "rhetorical_synthesis", "conclusion",
              "Which choice best concludes the essay with a specific example of the point made in the first sentence "
@@ -1062,12 +1062,12 @@ ESSAYS = [
               "'Those' is plural and has nothing to stand for."],
              "A pronoun matches the noun it stands for: a ship is 'it'."),
             (2, "punctuation", "apostrophe", None,
-             [NC, "lamps' light,", "lamp's light", "lamp's light,"], 2,
+             [NC, "lamps' light,", "lamps' light", "lamp's light,"], 2,
              ["Without an apostrophe 'lamps' is only a plural, not a possessive.",
               "The comma would separate 'gather the light' from 'and send it out', two verbs with one subject.",
-              "Correct. The light belongs to the lamp, so the possessive is needed, and no comma follows.",
-              "The possessive is right, but no comma belongs between the two verbs 'gather' and 'send'."],
-             "The possessive takes an apostrophe, and two verbs with one subject are not split by a comma."),
+              "Correct. The light belongs to the oil lamps, so the plural possessive is needed, and no comma follows.",
+              "The passage speaks of oil lamps, more than one, and no comma belongs between the verbs 'gather' and 'send'."],
+             "A plural noun ending in s takes only an apostrophe, and two verbs with one subject are not split by a comma."),
             (3, "transitions", "transition", None,
              [NC, "For example,", "Similarly,", "Therefore,"], 0,
              ["Correct. The sentence raises an obstacle to the 'obvious remedy': a contrast.",
