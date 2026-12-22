@@ -185,6 +185,7 @@ def lattice_table(q):
     s = []
     for r in q.rows:
         a, b = (int(x[0]) for x in r[1].split(", "))
+        assert a == b, "one type of crystal needs one ratio of ions"
         s.append(a * b / (num(r[2]) + num(r[3])))
     if q.has("highest"):
         return f"Compound {s.index(max(s)) + 1}"
@@ -791,6 +792,8 @@ def electrode_masses(q):
 @check
 def cells_in_series(q):
     ag, m, M = q.f("# g of silver and # g of M...M # g/mol")
+    ions = {52.0: "23", 63.5: "12", 118.7: "24", 197.0: "13", 204.4: "13"}      # common ions of the metal with this molar mass
+    assert (q.key.translate(DOWN).strip("M+") or "1") in ions[M], (M, q.key)
     e = ag / 107.9
     return lambda o: abs(e / int(o.translate(DOWN).strip("M+") or 1) * M - m) < 0.02 * m
 
@@ -1372,9 +1375,9 @@ def catching_up(q):
 @check
 def stop_to_stop(q):
     if q.has("greatest speed"):
-        a, b, D = q.f("speeds up at # m/s²...brake at # m/s²...station # m away")
+        a, b, D = q.f("speeds up at # m/s²...brake at # m/s²...second line # m away")
         return next(v / 100 for v in range(1, 9000) if (v / 100) ** 2 / (2 * a) + (v / 100) ** 2 / (2 * b) >= D - 1e-6)
-    a, v, b, D = q.f("speeds up at # m/s² to # m/s...brakes at # m/s²...station, # m")
+    a, v, b, D = q.f("speeds up at # m/s² to # m/s...brakes at # m/s²...second line, # m")
     t = x = s = 0.0
     dt = 0.002
     while x < D and t < 1000:
@@ -1412,7 +1415,7 @@ def over_the_wall(q):
 
 def _launcher(o):
     x, h = 2.0, 1.0
-    k = lookup({"slightly above the horizontal": (x * 1.05, h), "bottom of the table": (x, h * .9), "behind the end of the barrel": (x * 1.03, h), "slightly below the horizontal": (x * .95, h), "above the barrel": (x, h * 1.1), "Air resistance": (x * .95, h), "heavier ball": (x, h), "dusty": (x, h)}, o)
+    k = lookup({"slightly above the horizontal": (x * 1.05, h), "bottom of the table": (x, h * .9), "behind the end of the barrel": (x * 1.03, h), "slightly below the horizontal": (x * .95, h), "above the barrel": (x, h * 1.1), "Air resistance": (x * .95, h), "heavier ball": (x, h), "lower table": (x * math.sqrt(0.8), 0.8 * h)}, o)
     return k[0] / math.sqrt(k[1]) / (x / math.sqrt(h))
 
 
@@ -2111,8 +2114,9 @@ def over_the_mountain(q):
 def soil_in_a_jar(q):
     a, b, h = q.f("sand is at # mm, the top of the silt at # mm, and the top of the clay at # mm")
     v = {"sand": a, "silt": b - a, "clay": h - b}
-    if q.has("What percent"):
-        return 100 * v[re.search(r"soil is (\w+)\?", q.p)[1]] / h
+    if q.has("How much sand"):
+        goal = q.f("to make it #% sand")
+        return lambda o: abs(100 * (100 * v["sand"] / h + num(o)) / (100 + num(o)) - goal) < 0.2
     sandy = v["sand"] / h > 0.5
     assert sandy or v["clay"] / h > 0.5
     return "It drains quickly and holds few nutrients" if sandy else "It drains slowly and holds many nutrients"
@@ -2175,8 +2179,6 @@ def grain_for_meat(q):
 @check
 def best_catch(q):
     N, g = q.col(0), q.col(1)
-    if q.has("At what size"):
-        return N[g.index(max(g))]
     now, take = q.f("stands at # t, and the fleet takes # t")
     K = next(k for k in range(int(N[-1]) + 100, 40000, 100) if all(abs(g[0] / (N[0] * (1 - N[0] / k)) * n * (1 - n / k) - v) < 1e-6 * v + 0.5 for n, v in zip(N, g)))
     r = g[0] / (N[0] * (1 - N[0] / K))
@@ -2278,9 +2280,6 @@ def two_filters(q):
 @check
 def smog_chamber(q):
     base, dark, n, v = q.col(1)
-    if q.has("first two rows"):
-        assert dark < base / 5
-        return lambda o: "need sunlight" in o
     voc = v < n
     return lambda o: o.startswith("The volatile" if voc else "The nitrogen") and ("halving the VOCs" if voc else "halving the NOx") in o
 
@@ -2482,6 +2481,8 @@ class HardScience(unittest.TestCase):
                         ranks[sorted(v).index(v[right])] += 1
                     for c in b["choices"]:
                         self.assertTrue(c["rationale"].strip())
+                    notes = [c["rationale"] for c in b["choices"] if c["id"] != b["correct_choice"]]
+                    self.assertEqual(len(set(notes)), 3, notes)            # each wrong answer has a reason of its own
                     text = json.dumps(b, ensure_ascii=False)
                     bad = re.search(r"\bnan\b|\binf\b|(?<!\")\bNone\b|  |--|(?<![\d.,/])1 times |Recheck the arithmetic", text)
                     self.assertIsNone(bad, f"{bad and bad[0]!r} in {text}")
@@ -2513,6 +2514,18 @@ class HardScience(unittest.TestCase):
                     self.assertTrue(0.17 < share < 0.31, (longest / total, shortest / total))
                 for k in range(4):
                     self.assertGreater(ranks[k] / sum(ranks.values()), 0.11, ranks)
+
+    def test_a_value_no_slip_gives_is_checked(self):
+        """A wrong value that is only the answer times a constant has no slip to name. Its note is
+        worked out from the question (``check`` in ``num``) and must not pretend to a slip."""
+        source = (helpers.ROOT / "tools" / "content_gen" / "hard_science.py").read_text(encoding="utf-8")
+        scaled = re.findall(r"\((?:ans|val|t|v|a|p|x|h|k|K|E|T|P|F_|Fv|dT|al|need|pct|cut|mix|ratio|rise|save|land|lim|be|extra) ?(?:\*|/) ?(?:0\.\d+|1\.\d+)(?: if [^\"()]*)?, f?\"[^\"]*\"", source)
+        self.assertEqual([s for s in scaled if "never faster than at equilibrium" not in s], [])
+
+        b = H.num(random.Random(1), "How strong?", 10.0, [(20.0, None), (5.0, None), (40.0, "Named slip.")], "Because.", None, lambda v: f"{v:g} N",
+                  check=lambda v: f"With {v:g} N it breaks.", tags=["physics"])
+        notes = {c["text"]: c["rationale"] for c in b["choices"] if c["id"] != b["correct_choice"]}
+        self.assertEqual(notes, {"20 N": "With 20 N it breaks.", "5 N": "With 5 N it breaks.", "40 N": "Named slip."})
 
     def test_hand_written_sets(self):
         groups = [H.FARM_CHOICES, H.LAND_CHOICES, H.ENERGY_CHOICES, H.AIR_CHOICES, H.WASTE_CHOICES, H.GLOBAL_CHOICES, H.STUDIES]
