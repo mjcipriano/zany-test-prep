@@ -139,6 +139,29 @@ class QuotationTests(unittest.TestCase):
             self.assertEqual(shown.count(text), 1, key)
 
 
+class SecondReaderUSTests(unittest.TestCase):
+    """Points changed by the second reader of the U.S. History and Government tasks."""
+
+    def test_million_years_are_on_the_chart(self):
+        over = [y for y, n in H.IMMIGRANTS.items() if n > 1_000_000]
+        self.assertEqual(over, [1906, 1910, 1914])
+        self.assertIn("more than a million in 1906, 1910 and 1914", part("dbq-immigration-debate", "A")["answer"])
+
+    def test_overrides_of_the_two_groups_of_presidents(self):
+        rows = [int(r[3]) for r in task("quant-vetoes")["stimulus"]["table"]["rows"]]
+        rubric = part("quant-vetoes", "B")["rubric"][0]["text"]
+        self.assertIn(f"({sum(rows[:3])} against {sum(rows[3:])})", rubric)
+
+    def test_argument_essay_response_row(self):
+        """The course description asks for a rebuttal or refutation, and for the claim point first."""
+        self.assertNotIn("concession", H.ESSAY_TIME)
+        for t in H.ITEMS["apgov"]:
+            if t["kind"] == "Argument Essay":
+                row = t["parts"][0]["rubric"][-1]["text"]
+                self.assertIn("rebuts or refutes", row)
+                self.assertIn("The claim point must also be earned", row)
+
+
 class NumberTests(unittest.TestCase):
     def test_vetoes(self):
         rows = task("quant-vetoes")["stimulus"]["table"]["rows"]

@@ -352,18 +352,17 @@ APUSH = [
                 """Says that Johnson finds the cause in unequal opportunity or in society's failure to provide such things as education, health care
                 or housing. Do not accept “he says poverty is bad” or a list of places where poor people lived."""),
           _part("B", "Explain how one development in the United States from 1945 to 1964 helped lead to proposals like Johnson's.",
-                """The postwar economic boom helped lead to the proposal. Suburbs, rising wages and new consumer goods made the United States look
-                rich, so writers such as Michael Harrington, whose book The Other America came out in 1962, could shock readers by showing millions
-                of people left out. A wealthy nation that had overlooked its poor seemed able to afford a remedy, which is the point Johnson makes
-                to Congress.""",
+                """The postwar economic boom helped lead to the proposal. Suburbs, rising wages and new consumer goods made the United States look rich, so
+                writers such as Michael Harrington, whose book The Other America came out in 1962, could shock readers by showing millions of people left out.
+                A country that rich seemed able to afford a remedy, so a president could ask Congress to attack poverty directly.""",
                 """Names a specific development of 1945–1964 and explains how it led toward federal action on poverty. Accept postwar prosperity and
                 the attention drawn to those left out of it, the civil rights movement's demands for jobs and equal treatment, New Deal programs as
                 a model, or the movement of industry and middle-class families out of cities. Do not accept a development with no link to
                 poverty."""),
           _part("C", "Explain one way that the programs Johnson called for affected American politics or society from 1964 to 1980.",
-                """Congress created Medicare and Medicaid in 1965, which made the federal government a permanent payer for the health care of older
-                and poorer Americans. Many people who had gone without a doctor gained coverage, and the national government took on a
-                responsibility that later administrations kept.""",
+                """Congress created Medicare and Medicaid in 1965, which made the federal government a permanent payer for the health care of older and poorer
+                Americans. Nearly 20 million people enrolled in Medicare in its first three years, and the national government took on a responsibility that
+                later presidents kept.""",
                 """Names a specific effect between 1964 and 1980 and explains it. Accept Medicare or Medicaid, Head Start, the Job Corps, a larger
                 federal role in schooling, a fall in the poverty rate, or the growth of conservative opposition to federal spending and welfare. Do
                 not accept Social Security, which dates from 1935, as a new program of the 1960s.""")],
@@ -386,9 +385,9 @@ APUSH = [
                 """Because slavery was growing and profitable in the newer cotton states, their leaders insisted that it be allowed to expand into
                 the western territories. That demand clashed with Northerners who wanted the territories kept for free labor, and the fight over
                 Kansas in the 1850s and the rise of the Republican Party followed from it.""",
-                """Links the growth or spread of slavery to a specific conflict of 1840–1861. Accept the debate over land taken from Mexico, the
-                Compromise of 1850 and its Fugitive Slave Act, the Kansas-Nebraska Act, the Republican Party, or the early secession of the cotton
-                states. Do not accept “the North and South disagreed about slavery” with no example.""")],
+                """Links the growth or spread of slavery to a specific conflict of 1840–1861. Accept the annexation of Texas, the debate over land taken from
+                Mexico, the Compromise of 1850 and its Fugitive Slave Act, the Kansas-Nebraska Act, the Dred Scott decision, the Republican Party, or the
+                early secession of the cotton states. Do not accept “the North and South disagreed about slavery” with no example.""")],
          ["Quote a number or a clear trend from the graph in part A.", "Parts B and C ask for a cause and then an effect. Keep them apart."]),
 
     _dbq("dbq-immigration-debate", "The debate over immigration, 1882–1925", "apush_p6_industry_labor",
@@ -399,7 +398,8 @@ APUSH = [
           _figure("Document 4 · Source: U.S. Department of Homeland Security, Yearbook of Immigration Statistics", _IMMIGRATION_CHART),
           _text("Document 5", "Edward A. Ross, sociologist at the University of Wisconsin, The Old World in the New, 1914", "ross"),
           _text("Document 6", "Mary Antin, writer who came to Boston from the Russian Empire as a child, They Who Knock at Our Gates: A Complete Gospel of Immigration, 1914", "antin"),
-          _text("Document 7", "President Calvin Coolidge, annual message to Congress, December 3, 1924", "coolidge")],
+          _text("Document 7", "President Calvin Coolidge, annual message to Congress, December 3, 1924. (Coolidge has just praised a first policy that helps "
+                              "wage earners, the protective tariff.)", "coolidge")],
          """Makes a claim that can be defended about how far economic concerns shaped the debate, and gives a reason or a line of argument. Example:
          “Economic concerns shaped the debate to a great extent, because both sides argued about wages and labor, but ideas about race and citizenship
          decided which immigrants were kept out.” Do not accept “Economic concerns shaped the debate a lot,” which gives no reason.""",
@@ -418,35 +418,35 @@ APUSH = [
          president” does not earn it. “Coolidge was defending a law passed that same year, so he presents it as help for workers” does.""",
          """Shows complexity in one of these ways: explains how economic and noneconomic motives worked together or changed over time; weighs a view that
          does not fit your thesis and says what it changes; or uses all seven documents, or sources four of them, in support of a complex argument.""",
-         """In the decades after the Civil War, American factories, railroads and mines needed more workers than the country had, and steamships made it
-         cheap to bring them. Millions came, first mainly from northern and western Europe and China, and later from Italy, Austria-Hungary and the Russian
-         Empire. The debate about them drew on an older nativism that went back to the Know-Nothings of the 1850s. Economic concerns shaped this debate to a
-         great extent, because both those who wanted to limit immigration and those who defended it argued about wages and labor. Yet ideas about race and
-         fitness for citizenship did more than wages to decide which groups were shut out.
+         """In the decades after the Civil War, American factories, railroads and mines needed more workers than the country had, and steamships made it cheap
+         to bring them. Millions came, first mainly from northern and western Europe, with a much smaller number from China, and later from Italy,
+         Austria-Hungary and the Russian Empire. The debate about them drew on an older nativism that went back to the Know-Nothings of the 1850s. Economic
+         concerns shaped this debate to a great extent, because both those who wanted to limit immigration and those who defended it argued about wages and
+         labor. Yet ideas about race and fitness for citizenship did more than wages to decide which groups were shut out.
 
          Restrictionists made the wage earner their strongest argument. In 1901 Theodore Roosevelt asked Congress to exclude people below “a certain standard
          of economic fitness” in order to stop “the influx of cheap labor” (Document 3). Edward Ross, a sociologist, claimed that immigrants from what he
-         called the backward parts of Europe would work at almost any pay and so weakened unions (Document 5). His charge had some basis in employers' use
-         of newcomers to break strikes, and it echoed the American Federation of Labor, which campaigned for tighter limits on immigration. By 1924 the
-         argument had become official language. Calvin Coolidge praised the new law because it “saves the American job for the American workmen” (Document 7).
-         Coolidge was defending a statute that he had signed that spring, and it was in his interest to present it as a gain for ordinary voters and not as
-         a judgment on whole nations. His wording shows that economic reasons were the ones a president expected the public to accept.
+         called the backward parts of Europe would work at almost any pay and so weakened unions (Document 5). Leaders of the American Federation of Labor
+         made the same complaint and campaigned for tighter limits on immigration, so Ross was giving a professor's support to something many union members
+         already believed. By 1924 the argument had become official language. Calvin Coolidge praised the new law because it “saves the American job for the
+         American workmen” (Document 7). Coolidge was defending a statute that he had signed that spring, and he had an interest in presenting it as a gain
+         for ordinary voters. His wording shows that economic reasons were the ones a president expected the public to accept.
 
          Defenders of immigration often answered in the same terms. When Chester Arthur vetoed a bill to bar Chinese laborers for twenty years, he reminded
          the Senate that Chinese workers had been “largely instrumental” in building the railways and warned that the measure would drive Asian trade to other
-         countries (Document 1). Mary Antin called the oversupply of labor a “myth” and pointed to crops that spoiled for want of harvesters (Document 6).
-         As an immigrant herself, writing a book meant to win over American-born readers, she had good reason to meet the restrictionists on the ground of
-         wages before asking for generosity. The numbers explain why the question stayed urgent: arrivals rose from about 229,000 in 1898 to more than a
-         million in several years before 1914 (Document 4).
+         countries (Document 1). Mary Antin began from principle and wanted the Declaration of Independence “applied universally,” but she also called the
+         oversupply of labor a “myth” and pointed to crops that spoiled for want of harvesters (Document 6). She was an immigrant trying to win over
+         American-born readers who worried about jobs, so she had good reason to answer them on wages as well as on ideals. The numbers explain why the
+         question stayed urgent: arrivals rose from about 229,000 in 1898 to more than a million in 1906, 1910 and 1914 (Document 4).
 
-         Still, wages cannot explain who was excluded. Arthur soon signed a ten-year ban, the Chinese Exclusion Act of 1882, which named one people and barred
-         them from becoming citizens, while poor Europeans kept arriving. Saum Song Bo saw this plainly. Asked to give money for the Statue of Liberty, he
-         answered that the country was “the land of liberty for men of all nations except the Chinese” (Document 2). As a Chinese resident who lived under
-         that law, he measured the policy against American ideals and found prejudice where politicians spoke of labor. The same pattern returned later.
-         Roosevelt wanted a test of whether newcomers could “appreciate American institutions,” a cultural standard placed beside his economic one, and Ross
-         separated “backward” Europeans from others. The National Origins Act of 1924 set quotas by nationality and favored northern and western Europe. If its
-         only goal had been to protect wages, it could have limited every country alike. The First World War and the Red Scare had made foreigners from southern
-         and eastern Europe look dangerous as well as poor.
+         Still, wages cannot explain who was excluded. Arthur soon signed a ten-year ban on Chinese laborers, the Chinese Exclusion Act of 1882, which also
+         barred Chinese immigrants from becoming citizens, while poor Europeans kept arriving. Saum Song Bo saw this plainly. Asked to give money for the
+         pedestal of the Statue of Liberty, the writer answered that the country was “the land of liberty for men of all nations except the Chinese” (Document
+         2). The letter came three years after the Exclusion Act, from someone whose own people were its target, and it says nothing of wages. It complains of
+         insults, assaults and a broken promise of liberty. The same pattern returned later. Roosevelt wanted a test of whether newcomers could “appreciate
+         American institutions,” a cultural standard placed beside his economic one, and Ross separated “backward” Europeans from others. The National Origins
+         Act of 1924 set quotas by nationality and favored northern and western Europe. If its only goal had been to protect wages, it could have limited
+         every country alike. The First World War and the Red Scare had made foreigners from southern and eastern Europe look dangerous as well as poor.
 
          Economic and cultural motives therefore worked together. Fear for wages gave restriction broad support, including the support of unions, and it was the
          argument that leaders preferred to make in public. Beliefs about race and loyalty decided where the line was drawn, against the Chinese in 1882 and
@@ -472,25 +472,26 @@ APUSH = [
          Deal, or explains why crises enlarged it.""",
          """Shows complexity, for example by explaining both change and continuity, by showing that growth came in steps and met limits, by weighing opposition
          such as court rulings or the conservative movement, or by using four or more well-chosen examples in support of a complex argument.""",
-         """After the Civil War, railroads and factories tied the country into one market, and a few corporations grew larger than the states that chartered
-         them. Most political leaders of the time believed that the economy ran best when government left it alone, although they gave business tariffs and land
+         """After the Civil War, railroads and factories tied the country into one market, and a few corporations grew too large for any one state to control.
+         Most political leaders of the time believed that the economy ran best when government left it alone, although they gave business tariffs and land
          grants. Between 1877 and 1980 the federal role in the economy changed to a great extent. Washington moved from helping business grow, to policing its
-         worst practices, to accepting responsibility for jobs and incomes. The change came mostly in times of crisis, and it stopped short of public ownership
-         of industry.
+         worst practices, to accepting responsibility for jobs and incomes. The change came mostly in times of crisis, and it stopped short of public
+         ownership of industry.
 
          The first step was regulation. Farmers who paid high rates to ship their crops pressed state governments and then Congress to act. The Interstate
-         Commerce Act of 1887 set up the first federal regulatory agency to oversee railroads, and the Sherman Antitrust Act of 1890 outlawed combinations in
-         restraint of trade. In practice both were weak. The courts read the Sherman Act narrowly, and in the 1890s it was used against striking railroad
-         workers as well as against trusts. These laws mattered because they set a principle that private business of national size was a matter for national
-         law, and Progressives later built on it. Congress passed the Pure Food and Drug Act in 1906 after exposures of filthy conditions in packing plants,
-         and in 1913 it created the Federal Reserve to steady the banks. Even so, a worker who lost a job in 1913 could expect nothing from Washington.
+         Commerce Act of 1887 made railroads the first industry under federal regulation, and the Sherman Antitrust Act of 1890 outlawed combinations in
+         restraint of trade. At first both were weak. In 1894 the government used the Sherman Act against striking railroad workers, and in 1895 the Supreme
+         Court ruled that it did not stop a sugar company from buying up its rivals, because manufacturing was not commerce. The laws still mattered, because
+         they made private business of national size a matter for national law, and Progressives later built on them. Congress passed the Pure Food and Drug
+         Act in 1906 after journalists exposed unsafe food and medicines. In 1913 it created the Federal Reserve, since the panic of 1907 had shown how little
+         the government could do when banks failed. Even so, a worker who lost a job in 1913 could expect nothing from Washington.
 
-         The Great Depression brought the largest change. By 1933 about a quarter of the labor force was out of work, and private charity and local relief had
-         run out of money. The New Deal did several things that no earlier government had tried in peacetime. It insured bank deposits, paid farmers to reduce
-         their crops, and hired millions of the unemployed on public projects. The Wagner Act of 1935 protected the right of workers to form unions, and the
-         Social Security Act of the same year created old-age pensions and a system of unemployment insurance. The purpose of federal policy had changed. The
-         government now answered for the security of individuals and not only for the fairness of markets. Spending on the Second World War then ended mass
-         unemployment, and in the Employment Act of 1946 Congress declared that keeping employment high was a federal duty.
+         The Great Depression brought the largest change. By 1933 about a quarter of the labor force was out of work, and private charity and local
+         governments could not pay for the relief that people needed. The New Deal did several things that Washington had not tried before. It insured bank
+         deposits, paid farmers to reduce their crops, and hired millions of the unemployed on public projects. The Wagner Act of 1935 protected the right of
+         workers to form unions, and the Social Security Act of the same year created old-age pensions and a system of unemployment insurance. Earlier laws
+         had mostly tried to keep markets fair. These promised individuals some protection against old age and unemployment. Spending on the Second World War
+         then ended mass unemployment, and in the Employment Act of 1946 Congress made it federal policy to promote high employment.
 
          The Great Society carried the change further in the 1960s. Medicare and Medicaid, created in 1965, made the government a major payer for health care.
          Under Richard Nixon, a Republican, the government set up the Environmental Protection Agency and Congress passed a strong Clean Air Act, both in
@@ -498,13 +499,13 @@ APUSH = [
 
          There were continuities as well. Farms, factories and banks stayed in private hands, and most programs worked through private employers and doctors.
          Opposition also lasted. The Supreme Court struck down early New Deal laws in 1935 and 1936, and in the 1970s high inflation together with slow growth
-         persuaded many voters that government had become part of the problem. Congress began to remove rules in 1978, when it deregulated the airlines, and
-         Ronald Reagan won the presidency in 1980 with a promise to cut taxes and regulation. His victory limited further growth, but it did not undo Social
-         Security or Medicare.
+         persuaded many voters that government had become part of the problem. Congress loosened its rules for railroads in 1976 and deregulated the airlines
+         in 1978, and Ronald Reagan won the presidency in 1980 with a promise to cut taxes and regulation. Social Security and Medicare were still in place
+         when he did.
 
-         The federal role therefore changed greatly between 1877 and 1980. Crises supplied the occasions, and the lasting result was a public expectation that
-         Washington would act when the economy failed. What did not change was the preference for private ownership and the argument over how much help was too
-         much.""",
+         The federal role therefore changed greatly between 1877 and 1980, mostly during crises and most of all in the 1930s. By 1980 most Americans expected
+         Washington to act when the economy failed, which few had expected in 1877. Private ownership did not change, and Americans in 1980 were still
+         arguing, as they had been a century earlier, about how far the government should go.""",
          ["Choose a few policies and explain what each one changed. A list of laws is not an argument.",
           "The prompt covers a century. You may concentrate on part of it, but say which part and why."]),
 
@@ -531,28 +532,31 @@ APUSH = [
          other interests. Once the United States had no rival east of the Mississippi, land mattered more than anything else.
 
          Conflict over land began early wherever the English came to farm. In Virginia tobacco wore out the soil, so planters kept taking new fields, and the
-         Powhatan attacks of 1622 and 1644 were attempts to stop them. In New England the growth of colonial towns, together with pressure on Native
-         leaders to accept colonial courts, led to Metacom's War in 1675 and 1676. It destroyed towns on both sides, and by its end most Native resistance in
-         southern New England had been broken. English settlement was built on family farms, which left little room for shared use of land.
+         Powhatan attacks of 1622 and 1644 were attempts to stop them. In New England the growth of colonial towns, together with pressure on Native leaders
+         to accept colonial courts, led to Metacom's War in 1675 and 1676. It destroyed towns on both sides, and by its end most Native resistance in southern
+         New England had been broken. In both regions the English came to stay and to farm, and that left little room for sharing the land.
 
          Other interests could hold this competition back. The Haudenosaunee, or Iroquois, traded furs for guns and cloth and used the rivalry between Britain
          and France to protect their position. Their trade and military strength made them worth courting, and colonial officials met them as allies in the
-         Covenant Chain. The end of French power in North America in 1763 weakened that kind of bargaining. Native nations around the Great Lakes rose in Pontiac's War, and
-         Britain answered with the Proclamation of 1763, which forbade settlement west of the Appalachians. The British wanted to avoid the cost of
-         frontier wars, and colonists who hoped to buy western land resented the line. Even here land lay under the dispute.
+         Covenant Chain. The end of French power in North America in 1763 weakened that kind of bargaining. Native nations around the Great Lakes rose in
+         Pontiac's War, and Britain answered with the Proclamation of 1763, which forbade settlement west of the Appalachians. The British wanted to avoid the
+         cost of frontier wars, and colonists who hoped to buy western land resented the line. Even this attempt to keep the peace was about who could settle
+         where.
 
          After independence, land became the center of federal policy. The United States needed to sell western land to pay its debts and to satisfy settlers.
          A confederacy of nations in the Ohio country defeated an American army in 1791 but lost at Fallen Timbers in 1794, and the Treaty of Greenville in
          1795 opened most of present-day Ohio. Tecumseh then built a wider alliance on the principle that land belonged to all Native peoples and could not be
          sold by one nation alone. His death in 1813 and the end of the War of 1812 removed the last hope of British support.
 
-         The Cherokee case shows how completely land had come to rule. Many Cherokee adopted plantation farming, a written language and a constitution, and
-         they defended their rights in court. In Worcester v. Georgia in 1832 the Supreme Court held that Georgia's laws had no force in Cherokee territory. If
-         trade, faith or custom had been the main issue, the Cherokee ought to have been left in peace. Georgia wanted their land for cotton and gold, and
-         under the Indian Removal Act of 1830 the federal government forced most of them west in 1838. Thousands died on the journey.
+         The Cherokee case shows how far land had come to outweigh everything else. The Cherokee adopted a written language and a constitution, some of their leaders ran plantations worked by enslaved people, and they
+         defended their rights in court. In Worcester v. Georgia in 1832 the Supreme Court held that Georgia's laws had no
+         force in Cherokee territory. If trade, faith or custom had been the main issue, the Cherokee ought to have been left in peace. Georgia wanted their
+         land for cotton and gold. Under the Indian Removal Act of 1830, and a treaty that no elected Cherokee official had signed, the federal government
+         forced most of them west in 1838. Thousands died in camps and on the journey.
 
          Competition for land was therefore the strongest single influence on these relations, though not a constant one. Native nations limited it for more
-         than a century by making themselves necessary as traders and allies. When that need ended, even a victory in the Supreme Court could not protect them.""",
+         than a century by making themselves necessary as traders and allies. After 1815 the United States no longer needed them in either role, and the
+         Cherokee lost their land six years after they had won in the Supreme Court.""",
          ["Say what else shaped relations (trade, alliances, religion) so that “extent” has something to be measured against.",
           "Name nations and places. “The Native Americans” as one group hides most of the evidence."]),
 
@@ -577,48 +581,50 @@ APUSH = [
          """Uses at least four documents, each correctly, to support a claim of yours about change or continuity in the arguments. A summary with no claim does
          not count toward the four.""",
          """Brings in at least one specific fact that is not in the documents and connects it to the argument. Accept the split of 1869 over the Fifteenth
-         Amendment, Susan B. Anthony's arrest for voting in 1872, Minor v. Happersett, the merger of 1890, Carrie Chapman Catt's state and national plan, Alice Paul and the
-         White House pickets, Muller v. Oregon, or Ida B. Wells and the 1913 parade.""",
+         Amendment, Susan B. Anthony's arrest for voting in 1872, Minor v. Happersett, the merger of 1890, Carrie Chapman Catt's state and national plan,
+         Alice Paul and the White House pickets, Muller v. Oregon, or Ida B. Wells and the 1913 parade. It must be different from the evidence used for
+         context.""",
          """For at least two documents, explains how the author's point of view, purpose, situation or audience matters to your argument. “Terrell was a Black
          woman” does not earn it. Saying why that position led her to stress a principle that covered everyone does.""",
          """Shows complexity in one of these ways: explains both change and continuity and how they fit together; uses the opponents or differences among
          suffragists to qualify the argument; or uses all seven documents, or sources four of them, in support of a complex argument.""",
-         """The women who met at Seneca Falls in 1848 had learned politics in the campaigns against slavery and drink, at a time when the law gave a married
-         woman's property and wages to her husband and custom told her to keep to the home. Over the next seventy-two years the country fought a civil war,
-         built industrial cities and entered a world war. Arguments about woman suffrage changed to a considerable extent in these years. Suffragists who had
-         begun by claiming an equal right added the claim that women's votes would be useful to cities and to the nation. The claim of equal right never
-         disappeared, however, and in 1918 a president used both.
+         """Many of the women who met at Seneca Falls in 1848 had learned politics in the campaign against slavery. The law still gave a married woman's wages
+         to her husband, and custom told her to keep to the home. Over the next seventy-two years the country fought a civil war, built industrial cities and
+         entered a world war. Arguments about woman suffrage changed to a considerable extent in these years. Suffragists who had begun by claiming an equal
+         right added the claim that women's votes would be useful to cities and to the nation. The claim of equal right never disappeared, however, and in
+         1918 a president used both.
 
          The first argument was one of principle. The Declaration of Sentiments took the words of the Declaration of Independence and wrote women into them:
          “all men and women are created equal” (Document 1). Its authors chose a text that their readers already honored, so that anyone who rejected their
          demand would seem to reject the Revolution. It listed the vote with other injuries, such as the loss of wages and property. Stanton was still arguing
          from principle in 1892, when she told her audience that a woman had a “birthright to self-sovereignty” because each person must finally rely on
-         herself (Document 2). She rested the claim on the individual and not on women's work as wives and mothers.
+         herself (Document 2). Nothing in that claim depended on women's work as wives and mothers.
 
          By the turn of the century many suffragists were making a different case. Jane Addams listed bad housing, impure milk and dangerous factories and
          said that “city housekeeping has failed partly because women, the traditional housekeepers, have not been consulted” (Document 4). Addams ran a
-         settlement house among the immigrant poor of Chicago, and she knew from that work how much a family's health depended on city government. The argument
-         accepted the idea that women had a special concern for home and children, and turned it into a reason for voting. It suited Progressive
-         reformers, who judged a policy by its results, and it frightened voters less than Stanton's individualism did. The legal setting encouraged it too,
-         since in Minor v. Happersett in 1875 the Supreme Court had ruled that citizenship did not carry a right to vote. Suffragists had to persuade men,
-         state by state. They had won four states by 1896 and eleven by 1914 (Document 5).
+         settlement house among the immigrant poor of Chicago, and she knew from that work how much a family's health depended on city government. The
+         argument accepted the idea that women had a special concern for home and children, and turned it into a reason for voting. It suited Progressive
+         reformers, who judged a policy by its results, and it may have troubled cautious voters less than Stanton's individualism did. The legal setting
+         encouraged it too, since in Minor v. Happersett in 1875 the Supreme Court had ruled that citizenship did not carry a right to vote. Suffragists had
+         to persuade men, state by state. They had won four states by 1896 and eleven by 1914 (Document 5).
 
-         Opponents changed their ground as well. Ellen Mudge Burrill, writing for a Massachusetts group in 1916, denied that voting was a natural right and
-         called it “a matter of expediency” (Document 6). She then used figures on women's low turnout in school elections to say that they would neglect the
-         ballot. Massachusetts men had voted down a suffrage amendment the year before, and her essay was meant to keep that result in place. It shows
-         that by 1916 the two sides were often debating the same practical question, whether women's votes would improve government.
+         Opponents met them on this ground. Ellen Mudge Burrill, writing in Massachusetts in 1916, denied that voting was a natural right and called it “a
+         matter of expediency” (Document 6). She then used the poor results of the school vote to predict that
+         many women would neglect the ballot. Massachusetts men
+         had voted down a suffrage amendment the year before, so she was writing for the side that had just won and wanted to keep the result. By 1916 the two
+         sides were often debating the same practical question, whether women's votes would improve government.
 
-         Yet the older argument lasted. In 1900 Mary Church Terrell told the national suffrage association that keeping half the citizens “in legal subjection”
-         was a “flagrant violation of the very principles upon which” the government was founded (Document 3). As president of the National Association of
-         Colored Women, Terrell spoke when Southern states were taking the vote from Black men, and some White suffragists were willing to leave Black
-         women out to win Southern support. An argument from equal rights protected everyone in a way that an argument from usefulness did not. She also
-         mentioned the service that women could give the nation, so the two arguments could sit in one speech. Woodrow Wilson joined them in 1918. He called the
-         amendment “vital to the winning of the war,” which is an argument from usefulness, but he also asked whether partners in sacrifice could be denied
-         “a partnership of privilege and right” (Document 7).
+         Yet the older argument lasted. In 1900 Mary Church Terrell told the national suffrage association that keeping half the citizens “in legal
+         subjection” was a “flagrant violation of the very principles upon which” the government was founded (Document 3). As president of the National
+         Association of Colored Women, Terrell spoke when Southern states were taking the vote from Black men, and some White suffragists were willing to
+         leave Black women out to win Southern support. An argument from equal rights covered Black women, while an argument from usefulness could be made for
+         White women alone. She also mentioned the service that women could give the nation, so the two arguments could sit in one speech. Woodrow Wilson
+         joined them in 1918. He called the amendment “vital to the winning of the war,” which is an argument from usefulness, but he also asked whether
+         partners in sacrifice could be denied “a partnership of privilege and right” (Document 7).
 
-         The arguments therefore changed a good deal in emphasis and less in substance. New conditions, above all city life and war, gave suffragists reasons that
-         reached people whom a statement of rights had not moved. Those reasons helped to build the majority that ratified the Nineteenth Amendment in 1920. The
-         principle of 1848 remained underneath them, and it was the part of the argument that spoke for all women.""",
+         The arguments therefore changed a good deal in emphasis and less in substance. City life and war gave suffragists reasons that reached people whom a
+         statement of rights had not moved, and those reasons helped to build the majority that ratified the Nineteenth Amendment in 1920. The principle of
+         1848 was still in use at the end, even in a president's speech about winning a war.""",
          ["For change over time, compare two dates directly. Document 1 beside Document 4 is a good pair.",
           "Use the opponent's document. It can show how the debate moved, not only that some people disagreed.",
           "Do not write that women first voted in 1920: Document 5 shows otherwise."]),
@@ -1200,7 +1206,7 @@ APEURO = [
 SHORT_TIME = "Suggested time: 20 minutes. Answer every part in complete sentences. You do not need a thesis."
 ESSAY_TIME = ("Suggested time: 40 minutes. In your essay: state a claim that can be defended and sets up a line of reasoning; support it with at least two pieces of specific "
               "and relevant evidence, one of them from a document in the list and the other from a different foundational document or from your knowledge of the course; explain how or "
-              "why the evidence supports the claim; and respond to an opposing or alternate view with a rebuttal, a refutation or a concession.")
+              "why the evidence supports the claim; and respond to an opposing or alternate view by rebutting or refuting it.")
 _EVIDENCE_ONE = "Evidence, first point: Gives one piece of evidence that is accurate and relevant to the topic of the prompt."
 
 
@@ -1236,21 +1242,22 @@ APGOV = [
      "tips": ["Use the facts in the scenario. The narrow majorities matter in part B.", "“Explain” needs a because: say how one thing leads to the other."]},
 
     {"id": "quant-vetoes", "kind": "Quantitative Analysis", "title": "Presidential vetoes and overrides", "minutes": 20, "skill": "gov_presidency", "directions": SHORT_TIME,
-     "stimulus": _table("Data", "Vetoes by president, 1981–2025, and how many Congress overrode. Pocket vetoes are included. Trump's figures are for his first term. Source: U.S. Senate",
+     "stimulus": _table("Data", "Vetoes by president, 1981–2025, and how many Congress overrode. Pocket vetoes are included: the president leaves a bill unsigned after Congress has adjourned, and Congress cannot override. Trump's figures are for his first term. Source: U.S. Senate",
                         ["President", "Years", "Vetoes", "Overridden"], VETOES),
      "parts": [
          _part("A", "Identify the president in the table who had the most vetoes overridden.",
                "Ronald Reagan had the most vetoes overridden: 9.",
                "Identifies Reagan. The number 9 is not required."),
-         _part("B", "Describe a difference shown in the table between the presidents who served before 2001 and those who served after 2001.",
-               """The three presidents who served before 2001 each vetoed far more bills than the four who served after. The earlier presidents issued 78, 44 and 37 vetoes, while none of the later ones issued more than 13.""",
-               """Describes a difference between the two groups that the table supports, such as more vetoes in total or for each president before 2001. Do not accept a statement about one president only, or a cause with no
-               difference stated."""),
+         _part("B", "Describe a difference shown in the table between the three presidents who took office before 2001 and the four who took office in 2001 or later.",
+               """The three presidents who took office before 2001 each vetoed far more bills than the four who came later. The earlier presidents issued 78, 44 and 37 vetoes, while none of the later ones
+issued more than 13.""",
+               """Describes a difference between the two groups that the table supports, such as more vetoes in total or for each president in the earlier group, or more overrides in total (12 against 6).
+               Do not accept a statement about one president only, or a cause with no difference stated."""),
          _part("C", "Draw a conclusion about the power of the veto from the data on vetoes and overrides.",
-               """A veto is nearly always final. Of the 206 vetoes in the table Congress overrode only 18, about 9 percent, because an override needs two-thirds of both houses. A president can usually stop a bill even when a majority of
-               Congress wants it.""",
-               """States a conclusion that goes beyond reading a number and rests on both columns, such as that overrides are rare and so the veto is a strong check, or that few vetoes do not mean a weak president because a threat may
-               be enough. Do not accept a repeated number with no conclusion."""),
+               """A veto usually stands. Of the 206 vetoes in the table Congress overrode only 18, about 9 percent. An override needs two-thirds of both houses, and a pocket veto cannot be overridden at
+all, so a president can usually stop a bill even when a majority of Congress wants it.""",
+               """States a conclusion that goes beyond reading a number and rests on both columns, such as that overrides are rare and so the veto is a strong check, or that the veto has limits because
+Congress did override some. Do not accept a repeated number with no conclusion."""),
          _part("D", "Explain how the data in the table illustrate the principle of checks and balances.",
                """Checks and balances means that each branch can limit the others. The vetoes show the president limiting Congress by rejecting bills it has passed, and the 18 overrides show Congress limiting the president
                in turn by making a bill law over an objection.""",
@@ -1262,13 +1269,14 @@ APGOV = [
          Aubrey Scott was charged in Illinois with shoplifting goods worth less than $150. He was poor and had no lawyer at his trial, which was held before a judge without a jury. The judge found him guilty and fined
          him $50. The state's law allowed a sentence of up to a year in jail, a fine of up to $500, or both, but Scott was not sent to jail.
 
-         Scott argued that the state should have given him a lawyer because the offense could have led to jail. In a 5–4 decision the Supreme Court ruled against him. The majority said that the Constitution requires a
-         state to appoint a lawyer for a poor defendant only when the defendant is actually sentenced to imprisonment. It said that being locked up is different in kind from paying a fine, and that a broader rule
-         would cause confusion and impose large costs on the fifty states. The dissenting justices answered that the right should apply whenever the law allows imprisonment.""")},
+         Scott argued that the state should have given him a lawyer because the offense could have led to jail. In a 5–4 decision the Supreme Court ruled against him. The majority said that the
+         Constitution requires a state to appoint a lawyer for a poor defendant only when the defendant is actually sentenced to imprisonment. It said that being locked up is different in kind from paying
+         a fine, and that a broader rule would cause confusion and impose large costs on the fifty states. Three of the four dissenting justices answered that the right should apply whenever the law allows
+         imprisonment.""")},
      "parts": [
          _part("A", "Identify the constitutional right that is at issue in both Gideon v. Wainwright (1963) and Scott v. Illinois (1979).",
                "Both cases concern the Sixth Amendment right to the assistance of a lawyer, which applies to the states through the Fourteenth Amendment.",
-               "Identifies the right to counsel, or to a lawyer, in the Sixth Amendment. Do not accept “the right to a fair trial” or the Fifth Amendment alone."),
+               "Identifies the right to counsel, or to a lawyer. The number of the amendment is not required. Do not accept “the right to a fair trial” or the Fifth Amendment alone."),
          _part("B", "Explain how the facts of Gideon v. Wainwright and of Scott v. Illinois led the Court to different holdings.",
                """In Gideon a poor man was charged with a felony, breaking and entering, asked for a lawyer, was refused and was sentenced to five years in prison. The Court held that the state had to provide him with one,
                because a person who faces such a charge cannot be sure of a fair trial without a lawyer. Scott was also poor and had no lawyer, but he was only fined $50. Since he lost no liberty, the
@@ -1296,7 +1304,8 @@ APGOV = [
            """Gives two pieces of specific evidence that support the claim. One must come from a document in the list, and the other from a different foundational document or from course knowledge. The claim point must
            also be earned.""",
            """Explains how or why at least one piece of evidence supports the claim. Do not accept evidence that is followed by nothing but a restatement of the claim.""",
-           """Describes an opposing or alternate view accurately and then answers it, with a reason to reject it or by granting part of it and saying why the claim still holds. Do not accept a mention that “some people disagree.”""",
+           """Describes an opposing or alternate view accurately and then rebuts or refutes it. You may grant part of the view, but you must then say why your claim still holds. The claim point must also
+be earned. Do not accept a mention that “some people disagree.”""",
            """The Constitution's slow process for making laws serves the people well, because it forces lawmakers to win agreement across different groups and regions before they use the power of the national government over everyone.
 
            In Federalist No. 51 James Madison argued that each part of the government needs the means to resist the others. “Ambition must be made to counteract ambition,” he wrote. Dividing Congress into two houses that are elected
@@ -1313,8 +1322,8 @@ APGOV = [
            rights. This is a serious cost. Much of that delay, however, came from the filibuster, which is a rule of the Senate and is not in the Constitution. The Senate can change its rules without giving up the two houses or the veto. The
            constitutional steps by themselves ask for wide agreement, and they do not require that everyone agree.
 
-           A process that made laws quickly would also make it easy for each new majority to erase what the last one had done. By asking for agreement among people who answer to different voters, the Constitution makes federal laws
-           slower to pass, but steadier and more widely accepted once they do.""",
+           A quicker process would also let each new majority erase what the last one had done. The wait is worth it, because a law that has won over two houses and a president, all with different voters
+           to answer to, is more likely to be accepted and to last.""",
            ["Pick one side. The points are for the argument, not for the position.",
             "The essay must name a listed document and use something that it says.",
             "Answer the other side. Describing it and moving on does not earn the last point."]),
@@ -1330,7 +1339,8 @@ APGOV = [
            """Gives one piece of specific evidence that supports the claim, or two pieces that are relevant but general. Specific means a particular argument, clause, case or event, not only the name of a document.""",
            """Gives two pieces of specific evidence that support the claim. One must come from a document in the list, and the other from a different foundational document or from course knowledge. The claim point must also be earned.""",
            """Explains how or why at least one piece of evidence supports the claim. Do not accept evidence that is followed by nothing but a restatement of the claim.""",
-           """Describes an opposing or alternate view accurately and then answers it, with a reason to reject it or by granting part of it and saying why the claim still holds. Do not accept a mention that “some people disagree.”""",
+           """Describes an opposing or alternate view accurately and then rebuts or refutes it. You may grant part of the view, but you must then say why your claim still holds. The claim point must also
+be earned. Do not accept a mention that “some people disagree.”""",
            """Life terms for Supreme Court justices are not fully consistent with a government based on the consent of the people, because they let a few officials shape national policy for decades after the voters who had any part in choosing them have
            changed their minds. Long fixed terms would protect the independence of judges and keep a stronger link to the public.
 
@@ -1342,12 +1352,13 @@ APGOV = [
            segregation and campaign spending. A decision that rests on the Constitution cannot be reversed by an ordinary law. Brutus No. 1 warned about power of this kind. Its author feared that the federal courts would swallow up
            the powers of the state courts, and that in a very large republic the people would know little about those who ruled them. A justice who holds great power and never has to be chosen again fits that fear closely.
 
-           Alexander Hamilton gave the best answer to this argument in Federalist No. 78. He wrote that the judiciary has “neither FORCE nor WILL, but merely judgment,” and that nothing protects its independence so well as “permanency in office.” A judge
-           who feared losing a job might bend to a president or a crowd, and unpopular people would lose the protection of the law. Hamilton is right that judges must not depend on winning favor. A single long term, perhaps of
-           eighteen years, would meet his concern as well as a life term does, because a justice who cannot be reappointed has nobody to please. It would also give every president a similar number of appointments.
+           Alexander Hamilton gave the best answer to this argument in Federalist No. 78. He wrote that the judiciary has “neither FORCE nor WILL, but merely judgment,” and that nothing protects its
+           independence so well as “permanency in office.” A judge who feared losing a job might bend to a president or a crowd, and unpopular people would lose the protection of the law. Hamilton is right
+           that judges must not depend on winning favor. A single long term, perhaps of eighteen years, would meet his concern as well as a life term does, because a justice who cannot be reappointed has
+           nobody to please. If the terms were staggered, every president would also make a similar number of appointments.
 
-           Independence is a good reason to keep judges out of elections and to forbid any cut in their pay. It is not a good reason to let chance decide how long one set of voters controls the Court. Since the Constitution says
-           “during good Behaviour,” a change would probably need an amendment, and the process of amendment would itself be an act of consent by the people.""",
+           Independence is a good reason to keep judges out of elections and to forbid any cut in their pay, but it does not require leaving the makeup of the Court to chance. Since the Constitution says
+           “during good Behaviour,” a change would probably need an amendment. Ratifying one would give the people, through their states, a chance to consent to the rule themselves.""",
            ["Both sides can use Federalist No. 78: one as evidence, the other as the view to answer.",
             "Quote or restate what a document argues. Its title alone is not evidence."]),
 ]
