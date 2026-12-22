@@ -96,7 +96,7 @@ def qu_solutions(rng, d):
         edge = F(b * b, 4 * a)
         k = math.floor(edge) + 1
         return number(rng, f"In the equation {coef(a, 'x²')} {'+' if b > 0 else '−'} {abs(b)}x + k = 0, k is an integer constant. The equation has no real solution. What is the least possible value of k?", k,
-                      [(k - 1, f"At this value the discriminant is {show(b * b - 4 * a * (k - 1))}, which is not negative."), (b * b + 1, "This leaves the 4a out of the discriminant."), (k + 1, "The integer before this one works too."), (b * b // 4 + 1, "This leaves the leading coefficient out of the discriminant."), (b * b // (2 * a) + 1, "The discriminant is b² − 4ac, not b² − 2ac."), (k - 2, "The discriminant is positive at this value."), (b * b // (4 * a * 2) + 1, "The discriminant is b² − 4ac, not b² − 8ac.")],
+                      [(k - 1, f"At this value the discriminant is {show(b * b - 4 * a * (k - 1))}, which is not negative."), (b * b + 1, "This leaves the 4a out of the discriminant."), (k + 1, "The integer before this one works too."), (b * b // 4 + 1, "This leaves the leading coefficient out of the discriminant."), (b * b // (2 * a) + 1, "The discriminant is b² − 4ac, not b² − 2ac."), (k - 2, "The discriminant is positive at this value."), (b * b // (4 * a * 2) + 1, "This doubles the 4ac in the discriminant.")],
                       f"No real solution means that {b * b} − 4({a})k < 0, so k > {b * b}/{4 * a}, which is {'exactly' if (edge * 100).denominator == 1 else 'about'} {dec(round(float(edge), 2))}. The least integer that is greater is {k}.")
     if form == "touch":
         a, h, c = rng.choice((-3, -2, 1, 2, 3)), nz(rng, -6, 6), nz(rng, -15, 20)
@@ -110,7 +110,7 @@ def qu_solutions(rng, d):
     k = math.ceil(edge) - 1
     need(k > 2)
     return number(rng, f"In the equation kx² − {b}x + {c} = 0, k is a positive integer constant. The equation has two distinct real solutions. What is the greatest possible value of k?", k,
-                  [(k + 1, f"At this value the discriminant is {show(b * b - 4 * c * (k + 1))}, which is not positive."), (k - 1, "The next integer works too."), (b * b - 1, "This leaves the 4c out of the discriminant."), (math.ceil(F(b * b, 4)) - 1, "This leaves the constant term out of the discriminant."), (math.ceil(F(b * b, 2 * c)) - 1, "The discriminant is b² − 4ac, not b² − 2ac."), (math.ceil(F(b * b, 8 * c)) - 1, "The discriminant is b² − 4ac, not b² − 8ac.")],
+                  [(k + 1, f"At this value the discriminant is {show(b * b - 4 * c * (k + 1))}, which is not positive."), (k - 1, "The next integer works too."), (b * b - 1, "This leaves the 4c out of the discriminant."), (math.ceil(F(b * b, 4)) - 1, "This leaves the constant term out of the discriminant."), (math.ceil(F(b * b, 2 * c)) - 1, "The discriminant is b² − 4ac, not b² − 2ac."), (math.ceil(F(b * b, 8 * c)) - 1, "This doubles the 4ac in the discriminant.")],
                   f"Two real solutions need {b * b} − 4({c})k > 0, so k < {b * b}/{4 * c}, which is {'exactly' if (edge * 100).denominator == 1 else 'about'} {dec(round(float(edge), 2))}. The greatest integer that is less is {k}.", pos=True)
 
 
@@ -144,7 +144,7 @@ def qu_roots(rng, d):
                       f"The solutions add to {show(s + t) if a == 1 else f'{show(-b)}/{a} = {show(s + t)}'}. The other one is {show(s + t)} − {par(s)} = {show(t)}.")
     return number(rng, f"In the equation {coef(a, 'x²')} + bx {pm(c)} = 0, b is a constant. One solution to the equation is x = {show(s)}. What is the value of b?", b,
                   [(-b, "Check the sign when solving for b."), (t, "This is the other solution."), (s + t, "This is the sum of the solutions."), (F(c - a * s * s, s), f"The {show(abs(c))} has the wrong sign."), (F(-(s * s + c), s), f"Multiply the square by {a}."), (-(a * s * s + c), f"Divide by {show(s)} at the end.")],
-                  f"Put {show(s)} in for x: {a} × {s * s} {'+' if s > 0 else '−'} {abs(s)}b {pm(c)} = 0. So {show(s)}b = {show(-(a * s * s + c))} and b = {show(b)}.")
+                  f"Put {show(s)} in for x: {f'{a} × ' if a > 1 else ''}{s * s} {'+' if s > 0 else '−'} {abs(s)}b {pm(c)} = 0. So {show(s)}b = {show(-(a * s * s + c))} and b = {show(b)}.")
 
 
 def qu_formula(rng, d):
@@ -152,7 +152,7 @@ def qu_formula(rng, d):
     k = b * b - 4 * a * c
     need(k > 0 and math.isqrt(k) ** 2 != k)
     return number(rng, f"The solutions to the equation {quad(a, b, c)} = 0 can be written as ({show(-b)} ± √k)/{2 * a}, where k is a constant. What is the value of k?", k,
-                  [(b * b + 4 * a * c, "Check the sign of 4ac."), (b * b, "This leaves out 4ac."), (b * b - a * c, "The product ac is multiplied by 4."), (b * b - 2 * a * c, "The product ac is multiplied by 4, not 2."), (abs(b) - 4 * a * c, f"Square the {abs(b)}."), (4 * k, "This is four times the quantity under the root.")],
+                  [(b * b + 4 * a * c, "Check the sign of 4ac."), (b * b, "This leaves out 4ac."), (b * b - a * c, "This leaves out the 4 in 4ac."), (b * b - 2 * a * c, "The product ac is multiplied by 4, not 2."), (abs(b) - 4 * a * c, f"Square the {abs(b)}."), (4 * k, "This is four times the quantity under the root.")],
                   f"By the quadratic formula, the quantity under the root is b² − 4ac = {b * b} − 4 × {a} × {par(c)} = {show(k)}.", pos=True)
 
 
@@ -240,7 +240,7 @@ def ex_radical(rng, d):
         need(u != v and k > 1)
         A, B = u * u * r, v * v * r
         return number(rng, f"The expression {w}√{A} − √{B} is equivalent to k√{r}, where k is a constant. What is the value of k?", k,
-                      [(u - v, f"The {w} multiplies the first root."), (w * u * u - v * v, "Take the square root of the factor that comes out."), (w * (u - v), f"The {w} multiplies only the first root."), (w * u + v, "The second root is subtracted."), (w + u - v, f"The {u} that comes out of the root is multiplied by {w}, not added to it."), (w * u, "This leaves out the second root.")],
+                      [(u - v, f"The {w} multiplies the first root."), (w * u * u - v * v, "Take the square root of the factor that comes out."), (w * (u - v), f"This multiplies √{B} by {w} as well."), (w * u + v, "The second root is subtracted."), (w + u - v, f"The {u} that comes out of the root is multiplied by {w}, not added to it."), (w * u, "This leaves out the second root.")],
                       f"√{A} is {u}√{r} and √{B} is {v}√{r}. So k = {w} × {u} − {v} = {k}.", pos=True)
     u, v, plus = rng.randint(1, 4), rng.randint(2, 6), rng.random() < 0.6
     need(u < v)
@@ -248,7 +248,7 @@ def ex_radical(rng, d):
     n = v + u if plus else v - u
     mul = lambda k: coef(k, f"√{r}")
     return number(rng, f"What is the value of (√{B} {'+' if plus else '−'} √{A})²?", r * n * n,
-                  [(A + B, "Squaring a sum or a difference gives a middle term as well."), (B - A, "This is the difference of the squares."), (r * (2 * v - n) ** 2, "Check the sign of the middle term."), (A + B + (1 if plus else -1) * r * u * v, "The middle term is twice the product of the roots."), (n * n, f"The common factor √{r} is squared too."), (A * B, "The two roots are added or subtracted, not multiplied.")],
+                  [(A + B, "Squaring a sum or a difference gives a middle term as well."), (B - A, "This is the difference of the squares."), (r * (2 * v - n) ** 2, "Check the sign of the middle term."), (A + B + (1 if plus else -1) * r * u * v, "The middle term is twice the product of the roots."), (n * n, f"The common factor √{r} is squared too.")],
                   f"√{B} is {mul(v)} and √{A} is {mul(u)}, so the expression in parentheses is {mul(n)}. Its square is {n * n} × {r} = {r * n * n}.", pos=True)
 
 
@@ -274,7 +274,7 @@ def po_match(rng, d):
     p, q = rng.sample(range(2, 10), 2)
     one, two = a * q + b * p, a * p + b * q
     val = rng.choice((one, two))
-    bad = [(p * q, "This is the constant term of the product."), (a * b, "This is the coefficient of x²."), ((a + b) * (p + q), "This adds all four products; only two of them are x terms."), (a + b + p + q, "The x terms come from products, not sums."), (a * b + p * q, "This adds the first and last coefficients of the product."), ((a + b) * q, f"The {p} and the {q} multiply different coefficients."), ((a + b) * p, f"The {p} and the {q} multiply different coefficients.")]
+    bad = [(p * q, "This is the constant term of the product."), (a * b, "This is the coefficient of x²."), ((a + b) * (p + q), "This adds all four products; only two of them are x terms."), (a + b + p + q, "The x terms come from products, not sums."), (a * b + p * q, "This adds the first and last coefficients of the product."), ((a + b) * q, f"Only one of a and b is multiplied by {q}; the other is multiplied by {p}."), ((a + b) * p, f"This multiplies both a and b by {p}.")]
     return number(rng, f"For all values of x, (ax + {p})(bx + {q}) = {a * b}x² + cx + {p * q}, where a, b and c are constants. If a + b = {a + b}, what is one possible value of c?", val, [w for w in bad if w[0] not in (one, two)],
                   f"The product ab is {a * b} and the sum a + b is {a + b}, so a and b are {a} and {b} in some order. The coefficient c is {q}a + {p}b, which is {q} × {a} + {p} × {b} = {one} or {q} × {b} + {p} × {a} = {two}.", pos=True, kind=0)
 
@@ -360,10 +360,10 @@ def ne_meet(rng, d):
     made = f"Setting the right sides equal gives {quad(1, -x1 - x2, x1 * x2)} = 0, which factors as ({shift(x1)})({shift(x2)}) = 0. "
     if rng.random() < 0.5:
         return number(rng, system + "The solutions to the given system of equations are (x₁, y₁) and (x₂, y₂). What is the value of y₁ + y₂?", y1 + y2,
-                      [(x1 + x2, "This is the sum of the x-coordinates."), (slope * (x1 + x2) + n, f"The {show(n)} counts once for each point."), (slope * (x1 + x2), f"Each y-coordinate includes the {show(n)}."), (y1 * y2, "This is the product of the y-coordinates."), (y1, "This is only one of the y-coordinates."), (y2, "This is only one of the y-coordinates.")],
+                      [(x1 + x2, "This is the sum of the x-coordinates."), (slope * (x1 + x2) + n, f"The {show(n)} counts once for each point."), (slope * (x1 + x2), f"Each y-coordinate includes the {show(n)}."), (y1 * y2, "This is the product of the y-coordinates."), (y1, f"This is the y-coordinate at x = {show(x1)} only."), (y2, f"This is the y-coordinate at x = {show(x2)} only.")],
                       made + f"At x = {show(x1)} the line gives y = {show(y1)}, and at x = {show(x2)} it gives y = {show(y2)}. The sum is {show(y1)} + {par(y2)} = {show(y1 + y2)}.")
     return number(rng, system + "The graphs of the given equations meet at two points in the xy-plane. What is the greater of the two x-coordinates?", x2,
-                  [(x1, "This is the lesser x-coordinate."), (-x1, "Check the signs of the factors."), (-x2, "Check the signs of the factors."), (max(y1, y2), "This is a y-coordinate."), (x1 + x2, "This is the sum of the x-coordinates."), (x2 - x1, "This is the distance between the x-coordinates.")],
+                  [(x1, "This is the lesser x-coordinate."), (-x1, f"The factor {shift(x1)} is 0 at x = {show(x1)}, not at its opposite."), (-x2, f"The factor {shift(x2)} is 0 at x = {show(x2)}, not at its opposite."), (max(y1, y2), "This is a y-coordinate."), (x1 + x2, "This is the sum of the x-coordinates."), (x2 - x1, "This is the distance between the x-coordinates.")],
                   made + f"The x-coordinates are {show(x1)} and {show(x2)}, and the greater is {show(x2)}.")
 
 
@@ -379,7 +379,7 @@ def ne_radical(rng, d):
     one = lambda x: f"x = {show(x)} only"
     both = f"x = {show(s1)} and x = {show(s2)}"
     right = both if len(ok) == 2 else one(ok[0])
-    options = [(one(s), f"The other value, {show(s1 + s2 - s)}, is a solution too." if len(ok) == 2 else f"At x = {show(s)} the left side is {abs(val(s))} and the right side is {show(val(s))}.") for s in (s1, s2)]
+    options = [(one(s), f"At x = {show(s1 + s2 - s)} both sides are {show(val(s1 + s2 - s))}, so it is a solution too." if len(ok) == 2 else f"At x = {show(s)} the left side is {abs(val(s))} and the right side is {show(val(s))}.") for s in (s1, s2)]
     options += [(both, "One of these makes the right side negative, and a square root is never negative."), ("No solution", f"At x = {show(ok[0])} both sides are {show(val(ok[0]))}.")]
     return words(rng, f"√({lin(a, b)}) = {rhs}\nWhich choice gives all the solutions to the given equation?", right, [o for o in options if o[0] != right],
                  f"Squaring both sides leads to {quad(1, -s1 - s2, s1 * s2)} = 0, so x could be {show(s1)} or {show(s2)}. The right side is {show(val(s1))} at x = {show(s1)} and {show(val(s2))} at x = {show(s2)}. A square root is never negative, so {'both values are solutions' if len(ok) == 2 else f'only {show(ok[0])} is a solution'}.")
@@ -451,37 +451,44 @@ def ne_dimension(rng, d):
     a, g = rng.randint(3, 25), rng.randint(2, 14)
     b = a + g
     return number(rng, f"One positive number is {g} greater than another, and the product of the two numbers is {a * b}. What is the sum of the two numbers?", a + b,
-                  [(b, "This is the greater number."), (a, "This is the lesser number."), (2 * a, "The two numbers are not equal."), (2 * b, "The two numbers are not equal."), (a * b - g, "The sum is not the product less the difference."), (a + 2 * g, "This adds the difference twice instead of adding the lesser number.")],
+                  [(b, "This is the greater number."), (a, "This is the lesser number."), (2 * a, "This counts the lesser number twice."), (2 * b, "This counts the greater number twice."), (a * b - g, "The sum is not the product less the difference."), (a + 2 * g, "This adds the difference twice instead of adding the lesser number.")],
                   f"If the lesser number is n, then n(n + {g}) = {a * b}. The positive solution is n = {a}, so the numbers are {a} and {b}, and their sum is {a + b}.", pos=True)
 
 
 # ------------------------------------------------------------------- exponential functions
 
-_GROW = ["the number of bacteria in a dish", "the number of users of an app", "the value, in dollars, of a collectible coin", "the number of duckweed plants on a pond"]
-_UNITS = [("year", "months", "m", 12), ("day", "hours", "h", 24), ("hour", "minutes", "m", 60), ("week", "days", "d", 7), ("decade", "years", "y", 10)]
+_UNITS = {"year": ("months", "m", 12), "day": ("hours", "h", 24), "hour": ("minutes", "m", 60), "week": ("days", "d", 7), "decade": ("years", "y", 10)}
+# a quantity, its short name for the second time, the units in which it may be said to grow with the
+# least and greatest percent for one of them, and the unit in which it doubles every few
+_GROW = [("the number of bacteria in a dish", "the number of bacteria", {"hour": (10, 60), "day": (20, 90)}, "hours"),
+         ("the number of users of an app", "the number of users", {"year": (10, 90), "week": (3, 20)}, "months"),
+         ("the value, in dollars, of a collectible coin", "the value of the coin", {"year": (3, 15), "decade": (15, 90)}, "years"),
+         ("the number of duckweed plants on a pond", "the number of plants", {"week": (20, 90), "day": (5, 30)}, "days")]
+_FALL = ("the mass, in grams, of a radioactive sample", "the mass, in grams,", {u: (3, 60) for u in _UNITS}, "years")
 cap = lambda s: s[0].upper() + s[1:]
 
 
 def ex_units(rng, d):
-    what, a = rng.choice(_GROW), rng.randrange(120, 980, 20)
+    a = rng.randrange(120, 980, 20)
     if rng.random() < 0.6:
-        one, small, v, n = rng.choice(_UNITS)
-        p, up = rng.randint(3, 60), rng.random() < 0.7
+        up = rng.random() < 0.7
+        what, brief, rates, _ = rng.choice(_GROW) if up else _FALL
+        one = rng.choice(list(rates))
+        (small, v, n), p = _UNITS[one], rng.randint(*rates[one])
         need(p != 50)
         b, bad = dec(1 + p / 100 if up else 1 - p / 100), dec(p / 100)
-        if not up:
-            what = "the mass, in grams, of a radioactive sample"
-        return words(rng, f"{cap(what)} {'increases' if up else 'decreases'} by {p}% every {one}. It is {a} at the start. Which function gives {what} {v} {small} after the start?", f"f({v}) = {a}({b})^({v}/{n})",
+        return words(rng, f"{cap(what)} {'increases' if up else 'decreases'} by {p}% every {one}. It is {a} at the start. Which function gives {brief} {v} {small} after the start?", f"f({v}) = {a}({b})^({v}/{n})",
                      [(f"f({v}) = {a}({b})^({n}{v})", f"This applies the change {n} times in each of the {small}."), (f"f({v}) = {a}({b}/{n})^{v}", f"The factor for a shorter time is a root of {b}, not {b} divided by {n}."),
                       (f"f({v}) = {a}(1 {'+' if up else '−'} {bad}/{n})^{v}", f"The changes in the {n} {small} build on one another, so dividing {p}% by {n} does not give {p}% for the {one}."), (f"f({v}) = {a}({bad})^({v}/{n})", f"A{'n increase' if up else ' decrease'} of {p}% multiplies the amount by {b}, not by {bad}."), (f"f({v}) = {a}({b})^{v}", f"This applies the {p}% change in each of the {small}.")],
                      f"The amount is multiplied by {b} every {one}, and {v} {small} is {v}/{n} of {'an' if one == 'hour' else 'a'} {one}. So the exponent is {v}/{n}.")
-    p, h, times = rng.choice((5, 10, 20, 30, 40, 50, 60)), rng.randint(2, 8), rng.choice((2, 2, 3))
+    (what, _, _, t), h, times = rng.choice(_GROW), rng.randint(2, 8), rng.choice((2, 2, 3))
+    p = rng.choice((5, 10, 20, 30) if t == "years" else (10, 20, 30, 40, 50, 60))
     b = 1 + F(p, 100)
     val = (b ** times - 1) * 100
     need(len(dec(val)) <= 5 and (val * 10).denominator == 1 or times == 2)
-    return number(rng, f"The function N(t) = {a}({dec(b)})^(t/{h}) models {what} t hours after it was first recorded. By what percent does N(t) increase every {h * times} hours?", val,
-                  [(p, f"This is the increase every {h} hours."), (p * times, "Each later increase applies to an amount that has already grown."), (b ** times * 100, "This is the new amount as a percent of the old one. Subtract 100."), (F(p, times), "Over a longer time the increase is larger, not smaller."), ((b ** (times + 1) - 1) * 100, f"In {h * times} hours the growth factor applies {times} times, not {times + 1}.")],
-                  f"In {h * times} hours the exponent t/{h} grows by {times}, so N(t) is multiplied by {dec(b)}^{times} = {dec(b ** times)}. That is an increase of {dec(val)}%.", fmt=percent, pos=True)
+    return number(rng, f"The function N(t) = {a}({dec(b)})^(t/{h}) models {what} t {t} after records began. By what percent does N(t) increase every {h * times} {t}?", val,
+                  [(p, f"This is the increase every {h} {t}."), (p * times, "Each later increase applies to an amount that has already grown."), (b ** times * 100, "This is the new amount as a percent of the old one. Subtract 100."), (F(p, times), "Over a longer time the increase is larger, not smaller."), ((b ** (times + 1) - 1) * 100, f"In {h * times} {t} the growth factor applies {times} times, not {times + 1}.")],
+                  f"In {h * times} {t} the exponent t/{h} grows by {times}, so N(t) is multiplied by {dec(b)}^{times} = {dec(b ** times)}. That is an increase of {dec(val)}%.", fmt=percent, pos=True)
 
 
 def ex_points(rng, d):
@@ -507,6 +514,7 @@ def ex_points(rng, d):
                           f"The number is multiplied by {B}/{A} = {2 ** j} in {T} hours, which is {j} doublings, one every {h} hours. In the next {h * more} hours {next_}: {B} × {2 ** more} = {val}.", pos=True, whole=True)
         val = rng.randint(3, 25)
         B, A = val * 2 ** more, val * 2 ** (more + j)
+        need(A <= 1000)
         return number(rng, f"The amount of a medicine in the blood falls exponentially. A patient has {A} milligrams at first and {B} milligrams after {T} hours. How many milligrams are left {late} hours after the start?", val,
                       [(B - F((A - B) * more, j), "This takes away the same amount each hour. Exponential decay takes the same fraction."), (F(val, 2), "This halves once too often."), (2 * val, f"This is the amount {h} hours earlier."), (F(B * T, late), "The amount is not inversely proportional to the time."), (F(B * B, A), f"This repeats the fall of the first {T} hours, but only {late - T} more pass."), (F(A, late), "This divides the first amount by the number of hours."), (3 * val, "Each halving divides by 2, not by 3.")],
                       f"The amount is divided by {A}/{B} = {2 ** j} in {T} hours, which is {j} halvings, one every {h} hours. In the next {h * more} hours {next_}: {B}/{2 ** more} = {val}.", pos=True)
@@ -521,14 +529,14 @@ def ex_points(rng, d):
 
 
 def ex_meaning(rng, d):
-    what, a, h = rng.choice(_GROW), rng.randrange(40, 900, 20), rng.randint(3, 12)
-    b, t = rng.choice((2, 3, F(3, 2), F(6, 5), F(5, 4), F(7, 5))), rng.choice(("days", "weeks", "months"))
+    (what, brief, _, t), a, h = rng.choice(_GROW), rng.randrange(40, 900, 20), rng.randint(3, 12)
+    b = rng.choice((F(3, 2), F(6, 5), F(5, 4), F(7, 5)) if t == "years" else (2, 3, F(3, 2), F(6, 5), F(5, 4), F(7, 5)))
     pct = dec((b - 1) * 100)
     one = {2: "doubles", 3: "triples"}.get(b) or f"increases by {pct}%"
     prompt = f"The function f(t) = {a}({dec(b)})^(t/{h}) models {what} t {t} after records began. "
     if rng.random() < 0.55:
-        return words(rng, prompt + f"What is the best interpretation of the number {h} in this context?", f"Every {h} {t}, {what} {one}.",
-                     [(f"Every {t[:-1]}, {what} {one} a total of {h} times.", f"The exponent t/{h} grows by 1 only every {h} {t}, so the change is slower than this."), (f"After {h} {t}, {what} stops growing.", "An exponential function with a base above 1 keeps growing."), (f"Every {t[:-1]}, {what} increases by {h}.", "The function multiplies by a constant factor; it does not add a constant amount.")],
+        return words(rng, prompt + f"What is the best interpretation of the number {h} in this context?", f"Every {h} {t}, {brief} {one}.",
+                     [(f"Every {t[:-1]}, {brief} {one} a total of {h} times.", f"The exponent t/{h} grows by 1 only every {h} {t}, so the change is slower than this."), (f"After {h} {t}, {brief} {one} once and then stays the same.", f"The change happens again in each later {h} {t}."), (f"Every {t[:-1]}, {brief} increases by {h}.", "The function multiplies by a constant factor; it does not add a constant amount.")],
                      f"When t grows by {h}, the exponent t/{h} grows by 1, and the function is multiplied by {dec(b)}. That happens every {h} {t}.")
     n = rng.randint(2, 4)
     return words(rng, prompt + f"Which statement about the value of the function from t = 0 to t = {h * n} is true?", f"It is multiplied by {dec(b)} a total of {n} times.",
