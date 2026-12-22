@@ -648,9 +648,9 @@ APWORLD = [
                 """States a real difference and covers both writers: for Wells, contact and the passing on of knowledge; for Roosevelt, destruction and
                 cruelty. Do not accept a description of only one writer."""),
           _part("B", "Explain how one development from 1200 to 1450 could be used to support Wells's interpretation.",
-                """Under the Yuan dynasty Mongol rulers brought Persian and other Muslim astronomers to China and sent Chinese knowledge west. Scholars could
-                make the journey because one ruling family controlled most of the land between China and Persia, so the case fits Wells's claim that the
-                Mongols were transmitters of knowledge and method.""",
+                """Under the Yuan dynasty Mongol rulers brought Persian and other Muslim astronomers to China, and their methods came with them. Scholars could
+                make the journey because one ruling family controlled most of the land between China and Persia, so the case fits Wells's claim that the Mongols
+                were transmitters of knowledge and method.""",
                 """Names a specific development of 1200–1450 and explains how it shows exchange or the passing on of knowledge. Accept revived trade on the
                 Silk Roads, relay stations and passes for travelers, the spread of gunpowder or printing, the movement of craftsmen and scholars, or
                 travelers such as Marco Polo. Do not accept an example that is only named."""),
@@ -658,10 +658,11 @@ APWORLD = [
                 """In 1258 the army of Hulegu took Baghdad, killed the Abbasid caliph and a great many of the people, and ended the caliphate as a power in the
                 city. The loss of a center of learning and government that had lasted five centuries supports Roosevelt's view that the conquests did
                 terrible harm.""",
-                """Names a specific development of 1200–1450 and explains how it shows destruction or lasting harm. Accept the sack of Baghdad, the ruin of
-                cities in Khwarezm or in the lands of the Rus, heavy tribute, damage to irrigation in Persia or Iraq, or the spread of plague along
-                routes the Mongols had joined. A detail copied from Roosevelt's own passage, with nothing added, does not earn the point.""")],
-         ["Parts B and C need facts from outside the passages."]),
+                """Names a specific development of 1200–1450 and explains how it shows destruction or lasting harm. Accept the sack of Baghdad, the ruin of cities
+                in Khwarezm or in the lands of the Rus, heavy tribute, damage to irrigation in Persia or Iraq, or the spread of plague along routes the Mongols had
+                joined. Roosevelt already mentions Baghdad, Russia and Hungary, so an answer about one of them must add something he does not say, such as the end
+                of the Abbasid caliphate.""")],
+         ["Parts B and C need facts that the passages do not give. If you use a place that Roosevelt names, add to what he says about it."]),
 
     _saq("saq-equiano-commerce", "Equiano's case for a new trade with Africa", "wh_industrial",
          _text("Source", "Olaudah Equiano, who had been enslaved as a child and had bought his freedom, The Interesting Narrative of the Life of Olaudah Equiano, "
@@ -690,7 +691,8 @@ APWORLD = [
     _saq("saq-united-nations-growth", "A growing United Nations", "wh_decolonization",
          _figure("Source: United Nations membership records", _UN_CHART),
          [_part("A", "Describe one change in United Nations membership between 1945 and 2000 that the graph shows.",
-                """Membership more than doubled between 1950 and 1970, from 60 states to 127. It then grew more slowly and stayed at 159 from 1985 to 1990.""",
+                """Membership more than doubled between 1950 and 1970, from about 60 states to about 125. Growth then slowed, and the total was the same in 1990 as
+                in 1985.""",
                 """Describes a change that the graph shows, with a direction and a period. Accept fast growth between 1950 and 1980, no change between 1985 and
                 1990, or a new rise after 1990. Do not accept one year's figure with no comparison."""),
           _part("B", "Explain one cause of the growth in membership between 1955 and 1975.",
@@ -705,8 +707,8 @@ APWORLD = [
                 join either military bloc, they could take aid from both the United States and the Soviet Union and could press issues such as the end
                 of colonial rule that neither superpower had put first.""",
                 """Names a specific action or group of new states and explains its effect on world politics. Accept the Bandung Conference, the Non-Aligned
-                Movement, pressure at the United Nations against apartheid or colonial rule, control of oil through OPEC, or Cold War rivalry over new states
-                such as Angola. Do not accept “they had more votes” unless you say what the votes changed.""")],
+                Movement, pressure at the United Nations against apartheid or colonial rule, oil policy in OPEC (if the state named was newly independent, such as
+                Algeria), or Cold War rivalry over new states such as Angola. Do not accept “they had more votes” unless you say what the votes changed.""")],
          ["Give dates or numbers from the graph in part A.", "Check the years in each part. An example from outside them earns nothing."]),
 
     _dbq("dbq-critics-of-empire", "Critics of imperial rule, 1889–1922", "wh_responses",
@@ -719,7 +721,7 @@ APWORLD = [
           _text("Document 4", "Mohandas K. Gandhi, Indian Home Rule (Hind Swaraj), 1909, a dialogue in which an “Editor” states Gandhi's views and answers a “Reader.” "
                               "(“Swaraj” means self-rule.)", "gandhi"),
           _table("Document 5", "Population of South Africa at the census of 1911. The Natives Land Act of 1913 set aside about 7 percent of the land for Black "
-                               "South Africans and barred them from buying land outside it. The names of the groups are those of the time.",
+                               "South Africans and barred them from buying land outside it. “Coloured” was the official term for people of mixed descent.",
                  ["Group", "People", "Share"], [["Black", "4,019,000", "67%"], ["White", "1,276,000", "21%"], ["Coloured", "525,000", "9%"], ["Asian", "152,000", "3%"]]),
           _text("Document 6", "Sol T. Plaatje, a founder of the South African Native National Congress, Native Life in South Africa, 1916, written in Britain after a "
                               "deputation failed to have the Natives Land Act set aside", "plaatje"),
@@ -732,9 +734,9 @@ APWORLD = [
          revolutions.""",
          """Correctly describes what at least three of the seven documents say about imperial rule or how to answer it, in your own words.""",
          """Uses at least four documents, each correctly, to support a claim of yours about where the critics' ideas came from.""",
-         """Brings in at least one specific fact that is not in the documents and connects it to the argument. Accept the Indian National Congress, the Meiji reforms,
-         the Boxer Uprising, the Maji Maji rebellion, the Ghost Dance or another religious movement of resistance, the 1911 Revolution in China, or Wilson's Fourteen
-         Points. It must be different from the evidence used for context.""",
+         """Brings in at least one specific fact that is not in the documents and connects it to the argument. Accept the Indian National Congress, the Meiji
+         reforms, the Boxer Uprising, the Maji Maji rebellion, the Mahdist state in Sudan, the 1911 Revolution in China, or Wilson's Fourteen Points. It must be
+         different from the evidence used for context.""",
          """For at least two documents, explains how the author's point of view, purpose, situation or audience matters to your argument. “Plaatje was South African”
          does not earn it. “Plaatje wrote in Britain for British readers, so he quoted principles they claimed as their own” does.""",
          """Shows complexity in one of these ways: explains that the same critic could borrow some ideas and reject others; compares colonies with states that were never
@@ -746,24 +748,25 @@ APWORLD = [
          a great extent, because it let them charge those powers with breaking their own rules. The borrowing was often a choice of tactics, and some critics, Gandhi above
          all, rejected Western civilization itself.
 
-         Many critics took the rights of citizens as their standard. José Rizal asked why a Filipino who was fit to pay taxes and to die for Spain was not fit to have rights,
-         and he pointed out that France and Britain were ahead of Spain in giving colonies a voice (Document 1). Rizal had studied in Europe and wrote for a paper read by
-         Spanish reformers as well as Filipinos, so he appealed to Spain's pride and asked for reform where he might have called for war. Sol Plaatje used the same method. He
-         complained of “taxation without representation” and of a parliament in which Black South Africans “had no representatives” (Document 6). His grievance was large:
-         the Natives Land Act left about 7 percent of the land to some two-thirds of the population (Document 5). Plaatje was writing in Britain to persuade the British public
-         to overrule the government of South Africa, and this explains why he stressed the loyalty of Black subjects to the King and used a phrase with a long history in
-         English politics.
+         Many critics took the rights of citizens as their standard. José Rizal asked why a Filipino who was fit to pay taxes and to die for Spain was not fit to
+         have rights, and he pointed out that France and Britain were ahead of Spain in giving colonies a voice (Document 1). Rizal had studied in Europe and wrote
+         for a paper read by Spanish reformers as well as Filipinos, so he appealed to Spain's pride and asked for reform where he might have called for war. Sol
+         Plaatje used the same method. He complained of “taxation without representation” and of a parliament in which Black South Africans “had no
+         representatives” (Document 6). His grievance was large: the Natives Land Act left about 7 percent of the land to some two-thirds of the population
+         (Document 5). Plaatje was writing in Britain to persuade the British public to overrule the government of South Africa, and this explains why he stressed
+         the loyalty of Black subjects to the King and used a complaint that American colonists had once made against Britain.
 
          Emilio Aguinaldo turned the principles of the United States against it. He asked whether Filipinos were “less deserving of liberty and independence” than the Cubans,
          whom the Americans had promised to leave free (Document 3). By 1899 he was leading an army against American troops, so he hoped to convince opponents
          of the war in the United States and other governments that his cause was the same one Americans had fought for in 1776.
 
-         Rulers of states that kept their independence borrowed for a different purpose. The Guangxu Emperor told his subjects that foreign powers surrounded China and that it
-         must “learn and adopt the sources of their strength” (Document 2). China had just been beaten by Japan, a neighbor that had rebuilt its army, schools and industry on
-         Western lines after 1868, and that example lay behind his decree. He wanted Western methods in order to save the dynasty. He showed no interest in Western ideas
-         about elected government. Sun Yat-sen went further. He proposed that China's resources be developed internationally “under a socialistic scheme” that would end the
-         foreign powers' spheres of influence (Document 7). Sun wrote in English for foreign governments and investors after the First World War, and he used socialism, an idea
-         born in Europe, to ask Europeans to give up their privileges.
+         In China, which still had its own government, critics borrowed for a different purpose. The Guangxu Emperor told his subjects that foreign powers
+         surrounded the empire and that it must “learn and adopt the sources of their strength” (Document 2). Japan, which had rebuilt its army, schools and
+         industry on Western lines after 1868, had defeated China three years earlier, so he had a nearby example of what borrowing could do. His decree asks the
+         people to trust their sovereign, and nothing in this passage mentions elections or a parliament. Sun Yat-sen went further. He proposed that China's
+         resources be developed internationally “under a socialistic scheme” that would end the foreign powers' spheres of influence (Document 7). Sun wrote in
+         English for foreign governments and investors after the First World War, and he used socialism, an idea born in Europe, to ask Europeans to give up their
+         privileges.
 
          Gandhi is the strongest exception. He told Indian nationalists that they wanted “English rule without the Englishman” and called modern civilization
          “irreligion” (Document 4). His target was the kind of critic described above, who accepted Western standards and asked only that they be applied fairly.
@@ -799,29 +802,33 @@ APWORLD = [
          between 1750 and 2001. They let industrial states dominate distant societies and reach further into the lives of their own people. The advantage
          did not last in one place, however, since rivals and rebels learned to use the same tools.
 
-         In the nineteenth century technology widened the gap between industrial states and others. During the First Opium War, from 1839 to 1842, British steamships moved up
-         Chinese rivers against wind and current and attacked cities that sailing ships could not easily have reached. The Qing government had to open ports and give up
-         Hong Kong. In Africa quinine lowered European deaths from malaria, and machine guns allowed small forces to defeat large ones, as at Omdurman in Sudan in 1898. These tools do
-         not explain why Europeans wanted colonies. Markets, raw materials and national rivalry do that. The tools explain why conquest became so quick and cheap after 1870.
+         In the nineteenth century technology widened the gap between industrial states and others. During the First Opium War, from 1839 to 1842, British
+         steamships moved up Chinese rivers against wind and current and attacked cities that sailing ships could not easily have reached. The Qing government had
+         to open ports and give up Hong Kong. In Africa quinine lowered European deaths from malaria, and machine guns allowed small forces to defeat large ones,
+         as at Omdurman in Sudan in 1898. Europeans wanted colonies for markets, raw materials and national prestige, and tools like these made conquest quicker
+         and cheaper than it had been when they held only ports along the coast.
 
-         Technology also changed how states ruled once they had conquered. The British built a railway network in India after 1853 and strung telegraph lines beside it. Troops
-         could be sent to a rebellious district in days, and orders from London arrived in hours. The effects were mixed even for the rulers. The same trains carried Indian
-         nationalists to meetings of the Indian National Congress, and newspapers printed on modern presses spread their arguments. A tool that the state had built for control
-         helped to create a national movement against it.
+         Technology also changed how states ruled once they had conquered. The British built a railway network in India after 1853 and strung telegraph lines
+         beside it. News of a rebellion went by wire, and troops followed by train. Gandhi complained in 1909 that without the railways the English could not have
+         had such a hold on India. The effects were mixed even for the rulers. The same trains carried Indian nationalists to meetings of the Indian National
+         Congress, and newspapers printed on modern presses spread their arguments. A tool that the state had built for control helped to create a national
+         movement against it.
 
-         In the twentieth century states used technology on their own populations and on one another with terrible results. Industrial production made the First World War a struggle
-         of artillery and machine guns that killed millions. Radio and film carried propaganda into homes, and governments such as Nazi Germany's made cheap radio sets
-         available for that purpose. In 1945 the United States used two atomic bombs against Japan. After the Soviet Union tested its own bomb in 1949, each superpower could
-         destroy the other, and this gave them great power that they could hardly use. The two avoided direct war and competed through smaller conflicts in places
-         such as Korea and Vietnam.
+         In the twentieth century states used technology on their own populations and on one another with terrible results. Industrial production made the First
+         World War a struggle of artillery and machine guns that killed millions. Radio carried propaganda into homes, and governments such as Nazi Germany's made
+         cheap sets available for that purpose. In 1945 the United States used two atomic bombs against Japan. After the Soviet Union tested its own bomb in 1949,
+         a war between the two could have ruined both. They avoided fighting each other directly and took opposite sides in Korea and Vietnam, where neither used
+         its nuclear weapons.
 
-         There were real limits. In Vietnam the United States had aircraft and helicopters in numbers its enemies could not match, and it still failed to keep South Vietnam in being,
-         because its opponents had popular support and were ready to accept heavy losses. Late in the century communications began to move out of the control of governments. In
-         1989 East Germans who could watch West German television knew how others lived, and that knowledge made it harder for their government to defend itself. Large states also
-         gained more than small ones. Japan industrialized by its own decision after 1868 and became an imperial power, while colonies had technology chosen for them.
+         There were real limits. In Vietnam the United States had aircraft and helicopters in numbers its enemies could not match, and it still could not save
+         South Vietnam, because its opponents had support in many villages and were ready to accept heavy losses. Late in the century governments also found
+         communications harder to control. Many East Germans watched West German television in the 1980s and saw how people lived on the other side, which their
+         own government could not easily explain away. Independent states gained more from technology than colonies did. Japan industrialized by its own decision
+         after 1868 and became an imperial power, while India's railways were planned by the British for British needs.
 
-         New technologies therefore did much to decide which states held power and how they used it. They worked best for states that already had money, factories and
-         a clear purpose. They did not remove the need for consent, and over time the tools that strengthened governments also reached the people who opposed them.""",
+         New technologies therefore did much to decide which states held power and how they used it. They did most for states that already had money and factories,
+         as Britain had in 1839 and Japan by 1900. The change was smaller where an opponent could use the same tools or was willing to outlast them, as the Indian
+         National Congress and the North Vietnamese showed.""",
          ["Do not write a history of inventions. Each example has to end with what it did to the power of a state.",
           "Choose examples from more than one region."]),
 
@@ -862,12 +869,12 @@ APWORLD = [
          a royal succession, and war with the Marathas used up his treasury. Religion was not the only cause of these troubles, since Aurangzeb's long campaigns in the south would have been costly in any case. Still, his policy gave
          people with other complaints a cause in common.
 
-         Religion was one support among several. Cannon, cavalry and tax collectors won and held these empires, and no ruler lasted long on faith alone. In China the Ming, who took
-         power in 1368 after Mongol rule, relied on officials examined in Confucian texts, a system of ethics more than a religion, and it served the same purpose of teaching
-         people why they should obey. This suggests that rulers needed a shared set of beliefs, and that religion was the most common way to supply it.
+         Religion was one support among several. Cannon and cavalry won the gunpowder empires, and tax collectors paid for them. In China the Ming, who took power
+         in 1368 after Mongol rule, relied on officials examined in Confucian texts, a system of ethics more than a religion, and it served the same purpose of
+         teaching people why they should obey. This suggests that rulers needed a shared set of beliefs, and that religion was the most common way to supply it.
 
-         Religion therefore strengthened rulers in many places, most of all when it joined them to trade, scholars or a common identity, and when they left
-         other faiths room. Where rulers used it to divide their subjects, as Aurangzeb did, it cost them support that armies could not replace.""",
+         Religion therefore strengthened rulers in many places, most of all when it joined them to trade, scholars or a common identity, and when they left other
+         faiths room. Aurangzeb used it to favor one group, and some of the Rajputs, who had supplied Akbar with commanders, turned against him.""",
          ["Two rulers of one empire, such as Akbar and Aurangzeb, make a strong comparison.",
           "Show the effect on power. Describing a ruler's beliefs is not enough."]),
 
@@ -890,9 +897,9 @@ APWORLD = [
          the Indian Ocean, knowledge of the monsoon winds, or the older trade of the Silk Roads.""",
          """Correctly describes what at least three of the seven documents show about trade, merchants or rulers, in your own words.""",
          """Uses at least four documents, each correctly, to support a claim of yours about how much rulers shaped trade.""",
-         """Brings in at least one specific fact that is not in the documents and connects it to the argument. Accept Mongol passes for travelers, the Black Death, caravanserais,
-         the Swahili city-states, Mansa Musa, the Mamluks' control of the Red Sea route, the Hanseatic League, the lateen sail, or the Portuguese capture of Malacca in
-         1511.""",
+         """Brings in at least one specific fact that is not in the documents and connects it to the argument. Accept Mongol passes for travelers, the Black Death,
+         caravanserais, the Swahili city-states, Mansa Musa, the Mamluks' control of the Red Sea route, the Hanseatic League, the lateen sail, or the Portuguese
+         capture of Malacca in 1511. It must be different from the evidence used for context.""",
          """For at least two documents, explains how the author's point of view, purpose, situation or audience matters to your argument. “Marco Polo was Italian” does not earn it.
          “Polo had served Kublai and wanted to amaze readers at home, so he may make the emperor's control look more complete than it was” does.""",
          """Shows complexity in one of these ways: separates what rulers controlled from what they did not; explains change from the Mongol period to the arrival of the Portuguese;
@@ -902,31 +909,34 @@ APWORLD = [
          a considerable extent, because they decided how safe, how costly and how lawful it was. Merchants, however, built the networks and kept them alive, and
          trade usually continued when a ruler lost interest in it.
 
-         The most important thing a ruler could offer was safe passage, and he charged for it. William of Rubruck found that Mongol princes had placed ferrymen on a great river to carry
-         envoys and merchants, and that the ferrymen “received great tribute of merchants” for the service (Document 1). He also learned to bring gifts to local governors.
-         Rubruck was a friar and not a trader, and he complains that the governors favored nobody who came “with an empty hand.” But it was merchants who had told him what to
-         bring, which shows that such payments were an ordinary cost of business. In western Europe Edward I promised foreign merchants protection and “speedy justice” according to merchant law, and he took an extra
-         duty on every sack of wool in return (Document 3). The charter was meant to attract traders and raise money, so its promises tell us what merchants wanted most from
-         a king: security, quick courts and predictable taxes.
+         Safe passage was the most important thing rulers could offer, and they charged for it. William of Rubruck found that Mongol princes had settled a company
+         of Russians beside a river to ferry envoys and merchants, and that these men “received great tribute of merchants” for the service (Document 1). He also
+         learned to bring gifts to local governors. Rubruck was a friar and not a trader, and he complains that the governors favored nobody who came “with an
+         empty hand.” But it was merchants who had told him what to bring, which shows that such payments were an ordinary cost of business. In western Europe
+         Edward I promised foreign merchants protection and “speedy justice” according to merchant law, and he took an extra duty on every sack of wool in return
+         (Document 3). The charter was meant to attract traders and raise money, so its promises tell us what merchants wanted most from a king: security, quick
+         courts and predictable taxes.
 
-         Some rulers went further and controlled the terms of exchange. Marco Polo wrote that Kublai Khan made paper money that nobody dared to refuse and that merchants from India had to
-         sell gold, silver and gems to him alone (Document 2). Polo had served the Khan and enjoyed astonishing his readers, so he may exaggerate how complete the control was. Yet
-         other travelers also described the paper currency. The Ming voyages were the largest effort of all. Between 1405 and 1433 the emperors sent Zheng He seven times, as far as Arabia and
-         East Africa (Document 5). The fleets brought back tribute and showed Chinese power. Their end shows the limit of a ruler's influence. When the court stopped
-         paying, state voyages ceased at once, while private Chinese merchants went on trading in Southeast Asia.
+         Some rulers went further and controlled the terms of exchange. Marco Polo wrote that Kublai Khan made paper money that nobody dared to refuse and that
+         merchants from India had to sell gold, silver and gems to him alone (Document 2). Polo had served the Khan and enjoyed astonishing his readers, so he may
+         exaggerate how complete the control was. The Ming voyages were the largest effort of all. Between 1405 and 1433 the emperors sent Zheng He seven times, as
+         far as Arabia and East Africa (Document 5). The fleets showed Chinese power and brought back tribute, but they depended entirely on the court. None sailed
+         after 1433, while private Chinese merchants went on trading in Southeast Asia without them.
 
-         The ports themselves show how much rested on merchants. Ibn Battuta thought the harbor of Zaitun the greatest in the world and counted about a hundred large junks there
-         (Document 4). He mentions its silk and its ships and says nothing in this passage about a ruler. At Calicut, Barbosa described Arabs, Persians and Gujaratis who owned
-         ships and had “a Moorish governor” of their own “without the king meddling with them” (Document 7). The Hindu ruler gained customs income from this foreign community and
-         left it to govern itself. Its influence was plain when Vasco da Gama arrived in 1498. The ruler's officers laughed at his presents and said that the poorest merchant from Mecca gave more, and Muslim merchants spoke against them too (Document 6). The writer belonged to da Gama's crew and blamed the merchants for the cold reception, but his account shows that merchants had the ear of the court and set the standard for what a visitor should bring.
+         The ports themselves show how much rested on merchants. Ibn Battuta thought the harbor of Zaitun the greatest in the world and counted about a hundred
+         large junks there (Document 4). He mentions its silk and its ships and says nothing in this passage about a ruler. At Calicut, Barbosa described Arabs,
+         Persians and Gujaratis who owned ships and had “a Moorish governor” of their own “without the king meddling with them” (Document 7). The Hindu ruler left
+         this foreign community to govern itself. Its influence was plain when Vasco da Gama arrived in 1498. The ruler's officers laughed at his presents and said
+         that the poorest merchant from Mecca gave more, and Muslim merchants spoke against them too (Document 6). The writer belonged to da Gama's crew and had
+         every reason to blame Muslim rivals for the cold reception. Even so, the officers he quotes judged a king's envoy by what merchants usually gave.
 
          The Portuguese then tried a new kind of control. After 1500 they used ships with cannon to seize ports and force others to buy passes, and in 1511 they took Malacca. Barbosa reports that
          once the Portuguese king “made himself master” at Calicut, the foreign Muslims left little by little (Document 7). A ruler's force could therefore break up an old
          trading community. Even then the trade did not end, and Muslim merchants went on sailing from ports that the Portuguese did not hold.
 
-         Rulers thus had great influence over the conditions of trade and could redirect it, by protection in the Mongol period and by violence after 1500. They had less
-         influence over its existence. The goods, credit and knowledge belonged to merchants, and the rulers who gained most were those who protected them and taxed them
-         lightly.""",
+         Rulers thus had great influence over the conditions of trade and could redirect it, by protection in the Mongol period and by violence after 1500. They
+         had less influence over whether it went on at all. Merchants owned the ships and the goods, and at Zaitun and Calicut they had built up a large trade long
+         before the first Portuguese fleet arrived.""",
          ["Ask of each document: does it show a ruler acting, or merchants acting without one?",
           "Document 5 has no author, but you can still use it as evidence. Source a different document.",
           "This prompt covers more than 250 years, so show some change between its beginning and its end."]),
@@ -973,17 +983,17 @@ APEURO = [
                 """Describes one argument that is in the passage: women should have political representatives, should be able to enter work such as medicine, or would be better wives,
                 mothers and citizens if they were treated as rational. Do not accept “she wants equality” with nothing more."""),
           _part("B", "Explain how one idea of the Enlightenment influenced Wollstonecraft's argument.",
-                """Enlightenment writers held that human beings can use reason and that government should answer to reason and not to custom. Wollstonecraft applies this to women. Since they
-                can reason too, they ought not to be “arbitrarily governed” without a share in the decisions.""",
+                """Enlightenment writers held that human beings can use reason and that custom alone does not justify power. Wollstonecraft applies this to women.
+                Since they can reason too, they ought not to be “arbitrarily governed” without a share in the decisions.""",
                 """Names a specific idea, such as reason, natural rights, consent of the governed or the power of education, and explains how it appears in her argument. Accept an
                 answer that shows her correcting a writer such as Rousseau, who thought girls should be educated to please men. Do not accept “she was an Enlightenment thinker” alone."""),
           _part("C", "Explain one way that political changes in France from 1789 to 1815 failed to give women the kind of citizenship that Wollstonecraft wanted.",
-                """The Napoleonic Code of 1804 put a married woman under her husband's authority and limited her control of property. The law that spread the Revolution's equality among men
-                therefore wrote women's obedience into the civil code, the opposite of what Wollstonecraft had asked for.""",
+                """The Napoleonic Code of 1804 put a married woman under her husband's authority. Wollstonecraft had asked men for “rational fellowship, instead of
+                slavish obedience,” and the new civil law made a wife's obedience a legal duty.""",
                 """Names a specific law, decision or event of 1789–1815 and explains how it kept women from citizenship. Accept the rights of man and citizen applied to men only, the
                 Constitution of 1791 with votes for some men and no women, the closing of women's political clubs in 1793, the execution of Olympe de Gouges, or the Napoleonic Code.
                 Do not accept “women could not vote” with no law or event.""")],
-         ["The three parts have three different time frames. Check that each example fits its own part."]),
+         ["Part C has its own place and dates. The example must come from France between 1789 and 1815."]),
 
     _saq("saq-reichstag-seats", "Elections in the last years of the Weimar Republic", "eu_wwii",
          _figure("Source: official results. The Reichstag had 491 seats in 1928, 577 in 1930, 608 in July 1932 and 584 in November 1932.", _REICHSTAG_CHART),
@@ -993,15 +1003,15 @@ APEURO = [
                 """Describes a change that the chart shows between those two dates, such as the rise of the Nazis, the steady growth of the Communists or the losses of the Social Democrats. Do
                 not accept one figure with no comparison."""),
           _part("B", "Explain one cause of the change you described in part A.",
-                """The Great Depression caused much of it. American banks called back loans after 1929, German firms closed and unemployment rose into the millions. Voters who blamed the
-                governing parties for their losses turned to a party that promised work and national recovery.""",
+                """The Great Depression caused much of it. After 1929 German firms closed and unemployment rose into the millions. Many voters blamed the parties
+                that had governed the republic and turned to one that promised work and national recovery.""",
                 """Names a specific cause and explains how it moved votes. Accept unemployment and the withdrawal of American loans, resentment of the Treaty of Versailles, fear of communism among
                 property owners, Nazi propaganda and organization, or cuts in benefits under Chancellor Brüning. Do not accept the hyperinflation of 1923 as the direct cause of a
                 change that came after 1928."""),
           _part("C", "Explain how the results shown in the chart contributed to the end of democratic government in Germany by 1933.",
-                """After July 1932 the Nazis and Communists together held 319 of 608 seats, so no majority could be formed without a party that opposed the republic. Governments relied on
-                President Hindenburg's emergency decrees and not on parliament, and in January 1933 his advisers persuaded him to make Hitler, the leader of the largest party,
-                chancellor.""",
+                """After July 1932 the Nazis and Communists together held 319 of 608 seats, so no majority could be formed without a party that opposed the
+                republic. Governments went on ruling through President Hindenburg's emergency decrees, and in January 1933 his advisers persuaded him to make
+                Hitler, the leader of the largest party, chancellor.""",
                 """Links the results to the failure of parliamentary government. Accept the lack of a workable majority, rule by presidential decree under Article 48, the appointment of Hitler as leader
                 of the largest party, or the split between Social Democrats and Communists. Do not accept “Hitler was elected dictator.”""")],
          ["In part C, use a number from the chart or the source line to show why no stable majority could be formed."]),
@@ -1014,19 +1024,22 @@ APEURO = [
                               "leave individuals free to use their abilities.", "lassalle"),
           _text("Document 4", "Otto von Bismarck, chancellor of Germany, speech to the Reichstag on a bill for accident insurance, April 2, 1881. “Manchester” stands for free-market economics.", "bismarck"),
           _text("Document 5", "Clementina Black, British campaigner for women workers, Sweated Industry and the Minimum Wage, 1907", "black"),
-          _table("Document 6", "First national laws in five countries, 1883–1911. “Accident” means insurance or compensation for injury at work.",
-                 ["Country", "Sickness", "Accident", "Old age"],
-                 [["Germany", "1883", "1884", "1889"], ["Austria", "1888", "1887", "—"], ["Britain", "1911", "1897", "1908"], ["France", "—", "1898", "1910"], ["Norway", "—", "1894", "—"]]),
+          _table("Document 6", "First national laws on insurance for sickness, accident and old age in five countries, 1883–1911. “Accident” means insurance or "
+                               "compensation for injury at work. The table does not show every law.",
+                 ["Country", "Laws"],
+                 [["Germany", "Sickness 1883, accident 1884, old age 1889"], ["Austria", "Accident 1887, sickness 1888"], ["Norway", "Accident 1894"],
+                  ["Britain", "Accident 1897, old age 1908, sickness 1911"], ["France", "Accident 1898, old age 1910"]]),
           _text("Document 7", "Letter from a member of the Women's Co-operative Guild, a British organization of working-class wives, written in reply to questions from the Guild and "
                               "published in Maternity: Letters from Working-Women, 1915", "guild")],
          """Makes a claim that can be defended about how far Europeans accepted this responsibility, with a line of reasoning. Example: “By 1914 most governments had accepted a limited
          responsibility for workers, but they did so for different reasons and still expected workers to help themselves.” Do not accept “The state did more for workers over time.”""",
-         """Describes a wider development that bears on the topic, in more than a phrase. Accept industrialization and the growth of cities, liberal economics after Adam Smith, the revolutions of
-         1848, the extension of the vote to working men, or the growth of trade unions.""",
+         """Describes a wider development that bears on the topic, in more than a phrase. Accept industrialization and the growth of cities, liberal economics
+         after Adam Smith, Britain's Poor Law of 1834, the revolutions of 1848, the extension of the vote to working men, or the growth of trade unions.""",
          """Correctly describes what at least three of the seven documents say or show about workers and the state, in your own words.""",
          """Uses at least four documents, each correctly, to support a claim of yours about how far the state's responsibility was accepted.""",
-         """Brings in at least one specific fact that is not in the documents and connects it to the argument. Accept the British Factory Act of 1833 or Ten Hours Act of 1847, public health laws, the
-         Poor Law of 1834, Germany's Anti-Socialist Laws, the German Social Democratic Party, Pope Leo XIII's encyclical Rerum Novarum, or Lloyd George's budget of 1909.""",
+         """Brings in at least one specific fact that is not in the documents and connects it to the argument. Accept the British Ten Hours Act of 1847, public
+         health laws, Germany's Anti-Socialist Laws, the German Social Democratic Party, Pope Leo XIII's encyclical Rerum Novarum, or Lloyd George's budget of
+         1909. It must be different from the evidence used for context.""",
          """For at least two documents, explains how the author's point of view, purpose, situation or audience matters to your argument. “Bismarck was a conservative” does not earn it.
          “Bismarck wanted workers to look to the emperor and not to the socialists, so he presents insurance as the duty of a monarch” does.""",
          """Shows complexity in one of these ways: explains that people reached the same policy for opposite reasons; compares countries; shows limits, such as who was left out; or uses all seven
@@ -1041,22 +1054,27 @@ APEURO = [
          he chose the strongest word he could find. Samuel Smiles gave the more usual view in 1859. Help from outside made people “comparatively
          helpless,” he argued, and no law could make “the idle industrious” (Document 2). His book sold in great numbers, which suggests how widely the ideal of self-help was shared. Even then practice had begun to depart from it: the Ten Hours Act of 1847 had limited the working day of women and young people in British textile mills.
 
-         From the 1860s the idea of a more active state spread from socialists to governments. Lassalle mocked the liberal state as a policeman who only prevents robbery and said that its real
-         purpose was to help people reach what they could not reach alone (Document 3). Twenty years later Bismarck, no friend of socialism, used similar language. He told the Reichstag that
-         a state could be held responsible “also for the things it does not do,” and he rejected the free-market rule of letting the weak be crushed (Document 4). His situation explains this. His government had banned socialist meetings and newspapers in 1878, and he hoped that insurance would tie workers to the emperor and draw them away from the Social Democrats. He therefore
-         described welfare as the care of a father for his country and not as a right that workers could claim. Socialists and conservatives had come to support similar measures for opposite reasons.
+         From the 1860s the idea of a more active state spread from socialists to governments. Lassalle mocked the liberal state as a policeman who only prevents
+         robbery and said that its real purpose was to help people reach what they could not reach alone (Document 3). Twenty years later Bismarck, no friend of
+         socialism, used similar language. He told the Reichstag that a state could be held responsible “also for the things it does not do,” and he rejected the
+         free-market rule of letting the weak be crushed (Document 4). His situation explains this. His government had banned socialist meetings and newspapers in
+         1878, and he hoped that insurance would tie workers to the emperor and draw them away from the Social Democrats. He therefore spoke of “the father of his
+         country” looking after the weak, and in this passage he mentions no right that workers could claim. Lassalle and Bismarck wanted an active state for
+         nearly opposite reasons.
 
-         The laws that followed show how far the idea traveled. Germany had sickness, accident and old-age insurance by 1889, and Austria, Norway, Britain and France passed laws of their own before
-         1914 (Document 6). The table also shows that acceptance was uneven. Britain, the first industrial country, had no national pension until 1908 and no sickness insurance until 1911. 
+         The laws that followed show how far the idea traveled. Germany had sickness, accident and old-age insurance by 1889, and Austria, Norway, Britain and
+         France passed laws of their own before 1914 (Document 6). The table also shows that acceptance was uneven. Britain, the first industrial country, had no
+         national pension until 1908 and no sickness insurance until 1911.
 
          Many workers were still left out. Clementina Black argued in 1907 that free competition led to starvation wages as surely as poison led to death, and she asked for a legal minimum
          wage (Document 5). As a campaigner for badly paid women, she compared the market to a law of nature in order to answer those who said that it must not be touched. A working-class wife wrote a few years later that she had gone out to work while pregnant and
          believed that heavy work had cost her first baby's life (Document 7). She wanted state maternity homes, but “not a workhouse system,” a reminder that many poor people feared the help
          that the state already offered. Both writers took it for granted that the state could and should act. Their complaint was that it had not done enough.
 
-         By 1914, then, the argument had moved a long way from Smiles. In the leading industrial countries the question was no longer whether the state should do anything for workers but how much
-         it should do and who should pay. Acceptance had limits. Insurance usually required workers to contribute, women and casual laborers were often not covered, and governments cared about order as
-         much as justice. The state's responsibility had been accepted as a safeguard for the existing society, and few of those in power had accepted it as an equal right.""",
+         By 1914, then, the argument had moved a long way from Smiles. Governments in the leading industrial countries had accepted that they owed workers some
+         protection, and reformers now argued about how much. Acceptance had limits. The laws in Document 6 covered particular risks, the writers of Documents 5
+         and 7 were still asking for more, and Bismarck, who began it all, had cared about order at least as much as justice. Few of those in power thought of
+         state help as something every worker had a right to.""",
          ["Document 2 disagrees with most of the others. Use it to show what had to change.",
           "Look for people who want the same policy for different reasons. That is a good route to the complexity point.",
           "The table can support a comparison of countries as well as a trend."]),
@@ -1090,13 +1108,15 @@ APEURO = [
          books. It also tried to control reading through the Index of Prohibited Books, first issued by the papacy in 1559. The need for such a list shows that Church leaders believed that books were
          changing minds, and the spread of banned works from Dutch presses shows that the list could not be fully enforced.
 
-         Intellectual life changed more slowly but as deeply. Copernicus published his theory of a sun-centered universe in 1543, and astronomers in several countries could work from identical diagrams and tables.
-         Later Kepler and Galileo could test and correct a book that all of them owned. When the Church condemned Galileo in 1633, his work was soon printed abroad. In 1665 the secretary of the Royal Society in London began to publish the Philosophical Transactions, so that experiments could be reported, repeated and criticized by people who never met. Knowledge came to depend on evidence shown to a public of
-         readers and less on the authority of ancient writers.
+         Intellectual life changed more slowly but as deeply. Copernicus published his theory of a sun-centered universe in 1543, and astronomers in several
+         countries could work from identical diagrams and tables. Kepler and Galileo later built on a text that had reached scholars across the continent. When the
+         Church condemned Galileo in 1633, his work was soon printed abroad. In 1665 the secretary of the Royal Society in London began to publish the
+         Philosophical Transactions, so that experiments could be reported, repeated and criticized by people who never met. Knowledge came to depend more on
+         evidence shown to a public of readers and less on the authority of ancient writers.
 
-         By the early eighteenth century new places had joined the printed page. In coffeehouses in London and salons in Paris people of different ranks discussed newspapers and books, and writers such as Voltaire reached
-         readers across borders. This public was small and mostly well off. In the countryside, where most Europeans lived, religious life still followed the parish calendar, and people learned
-         more by ear than by reading. Belief in witchcraft was spread by printed books too, which is a reminder that print carried errors as easily as discoveries.
+         By the early eighteenth century new places had joined the printed page. In coffeehouses in London and salons in Paris people of different ranks discussed
+         newspapers and books, and writers such as Voltaire reached readers across borders. This public was small and mostly well off. In the countryside, where
+         most Europeans lived, religious life still followed the parish calendar, and people learned more by ear than by reading.
 
          New ways of spreading ideas therefore transformed religious life within a few decades and intellectual life over two centuries. They broke the ability of any one institution to decide what educated
          people might think. Their effects depended on rulers who protected or punished writers, and they had only begun to reach the majority by 1750.""",
@@ -1121,9 +1141,10 @@ APEURO = [
          great extent between 1815 and 2001. It joined small states together in the nineteenth century and split large ones in the twentieth. It rarely succeeded without help, however. National movements
          reached their goals mostly when war or the collapse of an empire opened the way.
 
-         The failures of 1848 show what nationalism could not do alone. Liberals and students in Frankfurt wrote a constitution for a united Germany, and Italians and Hungarians rose against Austrian rule.
-         The Frankfurt parliament had no army, and when it offered the crown to the king of Prussia he refused it. Austrian and Russian troops put down the Hungarians. National feeling was strong among educated people
-         in the towns, but it did not control soldiers or taxes.
+         The failures of 1848 show what nationalism could not do alone. An elected parliament in Frankfurt wrote a constitution for a united Germany, and Italians
+         and Hungarians rose against Austrian rule. The Frankfurt parliament had no army, and when it offered the crown to the king of Prussia he refused it.
+         Austrian and Russian troops put down the Hungarians. National feeling was strong among educated people in the towns, but it did not control soldiers or
+         taxes.
 
          Unification came when states with armies used that feeling. Count Cavour, prime minister of Piedmont, made an alliance with France and fought Austria in 1859, while Garibaldi's volunteers took the
          south in 1860. In Germany Bismarck defeated Denmark, Austria and France in three wars between 1864 and 1871. He cared more about the power of Prussia than about the German nation, yet he needed
@@ -1140,8 +1161,9 @@ APEURO = [
          1957. In eastern Europe Soviet power froze the map. When that power failed, national movements returned. The Baltic states, Ukraine and others left the Soviet Union in 1991, East and West Germany
          united in 1990, and Yugoslavia broke up in wars that included the killing of civilians to create areas with a single ethnic group. Once more the timing depended on the weakness of a larger power.
 
-         Nationalism was therefore the most important single force in redrawing the map of Europe after 1815, and it made states and unmade them. It set the goals. Armies, great powers and collapsing
-         empires decided when those goals were reached, and the European Union shows that some Europeans had learned to look for safety beyond the nation.""",
+         Nationalism was therefore the most important single force in redrawing the map of Europe after 1815, and it made states and unmade them. It set the goals,
+         while armies, great powers and collapsing empires decided when they were reached. The states that formed the European Economic Community kept their
+         borders and shared some of their powers, so nationalism had lost part of its force in the west by the time it broke up Yugoslavia.""",
          ["Separate nationalism that joined states from nationalism that divided them.",
           "The prompt asks about the map: borders and states. Keep each example tied to that."]),
 
@@ -1163,8 +1185,9 @@ APEURO = [
          Scientific Revolution, or the growth of armies and tax systems.""",
          """Correctly describes what at least three of the seven documents say or show about royal power, in your own words.""",
          """Uses at least four documents, each correctly, to support a claim of yours about change or continuity in ideas about royal power.""",
-         """Brings in at least one specific fact that is not in the documents and connects it to the argument. Accept Bossuet's defense of divine right, the revocation of the Edict of Nantes, Montesquieu's
-         separation of powers, Frederick II or another enlightened ruler, the American Revolution, or the calling of the Estates-General in 1789.""",
+         """Brings in at least one specific fact that is not in the documents and connects it to the argument. Accept Bossuet's defense of divine right, the
+         revocation of the Edict of Nantes, Montesquieu's separation of powers, Frederick II or another enlightened ruler, the American Revolution, or what
+         happened at the Estates-General of 1789 (Document 6 gives only its date). It must be different from the evidence used for context.""",
          """For at least two documents, explains how the author's point of view, purpose, situation or audience matters to your argument. “Voltaire was French” does not earn it. “Voltaire praised England in order to
          criticize France, so he makes the English system look more balanced than it was” does.""",
          """Shows complexity in one of these ways: separates ideas from practice; explains how the same idea, such as a contract, led to opposite conclusions; compares countries; or uses all seven documents, or
@@ -1173,19 +1196,25 @@ APEURO = [
          and tax systems to match the claim. Between 1640 and 1789 ideas about the basis of royal power changed to a great extent. Writers moved the source of authority from God to the consent of the people, and some of
          them decided that a king who broke his trust could be removed. Practice changed much less. Outside Britain most kings in 1780 still ruled with few legal limits.
 
-         The older view appears in the book published for Charles I in 1649. It declares that nothing but God stands above the king and that no coronation oath can force him to approve whatever Parliament asks (Document
-         1). The book came out just after his execution and was meant to turn a defeated king into a martyr, so it presents the quarrel as a matter of conscience and leaves out the taxes that he
-         had raised without consent. Bishop Bossuet later taught a similar doctrine at the court of Louis XIV. For both, the basis of power was divine, and a king answered for his use of it to God alone.
+         The older view appears in the book published for Charles I in 1649. It declares that nothing but God stands above the king and that no coronation oath can
+         force him to approve whatever Parliament asks (Document 1). The book came out just after his execution and was meant to turn a defeated king into a
+         martyr, so it presents the quarrel as a matter of conscience, and this passage does not mention the taxes that he had raised without consent. Bishop
+         Bossuet later taught a similar doctrine at the court of Louis XIV. For both, the basis of power was divine, and a king answered for his use of it to God
+         alone.
 
-         Hobbes defended strong government on a new basis. He imagined people agreeing with one another to give up the right of governing themselves to one man or one assembly (Document 2). He had left England as its quarrels turned toward civil war, and he feared disorder more than tyranny, which explains why his contract gives the ruler almost everything. The conclusion suited kings, but the reasoning was dangerous to them,
-         since power now came from below. Locke used the same starting point to reach the opposite end. People made governments to preserve their property, he wrote, and rulers who tried to take that property or to enslave them put
-         themselves “into a state of war with the people” (Document 3). Because his book was published after Parliament had replaced James II with William and Mary, it could serve as a defense of what had
-         been done. In forty years the idea of a contract had moved from a reason to obey to a reason to resist.
+         Hobbes defended strong government on a new basis. He imagined people agreeing with one another to give up the right of governing themselves to one man or
+         one assembly (Document 2). He had left England as its quarrels turned toward civil war, and he feared disorder more than tyranny, which explains why his
+         contract gives the ruler almost everything. The conclusion suited kings, but the reasoning was dangerous to them, since power now came from below. Locke
+         used the same starting point to reach the opposite end. People made governments to preserve their property, he wrote, and a government that tried to take
+         that property or to enslave them put itself “into a state of war with the people” (Document 3). Because his book was published after Parliament had
+         replaced James II with William and Mary, it could serve as a defense of what had been done. In forty years the idea of a contract had moved from a reason
+         to obey to a reason to resist.
 
-         In France practice pointed the other way. Saint-Simon described how Louis XIV noticed every courtier at Versailles and punished absence with the words “I do not know them” (Document 4). No law or theory
-         limited the nobles here; the king ruled them by favor and attention. Saint-Simon was a duke who resented the loss of his order's importance, so he may exaggerate, but
-         the pattern he describes fits other evidence. The Estates-General did not meet between 1614 and 1789, Denmark made its king absolute by law in 1665, and Sweden moved back and forth between royal and
-         parliamentary control (Document 6). Ideas of consent had not yet changed most governments.
+         In France practice pointed the other way. Saint-Simon described how Louis XIV noticed every courtier at Versailles and punished absence with the words “I
+         do not know them” (Document 4). He needed no new law to control his nobles, because they depended on his favor. Saint-Simon was a duke who resented the
+         loss of his order's importance, so he may exaggerate, but the pattern he describes fits other evidence. The Estates-General did not meet between 1614 and
+         1789, Denmark made its king absolute by law in 1665, and Sweden moved back and forth between royal and parliamentary control (Document 6). Ideas of
+         consent had not yet changed most governments.
 
          They did change what educated people could imagine. Voltaire praised the English for setting limits “to the power of kings by resisting them” (Document 5). He had been imprisoned in the Bastille before he went to England, and his
          praise was a way to criticize France for French readers, so he passes over how few Englishmen could vote. In 1762 Rousseau went further than Locke. Rulers were only the people's “officers,” who could be set up or pulled down

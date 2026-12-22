@@ -178,3 +178,60 @@ most "X and not Y" sentences and a few abstract verdicts. Concrete statements to
 - The enslaved population by state rests on the one page the first writer read; a second page confirmed only Virginia in 1860.
 - Not looked up: cheap steamship passage, the demand for labor after the Civil War, stagflation's effect on voters, and a
   few names given as acceptable in rubric rows (such as Muller v. Oregon and the Dillingham Commission).
+## Second reader: World and European History
+
+22 December 2026. Read: the seven World and the seven European tasks, by someone who did not write them. **Offline**: no
+page was opened, so nothing below is a new source check. Claims were compared with the tables above, the other files in
+this folder and the tasks' own sources. The module was opened as a whole, so rubrics and answers were in view while the
+prompts were read: this was not a blind reading.
+
+**Errors fixed**
+
+| Task | Problem | Change |
+|---|---|---|
+| dbq-state-and-workers | Dashes in the table said that a country had no law. The reader recalls a Norwegian sickness law of 1909, and the first writer's source table was garbled | The table lists laws only and says that it does not show every one |
+| dbq-critics-of-empire | The rubric accepted the Ghost Dance (North America) for a prompt on Asia and Africa | The Mahdist state in Sudan |
+| dbq-critics-of-empire | The table called its group names "those of the time"; "Black" was not the census's word | Only "Coloured" is explained |
+| dbq-critics-of-empire | Sun Yat-sen stood under "rulers of states"; the essay said the emperor had no interest in elected government | Reworded; the essay says what the passage does not mention |
+| saq-united-nations-growth | The answer gave exact figures (127, 159) that the graph does not print | Rounded |
+| saq-united-nations-growth | OPEC was accepted without limit, though several founders were old states | Only for a newly independent member |
+| saq-mongol-historians | The answer and rubric used Baghdad, which Roosevelt names, while the tip asked for facts from outside | Rubric and tip say what must be added |
+| dbq-state-and-workers | Outside evidence included laws from before 1845; the Poor Law served as context too | 1833 act dropped, Poor Law moved to context |
+| three DBQs | The row on outside evidence did not say that it must differ from the context | Added |
+| dbq-royal-power | The Estates-General of 1789 was accepted as outside evidence, but Document 6 names it | Only what happened there counts |
+| saq-wollstonecraft | The tip said that all three parts had time frames | Reworded |
+| dbq-rulers-and-trade | The essay gave the ruler of Calicut customs income and said that da Gama's writer blamed the merchants; the documents do not | Cut or reworded |
+| leq-nationalism-states | "Liberals and students" wrote the Frankfurt constitution | "An elected parliament" |
+
+**Claims cut or reduced because nobody had looked them up:** wives' property under the Napoleonic Code; American loans called
+back (model answer only); Chinese knowledge sent west; "other travelers" on paper money; film in homes; speed of troops and
+orders in India (Gandhi's own passage on the railways is used); 1989 as the year of East German viewing; who was left out
+of insurance and who paid for it; print and belief in witchcraft.
+
+**Style.** The essays read as good student work for the most part. Sentences that did not (closing maxims, "not X but Y" turns,
+general claims without a case) were rewritten in seven essays; dbq-critics-of-empire was changed only for accuracy. The essays run
+from 565 to 713 words.
+
+**Left in, not looked up** (standard course knowledge that an answer or a rubric row needs):
+
+- World: Indian railways from 1853, telegraph, trains and the Congress; quinine; the terms after the First Opium War; the atomic bombs
+  (the bombings are in fact-world.md) and the Soviet test of 1949; Korea and Vietnam; West German television in the 1980s; Japan's defeat
+  of China in 1895; Mughal office for Rajputs; Ottoman religious communities; Ming officials examined in Confucian texts (hist-world.md confirms the
+  examinations in general); private Chinese trade after 1433; Portuguese passes and Muslim trade after 1500; "Coloured" as an official term.
+- Europe: Cellini; Aquinas and Aristotle; Rousseau on girls' education; the wife's obedience as a legal duty in the Code (the page confirmed the
+  husband's authority); decrees under Hindenburg and the advisers of January 1933; Engels in Manchester; Bismarck's motive;
+  Gutenberg at Mainz; the speed and woodcuts of Luther's pamphlets; Frederick of Saxony; the catechism, Jesuit schools and Dutch presses;
+  low literacy; Austrian and Russian troops in Hungary; Bismarck's three wars; the Compromise of 1867; Sarajevo; the peace treaties;
+  1938; the coal and steel community and the EEC; 1989–91 and Yugoslavia; taxes under Charles I.
+- Names in rubric rows, among them the recall of American loans, the Constitution of 1791 and Olympe de Gouges (the closing of women's clubs in 1793 is
+  confirmed in hist-eu.md).
+
+**For someone with a connection:** the insurance dates against a clean copy of the SSA table (Norway and Austria above all), and the
+list above.
+
+### Checked afterwards
+
+The dates in the insurance table: Germany 1883, 1884 and 1889 (ssa.gov, "Otto von Bismarck"), Austria's
+sickness law of 1888 (VCU Social Welfare History Project) and accident law of 1887, and Norway's accident law
+of 1894 (Andersson and others, *Labor History*, 2022) were found again through a search on 22 December 2026.
+The French dates still rest on one page.
