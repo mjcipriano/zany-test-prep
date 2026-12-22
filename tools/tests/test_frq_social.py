@@ -86,7 +86,7 @@ class Shape(unittest.TestCase):
     def test_graphs_are_30_to_50_percent_of_an_economics_section(self):
         for exam in ("apmacro", "apmicro"):
             drawn = sum(points({"parts": [p]}) for t in S.ITEMS[exam][:3] for p in t["parts"]
-                        if re.search(r"\bDraw\b|[Oo]n your graph|On the grower", p["prompt"]))
+                        if re.search(GRAPH, p["prompt"]))
             self.assertTrue(6 <= drawn <= 10, (exam, drawn))
 
     def test_figures_and_plain_text(self):
@@ -164,6 +164,193 @@ class Economics(unittest.TestCase):
         self.assertEqual(fall / rise, .4)
         self.assertEqual(rise / fall, 2.5)
         self.assertGreater((1 + rise / 100) * (1 - fall / 100), 1)
+
+
+GRAPH = r"\bDraw\b|[Oo]n your graph|On your market graph|On the grower"
+GRAPH_PARTS = [(t["id"], p["label"]) for exam in ("apmacro", "apmicro") for t in S.ITEMS[exam] for p in t["parts"] if re.search(GRAPH, p["prompt"])]
+
+
+class Drawing:
+    """A graph read back from the figure: named curves as polylines, named places on the axes."""
+
+    def __init__(self, fig):
+        self.fig = fig
+        self.x = {t["label"]: t["value"] for t in fig["x_ticks"]}
+        self.y = {t["label"]: t["value"] for t in fig["y_ticks"]}
+        self.lines = {ln["label"]: ln["points"] for ln in fig["lines"] if ln.get("label")}
+        self.arrows = [ln["points"] for ln in fig["lines"] if ln.get("arrows")]
+
+    def at(self, name, x):
+        pts = self.lines[name]
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            if x0 <= x <= x1 and x1 > x0:
+                return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+        raise AssertionError(f"{name} does not reach {x}")
+
+    def slope(self, name):
+        (x0, y0), (x1, y1) = self.lines[name][0], self.lines[name][-1]
+        return y1 - y0 if x0 != x1 else None
+
+
+def drawings(id, label):
+    return [Drawing(p["figure"]) for p in pieces(part(id, label)["answer_stimulus"]) if p["type"] == "figure"]
+
+
+class EconomicsGraphs(unittest.TestCase):
+    def cross(self, g, a, b, x, y=None):
+        """Curves a and b meet above the named place x, at the height of the named place y."""
+        self.assertAlmostEqual(g.at(a, g.x[x]), g.at(b, g.x[x]), delta=.05)
+        if y:
+            self.assertAlmostEqual(g.at(a, g.x[x]), g.y[y], delta=.05)
+
+    def wall(self, g, name, x):
+        """A vertical curve that stands at the named place on the axis."""
+        self.assertEqual({p[0] for p in g.lines[name]}, {g.x[x]})
+
+    def test_every_graph_part_has_a_drawing_and_no_other(self):
+        self.assertEqual(len(GRAPH_PARTS), 17)
+        have = [(t["id"], p["label"]) for tasks in S.ITEMS.values() for t in tasks for p in t["parts"] if "answer_stimulus" in p]
+        self.assertEqual(have, GRAPH_PARTS)
+
+    def test_figures(self):
+        for where in GRAPH_PARTS:
+            for g in drawings(*where):
+                self.assertEqual(figures.validate(g.fig), [], where)
+                self.assertTrue(g.fig["x_label"] and g.fig["y_label"])
+                words = list(g.lines) + [t for t in [*g.x, *g.y] if t != "0"]
+                for w in words:
+                    self.assertIn(w, g.fig["alt"], where)                       # nothing drawn goes unsaid
+                    self.assertLessEqual(len(w), 11, where)
+                for w in g.y:                                                   # room beside the axis title
+                    self.assertLessEqual(figures.text_width(w, 10.5, False), 22, w)
+                xs = sorted(g.x.values())
+                self.assertTrue(all(b - a >= .09 * g.fig["x_max"] for a, b in zip(xs, xs[1:])), where)
+
+    def test_recession(self):
+        g, = drawings("long-recession-spending", "A")
+        self.assertLess(g.slope("AD"), 0)
+        self.assertGreater(g.slope("SRAS"), 0)
+        self.cross(g, "AD", "SRAS", "Y1", "PL1")
+        self.wall(g, "LRAS", "Yf")
+        self.assertGreater(g.x["Yf"], g.x["Y1"])
+
+    def test_loanable_funds(self):
+        g, = drawings("long-recession-spending", "C")
+        self.cross(g, "D1", "S", "Q1", "r1")
+        self.cross(g, "D2", "S", "Q2", "r2")
+        self.assertGreater(g.y["r2"], g.y["r1"])
+        (a, b), = g.arrows
+        self.assertGreater(b[0], a[0])
+
+    def test_reserves(self):
+        g, = drawings("short-ample-reserves", "B")
+        self.wall(g, "SR", "Q1")
+        self.assertGreater(g.y["PR2"], g.y["PR1"])
+        for name, rate in (("DR1", "PR1"), ("DR2", "PR2")):
+            start, bend, end = g.lines[name]
+            self.assertGreater(start[1], bend[1])
+            self.assertEqual((bend[1], end[1]), (g.y[rate], g.y[rate]))
+            self.assertTrue(bend[0] < g.x["Q1"] < end[0])                        # ample: supply crosses the flat part
+        (a, b), = g.arrows
+        self.assertGreater(b[1], a[1])
+
+    def test_phillips(self):
+        g, = drawings("short-phillips-tavara", "B")
+        self.wall(g, "LRPC", "6.5%")
+        self.assertLess(g.slope("SRPC"), 0)
+        self.assertAlmostEqual(g.at("SRPC", g.x["6.5%"]), g.y["3%"], delta=.01)
+        x, = g.fig["points"]
+        self.assertEqual((x["x"], x["y"], x["label"]), (5, 5, "X"))
+        self.assertAlmostEqual(g.at("SRPC", 5), 5, delta=.01)
+        for axis in (g.x, g.y):                                                 # the axes are to scale
+            for name, value in axis.items():
+                self.assertEqual(float(name.rstrip("%")), value)
+
+    def test_energy_shock(self):
+        g, = drawings("long-energy-shock", "A")
+        self.cross(g, "AD", "SRAS1", "Yf", "PL1")
+        self.wall(g, "LRAS", "Yf")
+        self.cross(g, "AD", "SRAS2", "Y2", "PL2")
+        self.assertGreater(g.y["PL2"], g.y["PL1"])
+        self.assertLess(g.x["Y2"], g.x["Yf"])
+        (a, b), = g.arrows
+        self.assertLess(b[0], a[0])
+
+    def test_money_market(self):
+        g, = drawings("long-energy-shock", "C(ii)")
+        for ms, m, i in (("MS1", "M1", "i1"), ("MS2", "M2", "i2")):
+            self.wall(g, ms, m)
+            self.assertAlmostEqual(g.at("MD", g.x[m]), g.y[i], delta=.01)
+        self.assertGreater(g.x["M2"], g.x["M1"])
+        self.assertLess(g.y["i2"], g.y["i1"])
+        (a, b), = g.arrows
+        self.assertGreater(b[0], a[0])
+
+    def test_ferry(self):
+        one, two, three, four = (drawings("long-ferry-monopoly", f"A({n})")[0] for n in ("i", "ii", "iii", "iv"))
+        for g in (one, two, three, four):
+            self.cross(g, "MR", "MC", "Qm")
+            self.assertEqual(g.lines["MR"][0], g.lines["D"][0])
+            self.assertLess(g.at("MR", 2), g.at("D", 2))
+        for g in (two, three, four):
+            self.assertAlmostEqual(g.at("D", g.x["Qm"]), g.y["Pm"], delta=.01)
+        for g in (three, four):
+            self.assertAlmostEqual(g.at("ATC", g.x["Qm"]), g.y["C"], delta=.05)
+            self.assertLess(g.y["C"], g.y["Pm"])
+            low = min(g.lines["ATC"], key=lambda p: p[1])
+            self.assertAlmostEqual(g.at("MC", low[0]), low[1], delta=.05)
+            r, = g.fig["regions"]
+            self.assertEqual({tuple(p) for p in r["points"]}, {(x, y) for x in (0, g.x["Qm"]) for y in (g.y["C"], g.y["Pm"])})
+        self.cross(four, "MC", "D", "Qs")
+        self.assertGreater(four.x["Qs"], four.x["Qm"])
+        self.assertNotIn("Pm", one.y)                                           # a drawing does not give away the next part
+        self.assertNotIn("ATC", two.lines)
+        self.assertNotIn("Qs", three.x)
+
+    def test_hiring(self):
+        market, shop = drawings("short-hiring-frames", "D")
+        self.cross(market, "DL", "SL", "L1", "$70")
+        self.assertGreater(market.slope("SL"), 0)
+        self.cross(shop, "MRP", "SL = MFC", "4", "$70")
+        self.assertEqual(shop.slope("SL = MFC"), 0)
+        self.assertLess(shop.slope("MRP"), 0)
+        self.assertEqual(shop.y["$70"], market.y["$70"])
+
+    def test_fertilizer(self):
+        g, = drawings("short-fertilizer-lake", "A")
+        self.cross(g, "D = MSB", "S = MPC", "Qm", "Pm")
+        self.cross(g, "D = MSB", "MSC", "Qs", "Ps")
+        self.assertEqual((g.x["Qs"], g.x["Qm"]), (4, 5))                         # 40,000 and 50,000 bags, in ten thousands
+        for x in (1, 4, 7):
+            self.assertAlmostEqual(g.at("MSC", x) - g.at("S = MPC", x), 6)
+
+    def test_tulips(self):
+        market, first = drawings("long-tulip-losses", "A(i)")
+        self.cross(market, "D", "S1", "Q1", "P1")
+        growers = [first] + [drawings("long-tulip-losses", f"A({n})")[0] for n in ("ii", "iii", "iv")]
+        for g in growers:
+            self.assertEqual({p[1] for p in g.lines["P1 = MR = D"]}, {market.y["P1"]})
+        for g in growers[1:]:
+            self.cross(g, "MC", "P1 = MR = D", "q1")
+        for g in growers[2:]:
+            q = g.x["q1"]
+            self.assertTrue(g.at("AVC", q) < g.y["P1"] < g.at("ATC", q))
+            for name, bottom in (("AVC", 5), ("ATC", 7.5)):                      # MC passes through both lowest points
+                low = min(p[1] for p in g.lines[name])
+                self.assertAlmostEqual(g.at(name, bottom), low, delta=.02)
+                self.assertAlmostEqual(g.at("MC", bottom), low, delta=.05)
+        last = growers[3]
+        r, = last.fig["regions"]
+        self.assertEqual({tuple(p) for p in r["points"]}, {(x, y) for x in (0, last.x["q1"]) for y in (last.y["P1"], last.y["C"])})
+        self.assertAlmostEqual(last.at("ATC", last.x["q1"]), last.y["C"], delta=.05)
+        after, = drawings("long-tulip-losses", "C(ii)")
+        self.cross(after, "D", "S1", "Q1", "P1")
+        self.cross(after, "D", "S2", "Q2", "P2")
+        self.assertGreater(after.y["P2"], after.y["P1"])
+        self.assertLess(after.x["Q2"], after.x["Q1"])
+        self.assertAlmostEqual(after.y["P2"], min(p[1] for p in last.lines["ATC"]), delta=.02)   # long run: zero profit
+        (a, b), = after.arrows
+        self.assertLess(b[0], a[0])
 
 
 class Psychology(unittest.TestCase):

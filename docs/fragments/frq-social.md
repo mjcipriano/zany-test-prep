@@ -59,8 +59,8 @@ approximation) and check that the table of stress scores fits r = −.46.
 
 ## Limits
 
-- The format has no place for a figure in a model answer, so each graph is described in words that say where
-  every curve, crossing and label goes. A `figure` on a part's answer would serve students better.
-- The population pyramid was looked at in a rough drawing made from its own coordinates, not in the app. The
-  other three figures were not looked at.
+- Every economics part that asks for a drawn graph has one with its model answer (`answer_stimulus`): 17 parts,
+  19 figures. The two pairs of side-by-side graphs are shown one under the other, since a phone is too narrow for both.
+- The population pyramid and the 19 economics graphs were looked at in rough drawings made from their own
+  coordinates, not in the app. The other three figures were not looked at.
 - No second reader has answered the tasks blind.
