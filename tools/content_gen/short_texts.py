@@ -22,6 +22,11 @@ Authoring rules, beyond docs/question-rules.md:
 """
 from __future__ import annotations
 
+import importlib
+import random
+import zlib
+from pathlib import Path
+
 from .util import mc
 
 WIC_PROMPT = "Which choice completes the text with the most logical and precise word or phrase?"
@@ -939,13 +944,58 @@ def bodies(rng, ceiling=1.0):
 
     _batch(rng, add, WORDS, COMPLETIONS, EVIDENCE, IDEAS, POEMS, NOTES)
     _batch(rng, add, second.WORDS, second.COMPLETIONS, second.EVIDENCE, second.IDEAS, [], second.NOTES)
-    for tier, title, one, two, ask, right, wrong, why in second.PAIRS:
+    _pairs(rng, add, second.PAIRS)
+    # The third batch: one stream per module, so that a new module changes no earlier question.
+    for part in _third_batch():
+        own = random.Random(zlib.crc32(part.__name__.rsplit(".", 1)[-1].encode()))
+        get = lambda name: getattr(part, name, [])
+        _batch(own, add, get("WORDS"), get("COMPLETIONS"), get("EVIDENCE"), get("IDEAS"), [], get("NOTES"))
+        _pairs(own, add, get("PAIRS"))
+        _figures(own, add, get("GRAPHS"))
+        _literature(own, add, get("LITERATURE"))
+    return out
+
+
+# Modules of the third batch, in order. Append new ones at the end.
+THIRD = ["short_texts3_craft", "short_texts3_ideas", "short_texts3_evidence", "short_texts3_notes"]
+
+
+def _third_batch():
+    here = Path(__file__).parent
+    return [importlib.import_module(f"{__package__}.{name}") for name in THIRD if (here / f"{name}.py").exists()]
+
+
+def _figures(rng, add, items):
+    """A short text with a table, bar graph or line graph: which choice uses the data to complete the
+    text, or to support or weaken a claim (Command of Evidence, quantitative)."""
+    for tier, title, text, display, ask, right, wrong, why in items:
+        options, ci, notes = _shuffled(rng, right, wrong, why)
+        stimulus = {"type": "set", "title": title, "parts": [display, {"type": "passage", "text": text}]}
+        add("quantitative_evidence", tier,
+            mc(ask, options, ci, notes, subskill="quantitative_evidence", qtype="passage_reading", explanation=why,
+               tags=["reading", "evidence", "short-text", "form:graph"], est=85, stimulus=stimulus))
+
+
+def _literature(rng, add, items):
+    """Excerpts of published fiction, drama and verse in the public domain, with a credit line."""
+    for skill, tier, title, text, credit, ask, right, wrong, why in items:
+        sub, tag = {"main_idea": ("central_idea", "main-idea"), "text_structure_purpose": ("overall_structure", "structure"),
+                    "inferences": ("implied_meaning", "inference"), "command_of_evidence": ("textual_evidence", "evidence"),
+                    "words_in_context": ("vocabulary", "vocabulary")}[skill]
+        options, ci, notes = _shuffled(rng, right, wrong, why)
+        add(skill, tier,
+            mc(ask, options, ci, notes, subskill=sub, qtype="passage_reading", explanation=why,
+               tags=["reading", tag, "short-text", "form:literature", "literature"], est=80,
+               stimulus=_text(title, f"{text}\n\n{credit}")))
+
+
+def _pairs(rng, add, pairs):
+    for tier, title, one, two, ask, right, wrong, why in pairs:
         options, ci, notes = _shuffled(rng, right, wrong, why)
         stimulus = {"type": "paired_passages", "title": title, "text": one, "text_b": two}
         add("cross_text_connections", tier,
             mc(ask, options, ci, notes, subskill="compare_viewpoints", qtype="passage_reading", explanation=why,
                tags=["reading", "cross-text", "short-text", "form:pair"], est=90, stimulus=stimulus))
-    return out
 
 
 def _batch(rng, add, words, completions, evidence, ideas, poems, notes_sets):

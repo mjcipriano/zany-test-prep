@@ -30,8 +30,9 @@ def subskills(families: dict, skill: str) -> list[str]:
     rng = random.Random(11)
     found = set()
     for exam, rows in ap_data.load().items():
-        if any(s == skill for s, _, _ in rows):
-            found.add(ap_data.SUB_OF.get(exam, ap_data.SUB))
+        for s, fn, _ in rows:
+            if s == skill:
+                found.add(getattr(fn, "sub", None) or ap_data.SUB_OF.get(exam, ap_data.SUB))
     for diff in registry.DIFFICULTIES:
         for fn in families[skill][diff]:
             for _ in range(25):

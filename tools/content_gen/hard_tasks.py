@@ -1,0 +1,26 @@
+"""Questions for the hard tier that take several steps or a choice of method (docs/gap-report.md, B).
+
+Families live in ``hard_<group>.py`` (listed in ``ap_data.HARD``) and are registered with
+``hard(exam_id, (skill, family, count), ...)``. They are generated like the data questions
+(ap_data.py): after everything else, from a random stream of their own, only at the hard
+tier, with the tag ``multistep``, which practice tests ask for by number.
+"""
+from __future__ import annotations
+
+from .ap_data import ask as _ask, course
+
+TAG = "multistep"
+SUB = "multistep"
+
+
+def ask(rng, prompt, right, wrong, why, stim=None, **kw):
+    """Four options from the right answer and at least three ``(wrong, note)`` pairs. Numeric
+    options are spread by rank unless ``rank=False``. See ap_data.ask."""
+    kw.setdefault("est", 120)
+    return _ask(rng, prompt, right, wrong, why, stim, tag=TAG, sub=SUB, qtype="multi_step_math" if stim is None else "data_interpretation", **kw)
+
+
+def hard(exam_id, *rows):
+    for skill, fn, count in rows:
+        fn.sub = SUB
+        course(exam_id, (skill, fn, {"hard": count}))

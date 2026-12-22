@@ -25,7 +25,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_gen import registry, util, passages, rw_gen, short_texts, short_texts2  # noqa: E402
-from content_gen import act_essays, act_science_sets, ap_data  # noqa: E402
+from content_gen import act_essays, act_science_sets, ap_data, free_response  # noqa: E402
 from content_gen.exam_plans import PLANS, ExamPlan, SkillSpec  # noqa: E402
 from content_gen.util import item_signature, item_signature_full, item_signature_stem  # noqa: E402
 
@@ -344,6 +344,8 @@ class Builder:
             self.build_passage_set_bank()
         if self.plan.short_texts:
             self.build_short_texts()
+        if self.plan.exam_id in ("apush", "apworld", "apeuro"):
+            self.build_history_sets()
         if self.plan.english_essays:
             self.build_essay_sets()
         if self.plan.science_sets:
@@ -400,6 +402,11 @@ class Builder:
             self.seen.add(item_signature(body))
             qs.append(self.finalize(body, skill, lid, f"{lid}-b{len(qs) + 1:04d}", diff))
             self.bank_files[f"{lid}-bank"] = (domain, qs)
+
+    def build_history_sets(self):
+        """AP history source sets (history_sets.py): one bank file per set of three questions."""
+        from content_gen import history_sets
+        self._authored_sets(history_sets.build_sets(self.plan.exam_id), next(iter(self.plan.domain_slug)), "source set")
 
     def build_essay_sets(self):
         """ACT English essays (act_essays.py): one bank file per essay, its ten questions in
@@ -484,6 +491,7 @@ class Builder:
             bpath = exam_dir / "questions" / "bank" / slug / f"{stem}.json"
             bpath.write_text(json.dumps(qs, indent=2, ensure_ascii=False) + "\n")
             manifest["bank"].append(str(bpath.relative_to(exam_dir)))
+        free_response.write(self.plan.exam_id, exam_dir)
         (exam_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
     def summary(self) -> str:
