@@ -123,7 +123,7 @@ No answer key changed.
 
 AP Human Geography, AP Psychology, SAT, PSAT, PSAT 8/9 and ACT were regenerated and compared with the committed
 bank by script. No question was added or removed. Changed: 43, 12, 5, 5, 0 and 5; each differs only by the
-rewordings above, except one Human Geography question on colonialism, whose third wrong option was drawn again.
+rewordings above, except one Human Geography question on colonialism, whose options also come in a different order.
 The validator passes for all six; right answer longest in 26% (Human Geography) and 25% (Psychology).
 
 ## Counts
