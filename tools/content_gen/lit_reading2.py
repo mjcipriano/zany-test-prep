@@ -1358,7 +1358,7 @@ _p("hard", "prose", "dalloway", "from Mrs. Dalloway", "Virginia Woolf, 1925", [
      ["showing that she is standing again at Bourton", "proving that the doors of her London house squeak too",
       "suggesting that her hearing has sharpened with age"],
      "The hinges of her London doors set off the memory, and the old squeak is heard in the present tense of her thought."),
-    ("fn", "For three sentences the narration gives the thoughts of Scrope Purvis, whom Clarissa never sees. The shift mainly serves to",
+    ("fn", "For two sentences the narration gives the thoughts of Scrope Purvis, whom Clarissa never sees. The shift mainly serves to",
      "show her from outside, as she cannot see herself",
      ["introduce the man who will be the hero of the story", "prove that her neighbors dislike and avoid her",
       "explain why she stiffens as the van goes past"],

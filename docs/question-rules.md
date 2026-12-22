@@ -193,6 +193,12 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - A concession item ("Although A, B") is wrong if "Because A, B" also makes sense:
   "the museum is free / it relies entirely on donations" did, and so did the glacier and
   the greener valley. Read each pair with "Because" before keeping it.
+- A new hand-written set is answered blind before release, with `tools/dev/blind_sheet.py`,
+  by a reader who has not seen the keys, who also writes down every doubt. In the first
+  such reading all 610 keys held, and the doubts found six flaws that the comparison
+  could not: a wrong option that was also standard English ("the vividest of all the
+  reds"), a sentence that fitted two places in its paragraph, a stem that miscounted the
+  sentences it asked about (`docs/second-reading.md`).
 - Facts are looked up, not remembered. Each hand-written claim about the real world is
   checked against a source and entered in `docs/fact-checks.md`; where the source says
   less than the draft, the draft is cut down to the source. A finding that follows the
