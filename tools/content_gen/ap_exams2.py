@@ -46,15 +46,15 @@ CONCEPT_COURSES = [
      "The rest test causes, effects, chronology and short source passages. On the real exam every question belongs "
      "to a set. The short-answer and essay parts are practiced separately, from the home screen.\n", {}),
     ("bio_gen", "apbio", "AP Bio", "AP Biology", "Cells, genes, evolution & ecology", 20261219,
-     ("biology", "Biology"), "bio", [("Section I · Multiple choice", 60, 90, {"quotas": [{"tag": "data-question", "count": 27}]})],
-     "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes. The first 33 ask you to define "
-     "concepts, apply them to situations and do the course's standard calculations; the last 27 use tables, graphs, "
-     "pedigrees and cladograms. Free-response tasks are practiced separately, from the home screen.\n", {}),
+     ("biology", "Biology"), "bio", [("Section I · Multiple choice", 60, 90, {"quotas": [{"tag": "data-question", "count": 27}, {"tag": "multistep", "count": 6}]})],
+     "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes. The first 27 ask you to define "
+     "concepts, apply them to situations and do the course's standard calculations; the next 27 use tables, graphs, "
+     "pedigrees and cladograms; the last six take several steps. Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("env_gen", "apes", "AP Enviro", "AP Environmental Science", "Ecosystems, resources & pollution", 20261221,
-     ("environmental_science", "Environmental Science"), "env", [("Section I · Multiple choice", 80, 90)],
+     ("environmental_science", "Environmental Science"), "env", [("Section I · Multiple choice", 80, 90, {"quotas": [{"tag": "multistep", "count": 8}]})],
      "This mirrors the multiple-choice section of the exam: 80 questions in 90 minutes. Questions ask you to define "
      "concepts, recognize them in situations, do the course's standard calculations and read data tables and "
-     "graphs. The real exam also uses maps and diagrams, which are not drawn here. Free-response tasks are practiced "
+     "graphs; the last eight take several steps. The real exam also uses maps and diagrams, which are not drawn here. Free-response tasks are practiced "
      "separately, from the home screen.\n", {}),
     ("macro_gen", "apmacro", "AP Macro", "AP Macroeconomics", "Output, prices, money & trade", 20261222,
      ("macroeconomics", "Macroeconomics"), "mac", [("Section I · Multiple choice", 60, 70, {"quotas": [{"tag": "reasoning", "count": 18}]})],

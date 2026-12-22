@@ -248,10 +248,10 @@ COURSES = [
             ("oscillations", "Unit 7 · Oscillations", ["shm_period", "shm_energy"]),
             ("fluids", "Unit 8 · Fluids", ["pressure_buoyancy", "fluid_flow"])],
            # 42 questions in 85 minutes from the May 2027 exam on (40 in 80 before).
-           [("Section I · Multiple choice", 42, 85, {"quotas": [{"tag": "reasoning", "count": 14}]})],
+           [("Section I · Multiple choice", 42, 85, {"quotas": [{"tag": "reasoning", "count": 14}, {"tag": "multistep", "count": 6}]})],
            "This mirrors the multiple-choice section of the exam: 42 questions in 85 minutes, calculator allowed. "
-           "The last 14 ask for reasoning rather than a calculation: how one quantity depends on another, answers "
-           "in symbols, and claims with their reasons. Free-response tasks are practiced separately, from the home screen.\n", bank_per_tier=16, stems=True),
+           "The last 20 are 14 that ask for reasoning rather than a calculation (how one quantity depends on another, "
+           "answers in symbols, and claims with their reasons) and six that take several steps. Free-response tasks are practiced separately, from the home screen.\n", bank_per_tier=16, stems=True),
     Course("apchem", "AP Chem", "AP Chemistry", "Atoms to electrochemistry", 20261205,
            ("chemistry", "Chemistry"), "chem",
            [("atomic_structure", "Unit 1 · Atomic Structure & Properties",
@@ -266,9 +266,9 @@ COURSES = [
             ("acids_bases", "Unit 8 · Acids & Bases", ["ph_weak_acids", "buffers_titrations"]),
             ("thermodynamics", "Unit 9 · Thermodynamics & Electrochemistry",
              ["entropy_free_energy", "electrochemistry"])],
-           [("Section I · Multiple choice", 60, 90, {"quotas": [{"tag": "data-question", "count": 20}]})],
+           [("Section I · Multiple choice", 60, 90, {"quotas": [{"tag": "data-question", "count": 20}, {"tag": "multistep", "count": 8}]})],
            "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes, calculator allowed. The "
-           "last 20 use graphs, spectra, particle diagrams and tables. "
+           "last 28 are 20 that use graphs, spectra, particle diagrams and tables, and eight that take several steps. "
            "Any constants or molar masses a question needs are given in it. Free-response tasks are practiced "
            "separately, from the home screen.\n", bank_per_tier=16, stems=True, numeric=False),
     Course("apush", "APUSH", "AP U.S. History", "1491 to the present, period by period", 20261206,
