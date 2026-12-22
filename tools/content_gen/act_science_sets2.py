@@ -31,7 +31,7 @@ WILT = {"Sand": 6, "Loam": 14, "Clay": 26}
 TIDE_HOURS = [0, 3, 6, 9, 12, 15, 18, 21, 24]
 TIDE = {"Harbor A": [12, 8, 4, 8, 12, 8, 4, 8, 12], "Harbor B": [8, 7, 6, 7, 8, 7, 6, 7, 8]}
 SHIPS = {"Fishing boat": 3, "Ferry": 5, "Freighter": 7, "Tanker": 10}
-FRICTION = {"Ice": "0.6", "Waxed wood": "2.0", "Wood": "5.9", "Carpet": "9.8", "Sandpaper": "13.7"}
+FRICTION = {"Ice": "0.6", "Waxed wood": "2.0", "Wood": "5.9", "Carpet": "9.8", "Brick": "13.7"}
 DUCKWEED_LIGHT = {"Blue": 65, "Green": 25, "Red": 70, "White": 80}
 DUCKWEED_DAYS = [0, 7, 14, 21]
 DUCKWEED = {"0 mg/L": [10, 15, 18, 20], "5 mg/L": [10, 30, 80, 120], "20 mg/L": [10, 40, 100, 180]}
@@ -221,7 +221,7 @@ SETS2 = [
              ["9.8 N.", "11.8 N.", "19.6 N.", "27.4 N."], 2,
              ["This is the force on carpet at the mass used in Experiment 2, 2 kg.", "This is the force on wood at 4 kg.",
               "Correct. Doubling the mass doubles the force, and at 2 kg the force on carpet was 9.8 N.",
-              "This is twice the force on sandpaper."],
+              "This is twice the force on brick."],
              "Experiment 1 shows that doubling the mass doubles the force: 2 × 9.8 = 19.6 N."),
             ("experimental_design", "control_purpose",
              "The students pulled the block at a steady speed, not at an increasing one. The most likely reason is that at a "
