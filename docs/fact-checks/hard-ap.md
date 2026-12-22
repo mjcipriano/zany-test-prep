@@ -86,6 +86,7 @@ Statistics). `tools/dev/measure.py` reads hand-written lists only, so this was m
 * In a sampling-plan item, check a cluster option: if each cluster crosses the variable that matters, it is
   a good plan.
 
+<<<<<<< HEAD
 ## Blind reading (Calculus AB, Calculus BC, Precalculus)
 
 A second reader answered the 71, 81 and 70 generated questions from a sheet without keys, before opening the
@@ -117,3 +118,35 @@ were skimmed with their keys in view, not answered blind.
 Left as they are: a few forms stay close to one idea (a limit of f(g(x)) with g constant, a value of k for which
 a rational equation has no solution, a vertical shift of a logarithm); in `speeding_up` the right answer is always
 two intervals; in `series_by_terms` the nth term test is right in two draws of three.
+=======
+## Blind reading: Statistics
+
+22 December 2026. All 74 generated Statistics questions were answered from a sheet without keys, by a reader who
+had not seen the module. All 74 answers agreed with the keys. Every family was then read again in several draws
+with its options and notes. The four hand-written families (biased samples, sampling plans, blocking,
+confounding) were read line by line, since no test derives their keys.
+
+Faults found, and what was changed in the generator:
+
+| Severity | Fault | Change |
+|---|---|---|
+| Key could be wrong | "Which study has the smallest P-value" was keyed by the greatest t although the samples differ in size: 9 of 3,000 draws had the wrong key (none on the sheet) | P-values are computed from the t distribution, and must differ by a clear factor; the test computes them by another integral |
+| Second answer defensible | Blocking: each plot gets one fertilizer this season and the other the next. That separates sunlight from fertilizer | Replaced; the complete random assignment without blocks is now the near miss |
+| Second answer defensible | Hotels: "all hotels attract the same mix of guests", so the 6 nearest hotels could be defended | Now 6 random hotels, but only the guests who stop to talk |
+| Cue | "Which statement interprets the number 4": only the key held a 4 (also 71%, −3.5) | Every option uses the number asked about |
+| Cue | Confounding: only the key named another variable | Wrong reasons now name a cause of one variable, or something that would make the correlation negative |
+| Cue | "How large is the mean difference?" beside "interval for a mean difference" | Reworded |
+| Ruled out at sight | Slopes with the wrong sign for a stated direction, a mean offered as a standard deviation, −118.8 or $57.78 as an answer, "assignment is no longer needed" where the stem assigns at random | Removed or replaced |
+| Setting | A seed company that claims 20% of its seeds sprout; 3 prizes on an average raffle ticket; 57-ounce loaves; pages read in a week with a standard deviation of 4; incomes "strongly skewed" with σ a fifth of μ; swimming times 2.5 standard deviations from the mean at 60% of it; young adults renting less than older ones | Each setting has its own plausible range or percents |
+| Notes | "Check both percents with this value" and the like, shared by several filler options | Fillers replaced by named slips, or by a note that says what the value would lead to |
+| Idea not tested | Percent of sample means: the mistake of using σ gave 34.5%, which the empirical rule cannot give | Samples of 4 and 9 only, so that σ and σ/n also land on whole standard deviations |
+
+The stratified plan for the school district now says that the samples are in proportion to enrollment. Without
+that, the plain mean of the sample would not estimate the mean of all students.
+
+Run after the changes: 1,200 draws of every family with no mismatch. In the regenerated 74 questions the right
+answer is the longest option in 0.20 and the shortest in 0.21. The regenerated questions were read by the
+person who changed the module, not by a second blind reader. The settings are invented. Their ranges (sprouting rates,
+weights of loaves, swimming times) were set by judgment and not looked up. The questions assume that rents and
+daily breakfasts are more common in the younger group; the numbers printed are invented.
+>>>>>>> agent/rd-hardstats
