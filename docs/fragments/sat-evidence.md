@@ -55,4 +55,19 @@ watt-hour figures match any product, and general statements such as "clay often 
 ## Not done
 
 - No figure was looked at in the app; there is no Flutter here. Sizes are checked in the test.
-- No second reader answered the questions blind. The author reread them in shuffled order.
+- The author reread the questions in shuffled order; a second reader then answered them blind (below).
+
+## Blind reading
+
+A second reader answered all 95 questions from a sheet without keys and wrote down every doubt
+before seeing them. Agreement: 95 of 95. The doubts led to four changes; no key changed:
+
+- "Letters from the Balcony": the biographer was said to explain the composer's withdrawal, and a
+  wrong option (failing hands) gave a rival cause, so it could be defended. The passage now states
+  only the claim that he disliked audiences, and that option was replaced.
+- "The Edge of the Reserve": the text said "fourteen years later" beside a table of 2005 and 2020.
+  It now names the two years.
+- "Ten Minutes on Foot": the text spoke of how far residents travel; the table shows only the share
+  of homes within a ten-minute walk. The text now says that groceries are harder to reach on foot.
+- "A Bridge on Their Backs": a wrong option used 1,000 pounds, a figure not in the table, and could
+  be struck out at sight. It now misreads the 900 that is there.

@@ -259,7 +259,7 @@ READINGS = {
     "A Bridge on Their Backs": [
         (True, "v('Aluminum','Load') == 500 > v('Steel','Load') / 2 and v('Steel','Load') == 900 and v('Aluminum','Weight') == v('Steel','Weight') / 3"),
         (True, "v('Steel','Load') == 900 == 9 * v('Oak','Load') and 1.7 < v('Steel','Load') / v('Aluminum','Load') < 2"),
-        (False, "v('Aluminum','Load') == 900 and v('Steel','Load') == 1000"),
+        (False, "v('Aluminum','Load') == 900 == v('Steel','Load') and v('Aluminum','Weight') == v('Steel','Weight') / 3"),
         (True, "v('Oak','Weight') == 4 < v('Aluminum','Weight') / 2"),
     ],
     "The Emptiest Bus": [
