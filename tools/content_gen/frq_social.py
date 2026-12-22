@@ -1002,7 +1002,7 @@ HUG = [
         table("Income is gross national income per person in U.S. dollars, adjusted for prices. GII is the Gender Inequality Index, which runs from 0 "
               "(women and men fare equally) to 1. TFR is the total fertility rate.", ["", "A", "B", "C"],
               [["Income", "2,900", "14,800", "61,500"], ["GII", "0.56", "0.31", "0.05"], ["TFR", "4.4", "2.0", "1.5"],
-               ["Main export", "Coffee", "Clothing", "Software"]])), parts=[
+               ["Exports", "Coffee", "Clothes", "Software"]])), parts=[
         _part("A", "Using the bar chart, compare the employment structure of Country A with that of Country C.",
               "In Country A most workers are in farming (62%), and 27% are in services. In Country C it is the other way around: 81% work "
               "in services and only 2% in farming.",
