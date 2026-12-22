@@ -1038,7 +1038,7 @@ def _batch(rng, add, words, completions, evidence, ideas, poems, notes_sets):
         for goal, right, wrong in goals:
             why = f"The goal is to {goal}. Only this sentence uses the notes that do so."
             options, ci, rats = _shuffled(
-                rng, right, [(w, f"This is accurate, but it does not {goal}.") for w in wrong], why)
+                rng, right, [w if isinstance(w, tuple) else (w, f"This is accurate, but it does not {goal}.") for w in wrong], why)
             prompt = (f"While researching {topic}, a student took the following notes:\n{block}\n\n"
                       f"The student wants to {goal}. Which choice most effectively uses relevant information from "
                       "the notes to accomplish this goal?")

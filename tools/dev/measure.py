@@ -25,7 +25,7 @@ def options(module):
             yield name, row[-3], [w for w, _ in row[-2]]
     for row in getattr(module, "NOTES", []):
         for _, right, wrong in row[3]:
-            yield "NOTES", right, list(wrong)
+            yield "NOTES", right, [w[0] if isinstance(w, tuple) else w for w in wrong]
 
 
 def shares(rows):

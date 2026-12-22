@@ -13,7 +13,8 @@ dictionary of exam id to a list of
      "stimulus": {...},                    # optional: any stimulus the app can draw; a "set" for several documents
      "parts": [{"label": "A", "prompt": "...",
                 "rubric": [{"points": 1, "text": "what earns the point"}, ...],
-                "answer": "a full model answer for this part"}],
+                "answer": "a full model answer for this part",
+                "answer_stimulus": {...}}],    # optional: a figure shown with the model answer
      "tips": ["..."]}                      # optional: one to three common mistakes
 
 An essay has one part whose rubric has a row per point. A part's points are the sum of its rows.
@@ -55,7 +56,7 @@ def problems(exam_id, tasks, skills=None) -> list:
         if not t["parts"]:
             bad.append(f"{where}: no parts")
         for p in t["parts"]:
-            if set(p) != {"label", "prompt", "rubric", "answer"} or not all(str(p[k]).strip() for k in ("prompt", "answer")):
+            if set(p) - {"answer_stimulus"} != {"label", "prompt", "rubric", "answer"} or not all(str(p[k]).strip() for k in ("prompt", "answer")):
                 bad.append(f"{where} part {p.get('label')}: needs label, prompt, rubric and answer")
             elif not p["rubric"] or any(set(r) != {"points", "text"} or r["points"] < 1 or not r["text"].strip() for r in p["rubric"]):
                 bad.append(f"{where} part {p['label']}: rubric rows need points and text")
