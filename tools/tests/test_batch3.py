@@ -325,7 +325,7 @@ class TwoAnswerAndReadingTests(unittest.TestCase):
         spec = yaml.safe_load((ROOT / "content" / "exams" / "apcsp" / "exam.yaml").read_text())
         (module,) = spec["timed_test"]["modules"]
         self.assertEqual(module["sets"], [{"tag": "reading", "count": 1, "size": 5}])
-        self.assertEqual(module["quotas"], [{"tag": "select-two", "count": 8}])
+        self.assertEqual(module["quotas"], [{"tag": "reasoning", "count": 12}, {"tag": "select-two", "count": 8}])
         bundle = _bundle("apcsp")
         self.assertGreater(sum("select-two" in q["tags"] for q in bundle), 60)
         sets = collections.Counter(t for q in bundle for t in q["tags"] if t.startswith("passage-set:"))

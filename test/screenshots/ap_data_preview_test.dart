@@ -14,8 +14,8 @@ import '../helpers/adaptive_fixtures.dart';
 import '../helpers/fonts.dart';
 
 // Phone previews (360 logical pixels wide, 3x) of the AP questions on data and
-// the reasoning questions: one of each kind of graph, diagram, table and program. Each shot is the whole
-// scrolling column. Written to build/previews/.
+// the reasoning questions: one of each kind of graph, diagram, table and
+// program. Each shot is the whole scrolling column. Written to build/previews/.
 //
 //   flutter test --tags screenshots test/screenshots/ap_data_preview_test.dart
 
