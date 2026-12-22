@@ -335,8 +335,9 @@ def cx_powers(rng, d):
         z = complex(0, 2 * s) ** (k // 2)
         size = 2 ** (k // 2)
         val = _ci(round(z.real), round(z.imag))
-        notes = {_ci(size, 0): "", _ci(-size, 0): "", _ci(0, size): "", _ci(0, -size): ""}
-        ds = [(o, f"The size is right, but (1 {'+' if s > 0 else '−'} i)² = {'' if s > 0 else '−'}2i has to be raised to the power {k // 2}: count the powers of i.") for o in notes if o != val]
+        units = {_ci(size, 0): "1", _ci(-size, 0): "−1", _ci(0, size): "i", _ci(0, -size): "−i"}
+        power = f"{'i' if s > 0 else '(−i)'}{sup(k // 2)}"
+        ds = [(o, f"The size is right, but that takes {power} to be {u}; it is {units[val]}, because the powers of {'i' if s > 0 else '−i'} repeat every 4.") for o, u in units.items() if o != val]
         return ask(rng, f"For i = √(−1), what is the value of (1 {'+' if s > 0 else '−'} i){sup(k)}?", val, ds, f"(1 {'+' if s > 0 else '−'} i)² = 1 {'+' if s > 0 else '−'} 2i − 1 = {'' if s > 0 else '−'}2i. So the power is ({'' if s > 0 else '−'}2i){sup(k // 2)}, and {size} · {f'i{sup(k // 2)}' if s > 0 else f'(−i){sup(k // 2)}'} = {val}.", rank=False, est=100)
     k = rng.randint(41, 99)
     sums = {0: "0", 1: "i", 2: "−1 + i", 3: "−1"}
@@ -407,7 +408,7 @@ def mv_combination(rng, d):
     u, w = [(rng.choice([-5, -4, -3, -2, 2, 3, 4, 5]), rng.choice([-5, -4, -3, -2, 1, 2, 3, 4, 5])) for _ in range(2)]
     k, j = rng.randint(-4, 5), rng.randint(-4, 5)
     det = u[0] * w[1] - u[1] * w[0]
-    need(k, j, abs(k) != abs(j), det)
+    need(k, j, abs(k) != abs(j), det, u[0] != w[0], u[1] != w[1])     # equal coefficients would give a + b at once
     t = (k * u[0] + j * w[0], k * u[1] + j * w[1])
     return nums(rng, f"Let u = {_vec(*u)} and v = {_vec(*w)}. If au + bv = {_vec(*t)} for real numbers a and b, what is the value of a + b?", F(k + j),
                 [(F(k - j), "That is a − b."), (F(k), "That is a alone."), (F(j), "That is b alone."), (F(k * j), "That is the product ab."), (F(-(k + j)), "Check the signs when you eliminate one of the unknowns."), (F(t[0] + t[1], u[0] + w[0] + u[1] + w[1]) if u[0] + w[0] + u[1] + w[1] else None, "Each component gives its own equation; they cannot be added up into one.")],
@@ -532,14 +533,14 @@ def li_best_mix(rng, d):
     a1, b1, a2, b2 = rng.randint(1, 4), rng.randint(1, 4), rng.randint(1, 4), rng.randint(1, 4)
     x, y = rng.randint(3, 9), rng.randint(3, 9)
     H1, H2 = a1 * x + b1 * y, a2 * x + b2 * y
-    p, q = rng.randint(4, 20), rng.randint(4, 20)
+    p, q = 5 * rng.randint(4, 20), 5 * rng.randint(4, 20)       # dollars for several hours of work
     need(a1 * b2 != a2 * b1, a1 > b1, b2 > a2)
     points = [(i, j) for i in range(H1 + H2) for j in range(H1 + H2) if a1 * i + b1 * j <= H1 and a2 * i + b2 * j <= H2]
     val = max(p * i + q * j for i, j in points)
     best = [(i, j) for i, j in points if p * i + q * j == val]
     need(best == [(x, y)])
     xmax, ymax = min(H1 // a1, H2 // a2), min(H1 // b1, H2 // b2)
-    one, two, s1, s2, who = rng.choice([("bowl", "plate", "shaping", "glazing", "A potter"), ("bracelet", "necklace", "cutting", "stringing", "A jeweler"), ("bench", "shelf", "sawing", "sanding", "A carpenter"), ("cake", "pie", "mixing", "decorating", "A baker")])
+    one, two, s1, s2, who = rng.choice([("bowl", "plate", "shaping", "glazing", "A potter"), ("bracelet", "necklace", "cutting", "stringing", "A jeweler"), ("bench", "shelf", "sawing", "sanding", "A carpenter"), ("cake", "pie", "baking", "decorating", "A baker")])
     s = lambda w: {"bench": "benches", "shelf": "shelves"}.get(w, w + "s")
     return nums(rng, f"{who} makes {s(one)} and {s(two)}. Each {one} takes {hrs(a1)} of {s1} and {hrs(a2)} of {s2}, and each {two} takes {hrs(b1)} of {s1} and {hrs(b2)} of {s2}. There are {H1} hours for {s1} and {H2} hours for {s2}. The profit is ${p} on each {one} and ${q} on each {two}. What is the greatest possible total profit?", val,
                 [(p * xmax, f"That is the profit from {xmax} {s(one)} alone."), (q * ymax, f"That is the profit from {ymax} {s(two)} alone."), (p * xmax + q * ymax, f"There is not enough time to make {xmax} {s(one)} and {ymax} {s(two)} together."), (p * (x - 1) + q * y, "One more " + one + " can still be made, for a greater profit."), ((p + q) * min(x, y), f"The numbers of {s(one)} and {s(two)} do not have to be equal."), (p * (x + 1) + q * y, f"That takes one more {one} than the hours allow.")],
@@ -560,7 +561,7 @@ def sys_concurrent(rng, d):
     g = k * x + f * y
     return nums(rng, f"The lines {_eq(a, b, a * x + b * y)}, {_eq(c, e, c * x + e * y)}, and kx + {'' if f == 1 else f}y = {m(g)} all pass through one point. What is the value of k?", F(k),
                 [(F(g - f * x, y), "The coordinates of the common point have changed places."), (F(g + f * y, x), f"Subtract {'' if f == 1 else f}y from both sides; do not add it."), (F(-k), "Check the sign when you divide by x."), (F(x), "That is the x-coordinate of the common point."), (F(y), "That is the y-coordinate of the common point."), (F(g, x), f"The term {'' if f == 1 else f}y has been left out.")],
-                f"The first two equations give the common point ({m(x)}, {m(y)}). Put it in the third: {m(x)}k + {f} · ({m(y)}) = {m(g)}, so {m(x)}k = {m(k * x)} and k = {m(k)}.", pos=False)
+                f"The first two equations give the common point ({m(x)}, {m(y)}). Put it in the third: {m(x)}k {sg(f * y)} = {m(g)}, so {m(x)}k = {m(k * x)} and k = {m(k)}.", pos=False)
 
 
 def sys_pairs(rng, d):
@@ -617,12 +618,12 @@ def wp_current(rng, d):
     t1, t2 = rng.choice([(2, 3), (3, 4), (3, 5), (4, 5), (2, 4), (4, 6), (5, 7), (1, 2), (3, 6)])
     c = rng.choice([1, 2, 3, 4, 5])
     v = F(c * (t1 + t2), t2 - t1)
-    need(v.denominator == 1)
+    need(v.denominator == 1, v <= 30)
     dist = (v + c) * t1
-    boat = rng.choice(["A motorboat", "A ferry", "A canoe"]) if v <= 8 else rng.choice(["A motorboat", "A ferry", "A barge"])
+    boat = "A canoe" if v <= 5 else rng.choice(["A motorboat", "A ferry", "A barge"]) if v <= 15 else "A motorboat"
     speed = rng.random() < 0.5
     ds = [(v, "That is the speed in still water, not the distance.") if not speed else (dist, "That is the distance one way, not the speed."), (2 * dist, "That is the distance there and back."), (v + c, "That is the speed going downstream."), (v - c, "That is the speed going upstream."), (v * t1, "The current changes the speed in each direction."), (v * t2, "The current changes the speed in each direction."), (F(c * (t1 + t2)), f"One step is left: divide by {t2 - t1}."), (F(c * t2, t2 - t1), "The current helps one way and hurts the other, so it counts twice.")]
-    return nums(rng, f"{boat} takes {hrs(t1)} to travel downstream from one dock to another and {hrs(t2)} to return upstream at the same engine setting. The current flows at {c} mile{'' if c == 1 else 's'} per hour. " + ("What is the speed of the boat, in miles per hour, in still water?" if speed else "How many miles apart are the two docks?"), v if speed else dist, ds,
+    return nums(rng, f"{boat} takes {hrs(t1)} to travel downstream from one dock to another and {hrs(t2)} to return upstream. Its speed in still water is the same both ways, and the current flows at {c} mile{'' if c == 1 else 's'} per hour. " + ("What is the speed of the boat, in miles per hour, in still water?" if speed else "How many miles apart are the two docks?"), v if speed else dist, ds,
                 f"If the boat goes v miles per hour in still water, {'' if t1 == 1 else t1}(v + {c}) = {t2}(v − {c}), because both trips cover the same distance. So " + (f"{t2 - t1}v = {c * (t1 + t2)} and " if t2 - t1 > 1 else "") + f"v = {n(v)}." + ("" if speed else f" The distance is {t1} · ({n(v)} + {c}) = {n(dist)} miles."))
 
 
@@ -685,7 +686,8 @@ def ab_fahrenheit(rng, d):
     f0, u = 9 * c0 // 5 + 32, 9 * t // 5
     w0 = 9 * c0 // 5
     show = lambda c, e: f"|F {sg(-c)}| ≤ {e}"
-    place = rng.choice(["A laboratory keeps a freezer", "A shipping company keeps a frozen load"] if c0 < 0 else ["A drying room is kept", "A tank of warm water is kept"] if c0 >= 30 else ["A museum keeps a storage room", "A greenhouse is kept", "A wine cellar is kept"])
+    need(c0 != 5 or t == 5)
+    place = rng.choice(["A laboratory keeps a freezer", "A shipping company keeps a frozen load"] if c0 < 0 else ["A drying room is kept", "A tank of warm water is kept"] if c0 >= 30 else ["The inside of a refrigerated truck is kept"] if c0 == 5 else ["A museum keeps a storage room", "A greenhouse is kept"])
     note_mid, note_tol = f"The middle of the range is {m(c0)}°C, which is {m(f0)}°F: the 32 has to be added.", f"A difference of {t} Celsius degrees is a difference of {u} Fahrenheit degrees: the 32 does not apply to a difference."
     return ask(rng, f"{place} at a temperature of C degrees Celsius, where |C {sg(-c0)}| ≤ {t}. The Fahrenheit temperature is F = (9/5)C + 32. Which of the following inequalities describes the same range in degrees Fahrenheit?", show(f0, u),
                [(show(f0, u + 32), note_tol), (show(w0, u), note_mid), (show(w0, u + 32), note_mid + " " + note_tol)],
@@ -993,12 +995,15 @@ def ep_rescale(rng, d):
     b = b.rstrip("0")
     S = f"{start:,}" if start >= 10000 else str(start)
     what = rng.choice(["The population of a town", "The number of trees in an orchard", "The value of a painting, in dollars,"]) if grow else rng.choice(["The number of bats in a cave", "The value of a tractor, in dollars,", "The population of a village"])
+    if what.startswith(("The population of a town", "The value")):
+        start = rng.choice([2400, 3600, 4800, 5000, 7500, 8000])
+        S = str(start)
     month = rng.random() < 0.6
     per = 12 * y if month else y
     unit, var = ("months", "m") if month else ("decades", "d")
     right = f"{S}({b})^({var}/{per})" if month else f"{S}({b})^({'' if 10 % y == 0 and 10 // y == 1 else n(F(10, y))}{var})"
     if month:
-        wrong = [(f"{S}({b})^({var}/{y})", f"The growth takes {y} years, which is {per} months."), (f"{S}({b})^({per}{var})", f"The exponent counts periods of {per} months, so divide by {per}."), (f"{S}(1 {'+' if grow else '−'} {p / 100:g}/{per})^{var}", f"Dividing {p}% by {per} gives a slightly different factor after {per} months."), (f"{S}({b})^({y}{var}/12)", f"{var}/12 is the number of years; divide that by {y}."), (f"{S}({p / 100:g})^({var}/{per})", f"The factor is {'1 plus' if grow else '1 minus'} the rate.")]
+        wrong = [(f"{S}({b})^({var}/{y})", f"The {'growth' if grow else 'decrease'} takes {y} years, which is {per} months."), (f"{S}({b})^({per}{var})", f"The exponent counts periods of {per} months, so divide by {per}."), (f"{S}(1 {'+' if grow else '−'} {p / 100:g}/{per})^{var}", f"Dividing {p}% by {per} gives a slightly different factor after {per} months."), (f"{S}({b})^({y}{var}/12)", f"{var}/12 is the number of years; divide that by {y}."), (f"{S}({p / 100:g})^({var}/{per})", f"The factor is {'1 plus' if grow else '1 minus'} the rate.")]
         why = f"Every {y} years, or {per} months, the amount is multiplied by {b}. In m months there are m/{per} such periods, so the amount is {right}."
     else:
         need(y in (2, 5), grow or F(10, y) * p < 100)
@@ -1026,7 +1031,7 @@ def ep_half_life(rng, d):
     unit = rng.choice(["days", "hours", "years"])
     if rng.random() < 0.5:
         return nums(rng, f"A radioactive sample decays exponentially. After {T} {unit}, 1/{2 ** j} of the original amount remains. How many more {unit} must pass until 1/{2 ** k} of the original amount remains?", (k - j) * half,
-                    [(k * half, f"That is the time from the start; {T} {unit} have already passed."), (F(T * 2 ** k, 2 ** j) - T, "The amount does not fall by the same number each day."), (half, "That is one half-life."), (F(T * (2 ** (k - j) - 1)), "Each half-life takes the same time; the times do not double."), (T, f"From 1/{2 ** j} to 1/{2 ** k} takes {k - j} half-li{'fe' if k - j == 1 else 'ves'}, and {T} {unit} are {j}."), (F(T, k - j), f"First divide {T} by {j} to find one half-life.")],
+                    [(k * half, f"That is the time from the start; {T} {unit} have already passed."), (F(T * (2 ** (k - j) - 1)), f"1/{2 ** k} is 1/{2 ** (k - j)} of 1/{2 ** j}, but it does not take {2 ** (k - j)} times as long: every halving takes the same time."), (half, "That is one half-life."), (T, f"From 1/{2 ** j} to 1/{2 ** k} takes {k - j} half-li{'fe' if k - j == 1 else 'ves'}, and {T} {unit} are {j}."), (F(T, k - j), f"First divide {T} by {j} to find one half-life.")],
                     f"1/{2 ** j} = (1/2){sup(j)}, so {T} {unit} are {j} half-lives of {half} {unit}. From 1/{2 ** j} to 1/{2 ** k} takes {k} − {j} = {k - j} more: {k - j} · {half} = {(k - j) * half}.")
     amount = 2 ** k * rng.choice([1, 2, 3, 5])
     need(amount <= 1600)
@@ -1205,7 +1210,8 @@ def av_inside(rng, d):
     s = 2 * r
     right = f"{s ** 3} − {2 * r ** 3}π"
     return texts(rng, f"The largest possible cylinder is cut from a wooden cube with edges {s} inches long. The bases of the cylinder lie in two opposite faces of the cube. What is the volume, in cubic inches, of the wood that is cut away?", right,
-                 [(f"{s ** 3} − {s ** 3}π", f"The radius of the cylinder is half the edge, {r}, not {s}."), (f"{s ** 3} − {r ** 3}π", f"The height of the cylinder is the whole edge, {s}, not {r}."), (f"{2 * r ** 3}π", "That is the volume of the cylinder that is left."), (f"{2 * r ** 3}π − {s ** 3}", "Subtract the cylinder from the cube: this is a negative number."), (f"{s ** 3} − {2 * s * r}π", "That subtracts the area of the cylinder's side, not its volume.")],
+                 [(f"{s ** 3} − {r ** 3}π", f"The height of the cylinder is the whole edge, {s}, not {r}."), (f"{2 * r ** 3}π", "That is the volume of the cylinder that is left."), (f"{s ** 3} − {2 * s * r}π", "That subtracts the area of the cylinder's side, not its volume."),
+                  (f"{s ** 3} − {r * r}π", "That subtracts the area of the cylinder's base, not its volume."), (f"{s ** 3} − {pi(F(2 * r ** 3, 3))}", "The factor 1/3 belongs to a cone, not to a cylinder."), (f"{s ** 3} − {pi(F(4 * r ** 3, 3))}", "That takes out a ball, not a cylinder.")],
                  f"The cube has a volume of {s}³ = {s ** 3}. The cylinder has radius {r} and height {s}, so its volume is π · {r}² · {s} = {2 * r ** 3}π. The difference is {right}.")
 
 
@@ -1268,14 +1274,15 @@ def ci_leftover(rng, d):
         side2 = 2 * r2                          # an inscribed square has side² = 2r²
         right = f"{r2}π − {side2}"
         return texts(rng, f"A square with an area of {side2} square units is inscribed in a circle. What is the area, in square units, of the region inside the circle and outside the square?", right,
-                     [(f"{side2}π − {side2}", "The radius is half the diagonal of the square, not its side."), (f"{n(F(side2, 4))}π − {side2}", "The radius is half the diagonal of the square, not half its side."), (f"{2 * r2 * 2}π − {side2}", "The diagonal of the square is the diameter of the circle, not its radius."), (f"{side2} − {r2}π", "The circle is the larger figure, so subtract the square from it."), (f"{r2}π − {r2}", f"The area of the square is {side2}."), (f"{r2}π", "That is the area of the whole circle.")],
+                     [(f"{side2}π − {side2}", "The radius is half the diagonal of the square, not its side."), (f"{2 * side2}π − {side2}", "The diagonal of the square is the diameter of the circle, not its radius."), (f"{r2}π − {r2}", f"The area of the square is {side2}; {r2} is the square of the radius."), (f"{r2}π", "That is the area of the whole circle."),
+                      (f"{side2}π", f"That is a circle with the side of the square as its radius, and the square has not been subtracted.")],
                      f"The diagonal of the square is the diameter of the circle. The side squared is {side2}, so the diagonal squared is {2 * side2}, and the radius squared is a quarter of that, {r2}. The region has area {right}.")
     r = 2 * rng.randint(1, 6)
     tri = F(6 * r * r, 4)
     r3 = lambda k: f"{fc(k)}√3"
     right = f"{r * r}π − {tri}√3"
     return texts(rng, f"A regular hexagon with sides {r} units long is inscribed in a circle. What is the area, in square units, of the region inside the circle and outside the hexagon?", right,
-                 [(f"{r * r}π − {r3(F(r * r, 4))}", "The hexagon is made of six equilateral triangles, not one."), (f"{r * r}π − {6 * r * r}", f"The height of each equilateral triangle is {r3(F(r, 2))}, not {r}, and the area takes half the base."), (f"{r * r}π − {2 * tri}√3", "The area of each triangle is half of base times height."), (f"{F(3 * r * r, 4)}π − {tri}√3", f"The circle passes through the corners of the hexagon, so its radius is {r}."), (f"{4 * r * r}π − {tri}√3", f"The radius is {r}; {2 * r} is the diameter."), (f"{r * r}π − {3 * r * r}", f"The height of each equilateral triangle is {r3(F(r, 2))}, not {r}.")],
+                 [(f"{r * r}π − {r3(F(r * r, 4))}", "The hexagon is made of six equilateral triangles, not one."), (f"{r * r}π − {r3(F(3 * r * r, 4))}", "The hexagon is made of six equilateral triangles, not three."), (f"{4 * r * r}π − {tri}√3", f"The radius is {r}; {2 * r} is the diameter."), (f"{r * r}π − {3 * r * r}", f"The height of each equilateral triangle is {r3(F(r, 2))}, not {r}."), (f"{r * r}π", "That is the area of the whole circle.")],
                  f"The hexagon splits into six equilateral triangles whose sides are {r}, the radius of the circle. Each has area ½ · {r} · {r3(F(r, 2))} = {r3(F(r * r, 4))}, and six of them have {tri}√3. The circle has area {r * r}π. The difference is {right}.")
 
 
@@ -1364,9 +1371,13 @@ def tr_two_elevations(rng, d):
     a, b = rng.randint(18, 40), rng.randint(46, 70)
     need(a + b != 90)                           # tan a · tan b = 1 would make two options equal, as would tan 45°
     dist = rng.choice([40, 50, 60, 80, 90, 100, 120, 150, 200])
-    what = rng.choice(["a tower", "a cliff", "a flagpole", "a wind turbine", "a lighthouse"])
+    ta, tb, closer = math.tan(math.radians(a)), math.tan(math.radians(b)), rng.random() < 0.5
+    height = dist * ta * tb / (tb - ta if closer else tb + ta)
+    fits = [w for w, low, high in (("a flagpole", 20, 80), ("a lighthouse", 40, 200), ("a tower", 40, 500), ("a wind turbine", 150, 500), ("a cliff", 40, 500)) if low <= height <= high and (closer or w != "a cliff")]
+    need(fits)
+    what = rng.choice(fits)
     A, B = f"tan {a}°", f"tan {b}°"
-    if rng.random() < 0.5:
+    if closer:
         right = f"({dist} · {A} · {B})/({B} − {A})"
         wrong = [(f"({dist} · {A} · {B})/({B} + {A})", f"The distances from the two points to the base differ by {dist}; they do not add up to {dist}."), (f"{dist}/({B} − {A})", "The distance to the base is the height divided by the tangent, not times it."), (f"{dist} · ({B} − {A})", "The distance to the base is the height divided by the tangent."), (f"({dist} · ({B} − {A}))/({A} · {B})", "The fraction is upside down."), (f"({dist} · {A})/({B} − {A})", "That is the distance from the nearer point to the base, not the height."), (f"({dist} · {B})/({B} − {A})", "That is the distance from the farther point to the base, not the height.")]
         return texts(rng, f"From a point on level ground, the angle of elevation to the top of {what} is {a}°. From a point {dist} feet closer to its base, the angle is {b}°. Which expression gives the height, in feet?", right, wrong,
@@ -1393,10 +1404,11 @@ def tr_area_angle(rng, d):
     area = F(p * q * s, 2 * h)
     need(area.denominator == 1, p != q)
     obtuse = rng.random() < 0.6
-    val = F(-c if obtuse else c, h)
+    sign = -1 if obtuse else 1
+    val = F(sign * c, h)
     note_sign = f"The angle is {'obtuse, so its cosine is negative' if obtuse else 'acute, so its cosine is positive'}."
     return ask(rng, f"Two sides of a triangle are {p} and {q} units long, and the angle θ between them is {'obtuse' if obtuse else 'acute'}. The area of the triangle is {n(area)} square units. What is cos θ? (Note: The area of a triangle is ½ab sin C, where C is the angle between sides a and b.)", n(val),
-               [(n(-val), note_sign), (n(F(s, h)), "That is sin θ."), (n(-F(s, h)), "That is sin θ with its sign changed: use sin²θ + cos²θ = 1.")],
+               [(n(-val), note_sign), (n(sign * F(s, h)), "That is sin θ." if sign > 0 else "That is sin θ with its sign changed: use sin²θ + cos²θ = 1."), (n(sign * F(h - s, h)), "The squares of sin θ and cos θ add up to 1, not the sine and the cosine themselves.")],
                f"½ · {p} · {q} · sin θ = {n(area)} gives sin θ = {s}/{h}. Then cos²θ = 1 − {s * s}/{h * h} = {c * c}/{h * h}. The angle is {'obtuse' if obtuse else 'acute'}, so cos θ = {n(val)}.", rank=False, est=130)
 
 
@@ -1436,7 +1448,7 @@ def tf_law_of_sines(rng, d):
     a, b, dist = rng.randint(35, 80), rng.randint(35, 80), rng.randint(4, 30)
     g = 180 - a - b
     need(a != b, g >= 30, g not in (a, b), g != 90, len({a, b, g, 180 - g}) == 4)
-    who = rng.choice([("Two ranger stations, A and B,", "a fire at point P"), ("Two radar posts, A and B,", "a balloon at point P"), ("Two buoys, A and B,", "a boat at point P")])
+    who = rng.choice([("Two ranger stations, A and B,", "a fire at point P"), ("Two radar posts, A and B,", "a balloon at point P"), ("Two lighthouses, A and B,", "a boat at point P")])
     wantA = rng.random() < 0.5
     opp, other, seg = (b, a, "A") if wantA else (a, b, "B")
     e = lambda x, y: f"({dist} sin {x}°)/(sin {y}°)"
@@ -1446,14 +1458,17 @@ def tf_law_of_sines(rng, d):
 
 
 def tf_sinusoid_fit(rng, d):
-    lo, amp, half, t0 = rng.randint(2, 9), rng.randint(2, 9), rng.choice([2, 3, 4, 5, 6, 8, 10, 12]), rng.randint(1, 6)
+    what, unit = rng.choice([("the depth of the water at a dock", "feet"), ("the height of a seat on a Ferris wheel", "meters"), ("the height of a weight on a spring", "inches")])
+    wheel = "wheel" in what
+    lo, amp, t0 = rng.randint(2, 5 if wheel else 9), rng.choice([8, 10, 12, 15, 20, 25]) if wheel else rng.randint(2, 9), rng.randint(1, 6)
+    half = 6 if "dock" in what else rng.choice([2, 3, 4, 5, 6, 8, 10] if wheel else [2, 3, 4, 5])
     hi, mid = lo + 2 * amp, lo + amp
     need(mid != 2 * amp, mid != hi)
-    what, unit = rng.choice([("the depth of the water at a dock", "feet"), ("the height of a seat on a Ferris wheel", "meters"), ("the height of a weight on a spring", "inches")])
     tu = "hours" if "dock" in what else "seconds" if "spring" in what else "minutes"
-    f = lambda A, B, D: f"y = {A} cos(({pi(F(B))})(t − {t0})) + {D}"
+    rate = lambda B: f"({pi(F(B))})" if "/" in pi(F(B)) else pi(F(B))
+    f = lambda A, B, D: f"y = {A} cos({rate(B)}(t − {t0})) + {D}"
     b = F(1, half)
-    wrong = [(f(amp, 2 * b, mid), f"From a greatest value to the next least value is half a cycle, so a full cycle takes {2 * half} {tu}, not {half}."), (f(2 * amp, b, lo), f"The amplitude is half the difference between {hi} and {lo}, and the midline is halfway between them."), (f(amp, b / 2, mid), f"A full cycle takes {2 * half} {tu}, not {4 * half}."), (f(amp, b, lo), f"The midline is halfway between {lo} and {hi}, not at the least value."), (f(2 * amp, b, mid), f"The amplitude is half the difference between {hi} and {lo}."), (f(hi, b, lo), f"This has a greatest value of {hi + lo}, not {hi}.")]
+    wrong = [(f(amp, 2 * b, mid), f"From a greatest value to the next least value is half a cycle, so a full cycle takes {2 * half} {tu}, not {half}."), (f(2 * amp, b, lo), f"The amplitude is half the difference between {hi} and {lo}, and the midline is halfway between them."), (f(amp, b / 2, mid), f"A full cycle takes {2 * half} {tu}, not {4 * half}."), (f(amp, b, lo), f"The midline is halfway between {lo} and {hi}, not at the least value."), (f(2 * amp, b, mid), f"The amplitude is half the difference between {hi} and {lo}.")]       # at most two have the wrong midline, so the right one never stands alone
     return texts(rng, f"Over time, {what} rises and falls like a cosine curve. It reaches its greatest value, {hi} {unit}, at t = {t0} {tu}, and it next reaches its least value, {lo} {unit}, at t = {t0 + half} {tu}. Which equation gives the value y, in {unit}, at time t?", f(amp, b, mid), wrong,
                  f"The midline is ({hi} + {lo})/2 = {mid} and the amplitude is ({hi} − {lo})/2 = {amp}. Half a cycle takes {half} {tu}, so the period is {2 * half} and the coefficient of t is 2π/{2 * half} = {pi(b)}. The cosine starts at its greatest value, at t = {t0}.")
 
@@ -1671,7 +1686,7 @@ def st_missing_count(rng, d):
 def st_linear_change(rng, d):
     form = rng.choice(["temp", "pay", "score"])
     if form == "temp":
-        mean, sd = rng.choice([10, 15, 20, 25, 30]), rng.choice([2.5, 5, 10])
+        mean, sd = rng.choice([10, 15, 20, 25, 30]), rng.choice([2.5, 3, 4, 5])
         a, b = F(9, 5), 32
         lead = f"The high temperatures in one month had a mean of {mean} degrees Celsius and a standard deviation of {n(sd)} degrees Celsius. Each one is changed to degrees Fahrenheit with F = (9/5)C + 32."
         what = "Fahrenheit temperatures"
@@ -1697,16 +1712,16 @@ def pr_committee(rng, d):
     a, b = rng.randint(3, 8), rng.randint(3, 8)
     k = rng.choice([3, 4])
     j = rng.randint(1, k - 1)
-    A, B, body = rng.choice([("juniors", "seniors", "club"), ("nurses", "doctors", "clinic"), ("sopranos", "altos", "choir"), ("pitchers", "catchers", "camp")])
+    A, B, body, group = rng.choice([("juniors", "seniors", "club", "committee"), ("nurses", "doctors", "clinic", "committee"), ("sopranos", "altos", "choir", "group"), ("pitchers", "catchers", "baseball camp", "group")])
     C = math.comb
     val = F(C(a, j) * C(b, k - j), C(a + b, k))
     alone = F(math.perm(a, j) * math.perm(b, k - j), math.perm(a + b, k))
     need(val.denominator <= 200, a != b)
     each = F(a, a + b) ** j * F(b, a + b) ** (k - j)
     at_least = sum(F(C(a, i) * C(b, k - i), C(a + b, k)) for i in range(j, k + 1))
-    return nums(rng, f"A {body} has {a} {A} and {b} {B}. A committee of {k} is chosen at random from all {a + b}. What is the probability that the committee has exactly {j} of the {A}?", val,
-                [(alone, "That is the probability for one particular order; the members can be drawn in several orders."), (F(j, k), f"That is the share of {A} in the committee, not a probability."), (at_least, f"That is the probability of at least {j}, not exactly {j}."), (F(C(b, j) * C(a, k - j), C(a + b, k)), f"That is the probability for exactly {j} of the {B}."), (F(C(a, j), C(a + b, k)), f"The {k - j} other member{'s have' if k - j > 1 else ' has'} to be chosen too."), (F(a, a + b), f"That is the probability that one chosen person is one of the {A}."), (each, "The same person cannot be chosen twice, and the order does not matter.")],
-                f"There are {C(a, j)} ways to choose {j} of the {a} {A} and {C(b, k - j)} ways to choose {k - j} of the {b} {B}, so {C(a, j) * C(b, k - j)} committees fit. There are {C(a + b, k)} committees in all. The probability is {same(C(a, j) * C(b, k - j), C(a + b, k))}.", cap=F(99, 100), est=130)
+    return nums(rng, f"A {body} has {a} {A} and {b} {B}. A {group} of {k} is chosen at random from all {a + b}. What is the probability that the {group} has exactly {j} of the {A}?", val,
+                [(alone, "That is the probability for one particular order; the members can be drawn in several orders."), (F(j, k), f"That is the share of {A} in the {group}, not a probability."), (at_least, f"That is the probability of at least {j}, not exactly {j}."), (F(C(b, j) * C(a, k - j), C(a + b, k)), f"That is the probability for exactly {j} of the {B}."), (F(C(a, j), C(a + b, k)), f"The {k - j} other member{'s have' if k - j > 1 else ' has'} to be chosen too."), (F(a, a + b), f"That is the probability that one chosen person is one of the {A}."), (each, "The same person cannot be chosen twice, and the order does not matter.")],
+                f"There are {C(a, j)} ways to choose {j} of the {a} {A} and {C(b, k - j)} ways to choose {k - j} of the {b} {B}, so {C(a, j) * C(b, k - j)} {group}s fit. There are {C(a + b, k)} {group}s in all. The probability is {same(C(a, j) * C(b, k - j), C(a + b, k))}.", cap=F(99, 100), est=130)
 
 
 def pr_fair_game(rng, d):
@@ -1792,7 +1807,7 @@ def pr_digits(rng, d):
 
 
 def pr_at_least_one(rng, d):
-    p, k = rng.choice([F(1, 2), F(1, 3), F(2, 3), F(1, 4), F(3, 4), F(1, 5), F(2, 5), F(3, 10), F(1, 10)]), rng.choice([2, 3, 4])
+    p, k = rng.choice([F(1, 2), F(1, 3), F(2, 3), F(1, 4), F(3, 4), F(1, 5), F(2, 5), F(3, 10), F(1, 10)]), rng.choice([3, 4])
     q = 1 - p
     val = 1 - q ** k
     if rng.random() < 0.4:
@@ -1905,7 +1920,7 @@ def tw_independent(rng, d):
 def tw_reverse(rng, d):
     p, q, r = rng.choice([20, 25, 30, 40, 60, 70, 75, 80]), rng.choice([10, 20, 30, 40, 50, 60, 75, 80, 90]), rng.choice([5, 10, 20, 25, 30, 40, 50, 60])
     need(q != r)
-    A, B, have, lead = rng.choice([("students", "other adults", "have a pass", "riders on a bus line"), ("members", "nonmembers", "used a coupon", "customers of a store"), ("beginners", "experienced players", "own a racket", "players at a tennis club")])
+    A, B, have, lead = rng.choice([("students", "working adults", "have a pass", "riders on a bus line"), ("members", "nonmembers", "used a coupon", "customers of a store"), ("beginners", "experienced players", "take lessons", "players at a tennis club")])
     hit, total = F(p * q, 10000), F(p * q + (100 - p) * r, 10000)
     val = hit / total
     need(val.denominator <= 40, val != F(q, 100))
@@ -1920,13 +1935,13 @@ def tw_add_to_reach(rng, d):
     x = (goal * (a + b) - a) / (1 - goal)
     need(x.denominator == 1, 2 <= x <= 120, F(a, a + b) < goal)
     x = int(x)
-    rows, cols, item, who = rng.choice([(["Grade 11", "Grade 12"], ["Yes", "No"], "students by grade and whether they plan to vote", "Grade 11 students who say yes"), (["Cats", "Dogs"], ["Adopted", "Waiting"], "animals at a shelter by kind and status", "adopted cats"), (["Day", "Night"], ["Trained", "New"], "workers by shift and training", "trained day workers")])
-    share = {"Yes": "the Grade 11 students who say yes", "Adopted": "the cats that are adopted", "Trained": "the day workers who are trained"}[cols[0]]
+    rows, cols, item, who = rng.choice([(["Grade 11", "Grade 12"], ["Yes", "No"], "students by grade and whether they plan to vote", "Grade 11 students who plan to vote"), (["Cats", "Dogs"], ["Adopted", "Waiting"], "animals at a shelter by kind and status", "adopted cats"), (["Day", "Night"], ["Trained", "New"], "workers by shift and training", "trained day workers")])
+    verb = {"Yes": "plan to vote", "Adopted": "are adopted", "Trained": "are trained"}[cols[0]]
     pct = n(goal * 100) if (goal * 100).denominator == 1 else None
     want = f"{pct}%" if pct else n(goal)
     whole = {"Yes": "Grade 11 students", "Adopted": "cats", "Trained": "day workers"}[cols[0]]
     stim = table(f"The table groups {item}", ["", *cols], [[rows[0], a, b], [rows[1], c, e]])
-    return nums(rng, f"How many more {who} would have to be added to the table, with the other counts unchanged, for {share} to be exactly {want} of all the {whole}?", x,
+    return nums(rng, f"If the other counts in the table stay the same, how many more {who} are needed so that exactly {want} of all the {whole} {verb}?", x,
                 [(goal * (a + b) - a, f"The added ones also raise the total number of {whole}."), (goal * (a + b), f"That is {want} of the present total, and the total grows."), (a + x, "That is the new count, not the number added."), (F(goal * (a + b + c + e) - a), f"The total is the row of {whole} only, not the whole table."), (F(b * goal / (1 - goal)), "That is the new count, not the number added."), (abs(b - a) or None, "That would make the two counts in the row equal.")],
                 f"Adding x gives {a} + x out of {a + b} + x. Set ({a} + x)/({a + b} + x) = {n(goal)}. Since the {b} others must be {n(1 - goal)} of the new total, the total is {n(b / (1 - goal))}, and x = {n(b / (1 - goal))} − {a + b} = {x}.", stim=stim, whole=True, est=130)
 
@@ -1935,17 +1950,17 @@ def sp_farthest(rng, d):
     s, c = rng.choice([1.5, 2, 2.5, 3, 4]), rng.randint(3, 20)
     xs = sorted(rng.sample(range(2, 20, 2), 4))
     res = [rng.choice([-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]) for _ in xs]
-    need(len(set(map(abs, res))) == 4, min(res) < 0 < max(res))
+    below = rng.random() < 0.5
+    need(len(set(map(abs, res))) == 4, min(res) < 0 < max(res), sum((v < 0) == below for v in res) >= 2)      # two or more on the side asked about
     ys = [s * x + c + r for x, r in zip(xs, res)]
     need(all(float(y).is_integer() for y in ys))
-    below = rng.random() < 0.5
     i = res.index(min(res) if below else max(res))
     far = max(range(4), key=lambda j: abs(res[j]))
     x_name, y_name, item = rng.choice([("Hours", "Score", "students"), ("Ads", "Sales", "stores"), ("Rain", "Height", "plots of corn")])
     labels = ["P", "Q", "R", "S"]
     stim = table(f"Data for four {item}", ["Point", x_name, y_name], [[l, x, int(y)] for l, x, y in zip(labels, xs, ys)])
     say = lambda r: f"{abs(r)} {'above' if r > 0 else 'below'}"
-    return ask(rng, f"A line of best fit for a large set of data is y = {n(float(s))}x + {c}, where x is the first quantity in the table and y is the second. Which of the four points in the table is farthest {'below' if below else 'above'} the line?", f"Point {labels[i]}",
+    return ask(rng, f"A line of best fit for a large set of data is y = {n(float(s))}x + {c}, where x is the number in the {x_name} column and y is the number in the {y_name} column. Which of the four points in the table is farthest {'below' if below else 'above'} the line?", f"Point {labels[i]}",
                [(f"Point {labels[j]}", f"The line gives {n(float(s * xs[j] + c))} at x = {xs[j]}, so this point is {say(res[j])} the line." + (" It is the farthest from the line, but on the other side." if j == far and j != i else "")) for j in range(4) if j != i],
                "Compare each y with the value on the line: " + "; ".join(f"{l}: {int(y)} − {n(float(s * x + c))} = {n(r)}" for l, x, y, r in zip(labels, xs, ys, res)) + f". The {'least' if below else 'greatest'} difference belongs to Point {labels[i]}.", stim, rank=False)
 
@@ -1957,12 +1972,13 @@ def sp_change_units(rng, d):
     slope = F(rng.randint(2, 40), rng.choice([1, 2, 5, 10]))
     val = slope * kx / ky
     fl = lambda v: n(float(v))
+    art = "an" if x_big == "hours" else "a"
     need(slope > 1, abs(F(str(round(float(val), 4))) - val) == 0, val != slope, val < 1000)
     c = rng.randint(3, 60)
-    ds = [(slope / ky, f"A {x_big[:-1]} is {kx} {x_small}, so the change over a {x_big[:-1]} is {kx} times as large."), (slope * kx, f"The change is in {y_small}; divide by {ky:,} to get {y_big}."), (slope * ky / kx, f"The conversions are turned round: multiply by {kx} and divide by {ky:,}."), (slope / kx, f"Multiply by {kx}: the change over a {x_big[:-1]} is larger than the change over a {x_small[:-1]}."), (slope, "The slope depends on the units of both quantities."), (slope * kx * ky, f"Going from {y_small} to {y_big} gives a smaller number, so divide by {ky:,}.")]
+    ds = [(slope / ky, f"{art.capitalize()} {x_big[:-1]} is {kx} {x_small}, so the change over {art} {x_big[:-1]} is {kx} times as large."), (slope * kx, f"The change is in {y_small}; divide by {ky:,} to get {y_big}."), (slope * ky / kx, f"The conversions are turned round: multiply by {kx} and divide by {ky:,}."), (slope / kx, f"Multiply by {kx}: the change over {art} {x_big[:-1]} is larger than the change over a {x_small[:-1]}."), (slope, "The slope depends on the units of both quantities."), (slope * kx * ky, f"Going from {y_small} to {y_big} gives a smaller number, so divide by {ky:,}.")]
     ds = [(v, note) for v, note in ds if abs(F(str(round(float(v), 4))) - v) == 0]
     return nums(rng, f"A line of best fit predicts {y_what}, in {y_small}, from {x_what}, in {x_small}. Its equation is y = {fl(slope)}x + {c}. If both quantities are measured in larger units, {y_big} and {x_big}, what is the slope of the line? (1 {y_big[:-1] if y_big != 'feet' else 'foot'} = {ky:,} {y_small}; 1 {x_big[:-1]} = {kx} {x_small})", val, ds,
-                f"The slope is {fl(slope)} {y_small} per {x_small[:-1]}. Over a {x_big[:-1]} the change is {kx} · {fl(slope)} = {fl(slope * kx)} {y_small}, which is {fl(slope * kx)} ÷ {ky:,} = {fl(val)} {y_big}.", fmt=fl)
+                f"The slope is {fl(slope)} {y_small} per {x_small[:-1]}. Over {art} {x_big[:-1]} the change is {kx} · {fl(slope)} = {fl(slope * kx)} {y_small}, which is {fl(slope * kx)} ÷ {ky:,} = {fl(val)} {y_big}.", fmt=fl)
 
 
 def sp_two_models(rng, d):
@@ -1976,7 +1992,7 @@ def sp_two_models(rng, d):
     A = [(x1, a * x1 + c), (x2, a * x2 + c)]
     B = [(x3, b * x3 + e), (x3 + 5, b * (x3 + 5) + e)]
     p = lambda q: f"({q[0]}, {q[1]})"
-    who = rng.choice(["two towns, A and B. In each, x is the number of years after 2010 and y is the average commute, in minutes", "two lakes, A and B. In each, x is the number of years after 2010 and y is the depth, in feet", "two clubs, A and B. In each, x is the number of years after 2010 and y is the number of members"])
+    who = rng.choice(["two towns, A and B. In each, x is the number of years after 2010 and y is the average commute, in minutes", "two lakes, A and B. In each, x is the number of years after 2010 and y is the depth, in feet", "two clubs, A and B. In each, x is the number of years after 2010 and y is the number of members"][0 if max(v for _x, v in A + B) <= 60 and val <= 60 else 1:])       # no commute of several hours
     year = rng.random() < 0.5
     ds = ([(2010 + t + 1, "By that time the two lines have already crossed."), (2010 + abs(e - c), "One step is left: divide the difference of the starting values by the difference of the slopes."), (2010 + x2, "That is the year of the last point given for A; the lines have not met yet."), (2010 + round(abs(e - c) / (abs(a) + abs(b))) if a * b > 0 else 2010 + round(abs(e - c) / abs(abs(a) - abs(b))) if abs(a) != abs(b) else None, "Subtract the slopes with their signs."), (2010 + t - 1, "At that time the two predictions still differ."), (2010 + t + 2, "The lines have crossed before that.")] if year else
           [(t, "That is the value of x at which the predictions agree, not the predicted value."), (F(c + e, 2), "That is halfway between the two starting values."), (a * t + e, "The slope of one line has been used with the starting value of the other."), (b * t + c, "The slope of one line has been used with the starting value of the other."), (a * x2 + c, "That is the last value given for A; the lines have not met yet."), (b * (x3 + 5) + e, "That is the last value given for B; the lines have not met yet.")])

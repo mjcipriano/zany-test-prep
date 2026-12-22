@@ -45,3 +45,36 @@ Every setting (shops, trails, cultures, surveys) is invented, with no named plac
   "which expression" options equal. The test evaluates expressions, which is how this was found.
 - cos 40° = −cos 140°, so "the wrong angle with the wrong sign" is a second right answer in a law
   of cosines question. It is not offered.
+
+## Blind reading (22 December 2026)
+
+One reader answered all 246 questions of `EACH = 2` (two from each of the 123 structures) from the
+sheet alone, before opening the module or its test. All 246 keys agreed. The explanations and notes
+were then read for one question of each structure. After the fixes, two or three new draws were read of
+most changed structures and of those that ask in more than one form (for some, the question and
+options only).
+
+Nothing was undefined and no question had two right answers. Faults found, all mended in the structures:
+
+- A shortcut: with u = ⟨4, −5⟩ and v = ⟨4, 2⟩ the first component gives a + b at once. Equal
+  components are drawn again.
+- "Farthest above the line" with only one point above it. At least two lie on the side asked about,
+  and the table's columns are named instead of "the first quantity".
+- Options that are negative numbers for an area or a volume (216 − 216π, 54π − 216, 25/2π − 50) rule
+  themselves out. They are gone; a test checks six skills for options that are not positive.
+- cos θ of an acute angle with two negative options left two to choose from. Now three options have
+  the right sign (the new one takes sin θ + cos θ = 1).
+- The right midline was the only one of its kind in some cosine-curve questions.
+- Settings: two points "on opposite sides of a cliff", a canoe with an "engine setting", a flagpole of
+  any height, a tractor worth $400, a small Ferris wheel that takes 20 minutes, an observer on a buoy, a
+  baker's $4 for four hours of work, a commute of several hours, "a committee" of baseball pitchers.
+  Heights, amounts and periods now fit the thing named.
+- "At least one" with two trials was too easy for this tier: three or four.
+- Notes: a half-life note that did not give the slip behind its number, one note shared by three
+  wrong powers of i, "Over a hour", "1 · (6)".
+
+Rule learned: check that no option is ruled out by its sign alone, and that a figure or table gives
+more than one candidate for a "farthest" or "greatest" question.
+
+Not judged: how the questions look on a phone, and difficulty as measured on students. Shorter items
+in the set (the median interval, one f⁻¹(g(a)) from a table, the fourth vertex) are hard in idea and quick to do.

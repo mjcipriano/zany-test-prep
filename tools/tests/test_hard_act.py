@@ -463,13 +463,13 @@ def _(g, q):
     return lambda o: (t + ev(o)) / a + t / b == 1
 
 
-@rule("@ takes # hour~ to travel downstream from one dock to another and # hour~ to return upstream at the same engine setting. The current flows at # mile~ per hour. What is the speed of the boat, in miles per hour, in still water?")
+@rule("@ takes # hour~ to travel downstream from one dock to another and # hour~ to return upstream. Its speed in still water is the same both ways, and the current flows at # mile~ per hour. What is the speed of the boat, in miles per hour, in still water?")
 def _(g, q):
     down, up, c = N(g[1]), N(g[3]), N(g[5])
     return lambda o: ev(o) > c and (ev(o) + c) * down == (ev(o) - c) * up
 
 
-@rule("@ takes # hour~ to travel downstream from one dock to another and # hour~ to return upstream at the same engine setting. The current flows at # mile~ per hour. How many miles apart are the two docks?")
+@rule("@ takes # hour~ to travel downstream from one dock to another and # hour~ to return upstream. Its speed in still water is the same both ways, and the current flows at # mile~ per hour. How many miles apart are the two docks?")
 def _(g, q):
     down, up, c = N(g[1]), N(g[3]), N(g[5])
     return lambda o: ev(o) / down - ev(o) / up == 2 * c
@@ -1141,11 +1141,11 @@ def _(g, q):
     return lambda o: all(near(N(a), b) for a, b in zip(re.fullmatch(r"Mean (.+), standard deviation (.+)", o).groups(), want))
 
 
-@rule("A @ has # @ and # @. A committee of # is chosen at random from all #. What is the probability that the committee has exactly # of the @?")
+@rule("A @ has # @ and # @. A @ of # is chosen at random from all #. What is the probability that the @ has exactly # of the @?")
 def _(g, q):
     people = [0] * int(N(g[1])) + [1] * int(N(g[3]))
-    all_of = list(itertools.combinations(people, int(N(g[5]))))
-    return F(sum(c.count(0) == N(g[7]) for c in all_of), len(all_of))
+    all_of = list(itertools.combinations(people, int(N(g[6]))))
+    return F(sum(c.count(0) == N(g[9]) for c in all_of), len(all_of))
 
 
 def chance(prompt):
@@ -1256,17 +1256,17 @@ def _(g, q):
     return F(sum(chosen), len(chosen))
 
 
-@rule("How many more @ would have to be added to the table, with the other counts unchanged, for @ to be exactly #~ of all the @?")
+@rule("If the other counts in the table stay the same, how many more @ are needed so that exactly #~ of all the @?")
 def _(g, q):
     a, b = (int(v) for v in table(q)[0][1:])
-    share = N(g[2]) / (100 if g[3] == "%" else 1)
+    share = N(g[1]) / (100 if g[2] == "%" else 1)
     return next(x for x in range(1, 2000) if F(a + x, a + b + x) == share)
 
 
-@rule("A line of best fit for a large set of data is y = @, where x is the first quantity in the table and y is the second. Which of the four points in the table is farthest @ the line?")
+@rule("A line of best fit for a large set of data is y = @, where x is the number in the @ column and y is the number in the @ column. Which of the four points in the table is farthest @ the line?")
 def _(g, q):
     gap = {name: N(y) - F(ev(g[0], x=N(x))) for name, x, y in table(q)}
-    return "Point " + (min if g[1] == "below" else max)(gap, key=gap.get)
+    return "Point " + (min if g[3] == "below" else max)(gap, key=gap.get)
 
 
 @rule("Its equation is y = @. If both quantities are measured in larger units, @ and @, what is the slope of the line? (1 @ = # @; 1 @ = # @)")
@@ -1498,6 +1498,30 @@ class Shape(unittest.TestCase):
         self.assertTrue(0.2 <= long / count <= 0.3 and 0.2 <= short / count <= 0.3, (long / count, short / count))
         for r in range(4):
             self.assertTrue(0.12 <= ranks[r] / sum(ranks.values()) <= 0.4, ranks)
+
+    def test_no_negative_length_area_volume_or_price(self):
+        """A negative option is no choice at all where the quantity is positive (blind reading)."""
+        for skill in ("area_volume", "circles", "right_triangles", "angles_polygons", "word_problems", "proportions"):
+            for fn in hard_act.SKILLS[skill]:
+                for q in self.bodies[fn.__name__]:
+                    self.assertTrue(all(float(ev(o)) > 0 for o in options(q)), f"{fn.__name__}: {options(q)}")
+
+    def test_what_the_blind_reading_found(self):
+        for q in self.bodies["mv_combination"]:     # equal coefficients in one component give a + b at once
+            u, v = [re.findall(r"−?\d+", t) for t in re.findall(r"= ⟨(.+?)⟩", q["prompt"])[:2]]
+            self.assertTrue(u[0] != v[0] and u[1] != v[1], q["prompt"])
+        for q in self.bodies["sp_farthest"]:        # at least two points lie on the side asked about
+            (line, _x, _y, side), _fn = find(q)
+            gaps = [N(y) - F(ev(line, x=N(x))) for _name, x, y in table(q)]
+            self.assertGreaterEqual(sum((g < 0) == (side == "below") for g in gaps), 2, q["prompt"])
+        for q in self.bodies["tr_two_elevations"]:  # nobody stands on both sides of a cliff
+            self.assertFalse("opposite sides of a cliff" in q["prompt"])
+        for q in self.bodies["tf_sinusoid_fit"]:    # the right midline is not the odd one out
+            ends = [o.rsplit(" + ", 1)[1] for o in options(q)]
+            self.assertGreaterEqual(ends.count(key(q).rsplit(" + ", 1)[1]), 2, options(q))
+        for q in self.bodies["tr_area_angle"]:      # the sign alone rules out one option, not two
+            right = key(q).startswith("−")
+            self.assertEqual(sum(o.startswith("−") == right for o in options(q)), 3, options(q))
 
     def test_every_wrong_option_has_its_own_note(self):
         shared = total = 0
