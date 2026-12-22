@@ -125,6 +125,10 @@ def _(q):
     def true(o):
         if "holds more values" in o:
             return False
+        if "hold about the same number of values" in o:         # always so: each whisker is a quarter
+            a = re.match(r"For (.*?), the two", o).group(1)
+            assert five[a][4] - five[a][3] > five[a][1] - five[a][0]
+            return True
         if re.search(r"than (?:for|those for) (.*)\.$", o):
             b = re.search(r"than (?:for|those for) (.*)\.$", o).group(1)
             a = next(k for k in five if k != b)
@@ -174,9 +178,9 @@ def _(q):
 
 
 # Hand-written scenes, a second time: a phrase from the scene, and what the key must say.
-BIAS = {"gym": ("too high", "come often"), "copied homework": ("too low", "not admit"), "bus service": ("too high", "strong complaints"), "size of households": ("too high", "homes without children"),
+BIAS = {"gym": ("too high", "come often"), "copied homework": ("too low", "not admit"), "bus service": ("too high", "strong complaints"), "how many people live": ("too high", "homes without children"),
         "nets fish": ("too high", "shortest fish"), "landline": ("too low", "full-time jobs are less likely"), "website for runners": ("too high", "more likely than other adults"), "dentist": ("too high", "larger number"), "longer school day": ("too low", "names a cost")}
-PLAN = {"district": "separate random samples from the elementary", "hotel chain": "6 hotels at random and survey every guest", "orchard": "5 bands by height", "magazine": "computer pick 200"}
+PLAN = {"district": "random sample from each of the three levels, in proportion", "hotel chain": "6 hotels at random and interview every guest", "orchard": "5 equal bands from top to bottom", "magazine": "computer pick 200"}
 CORR = {"fire stations": "Larger towns", "coffee": "too little sleep", "shoe size": "Older children", "sunglasses": "Hot, bright summers"}
 
 
@@ -198,7 +202,7 @@ def _(q):
 
 @solver("blocking")
 def _(q):
-    var = re.search(r"depends strongly on ([a-z]+)", q.p).group(1)
+    var = re.search(r"depends? strongly on ([a-z]+)", q.p).group(1)
     if "Which design" in q.p:
         return where(lambda o: o.startswith("Among the") and "at random to each" in o)(q)
     return where(lambda o: f"Variation due to {var}" in o and "separated" in o)(q)
@@ -296,6 +300,8 @@ def _(q):
 def _(q):
     p, = q.need(r"(?:that|win) #%")
     n, x = (q.need(r"In # games, there are # wins") if "games" in q.p else q.need(r"sample of # \w+, # (?:sprout|do)"))
+    # a claim that someone could make: seeds that mostly sprout, a game that is mostly lost
+    assert p >= 75 if "seed" in q.p or "orders" in q.p else p <= 50
     m, s = n * p / 100, math.sqrt(n * p / 100 * (1 - p / 100))
     z = (x - m) / s
     assert abs(z) >= 2.4 or abs(z) <= 1.1
@@ -320,7 +326,7 @@ def _(q):
     m, s, n, side, x = q.need(r"mean of # \w+ and a standard deviation of # .*size # is the sample mean (greater|less) than # ")
     p = phi((x - m) / (s / math.sqrt(n)))
     p = 100 * (1 - p if side == "greater" else p)
-    return where(lambda o: abs(N(o) - p) < .5)(q)
+    return where(lambda o: abs(N(o) - p) < (.03 if min(p, 100 - p) < 1 else .5))(q)
 
 
 @solver("sampling_shape")
@@ -335,7 +341,7 @@ def _(q):
 def _(q):
     lo, hi = q.need(r"who .* is # to #\.")
     ph, me = (lo + hi) / 2, (hi - lo) / 2
-    if "How many people" in q.p:
+    if "in the sample" in q.p:
         return value(ph * q.need(r"sample of #\.")[0])(q)
     if "how large" in q.p:
         n, new = q.need(r"sample of #\. .*margin of error to be #\?")
@@ -454,7 +460,7 @@ def _(q):
 @solver("t_conditions")
 def _(q):
     size, = q.need(r"There are # ")
-    n, = q.need(r"(?:The first|random sample of) # ")
+    n, = q.need(r"(?:The|random sample of) # \w+ (?:nearest|who|that|on|is taken)")
     bad = [name for name, fails in (("random", "simple random sample" not in q.p), ("10%", n > size / 10), ("normality", n < 30 and "no strong skewness" not in q.p)) if fails]
     assert len(bad) <= 1
     return where(lambda o: f"The {bad[0]} condition is not met" == o if bad else o == "All of the conditions are met")(q)
@@ -466,11 +472,20 @@ def _(q):
     return where(lambda o: abs(N(o) - (hi - lo) / 2 * math.sqrt(n) / t) < .06)(q)
 
 
+def t_upper(t, df):
+    """P(T > t), from the substitution u = √df·tan(a), which turns it into an integral of cos^(df−1)."""
+    lo, steps = math.atan(t / math.sqrt(df)), 4000
+    h = (math.pi / 2 - lo) / steps
+    c = math.gamma((df + 1) / 2) / (math.gamma(df / 2) * math.sqrt(math.pi))
+    return c * h * sum(math.cos(lo + (i + .5) * h) ** (df - 1) for i in range(steps))
+
+
 @solver("t_which_smallest")
 def _(q):
     mu, = q.need(r"H₀: μ = # ")
-    t = {r[0]: (N(r[1]) - mu) / (N(r[2]) / math.sqrt(N(r[3]))) for r in q.rows}
-    return [(max if "smallest" in q.p else min)(t, key=t.get)]
+    # The samples differ in size, so the P-values themselves are compared, not the values of t.
+    p = {r[0]: t_upper((N(r[1]) - mu) / (N(r[2]) / math.sqrt(N(r[3]))), int(N(r[3])) - 1) for r in q.rows}
+    return [(min if "smallest" in q.p else max)(p, key=p.get)]
 
 
 @solver("interval_and_test")
@@ -517,17 +532,21 @@ def _(q):
 
 @solver("regression_meaning")
 def _(q):
+    """Every option carries the same number, so the wording decides."""
     a, op, b = q.need(r"ŷ = # ([+−]) #x")
     r2, = q.need(r"r² = #\.")
-    e, = q.need(r"residual is #\.")
+    x0, e = q.need(r"At x = # the residual is #\.")
     asked = q.p.split("interprets ")[1]
+    has = lambda o, v: any(abs(abs(n) - abs(v)) < 1e-9 for n in nums(o))
+    v = 100 * r2 if "r²" in asked else e if "residual" in asked else N(re.search(NUM, asked).group())
+    assert all(has(o, v) or "r²" in asked and has(o, r2) for o in q.o), "the number points to the key"
     if "r²" in asked:
-        return where(lambda o: f"accounts for {100 * r2:.0f}%" in o)(q)
+        return where(lambda o: "of the variation in" in o)(q)
     if "residual" in asked:
-        return where(lambda o: o.startswith("The observed value") and f"is {abs(e):g} " in o and ("higher" in o) == (e > 0))(q)
-    if abs(abs(N(re.search(NUM, asked).group())) - a) < 1e-9:
-        return where(lambda o: f"predicted value of y is {a:g} " in o and "x is 0" in o)(q)
-    return where(lambda o: o.startswith("Each extra") and f" {b:g} " in o and ("higher" in o) == (op == "+"))(q)
+        return where(lambda o: f"At x = {x0:g}, the observed" in o and "than the line predicts" in o and ("higher" in o) == (e > 0))(q)
+    if abs(v - a) < 1e-9:
+        return where(lambda o: o.startswith("The predicted") and re.search(r" for (0 |an area of 0)", o))(q)
+    return where(lambda o: o.startswith("The predicted") and "for each extra" in o and ("rises" in o) == (op == "+"))(q)
 
 
 @solver("residual_backward")
