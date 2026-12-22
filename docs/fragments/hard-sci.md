@@ -56,6 +56,14 @@ source is named. CED is the official course and exam description.
 | Topsoil is about 1.3 g/cm³ | Bulk density | confirmed (1.0 to 1.6) |
 | Losing 90% of an area halves its species | Species–area relationship | not confirmed; now a figure given in the question for one invented region |
 | Organic waste uses up oxygen; warm water holds less | Water pollution | confirmed |
+| Common ions of Cr (2+, 3+), Cu (1+, 2+), Sn (2+, 4+), Au (1+, 3+), Tl (1+, 3+) | "Common ions" sheet, New Mexico Tech chemistry (PDF) | confirmed |
+| The least mass that keeps hydrogen fusion going is about 0.08 of the sun's | Substellar object | confirmed; the orbits in `ends_of_an_orbit` now need a star of 0.1 to 2 suns |
+| Farmed salmon turn feed into weight better than beef cattle (about 1 against 4.5 to 7.5 kg of feed for each kg) | Feed conversion ratio | confirmed |
+| Limestone slurry is alkaline; the reaction gives off CO₂ | Flue-gas desulfurization | confirmed |
+| Nuclear power gives off far less CO₂ over its life than gas (12 against 490 g/kWh) | Nuclear power | confirmed |
+| Ethanol is renewable and is blended into gasoline | Ethanol fuel | confirmed |
+| Dust is knocked off the plates of a precipitator into bins | Electrostatic precipitator | confirmed |
+| Cells hold more of the kinase than of the cyclin | Cyclin-dependent kinase; an article on frog egg extracts (PMC2882237) | not confirmed as a general rule (more kinase can matter for some cyclins); the question now states it as given for one species |
 
 Everything else is invented and does not claim to be real. Constants such as energy per kilogram of coal are given in the question.
 
@@ -72,10 +80,36 @@ Course limits were checked in the four CEDs, read in parts. The sheet of formula
 
 ## Limits
 
-* No second person or blind reader has answered these questions.
+* A blind reader has answered one generated set (below). Other draws have been read only in samples.
 * The new graphs (`bond_wells`, `speed_squared_line`, `kinetic_energy_graph`) were not looked at in the app.
-* In some questions two wrong options still share a note, where the same reason rules out both.
-* The last choice of wrong answers in some numeric families is a multiple of the key with a general hint. It is used when the named slips
-  land too close to one another or on the wrong side.
+* Some wrong values are still only a multiple of the key, used when the named slips land too close to one another or on the wrong side.
+  Their notes no longer name a slip: they say what would follow from that value in the question at hand (`check` in `num`).
 * `tools/audit/automated_checks.py` reads `assets/content`, so it has not covered these questions.
 * A few families have few distinct prompts and are registered for one question on purpose.
+
+## Blind reading
+
+All 232 questions were answered from the printed sheets before the module or a key was opened: 232 of 232 agree with the keys
+(64 chemistry, 58 biology, 60 physics, 50 environmental science). After the fixes below, the 107 questions that had changed were
+answered the same way: 107 of 107 agree. The reader was an AI agent, not a teacher.
+
+What the reading found, and what was changed in the module, so that every draw gains by it:
+
+* **Stems that contradicted themselves or the world.** `spring_patch_ramp` said that the block returns to the spring when the answer was that
+  it stops before. `lattice_table` gave "the same type of crystal" to compounds of 1+/1−, 2+/1− and 3+/1− ions, which cannot share one; charges are now
+  equal, and neither charge nor distance alone gives the answer. `cells_in_series` had an M⁴⁺ ion with the molar mass of copper; it now uses five
+  real metals with two common ions each. `ends_of_an_orbit` had a star with about the mass of a large planet. A subway train braked at 6 m/s²; it is
+  now a test car. `cyclin_mutants` could be argued without knowing that the kinase is in excess; the stem says so now.
+* **Notes that named a slip the number did not come from**, or only said "check the algebra". About 170 numeric question forms had such fillers. `num`
+  takes `check`, a function that works out what the wrong value would mean in that question ("At 135 m, the speed that needs no friction would be
+  36.7 m/s"). Two wrong options never share a note now: 300 draws of every family are tested.
+* **Wrong options no one would choose, or that could be defended.** A person standing past the end of the plank, a negative clearance, force, pressure or
+  bond energy, "limestone adds lead", "the ethanol gives more energy than went into it" as a drawback, salmon farming "takes more fuel" (open to
+  argument), a dusty floor. All replaced or dropped. `second_change` ruled out a side chain as "far" from its number alone; the note now says what is known.
+* **Questions of one step.** The percent of sand in a jar became "how much sand must be added"; finding the largest number in the fish table and comparing
+  two rows of the smog table were dropped, and the other form of each family is used.
+* **Smaller points.** "A salt solution with a compound from a fungus in it" three times in one question; a limit rounded up to two figures; "TΔS° larger than
+  ΔH°" for two negative numbers.
+
+Left as they are: the `tradeoff` questions are recall with a judgment, easier than the rest of the set; `life_table`, `hardest_hit` and
+`nitrogen_budget` are nearer medium than hard; numeric options are shown in shuffled order, as elsewhere in the course.
