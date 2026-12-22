@@ -90,10 +90,10 @@ SETS = [
              "The praise of a person skilled in household matters, in \"sciences without number\" and in marble is the ideal "
              "of the many-sided individual, and fame is the proper reward for it."),
             ("eu_renaissance", "source_analysis",
-             "Which detail in Vasari's account best shows a limit placed on de' Rossi because she was a woman?",
+             "Which detail in Vasari's account best shows a limit on de' Rossi that a man of equal skill would not have met?",
              "She approached the Wardens \"by means of her husband\"",
              [("She had to show work \"executed by her own hand\"",
-               "A test piece concerned her skill. Sculptors who were men were also judged by their work."),
+               "She was known only for small carvings. A man who had shown no work in marble could have been asked the same."),
               ("The decorations were to be \"all in figures of marble\"",
                "That describes the commission and applied to every sculptor who worked on it."),
               ("She was thought excellent in \"household matters, like the rest of them\"",
@@ -135,7 +135,7 @@ SETS = [
               ("Most towns of western Europe gained inhabitants in the sixteenth century",
                "That would support the author, since more mouths in the towns meant more demand for bread."),
               ("Many townspeople of the time blamed the price of bread on merchants who hoarded grain",
-               "What people believed is not evidence of what happened, and the author says that opinions differed.")],
+               "What people believed does not show what was in fact happening to harvests and to the number of mouths.")],
              "The author argues that \"mouths were multiplying faster than harvests.\" If harvests had in fact outrun "
              "population, that explanation would fail, whatever silver had done."),
             ("eu_renaissance", "causation",
@@ -145,18 +145,18 @@ SETS = [
                "Many eastern peasants had been free or nearly so before about 1500, and no decree ended serfdom in England."),
               ("Eastern estates grew grain only for their own use and had no reason to pay for labor",
                "The passage says the opposite: the lords were shipping rye to Amsterdam."),
-              ("Eastern rulers became Protestant and dropped the church's ban on serfdom",
-               "There was no such ban, and Catholic Poland also saw serfdom harden.")],
+              ("English landlords had turned nearly all their fields into sheep pasture and no longer needed farm workers",
+               "Enclosure for sheep changed some districts, but the English farmer in the passage still \"sold dear.\"")],
              "In Poland, Prussia and Hungary the nobles won wide powers over the peasants from rulers who relied on them, and "
              "declining towns offered few places to run to. Historians call the result the second serfdom."),
             ("eu_absolutism", "causation",
              "Which state of the 1600s built much of its wealth on the trade in grain that the passage describes?",
              "The Dutch Republic, whose ships carried Baltic rye to buyers across western Europe",
-             [("Venice, whose galleys brought Baltic rye through the Alps to feed the Ottoman Empire",
-               "Venice lived by the Mediterranean trade, and its galleys did not cross the Alps."),
-              ("Portugal, whose monopoly on pepper gave it control of the ports of northern Germany",
-               "Portuguese power lay in the Indian Ocean and Brazil, not in the Baltic ports."),
-              ("Spain, whose treasure fleets sailed each year from Peru to Danzig",
+             [("Venice, whose merchants supplied the cities of the eastern Mediterranean with Polish grain",
+               "Venice had grown rich on the trade of the Mediterranean and the Levant, not on that of the Baltic."),
+              ("Portugal, whose traders exchanged Asian pepper at Danzig for the rye that they sold in France",
+               "Portuguese wealth came from the Indian Ocean and Brazil. Others carried the Baltic trade."),
+              ("Spain, whose fleets took American silver to the Baltic and brought grain back for sale",
                "The treasure fleets sailed to Seville. Silver did reach the Baltic, but Spain did not carry that trade.")],
              "Dutch merchants called the Baltic trade the mother trade. Rye bought at Danzig and other ports was stored in "
              "Amsterdam and sold on, which helped to pay for the Republic's rise."),
@@ -184,7 +184,7 @@ SETS = [
         ]),
         "questions": [
             ("eu_reformation", "source_analysis",
-             "On which question do Luther and Teresa disagree most sharply?",
+             "On which question do these two passages disagree most sharply?",
              "Whether a believer's own judgment may stand against the teaching of the church",
              [("Whether God ever gives true understanding to people who are not priests",
                "Both allow it. Luther speaks of an ordinary man, and Teresa, a nun, reported visions of her own."),
@@ -264,8 +264,8 @@ SETS = [
                "Veronese was a layman, and he was summoned, questioned and ordered to make changes."),
               ("The painters of Venice had by then given up religious subjects for portraits",
                "He went on painting for churches, and the renamed picture still shows Christ at table."),
-              ("The Church had dropped its concern with images soon after the Council of Trent closed",
-               "The questioning itself shows the concern was alive ten years after the council.")],
+              ("The rulers of Venice had closed the Inquisition's court in the city before the case was settled",
+               "The court went on sitting in Venice until 1797, with laymen named by the state beside the clergy.")],
              "The judges could frighten a painter, but a new title satisfied them and the jesters stayed. Catholic reform "
              "shaped art through pressure and bargaining as well as through rules."),
         ],
@@ -747,10 +747,11 @@ SETS = [
             ("eu_industry", "causation",
              "Why did Ireland's population go on falling for decades after the 1840s?",
              "Many still emigrated, and those who stayed married later or not at all",
-             [("Blight destroyed most of the potato crop in every decade until 1900",
-               "Later failures were smaller. The fall went on in years of good harvests too."),
-              ("British law forbade tenants to have more than two children",
-               "There was never such a law in Ireland."),
+             [("Fighting in the Land War between tenants and landlords drove most farmers abroad",
+               "The Land War began in 1879, after thirty years of decline, and its main weapons were rent strikes and "
+               "boycotts."),
+              ("The government cleared whole counties to make room for English and Scottish settlers",
+               "That recalls the plantations of the 1500s and 1600s, not the Ireland of Queen Victoria."),
               ("Landlords moved their tenants to new factory towns in the south and west",
                "Outside the northeast Ireland gained few factories. Those who left the land mostly left Ireland.")],
              "After the famine, families avoided dividing a farm among several children. One child took over the land, often "
@@ -962,8 +963,8 @@ SETS = [
                "That happened in 1858 and ended the Company's rule. It did not open the way for it."),
               ("The opening of the Suez Canal, which brought British troops within a few weeks' sail",
                "The canal opened in 1869, when most of India was already under British control."),
-              ("The defeat of the Ottoman Empire, which had ruled the north of India until then",
-               "The Ottomans never ruled northern India. The Mughals did.")],
+              ("The rise of the Marathas, who brought the whole of India under one strong ruler",
+               "The Marathas became a great power, but they never held all of India, and their chiefs were often rivals.")],
              "As central power weakened after 1707, princes fought one another and sought allies with trained troops. The "
              "British and the French companies both sold their help, and the British gained the most."),
         ],
@@ -1082,10 +1083,10 @@ SETS = [
              "Truman was defending his own policy to a Congress that had to pay for it",
              [("Truman spoke before any aid from the Marshall Plan had reached Europe",
                "Aid began in 1948, almost three years before this address."),
-              ("Truman was speaking to Europeans, who could see that the aid had been small",
-               "His audience was Congress and the American public, not European voters."),
-              ("Truman believed that economic conditions had no effect on politics",
-               "He says the opposite: jobs and homes make people resist Communism.")],
+              ("Truman was speaking mainly to European voters, whom he hoped to win away from Communism",
+               "His audience was Congress and the American public, and the elections that he mentions were over."),
+              ("Truman does not say which parties had won the votes that the Communists lost",
+               "That is a gap in the story, but it gives no reason to doubt the cause that he names.")],
              "He had every reason to give American aid the credit. A historian would also weigh recovery that was already "
              "under way, the work of the European governments, and Soviet conduct such as the coup in Prague in 1948."),
             ("eu_wwii", "source_analysis",
@@ -1122,7 +1123,7 @@ SETS = [
             "1961, two months after the Berlin Wall had cut off the flow of workers from the East. The word people used, "
             "Gastarbeiter, guest worker, held a promise to the voters: guests go home. Employers liked the promise less. A "
             "man who had learned his machine was worth keeping, and contracts were extended. When Bonn stopped recruiting in "
-            "1973, as the oil crisis began, the effect was not what it had planned. A Turk who left might never be let back "
+            "1973, as the oil crisis began, the effect was not what it had planned. A Turkish worker who left might never be let back "
             "in, so many stayed and sent for their wives and children. A policy written for single men with suitcases had "
             "made neighborhoods and, in time, citizens, though the law was slow to use that last word.",
             OURS),
@@ -1157,8 +1158,9 @@ SETS = [
                "Europe."),
               ("the newcomers were barred by law from working in factories",
                "Industry and public services such as transport and hospitals recruited them."),
-              ("it began only after the end of the Cold War",
-               "Large-scale migration began in the late 1940s. The ship Empire Windrush reached Britain in 1948.")],
+              ("their governments took no part in recruiting workers abroad",
+               "France signed agreements with Italy in 1946 and with Spain in 1963, among others. London Transport hired "
+               "in Barbados from 1956 with the help of the government there.")],
              "People came to Britain from the Caribbean and South Asia and to France from North Africa, often with a legal "
              "right to enter that rested on imperial ties. West Germany had no such empire and used contracts."),
         ],
