@@ -3,7 +3,7 @@
 Twenty-four sets of three questions: fourteen primary texts, four secondary passages
 written for the app, three tables or charts and three pairs. The primary texts are quoted
 from public-domain copies and cut only with "..."; words in square brackets are glosses.
-Where each text was read, and which claims were looked up, is in docs/fragments/hist-world.md.
+Where each text was read, and which claims were looked up, is in docs/fact-checks/hist-world.md.
 """
 from __future__ import annotations
 
