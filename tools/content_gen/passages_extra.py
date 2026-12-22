@@ -19,8 +19,9 @@ PASSAGES2 = [
     {
         "id": 'coral_clock', "title": 'The Coral That Keeps Time',
         "text": (
-            "A coral skeleton grows in fine bands, much like the rings of a tree. In bright, warm months the "
-            "coral lays down thick layers; in cooler, dimmer months the layers thin. By drilling out a core "
+            "A coral skeleton grows in fine bands, much like the rings of a tree. Growth speeds up and slows "
+            "with the seasons, so a year leaves two bands, one dense and one light. By "
+            "drilling out a core "
             "from a large coral, slicing it, and counting the bands under X-ray, researchers can read a "
             "record of past seasons stretching back centuries. The bands hold more than a count of years. The "
             "chemistry trapped in each band hints at the water's temperature when it formed, because the mix "
@@ -33,12 +34,12 @@ PASSAGES2 = [
             ['Coral bands preserve a long, readable record of past ocean conditions.',
               'Coral grows faster than trees and so makes a more accurate calendar.',
               'Researchers prefer studying coral because it is easier than studying trees.',
-              'Warm water is the only factor that determines how thick a coral band grows.'],
+              'Warm water is the only factor that determines how dense a coral band grows.'],
             0,
             ['Correct. The passage centers on how coral bands record and reveal past conditions.',
               'The passage compares coral to trees but never claims it grows faster.',
               'No claim of relative ease over tree study is made.',
-              'Chemistry and season both matter; warmth is not called the only factor.'],
+              'The bands are tied to the seasons; warmth is never called the only factor.'],
             'The passage frames the coral as a centuries-long record that researchers learn to read.'),
         'inference': (
             'It can reasonably be inferred that the coral record is valuable mainly because it',
@@ -98,7 +99,7 @@ PASSAGES2 = [
             "is let in or drained out until the boat has risen or fallen to the level of the next stretch. "
             "String several locks together and a vessel can climb a hillside the way a person climbs a "
             "staircase, one step at a time. The engineering is humble, relying on nothing more exotic than "
-            "gravity and patience. No pump is involved; the water runs downhill on its own. Yet locks knit "
+            "gravity and patience. No pump is needed; the water runs downhill on its own. Yet locks knit "
             "distant towns into trading partners, and in eighteenth-century England they turned shallow "
             "rivers and hand-dug canals into the roads on which coal and pottery moved."),
         'main_idea': (
@@ -237,7 +238,7 @@ PASSAGES2 = [
     {
         "id": 'spice_route', "title": 'The Price of Pepper',
         "text": (
-            "There was a time when a handful of black pepper could rival a handful of silver. Pepper grew "
+            "There was a time when a handful of black peppercorns could be spent like money. Pepper grew "
             "only in distant lands, chiefly on the southwest coast of India, and by the time it reached a "
             "European market it had passed through many hands, Indian, Arab, and Venetian, each adding a "
             "markup. Merchants guarded their routes jealously and spread tall tales about how spices were "
@@ -253,7 +254,7 @@ PASSAGES2 = [
               'Sailors avoided long voyages because the spice trade was already too crowded.',
               'The high cost of distant spices spurred voyages that eventually made spices common.'],
             3,
-            ['The passage says spices were once nearly as valuable as silver.',
+            ['The passage says pepper was once valuable enough to spend like money.',
               'Merchants traded spices; they did not invent or first harvest them.',
               'The high prices drove sailors to seek new routes, not avoid voyages.',
               'Correct. The passage links costly, rare spices to voyages that made them ordinary.'],
@@ -296,16 +297,16 @@ PASSAGES2 = [
             "Fortunes that 'dissolved' faded away."),
         'evidence': (
             'Which detail best supports the claim that spices were once extremely valuable?',
-            ['the statement that a handful of pepper could rival a handful of silver',
+            ['the statement that a handful of pepper could be spent like money',
               'the statement that merchants guarded their trade routes jealously',
               'the statement that sea voyages redrew the map of the world',
               'the statement that spices grew only in distant lands'],
             0,
-            ['Correct. Pepper rivaling silver directly shows its great value.',
+            ['Correct. Pepper that passed for money directly shows its great value.',
               'Guarding routes shows protectiveness, not the value figure.',
               'Redrawing the map is an effect, not evidence of value.',
               'Distant origins explain scarcity, not value directly.'],
-            'The pepper-rivaling-silver detail supports the value claim.'),
+            'The pepper-as-money detail supports the value claim.'),
     },
     {
         "id": 'echo_bat', "title": 'Seeing With Sound',
@@ -681,7 +682,8 @@ PASSAGES2 = [
             "Each year's snowfall on a polar ice sheet does not entirely melt. It packs down under the next "
             "year's snow, traps tiny pockets of air, and slowly turns to ice. Layer settles on layer, so that "
             "drilling deep into the ice is a way of drilling back through time. Trapped in the bubbles is a "
-            "sample of the very atmosphere that existed when the snow fell, including the carbon dioxide and "
+            "sample of the very atmosphere that existed as the ice formed, including the carbon "
+            "dioxide and "
             "methane it carried. By analyzing cores pulled from kilometers down, researchers can compare "
             "today's air with the air of tens of thousands of years ago; one continuous record, from a site in East Antarctica, reaches back about eight hundred thousand years. Dating a given slice "
             "takes work. Near the surface the yearly layers can be counted like tree rings, but deep in the "
@@ -738,14 +740,14 @@ PASSAGES2 = [
         'evidence': (
             'Which detail best supports the claim that ice cores capture air from the distant past?',
             ['the statement that drilling deep into the ice sheet is a way of drilling back through time',
-              'the statement that the bubbles hold the very atmosphere that existed when the snow fell',
+              'the statement that the bubbles hold the very atmosphere that existed as the ice formed',
               "the statement that each year's snowfall does not entirely melt",
               'the statement that deep layers are squeezed too thin to see'],
             1,
             ["The 'drilling back through time' image is a metaphor, less direct than the bubble detail.",
-              'Correct. The bubbles holding the atmosphere of when the snow fell directly captures past air.',
+              'Correct. Bubbles that still hold the atmosphere of the time the ice formed directly capture past air.',
               'Snow not melting explains how layers form, not the captured air.',
-              "Keeping 'no diary of dates' concerns dating, not capturing old air."],
+              "Thin layers make dating hard; they say nothing about capturing old air."],
             'Capturing past air is supported by the trapped-atmosphere detail.'),
     },
     {
