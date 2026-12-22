@@ -342,6 +342,9 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   found only by reading the stored tables and by a test that worked each key out again
   without the generator (`tools/tests/test_ap_data.py`). Write that test for every family
   whose answer comes from its numbers.
+- In a "claim, because reason" question the false reason must be false, or plainly beside
+  the point. A true reason that is only incomplete can be defended ("her energy increases,
+  because no outside torque acts on her").
 - Two wrong options that mean the same thing ("item ≥ 6" and "NOT(item < 6)") rule each
   other out and give the answer away. In a "how many should it hire or make" question,
   check that doing nothing is not better.

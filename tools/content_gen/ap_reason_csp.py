@@ -95,7 +95,7 @@ def failing_test(rng, d):
                     f"best starts at {start}, and no number in {_list(xs)} is {'greater' if big else 'less'} than that, so the program displays {start}. It should start with the first number in the list.", stim)
     # two numbers that should be put in order, or a leap-year style rule: OR where AND is meant
     a, b = rng.randint(2, 5), rng.randint(6, 9)
-    stim = listing(*block(f"IF((n MOD {a} = 0) OR (n MOD {b} = 0))", "DISPLAY(\"yes\")"), *block("ELSE", "DISPLAY(\"no\")"))
+    stim = listing(f"a ← n MOD {a}", f"b ← n MOD {b}", *block("IF((a = 0) OR (b = 0))", "DISPLAY(\"yes\")"), *block("ELSE", "DISPLAY(\"no\")"))
     if b % a == 0:
         raise Degenerate
     wants = lambda n: n % a == 0 and n % b == 0
