@@ -22,7 +22,7 @@ from tools.audit import automated_checks
 from content_gen import ap_data, hard_sat, util
 from content_gen.ap_core import Degenerate
 
-EXAMS = {"sat": 192, "psat": 144, "psat89": 80}
+EXAMS = {"sat": 192, "psat": 138, "psat89": 80}
 NUM = r"−?\d[\d,]*(?:\.\d+)?(?:/\d+)?"
 NAMES = {"twice": 2, "three times": 3, "four times": 4, "five times": 5}
 

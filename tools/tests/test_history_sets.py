@@ -129,9 +129,9 @@ class HistorySetTests(unittest.TestCase):
                 self.assertTrue(0.15 <= share <= 0.33, f"{exam}: the right answer is the {name} in {share:.2f} of the questions")
 
     def test_letters(self):
-        """Built sets: no letter is right twice in a set, and each is right about a quarter of the time."""
+        """Built sets: each letter is right about a quarter of the time, and one answer rules nothing out for the next."""
         for exam in self.exams:
-            count = collections.Counter()
+            count, repeats = collections.Counter(), 0
             for built, s in zip(H.build_sets(exam), self.exams[exam]):
                 keys = []
                 for (_, body), q in zip(built["questions"], s["questions"]):
@@ -141,8 +141,9 @@ class HistorySetTests(unittest.TestCase):
                     self.assertEqual(by_id[body["correct_choice"]]["text"], q[3])
                     self.assertTrue(by_id[body["correct_choice"]]["rationale"].startswith("Correct."))
                     self.assertIn(f"passage-set:{exam}-{s['id']}", body["tags"])
-                self.assertEqual(len(set(keys)), len(keys), f"{exam} {s['id']}")
                 count.update(keys)
+                repeats += len(set(keys)) < len(keys)
+            self.assertGreater(repeats, 0, f"{exam}: a letter is never right twice in a set, which gives answers away")
             total = sum(count.values())
             for letter in LETTERS:
                 self.assertTrue(0.12 <= count[letter] / total <= 0.38, f"{exam}: {letter} is right {count[letter]} times of {total}")

@@ -55,7 +55,7 @@ def build_sets(exam_id):
     out = []
     for s in load(exam_id):
         rng = random.Random(zlib.crc32(f"{exam_id}:{s['id']}".encode()))
-        places = rng.sample(range(4), 3)            # no letter is right twice in a set
+        places = [rng.randrange(4) for _ in s["questions"]]    # independent, so one answer rules nothing out for the next
         questions = []
         for place, (skill, sub, prompt, right, wrong, why) in zip(places, s["questions"]):
             rest = list(wrong)

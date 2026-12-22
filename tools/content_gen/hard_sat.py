@@ -58,7 +58,8 @@ PLAN = {
     "area_volume": [(av_equal, 4, 2, 0), (av_scaled, 2, 2, 2), (av_border, 2, 2, 2)],
     # Circles are on the SAT only, by the framework. The app's PSAT has the skill, so it has
     # questions here too, without radians; delete the third column to leave them out.
-    "circles": [(ci_plane, 4, 2, 0), (ci_radians, 2, 0, 0), (ci_sector, 0, 2, 0), (ci_chord, 2, 2, 0)],
+    # The framework gives circles to the SAT alone.
+    "circles": [(ci_plane, 4, 0, 0), (ci_radians, 2, 0, 0), (ci_chord, 2, 0, 0)],
     "right_triangles": [(rt_theorem, 3, 2, 4), (rt_special, 3, 2, 0), (rt_altitude, 2, 2, 0)],
     "trigonometry": [(tr_cofunction, 2, 2, 0), (tr_ratio, 3, 3, 0), (tr_height, 1, 1, 0), (tr_radian, 2, 0, 0)],
     "angles_polygons": [(an_parallel, 2, 1, 0), (an_triangle, 3, 2, 4), (an_similar, 2, 2, 0), (an_polygon, 1, 1, 0)],
