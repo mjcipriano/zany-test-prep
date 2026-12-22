@@ -13,19 +13,13 @@ from content_gen import frq_english as frq  # noqa: E402
 # script from the file named (Project Gutenberg, GITenberg mirrors) or read twice on the page named.
 ELSEWHERE = {
     "argument-waiting": [  # The Age of Innocence, ebook 541
-        "In reality they all lived in a kind of hieroglyphic world, where the real thing was never said or done or even thought, but only "
-        "represented by a set of arbitrary signs;",
-        "But I didn't look round on purpose.",
         "She never asked me.",
-        "You just sat and watched each other, and guessed at what was going on underneath.",
         "It's more real to me here than if I went up,",
-        "At that, as if it had been the signal he waited for, Newland Archer got up slowly and walked back alone to his hotel.",
     ],
     "argument-overlook": [
         # The Principles of Psychology, volume 2, ebook 57634
         "so the art of being wise is the art of knowing what to overlook.",
         # Rogers Commission report, volume 2, appendix F, nasa.gov/history/rogersrep/v2appf.htm
-        "The phenomenon of accepting for flight, seals that had shown erosion and blow-by in previous flights, is very clear.",
         "When playing Russian roulette the fact that the first shot got off safely is little comfort for the next.",
     ],
 }
@@ -244,6 +238,17 @@ class Programs(unittest.TestCase):
         self.assertEqual((self.longest([30, 30], 30), self.longest([30, 30], 30, strict)), (2, 0))
         self.assertEqual((self.longest([45, 50], 30), self.longest([45, 50], 30, strict)), (2, 2))
         self.assertEqual(self.longest(LOG, 45), 1)
+
+    def test_streak_without_a_parameter(self):
+        """2(c): the procedure can read a variable set outside it, one of the two ways its answer gives."""
+        lines = ["PROCEDURE longestStreak()"] + self.streak[1:]
+        for goal, days in ((30, 3), (45, 1)):
+            self.assertEqual(run(lines, practiceLog=list(LOG), goal=goal)[1]["longestStreak"](), days)
+
+    def test_passage_is_not_called_below(self):
+        """The app shows a passage above its prompt."""
+        for t in ESSAYS:
+            self.assertNotRegex(t["parts"][0]["prompt"], "passage below|below is|introduces each")
 
     def test_ferry_answers(self):
         loads = []
