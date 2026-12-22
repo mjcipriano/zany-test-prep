@@ -98,6 +98,13 @@ class Shape(unittest.TestCase):
                         self.assertTrue(p["figure"]["alt"])
                 self.assertNotRegex(repr(t), r"\*\*|\\\\\(|—|  +[a-z]")
 
+    def test_sentences_have_spaces_between_them(self):
+        for tasks in S.ITEMS.values():
+            for t in tasks:
+                for p in t["parts"]:
+                    for words in [p["answer"], *(r["text"] for r in p["rubric"])]:
+                        self.assertNotRegex(words, r"[a-z)][.,;][A-Za-z“]", (t["id"], p["label"]))
+
 
 class Economics(unittest.TestCase):
     def test_norvania(self):
@@ -144,6 +151,8 @@ class Economics(unittest.TestCase):
         price, wage = find(r"for \$(\d+) each.*for \$(\d+) a day", seen("short-hiring-frames"))
         profit = [price * f - wage * w for w, f in zip(S.WORKERS, S.FRAMES)]
         self.assertEqual([w for w in S.WORKERS if profit[w] == max(profit)], [4])
+        self.assertEqual(profit[3:6], [110, 120, 110])
+        self.assertIn("$120, against $110 with three or five", part("short-hiring-frames", "B")["rubric"][0]["text"])
         self.assertEqual(S.FRAMES[3] - S.FRAMES[2], 20)
         self.assertEqual([price * (S.FRAMES[k] - S.FRAMES[k - 1]) for k in (4, 5)], [80, 60])
         self.assertEqual(round(S.FRAMES[3] / 3, 1), 21.3)
