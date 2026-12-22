@@ -24,17 +24,17 @@ e: Conquered peoples were granted equal standing with the Mexica nobility | The 
 # the founding of the Ming dynasty
 d: A Manchu dynasty replaced Chinese rule and required men to wear the queue | A Chinese dynasty replaced Mongol rule and abolished the civil service examinations | A Mongol dynasty conquered China and placed foreigners in the highest offices
 c: A Manchu invasion from beyond the Great Wall | The Mongols' peaceful decision to return to the steppe | Pressure from European merchants for a new government
-e: Mongol customs and officials were kept at the Chinese court | Buddhism replaced Confucianism as the basis of government | China was divided among rival regional kingdoms
+e: Government posts were reserved for Mongols and foreigners | Buddhism replaced Confucianism as the basis of government | China was divided among rival regional kingdoms
 
 # the expansion of the Inca Empire
 d: A state in central Mexico grew rapidly by conquest and bound its territory together with tribute and lake causeways | A state in the Andes grew slowly through trade and bound its territory together with a written legal code | A league of city-states in Yucatán grew by alliance and bound its members together with a shared calendar
-c: The arrival of horses and steel from Spain | An alliance with the Mexica of central Mexico | A long drought that emptied rival kingdoms
+c: The arrival of horses and steel from Spain | An alliance with the Mexica of central Mexico | A smallpox epidemic that emptied rival kingdoms
 e: Subjects paid taxes in gold coin and were free of all labor duties | Subjects traded freely in large private markets across the empire | Conquered peoples kept full independence in exchange for tribute in cacao
 
 # the commercial growth of Song China
 d: China's economy contracted as the court banned paper money and closed iron and porcelain workshops | China's economy expanded through silver from the Americas and the sale of tea to Europe | China's economy expanded through steam-powered factories, railroads and coal mining
 c: The arrival of silver from Spanish mines in the Americas by way of Manila | The Mongol conquest and reunification of China | A ban on foreign trade at Chinese ports
-e: China's cities shrank as farmers returned to subsistence agriculture | China's population fell as famine followed the new crops | Most Chinese trade came to be carried by European ships
+e: China's cities shrank as farmers gave up trade and returned to subsistence agriculture | China's population fell as famine followed the new crops | Most Chinese trade came to be carried by European ships
 
 # the spread of Neo-Confucianism
 d: A revived form of Buddhist thought rejected Confucian ideas and urged withdrawal from family and government | A new religion blended Hindu and Muslim beliefs and rejected the caste system in northern India | A revived form of Confucian thought rejected all Buddhist and Daoist ideas and had little influence outside China
@@ -53,7 +53,7 @@ e: Kings ruled Europe through salaried officials | Towns and merchants held most
 
 # the rise of the Sufi orders
 d: Legal scholars of Islam emphasized strict observance and rejected local customs | Mystical Hindu movements emphasized personal devotion to a single deity | Muslim military orders conquered and governed territory on the frontiers
-c: The caliphs' wish to enforce a single school of Islamic law | A decline of long-distance trade among Muslim lands | The influence of Christian monasteries in Europe
+c: The caliphs' wish to enforce a single school of Islamic law | A decline of long-distance trade among Muslim lands | The spread of printed books in the Muslim world
 e: Islam remained confined to Arabia and North Africa | Local customs were banned wherever Islam spread | Conversion to Islam slowed in South and Southeast Asia
 """))
 
@@ -65,7 +65,7 @@ e: The steppe peoples settled into farming villages | China conquered the Mongol
 
 # the Mongol sack of Baghdad
 d: Ottoman armies captured the capital of the Byzantine Empire | Crusader armies destroyed the capital of the Abbasid Caliphate | Mongol armies destroyed the capital of the Song dynasty
-c: A crusade launched from western Europe | The Ottoman conquest of Anatolia | A civil war within the caliphate
+c: A crusade launched from western Europe | The Ottoman conquest of Anatolia | A Byzantine attack on Persia
 e: The Mongols made Baghdad their capital | The Abbasid Caliphate regained its power | The Byzantine Empire came to an end
 
 # the travels of Marco Polo
@@ -105,7 +105,7 @@ e: West African states grew poorer and abandoned their cities | West African rul
 
 # the spread of gunpowder and paper westward
 d: European technologies passed eastward along the Silk Roads to China, Korea and Japan | Chinese technologies passed by sea to the Americas | Indian mathematics and numerals passed to China along the Silk Roads
-c: The voyages of Zheng He to East Africa | Crusaders' conquests in Southwest Asia | European missionaries at the Ming court
+c: The voyages of Zheng He to East Africa | The opening of a Portuguese sea route around Africa to the ports of China | European missionaries at the Ming court
 e: China lost the knowledge of both technologies | Cavalry armies became impossible to defeat | Castle walls became more effective against attackers
 """))
 
@@ -122,12 +122,12 @@ e: Songhai gave up Islam and closed the famous schools of Timbuktu | Songhai con
 
 # the founding of the Safavid Empire
 d: A dynasty in Persia made Sunni Islam the religion of its state | A dynasty in India blended Hindu and Muslim traditions at court | A dynasty in Anatolia captured Constantinople and ruled the Balkans
-c: An Ottoman decision to divide Persia with the Mughals | The withdrawal of the Mongols from Persia | Support from Portuguese traders in the Persian Gulf
+c: An Ottoman decision to divide Persia with the Mughals | The Mughal conquest of western Persia and the city of Tabriz | Support from Portuguese traders in the Persian Gulf
 e: Persia became a Sunni state closely allied with the Ottoman sultans in Istanbul | Persia was absorbed into the Mughal Empire | The Ottomans adopted Shia Islam as well
 
 # the founding of the Mughal Empire
 d: Babur's army, using elephants, defeated the Safavids and began a new dynasty in Persia | Akbar's army defeated the British East India Company and expelled it from India | Turkic rulers from Central Asia established the first Muslim sultanate at Delhi
-c: A rebellion of Hindu princes against the Delhi Sultanate that opened the way to Delhi | An invitation from Portuguese traders on the coast | The spread of Sikhism in northern India
+c: A request from the sultan of Delhi for help against the Portuguese on the coast | The collapse of the Safavid Empire in Persia | The spread of Sikhism in northern India
 e: A Hindu dynasty ruled a largely Muslim population in South Asia | India was divided into small independent kingdoms | Islam disappeared from northern India
 
 # the crowning of Ivan IV as tsar
@@ -142,7 +142,7 @@ e: Japan had more than two centuries of civil war | Japan built an overseas empi
 
 # the Qing conquest of China
 d: The Mongols took Beijing and founded the Yuan dynasty | The Manchu took Seoul and founded Korea's last dynasty | Chinese rebels drove out the Mongols and founded the Ming dynasty
-c: A Japanese invasion of the Chinese coast and the Yangzi valley | European demands for open ports | A Mongol alliance with the Ming court
+c: A Japanese invasion of the Chinese coast and the Yangzi valley | European demands for open ports | A Mongol restoration of the Yuan dynasty
 e: A Chinese majority expelled the Manchu from Beijing | China shrank to the lands south of the Yangzi | China adopted a constitution and a parliament
 
 # the use of the devshirme system
@@ -164,7 +164,7 @@ e: The Safavids gave up Shia Islam and accepted Ottoman rule over all of Persia 
 
 # the Protestant Reformation
 d: Martin Luther's call for a crusade against the Ottomans united Western Christianity | John Calvin's translation of the Bible reunited the Eastern and Western churches | A dispute between popes and patriarchs split Christianity into Catholic and Orthodox branches
-c: The Ottoman capture of Constantinople and the flight of Greek scholars to Italy | The pope's decision to move the papacy from Rome to France | The Catholic Church's ban on the printing press in German lands
+c: The Council of Trent's decision to change Catholic teaching on faith and salvation | The Holy Roman Emperor's wish for a national church free of Rome | The Catholic Church's ban on the printing press in German lands
 e: The pope's authority over all of Europe was strengthened | Europe was united under a single Protestant church | Religious warfare in Europe ended within a decade
 
 # the Council of Trent
@@ -184,7 +184,7 @@ e: Monumental building was abandoned as contrary to Islam | The Mughals adopted 
 
 # the personal rule of Louis XIV
 d: An English king accepted limits on his power and shared authority with Parliament after a revolution | A French king summoned the Estates-General and accepted a written constitution | A Russian tsar rebuilt his army and administration along western European lines
-c: The demands of the Estates-General | The example of the English Parliament | A revolt of Paris merchants
+c: The demands of the Estates-General | The example of the English Parliament | The pope's order to dissolve the French parlements
 e: The nobles of France gained power at the expense of the king | France became a constitutional monarchy with an elected parliament | Royal authority in France was divided among provincial assemblies
 
 # the westernizing reforms of Peter the Great
@@ -199,7 +199,7 @@ e: Hinduism and Islam merged into one faith across India | Buddhism was revived 
 
 # the use of the divine right of kings
 d: European monarchs claimed that their authority came from the consent of the governed | European parliaments claimed the right to remove monarchs | Chinese emperors claimed to rule by the Mandate of Heaven
-c: Parliaments' efforts to limit royal taxation and control the army | Enlightenment arguments for natural rights | The pope's claim to appoint and remove kings
+c: The practice of electing kings by a vote of the nobles and the towns | Enlightenment arguments for natural rights | The fall of monarchies after the French Revolution
 e: Constitutional monarchies developed in France and elsewhere | Kings submitted to elected assemblies | The Church gained control of royal governments
 """))
 
@@ -246,12 +246,12 @@ e: Trade between Asia and the Americas came to an end | China closed its ports t
 
 # the Columbian Exchange
 d: Silk, spices and porcelain moved between China and the Mediterranean | Captives, sugar and manufactured goods moved around the Atlantic | Gunpowder, paper and the compass moved from China to Europe
-c: Overland trade along the Silk Roads under Mongol rule | Chinese voyages across the Indian Ocean | The opening of the Manila galleon route
+c: Overland trade along the Silk Roads under Mongol rule | Chinese voyages across the Indian Ocean | Norse settlement in Greenland
 e: Native American populations grew rapidly while disease reduced populations in Europe and Asia | European crops failed in the Americas while populations fell across Afro-Eurasia | Native American societies were unaffected by disease while new animals changed farming elsewhere
 
 # the development of the caravel
-d: A large, heavily armed ship carried silver across the Pacific each year | A flat-bottomed Chinese junk used watertight compartments for ocean voyages | A small rowed galley carried goods between Mediterranean ports
-c: The copying of Chinese treasure ships seen by Portuguese sailors in the Indian Ocean | The use of steam engines in ocean-going ships | The Viking shipbuilding traditions of the North Atlantic
+d: A large, heavily armed ship carried silver across the Pacific each year | A flat-bottomed Chinese junk used stiffened sails and watertight compartments for ocean voyages | A small rowed galley carried goods between Mediterranean ports
+c: The copying of Chinese treasure ships seen by Portuguese sailors in the Indian Ocean | The use of steam engines in ocean-going ships | Orders from the Dutch East India Company for large cargo ships
 e: Venetian sailors explored the coast of Africa | Portuguese sailors gave up the Atlantic for the Mediterranean | Chinese sailors reached the coast of Europe
 """))
 
@@ -274,7 +274,7 @@ e: Japan's contact with Europeans grew steadily through a dozen newly opened por
 # the Pueblo Revolt
 d: Native peoples of the Andes rose against Spanish rule under Túpac Amaru | Native peoples of New Mexico drove out the Spanish permanently | People who had escaped slavery in Brazil built an independent settlement
 c: French offers of weapons and alliance | Spanish plans to abandon New Mexico | A dispute among Pueblo towns over land and water along the river
-e: Spain never returned to New Mexico | Spain banned all Native religion and ceremony when it returned | The Pueblo peoples were removed to Mexico
+e: Spain never returned to New Mexico | Spain banned all Native ceremony and restored the encomienda when it returned | The Pueblo peoples were removed to Mexico
 
 # the encomienda system
 d: Spanish settlers were granted ownership of land but no claim on Native labor | Native communities were paid wages to work in rotation in the mines | Enslaved Africans were assigned to Spanish settlers by the crown
@@ -320,8 +320,8 @@ e: Monarchies across Europe grew more secure | Ideas of divine right and heredit
 
 # the Haitian Revolution
 d: Creole elites in a Spanish colony rose up and created an independent state | Enslaved people in a British colony rose up and were defeated | Free settlers in a French colony voted to join the United States
-c: The mild conditions of slavery on small farms | Spain's offer of independence to the colony | The example of the Industrial Revolution in Britain and its demand for free labor
-e: France regained the colony and restored slavery | The first Black-led republic was founded but kept slavery in place for decades | The colony became a state of the United States
+c: The mild conditions of slavery on small farms | A vote by the planters to end slavery | The example of the Industrial Revolution in Britain and its demand for free labor
+e: France regained the colony and restored slavery | An independent Black-led state was founded but kept slavery in place for decades | The colony became a state of the United States
 
 # the independence wars of Simón Bolívar
 d: Enslaved people fought to free Haiti from French rule | Creole leaders fought to free Mexico from French occupation | Creole leaders fought to keep northern South America under Spanish rule
@@ -340,7 +340,7 @@ e: Italy was divided among its neighbors within a decade | A new empire appeared
 
 # the unification of Germany
 d: Austria united the German states into an empire by treaty | Piedmont-Sardinia united the Italian states into a kingdom | Prussia was divided among its neighbors after it lost a series of wars
-c: A liberal revolution led by an elected parliament meeting in Frankfurt | Austria's leadership of the German states | A treaty arranged by Britain and Russia
+c: A workers' revolt that put a republican government in power in Berlin | Austria's leadership of the German states | A treaty arranged by Britain and Russia
 e: France became the leading power in Europe | The existing balance of power in Europe was carefully preserved | Austria absorbed the German states
 
 # the Enlightenment
@@ -428,7 +428,7 @@ c: The need to irrigate the farms of the Nile Delta | Egypt's wish to trade with
 e: France took control of India | Egypt became a great power and conquered Ethiopia | Trade between Europe and Asia returned to the route around Africa
 
 # the Berlin Conference
-d: European powers agreed to end the slave trade and withdraw from their posts on the African coast | African rulers and European powers set borders together by treaty | European powers redrew the map of Europe after Napoleon's defeat
+d: European powers agreed to recognize African kingdoms and withdraw from their posts on the coast | African rulers and European powers set borders together by treaty | European powers redrew the map of Europe after Napoleon's defeat
 c: African rulers' requests for European protection and trade | The discovery of oil in the Sahara | A war between Britain and Germany in Africa
 e: African states kept their independence | Africa was united under a single government | European powers withdrew from their posts on the African coast
 
@@ -454,7 +454,7 @@ e: The Boers kept their independent republics | Germany gained control of South 
 
 # the spread of Social Darwinism
 d: Writers applied the idea of natural selection to argue that all peoples were equal and none should rule another | Scientists showed that species change over time through natural selection | Missionaries taught that conversion made all peoples equal
-c: Darwin's own argument that empires were natural | The teachings of the Enlightenment on natural rights and human equality | Religious objections to the study of evolution
+c: The spread of Marx's ideas about class | The teachings of the Enlightenment on natural rights and human equality | Religious objections to the study of evolution
 e: Imperial conquest was condemned as unnatural | Racism declined in Europe and the United States | Empires granted equal rights to all of their colonial subjects
 
 # the growth of export economies
@@ -481,7 +481,7 @@ e: The British withdrew from Xhosa lands | The Xhosa grew wealthy and expanded |
 
 # the Battle of Isandlwana
 d: An Ethiopian army defeated an Italian force at Adwa | A British army defeated the Zulu at their capital | A Boer army defeated a British force in the Transvaal
-c: A Zulu invasion of the British colony of Natal | A dispute over gold mines | Boer attacks on the Zulu
+c: A Zulu invasion of the British colony of Natal | A dispute over gold mines | A French alliance with the Zulu king
 e: Britain gave up its plans and recognized Zulu independence for decades | The Zulu went on to drive the British out of southern Africa | Britain handed the Zulu kingdom to the Boers that year
 
 # the Chinese Exclusion Act
@@ -519,7 +519,7 @@ WRONG.update(history("""
 # the Mexican Revolution
 d: Creole leaders won independence from Spain | Peasants and workers overthrew the Russian tsar | Liberal reformers defeated an emperor installed by French troops
 c: Equal land ownership and frequent elections under Porfirio Díaz | A Spanish attempt to retake Mexico | American annexation of northern Mexico
-e: A new constitution returned land to foreign owners and the largest estates | The dictatorship was restored for decades | Mexico became a colony of the United States
+e: A new constitution returned land to foreign owners and the largest estates | Porfirio Díaz returned and ruled for another decade | Mexico became a colony of the United States
 
 # the fall of the Qing dynasty
 d: A revolution ended the rule of the shoguns in Japan | A communist revolution led by Mao Zedong founded the People's Republic of China | A rebellion ended Mongol rule in China
@@ -614,7 +614,7 @@ c: The success of the League of Nations in keeping peace | The start of the Cold
 e: War between states was ended for good | The League of Nations was revived | A single world government replaced national states and their armies
 
 # the Holocaust
-d: The Ottoman government killed more than a million Armenians | Stalin's government sent millions to labor camps | Nazi Germany bombed British cities for months
+d: The Ottoman government killed about a million Armenians | Stalin's government sent millions to labor camps | Nazi Germany bombed British cities for months
 c: Jewish resistance to German rule | The Soviet Union's alliance with Britain and the United States | Soviet racial ideology
 e: The world agreed that genocide could not be defined | No one was tried for the crimes | The League of Nations was founded
 """))
@@ -627,7 +627,7 @@ e: Isolationism became the basis of American foreign policy | The United States 
 
 # the founding of NATO
 d: The Soviet Union and eastern European countries formed a military alliance of their own | The United States gave aid to rebuild western European economies | Western European countries formed a common market
-c: The Soviet withdrawal from Eastern Europe and the opening of Berlin | The Korean War | The launch of Sputnik
+c: The Soviet withdrawal from Eastern Europe and the opening of Berlin | The building of the Berlin Wall | The launch of Sputnik
 e: Europe was united in a single military alliance | The Soviet Union left Germany | The United States left Europe
 
 # the Chinese Communist Revolution
@@ -679,7 +679,7 @@ e: Hindus and Muslims stayed in their homes, and little violence occurred | Brit
 
 # the creation of Israel
 d: An Arab state was declared in all of the British mandate of Palestine | A Jewish state was declared in part of the French mandate of Syria | Egypt nationalized the Suez Canal
-c: The Ottoman Empire's support for Zionism before the First World War | An invitation from the Arab states | The founding of the League of Nations
+c: The Ottoman Empire's support for Zionism before the First World War | An invitation from the Arab states | Egypt's decision to nationalize the Suez Canal
 e: Peace followed, and borders were agreed by all sides | Arab states recognized Israel at once | Britain resumed its rule
 
 # the Mau Mau uprising
@@ -751,21 +751,21 @@ e: Information became slower and harder to share worldwide | Commerce returned t
 
 # the creation of the European Union
 d: European countries formed a military alliance with the United States and Canada | Eastern European countries formed a bloc led by the Soviet Union | European countries divided Africa among themselves
-c: The wish to restore national currencies and border controls | Fear of a common market | American demands
+c: The wish to restore national currencies and border controls | Fear of a common market | The collapse of the euro
 e: Borders among member states were closed | Member states raised tariffs and closed borders to one another | National parliaments were abolished
 
 # the Rwandan genocide
-d: Extremists killed about 800,000 people, mostly Hutu, over ten years | Serbian forces killed thousands of Bosnian Muslims at Srebrenica | The Khmer Rouge killed more than a million Cambodians
+d: Extremists killed more than half a million people, mostly Hutu, over a period of ten years | Serbian forces killed thousands of Bosnian Muslims at Srebrenica | The Khmer Rouge killed more than a million Cambodians
 c: Religious divisions created after independence and a border war | A foreign invasion by Belgium | A dispute over oil
 e: The international community was praised for acting quickly | United Nations troops stopped the killing in days | Rwanda was partitioned
 
 # the founding of the World Trade Organization
 d: An international body was created to lend money to countries in crisis | An international body was created to keep peace among nations | A regional body was created to remove trade barriers in North America
 c: The wish to raise tariffs | The collapse of world trade in the 1990s | A ban on free trade
-e: Trade among countries shrank | Tariffs rose worldwide | National trade laws were abolished
+e: Trade among member states shrank as each closed its markets | Tariffs rose worldwide | National trade laws were abolished
 
 # the Kyoto Protocol
-d: Countries agreed to ban nuclear weapons tests | Countries agreed to phase out chemicals that damage the ozone layer | Countries agreed to lower tariffs
+d: Nuclear powers agreed to ban tests of their weapons | Industrialized countries agreed to phase out chemicals that damage the ozone layer | Industrialized countries agreed to lower tariffs on one another's goods
 c: Scientific evidence that the ozone layer had recovered on its own | Oil companies' proposal for limits | A sudden fall in world temperatures
 e: Climate change was solved | Emissions of greenhouse gases were ended in every country by 2000 | Climate science was abandoned
 
