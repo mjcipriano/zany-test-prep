@@ -45,7 +45,7 @@ def study_design(rng, d):
     chance = rng.random() < 0.5
     how = "A coin toss decided which group each person joined." if chance else "Each person chose which group to join."
     label = "People who agreed" if unit == "people" else f"Mean ({unit})"
-    stim = table(f"Results: {dv} ({n} people in each group)", ["Group", label], [[g, x] for g, x in zip(groups, m)])
+    stim = table(f"Results: {dv} ({n} people in each group)", ["Group", label.replace("People who agreed", "Agreed")], [[g, x] for g, x in zip(groups, m)])
     intro = f"Researchers compared two groups of {who}: “{groups[0]}” and “{groups[1]}.” {how} "
     if d == "easy":
         ask_dv = rng.random() < 0.5

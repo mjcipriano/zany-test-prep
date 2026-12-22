@@ -342,6 +342,9 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   found only by reading the stored tables and by a test that worked each key out again
   without the generator (`tools/tests/test_ap_data.py`). Write that test for every family
   whose answer comes from its numbers.
+- A table fits a phone without scrolling sideways: at most four short columns after the row
+  names. Headers are one word; units and explanations go in the caption, which wraps.
+  Where two curves share a graph, only the second is dashed.
 - A map of real places takes its outlines from a source whose licence allows bundling
   (Natural Earth is in the public domain) and records the source beside the data. Its
   borders have a date: today's outlines are not used for a map of the past. Every fact on

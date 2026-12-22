@@ -44,6 +44,11 @@ class Item:
         stim = q["stimulus"]
         t = stim.get("table") or {}
         self.heads, self.rows = t.get("headers", []), t.get("rows", [])
+        self.cells = self.rows
+        if self.heads[:1] == [""] and self.rows[0][0] == "A":
+            self.rows = [["Country " + r[0], *r[1:]] for r in self.rows]
+        if self.heads[:1] == ["Opinion"]:
+            self.rows = [["Opinion " + r[0], *r[1:]] for r in self.rows]
         self.by = {r[0]: r[1:] for r in self.rows}
         self.fig = stim.get("figure") or {}
         self.caption = t.get("caption") or self.fig.get("caption", "")
@@ -747,14 +752,14 @@ class ShapeTests(unittest.TestCase):
     def test_tables_fit_a_phone(self):
         """A table wider than the card scrolls sideways, which hides the columns to compare.
         The estimate is set from rendered screens: 8.2 pixels a letter in a header, 7.4 in a
-        cell, 18 a column, and about 330 of these to a 360-pixel phone."""
+        cell and 18 a column, which runs a little high; the card holds 288."""
         for exam in COURSES:
             for i in map(Item, questions(exam)):
                 if i.rows:
-                    cols = zip(i.heads, *i.rows)
+                    cols = zip(i.heads, *i.cells)
                     width = sum(max(8.2 * len(h), *(7.4 * len(str(c)) for c in cells)) + 18 for h, *cells in cols)
                     with self.subTest(question=i.q["question_id"]):
-                        self.assertLessEqual(width, 350, i.heads)
+                        self.assertLessEqual(width, 312, i.heads)
 
     def test_enough_for_two_practice_tests_and_every_skill_named(self):
         for exam, share in COURSES.items():

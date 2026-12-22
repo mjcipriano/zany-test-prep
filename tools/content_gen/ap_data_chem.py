@@ -48,7 +48,7 @@ def gas_samples(rng, d):
     names = [g[0] for g in gases]
     return _ask(rng, f"What is the gas in {L[i]}? (R = 0.0821 L·atm/(mol·K))", names[i], [(names[j], f"Its molar mass is {dec(gases[j][1], 0)} g/mol; the sample's is about {dec(M, 0)}.") for j in range(4) if j != i],
                 f"n = PV/(RT) = {n[i]:.3f} mol, and {masses[i]:.2f} g ÷ {n[i]:.3f} mol = {dec(M, 0)} g/mol, the molar mass of {names[i]}.",
-                table("Four samples of pure gas", ["Flask", "Mass (g)", "P (atm)", "V (L)", "T (K)"], [[j + 1, f"{m:.2f}", dec(a, 1), dec(b, 1), c] for j, (m, (a, b, c)) in enumerate(zip(masses, rows))]))
+                table("Four samples of pure gas", ["Flask", "m (g)", "P (atm)", "V (L)", "T (K)"], [[j + 1, f"{m:.2f}", dec(a, 1), dec(b, 1), c] for j, (m, (a, b, c)) in enumerate(zip(masses, rows))]))
 
 
 def speed_curves(rng, d):
@@ -245,7 +245,7 @@ def decay_curves(rng, d):
     k = {0: c0 / 80, 1: math.log(2) / 20, 2: 1 / (c0 * 20)}[order]
     c = {0: lambda t: c0 - k * t, 1: lambda t: c0 * math.exp(-k * t), 2: lambda t: 1 / (1 / c0 + k * t)}[order]
     vals = [c(t) for t in ts]
-    stim = table("Concentration of a reactant, A", ["Time (s)", "[A] (M)", "ln [A]", "1/[A] (M⁻¹)"], [[t, f"{v:.3f}", f"{math.log(v):.2f}".replace("-", "−"), f"{1 / v:.2f}"] for t, v in zip(ts, vals)])
+    stim = table("Concentration of a reactant, A", ["Time (s)", "[A] (M)", "ln [A]", "1/[A]"], [[t, f"{v:.3f}", f"{math.log(v):.2f}".replace("-", "−"), f"{1 / v:.2f}"] for t, v in zip(ts, vals)])
     names = ["Zero order", "First order", "Second order"]
     why = ["[A] falls by equal amounts in equal times", "ln [A] falls by equal amounts in equal times", "1/[A] rises by equal amounts in equal times"]
     rights = [f"{a}, because {b}" for a, b in zip(names, why)]

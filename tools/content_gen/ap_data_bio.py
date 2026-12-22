@@ -586,7 +586,7 @@ def lac_operon(rng, d):
     if d == "medium":
         kind = rng.choice(["always on", "always off"])
         a, b = on[kind]
-        stim = table("β-galactosidase activity (units)", ["Strain", "No lactose", "Lactose"], [["Normal", lo, hi], ["Mutant", j(a), j(b)]])
+        stim = table("β-galactosidase activity (units) without and with lactose", ["Strain", "Without", "With"], [["Normal", lo, hi], ["Mutant", j(a), j(b)]])
         why = {"always on": "The repressor can no longer bind to the operator", "always off": "RNA polymerase can no longer bind to the promoter"}
         options = list(why.values()) + ["The enzyme is made but can no longer bind lactose tightly", "Lactose can no longer be made inside the cell"]
         options[2] = "The ribosomes of the mutant translate every mRNA faster" if kind == "always on" else "The repressor can no longer bind to the operator or to DNA"
@@ -598,7 +598,7 @@ def lac_operon(rng, d):
                      "The mutant makes almost no enzyme even with lactose, so the genes are not being transcribed."), stim)
     fixed = rng.random() < 0.5
     a, b = on["normal"] if fixed else on["always on"]
-    stim = table("β-galactosidase activity (units)", ["Strain", "No lactose", "Lactose"],
+    stim = table("β-galactosidase activity (units) without and with lactose", ["Strain", "Without", "With"],
                  [["Normal", lo, hi], ["Mutant", j(hi), j(hi)], ["Mutant + repressor", j(a), j(b)]])
     right, wrong = both_ways(["The repressor gene is mutated", "The operator is mutated"],
                              ["a working repressor restores control", "a working repressor does not restore control"],

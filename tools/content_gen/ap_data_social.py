@@ -247,7 +247,7 @@ def court_votes(rng, d):
         for r in rows:
             r[1] = r[1].replace("Reyes", "X").replace("State", "Reyes").replace("X", "State")
     loser = "the state" if side == "Reyes" else "Reyes"
-    stim = table("Reyes v. State: the side each opinion took, and the justices who signed it", ["Opinion", "Side", "Justices"], rows)
+    stim = table("Reyes v. State: the side each opinion took, and how many justices signed it", ["Opinion", "Side", "Signed"], [[r[0][-1], *r[1:]] for r in rows])
     if d == "easy":
         return _gov(rng, "How did the Court decide?", f"For {side}, by {maj} to {9 - maj}", [(f"For {loser}, by {maj} to {9 - maj}", "Add the justices on each side."), (f"For {side}, by {lead} to {9 - lead}", "Justices who agree for a different reason still vote for that side.") if conc else (f"For {side}, by 9 to 0", "Some justices took the other side."), (f"For {loser}, by {9 - maj} to {maj}", "The side with more justices wins.")],
                     f"{maj} justices sided with {side}" + (f" ({lead} + {conc})" if conc else "") + f" and {9 - maj} with {loser}.", stim)
@@ -527,7 +527,7 @@ def development_table(rng, d):
     heads = ["", "Income", "Births", "Farm", "Read"]
     key = "income per person ($ thousands), births per woman, workers in farming (%) and adults who can read (%)"
     if d == "easy":
-        stim = table(f"Four countries: {key}", heads, [[n, *r] for n, r in zip(LANDS, rows)])
+        stim = table(f"Countries A to D: {key}", heads, [[n[-1], *r] for n, r in zip(LANDS, rows)])
         want, k = rng.choice([("most", 0), ("least", 3)])
         i = order.index(k)
         return _hug(rng, f"Which country is most likely the {want} developed?", LANDS[i], [(LANDS[j], "Compare all four measures: income and literacy rise with development, while family size and farm work fall.") for j in range(4) if j != i],
@@ -535,8 +535,8 @@ def development_table(rng, d):
     if d == "medium":
         col = rng.choice([1, 2])
         hide = order.index(rng.choice([2, 3]))               # the two richer countries are too alike to tell apart
-        shown = [[n, *("?" if (j == col and i == hide) else v for j, v in enumerate(r))] for i, (n, r) in enumerate(zip(LANDS, rows))]
-        stim = table(f"Four countries, with one value missing: {key}", heads, shown)
+        shown = [[n[-1], *("?" if (j == col and i == hide) else v for j, v in enumerate(r))] for i, (n, r) in enumerate(zip(LANDS, rows))]
+        stim = table(f"Countries A to D, with one value missing: {key}", heads, shown)
         val = rows[hide][col]
         unit = "%" if col == 2 else " children"
         return _hug(rng, f"Which is the most likely value for the missing number for {LANDS[hide]}?", f"{val}{unit}", [(f"{p[col]}{unit}", "Match the country's other measures: this value goes with a different level of development.") for p in prof if p[col] != val],
@@ -561,7 +561,7 @@ def job_sectors(rng, d):
     order = rng.sample(list(prof), 3)
     rows = [[*prof[k], 100 - sum(prof[k])] for k in order]
     if d == "easy":
-        stim = table("Workers by sector (%)", ["", "Primary", "Secondary", "Tertiary"], [[n, *r] for n, r in zip(names, rows)])
+        stim = table("Workers in Countries A, B and C, by sector (%)", ["", "Primary", "Secondary", "Tertiary"], [[n[-1], *r] for n, r in zip(names, rows)])
         what, k = rng.choice([("a newly industrialized country whose factories supply the world", "factory"), ("a post-industrial economy of offices, shops and hospitals", "service"), ("a rural country where most families farm", "farming")])
         i = order.index(k)
         return _hug(rng, f"Which is most likely {what}?", names[i], [(names[j], "Look at which sector employs an unusually large share of its workers.") for j in range(3) if j != i] + [("None of these, since all three have service workers", "Every economy has some; what matters is the balance.")],
@@ -607,7 +607,7 @@ def scale_and_density(rng, d):
     ar, ph = [r[0] / r[1] for r in rows], [r[0] / r[2] for r in rows]
     if len(set(ar)) < 3 or len(set(ph)) < 3 or any(v != int(v) for v in ph):
         raise Degenerate
-    stim = table("Three countries: people and farmers (thousands), land and the part of it that is farmland (thousands of km²)", ["", "People", "Land", "Farmed", "Farmers"], [[n, *(f"{v:,}" for v in r)] for n, r in zip(names, rows)])
+    stim = table("Countries A, B and C: people and farmers (thousands), land and the part of it that is farmland (thousands of km²)", ["", "People", "Land", "Farmed", "Farmers"], [[n[-1], *(f"{v:,}" for v in r)] for n, r in zip(names, rows)])
     i = rng.randrange(3)
     p, a, f, w = rows[i]
     if d == "easy":
