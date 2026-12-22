@@ -60,7 +60,7 @@ Chesnutt story use the racial terms of their time; a source note says so for the
 | Shielded lamps send light down; globes do not | National Park Service, outdoor lighting principles | confirmed |
 | Soccer advantage, and going back "within a few seconds" | theifab.com, Law 5 | confirmed |
 | First O-ring erosion in flight on the second shuttle flight, Nov 1981; Challenger, Jan 1986, right booster, seven dead | Rogers report I ch. 6; W: Space Shuttle Challenger disaster | confirmed |
-| Feynman's two sentences | Rogers report II appendix F, fetched twice, same words | confirmed |
+| Feynman's sentence on Russian roulette (the essay quotes its last words) | Rogers report II appendix F, fetched twice, same words | confirmed |
 | Authors of the 35 works listed | thegreatestbooks.org (Modern Library list), mookseandgripes.com (BBC list), W: Pulitzer Prize for Drama, W: Le Monde's 100 Books, and the W: page of each other work | confirmed |
 | An index past the end of a list stops the program | CSP exam reference sheet | confirmed |
 
@@ -77,4 +77,35 @@ faulty versions the answers describe) through a small interpreter.
 - The text-based sources written for the synthesis set run to about 260 to 290 words with their notes (Stevenson 305); the official ones are about 500.
 - The street-lamp leaflet was looked at in a rough drawing made from its data, not in the app. Neither figure has been seen in the app.
 - That "a character who waits" was never an official prompt rests on one teacher's list.
-- Each model essay was scored against its guide by its writer only.
+
+## Second reader
+
+22 December 2026. All 11 tasks were read by an agent that did not write them: prompt and sources first, with a thesis and outline or a hand trace of its
+own, then the scoring guide and the model answer.
+
+Errors (each would have taught something false):
+
+- CSP 2(c), Practice Streaks: the answer said that without a parameter the goal must be typed into the condition. The procedure could also read a variable
+  set outside it, as it already reads practiceLog. The answer now gives both ways, the guide accepts both, and a test runs the second.
+- Chesnutt essay: it had Polonius say that "truth to oneself must follow". In the lines, honesty toward others follows from truth to oneself. Rewritten.
+- Frost essay: "the last two lines" quoted three; "no tracks lead to it" is now no "runner tracks" this year, as in the poem.
+- Wharton essay: Ellen's apartment was up "a flight of stairs" in the first paragraph and on the fifth floor later. The novel has the fifth floor.
+
+Prompts and guides:
+
+- Four prompts said "the passage below" (or "in the passage below"); the app shows the passage above the prompt. The synthesis prompt spoke of a note that
+  introduces each source; the notes stand at the end, and the two figures have none. Reworded, with a test.
+- Ferry Line did not say what it assumes. It now says that it needs at least one group and that each fits the boat, and that it does not check this.
+- Ferry 2(b): the guide did not say whether "run-time error" alone is enough for the swap in the model answer. It is; "logic error" alone is not.
+- Streaks 2(a): NOT(minutes ≥ goal) is accepted as the opposite, minutes ≤ goal is not. Streaks 2(b): a mistake that stops the program counts.
+- Added from the 2026 scoring guidelines for both English exams (read through a summarizing reader): the fourth evidence point is lost when mistakes in
+  grammar get in the way of meaning, and a consistently vivid and persuasive style can earn the sophistication point. In the literary argument the fourth
+  evidence point asks for an interpretation of the work as a whole.
+
+The eight essays read as machine-written in the same places: paragraphs closing on a paradox or a maxim, "it is not X, it is Y", and matched halves. About 60
+passages were rewritten in plainer sentences, with the reasoning kept. The two essays written from memory quoted Wharton and Feynman at a length no student could
+manage, so most of that is now paraphrase. After the edits each essay was read against its guide again and, in this reader's judgment, earns all six points.
+
+Recomputed: the town's figures, the chart readings and every program result (by the test file). Checked again: the scenes in The Age of Innocence (ebook 541).
+Not checked again: the other facts in the table above, and the passages against their Gutenberg files. The essays run to about 680 to 700 words, which is more
+than most students write in 40 minutes, and they are still more even than real exam writing.
