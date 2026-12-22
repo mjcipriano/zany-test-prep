@@ -12,7 +12,7 @@
 | `apphysics1` | MR 10, TBR 12, LAB 10, QQT 8 | a second TBR |
 | `apes` | 3 questions of 10 points, 22 min each | a second calculation question |
 
-24 tasks, 199 points. All experiments, towns and data are invented.
+24 tasks, 191 points. All experiments, towns and data are invented.
 
 ## Format of the exams
 
@@ -42,7 +42,7 @@ Released prompts were looked at only for topic and structure, to stay off them.
 | Formic acid pKa 3.745, used in limescale removers (descaler) | W: Formic acid | Confirmed |
 | Indicator ranges (descaler) | W: PH indicator | Confirmed |
 | SO₂Cl₂ decomposition is first order at 320°C (593 K); k = 2.2 × 10⁻⁵ s⁻¹ | sulphur.atomistry.com; k from a textbook problem on pearson.com | Order confirmed; k is a textbook value |
-| ΔH° = +58.0 kJ/mol, ΔS° = +160 J/(mol·K) (sulfuryl chloride) | NIST-JANAF tables for SO₂Cl₂ and SO₂; the Cl₂ entropy (223.079) was from memory | Computed in the test |
+| ΔH° = +58.0 kJ/mol, ΔS° = +160 J/(mol·K) (sulfuryl chloride) | NIST-JANAF tables for SO₂Cl₂, SO₂ and Cl₂ | Confirmed: +57.96 and +160.2, computed in the test |
 | Zinc-air: 2 Zn + O₂ → 2 ZnO, 1.65 V, hearing aids (zinc-air) | W: Zinc–air battery; W: Standard electrode potential (data page) | 1.65 V and oxygen +0.40 V confirmed; the ZnO half-reaction's −1.25 V is the page's value for the zincate step |
 | Acetone and 2-methylpropane: boiling points, molar masses, vapor pressure 30.6 kPa, spray cans | W: Acetone; W: Isobutane | Confirmed |
 | Cobalt(II) chloride hexahydrate 237.9 g/mol, pink; read at 510 nm | W: Cobalt(II) chloride; MIT lab on LibreTexts | Confirmed. The absorptivity of 4.8 was not found and is part of the invented data |
