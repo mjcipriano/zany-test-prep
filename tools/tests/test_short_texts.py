@@ -187,7 +187,8 @@ class BuildTests(unittest.TestCase):
         util.set_option_count(4)
         a, b = S.bodies(random.Random(5)), S.bodies(random.Random(5))
         self.assertEqual(json.dumps(a, sort_keys=True), json.dumps(b, sort_keys=True))
-        self.assertEqual(len(a), len(all_items()))
+        first_two = [b for _, _, b in a if not any(t.startswith("batch:") for t in b["tags"])]
+        self.assertEqual(len(first_two), len(all_items()))
 
     def test_the_psat_8_9_leaves_out_the_hard_ones(self):
         util.set_option_count(4)
@@ -232,10 +233,10 @@ class BuildTests(unittest.TestCase):
                 self.assertNotIn(screen["title"], screens, skill)
 
     def test_the_first_batch_is_not_disturbed_by_the_second(self):
-        """The second batch comes after the first from the same stream, and each exam's
+        """(The third batch, tagged ``batch:``, has a stream for each module.) The second batch comes after the first from the same stream, and each exam's
         short-text questions keep their order: blanks of the first batch, then the rest."""
         util.set_option_count(4)
-        bodies = S.bodies(random.Random(5))
+        bodies = [b for b in S.bodies(random.Random(5)) if not any(t.startswith("batch:") for t in b[2]["tags"])]
         first = len(S.WORDS)
         self.assertEqual([b["stimulus"]["title"] for _, _, b in bodies[:first]], [row[1] for row in S.WORDS])
         self.assertEqual(bodies[-1][0], "cross_text_connections")

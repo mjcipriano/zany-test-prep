@@ -947,12 +947,15 @@ def bodies(rng, ceiling=1.0):
     _pairs(rng, add, second.PAIRS)
     # The third batch: one stream per module, so that a new module changes no earlier question.
     for part in _third_batch():
-        own = random.Random(zlib.crc32(part.__name__.rsplit(".", 1)[-1].encode()))
+        name = part.__name__.rsplit(".", 1)[-1]
+        own, start = random.Random(zlib.crc32(name.encode())), len(out)
         get = lambda name: getattr(part, name, [])
         _batch(own, add, get("WORDS"), get("COMPLETIONS"), get("EVIDENCE"), get("IDEAS"), [], get("NOTES"))
         _pairs(own, add, get("PAIRS"))
         _figures(own, add, get("GRAPHS"))
         _literature(own, add, get("LITERATURE"))
+        for _, _, body in out[start:]:
+            body["tags"].append("batch:" + name.split("_")[-1])
     return out
 
 
