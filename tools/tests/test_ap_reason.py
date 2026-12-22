@@ -529,7 +529,7 @@ class ShapeTests(unittest.TestCase):
             with self.subTest(exam=exam):
                 self.assertGreaterEqual(len(qs), 5 * share)
                 self.assertTrue(all(q["subskill"] == "reasoning" and len(set(options(q))) == 4 for q in qs))
-                self.assertEqual({q["skill"] for q in qs}, {row[0] for row in ap_data.load()[exam]})
+                self.assertEqual({q["skill"] for q in qs}, {row[0] for row in ap_data.load()[exam] if getattr(row[1], "sub", "") != "multistep"})
                 modules = yaml.safe_load((EXAMS / exam / "exam.yaml").read_text(encoding="utf-8"))["timed_test"]["modules"]
                 self.assertIn({"tag": "reasoning", "count": share}, modules[0]["quotas"])
 

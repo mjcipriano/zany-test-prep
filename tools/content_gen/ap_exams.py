@@ -208,10 +208,10 @@ _CALC_BC_UNITS = _CALC_U1_5 + [
 ]
 # Section I as it runs from the May 2027 exams on (29 + 13 questions; before
 # that it was 30 + 15 for Calculus and 28 + 12 for Precalculus).
-_CALC_MODULES = [("Section I, Part A · no calculator", 29, 62), ("Section I, Part B · calculator", 13, 38)]
+_CALC_MODULES = [("Section I, Part A · no calculator", 29, 62, {"quotas": [{"tag": "multistep", "count": 5}]}), ("Section I, Part B · calculator", 13, 38, {"quotas": [{"tag": "multistep", "count": 2}]})]
 _CALC_INTRO = ("This mirrors the multiple-choice section of the exam: Part A (29 questions, 62 minutes, no "
-               "calculator) and Part B (13 questions, 38 minutes, graphing calculator). Free-response tasks are practiced "
-               "separately, from the home screen.\n")
+               "calculator) and Part B (13 questions, 38 minutes, graphing calculator). The last five questions of Part A and the "
+               "last two of Part B take several steps. Free-response tasks are practiced separately, from the home screen.\n")
 
 COURSES = [
     Course("apcalcab", "AP Calc AB", "AP Calculus AB", "Limits, derivatives & integrals", 20261201,
@@ -229,9 +229,10 @@ COURSES = [
             ("trigonometric_polar", "Unit 3 · Trigonometric & Polar Functions",
              ["unit_circle_trig", "sinusoidal_functions", "inverse_trig_equations", "trig_identities",
               "polar_functions"])],
-           [("Section I, Part A · no calculator", 29, 65), ("Section I, Part B · calculator", 13, 40)],
+           [("Section I, Part A · no calculator", 29, 65, {"quotas": [{"tag": "multistep", "count": 5}]}), ("Section I, Part B · calculator", 13, 40, {"quotas": [{"tag": "multistep", "count": 2}]})],
            "This mirrors the multiple-choice section of the exam: Part A (29 questions, 65 minutes, no calculator) "
-           "and Part B (13 questions, 40 minutes, graphing calculator). Free-response tasks are practiced separately, from the home screen.\n",
+           "and Part B (13 questions, 40 minutes, graphing calculator). The last five questions of Part A and the last two of "
+           "Part B take several steps. Free-response tasks are practiced separately, from the home screen.\n",
            bank_per_tier=24,
            titles={"polynomials": "Polynomial Algebra", "exponential": "Exponential Functions",
                    "sequences": "Sequences", "logarithms": "Logarithms"}),

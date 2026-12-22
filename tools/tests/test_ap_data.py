@@ -766,7 +766,7 @@ class ShapeTests(unittest.TestCase):
             with self.subTest(exam=exam):
                 qs = list(questions(exam))
                 self.assertGreaterEqual(len(qs), 4 * share)
-                self.assertEqual({q["skill"] for q in qs}, {row[0] for row in ap_data.load()[exam]})
+                self.assertEqual({q["skill"] for q in qs}, {row[0] for row in ap_data.load()[exam] if getattr(row[1], "sub", "") != "multistep"})
 
     def test_practice_tests_ask_for_them(self):
         """Each course's module sets aside its share, and the introduction says how many."""

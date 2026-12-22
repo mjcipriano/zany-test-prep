@@ -109,9 +109,10 @@ def courses(Course):
                  ["stat_ci_proportion", "stat_test_proportion", "stat_two_proportions", "stat_chi_square"]),
                 ("stat_u4", "Unit 4 · Inference for Means", ["stat_t_intervals", "stat_t_tests"]),
                 ("stat_u5", "Unit 5 · Regression Analysis", ["stat_correlation", "stat_regression"])],
-               [("Section I · Multiple choice", 42, 90)],
+               [("Section I · Multiple choice", 42, 90, {"quotas": [{"tag": "multistep", "count": 7}]})],
                "This mirrors the multiple-choice section of the exam as it runs from May 2027: 42 questions in 90 "
-               "minutes, four choices each. Critical values and normal areas a question needs are given in it. Free-response tasks are practiced "
+               "minutes, four choices each. Critical values and normal areas a question needs are given in it. The "
+               "last seven take several steps. Free-response tasks are practiced "
                "separately, from the home screen.\n",
                bank_per_tier=12, stems=True, numeric=False, titles=titles),
     ]
