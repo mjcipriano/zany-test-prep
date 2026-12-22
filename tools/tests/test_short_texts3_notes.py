@@ -16,9 +16,18 @@ from content_gen import short_texts as S, short_texts2 as T, short_texts3_notes 
 
 
 def notes_questions():
+    """Wrong options as plain sentences; their reasons come from notes_reasons."""
     for tier, topic, notes, goals in N.NOTES:
         for goal, right, wrong in goals:
-            yield tier, topic, notes, goal, right, list(wrong)
+            yield tier, topic, notes, goal, right, [w[0] if isinstance(w, tuple) else w for w in wrong]
+
+
+def notes_reasons():
+    """(topic, goal, wrong option, reason); the reason is None for an option written without one."""
+    for tier, topic, notes, goals in N.NOTES:
+        for goal, right, wrong in goals:
+            for w in wrong:
+                yield (topic, goal, *(w if isinstance(w, tuple) else (w, None)))
 
 
 def options():
@@ -147,6 +156,40 @@ class WrongAnswerTests(unittest.TestCase):
                 shortest += (lens[0] == min(lens)) / lens.count(min(lens))
             for share in (longest / n, shortest / n):
                 self.assertTrue(0.20 <= share <= 0.30, (form, longest / n, shortest / n))
+
+
+class ReasonTests(unittest.TestCase):
+    def test_every_wrong_sentence_has_its_own_reason(self):
+        rows = list(notes_reasons())
+        self.assertEqual(len(rows), 180)
+        for topic, goal, option, reason in rows:
+            self.assertIsNotNone(reason, option)
+            self.assertNotIn("This is accurate", reason)     # the loader's stock reason
+            self.assertNotIn(goal, reason)
+            self.assertNotEqual(reason, option)
+            self.assertTrue(8 <= len(reason.split()) <= 30, reason)
+            self.assertTrue(reason[0].isupper() and reason.endswith("."), reason)
+            self.assertIsNone(re.search(r"[.!?] [A-Z]", reason), reason)   # one sentence
+        self.assertEqual(len({reason for *_, reason in rows}), 180)
+
+    def test_reasons_do_not_all_open_alike(self):
+        opens = collections.Counter(" ".join(reason.split()[:3]) for *_, reason in notes_reasons())
+        self.assertLessEqual(max(opens.values()), 6, opens.most_common(3))
+
+    def test_reasons_state_only_what_the_notes_state(self):
+        notes = {topic: topic + " " + " ".join(lines) for _, topic, lines, _ in N.NOTES}
+        for topic, goal, option, reason in notes_reasons():
+            for number in re.findall(r"\d[\d,.]*\d|\d", reason):
+                self.assertIn(number, notes[topic], reason)
+            for name in re.findall(r"(?<!^)\b[A-Z][a-z]+", reason):
+                self.assertIn(name[:4], notes[topic], reason)
+
+    def test_the_reasons_reach_the_built_questions(self):
+        util.set_option_count(4)
+        made = json.dumps(own_bodies(random.Random(3)), ensure_ascii=False)
+        self.assertNotIn("This is accurate, but it does not", made)
+        for *_, reason in notes_reasons():
+            self.assertIn(json.dumps(reason, ensure_ascii=False)[1:-1], made)
 
 
 class BuildTests(unittest.TestCase):
