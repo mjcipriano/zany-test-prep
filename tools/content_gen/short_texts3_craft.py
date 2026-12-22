@@ -127,11 +127,11 @@ WORDS = [
      [("cheerful", "They were joking at the start; by the ninth trip the joking had stopped."),
       ("stubborn", "They have not refused to do anything."),
       ("curious", "Nothing suggests that they wanted to find something out.")],
-     "Nine trips up four floors have worn them out, which is why their father calls a rest."),
+     "Nine trips up to the fourth floor have worn them out, which is why their father calls a rest."),
     ("easy", "Baton Practice",
      "For two weeks Coach Abara had the relay team practice nothing but handing off the baton. The runners grumbled that "
-     "this would never make them faster. At the first meet they beat a team whose four runners were all quicker than they "
-     "were, because every one of that team's handoffs was ______.",
+     "this would never make them faster. At the first meet they faced a team with four quicker runners, and they won. "
+     "Every one of the other team's handoffs was ______.",
      "clumsy",
      [("smooth", "Smooth handoffs would have helped the quicker team to win."),
       ("legal", "Handoffs that merely followed the rules would not explain why the quicker team lost."),
@@ -282,7 +282,7 @@ WORDS = [
     ("medium", "Camp Currency",
      "In a prisoner-of-war camp during the Second World War, the economist R. A. Radford watched cigarettes turn into "
      "money. Prices were set in cigarettes, and goods were sold for them. As a currency, though, they had an obvious ______: "
-     "unlike coins, they could be smoked.",
+     "unlike coins, they could be smoked, and then the money was gone.",
      "drawback",
      [("precedent", "The text names no earlier money that worked in the same way."),
       ("advantage", "Money that can go up in smoke is a problem, and 'though' signals one."),
@@ -393,7 +393,7 @@ WORDS = [
      "that was not broken.",
      "unspoken",
      [("eloquent", "He would not say that he had been wrong, so his words were not what made the apology."),
-      ("grudging", "An hour's work and a gift are freely given; nothing shows him resenting them."),
+      ("hurried", "He asks about the car and stays for an hour, so he is in no rush."),
       ("immediate", "Nothing is said about how soon after a quarrel he came.")],
      "He shows that he is sorry by what he does and never says it, so the apologies are unspoken."),
     ("medium", "What the Cookbook Leaves Out",
@@ -715,12 +715,12 @@ WORDS = [
      "The two possibilities are a pattern taken up in response to danger and one present from birth."),
     ("hard", "The Line Outside",
      "The bakery could raise its prices until the morning line disappeared, and most textbooks would advise it to. Mirela Costa, the owner, "
-     "declines. The line, she says, is the only advertising she has ever needed, and people are not sure about a shop that nobody has to wait "
-     "for. What looks like a failure to ______ demand may be a way of keeping it alive.",
+     "counts the line every day and asks the people in it what brought them, but she leaves her prices alone. The line, she says, is the only "
+     "advertising she has ever needed, and people are not sure about a shop that nobody has to wait for. What looks like a failure to ______ demand may be a way of keeping it alive.",
      "profit from",
      [("give rise to", "The line is there, so the bakery has plainly created demand."),
-      ("take note of", "Costa sees the line and has a theory about it."),
-      ("inquire into", "Costa has thought about why people come; what she declines to do is charge them more.")],
+      ("take note of", "Costa counts the line every day, so she has plainly noticed the demand."),
+      ("inquire into", "Costa asks people what brought them; what she will not do is charge them more.")],
      "A higher price would turn the demand into money; Costa seems to pass this up, but the line brings customers."),
 ]
 
