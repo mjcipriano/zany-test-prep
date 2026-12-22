@@ -32,7 +32,7 @@ class QuestionView extends StatelessWidget {
       padding: kPagePadding,
       children: [
         if (question.stimulus != null) ...[
-          _StimulusView(
+          StimulusView(
             stimulus: question.stimulus!,
             focus: askedMarker(question.prompt),
           ),
@@ -326,8 +326,16 @@ List<InlineSpan> markedSpans(String text, {int? focus, required Color tint}) {
   return spans;
 }
 
-class _StimulusView extends StatelessWidget {
-  const _StimulusView({required this.stimulus, this.focus, this.dense = false});
+/// A stimulus as an exam shows it: a passage, a pair of passages, a table, a
+/// figure, a program, or several of these one under another.
+class StimulusView extends StatelessWidget {
+  const StimulusView({
+    super.key,
+    required this.stimulus,
+    this.focus,
+    this.dense = false,
+  });
+
   final Stimulus stimulus;
 
   /// The marker the question asks about, if the stimulus is a marked essay.
@@ -343,7 +351,7 @@ class _StimulusView extends StatelessWidget {
       final pieces = <Widget>[];
       for (final part in stimulus.parts) {
         if (pieces.isNotEmpty) pieces.add(Gap.s);
-        pieces.add(_StimulusView(stimulus: part, focus: focus, dense: true));
+        pieces.add(StimulusView(stimulus: part, focus: focus, dense: true));
       }
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -190,6 +190,105 @@ void main() {
       expect(dealt.single.every((q) => q.passageSetId == null), isTrue);
     });
 
+    group('chosen by the sections still short of their shares', () {
+      // Nine units with the AP U.S. History weights and twelve source sets of
+      // three questions each: 18 sets and one single question make a test.
+      const weights = {
+        'u1': 5.0,
+        'u2': 7.0,
+        'u3': 13.5,
+        'u4': 13.5,
+        'u5': 13.5,
+        'u6': 13.5,
+        'u7': 13.5,
+        'u8': 13.5,
+        'u9': 5.0,
+      };
+      final pool = [
+        for (final unit in weights.keys) ...[
+          for (var k = 0; k < 12; k++)
+            for (var i = 0; i < 3; i++)
+              Question.fromJson({
+                ..._q('$unit-$k-$i', 'history', set: '$unit-$k'),
+                'section': unit,
+              }),
+          for (var i = 0; i < 20; i++)
+            Question.fromJson({
+              ..._q('$unit-single-$i', 'history'),
+              'section': unit,
+            }),
+        ],
+      ];
+      TimedTestPlan plan({
+        Map<String, double> shares = weights,
+        int count = 55,
+        int sets = 18,
+      }) => TimedTestPlan(
+        modules: [
+          TestModule(
+            name: 'MC',
+            domain: 'history',
+            count: count,
+            minutes: 55,
+            sets: [SetRule(count: sets, size: 3)],
+            shares: shares,
+          ),
+        ],
+      );
+      int inUnit(List<Question> module, String unit) =>
+          module.where((q) => q.section == unit).length;
+
+      test('a history test stays near the unit weights', () {
+        final met = <String>{};
+        for (var seed = 0; seed < 20; seed++) {
+          final a = TestAssembler(pool, plan(), Random(seed));
+          final module = a.buildModule(0);
+          expect(module, hasLength(55));
+          expect(module.map((q) => q.id).toSet(), hasLength(55));
+          final sets = module.map((q) => q.passageSetId).nonNulls;
+          expect(sets, hasLength(54));
+          expect(sets.toSet(), hasLength(18));
+          met.addAll(sets);
+          for (final e in weights.entries) {
+            final share = 55 * e.value / 98;
+            final off = (inUnit(module, e.key) - share).abs();
+            expect(off, lessThan(2), reason: 'seed $seed, ${e.key}');
+          }
+        }
+        // Choosing by share does not deal the same sets every time.
+        expect(met.length, greaterThan(90));
+      });
+
+      test('without shares the sets fall as they are shuffled', () {
+        var far = 0;
+        for (var seed = 0; seed < 20; seed++) {
+          final a = TestAssembler(pool, plan(shares: const {}), Random(seed));
+          final module = a.buildModule(0);
+          expect(module, hasLength(55));
+          if (inUnit(module, 'u1') >= 6) far++;
+        }
+        expect(far, greaterThan(0));
+      });
+
+      test('a set not met before comes first, whatever its section', () {
+        final seen = {
+          for (final q in pool)
+            if (q.section == 'u1') q.id,
+        };
+        const even = {'u1': 1.0, 'u2': 1.0};
+        final short = plan(shares: even, count: 12, sets: 2);
+        for (var seed = 0; seed < 5; seed++) {
+          final a = TestAssembler(pool, short, Random(seed), seen: seen);
+          final module = a.buildModule(0);
+          final fromSets = module.where((q) => q.passageSetId != null);
+          expect(fromSets, hasLength(6));
+          expect(fromSets.any((q) => q.section == 'u1'), isFalse);
+          // The single questions then make up the shares.
+          expect(inUnit(module, 'u1'), 6);
+        }
+      });
+    });
+
     test('passages the student has not met are dealt first', () {
       final bundle = _bundle(
         {'english': 40},

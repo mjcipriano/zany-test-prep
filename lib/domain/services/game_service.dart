@@ -115,6 +115,24 @@ class GameService {
     now: now,
   );
 
+  /// Pays for a scored free-response task: a fixed amount of XP, which counts
+  /// toward the level, the daily goal and the streak like any other. There
+  /// are no graded answers, so mastery and review are untouched.
+  LessonOutcome applyFreeResponse({
+    required AppProgress progress,
+    required UserProfile profile,
+    required ContentBundle bundle,
+    DateTime? now,
+  }) => applyLessonResult(
+    progress: progress,
+    profile: profile,
+    lesson: null,
+    results: const [],
+    bundle: bundle,
+    now: now,
+    extraXp: xp.freeResponseXp,
+  );
+
   LessonOutcome applyLessonResult({
     required AppProgress progress,
     required UserProfile profile,
@@ -123,6 +141,7 @@ class GameService {
     required ContentBundle bundle,
     AvatarCatalog? catalog,
     DateTime? now,
+    int extraXp = 0,
   }) {
     final today = now ?? DateTime.now();
     final todayKey = dayKey(today);
@@ -132,7 +151,7 @@ class GameService {
     final stars = starsForAccuracy(accuracy);
 
     // --- XP ---
-    var gained = 0;
+    var gained = extraXp;
     for (final r in results) {
       gained += xp.xpForAnswer(
         correct: r.correct,

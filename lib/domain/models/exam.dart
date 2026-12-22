@@ -172,6 +172,11 @@ class SetRule {
 
 /// A fixed number of single questions carrying [tag], placed at the end of a
 /// module (AP Computer Science Principles ends with eight two-answer items).
+///
+/// On an adaptive plan it means something else: [count] is the most questions
+/// with [tag] that the harder second module takes among its hard ones, and
+/// tagged questions stay out of the domain's other modules (see
+/// `TestAssembler`).
 class TagQuota {
   const TagQuota({required this.tag, required this.count});
 
@@ -204,7 +209,7 @@ class TestModule {
   /// Empty: whole sets are dealt while they fit.
   final List<SetRule> sets;
 
-  /// Tagged single questions this module must hold.
+  /// Tagged single questions this module holds.
   final List<TagQuota> quotas;
 
   /// The official weight of each section (a unit or content domain) of

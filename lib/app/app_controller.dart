@@ -13,6 +13,7 @@ import '../domain/models/avatar_catalog.dart';
 import '../domain/models/backup.dart';
 import '../domain/models/content_bundle.dart';
 import '../domain/models/exam.dart';
+import '../domain/models/free_response.dart';
 import '../domain/models/lesson.dart';
 import '../domain/models/profile.dart';
 import '../domain/models/progress.dart';
@@ -22,6 +23,7 @@ import '../domain/services/badges.dart';
 import '../domain/services/diagnostic_engine.dart';
 import '../domain/services/game_service.dart';
 import '../domain/services/rewards_service.dart';
+import 'free_response_controller.dart';
 import 'lesson_resume_controller.dart';
 
 /// Immutable snapshot of the app session handed to the UI.
@@ -287,6 +289,37 @@ class AppController extends AsyncNotifier<AppData> {
     );
   }
 
+  /// Saves the score a student gave their own free response. The first save of
+  /// a day pays XP and returns the outcome; later ones return null.
+  Future<LessonOutcome?> saveFreeResponseScore({
+    required FreeResponseTask task,
+    required int earned,
+  }) async {
+    final data = _data;
+    final now = DateTime.now();
+    final today = dayKey(now);
+    final score = data.progress.recordFreeResponse(
+      data.bundle.exam.id,
+      task.id,
+      earned: earned,
+      total: task.points,
+      day: today,
+    );
+    LessonOutcome? outcome;
+    if (score.xpDay != today) {
+      score.xpDay = today;
+      outcome = _game.applyFreeResponse(
+        progress: data.progress,
+        profile: data.profile!,
+        bundle: data.bundle,
+        now: now,
+      );
+    }
+    await _repo.saveProgress(data.progress);
+    _emitAndSync(data.bump());
+    return outcome;
+  }
+
   /// Seeds per-skill mastery estimates from the placement check and marks it
   /// done (see [DiagnosticEngine.seed]). Grants no XP, streak or chest.
   Future<void> applyDiagnostic({required List<AnswerResult> results}) async {
@@ -339,6 +372,7 @@ class AppController extends AsyncNotifier<AppData> {
   Future<void> resetProgress() async {
     await _repo.resetAll();
     ref.invalidate(lessonResumeProvider);
+    ref.invalidate(freeResponseDraftsProvider);
     _emitAndSync(
       AppData(
         bundle: _data.bundle,
@@ -490,9 +524,11 @@ class AppController extends AsyncNotifier<AppData> {
         profile: profile,
         progress: data.progress,
         onboarded: data.onboarded,
+        drafts: data.drafts,
       ),
     );
     ref.invalidate(lessonResumeProvider); // writeBackup dropped them
+    ref.invalidate(freeResponseDraftsProvider);
     final storedProfile = _repo.loadProfile();
     _emitAndSync(
       AppData(

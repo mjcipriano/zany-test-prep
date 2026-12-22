@@ -6,8 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zany_test_prep/app/app.dart';
 import 'package:zany_test_prep/app/app_controller.dart';
+import 'package:zany_test_prep/app/free_response_controller.dart';
 import 'package:zany_test_prep/app/router.dart';
 import 'package:zany_test_prep/data/local/key_value_store.dart';
+import 'package:zany_test_prep/data/repositories/content_repository.dart';
 import 'package:zany_test_prep/domain/models/profile.dart';
 import 'package:zany_test_prep/domain/models/progress.dart';
 
@@ -74,12 +76,14 @@ MemoryStore a11yStore({
 /// A fresh install (onboarding not done yet).
 MemoryStore a11yOnboardingStore() => MemoryStore();
 
-/// Pumps the whole app on a 360x780 phone at [textScale].
+/// Pumps the whole app on a 360x780 phone at [textScale]. [content] replaces
+/// the real bundles; the free-response clock follows the test's own time.
 Future<void> pumpPhone(
   WidgetTester tester, {
   MemoryStore? store,
   double textScale = 1.0,
   Key? boundaryKey,
+  ContentRepository? content,
 }) async {
   tester.view.physicalSize = const Size(360, 780);
   tester.view.devicePixelRatio = 1.0;
@@ -89,7 +93,10 @@ Future<void> pumpPhone(
     tester.platformDispatcher.clearTextScaleFactorTestValue();
   });
   Widget app = ProviderScope(
-    overrides: testOverrides(store ?? a11yStore()),
+    overrides: [
+      ...testOverrides(store ?? a11yStore(), content: content),
+      wallClockProvider.overrideWithValue(tester.binding.clock.now),
+    ],
     child: const ZanyTestPrepApp(),
   );
   if (boundaryKey != null) app = RepaintBoundary(key: boundaryKey, child: app);

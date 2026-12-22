@@ -1,4 +1,5 @@
 import 'exam.dart';
+import 'free_response.dart';
 import 'lesson.dart';
 import 'question.dart';
 import 'skill.dart';
@@ -10,6 +11,7 @@ class ContentBundle {
     required this.skillMap,
     required this.lessons,
     required this.questions,
+    this.freeResponse = const [],
   }) : _questionsById = {for (final q in questions) q.id: q},
        _lessonsById = {for (final l in lessons) l.id: l};
 
@@ -18,11 +20,18 @@ class ContentBundle {
   final List<Lesson> lessons;
   final List<Question> questions;
 
+  /// Free-response tasks with their scoring guides; empty for an exam
+  /// without any (and for bundles built before they existed).
+  final List<FreeResponseTask> freeResponse;
+
   final Map<String, Question> _questionsById;
   final Map<String, Lesson> _lessonsById;
 
   Question? question(String id) => _questionsById[id];
   Lesson? lesson(String id) => _lessonsById[id];
+
+  FreeResponseTask? freeResponseTask(String id) =>
+      freeResponse.where((t) => t.id == id).firstOrNull;
 
   List<Question> questionsFor(Lesson lesson) => [
     for (final id in lesson.questionIds)
@@ -71,6 +80,7 @@ class ContentBundle {
       skillMap: SkillMap.fromJson(json['skills'] as Map<String, dynamic>),
       lessons: lessons,
       questions: questions,
+      freeResponse: FreeResponseTask.listFromJson(json['free_response']),
     );
   }
 }
