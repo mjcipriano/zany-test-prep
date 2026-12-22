@@ -285,10 +285,10 @@ def wp_parts(p, q):
 def wp_tiers(p, q):
     if p.startswith("A phone"):
         fee, n0, c, X = get(r"\$# a month for up to # .+?\$# for .+?paid \$#", p)
-    elif p.startswith("A van"):
-        fee, n0, c, X = get(r"\$# a day, which covers up to # .+?\$# for .+?was \$#", p)
+    elif p.startswith("A courier"):
+        fee, n0, c, X = get(r"\$# to deliver a load of up to # pounds and \$# for .+?was \$#", p)
     else:
-        n0, fee, c, X = get(r"up to # rolls for \$# and charges \$# .+?was \$#", p)
+        fee, n0, c, X = get(r"\$# for a party of up to # guests and \$# for .+?was \$#", p)
     k = next(NAMES[w] for w in NAMES if f" {w} as many" in p)
     bill = lambda u: fee + c * max(0, u - n0)
     u = next(u for u in range(1, 400) if bill(u) == X and u > n0)
@@ -577,7 +577,7 @@ def ne_dimension(p, q):
 
 def ex_units(p, q):
     if "By what percent" in p:
-        b, h, t = get(r"\(#\)\^\(t/#\) .+? every # hours", p)
+        b, h, t = get(r"\(#\)\^\(t/#\) .+? every # (?:hours|days|months|years)\?", p)
         return rounded((float(b) ** float(t / h) - 1) * 100, 1)
     rate, start = get(r"by #% every", p)[0], get(r"It is # at the start", p)[0]
     unit, small = re.search(r"every (\w+)\. .+? \w (\w+) after the start", p).groups()
@@ -656,12 +656,13 @@ def pr_scale(p, q):
     a1, a2, P = get(r"areas are # and # square inches\. The perimeter of the \w+ one is # ", p)
     small = min(a1, a2)
     given = small if "of the smaller one is" in p else max(a1, a2)
+    assert P ** 2 >= 16 * given and P ** 2 < 20 * given, "no photograph has this area and perimeter"
     return lambda v: value(v) ** 2 * given == P ** 2 * (a1 + a2 - given)
 
 
 def pr_chain(p, q):
     if "ratio of" in p:
-        a, b, c, e, T = get(r"is # to #, and .+? is # to #\. .+? weighs # ounces", p)
+        a, b, c, e, T = get(r"is # to #, and .+? is # to #\. .+? weighs # grams", p)
         return lambda v: value(v) + value(v) * c / e + value(v) * c / e * a / b == T
     a, u, b = get(r"x = k, y = #, and when x = k \+ #, y = #\.", p)
     return lambda v: value(v) != 0 and a / value(v) == b / (value(v) + u)
@@ -776,7 +777,7 @@ def tw_missing(p, q):
     r, c = next((i, j) for i, row in enumerate(rows) for j, v in enumerate(row[1:]) if v == "n")
     P = get(r"is #\.", p)[0]
     pool = re.search(r"If one of the (.+?) is chosen", p)[1].lower()
-    own = {"children": "child", "books of facts": "facts", "flights that were on time": "on time"}.get(pool, pool)
+    own = {"children": "child"}.get(pool, pool)
     by_row = own.split(" ")[0].rstrip("s") == rows[r][0].lower().split(" ")[0].rstrip("s")
     if not by_row:
         assert own.split(" ")[0].rstrip("s") == heads[c].lower().split(" ")[0].rstrip("s"), (pool, heads[c])
@@ -849,8 +850,8 @@ def si_poll(p, q):
 
 
 def si_scope(p, q):
-    first, rest = p.split(" were used in a study. ")
-    sampled, assigned = "chosen at random" in first, "picked by chance, were given" in rest
+    first, rest = p.split(". ", 1)
+    sampled, assigned = "chosen at random" in first, "picked by chance, " in rest
     return lambda v: (" caused " in v) == assigned and ("extends to all" in v) == sampled
 
 
@@ -865,6 +866,7 @@ def is_text(want):
 
 def si_bounds(p, q):
     k, N, yes, e = get(r"sample of # of the # .+?, # said .+? is # percentage", p)
+    assert abs(float(e) - 196 * math.sqrt(yes / k * (1 - yes / k) / k)) <= 0.5
     s = -1 if "least plausible" in p else 1
     return is_((yes / k + s * e / 100) * N)
 
@@ -896,9 +898,9 @@ def av_scaled(p, q):
         a, b = get(r"increased by #%, .+? decreased by #%", p)
         change = (1 + a / 100) * (1 - b / 100) * 100 - 100
         return is_(change if "increase?" in p else -change)
-    given = nums(p)[0]
-    e = next(e for e in range(1, 60) if (6 * e * e if "total surface area of a cube is" in p else e ** 3) == given)
-    return is_(e ** 3 if "volume of the cube, in" in p else 6 * e * e)
+    given, k = nums(p)[0], next(NAMES[w] for w in NAMES if f" {w} as long" in p)
+    e = k * next(e for e in range(1, 60) if (6 * e * e if "total surface area of cube A is" in p else e ** 3) == given)
+    return is_(e ** 3 if "volume of cube B, in" in p else 6 * e * e)
 
 
 def av_border(p, q):
@@ -998,9 +1000,12 @@ def rt_special(p, q):
     if "equilateral" in p:
         s = float(get(r"is # inches", p)[0]) / 3
         return is_(0.5 * s * s * math.sin(math.pi / 3))
+    if "rectangle" in p:                    # a trial width of 1, then scaled to the diagonal
+        d, k = float(ev(re.search(r"is (\S+) meters", p)[1])), next(NAMES[w] for w in NAMES if f" {w} its width" in p)
+        return is_(round(2 * (1 + k) * d / math.hypot(1, k), 6))
     if "square" in p and "diagonal" in p:
         d = float(ev(re.search(r"is (\S+) meters", p)[1]))
-        return is_(round(4 * d * math.cos(math.pi / 4) if "perimeter" in p else d * d / 2, 6))
+        return is_(d * d / 2)
     if "longer leg" in p:
         b = float(ev(re.search(r"is (\S+) cent", p)[1]))
         return is_(b + b * math.tan(math.pi / 6) + b / math.cos(math.pi / 6))

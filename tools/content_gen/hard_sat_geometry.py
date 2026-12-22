@@ -35,7 +35,7 @@ def av_equal(rng, d):
         R, tall = r * k, low * k * k
         (r1, h1), (r2, h2) = rng.sample([(r, tall), (R, low)], 2)
         return number(rng, f"Two right circular cylinders have the same volume. One has a radius of {r1} centimeters and a height of {h1} centimeters. The other has a radius of {r2} centimeters. What is its height, in centimeters?", h2,
-                      [(F(r1 * h1, r2), "The volume depends on the square of the radius."), (F(r2 * h1, r1), "The volume depends on the square of the radius, and a wider cylinder is shorter."), (F(r2 * r2 * h1, r1 * r1), "The ratio is upside down: a wider cylinder of the same volume is shorter."), (h1, "The radii are different, so the heights are too."), (F(2 * r1 * h1, r2), "The radius is squared, not doubled."), (r1 + h1 - r2, "The dimensions are multiplied, so what is added to one is not simply taken from the other.")],
+                      [(F(r1 * h1, r2), "The volume depends on the square of the radius."), (F(r2 * h1, r1), "The volume depends on the square of the radius, and a wider cylinder is shorter."), (F(r2 * r2 * h1, r1 * r1), "The ratio is upside down: a wider cylinder of the same volume is shorter."), (h1, "The radii are different, so the heights are too."), (F(2 * r1 * h1, r2), "The radius is squared, not doubled."), (F(r1 ** 3 * h1, r2 ** 3), "The volume uses the square of the radius, not the cube."), (r1 + h1 - r2, "The dimensions are multiplied, so what is added to one is not simply taken from the other.")],
                       f"The two volumes are equal, and π cancels: {r1 * r1} × {h1} = {r2 * r2}h. So h = {r1 * r1 * h1}/{r2 * r2} = {h2}.", pos=True)
     if form == "cone":
         r, R, h = rng.randint(3, 12), rng.randint(3, 12), rng.randrange(6, 40, 3)
@@ -63,14 +63,15 @@ def av_scaled(rng, d):
         return number(rng, f"The {a} of a {shape} is increased by {up}%, and its {b} is decreased by {down}%. By what percent does the area of the {shape} {'increase' if net > 0 else 'decrease'}?", abs(net),
                       [(abs(up - down), "The two factors are multiplied; the percents are not subtracted."), (up + down, "The changes go in opposite directions, and percents of different amounts are not added."), (F(up * down, 100), "This is the product of the two percents. Multiply the two factors instead."), (100 - abs(net), "This takes the change away from 100%."), (fac * 100, "This is the new area as a percent of the old one."), (down, f"This leaves out the change in the {a}."), (up, f"This leaves out the change in the {b}.")],
                       f"The area is multiplied by {dec(1 + up / 100)} × {dec(1 - down / 100)} = {dec(fac)}. That is {'an increase' if net > 0 else 'a decrease'} of {dec(abs(net))}%.", fmt=lambda v: f"{dec(v)}%", pos=True)
-    e = rng.randint(2, 12)
+    e, k, times = rng.randint(2, 10), *rng.choice(((2, "twice"), (3, "three times"), (4, "four times")))
+    E, longer = k * e, f"Each edge of cube B is {times} as long as each edge of cube A. "
     if rng.random() < 0.5:
-        return number(rng, f"The total surface area of a cube is {6 * e * e} square inches. What is the volume of the cube, in cubic inches?", e ** 3,
-                      [(e, "This is the length of an edge."), (e * e, "This is the area of one face."), (6 * e, "The volume is the cube of the edge, not 6 times the edge."), (6 * e ** 3, "The 6 belongs to the surface area, not to the volume."), (F(3 * e ** 3, 2), "A cube has 6 faces, not 4."), (12 * e, "This is the total length of the edges.")],
-                      f"Each of the 6 faces has an area of {6 * e * e}/6 = {e * e}, so an edge is {e} inches long. The volume is {e} × {e} × {e} = {e ** 3}.", pos=True)
-    return number(rng, f"The volume of a cube is {e ** 3:,} cubic inches. What is the total surface area of the cube, in square inches?", 6 * e * e,
-                  [(e * e, "This is the area of one face; a cube has 6."), (4 * e * e, "A cube has 6 faces, not 4."), (e, "This is the length of an edge."), (12 * e, "This is the total length of the edges."), (6 * e, "Square the edge to find the area of a face."), (6 * e ** 3, "This multiplies the volume by 6."), (12 * e * e, "A cube has 6 faces, not 12.")],
-                  f"The edge is the number whose cube is {e ** 3:,}, which is {e} inches. Each face has an area of {e * e}, so the surface area is 6 × {e * e} = {6 * e * e}.", pos=True)
+        return number(rng, f"The total surface area of cube A is {6 * e * e} square inches. {longer}What is the volume of cube B, in cubic inches?", E ** 3,
+                      [(e ** 3, "This is the volume of cube A."), (k * e ** 3, f"All three dimensions are {k} times as long, not one of them."), (k * k * e ** 3, f"This multiplies the volume of cube A by the square of {k}; a volume grows with the cube."), (6 * E * E, "This is the surface area of cube B."), (E * E, "This is the area of one face of cube B."), (6 * E ** 3, "The 6 belongs to a surface area, not to a volume.")],
+                      f"Each of the 6 faces of cube A has an area of {6 * e * e}/6 = {e * e}, so its edge is {e} inches. The edge of cube B is {k} × {e} = {E} inches, and its volume is {E} × {E} × {E} = {E ** 3:,}.", pos=True)
+    return number(rng, f"The volume of cube A is {e ** 3:,} cubic inches. {longer}What is the total surface area of cube B, in square inches?", 6 * E * E,
+                  [(6 * e * e, "This is the surface area of cube A."), (6 * k * e * e, f"Both dimensions of each face are {k} times as long, not one of them."), (E * E, "This is the area of one face of cube B."), (E ** 3, "This is the volume of cube B."), (4 * E * E, "A cube has 6 faces, not 4."), (6 * k ** 3 * e * e, f"This multiplies the area by the cube of {k}; an area grows with the square."), (12 * E, "This is the total length of the edges of cube B.")],
+                  f"The edge of cube A is the number whose cube is {e ** 3:,}, which is {e} inches. The edge of cube B is {k} × {e} = {E} inches. Each of its faces has an area of {E * E}, so the surface area is 6 × {E * E} = {6 * E * E:,}.", pos=True)
 
 
 _BORDERS = [("swimming pool", "tiled walkway", "meters"), ("flower bed", "gravel path", "feet"), ("painting", "wooden frame", "inches")]
@@ -92,7 +93,7 @@ def av_border(rng, d):
     stem = f"A rectangular {inside} is {l} {u} long and {w} {u} wide. "
     if form == "width":
         return number(rng, stem + f"A {edge} of the same width on all four sides surrounds it. The {inside} and the {edge} together cover {B} square {u}. What is the width of the {edge}, in {u}?", x,
-                      [(2 * x, f"The {edge} is on both sides, so the length grows by twice its width."), (F(B - A, 2 * (l + w)), "This leaves out the four corners."), (x + 1, f"With this width the total area would be {(w + 2 * x + 2) * (l + 2 * x + 2)} square {u}."), (F(x, 2), f"With this width the total area would be {(w + x) * (l + x)} square {u}."), (x + 2, f"With this width the total area would be {(w + 2 * x + 4) * (l + 2 * x + 4)} square {u}."), (w + 2 * x, f"This is the outside width, with the {edge} on both sides.")],
+                      [(2 * x, f"The {edge} is on both sides, so the length grows by twice its width."), (F(B - A, 2 * (l + w)), "This leaves out the four corners."), (x + 1, f"The outside would then measure {l + 2 * x + 2} by {w + 2 * x + 2}, which is too large."), (F(x, 2), f"With this width the total area would be {(w + x) * (l + x)} square {u}."), (3 * x, f"The outside would then measure {l + 6 * x} by {w + 6 * x}, which is far too large."), (w + 2 * x, f"This is the outside width, with the {edge} on both sides.")],
                       f"If the width is x, then ({l} + 2x)({w} + 2x) = {B}. The positive solution is x = {x}. Check: {l + 2 * x} × {w + 2 * x} = {B}.", pos=True)
     foot = {"meters": "meter", "feet": "foot", "inches": "inch"}[u] if x == 1 else u
     return number(rng, stem + f"A {edge} that is {x} {foot} wide on all four sides surrounds it. What is the area of the {edge} alone, in square {u}?", B - A,
@@ -226,13 +227,14 @@ def rt_special(rng, d):
                      f"Each side is {s} inches long. An altitude cuts the triangle into two 30°-60°-90° triangles and is {n}√3 inches long. The area is half of {s} times {n}√3.")
     if form == "altitude":
         return number(rng, f"An altitude of an equilateral triangle is {n}√3 feet long. What is the perimeter of the triangle, in feet?", 6 * n,
-                      [(2 * n, "This is one side."), (3 * n, f"The altitude cuts the base into halves of {n}, so a side is {2 * n}."), (9 * n, f"A side is {2 * n}, not {3 * n}."), (4 * n, "A triangle has three sides, not two."), (8 * n, "A triangle has three sides, not four."), (3 * n * n, "This multiplies lengths that should be added.")],
+                      [(2 * n, "This is one side."), (3 * n, f"The altitude cuts the base into halves of {n}, so a side is {2 * n}."), (9 * n, f"A side is {2 * n}, not {3 * n}."), (4 * n, "A triangle has three sides, not two."), (12 * n, f"Each side is {2 * n}, not {4 * n}."), (3 * n * n, "This multiplies lengths that should be added.")],
                       f"The altitude is the longer leg of a 30°-60°-90° triangle, so the shorter leg is {n} and the hypotenuse, a side of the equilateral triangle, is {2 * n}. The perimeter is 3 × {2 * n} = {6 * n}.", pos=True)
     if form == "diagonal":
-        n += 2
-        return number(rng, f"The diagonal of a square is {n}√2 meters long. What is the perimeter of the square, in meters?", 4 * n,
-                      [(n * n, "This is the area of the square."), (n, "This is one side."), (8 * n, "A side is the diagonal divided by √2, not multiplied by it."), (2 * n, "This adds only two of the four sides."), (3 * n, "This adds only three of the four sides."), (6 * n, "A square has four sides, not six.")],
-                      f"The diagonal of a square is √2 times a side, so a side is {n} meters. The perimeter is 4 × {n} = {4 * n}.", pos=True)
+        k, word = rng.choice(((2, "twice"), (3, "three times"), (4, "four times")))
+        q = k * k + 1
+        return number(rng, f"The length of a rectangle is {word} its width, and its diagonal is {n}√{q} meters long. What is the perimeter of the rectangle, in meters?", 2 * (k + 1) * n,
+                      [(k * n * n, "This is the area of the rectangle."), ((k + 1) * n, "This adds one length and one width; a perimeter has two of each."), (k * n, "This is the length."), (4 * k * n, "This counts four lengths. Two of the sides are widths."), ((k + 2) * n, "This counts the length only once."), ((2 * k + 1) * n, "This counts the width only once."), (4 * (k + 1) * n, "This counts every side twice.")],
+                      f"If the width is w, then the square of the diagonal is w² + ({k}w)² = {q}w², so the diagonal is w√{q}. That makes w = {n} and the length {k * n}. The perimeter is 2 × ({n} + {k * n}) = {2 * (k + 1) * n}.", pos=True)
     if form == "square":
         return number(rng, f"The diagonal of a square is {2 * n} meters long. What is the area of the square, in square meters?", 2 * n * n,
                       [(4 * n * n, "This is the square of the diagonal, not of a side."), (n * n, "Half of the diagonal is not a side."), (4 * n, "This is the perimeter of a square with sides half as long as the diagonal."), (8 * n * n, "A side is the diagonal divided by √2, not multiplied by it."), (F(n * n, 2), "Two triangles make up the square, and each has half of the diagonal as its height.")],
@@ -322,14 +324,14 @@ _TALL = [("a flagpole on the roof of a building", "flagpole"), ("a statue on top
 
 
 def tr_height(rng, d):
-    x, y = rng.sample([F(1, 2), F(3, 4), F(2, 3), F(4, 3), F(3, 5), F(5, 4), F(2, 5), F(7, 10), F(1, 4)], 2)
+    x, y = rng.sample([F(1, 2), F(3, 4), F(2, 3), F(4, 3), F(3, 5), F(5, 4), F(2, 5), F(7, 10), F(1, 4), F(4, 5), F(9, 10), F(6, 5)], 2)
     D = rng.randrange(20, 160, 10)
     need(x > y and (D * x).denominator == 1)
     if rng.random() < 0.55:
         need((D * y).denominator == 1)
         top, low, (on, what) = int(D * x), int(D * y), rng.choice(_TALL)
         return number(rng, f"From a point on level ground {D} feet from the base, the top of {on} is seen at an angle A above the ground, and the bottom of the {what} at an angle B above the ground. If tan A = {show(x)} and tan B = {show(y)}, how many feet tall is the {what}?", top - low,
-                      [(top, f"This is the height of the top of the {what} above the ground."), (low, f"This is the height of the bottom of the {what} above the ground."), (top + low, "Subtract the two heights; do not add them."), (D / y - D / x, "The tangent is the height divided by the distance along the ground, so multiply the distance by it."), (D, "This is the distance along the ground.")],
+                      [(top, f"This is the height of the top of the {what} above the ground."), (low, f"This is the height of the bottom of the {what} above the ground."), (top + low, "This adds the two heights."), (D / y - D / x, "The tangent is the height divided by the distance along the ground, so multiply the distance by it."), (D, "This is the distance along the ground."), (abs(D - top), "This compares the height of the top with the distance along the ground."), (abs(D - low), f"This compares the height of the bottom of the {what} with the distance along the ground.")],
                       f"The top is {D} × {show(x)} = {top} feet above the ground, and the bottom is {D} × {show(y)} = {low} feet. The {what} is {top} − {low} = {top - low} feet tall.", pos=True, whole=True)
     high, far = int(D * x), D * x / y
     need(far.denominator == 1 and far - D < 400)
@@ -355,13 +357,15 @@ def tr_radian(rng, d):
         bad = [(pi_(v), note) for v, note in pool.items() if v and abs(f(float(v) * math.pi) - val) > 1e-6]
         need(len(bad) >= 3)
         why = "end at the same point, one whole turn apart" if right in turn else f"are mirror images across the {'y' if sine else 'x'}-axis, so their {'y' if sine else 'x'}-coordinates are equal"
-        return words(rng, f"Which angle, in radians, has the same {'sine' if sine else 'cosine'} as {pi_(t)}?", pi_(right), rng.sample(bad, 3), f"On the unit circle, the points for {pi_(t)} and {pi_(right)} {why}. The {'sine is the y' if sine else 'cosine is the x'}-coordinate.")
+        picked = rng.sample(bad, 3)
+        need(right > 0 or any(o.startswith("−") for o, _ in picked))
+        return words(rng, f"Which angle, in radians, has the same {'sine' if sine else 'cosine'} as {pi_(t)}?", pi_(right), picked, f"On the unit circle, the points for {pi_(t)} and {pi_(right)} {why}. The {'sine is the y' if sine else 'cosine is the x'}-coordinate.")
     p, A = F(rng.randint(1, 11), rng.choice((4, 5, 6, 9, 10, 12))), rng.randrange(20, 100, 5)
     need(p < 1 and p != F(1, 2))
     more = int(p * 180)
     B = A + more
     return number(rng, f"Angle P measures {A}°. The measure of angle Q is {pi_(p)} radians greater than the measure of angle P. What is the measure of angle Q, in degrees?", B,
-                  [(more, "This is only the difference between the two angles."), (A + 2 * more, "A half turn is π radians, or 180°, not 360°."), (A + F(more, 2), "A half turn is π radians, or 180°, not 90°."), (abs(A - more), "Angle Q is greater than angle P, not less."), (180 - A, "Nothing says that the two angles add to 180°."), (A + p * 100, "A half turn is π radians, or 180°, not 100°.")],
+                  [(more, "This is only the difference between the two angles."), (A + 2 * more, "This takes 360° for π radians, which is a half turn."), (A + F(more, 2), "This takes 90° for π radians, which is a half turn."), (abs(A - more), "Angle Q is greater than angle P, not less."), (180 - A, "Nothing says that the two angles add to 180°."), (A + p * 100, "This takes 100° for π radians.")],
                   f"In degrees, {pi_(p)} radians is {show(p)} × 180 = {more}. Angle Q measures {A} + {more} = {B} degrees.", pos=True)
 
 
@@ -397,7 +401,7 @@ def an_triangle(rng, d):
     if form == "bisectors":
         A = rng.randrange(20, 150, 4)
         half = 90 - A // 2
-        return number(rng, f"In triangle ABC, angle A measures {A}°. The lines that cut angle B and angle C in half meet at point P inside the triangle. What is the measure of angle BPC, in degrees?", 180 - half,
+        return number(rng, f"In triangle ABC, angle A measures {A}°. The bisectors of angle B and angle C meet at point P. What is the measure of angle BPC, in degrees?", 180 - half,
                       [(180 - A, "This is the sum of angles B and C."), (half, "This is half of the sum of angles B and C. Take it from 180°."), (180 - A // 2, "Halve the sum of angles B and C, not angle A."), (2 * A, "Doubling angle A does not follow from the halves of the other two."), (90 + A, "Only half of angle A is added to 90°."), (A, "Angle BPC is larger than angle A, because P is inside the triangle.")],
                       f"Angles B and C add to 180° − {A}° = {180 - A}°, so their halves add to {half}°. In triangle BPC, angle BPC measures 180° − {half}° = {180 - half}°.", pos=True, below=180)
     if form == "outside":
@@ -414,8 +418,9 @@ def an_triangle(rng, d):
     u = 180 // s
     low, mid, big = (v * u for v in sorted((p, q, r)))
     word, val = rng.choice((("greatest", 180 - big), ("least", 180 - low)))
+    more = [(u, "This is one part of the ratio."), (mid, "This is the middle angle, inside the triangle.")] if word == "greatest" else [(180 - u, "This takes one part of the ratio for the angle.")]
     return number(rng, f"The measures of the three angles of a triangle are in the ratio {p} to {q} to {r}. One side of the triangle is extended at the vertex of the {word} angle. What is the measure, in degrees, of the angle formed outside the triangle at that vertex?", val,
-                  [(180 - val, f"This is the {word} angle, inside the triangle."), (180 - mid, "This is the outside angle at a different vertex."), (180 - low if word == "greatest" else 180 - big, "This is the outside angle at a different vertex."), (360 - 2 * val, "The angles of a triangle add to 180°, not to 360°."), (u, "This is one part of the ratio."), (mid, "This is the middle angle, inside the triangle.")],
+                  [(180 - val, f"This is the {word} angle, inside the triangle."), (180 - mid, "This is the outside angle at the vertex of the middle angle."), (180 - low if word == "greatest" else 180 - big, f"This is the outside angle at the vertex of the {'least' if word == 'greatest' else 'greatest'} angle."), (360 - 2 * val, "The angles of a triangle add to 180°, not to 360°."), *more],
                   f"The parts add to {s}, so each part is 180/{s} = {u} degrees. The {word} angle measures {180 - val}°, and the outside angle measures 180° − {180 - val}° = {val}°.", pos=True, below=180)
 
 
@@ -440,9 +445,9 @@ def an_similar(rng, d):
     p, q, s, t = rng.randint(1, 6), rng.randint(1, 6), rng.randint(1, 8), rng.randint(2, 5)
     small, big = p * p * s, (p + q) ** 2 * s
     need(math.gcd(p, q) == 1 and p != q)
-    return number(rng, f"In triangle ABC, point D is on side AB and point E is on side AC, and DE is parallel to BC. AD = {p * t} and DB = {q * t}. The area of triangle ADE is {small}. What is the area of the four-sided figure DBCE?", big - small,
+    return number(rng, f"In triangle ABC, point D is on side AB and point E is on side AC, and DE is parallel to BC. AD = {p * t} and DB = {q * t}. The area of triangle ADE is {small}. What is the area of quadrilateral DBCE?", big - small,
                   [(big, "This is the area of the whole triangle ABC."), (F(small * q, p), "Areas grow with the square of the ratio of the sides, not with the ratio itself."), (q * q * s, "Compare the triangles by AD and AB, not by AD and DB."), (F(small * (p + q), p), "Areas grow with the square of the ratio of the sides, and triangle ADE has to be taken away."), (big + small, "Subtract the area of triangle ADE; do not add it."), (small, "This is the area of triangle ADE.")],
-                  f"Triangles ADE and ABC are similar, with sides in the ratio {p * t} to {(p + q) * t}, or {p} to {p + q}. The areas are in the ratio {p * p} to {(p + q) ** 2}, so triangle ABC has an area of {big}. The figure DBCE has an area of {big} − {small} = {big - small}.", pos=True)
+                  f"Triangles ADE and ABC are similar, with sides in the ratio {p * t} to {(p + q) * t}, or {p} to {p + q}. The areas are in the ratio {p * p} to {(p + q) ** 2}, so triangle ABC has an area of {big}. Quadrilateral DBCE has an area of {big} − {small} = {big - small}.", pos=True)
 
 
 def an_polygon(rng, d):

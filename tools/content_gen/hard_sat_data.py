@@ -6,7 +6,7 @@ from fractions import Fraction as F
 
 from . import figures
 from .ap_core import Degenerate, coef, table
-from .hard_sat_algebra import cents, dec, equal, need, number, nz, par, percent, show, tenth, words
+from .hard_sat_algebra import cents, dec, equal, money, need, number, nz, par, percent, show, tenth, words
 from .math_gen import _lin as lin, _pm as pm
 
 
@@ -27,8 +27,8 @@ def rp_chain(rng, d):
         end = P * fac
         need((end * 100).denominator == 1 and up != down and fac != 1)
         return number(rng, f"A shop raised the price of {item} by {up}%. Later it lowered the new price by {down}%, and the item then cost ${dec(end) if end.denominator == 1 else f'{float(end):.2f}'}. What was the price, in dollars, before the two changes?", P,
-                      [(F(end * 100, 100 + up - down), "The two percents apply to different prices, so they cannot be combined by subtracting."), (F(end * 100, 100 - down), "This is the price after the increase. Undo the increase as well."), (F(end * 100, 100 + up), "This undoes only the increase."), (end * F((100 - up) * (100 + down), 10000), "To undo a percent change, divide by its factor; do not apply the opposite percent."), (end * F(100 - up + down, 100), "To undo a percent change, divide by its factor.")],
-                      f"The first price was multiplied by {dec(1 + up / 100)} and then by {dec(1 - down / 100)}, or by {dec(fac)} in all. So the first price was {dec(end)}/{dec(fac)} = {P}.", fmt=cents, pos=True)
+                      [(F(end * 100, 100 + up - down), "The two percents apply to different prices, so they cannot be combined by subtracting."), (F(end * 100, 100 - down), "This is the price after the increase. Undo the increase as well."), (F(end * 100, 100 + up), "This undoes only the increase."), (end * F((100 - up) * (100 + down), 10000), "To undo a percent change, divide by its factor; do not apply the opposite percent."), (F(end * 10000, (100 - up) * (100 - down)), f"The first change was an increase, so its factor is {dec(1 + up / 100)}, not {dec(1 - up / 100)}."), (end * F((100 + up) * (100 + down), 10000), f"This raises the last price by {up}% and by {down}%.")],
+                      f"The first price was multiplied by {dec(1 + up / 100)} and then by {dec(1 - down / 100)}, or by {dec(fac)} in all. So the first price was {dec(end)}/{dec(fac)} = {P}.", fmt=money, pos=True)
     if form == "of":
         p, q, more = rng.randrange(10, 100, 2), rng.randrange(10, 160, 5), rng.random() < 0.6
         need(more or q < 90)
@@ -37,7 +37,7 @@ def rp_chain(rng, d):
         need(val != 100)
         word = "greater" if more else "less"
         return number(rng, f"The positive number a is {p}% of the number b, and b is {q}% {word} than the number c. The number a is what percent of c?", val,
-                      [(F(p * q, 100), f"If b is {q}% {word} than c, then b is {fac}% of c, not {q}%."), (F(p * (200 - fac), 100), f"The number b is {word} than c, not {'less' if more else 'greater'}."), (F(100 * p, fac), "Multiply the two factors; do not divide."), (p + q if more else abs(p - q), "Percents of different amounts are multiplied, not added or subtracted."), (F(100 * fac, p), "This divides the two factors, in the wrong order.")],
+                      [(F(p * q, 100), f"If b is {q}% {word} than c, then b is {fac}% of c, not {q}%."), (F(p * (200 - fac), 100), f"The number b is {word} than c, not {'less' if more else 'greater'}."), (F(100 * p, fac), "Multiply the two factors; do not divide."), (p + q if more else abs(p - q), "Percents of different amounts are multiplied, not added or subtracted."), (F(p * fac, 100) + p, f"The {dec(fac)}% already counts all of c, so nothing is added.")],
                       f"b is {dec(fac / 100)}c and a is {dec(p / 100)}b, so a is {dec(p / 100)} × {dec(fac / 100)} = {dec(val / 100)} times c. That is {dec(val)}%.", fmt=percent, pos=True)
     mark, off, C = rng.choice((40, 50, 60, 75, 80, 100)), rng.choice((10, 20, 25, 30)), rng.randrange(20, 300, 10)
     fac = F((100 + mark) * (100 - off), 10000)
@@ -45,35 +45,35 @@ def rp_chain(rng, d):
     need(gain > 0 and gain.denominator == 1)
     return number(rng, f"A store sets the list price of {item} at {mark}% above what the store paid for it. During a sale the store takes {off}% off the list price and still makes a profit of ${gain}. How much, in dollars, did the store pay for the item?", C,
                   [(F(gain * 100, mark - off), "The discount applies to the list price, so the percents cannot be subtracted."), (C + gain, "This is the sale price."), (F(C * (100 + mark), 100), "This is the list price."), (F(gain, 1) / fac, "The factor gives the sale price, not the profit. Subtract 1 from it first."), (F(gain * 100, mark), "This leaves out the discount.")],
-                  f"The sale price is {dec(1 + mark / 100)} × {dec(1 - off / 100)} = {dec(fac)} times what the store paid. The profit is {dec(fac - 1)} times that amount, so the store paid {gain}/{dec(fac - 1)} = {C}.", fmt=cents, pos=True)
+                  f"The sale price is {dec(1 + mark / 100)} × {dec(1 - off / 100)} = {dec(fac)} times what the store paid. The profit is {dec(fac - 1)} times that amount, so the store paid {gain}/{dec(fac - 1)} = {C}.", fmt=money, pos=True)
 
 
 def rp_units(rng, d):
     form = rng.choice(("area", "fuel", "flow"))
     if form == "area":
-        yd, per, c, cover = rng.randrange(100, 900, 50), rng.randint(2, 6), rng.randint(2, 9), rng.choice((100, 150, 180, 300, 450))
+        yd, per, c, cover = rng.randrange(100, 900, 50), rng.randint(2, 6), rng.randint(2, 5), rng.choice((100, 150, 180, 300, 450))
         feet = yd * 9
         lb = F(feet * per, cover)
         need((lb * c).denominator == 1 and lb.denominator == 1)
         what, a = rng.choice((("grass seed", "lawn"), ("fertilizer", "field"), ("mulch", "playground")))
         return number(rng, f"A {a} has an area of {yd} square yards. Covering {cover} square feet takes {per} pounds of {what}, which costs ${c} per pound. What is the cost, in dollars, of the {what} for the whole {a}? (1 yard = 3 feet)", lb * c,
-                      [(lb * c / 3, "A square yard is 9 square feet, not 3."), (lb * c / 9, "The area has to be changed to square feet."), (lb, "This is the number of pounds."), (lb * c / per, f"Each {cover} square feet takes {per} pounds, not 1."), (lb * c * 3, "A square yard is 9 square feet, not 27."), (feet, "This is the area in square feet.")],
-                      f"The area is {yd} × 9 = {feet} square feet. That takes {feet}/{cover} × {per} = {show(lb)} pounds, which cost {show(lb)} × {c} = {show(lb * c)} dollars.", fmt=cents, pos=True)
+                      [(lb * c / 3, "This takes 3 square feet for a square yard, which is 3 feet by 3 feet."), (lb * c / 9, "The area has to be changed to square feet."), (lb, "This is the number of pounds."), (lb * c / per, f"Each {cover} square feet takes {per} pounds, not 1."), (lb * c * 3, "This takes 27 square feet for a square yard, which is 9."), (feet, "This is the area in square feet.")],
+                      f"The area is {yd} × 9 = {feet} square feet. That takes {feet}/{cover} × {per} = {show(lb)} pounds, which cost {show(lb)} × {c} = {show(lb * c)} dollars.", fmt=money, pos=True)
     if form == "fuel":
         v, mpg, H, price = rng.randrange(40, 75, 5), rng.choice((20, 24, 25, 28, 30, 32, 35, 40)), rng.randint(3, 9), rng.choice((F(3), F(7, 2), F(4), F(16, 5), F(18, 5)))
         gal = F(v * H, mpg)
         val = gal * price
         need((val * 100).denominator == 1 and (gal * 1000).denominator == 1)
         return number(rng, f"A car travels at a constant {v} miles per hour and uses 1 gallon of fuel every {mpg} miles. Fuel costs ${float(price):.2f} per gallon. What is the cost, in dollars, of the fuel used in {H} hours?", val,
-                      [(gal, "This is the number of gallons."), (F(v, mpg) * price, "This is the cost of one hour of driving."), (F(mpg * H, v) * price, "Divide the miles by the miles per gallon, not the other way around."), (gal / price, "Multiply the gallons by the price; do not divide."), (H * price, f"This counts 1 gallon for each hour. In an hour the car goes {v} miles.")],
-                      f"In {H} hours the car goes {v} × {H} = {v * H} miles and uses {v * H}/{mpg} = {dec(gal)} gallons. The cost is {dec(gal)} × {dec(price)} = {dec(val)} dollars.", fmt=cents, pos=True)
+                      [(gal, "This is the number of gallons."), (F(v, mpg) * price, "This is the cost of one hour of driving."), (F(mpg * H, v) * price, "Divide the miles by the miles per gallon, not the other way around."), (mpg * price, f"This is the cost of {mpg} gallons. The car goes {mpg} miles on 1 gallon."), (F(v * (H + 1), mpg) * price, f"This is the cost for {H + 1} hours of driving."), (v * price, f"This counts 1 gallon for each mile of the first hour."), (H * price, f"This counts 1 gallon for each hour. In an hour the car goes {v} miles.")],
+                      f"In {H} hours the car goes {v} × {H} = {v * H} miles and uses {v * H}/{mpg} = {dec(gal)} gallons. The cost is {dec(gal)} × {dec(price)} = {money(val)} dollars.", fmt=money, pos=True)
     a, b, h, rate = rng.randint(2, 8), rng.randint(2, 6), rng.choice((2, 3, 4, 5)), rng.choice((20, 25, 40, 50, 80, 100))
     vol = a * b * h
     mins = F(vol * 1000, rate)
     val = mins / 60
     need(val.denominator in (1, 2) and val > 1)
     return number(rng, f"An empty rectangular tank measures {a} meters by {b} meters and is {h} meters deep. Water flows in at {rate} liters per minute. How many hours does it take to fill the tank? (1 cubic meter = 1,000 liters)", val,
-                  [(mins, "This is the time in minutes."), (val / 60, "Divide by 60 once: the rate is per minute, not per second."), (val / 10, "A cubic meter holds 1,000 liters, not 100."), (val / h, "The depth of the tank counts as well."), (val * 10, "A cubic meter holds 1,000 liters, not 10,000."), (val * h, "The depth of the tank counts once.")],
+                  [(mins, "This is the time in minutes."), (val / 10, "A cubic meter holds 1,000 liters, not 100."), (val / h, "The depth of the tank counts as well."), (val * 10, "This takes 10,000 liters for a cubic meter, which is 1,000."), (val * h, "The depth of the tank counts once.")],
                   f"The tank holds {a} × {b} × {h} = {vol} cubic meters, or {vol * 1000} liters. That takes {vol * 1000}/{rate} = {show(mins).replace(',', '')} minutes, and {show(mins).replace(',', '')}/60 = {dec(val)} hours.", fmt=cents, pos=True)
 
 
@@ -114,8 +114,8 @@ def pr_joint(rng, d):
         r, m1, h1, m2, h2 = rng.randint(3, 15), rng.randint(2, 9), rng.randint(2, 9), rng.randint(2, 12), rng.randint(2, 12)
         n1, n2 = r * m1 * h1, r * m2 * h2
         need(m1 != m2 and h1 != h2 and n1 != n2)
-        return number(rng, f"Working at the same constant rate, {m1} {what} make {n1} {made} in {h1} hours. How many hours do {m2} of them need to make {n2} {made}?", h2,
-                      [(F(h1 * n2, n1), f"This leaves out the change from {m1} to {m2} at work."), (F(h1 * m1, m2), f"This leaves out the change from {n1} to {n2} {made}."), (F(h1 * n2 * m2, n1 * m1), "With more of them at work the job takes less time, not more."), (F(h1 * n1 * m1, n2 * m2), f"More {made} take more time, not less."), (r, f"This is the number of {made} that one makes in an hour."), (F(n2, r * h1), f"This is how many would be needed to finish in {h1} hours.")],
+        return number(rng, f"Working at the same constant rate, {m1} {what} make {n1:,} {made} in {h1} hours. How many hours do {m2} of them need to make {n2:,} {made}?", h2,
+                      [w for w in ((F(h1 * n2, n1), f"This leaves out the change from {m1} to {m2} at work."), (F(h1 * m1, m2), f"This leaves out the change from {n1} to {n2} {made}."), (F(h1 * n2 * m2, n1 * m1), "With more of them at work the job takes less time, not more."), (F(h1 * n1 * m1, n2 * m2), f"More {made} take more time, not less."), (r, f"This is the number of {made} that one makes in an hour."), (F(n2, r * h1), f"This is how many would be needed to finish in {h1} hours.")) if w[0] >= 1],
                       f"Each one makes {n1}/({m1} × {h1}) = {r} an hour. Together {m2} make {r * m2} an hour, so {n2} {made} take {n2}/{r * m2} = {h2} hours.", fmt=tenth, pos=True)
     w, k, days, x = rng.randint(3, 12), rng.randint(1, 8), rng.randint(6, 24), rng.randint(2, 9)
     left = F(w * (days - x), w + k)
@@ -140,8 +140,8 @@ def pr_scale(rng, d):
     if form == "model":
         n, v, cube = rng.choice((10, 12, 15, 20, 25)), rng.randint(2, 40), rng.random() < 0.5
         big = v * n ** (3 if cube else 2)
-        need(big <= 200000)
-        thing = rng.choice(("ship", "lighthouse", "railroad car", "water tower"))
+        need(2000 <= big <= 200000)
+        thing = rng.choice(("ship", "lighthouse", "barn", "water tower"))
         power, other = (3, 2) if cube else (2, 3)
         kind, unit = ("volume", "cubic") if cube else ("outside area", "square")
         not_other = "A volume uses the cube of the scale, not the square." if cube else "An area uses the square of the scale, not the cube."
@@ -149,18 +149,20 @@ def pr_scale(rng, d):
         stem = f"A model of a {thing} is built so that every length on it is 1/{n} of the actual length. "
         if rng.random() < 0.5:
             return number(rng, stem + f"The actual {thing} has {'a volume' if cube else 'an outside area'} of {big:,} {unit} feet. What is the {kind} of the model, in {unit} feet?", v,
-                          [(F(big, n), ways), (F(big, n ** other), not_other), (F(big, power * n), not_times), (F(v, n * n), "The scale is used too many times.")],
+                          [(F(big, n), ways), (F(big, n ** other), not_other), (F(big, power * n), not_times), (F(big, 2 * n ** power), "Every length on the model is found by one division by the scale, with nothing to halve.")],
                           f"Every length is divided by {n}, so {'a volume' if cube else 'an area'} is divided by {n}{'³' if cube else '²'}, which is {n ** power:,}. The answer is {big}/{n ** power} = {v}.", pos=True)
         return number(rng, stem + f"The model has {'a volume' if cube else 'an outside area'} of {v} {unit} feet. What is the {kind} of the actual {thing}, in {unit} feet?", big,
                       [(v * n, ways), (v * n ** other, not_other), (v * power * n, not_times), (v, "The model and the actual one are not the same size.")],
                       f"Every length is multiplied by {n}, so {'a volume' if cube else 'an area'} is multiplied by {n}{'³' if cube else '²'}, which is {n ** power:,}. The answer is {v} × {n ** power} = {big}.", pos=True)
     j, k = rng.sample(range(2, 8), 2)
-    A, p = rng.randint(3, 20), rng.randint(5, 30)
-    need(math.gcd(j, k) == 1)
+    w = rng.randint(1, 5)
+    l = rng.randint(w + 1, 2 * w + 1)
+    A, p = w * l, 2 * (w + l)                      # of the rectangle with one part of the ratio
+    need(math.gcd(j, k) == 1 and 2 * l <= 5 * w and A * j * j > 14 and A * k * k > 14)
     a1, a2 = A * j * j, A * k * k
     known, wanted = ("smaller", "larger") if j < k else ("larger", "smaller")
     return number(rng, f"Two rectangular photographs have the same shape. Their areas are {a1} and {a2} square inches. The perimeter of the {known} one is {p * j} inches. What is the perimeter, in inches, of the {wanted} one?", p * k,
-                  [(F(p * j * a2, a1), "Lengths grow with the square root of the area ratio, not with the ratio itself."), (F(p * j * j, k), "The ratio is upside down."), (p * j + a2 - a1, "Shapes that match are related by a factor, not by adding."), (p * j + k - j, "The perimeters have a constant ratio, not a constant difference."), (2 * p * k, "This doubles the perimeter."), (p, "This is the perimeter for one part of the ratio.")],
+                  [(F(p * j * a2, a1), "Lengths grow with the square root of the area ratio, not with the ratio itself."), (F(p * j * j, k), "The ratio is upside down."), (p * j + a2 - a1, "Shapes that match are related by a factor, not by adding."), (p * j + k - j, "The perimeters have a constant ratio, not a constant difference."), (p, "This is the perimeter for one part of the ratio.")],
                   f"The areas are in the ratio {j * j} to {k * k}, so the lengths are in the ratio {j} to {k}. The perimeter is {p * j} × {k}/{j} = {p * k} inches.", pos=True)
 
 
@@ -176,9 +178,9 @@ def pr_chain(rng, d):
         total = (A + B + C) * t
         need(len({A, B, C}) == 3 and A + B + C < 90)
         name, x, y, z = rng.choice(_BLENDS)
-        return number(rng, f"In {name}, the ratio of {x} to {y} by weight is {a} to {b}, and the ratio of {y} to {z} by weight is {c} to {e}. There is nothing else in it, and it weighs {total} ounces. How many ounces of {z} does it contain?", C * t,
-                      [(A * t, f"This is the amount of {x}."), (B * t, f"This is the amount of {y}."), (F(total * e, a + b + e), f"The two ratios use different numbers for {y}. Match them first."), (F(total * e, c + e), f"This leaves {x} out."), (F(total * e, a + b + c + e), f"This counts {y} twice."), (C, "This is the number of parts, not of ounces.")],
-                      f"Write both ratios with {g} parts of {y}: {x}, {y} and {z} are {A} to {B} to {C}, or {A + B + C} parts. Each part is {total}/{A + B + C} = {t} ounces, so there are {C} × {t} = {C * t} ounces of {z}.", pos=True, whole=True)
+        return number(rng, f"In {name}, the ratio of {x} to {y} by weight is {a} to {b}, and the ratio of {y} to {z} by weight is {c} to {e}. There is nothing else in it, and it weighs {total} grams. How many grams of {z} does it contain?", C * t,
+                      [(A * t, f"This is the amount of {x}."), (B * t, f"This is the amount of {y}."), (F(total * e, a + b + e), f"The two ratios use different numbers for {y}. Match them first."), (F(total * e, c + e), f"This leaves {x} out."), (F(total * e, a + b + c + e), f"This counts {y} twice."), (C, "This is the number of parts, not of grams.")],
+                      f"Write both ratios with {g} parts of {y}: {x}, {y} and {z} are {A} to {B} to {C}, or {A + B + C} parts. Each part is {total}/{A + B + C} = {t} grams, so there are {C} × {t} = {C * t} grams of {z}.", pos=True, whole=True)
     k, u, r = rng.randint(2, 15), rng.randint(2, 12), F(rng.choice((F(3, 2), F(5, 2), 2, 3, 4, 5, 6)))
     a, b = r * k, r * (k + u)
     need(a.denominator == b.denominator == 1 and k != u)
@@ -231,7 +233,7 @@ def da_budget(rng, d):
     val = abs(after - before)
     stim = table("Share of spending by category in two years", ["Category", "Year 1", "Year 2"], [[k, f"{a}%", f"{b}%"] for k, a, b in zip(kinds, s, t)])
     return number(rng, f"{who} spent ${T1:,} in year 1 and ${T2:,} in year 2. The table shows how the spending was divided. By how many dollars did the amount spent on {kinds[i].lower()} {'increase' if after > before else 'decrease'} from year 1 to year 2?", val,
-                  [(F(T2 * abs(t[i] - s[i]), 100), "Both percents are taken of the year 2 total here. Each belongs to its own year."), (F(T1 * abs(t[i] - s[i]), 100), "Both percents are taken of the year 1 total here. Each belongs to its own year."), (F(abs(T2 - T1) * t[i], 100), "The year 2 percent is of the whole year 2 total, not of the change."), (F(abs(T2 - T1) * s[i], 100), "The year 1 percent is of the whole year 1 total, not of the change."), (after, "This is the amount in year 2."), (before, "This is the amount in year 1."), (abs(T2 - T1), "This is the change in all spending.")],
+                  [(F(T2 * abs(t[i] - s[i]), 100), "This takes the change in percent of the year 2 total. The year 1 percent belongs to the year 1 total."), (F(T1 * abs(t[i] - s[i]), 100), "This takes the change in percent of the year 1 total, but the total changed too."), (F(abs(T2 - T1) * t[i], 100), "The year 2 percent is of the whole year 2 total, not of the change."), (F(abs(T2 - T1) * s[i], 100), "The year 1 percent is of the whole year 1 total, not of the change."), (after, "This is the amount in year 2."), (before, "This is the amount in year 1."), (abs(T2 - T1), "This is the change in all spending.")],
                   f"Year 1: {s[i]}% of ${T1:,} is ${show(before)}. Year 2: {t[i]}% of ${T2:,} is ${show(after)}. The change is {show(max(before, after))} − {show(min(before, after))} = {show(val)}.", stim=stim, pos=True)
 
 
@@ -256,7 +258,7 @@ def da_line(rng, d):
         val = F(change, span)
         need((val * 100).denominator == 1 and len({val, rates[i], rates[j - 1]}) > 1)
         return number(rng, stem + f"What was the average rate of change, in {unit} per {t}, from {t} {xs[i]} to {t} {xs[j]}?", val,
-                      [(change, f"This is the total change. Divide it by the number of {t}s."), (F(change, j - i), f"The points are 2 {t}s apart, so the interval is {span} {t}s long, not {j - i}."), (-val, "Subtract the earlier value from the later one."), (rates[i], f"This is the rate over the first 2 {t}s of the interval only."), (rates[j - 1], f"This is the rate over the last 2 {t}s of the interval only."), (cents_f(F(ys[j], xs[j])), "Use the change between the two points, not the last value alone.")],
+                      [(change, f"This is the total change. Divide it by the number of {t}s."), (F(change, j - i), f"The points are 2 {t}s apart, so the interval is {span} {t}s long, not {j - i}."), (-val, "Subtract the earlier value from the later one."), (rates[i], f"This is the rate over the first 2 {t}s of the interval only."), (rates[j - 1], f"This is the rate over the last 2 {t}s of the interval only."), *([(F(ys[j], xs[j]), "Use the change between the two points, not the last value alone.")] if (F(ys[j], xs[j]) * 10).denominator == 1 else [])],
                       f"The value goes from {ys[i]} to {ys[j]}, a change of {show(change)}, over {span} {t}s. The average rate is {show(change)}/{span} = {dec(val)}.", fmt=dec, stim=fig)
     i = rng.randrange(1, 4)
     r, left, now = rates[i], 10 - xs[i + 1], ys[i + 1]
@@ -265,11 +267,6 @@ def da_line(rng, d):
     return number(rng, stem + f"Suppose that after {t} {xs[i + 1]} it had kept changing at the same rate as from {t} {xs[i]} to {t} {xs[i + 1]}. What would it have been, in {unit}, at {t} 10?", val,
                   [(ys[5], f"This is what the graph shows at {t} 10."), (now + 2 * r, f"This goes on for only 2 more {t}s."), (now + 2 * r * left, f"The change of {show(2 * r)} takes 2 {t}s, not 1."), (ys[i] + r * left, f"Start from the value at {t} {xs[i + 1]}."), (now - r * left, "The change goes the other way."), (now, f"This is the value at {t} {xs[i + 1]}, with no change after it.")],
                   f"From {t} {xs[i]} to {t} {xs[i + 1]} the value goes from {ys[i]} to {now}, a change of {dec(r)} each {t}. After {left} more {t}s it would be {now} + {'(' + dec(r) + ')' if r < 0 else dec(r)} × {left} = {show(val)}.", fmt=dec, stim=fig, pos=True)
-
-
-def cents_f(x):
-    """A value rounded to hundredths, exactly."""
-    return F(round(x * 100), 100)
 
 
 # ------------------------------------------------------------------- statistics
@@ -298,7 +295,7 @@ def st_mean(rng, d):
                       f"If the {v} had x people, then {n} × {a} + {b}x = {c}({n} + x). Collecting terms, {show(b - c)}x = {show(n * (c - a))}, so x = {show(m2)}.", pos=True, whole=True)
     n, M, bad, good = rng.randint(6, 20), rng.randint(20, 80), rng.randint(12, 98), rng.randint(12, 98)
     diff = F(good - bad, n)
-    need(bad != good and diff.denominator == 1)
+    need(bad != good and diff.denominator == 1 and 15 <= F(n * M - bad, n - 1) <= 90)
     what = rng.choice(("the ages of", "the test scores of", "the numbers of books read by"))
     return number(rng, f"A computer listed {what} {n} people and gave their mean as {M}. Then it was found that one value had been entered as {bad} instead of {good}. All the other values were right. What is the correct mean?", M + diff,
                   [(M - diff, f"The value goes from {bad} to {good}, so the sum {'rises' if good > bad else 'falls'}."), (M + good - bad, f"The change of {abs(good - bad)} is in the sum. Divide it by {n}."), (F(n * M - bad, n - 1), "This leaves the value out instead of correcting it."), (F(M + good, 2), "The new value does not count as much as all the others together."), (M, "Changing one value changes the sum, so the mean changes."), (F(n * M + good, n + 1), "This adds a value instead of replacing one.")],
@@ -353,7 +350,8 @@ def st_change(rng, d):
 
 
 def st_frequency(rng, d):
-    v0 = rng.randint(1, 6)
+    what, who, most = rng.choice([("pets", "households", 1), ("siblings", "students", 1), ("goals", "games", 2), ("errands", "drivers", 6)])
+    v0 = rng.randint(0, most)
     vals, fr = [v0 + i for i in range(5)], [rng.randint(2, 9) for _ in range(5)]
     slot, target = rng.choice((0, 4)), rng.choice((1, 2, 3))
 
@@ -364,7 +362,6 @@ def st_frequency(rng, d):
     good = [n for n in range(1, 60) if fits(n)]
     need(len(good) > 1 and 2 < max(good) < 45)
     val, mid, at = max(good), fr[target], vals[target]
-    what, who = rng.choice([("pets", "households"), ("siblings", "students"), ("goals", "games"), ("errands", "drivers")])
     stim = table(f"Number of {what} and how many {who} had that number", [cap(what), cap(who)], [[v, "n" if i == slot else c] for i, (v, c) in enumerate(zip(vals, fr))])
     low, high = sum(fr[i] for i in range(target) if i != slot), sum(fr[i] for i in range(target + 1, 5) if i != slot)
     side, opp = (high, low) if slot == 4 else (low, high)
@@ -414,11 +411,11 @@ def st_center(rng, d):
     stem = f"A data set consists of the {n - 1} numbers {', '.join(map(str, shown))} and one more number, x. The mean of all {n} numbers is {M}. "
     if ask_median:
         val = full[n // 2]
-        return number(rng, stem + f"What value is the median of the {n} numbers?", val,
+        return number(rng, stem + f"What does the median of all {n} numbers equal?", val,
                       [(M, "This is the mean."), (x, "This is the value of x."), (_med(data), "This is the median of the known values only. Find x and put it in order with them."), (full[n // 2 - 1], "This is one place below the middle of the list in order."), (full[n // 2 + 1], "This is one place above the middle of the list in order."), (shown[n // 2], "Put the values in order before finding the middle one.")],
                       f"The {n} values add to {n} × {M} = {total}, and the known ones add to {sum(data)}, so x = {total} − {sum(data)} = {x}. In order the values are {', '.join(map(str, full))}, and the middle one is {val}.")
     val = full[-1] - full[0]
-    return number(rng, stem + f"What value is the range of the {n} numbers?", val,
+    return number(rng, stem + f"What does the range of all {n} numbers equal?", val,
                   [(x, "This is the value of x."), (max(data) - min(data) if val != max(data) - min(data) else full[-1] - full[1], "The value of x has to be found and included." if val != max(data) - min(data) else "This starts from the second smallest value."), (full[-1], "This is the greatest value. Subtract the least one."), (M, "This is the mean."), (abs(M - full[0]), "This is the distance from the least value to the mean."), (full[-1] - M, "This is the distance from the mean to the greatest value.")],
                   f"The {n} values add to {n} × {M} = {total}, and the known ones add to {sum(data)}, so x = {total} − {sum(data)} = {x}. The greatest value is {full[-1]} and the least is {full[0]}, so the range is {full[-1]} − {full[0]} = {val}.", pos=True)
 
@@ -468,7 +465,7 @@ def pb_groups(rng, d):
 
 
 _CLUBS = [("In a group of {N} students, {A} take French, {B} take music, and {none} take neither.", "a student who takes French", "a student who does not take French", "takes music", "take neither"),
-          ("Of {N} runners at a festival, {A} entered the 5K, {B} entered the 10K, and {none} entered neither.", "a runner who entered the 5K", "a runner who did not enter the 5K", "entered the 10K", "entered neither"),
+          ("Of {N} visitors to a fair, {A} entered the raffle, {B} entered the pie contest, and {none} entered neither.", "a visitor who entered the raffle", "a visitor who did not enter the raffle", "entered the pie contest", "entered neither"),
           ("Of {N} customers one morning, {A} bought bread, {B} bought coffee, and {none} bought neither.", "a customer who bought bread", "a customer who did not buy bread", "bought coffee", "bought neither")]
 
 
@@ -492,9 +489,9 @@ def pb_overlap(rng, d):
 
 # rows, columns, plural, then how one of each row or column is chosen and described
 _TWO = [(("Oak", "Pine"), ("Healthy", "Sick"), "trees", {"Oak": ("oak trees", "an oak"), "Pine": ("pine trees", "a pine"), "Healthy": ("healthy trees", "healthy"), "Sick": ("sick trees", "sick")}),
-        (("Day", "Night"), ("Late", "On time"), "flights", {"Day": ("day flights", "a day flight"), "Night": ("night flights", "a night flight"), "Late": ("late flights", "late"), "On time": ("flights that were on time", "on time")}),
+        (("Bus", "Ferry"), ("One-way", "Round-trip"), "tickets", {"Bus": ("bus tickets", "a bus ticket"), "Ferry": ("ferry tickets", "a ferry ticket"), "One-way": ("one-way tickets", "a one-way ticket"), "Round-trip": ("round-trip tickets", "a round-trip ticket")}),
         (("Child", "Adult"), ("Member", "Guest"), "swimmers", {"Child": ("children", "a child"), "Adult": ("adults", "an adult"), "Member": ("members", "a member"), "Guest": ("guests", "a guest")}),
-        (("Fiction", "Facts"), ("Hardcover", "Paperback"), "books", {"Fiction": ("fiction books", "fiction"), "Facts": ("books of facts", "a book of facts"), "Hardcover": ("hardcover books", "a hardcover"), "Paperback": ("paperback books", "a paperback")})]
+        (("Fiction", "Nonfiction"), ("Hardcover", "Paperback"), "books", {"Fiction": ("fiction books", "fiction"), "Nonfiction": ("nonfiction books", "nonfiction"), "Hardcover": ("hardcover books", "a hardcover"), "Paperback": ("paperback books", "a paperback")})]
 
 
 def tw_missing(rng, d):
@@ -543,17 +540,17 @@ def tw_union(rng, d):
         val = F(top, bot)
         return number(rng, stem + f"If one of the {one}s who are not {in_row[i]} is chosen at random, what is the probability that this {one} {verbs[j][0]}?", val,
                       [(F(g[i][j], R[i]), f"This starts from the {one}s who are {in_row[i]}."), (F(top, N), f"The choice is made among {bot}, not among all {N}."), (F(C[j], N), "This leaves out the condition."), (F(top, C[j]), "This probability goes the other way: it starts from the column."), (F(C[j], bot), f"The {g[i][j]} who are {in_row[i]} have to be taken out of the column as well."), (1 - val, "This is the probability of the opposite.")],
-                      f"{N} − {R[i]} = {bot} of the {one}s are not {in_row[i]}. In the “{cols[j]}” column, {C[j]} − {g[i][j]} = {top} of them count. The probability is {equal(top, bot)}.", stim=stim, pos=True, below=1)
+                      f"{N} − {R[i]} = {bot} of the {one}s are not {in_row[i]}. Of the {C[j]} in the “{cols[j]}” column, {C[j]} − {g[i][j]} = {top} are not in the “{rows[i]}” row. The probability is {equal(top, bot)}.", stim=stim, pos=True, below=1)
     top, bot = R[i] - g[i][j], N - C[j]
     val = F(top, bot)
     return number(rng, stem + f"If one of the {one}s who {verbs[j][1]} is chosen at random, what is the probability that this {one} is {in_row[i]}?", val,
                   [(F(g[i][j], C[j]), f"This starts from the “{cols[j]}” column."), (F(top, N), f"The choice is made among {bot}, not among all {N}."), (F(R[i], N), "This leaves out the condition."), (F(top, R[i]), "This probability goes the other way: it starts from the row."), (F(R[i], bot), f"The {g[i][j]} in the “{cols[j]}” column have to be taken out of the row as well."), (1 - val, "This is the probability of the opposite.")],
-                  f"{N} − {C[j]} = {bot} of the {one}s are outside the “{cols[j]}” column. In the row, {R[i]} − {g[i][j]} = {top} of them count. The probability is {equal(top, bot)}.", stim=stim, pos=True, below=1)
+                  f"{N} − {C[j]} = {bot} of the {one}s are outside the “{cols[j]}” column. Of the {R[i]} in the “{rows[i]}” row, {R[i]} − {g[i][j]} = {top} are outside that column. The probability is {equal(top, bot)}.", stim=stim, pos=True, below=1)
 
 
-_RATES = [("Clinic", "patients", ("Kept", "Missed"), "The table shows how many patients kept or missed their appointments at two clinics in a week.", "Suppose clinic B had the same number of patients, but the same share of them had kept their appointments as at clinic A. How many more patients would have kept their appointments at clinic B?"),
-          ("Store", "orders", ("On time", "Late"), "The table shows how many orders from two stores arrived on time or late.", "Suppose store B had the same number of orders, but the same share of them had arrived on time as for store A. How many more orders from store B would have arrived on time?"),
-          ("Team", "shots", ("Made", "Missed"), "The table shows how many shots two teams made and missed in a game.", "Suppose team B had taken the same number of shots, but had made the same share of them as team A. How many more shots would team B have made?")]
+_RATES = [("Clinic", "patients", ("Kept", "Missed"), "The table shows how many patients kept or missed their appointments at two clinics in a week.", "If the same share of clinic B's patients had kept their appointments as at clinic A, how many more patients would have kept their appointments at clinic B?"),
+          ("Store", "orders", ("On time", "Late"), "The table shows how many orders from two stores arrived on time or late.", "If the same share of the orders from store B had arrived on time as from store A, how many more orders from store B would have arrived on time?"),
+          ("Team", "shots", ("Made", "Missed"), "The table shows how many shots two teams made and missed in a game.", "If team B had made the same share of its shots as team A, how many more shots would team B have made?")]
 
 
 def tw_rates(rng, d):
@@ -579,14 +576,14 @@ _FITS = [("the height, in centimeters, of a bean plant", "weeks", "days", "d", 7
 def sp_units(rng, d):
     what, big, small, v, n, V = rng.choice(_FITS)
     s, c, back = rng.randint(2, 12), rng.randint(3, 60), rng.random() < 0.5
-    slope = n * s
+    slope, (a_big, a_small) = n * s, (f"{'an' if u == 'hours' else 'a'} {u[:-1]}" for u in (big, small))
     if back:                                        # small unit -> big unit
         return words(rng, f"A line of best fit for a scatterplot is y = {lin(s, c, v)}, where y is {what}, and {v} is the time in {small}. Which equation is the same line when {V}, the time in {big}, is used instead?", f"y = {lin(slope, c, V)}",
-                     [(f"y = {lin(s, c, V)}", f"There are {n} {small} in one of the {big}, so y changes more for each."), (f"y = {lin(slope, c * n, V)}", f"The starting value, {c}, does not depend on the unit of time."), (f"y = {lin(s, c * n, V)}", f"The slope depends on the unit of time, and the starting value, {c}, does not."), (f"y = ({s}/{n}){V} + {c}", f"One of the {big} is longer than one of the {small}, so the slope is larger, not smaller.")],
-                     f"There are {n} {small} in one of the {big}, so {v} is {n}{V}. The slope becomes {s} × {n} = {slope}, and the value at time 0 stays {c}.")
+                     [(f"y = {lin(s, c, V)}", f"There are {n} {small} in {a_big}, so y changes more for each."), (f"y = {lin(slope, c * n, V)}", f"The starting value, {c}, does not depend on the unit of time."), (f"y = {lin(s, c * n, V)}", f"The slope depends on the unit of time, and the starting value, {c}, does not."), (f"y = ({s}/{n}){V} + {c}", f"{cap(a_big)} is longer than {a_small}, so the slope is larger, not smaller.")],
+                     f"There are {n} {small} in {a_big}, so {v} is {n}{V}. The slope becomes {s} × {n} = {slope}, and the value at time 0 stays {c}.")
     return words(rng, f"A line of best fit for a scatterplot is y = {lin(slope, c, V)}, where y is {what}, and {V} is the time in {big}. Which equation is the same line when {v}, the time in {small}, is used instead?", f"y = {lin(s, c, v)}",
-                 [(f"y = {lin(slope * n, c, v)}", f"One of the {small} is shorter than one of the {big}, so y changes less for each."), (f"y = {lin(slope, c, v)}", f"The slope is the change for each one of the {big}. It has to be divided by {n}."), (f"y = {coef(s, v)} + {show(F(c, n))}", f"The starting value, {c}, does not depend on the unit of time."), (f"y = {lin(slope, c * n, v)}", f"The slope depends on the unit of time, and the starting value, {c}, does not.")],
-                 f"There are {n} {small} in one of the {big}, so {V} is {v}/{n}. The slope becomes {slope}/{n} = {s}, and the value at time 0 stays {c}.")
+                 [(f"y = {lin(slope * n, c, v)}", f"{cap(a_small)} is shorter than {a_big}, so y changes less for each."), (f"y = {lin(slope, c, v)}", f"This slope is the change in {a_big}. Divide it by {n} for the change in {a_small}."), (f"y = {coef(s, v)} + {show(F(c, n))}", f"The starting value, {c}, does not depend on the unit of time."), (f"y = {lin(slope, c * n, v)}", f"The slope depends on the unit of time, and the starting value, {c}, does not.")],
+                 f"There are {n} {small} in {a_big}, so {V} is {v}/{n}. The slope becomes {slope}/{n} = {s}, and the value at time 0 stays {c}.")
 
 
 def sp_residual(rng, d):
@@ -599,7 +596,8 @@ def sp_residual(rng, d):
                   f"The slope is ({y2} − {y1})/({x2} − {x1}) = {show(s)}. At x = {x3} the line predicts {y2} + {par(s)} × {x3 - x2} = {y3}. The actual value is {y3} {pm(r)} = {y3 + r}.", pos=True)
 
 
-_PLOTS = [("the ages, in years, and heights, in feet, of nine trees", "Age", "Height"), ("the masses, in grams, and lengths, in centimeters, of nine fish", "Mass", "Length"), ("the practice times, in hours, and scores of nine players", "Hours", "Score")]
+_PLOTS = [("the ages, in years, and heights, in feet, of nine trees", "Age", "Height", "What is the age, in years, of the tree"), ("the masses, in grams, and lengths, in centimeters, of nine fish", "Mass", "Length", "What is the mass, in grams, of the fish"),
+          ("the practice times, in hours, and scores of nine players", "Hours", "Score", "What is the practice time, in hours, of the player")]
 
 
 def sp_points(rng, d):
@@ -608,14 +606,16 @@ def sp_points(rng, d):
     top = 10 * s + c
     hi, step = (20, 2) if top <= 16 else (28, 4) if top <= 24 else (40, 4)
     gaps = [g * hi / 20 for g in (1.5, 2, 3)]       # far enough from the line to see
-    off = [rng.choice((-1, 1)) * rng.choice(gaps) for _ in xs]
+    count = rng.random() < 0.5
+    sizes = rng.choices(gaps, k=9) if count else rng.sample([gaps[2]] + [gaps[1]] * 4 + [gaps[0]] * 4, 9)      # one farthest, four nearly as far
+    off = [rng.choice((-1, 1)) * g for g in sizes]
     pts = [(x, round(s * x + c + o, 1)) for x, o in zip(xs, off)]
     off = [round(y - s * x - c, 1) for x, y in pts]
     need(min(y for _, y in pts) >= 0.5 and max(y for _, y in pts) < hi)
-    what, xl, yl = rng.choice(_PLOTS)
+    what, xl, yl, whose = rng.choice(_PLOTS)
     fig = figures.stimulus(figures.scatter_plot(f"{yl} and {xl.lower()}, with a line of best fit", xl, yl, (0, 10, 1), (0, hi, step), pts, fit=("", [(0, c), (10, top)])))
     above, more = sum(o > 0 for o in off), rng.random() < 0.5
-    if rng.random() < 0.5:
+    if count:
         val = above if more else 9 - above
         need(2 <= above <= 7)
         return number(rng, f"The scatterplot shows {what}, with a line of best fit. For how many of the nine is the actual {yl.lower()} {'greater' if more else 'less'} than the {yl.lower()} that the line predicts?", val,
@@ -624,10 +624,13 @@ def sp_points(rng, d):
     size = sorted((abs(o) for o in off), reverse=True)
     need(size[0] - size[1] >= hi / 25)
     i = [abs(o) for o in off].index(size[0])
-    far = [x for x in xs if x != i + 1]
-    return number(rng, f"The scatterplot shows {what}, with a line of best fit. For one of the nine, the actual {yl.lower()} differs from the {yl.lower()} that the line predicts by more than for any of the others. What is the value on the horizontal axis for that one?", i + 1,
-                  [(x, f"This point is only {dec(abs(off[x - 1]))} from the line, measured up or down.") for x in rng.sample(far, len(far))],
-                  f"Compare the vertical distance from each point to the line. The greatest is {dec(size[0])}, for the point whose value on the horizontal axis is {i + 1}.", stim=fig, pos=True)
+    top_x = max(pts, key=lambda pt: pt[1])[0]        # the highest point tempts those who look at the height alone
+    far = [x for x in sorted(xs, key=lambda x: -abs(off[x - 1])) if x != i + 1]
+    far = far[:4] + [x for x in far[4:] if x == top_x]
+    need(top_x != i + 1)
+    return number(rng, f"The scatterplot shows {what}, with a line of best fit. {whose} whose actual {yl.lower()} differs the most from the {yl.lower()} that the line predicts?", i + 1,
+                  [(x, f"The point at {x} is the highest on the graph, but it is only {dec(abs(off[x - 1]))} {'above' if off[x - 1] > 0 else 'below'} the line." if x == top_x else f"The point at {x} is {dec(abs(off[x - 1]))} {'above' if off[x - 1] > 0 else 'below'} the line.") for x in rng.sample(far, len(far))],
+                  f"Compare the vertical distance from each point to the line. The greatest is {dec(size[0])}, for the point at {i + 1} on the horizontal axis.", stim=fig, pos=True)
 
 
 def sp_model(rng, d):
@@ -659,30 +662,49 @@ def sp_model(rng, d):
 _POLLS = [("registered voters in a city", "favor a new bridge"), ("students at a university", "want longer library hours"), ("adults in a county", "recycle glass"), ("members of a union", "support the contract")]
 
 
+def the(who):
+    """The same people the second time: registered voters in the city."""
+    return who.replace(" a ", " the ")
+
+
+def margin(p, n):
+    """The usual margin of error, in whole percentage points, for p percent of a sample of n."""
+    return round(196 * math.sqrt(p * (100 - p) / 10000 / n))
+
+
 def si_poll(rng, d):
     who, do = rng.choice(_POLLS)
-    e, n, kind = rng.randint(2, 5), rng.randrange(300, 1500, 50), rng.choice(("over", "under", "open"))
+    n, kind = rng.randrange(350, 2600, 50), rng.choice(("over", "under", "open"))
+    e = margin(50, n)
     p = {"over": 50 + e + rng.randint(1, 6), "under": 50 - e - rng.randint(1, 6), "open": 50 + rng.choice([v for v in range(1 - e, e) if v])}[kind]
-    opts = {"over": f"It is likely that more than half of all {who} {do}.", "under": f"It is likely that fewer than half of all {who} {do}.", "open": f"The poll does not settle whether more than half of all {who} {do}."}
+    opts = {"over": f"It is likely that more than half of all {the(who)} {do}.", "under": f"It is likely that fewer than half of all {the(who)} {do}.", "open": f"The poll does not settle whether more than half of all {the(who)} {do}."}
     notes = {"over": f"The interval goes down to {p - e}%, which is not above 50%.", "under": f"The interval goes up to {p + e}%, which is not below 50%.", "open": f"The whole interval, {p - e}% to {p + e}%, is on one side of 50%."}
-    return words(rng, f"In a poll of {n} {who} chosen at random, {p}% said that they {do}. The margin of error was {e} percentage points. Which conclusion does the poll best support?", opts[kind],
-                 [(opts[k], notes[k]) for k in opts if k != kind] + [(f"It is certain that {p}% of all {who} {do}, no more and no fewer.", "A sample gives an estimate, not the exact value.")],
+    return words(rng, f"In a poll of {n:,} {who} chosen at random, {p}% said that they {do}. The margin of error was {e} percentage points. Which conclusion does the poll best support?", opts[kind],
+                 [(opts[k], notes[k]) for k in opts if k != kind] + [(f"It is certain that {p}% of all {the(who)} {do}, no more and no fewer.", "A sample gives an estimate, not the exact value.")],
                  f"Plausible values for the whole population run from {p} − {e} = {p - e} percent to {p} + {e} = {p + e} percent. " + ("That interval includes values on both sides of 50%." if kind == "open" else f"The whole interval is {'above' if kind == 'over' else 'below'} 50%."))
 
 
-# who took part when chosen at random / not at random, the population, treatment, how the groups arose without chance, result
-_STUDIES = [("{n} adults chosen at random from a town", "{n} adults in a town who answered an advertisement", "adults in the town", "a cup of herbal tea at night", "The researcher compared those who already drank it every night with those who did not.", "fell asleep sooner", "earlier sleep"),
-            ("{n} students chosen at random from a school", "The first {n} students in line at a school", "students at the school", "a short walk before studying", "The researcher compared those who already took one every day with those who did not.", "remembered more words", "better recall of words"),
-            ("{n} tomato plants chosen at random from a farm", "The {n} tomato plants nearest the gate of a farm", "tomato plants on the farm", "a new plant food", "The researcher compared those that had already been given it with those that had not.", "grew taller", "taller growth"),
-            ("{n} drivers chosen at random from a county", "{n} drivers in a county who volunteered", "drivers in the county", "ten minutes of quiet music before a drive", "The researcher compared those who already chose to have it with those who did not.", "reacted faster", "faster reactions")]
+# who took part, chosen at random or not; the population; the two groups when formed by chance and
+# when not; the result; the treatment and its effect as a conclusion names them
+_STUDIES = [("{n} adults chosen at random from a town", "{n} adults from a town who answered an advertisement", "adults in the town",
+             "Half of them, picked by chance, drank a cup of herbal tea every night for a month, and the others drank none.", "The researcher compared those who already drank a cup of herbal tea every night with those who did not.",
+             "On average, the tea drinkers fell asleep sooner", "Drinking herbal tea at night", "earlier sleep"),
+            ("{n} students chosen at random from a school", "The first {n} students to arrive at a school one day", "students at the school",
+             "Half of them, picked by chance, were told to take a short walk before they studied, and the others sat still.", "The researcher compared those who already took a short walk before they studied with those who did not.",
+             "On average, the walkers remembered more words from a list", "Taking a short walk before studying", "better recall of words"),
+            ("{n} tomato plants chosen at random from a farm", "The {n} tomato plants nearest the gate of a farm", "tomato plants on the farm",
+             "Half of them, picked by chance, were given a new plant food, and the others were not.", "The researcher compared those that the farm had already been giving a new plant food with those that got none.",
+             "On average, the plants with the new food grew taller", "The new plant food", "taller growth"),
+            ("{n} drivers chosen at random from a county", "{n} volunteers from among the drivers in a county", "drivers in the county",
+             "Half of them, picked by chance, listened to ten minutes of quiet music before a driving test, and the others sat in silence.", "The researcher compared those who chose to listen to quiet music before a driving test with those who did not.",
+             "On average, the listeners reacted faster", "Listening to quiet music before driving", "faster reactions")]
 
 
 def si_scope(rng, d):
-    chosen, handy, pop, treat, compared, did, effect = rng.choice(_STUDIES)
+    chosen, handy, pop, by_chance, compared, found, treat, effect = rng.choice(_STUDIES)
     sampled, assigned, n = rng.random() < 0.5, rng.random() < 0.5, rng.randrange(60, 400, 20)
     who = (chosen if sampled else handy).format(n=n)
-    how = f"Half of them, picked by chance, were given {treat}." if assigned else f"Some of them had {treat}. {compared}"
-    end = lambda c, s: f"{cap(treat)} {'caused' if c else 'was linked to'} {effect}, a result that {'extends to all' if s else 'may not extend to all'} {pop}."
+    end = lambda c, s: f"{treat} {'caused' if c else 'was linked to'} {effect}, a result that {'extends to all' if s else 'may not extend to all'} {pop}."
 
     def note(c, s):
         out = []
@@ -691,13 +713,13 @@ def si_scope(rng, d):
         if s != sampled:
             out.append("Those in the study were not chosen by chance, so they may differ from the rest." if s else "Those in the study were chosen by chance, so the result does extend to the rest.")
         return " ".join(out)
-    return words(rng, f"{who} were used in a study. {how} On average, those with {treat} {did} than the others, by more than chance would explain. Which is the strongest conclusion that the study supports?", end(assigned, sampled),
+    return words(rng, f"A study used {who[0].lower() + who[1:]}. {by_chance if assigned else compared} {found}, by more than chance would explain. Which is the strongest conclusion that the study supports?", end(assigned, sampled),
                  [(end(c, s), note(c, s)) for c in (True, False) for s in (True, False) if (c, s) != (assigned, sampled)],
                  ("The groups were formed by chance, so the difference can be put down to the treatment. " if assigned else "The groups were not formed by chance, so the study shows a link but not its cause. ") + ("Those in the study were chosen by chance, so the result extends to the population." if sampled else "Those in the study were not chosen by chance, so the result may not extend to the population."))
 
 
 def si_samples(rng, d):
-    what = rng.choice(("the mean height, in centimeters, of the seedlings in a greenhouse", "the mean commute, in minutes, of the workers in a city", "the mean mass, in grams, of the eggs from a farm"))
+    what, one = rng.choice((("the mean height, in centimeters, of the seedlings in a greenhouse", "seedlings"), ("the mean commute, in minutes, of the workers in a city", "workers"), ("the mean mass, in grams, of the eggs from a farm", "eggs")))
     mid, most = rng.randint(24, 60), rng.random() < 0.5
     margins, centers = rng.sample((0.4, 0.7, 1.1, 1.6, 2.2, 2.9), 4), [mid + v / 10 for v in rng.sample((-6, -4, -2, 0, 3, 5), 4)]
     names = [f"Sample {i}" for i in (1, 2, 3, 4)]
@@ -707,19 +729,24 @@ def si_samples(rng, d):
     def note(i):
         if margins[i] == (max(margins) if most else min(margins)):
             return f"This sample has the {other} margin of error, so it is most likely the {'one with the least' if most else 'one with the greatest'} number."
-        return f"Its margin of error, {margins[i]}, is not the {size} of the four. The estimate itself says nothing about the size of the sample."
-    return words(rng, f"Four random samples were taken from the same population to estimate {what}. The margins of error in the table were all found by the same method. Which sample most likely had the {'greatest' if most else 'least'} number in it?", names[k], [(names[i], note(i)) for i in range(4) if i != k],
+        if sorted(margins, reverse=not most).index(margins[i]) == 1:
+            return f"Its margin of error, {margins[i]}, is the second {size}. {names[k]} has a {'smaller' if most else 'larger'} one."
+        if centers[i] in (min(centers), max(centers)):
+            return f"Its estimate is the {'least' if centers[i] == min(centers) else 'greatest'} of the four, but an estimate says nothing about the size of its sample."
+        return f"Its margin of error, {margins[i]}, is not the {size} of the four."
+    return words(rng, f"Four random samples were taken from the same population to estimate {what}. The margins of error in the table were all found by the same method. Which sample most likely had the {'greatest' if most else 'least'} number of {one}?", names[k], [(names[i], note(i)) for i in range(4) if i != k],
                  f"With the same method and the same population, a larger sample gives a smaller margin of error. {names[k]} has the {size} margin, {margins[k]}.", table("Estimate and margin of error from each sample", ["Sample", "Estimate", "Margin"], [[i + 1, f"{centers[i]:.1f}", f"{margins[i]:.1f}"] for i in range(4)]))
 
 
 def si_bounds(rng, d):
     who, do = rng.choice(_POLLS)
-    n, e, p, N, low = rng.randrange(100, 600, 50), rng.randint(2, 6), rng.randrange(20, 80, 2), rng.randrange(20, 200, 10) * 100, rng.random() < 0.5
+    n, p, N, low = rng.randrange(100, 1100, 50), rng.randrange(20, 80, 2), rng.randrange(20, 200, 10) * 100, rng.random() < 0.5
+    e = margin(p, n)
     yes, sign = F(n * p, 100), -1 if low else 1
-    need(yes.denominator == 1)
+    need(yes.denominator == 1 and n * 4 <= N)
     q = p + sign * e
     val = F(N * q, 100)
-    return number(rng, f"In a random sample of {n} of the {N:,} {who}, {yes} said that they {do}. The margin of error for the percent is {e} percentage points. Based on the sample, what is the {'least' if low else 'greatest'} plausible number of the {N:,} {who} who {do}?", val,
+    return number(rng, f"In a random sample of {n} of the {N:,} {who}, {yes} said that they {do}. The margin of error for the percent is {e} percentage points. Based on the sample, what is the {'least' if low else 'greatest'} plausible number of all {the(who)} who {do}?", val,
                   [(F(N * p, 100), "This is the estimate itself, without the margin of error."), (F(N * (2 * p - q), 100), "This is the other end of the interval."), (F(N * p, 100) + sign * e, f"The margin is {e}% of the {N:,}, not {e} of them."), (F(N * p * (100 + sign * e), 10000), f"The margin is {e} percentage points, not {e}% of the estimate."), (F(N * e, 100), "This is the margin of error by itself, as a number of the population."), (F(n * q, 100), f"This applies to the {n} in the sample, not to all {N:,}."), (F(N * (100 - p), 100), "This is the estimate for the opposite.")],
                   f"The sample percent is {yes}/{n} × 100 = {p}%. The plausible values run from {p - e}% to {p + e}%. The {'least' if low else 'greatest'} number is {dec(q / 100)} × {N} = {int(val)}.", pos=True, whole=True)
 
@@ -737,7 +764,7 @@ def si_estimate(rng, d):
         val = F(N * (a - b), n)
         est = lambda k: F(N * k, n)
         need(val.denominator == 1)
-        return number(rng, f"In a random sample of {n} of the {N:,} {who}, {a} said that they {do}, {b} said that they do not, and the rest were not sure. Based on the sample, how many more of all the {who} would be expected to say that they {do} than to say that they do not?", val,
+        return number(rng, f"In a random sample of {n} of the {N:,} {who}, {a} said that they {do}, {b} said that they do not, and the rest were not sure. Based on the sample, how many more of all {the(who)} would be expected to say that they {do} than to say that they do not?", val,
                       [(est(a), "This is the estimate for the first answer, without taking away the second."), (F(N * (a - b), a + b), "Those who were not sure are part of the sample too."), (est(n - a - b), "This is the estimate for those who were not sure."), (est(b), "This is the estimate for the second answer."), (est(a + b), "This adds the two groups instead of comparing them."), (est(abs(2 * a - n)), "This counts those who were not sure as if they had given the second answer.")],
                       f"In the sample the difference is {a} − {b} = {a - b} out of {n}. In the population it is expected to be {a - b}/{n} × {N} = {int(val)}.", pos=True, whole=True)
     if form == "strata":
@@ -754,6 +781,6 @@ def si_estimate(rng, d):
     val = F(N * t, n)
     need(val.denominator == 1 and t != n)
     return number(rng, f"A warehouse holds {N:,} {what}, with {per} in each. An inspector opened {n} of the {packs}, chosen at random, and found {t} {bad} in all. Based on this sample, how many {bad} would be expected in the whole warehouse?", val,
-                  [(F(N * t, n * per), f"The {t} were found in {n} whole {packs}, so there is no need to divide by {per}."), (F(N * t * per, n), f"The {t} already counts every piece in the {n} {packs}."), (N * t, f"Divide by the {n} that were opened."), (F(N, n), "This is how many times larger the warehouse is than the sample."), (F(N * n, t), "The ratio is upside down."), (N, f"This would be 1 in each of the {packs}."), (F(N * t, 100), f"The {t} were found in {n} {packs}, not in 100.")],
-                  f"The sample has {t}/{n} = {dec(F(t, n))} for each of the {packs}. For {N} of them that is {dec(F(t, n))} × {N} = {int(val)}.", pos=True, whole=True)
+                  [(F(N * t, n * per), f"The {t} were found in {n} whole {packs}, so there is no need to divide by {per}."), (F(N * t * per, n), f"The {t} already counts every piece in the {n} {packs}."), (N * t, f"Divide by the {n} that were opened."), (F(N, n), "This is how many times larger the warehouse is than the sample."), (F(N * n, t), "The ratio is upside down."), (F(N * per, n), f"This shares out all the pieces among the {n} {packs} that were opened."), (N, f"This would be 1 in each of the {packs}."), (N * per - val, f"This is the estimate for the pieces that are not {bad.split()[0]}."), (val + N, f"This adds 1 for each of the {packs}."), (F(N * t, 100), f"The {t} were found in {n} {packs}, not in 100.")],
+                  f"The sample has {t}/{n} = {dec(F(t, n))} for each of the {packs}. For {N} of them that is {dec(F(t, n))} × {N} = {int(val)}.", pos=True, whole=True, below=N * per)
 

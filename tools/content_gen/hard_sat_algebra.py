@@ -35,6 +35,11 @@ def tenth(x):
     return dec(round(float(x), 1))
 
 
+def money(x):
+    """An amount of dollars: 1,944 or 22.50."""
+    return show(x) if F(x).denominator == 1 else f"{float(x):,.2f}"
+
+
 def percent(x):
     return f"{tenth(x) if abs(float(x) * 100 % 1) > 1e-6 else dec(x)}%"
 
@@ -79,19 +84,30 @@ def number(rng, prompt, val, wrong, why, *, fmt=show, stim=None, pos=False, whol
     out values that the setting rules out. Three are chosen so that the right answer is as
     often the smallest option as the largest. ``kind`` is the chance of a typed answer."""
     val = F(val)
-    if rng.random() < kind and len(m(val).lstrip("−")) <= 5 and fmt in (show, dec, cents, tenth):
+    if rng.random() < kind and len(m(val).lstrip("−")) <= 5 and fmt in (show, dec, cents, tenth, money):
         return typed(prompt, val, why, stim)
-    seen, less, more = {fmt(val)}, [], []
+    seen, less, more, like = {fmt(val)}, [], [], {}
     for v, note in wrong:
         v = F(v)
         if fmt(v) in seen or (pos and v <= 0) or (whole and v.denominator > 1) or (below is not None and v >= below):
             continue
         seen.add(fmt(v))
+        like[fmt(v)] = v * val > 0, (v.denominator == 1) == (val.denominator == 1)
         (less if v < val else more).append((fmt(v), note))
     need(len(less) + len(more) >= 3)
     target = rng.choice((0, 0, 1, 2, 3, 3))        # many draws have too few wrong values for an end, so the ends get more tries
     k = min((k for k in range(4) if k <= len(less) and 3 - k <= len(more)), key=lambda k: (abs(k - target), rng.random()))
-    return words(rng, prompt, fmt(val), _plain(rng, less, k, val) + _plain(rng, more, 3 - k, val), why, stim)
+    for _ in range(4):                              # the only option of its sign, or the only whole number, would stand out
+        picked = _plain(rng, less, k, val) + _plain(rng, more, 3 - k, val)
+        if (not val or any(like[o][0] for o, _ in picked)) and any(like[o][1] for o, _ in picked):
+            break
+    else:
+        need(rng.random() < 0.2)
+    right = fmt(val)
+    if fmt is money and any("." in o for o in (right, *(o for o, _ in picked))):
+        right, *shown = (o if "." in o else o + ".00" for o in (right, *(o for o, _ in picked)))
+        picked = [(o, note) for o, (_, note) in zip(shown, picked)]
+    return words(rng, prompt, right, picked, why, stim)
 
 
 def _plain(rng, side, k, val):
@@ -154,7 +170,7 @@ def le_line(rng, d):
         need(n not in (slope, -slope) and b and abs(b) < 60 and k != a and abs(k) > 1)
         return number(rng, f"In the xy-plane, a line with slope {show(slope)} passes through the points ({show(a)}, {show(b)}) and (k, {n}k), where k is a constant. What is the value of k?", k,
                       [(n * k, "This is the y-coordinate of the second point."), (F(b + slope * a, n - slope), f"The product of {show(slope)} and {show(-a)} has the wrong sign."), (F(b - slope * a, n + slope), "The terms with k are combined with the wrong sign."), (-k, "Check the sign when dividing."), (b - slope * a, "This is the y-intercept of the line.")],
-                      f"The slope gives {n}k − {par(b)} = {show(slope)}(k − {par(a)}). Collecting terms, {show(n - slope)}k = {show(b - slope * a)}, so k = {show(k)}.")
+                      f"The slope gives {n}k − {par(b)} = {show(slope)}(k − {par(a)}). Collecting terms, {coef(n - slope, 'k')} = {show(b - slope * a)}, so k = {show(k)}.")
     a, b, h, way = rng.randint(2, 7), nz(rng, -7, 7), rng.randint(2, 8), rng.choice((1, -1))
     need(abs(b) > 1 and a != abs(b))
     inside = lambda v: f"({v} {'−' if way > 0 else '+'} {h})"
@@ -209,14 +225,15 @@ def le_context(rng, d):
                       rate + f"Going back {t1} hours from the first reading adds {r} × {t1} = {r * t1}, which gives {v1:,} + {r * t1} = {v1 + r * t1:,}.", pos=True)
     k = rng.choice((F(3, 2), F(5, 2), F(2), F(3), F(5, 4), F(7, 4), F(4, 3), F(8, 5)))
     x = k.denominator
-    same = -x * rng.randint(3, 14) * rng.choice((1, 2))
+    same = x * rng.randint(3, 14) * rng.choice((1, 2)) * rng.choice((1, -1))
     b = same * (1 - k)
     u = x * rng.randint(2, 9)
     v = u + x * rng.randint(2, 9)
     fu, fv = k * u + b, k * v + b
+    need(same not in (u, v) and abs(fu) < 200)
     return number(rng, f"Two temperature scales, P and Q, are linearly related. A reading of {u} on scale P is {show(fu)} on scale Q, and {v} on scale P is {show(fv)} on scale Q. At what reading do the two scales show the same number?", same,
-                  [(-same, "Subtracting to isolate the reading gives it a negative sign here."), (b, "This is the reading on scale Q when scale P shows 0."), (-b, "This has to be divided by the difference of the coefficients."), (F(-b, 1) / k, "This is the reading on scale P when scale Q shows 0."), (b / (1 + k), "The two readings are equal, so subtract the coefficients instead of adding them.")],
-                  f"Scale Q rises {show(fv - fu)} for every {v - u} on scale P, so Q = {coef(k, 'P') if k.denominator == 1 else f'({show(k)})P'} + {show(b)}. Setting Q equal to P gives {show(1 - k)} × P = {show(b)}, and P = {show(same)}.")
+                  [(-same, "Check the sign when bringing the terms with P together."), (b, "This is the reading on scale Q when scale P shows 0."), (-b, "This has to be divided by the difference of the coefficients."), (F(-b, 1) / k, "This is the reading on scale P when scale Q shows 0."), (b / (1 + k), "The two readings are equal, so subtract the coefficients instead of adding them.")],
+                  f"Scale Q rises {show(fv - fu)} for every {v - u} on scale P, so Q = {coef(k, 'P') if k.denominator == 1 else f'({show(k)})P'} {pm(b)}. Setting Q equal to P gives {show(1 - k)} × P = {show(b)}, and P = {show(same)}.")
 
 
 # ------------------------------------------------------------------- linear inequalities
@@ -285,7 +302,7 @@ def li_context(rng, d):
         off = rng.choice((0, rng.randint(1, p - q - 1))) if p - q > 1 else 0
         b = a + (p - q) * (n - 1) + off           # equal at n − 1 when off is 0
         return number(rng, f"{place} offers two plans. Plan A costs ${a} to join and ${p} for each {unit}. Plan B costs ${b} to join and ${q} for each {unit}. What is the least number of {units} for which plan B costs less than plan A?", n,
-                      [(n - 1, "At this number the plans cost the same, and plan B has to cost less." if off == 0 else "At this number plan A still costs less."), (n + 1, "Plan B already costs less one sooner."), (math.ceil(F(b, p - q)), f"This leaves out the ${a} that plan A costs to join."), (math.ceil(F(b - a, p)), f"The gap closes by ${p - q} each time, not by ${p}."), (math.ceil(F(b - a, q)), f"The gap closes by ${p - q} each time, not by ${q}.")],
+                      [(n - 1, "At this number the plans cost the same, and plan B has to cost less." if off == 0 else "Plan A is still the cheaper one here."), (n + 1, "Plan B already costs less one sooner."), (math.ceil(F(b, p - q)), f"This leaves out the ${a} that plan A costs to join."), (math.ceil(F(b - a, p)), f"The gap closes by ${p - q} each time, not by ${p}."), (math.ceil(F(b - a, q)), f"Plan A costs ${p} each time as well, so plan B gains only ${p - q}.")],
                       f"Plan B costs less when {b} + {q}n < {a} + {p}n, so {p - q}n > {b - a} and n > {cents((b - a) / (p - q))}. The least whole number is {n}.", pos=True)
     n, target = rng.choice((5, 6)), rng.randint(82, 93)
     scores = [rng.randint(68, 98) for _ in range(n - 2)]
@@ -301,13 +318,13 @@ def li_context(rng, d):
 
 def sy_count(rng, d):
     if rng.random() < 0.5:
-        r, b, c = rng.randint(2, 6), rng.randint(1, 5), nz(rng, -9, 9)
+        r, b, c = rng.randint(2, 6) * rng.choice((1, -1)), rng.randint(1, 5), nz(rng, -9, 9)
         k, a = r * b, r * r * b
         none = rng.random() < 0.5
         val = -k if none else k
         return number(rng, f"kx + {a}y = {show(c * r)}\n{coef(b, 'x')} + ky = {show(c)}\nIn the given system of equations, k is a constant. For what value of k does the system have {'no solution' if none else 'infinitely many solutions'}?", val,
-                      [(-val, "At this value the two equations describe the same line, so there are infinitely many solutions." if none else "At this value the lines are parallel and different, so there is no solution."), (a * b, "This is the value of k². Take the square root and test both signs."), (-a * b, f"Setting the ratios equal gives k² = {a * b}, which is positive."), (-r if none else r, "This compares only the constants."), (F(a, b), f"The products to compare are k · k and {a} · {b}."), (F(-a, b), f"The products to compare are k · k and {a} · {b}.")],
-                      f"The lines have the same slope when k · k = {a} · {b}, so k is {k} or {show(-k)}. With {k}, the first equation is {r} times the second, so they are the same line. With {show(-k)}, they are parallel and different. So k = {show(val)}.")
+                      [(-val, "At this value the two equations describe the same line, so there are infinitely many solutions." if none else "At this value the lines are parallel and different, so there is no solution."), (a * b, "This is the value of k². Take the square root and test both signs."), (-a * b, f"Setting the ratios equal gives k² = {a * b}, which is positive."), (-r if none else r, "This compares only the constants."), (F(a, b), f"The products to compare are k · k and {a} · {b}."), (F(-a, b), f"Multiply {a} by {b}; do not divide.")],
+                      f"The lines have the same slope when k · k = {a} · {b}, so k is {show(k)} or {show(-k)}. With {show(k)}, the first equation is {show(r)} times the second, so they are the same line. With {show(-k)}, they are parallel and different. So k = {show(val)}.")
     a, b = rng.sample(range(2, 10), 2)
     need(math.gcd(a, b) == 1)
     b *= rng.choice((1, -1))
@@ -320,7 +337,7 @@ def sy_count(rng, d):
             "no solution": (std(a * t, b * t, w), f"The left side is {show(t)} times the first one but the right side is not, so the lines are parallel and never meet."),
             "exactly one solution": (std(a * t, -b * t, c * t), "This line has a different slope, so the two lines cross once.")}
     if kind == "exactly one solution":
-        extra = (std(-a * t, -b * t, -c * t), f"This is the first equation multiplied by {show(-t)}, so the two have every solution in common.")
+        extra = (std(-a * t, -b * t, -c * t), f"Multiplying the first equation by {show(-t)} gives this one: it is the same line.")
     else:
         extra = (std(b * t, a * t, c * t), "Swapping the coefficients changes the slope, so the two lines cross once.")
     return words(rng, f"One of the two equations in a system of linear equations is {std(a, b, c)}. The system has {kind}. Which equation could be the other one?", opts[kind][0], [v for q, v in opts.items() if q != kind] + [extra],
@@ -359,7 +376,7 @@ def sy_context(rng, d):
         up, down = F(A * (100 + p), 100), F(B * (100 - q), 100)
         need(A != B and up.denominator == down.denominator == 1 and up != B and A + B != up + down)
         return number(rng, f"{text} had {A + B} {unit} in all last year. This year {one} has {p}% more than last year and {other} has {q}% fewer, and together they have {up + down}. How many {unit} does {first} have this year?", up,
-                      [(A, "This is last year's number."), (down, f"This is this year's number for {other}."), (B, f"This is last year's number for {other}."), (A + F(p * B, 100), "The percent applies to the group's own number."), (F(A * (100 - q), 100), "This applies the percent that belongs to the other group.")],
+                      [(A, "This is last year's number."), (down, f"This is this year's number for {other}."), (B, f"This is last year's number for {other}."), (F((A + B) * (100 + p), 100), f"The {p}% applies to {first} alone, not to both together."), (A + F(p * B, 100), f"This takes {p}% of the number for {other}."), (F(A * (100 - q), 100), "This applies the percent that belongs to the other group.")],
                       f"Let x and y be last year's numbers. Then x + y = {A + B} and {dec(1 + p / 100)}x + {dec(1 - q / 100)}y = {up + down}. Substituting {A + B} − x for y gives x = {A}. This year's number is {dec(1 + p / 100)} × {A} = {up}.", pos=True, whole=True)
     text, wants = rng.choice(_PRICES)
     a, b, c, e = (rng.randint(2, 6) for _ in range(4))
@@ -396,17 +413,17 @@ def wp_pace(rng, d):
         slow, late = rng.randrange(30, 60, 5), rng.choice((1, 2, 3))
         fast = slow + rng.choice((5, 10, 15, 20, 25))
         t = F(slow * late, fast - slow)
-        need(t.denominator == 1 and t > 1)
+        need(t.denominator == 1 and t > 1 and fast * t <= 600)
         a, b = rng.choice(_CHASE)
         return number(rng, f"{a} leaves a town at {slow} miles per hour. {b} leaves the same town {late} hour{'s' if late > 1 else ''} later at {fast} miles per hour and follows the same route. How many miles from the town does the second one catch up with the first?", fast * t,
-                      [(t, "This is the number of hours that the second one travels."), (slow * t, f"The first one travels {late} more hour{'s' if late > 1 else ''} than this counts."), (slow * late, "This is the first one's lead when the second one leaves."), (fast * (t + late), "The second one travels for less time than the first."), (F(slow + fast, 2) * t, "Each one keeps its own speed; the mean of the speeds is not needed.")],
+                      [(t, "This is the number of hours that the second one travels."), (slow * t, f"The first one travels {late} more hour{'s' if late > 1 else ''} than this counts."), (slow * late, "This is the first one's lead when the second one leaves."), (fast * (t + late), "The second one travels for less time than the first."), (F(slow + fast, 2) * t, "Each one keeps its own speed; the mean of the speeds is not needed."), ((slow + fast) * late, "Both go the same way, so the gap closes at the difference of the speeds, not at their sum."), (fast * F(fast * late, fast - slow), f"The first one gets its lead at {slow} miles per hour, not at {fast}.")],
                       f"When the second one leaves, the first is {slow * late} miles ahead. The gap closes at {fast} − {slow} = {fast - slow} miles per hour, so it takes {slow * late}/{fast - slow} = {show(t)} hours. The distance is {fast} × {show(t)} = {show(fast * t)}.", pos=True)
     u, v = rng.sample(range(20, 81, 4), 2)
     T = rng.randint(2, 9)
     D = F(T * u * v, u + v)
     need(D.denominator == 1)
     return number(rng, f"{who} drives from a warehouse to a dock at {u} kilometers per hour and returns by the same route at {v} kilometers per hour. The two trips take {T} hours in all. How many kilometers is it from the warehouse to the dock?", D,
-                  [(2 * D, "This is the distance there and back."), (F(T * (u + v), 4), "The two trips take different times, so the mean of the speeds does not apply."), (F(T * (u + v), 2), "This uses the mean of the speeds and counts both trips."), (F(T * max(u, v), 2), "This gives half of the time to the faster trip."), (F(T * min(u, v), 2), "This gives half of the time to the slower trip.")],
+                  [(2 * D, "This is the distance there and back."), (F(D, 2), "The equation already counts the two trips one by one, so nothing is halved."), (F(T * (u + v), 4), "The two trips take different times, so the mean of the speeds does not apply."), (F(T * (u + v), 2), "This uses the mean of the speeds and counts both trips."), (F(T * max(u, v), 2), "This gives half of the time to the faster trip."), (F(T * min(u, v), 2), "This gives half of the time to the slower trip.")],
                   f"If the distance is x, then x/{u} + x/{v} = {T}. Multiplying by {u * v} gives {u + v}x = {T * u * v}, so x = {show(D)}.", pos=True)
 
 
@@ -434,8 +451,8 @@ def wp_parts(rng, d):
 
 
 _TIERS = [("A phone plan charges ${F} a month for up to {n} gigabytes of data and ${c} for each gigabyte beyond that. In March {who} paid ${X}. In April {who} used {w} as many gigabytes as in March.", "gigabytes", "for April"),
-          ("A van can be rented for ${F} a day, which covers up to {n} miles, and ${c} for each mile beyond that. The cost of {who}'s first one-day rental was ${X}. On the next one-day rental {who} drove {w} as many miles.", "miles", "of the second rental"),
-          ("A bakery sells a tray of up to {n} rolls for ${F} and charges ${c} for each roll beyond that. The cost of {who}'s first order was ${X}. The second order, also on one tray, was for {w} as many rolls.", "rolls", "of the second order")]
+          ("A courier charges ${F} to deliver a load of up to {n} pounds and ${c} for each pound beyond that. The cost of {who}'s first delivery was ${X}. The second delivery was {w} as many pounds.", "pounds", "of the second delivery"),
+          ("A museum charges ${F} for a party of up to {n} guests and ${c} for each guest beyond that. The cost of {who}'s first party was ${X}. The second party had {w} as many guests.", "guests", "of the second party")]
 
 
 def wp_tiers(rng, d):
@@ -444,8 +461,8 @@ def wp_tiers(rng, d):
     u, X = n0 + over, fee + c * over
     val = fee + c * (w * u - n0)
     return number(rng, text.format(F=fee, n=n0, c=c, X=X, who=rng.choice(NAMES), w=WORD[w]) + f" What was the cost, in dollars, {which}?", val,
-                  [(w * X, "The amount used is multiplied, not the cost."), (fee + c * w * over, f"This multiplies only the {unit} past the first {n0}."), (fee + c * w * u, f"The first {n0} are covered by the ${fee}."), (c * (w * u - n0), f"This leaves out the ${fee}."), (w * fee + c * (w * u - n0), f"The ${fee} is charged once each time.")],
-                  f"The first time, ({X} − {fee})/{c} = {over} {unit} were extra, so {n0} + {over} = {u} were used. The second time {w} × {u} = {w * u} were used, and {w * u} − {n0} = {w * u - n0} were extra. The cost was {fee} + {c} × {w * u - n0} = {val}.", pos=True)
+                  [(w * X, f"The number of {unit} is multiplied, not the cost."), (fee + c * w * over, f"This multiplies only the {unit} past the first {n0}."), (fee + c * w * u, f"The first {n0} are covered by the ${fee}."), (c * (w * u - n0), f"This leaves out the ${fee}."), (w * fee + c * (w * u - n0), f"The ${fee} is charged only once.")],
+                  f"The first time, ({X} − {fee})/{c} = {over} {unit} were extra, so there were {n0} + {over} = {u}. The second time there were {w} × {u} = {w * u}, and {w * u} − {n0} = {w * u - n0} were extra. The cost was {fee} + {c} × {w * u - n0} = {val}.", pos=True)
 
 
 # ------------------------------------------------------------------- absolute value
@@ -489,6 +506,11 @@ def ab_check(rng, d):
                  f"The case {left} = {rhs} gives x = {show(x1)}, and the case {left} = −({rhs}) gives x = {show(x2)}. An absolute value is never negative. The right side is {checks}, so {'both values work' if len(ok) == 2 else 'only one of the values works'}.")
 
 
+# a place, then what its middle temperature and the distance from it to the ends may be (°F)
+_ROOMS = [("a greenhouse", (68, 77, 86), (9, 18)), ("a reptile tank", (77, 86, 95), (9, 18)), ("an attic", (59, 68, 77, 86), (9, 18, 27)), ("a garage", (41, 50, 59, 68, 77), (9, 18, 27)),
+          ("a hayloft", (41, 50, 59, 68, 77), (9, 18, 27)), ("a parked car", (59, 68, 77, 86), (18, 27, 36)), ("a desert camp", (59, 68, 77, 86), (18, 27, 36))]
+
+
 def ab_graph(rng, d):
     if rng.random() < 0.6:
         a, h, k, r, side = rng.choice((-4, -3, -2, 2, 3, 4)), nz(rng, -7, 9), nz(rng, -12, 12), rng.randint(1, 5), rng.choice((1, -1))
@@ -498,9 +520,10 @@ def ab_graph(rng, d):
         return number(rng, f"The function f is defined by f(x) = a|x − h| + k, where a, h and k are constants. In the xy-plane, the graph of y = f(x) has its vertex at ({show(h)}, {show(k)}) and passes through the point ({show(s)}, {show(v)}). What is the value of f({show(u)})?", val,
                       [(k - a * abs(u - h), f"The point ({show(s)}, {show(v)}) shows that the graph opens {'upward' if a > 0 else 'downward'}."), (a * abs(u - h), f"This leaves out the {show(k)} from the vertex."), (k + abs(u - h), f"This leaves out the {show(a)} that multiplies the absolute value."), (k + a * abs(u + h), f"The distance is measured from x = {show(h)}."), (v + (v - k) // r * side * (u - s), "The graph turns at the vertex. This follows a straight line through it.")],
                       f"Between the vertex and ({show(s)}, {show(v)}) the graph changes by {show(a * r)} over a distance of {r}, so a = {show(a)}. The distance from {show(h)} to {show(u)} is {abs(u - h)}, so f({show(u)}) = {show(a)} × {abs(u - h)} {pm(k)} = {show(val)}.")
-    f0, e = 32 + 9 * rng.randint(1, 9), 9 * rng.randint(1, 5)
+    what, mids, spreads = rng.choice(_ROOMS)
+    f0, e = rng.choice(mids), rng.choice(spreads)
     C, t = 5 * (f0 - 32) // 9, 5 * e // 9
-    what, low = rng.choice(("a greenhouse", "a reptile tank", "a wine cellar", "a server room", "an attic", "a garage", "a hayloft", "a parked car")), rng.random() < 0.5
+    low = rng.random() < 0.5
     sign, end = (-1, "lowest") if low else (1, "highest")
     val = C + sign * t
     return number(rng, f"In one day the lowest and highest temperatures in {what}, in degrees Fahrenheit, were the two solutions to |F − {f0}| = {e}. A temperature of F degrees Fahrenheit is (5/9)(F − 32) degrees Celsius. What was the {end} temperature, in degrees Celsius?", val,
