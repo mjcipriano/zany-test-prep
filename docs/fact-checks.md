@@ -313,6 +313,14 @@ pass could not confirm.
 
 Only definitions were compared, not the example situations.
 
+**The boulder passage (v3.16.0).** What the two students in "The Boulders of Tanner Field"
+say about ice and water was checked before it was written: glaciers carry boulders far
+from their source rock, and floods can carry them too (W: Glacial erratic); what a glacier
+drops is unsorted, clay to boulders together, with scratched and polished stones (W: Till).
+The basic science that four other questions of the new sets rest on (balanced forces at a
+steady speed, chlorophyll and green light, surface area and reaction rate, a control) is
+textbook material and was not looked up separately. All the data are invented.
+
 ## Left as invented, by design
 
 Studies, researchers, towns and characters in the short texts are invented unless named

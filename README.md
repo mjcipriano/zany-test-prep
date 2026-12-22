@@ -26,7 +26,7 @@ no network.
     (17,700 Math, 14,865 Reading & Writing).
   - ACT: 156 lessons, 23,370 questions
     (6,603 English, 14,652 Math, 615 Reading incl.
-    15 ACT-length passage sets, 1,500 Science), with 5-choice Math and NO CHANGE-style English.
+    15 ACT-length passage sets, 1,500 Science), with 4-choice Math and NO CHANGE-style English.
   - PSAT: 126 lessons, 7,155 questions, with the SAT's question types and test
     layout and a 320–1520 score estimate.
   - PSAT 8/9: 126 lessons, 7,015 questions of its own, the same layout and a

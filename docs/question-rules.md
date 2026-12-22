@@ -174,7 +174,8 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - When a "should the writer add this sentence" question is keyed Yes, read the sentence
   after the insertion point with the addition in place: a pronoun there ("It does not
   explain ...") must still point to what it pointed to before.
-- ACT Science passage sets (`act_science_sets.py`): an introduction, two or three tables,
+- ACT Science passage sets (`act_science_sets.py`, `act_science_sets2.py`; a graph is drawn from
+  the same numbers the test recomputes from, and its key values sit on or near a gridline): an introduction, two or three tables,
   six questions, and at least one question that needs two tables or two experiments.
   Where two experiments share a trial (5% sucrose at 35°C; 1.0 cm of wool), the shared
   trial has the same result in both tables, and a question may ask the student to find

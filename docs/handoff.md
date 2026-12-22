@@ -56,9 +56,7 @@ it does not replace a hand on a screen.
 
 ### 4. The content gaps in `docs/gap-report.md`
 
-Follow "A suggested order of work" there. The largest open items: more ACT Science
-sets (six exist; a real section has six passages, so two practice tests exhaust them),
-graphs with several curves, about 400 more SAT short texts, a PSAT and PSAT 8/9 that
+Follow "A suggested order of work" there. The largest open items: about 400 more SAT short texts, a PSAT and PSAT 8/9 that
 differ from the SAT in more than length, a hard tier that is harder in kind, sources
 and data sets for the AP history and science courses, and free-response practice.
 Everything new that states a fact is looked up first (rule in `CLAUDE.md`).

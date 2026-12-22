@@ -27,6 +27,12 @@ No key was wrong. Six items had a flaw that the reader noticed while answering:
 
 Each has a test in `tools/tests/test_second_reading.py`.
 
+## Later sets
+
+| Set | Release | Questions | Agree | Changed after the reading |
+|---|---|---|---|---|
+| Six ACT Science sets with graphs (`act_science_sets2.py`) | 3.16.0 | 36 | 36 | Three: the water for the fizzing tablets is now saturated with carbon dioxide first, since plain water would dissolve some of the gas; "with each further 10°C"; an option about the spacing of the boulder sites |
+
 ## Limits
 
 - One reader, once. The reader was a new Claude session that had not seen the keys, and

@@ -29,6 +29,8 @@ def shown(value) -> str:
         if "rows" in value and "headers" in value:
             lines = [value.get("caption", "")] + [" | ".join(map(str, r)) for r in [value["headers"], *value["rows"]]]
             return "\n".join(lines)
+        if "alt" in value and "kind" in value:              # a figure: its caption and its description
+            return f"{value.get('caption', '')}\n{value['alt']}"
         return "\n".join(shown(v) for k, v in value.items() if k != "type")
     if isinstance(value, list):
         return "\n".join(shown(v) for v in value)
