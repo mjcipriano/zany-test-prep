@@ -188,6 +188,28 @@ class NumberTests(unittest.TestCase):
         people = [int(r[1].replace(",", "")) for r in rows]
         self.assertEqual([f"{round(100 * n / sum(people))}%" for n in people], [r[2] for r in rows])
 
+    def test_membership_is_read_from_the_graph_to_the_nearest_few(self):
+        """The graph prints no values, so the answer gives rounded ones."""
+        a = part("saq-united-nations-growth", "A")["answer"]
+        self.assertIn("from about 60 states to about 125", a)
+        self.assertLessEqual(abs(H.UN_MEMBERS[1950] - 60), 3)
+        self.assertLessEqual(abs(H.UN_MEMBERS[1970] - 125), 3)
+
+    def test_insurance_laws(self):
+        """The table claims no gaps (a dash would say that a country had no law), and the essay's years are in it."""
+        rows = dict(task("dbq-state-and-workers")["stimulus"]["parts"][5]["table"]["rows"])
+        self.assertNotIn("—", " ".join(rows.values()))
+        self.assertIn("old age 1889", rows["Germany"])
+        self.assertIn("old age 1908, sickness 1911", rows["Britain"])
+        self.assertIn("no national pension until 1908 and no sickness insurance until 1911", " ".join(part("dbq-state-and-workers", "A")["answer"].split()))
+
+    def test_outside_evidence_differs_from_context(self):
+        for exam in ("apworld", "apeuro"):
+            for t in H.ITEMS[exam]:
+                if t["kind"] == DBQ:
+                    row = next(r["text"] for r in t["parts"][0]["rubric"] if r["text"].startswith("Evidence beyond"))
+                    self.assertIn("different from the evidence used for context", row, t["id"])
+
 
 if __name__ == "__main__":
     unittest.main()
