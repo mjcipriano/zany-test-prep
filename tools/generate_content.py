@@ -375,7 +375,8 @@ class Builder:
                     if keys & self.seen:
                         continue
                     # Prefer another question, or another answer, to a repeat over new data.
-                    right = next(c["text"] for c in body["choices"] if c["id"] == body["correct_choice"])
+                    right = next((c["text"] for c in body.get("choices", ()) if c["id"] == body["correct_choice"]), None) \
+                        or body["answer"]["value"]          # a typed answer has no choices (hard_tasks.typed)
                     ask = f"{body['prompt']}|{right}"
                     if asked.get(ask, 0) > attempt // (count * 30):
                         continue
