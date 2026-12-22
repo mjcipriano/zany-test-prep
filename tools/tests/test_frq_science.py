@@ -171,7 +171,8 @@ class ChemistryNumbers(Case):
         self.assertAlmostEqual(c, 0.180)
         x = (-d["Ka"] + math.sqrt(d["Ka"] ** 2 + 4 * d["Ka"] * c)) / 2          # without the approximation
         self.assertTrue(2.24 <= -math.log10(x) <= 2.26)
-        self.assertAlmostEqual(-math.log10(math.sqrt(d["Ka"] * c)), 2.25, delta=0.006)
+        self.assertAlmostEqual(-math.log10(math.sqrt(d["Ka"] * c)), 2.24, delta=0.005)
+        self.says("apchem", "formic-descaler", "D", "= 2.24.")
         self.assertLess(x / c, 0.05)
         self.assertAlmostEqual(-math.log10(d["Ka"]), 3.74, places=2)
         self.assertAlmostEqual(d["Ka"] / 10 ** -d["buffer_pH"], 1.8)
@@ -203,8 +204,10 @@ class ChemistryNumbers(Case):
     def test_zinc(self):
         z = S.ZINC
         e = z["E_oxygen"] - z["E_zinc"]
-        self.assertAlmostEqual(e, 1.65)
-        self.assertAlmostEqual(-4 * F * e / 1000, -637, delta=0.5)
+        self.assertAlmostEqual(e, 1.66)
+        self.assertAlmostEqual(-4 * F * e / 1000, -641, delta=0.5)
+        self.says("apchem", "zinc-air-cell", "B(ii)", "+1.66 V")
+        self.says("apchem", "zinc-air-cell", "B(iii)", "−641 kJ/mol")
         n = z["mA"] / 1000 * z["hours"] * 3600 / F
         self.assertEqual(f"{n:.4f}", "0.0224")
         self.assertEqual(f"{n / 2 * 65.38:.3f}", "0.732")
@@ -279,6 +282,9 @@ class PhysicsNumbers(Case):
         self.assertAlmostEqual(2 * 9.8 / 13.2 - 1, 0.48, places=2)
         self.assertGreaterEqual(round(2 * 9.8 / 13.8 - 1, 2), 0.42)
         self.assertLessEqual(round(2 * 10 / 12.5 - 1, 2), 0.60)
+        # starting points at different places on one ramp: t² against L, slope 2(1 + b)L/(gh)
+        slopes = {round(2 * length / (9.8 * 0.2 / 1.5) / length, 9) for length in (0.5, 1.0, 2.0)}
+        self.assertEqual(slopes, {round(2 * 1.5 / (9.8 * 0.2), 9)})
         # the first group's graph: roll with b = 1/2 down a 2 m ramp and recover b from 1/t² against h
         pts = []
         for h in (0.1, 0.3):
@@ -307,6 +313,9 @@ class PhysicsNumbers(Case):
         self.assertEqual(forces(Fr(5, 16)), (Fr(3, 2), Fr(3, 2)))
         self.assertEqual(forces(Fr(7, 8)), (0, 3))
         self.assertEqual(forces(Fr(5, 6), 3)[0], 0)
+        # torques about the left end give the same F2
+        for x in (Fr(0), Fr(1, 4), Fr(7, 8)):
+            self.assertEqual((Fr(1, 2) + 2 * x) / Fr(3, 4), forces(x)[1])
 
 
 class EnvironmentNumbers(Case):
