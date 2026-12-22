@@ -1,0 +1,1149 @@
+[
+  {
+    "id": "bc-retention-pond",
+    "kind": "Free Response, Part A (graphing calculator required)",
+    "title": "A pond that catches storm water",
+    "minutes": 15,
+    "skill": "riemann_accumulation",
+    "calculator": true,
+    "directions": "Graphing calculator required, in radian mode. Write down the integral, equation or derivative you give the calculator, not only the result. Give decimals correct to three places after the decimal point.",
+    "stimulus": {
+      "type": "set",
+      "title": "A pond that catches storm water",
+      "parts": [
+        {
+          "type": "passage",
+          "title": "The pond",
+          "text": "During a storm, water runs into a retention pond at a rate P(t), measured in gallons per minute, where P is a differentiable function of t and t is measured in minutes. The table gives selected values of P(t). A pump removes water from the pond at a rate modeled by D(t) = 40 + 10 sin(t²/90) gallons per minute for 0 ≤ t ≤ 20. At time t = 0 the pond holds 900 gallons of water."
+        },
+        {
+          "type": "table",
+          "table": {
+            "caption": "Water running into the pond",
+            "headers": [
+              "t (minutes)",
+              "P(t) (gal/min)"
+            ],
+            "rows": [
+              [
+                "0",
+                "52"
+              ],
+              [
+                "4",
+                "61"
+              ],
+              [
+                "10",
+                "78"
+              ],
+              [
+                "15",
+                "70"
+              ],
+              [
+                "20",
+                "49"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "parts": [
+      {
+        "label": "A",
+        "prompt": "Use the data in the table to approximate P′(12). Show the computation that leads to your answer. Using correct units, interpret the meaning of P′(12) in the context of the problem.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Shows (70 − 78)/(15 − 10) and gives −1.6. The quotient must be shown."
+          },
+          {
+            "points": 1,
+            "text": "Says that at time t = 12 minutes the rate at which water runs into the pond is decreasing by about 1.6 gallons per minute per minute. Do not accept “the water in the pond is decreasing.”"
+          }
+        ],
+        "answer": "P′(12) ≈ (P(15) − P(10))/(15 − 10) = (70 − 78)/5 = −1.6.\nAt time t = 12 minutes, the rate at which water runs into the pond is decreasing at about 1.6 gallons per minute per minute."
+      },
+      {
+        "label": "B",
+        "prompt": "Use a trapezoidal sum with the four subintervals given by the table to approximate the integral of P(t) from t = 0 to t = 20. Using correct units, explain what the integral means in the context of the problem.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Shows a trapezoidal sum with the widths 4, 6, 5 and 5 and the correct pairs of rates. One slip among the eight factors is allowed for this point."
+          },
+          {
+            "points": 1,
+            "text": "Gives 1310.5."
+          },
+          {
+            "points": 1,
+            "text": "Says that the integral is the total number of gallons of water that run into the pond from t = 0 to t = 20 minutes. The statement needs the quantity, the units and the time interval."
+          }
+        ],
+        "answer": "∫ P(t) dt from 0 to 20 ≈ 4·(52 + 61)/2 + 6·(61 + 78)/2 + 5·(78 + 70)/2 + 5·(70 + 49)/2\n= 226 + 417 + 370 + 297.5 = 1310.5.\nThe integral is the total amount of water, in gallons, that runs into the pond from time t = 0 to time t = 20 minutes."
+      },
+      {
+        "label": "C",
+        "prompt": "Find the average rate, in gallons per minute, at which the pump removes water over the time interval 0 ≤ t ≤ 20.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Writes (1/20) times the definite integral of D(t) from 0 to 20."
+          },
+          {
+            "points": 1,
+            "text": "Gives 43.369 (43.368 is accepted)."
+          }
+        ],
+        "answer": "Average rate = (1/20) ∫ (40 + 10 sin(t²/90)) dt from 0 to 20 ≈ (1/20)(867.377) ≈ 43.369 gallons per minute."
+      },
+      {
+        "label": "D",
+        "prompt": "Use your answer from part B to approximate the number of gallons of water in the pond at time t = 20.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Writes 900 + (approximation from part B) − (integral of D(t) from 0 to 20)."
+          },
+          {
+            "points": 1,
+            "text": "Gives 1343.123 gallons, or a value that agrees with the student's own part B."
+          }
+        ],
+        "answer": "Water at t = 20: 900 + ∫ P(t) dt − ∫ D(t) dt, both from 0 to 20\n≈ 900 + 1310.5 − 867.377 = 1343.123 gallons."
+      }
+    ],
+    "tips": [
+      "The average value of a rate is an integral divided by the length of the interval. It is not the average of the rates at the two ends.",
+      "A sentence that explains an integral names three things: what is counted, its units, and from when to when."
+    ]
+  },
+  {
+    "id": "bc-particle-in-plane",
+    "kind": "Free Response, Part A (graphing calculator required)",
+    "title": "A particle in the plane",
+    "minutes": 15,
+    "skill": "parametric_vector",
+    "calculator": true,
+    "directions": "Graphing calculator required, in radian mode. Write down the integral, equation or derivative you give the calculator, not only the result. Give decimals correct to three places after the decimal point.",
+    "stimulus": {
+      "type": "passage",
+      "title": "The particle",
+      "text": "A particle moves in the xy-plane. Its position at time t is (x(t), y(t)) for 0 ≤ t ≤ 4, where dx/dt = 1 + 2 cos(t²/3) and dy/dt = √(t + 1). At time t = 2 the particle is at the point (3, 1)."
+    },
+    "parts": [
+      {
+        "label": "A",
+        "prompt": "Write an equation for the line tangent to the path of the particle at time t = 2.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Finds the slope (dy/dt)/(dx/dt) at t = 2, about 1.178 (1.177 is accepted)."
+          },
+          {
+            "points": 1,
+            "text": "Writes a line through (3, 1) with that slope: y = 1 + 1.178(x − 3)."
+          }
+        ],
+        "answer": "Slope = (dy/dt)/(dx/dt) at t = 2 = √3/(1 + 2 cos(4/3)) ≈ 1.178.\nThe tangent line is y = 1 + 1.178(x − 3)."
+      },
+      {
+        "label": "B",
+        "prompt": "Find the speed of the particle and the acceleration vector of the particle at time t = 2.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives the speed, 2.272."
+          },
+          {
+            "points": 1,
+            "text": "Gives the acceleration vector, (−2.592, 0.289). −2.591 and 0.288 are accepted. Both components are needed."
+          }
+        ],
+        "answer": "Speed = √((dx/dt)² + (dy/dt)²) at t = 2 ≈ 2.272.\nAcceleration = (x″(2), y″(2)) ≈ (−2.592, 0.289)."
+      },
+      {
+        "label": "C",
+        "prompt": "Find the total distance traveled by the particle over the time interval 0 ≤ t ≤ 4.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Writes the definite integral of √((dx/dt)² + (dy/dt)²) from 0 to 4."
+          },
+          {
+            "points": 1,
+            "text": "Gives 10.439 (10.438 is accepted)."
+          }
+        ],
+        "answer": "Distance = ∫ √((1 + 2 cos(t²/3))² + (t + 1)) dt from 0 to 4 ≈ 10.439."
+      },
+      {
+        "label": "D",
+        "prompt": "Find the time t, for 0 ≤ t ≤ 4, at which the particle is farthest to the right. What is the x-coordinate of the particle at that time? Justify your answer.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Sets dx/dt = 0 and finds t ≈ 2.507 (2.506 is accepted). The second solution, t ≈ 3.545, may appear here or in the justification."
+          },
+          {
+            "points": 1,
+            "text": "Gives the x-coordinate as 3 plus the integral of dx/dt from 2 to 2.507, about 3.380 (3.379 is accepted)."
+          },
+          {
+            "points": 1,
+            "text": "Justifies with the candidates: x(2.507) is greater than x(0) ≈ −2.345, x(3.545) ≈ 2.705 and x(4) ≈ 3.192. The time t = 3.545 may be left out if dx/dt is said to change from negative to positive there. The end t = 4 may not be left out, because the particle is moving right again when the time runs out."
+          }
+        ],
+        "answer": "The particle changes horizontal direction where dx/dt = 1 + 2 cos(t²/3) = 0. On 0 ≤ t ≤ 4 this gives t ≈ 2.507 and t ≈ 3.545.\nx(t) = 3 + ∫ (1 + 2 cos(u²/3)) du from 2 to t. The candidates are the ends and the two critical times:\nx(0) ≈ −2.345\nx(2.507) ≈ 3.380\nx(3.545) ≈ 2.705\nx(4) ≈ 3.192\nThe particle is farthest to the right at t ≈ 2.507, when its x-coordinate is about 3.380."
+      }
+    ],
+    "tips": [
+      "The position is known at t = 2, not at t = 0, so the integral starts at 2. Going back to t = 0 makes it negative.",
+      "Distance traveled uses the speed. Integrating dx/dt and dy/dt one at a time gives displacement."
+    ]
+  },
+  {
+    "id": "bc-graph-of-f",
+    "kind": "Free Response, Part B (no calculator)",
+    "title": "A function defined by an integral",
+    "minutes": 15,
+    "skill": "fundamental_theorem",
+    "calculator": false,
+    "directions": "No calculator. Show the work that leads to each answer. A numerical answer need not be simplified.",
+    "stimulus": {
+      "type": "set",
+      "title": "The graph of f",
+      "parts": [
+        {
+          "type": "passage",
+          "title": "The functions",
+          "text": "The continuous function f is defined on the closed interval [−4, 8]. The graph of f consists of four line segments, as shown. Let g be the function given by g(x) = ∫ f(t) dt from t = 0 to t = x."
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "kind": "graph",
+            "caption": "Graph of f",
+            "x_label": "x",
+            "y_label": "y",
+            "x_min": -4,
+            "x_max": 8,
+            "y_min": -5,
+            "y_max": 5,
+            "x_ticks": [
+              -4,
+              -3,
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "y_ticks": [
+              -5,
+              -4,
+              -3,
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "lines": [
+              {
+                "points": [
+                  [
+                    -4,
+                    0
+                  ],
+                  [
+                    -2,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    6,
+                    -4
+                  ],
+                  [
+                    8,
+                    0
+                  ]
+                ],
+                "color": "accent"
+              }
+            ],
+            "points": [
+              {
+                "x": -4,
+                "y": 0,
+                "color": "accent"
+              },
+              {
+                "x": 8,
+                "y": 0,
+                "color": "accent"
+              }
+            ],
+            "alt": "The graph of f is four line segments joining (−4, 0), (−2, 4), (2, 4), (6, −4) and (8, 0) in order, with a filled dot at each end. Horizontal axis: x, −4 to 8. Vertical axis: y, −5 to 5."
+          }
+        }
+      ]
+    },
+    "parts": [
+      {
+        "label": "A",
+        "prompt": "Find g(8) and g(−4).",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives g(8) = 4."
+          },
+          {
+            "points": 1,
+            "text": "Gives g(−4) = −12. The answer 12 does not earn this point: the integral runs from 0 to the left."
+          }
+        ],
+        "answer": "g(8) = ∫ f(t) dt from 0 to 8 = 8 + 4 − 4 − 4 = 4 (the areas over [0, 2], [2, 4], [4, 6] and [6, 8]).\ng(−4) = ∫ f(t) dt from 0 to −4 = −∫ f(t) dt from −4 to 0 = −(4 + 8) = −12."
+      },
+      {
+        "label": "B",
+        "prompt": "Find the absolute maximum value of g on the closed interval [−4, 8]. Justify your answer.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Uses g′(x) = f(x) and names x = 4 as a place to test because f(4) = 0 there."
+          },
+          {
+            "points": 1,
+            "text": "Gives g(4) = 12 as the absolute maximum value. “x = 4” alone does not earn this point."
+          },
+          {
+            "points": 1,
+            "text": "Justifies: compares g(4) with g(−4) = −12 and g(8) = 4, or says that f ≥ 0 on [−4, 4] and f ≤ 0 on [4, 8], so g rises until x = 4 and falls after it."
+          }
+        ],
+        "answer": "g′(x) = f(x), which is 0 at x = 4 and at the ends, x = −4 and x = 8.\ng(−4) = −12, g(4) = 8 + 4 = 12 and g(8) = 4.\nThe absolute maximum value of g on [−4, 8] is 12, at x = 4."
+      },
+      {
+        "label": "C",
+        "prompt": "Find the value of ∫ x f′(x) dx from x = 0 to x = 6.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Uses integration by parts: x f(x) evaluated from 0 to 6, minus the integral of f(x) from 0 to 6. Reading f′ from the graph and integrating 0 on [0, 2] and −2x on [2, 6] is accepted."
+          },
+          {
+            "points": 1,
+            "text": "Gives −32."
+          }
+        ],
+        "answer": "Integrate by parts with u = x and dv = f′(x) dx:\n∫ x f′(x) dx from 0 to 6 = [6 f(6) − 0 · f(0)] − ∫ f(x) dx from 0 to 6\n= 6(−4) − (8 + 4 − 4) = −24 − 8 = −32."
+      },
+      {
+        "label": "D",
+        "prompt": "Find lim (x→4) (g(x) − 12)/(x − 4)². Show the work that leads to your answer.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Shows that the numerator and the denominator both have limit 0, and applies L'Hospital's Rule to get f(x)/(2(x − 4)). “0/0” written as if it were a number does not earn this point."
+          },
+          {
+            "points": 1,
+            "text": "Gives −1, from a second use of the rule or from f(x) = −2(x − 4) near x = 4."
+          }
+        ],
+        "answer": "g is continuous, so lim (x→4) (g(x) − 12) = g(4) − 12 = 0, and lim (x→4) (x − 4)² = 0. By L'Hospital's Rule the limit equals\nlim (x→4) f(x)/(2(x − 4)).\nAgain lim (x→4) f(x) = f(4) = 0 and lim (x→4) 2(x − 4) = 0, so the rule applies a second time:\nlim (x→4) f′(x)/2 = −2/2 = −1,\nbecause f has slope −2 on the segment from (2, 4) to (6, −4)."
+      }
+    ],
+    "tips": [
+      "An integral from 0 to −4 runs backward, so its sign is the opposite of the area's.",
+      "Before L'Hospital's Rule, write the two limits, each equal to 0. That line is where the point is."
+    ]
+  },
+  {
+    "id": "bc-trout-logistic",
+    "kind": "Free Response, Part B (no calculator)",
+    "title": "Trout in a stocked lake",
+    "minutes": 15,
+    "skill": "euler_logistic_arc",
+    "calculator": false,
+    "directions": "No calculator. Show the work that leads to each answer. A numerical answer need not be simplified.",
+    "stimulus": {
+      "type": "passage",
+      "title": "Trout in a stocked lake",
+      "text": "The number of trout in a lake at time t years is modeled by a function P, where P(t) is measured in hundreds of trout. The function satisfies the differential equation dP/dt = P(10 − P)/20, and P(0) = 2."
+    },
+    "parts": [
+      {
+        "label": "A",
+        "prompt": "How many trout are in the lake when the number of trout is growing fastest? Give a reason for your answer.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives 500 trout (P = 5) with a reason: a logistic population grows fastest at half its carrying capacity of 10, or the quadratic P(10 − P)/20 is greatest halfway between its zeros 0 and 10, or d²P/dt² changes sign at P = 5."
+          }
+        ],
+        "answer": "dP/dt = P(10 − P)/20 is a quadratic in P that opens downward, with zeros at P = 0 and P = 10, so it is greatest halfway between them, at P = 5. The population starts at 2 and grows toward 10, so it does reach 5.\nThe number of trout is growing fastest when there are 500 trout."
+      },
+      {
+        "label": "B",
+        "prompt": "Use Euler's method, starting at t = 0 with two steps of equal size, to approximate P(5).",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Shows two steps of size 2.5 with slopes from the differential equation. One slip in arithmetic is allowed for this point."
+          },
+          {
+            "points": 1,
+            "text": "Gives P(5) ≈ 7. The answer with no steps shown does not earn this point."
+          }
+        ],
+        "answer": "The step size is 2.5.\nAt t = 0, P = 2 and dP/dt = 2(8)/20 = 0.8, so P(2.5) ≈ 2 + 2.5(0.8) = 4.\nAt t = 2.5, P ≈ 4 and dP/dt = 4(6)/20 = 1.2, so P(5) ≈ 4 + 2.5(1.2) = 7.\nEuler's method gives about 700 trout at t = 5."
+      },
+      {
+        "label": "C",
+        "prompt": "Find the second-degree Taylor polynomial for P about t = 0 and use it to approximate P(1).",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Finds P″(0) = 0.24 by differentiating the differential equation with the chain rule: P″ = (10 − 2P)/20 · dP/dt."
+          },
+          {
+            "points": 1,
+            "text": "Gives 2 + 0.8t + 0.12t² and the approximation P(1) ≈ 2.92. The coefficient of t² is P″(0)/2, so 0.24t² does not earn this point."
+          }
+        ],
+        "answer": "P(0) = 2 and P′(0) = 2(8)/20 = 0.8.\ndP/dt = (10P − P²)/20, so d²P/dt² = ((10 − 2P)/20) · dP/dt and P″(0) = (6/20)(0.8) = 0.24.\nThe polynomial is T(t) = 2 + 0.8t + (0.24/2)t² = 2 + 0.8t + 0.12t².\nP(1) ≈ T(1) = 2 + 0.8 + 0.12 = 2.92, or about 292 trout."
+      },
+      {
+        "label": "D",
+        "prompt": "Use separation of variables to find P(t), the particular solution to the differential equation with P(0) = 2.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Separates the variables and writes 1/(P(10 − P)) as partial fractions: (1/10)(1/P + 1/(10 − P))."
+          },
+          {
+            "points": 1,
+            "text": "Gives correct antiderivatives: (1/10)(ln|P| − ln|10 − P|) and t/20, or equal multiples of both."
+          },
+          {
+            "points": 1,
+            "text": "Includes a constant of integration and uses P(0) = 2 to find it."
+          },
+          {
+            "points": 1,
+            "text": "Solves for P: P(t) = 10/(1 + 4e^(−t/2)), or an equal form. A solution quoted from the logistic formula with no separation earns only this point."
+          }
+        ],
+        "answer": "dP/(P(10 − P)) = dt/20\n(1/10)(1/P + 1/(10 − P)) dP = (1/20) dt\nln|P| − ln|10 − P| = t/2 + C\nAt t = 0, P = 2: ln 2 − ln 8 = C, so C = ln(1/4). Since 0 < P < 10, the absolute values can be dropped.\nP/(10 − P) = (1/4)e^(t/2)\n4P = (10 − P)e^(t/2)\nP(4 + e^(t/2)) = 10e^(t/2)\nP(t) = 10e^(t/2)/(4 + e^(t/2)) = 10/(1 + 4e^(−t/2))"
+      }
+    ],
+    "tips": [
+      "P is in hundreds, so an answer about trout has to be multiplied by 100.",
+      "When you differentiate dP/dt with respect to t, every P brings a factor dP/dt.",
+      "Check a logistic solution at the ends: t = 0 should give 2, and large t should give 10."
+    ]
+  },
+  {
+    "id": "bc-improper-region",
+    "kind": "Free Response, Part B (no calculator)",
+    "title": "Under a curve that dies away",
+    "minutes": 15,
+    "skill": "integration_techniques",
+    "calculator": false,
+    "directions": "No calculator. Show the work that leads to each answer. A numerical answer need not be simplified.",
+    "stimulus": {
+      "type": "set",
+      "title": "Region R",
+      "parts": [
+        {
+          "type": "passage",
+          "title": "The region",
+          "text": "Let f(x) = 4xe^(−2x) for x ≥ 0. Let R be the region bounded by the graph of f, the x-axis and the vertical line x = 1, as shown in the figure."
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "kind": "graph",
+            "caption": "Region R",
+            "x_label": "x",
+            "y_label": "y",
+            "x_min": 0,
+            "x_max": 3,
+            "y_min": 0,
+            "y_max": 1,
+            "x_ticks": [
+              0,
+              0.5,
+              1,
+              1.5,
+              2,
+              2.5,
+              3
+            ],
+            "y_ticks": [
+              0,
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1
+            ],
+            "lines": [
+              {
+                "label": "f",
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0.094,
+                    0.311
+                  ],
+                  [
+                    0.188,
+                    0.515
+                  ],
+                  [
+                    0.281,
+                    0.641
+                  ],
+                  [
+                    0.375,
+                    0.709
+                  ],
+                  [
+                    0.5,
+                    0.736
+                  ],
+                  [
+                    0.562,
+                    0.73
+                  ],
+                  [
+                    0.656,
+                    0.707
+                  ],
+                  [
+                    0.75,
+                    0.669
+                  ],
+                  [
+                    0.844,
+                    0.624
+                  ],
+                  [
+                    0.938,
+                    0.575
+                  ],
+                  [
+                    1.031,
+                    0.524
+                  ],
+                  [
+                    1.125,
+                    0.474
+                  ],
+                  [
+                    1.219,
+                    0.426
+                  ],
+                  [
+                    1.312,
+                    0.38
+                  ],
+                  [
+                    1.406,
+                    0.338
+                  ],
+                  [
+                    1.5,
+                    0.299
+                  ],
+                  [
+                    1.594,
+                    0.263
+                  ],
+                  [
+                    1.688,
+                    0.231
+                  ],
+                  [
+                    1.781,
+                    0.202
+                  ],
+                  [
+                    1.875,
+                    0.176
+                  ],
+                  [
+                    1.969,
+                    0.154
+                  ],
+                  [
+                    2.062,
+                    0.133
+                  ],
+                  [
+                    2.156,
+                    0.116
+                  ],
+                  [
+                    2.25,
+                    0.1
+                  ],
+                  [
+                    2.344,
+                    0.086
+                  ],
+                  [
+                    2.438,
+                    0.074
+                  ],
+                  [
+                    2.531,
+                    0.064
+                  ],
+                  [
+                    2.625,
+                    0.055
+                  ],
+                  [
+                    2.719,
+                    0.047
+                  ],
+                  [
+                    2.812,
+                    0.041
+                  ],
+                  [
+                    2.906,
+                    0.035
+                  ],
+                  [
+                    3,
+                    0.03
+                  ]
+                ],
+                "curve": true
+              }
+            ],
+            "regions": [
+              {
+                "kind": "under",
+                "line": "f",
+                "from": 0,
+                "to": 1,
+                "label": "R",
+                "label_at": [
+                  0.6,
+                  0.3
+                ]
+              }
+            ],
+            "vlines": [
+              {
+                "x": 1,
+                "label": "x = 1"
+              }
+            ],
+            "alt": "f curves from (0, 0), up to a high point at (0.5, 0.736), then down to (3, 0.03). A dashed vertical line marks x = 1 at 1. The area under f from 0 to 1 on the horizontal axis, down to 0, is shaded, labeled R. Horizontal axis: x, 0 to 3. Vertical axis: y, 0 to 1."
+          }
+        }
+      ]
+    },
+    "parts": [
+      {
+        "label": "A",
+        "prompt": "Find the value of the improper integral ∫ f(x) dx from x = 0 to ∞, or show that it diverges.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Writes the improper integral as a limit: lim (b→∞) of the integral from 0 to b. Infinity put in as if it were a number does not earn this point."
+          },
+          {
+            "points": 1,
+            "text": "Sets up integration by parts with u and dv chosen so that the new integral is simpler: u = 4x, dv = e^(−2x) dx."
+          },
+          {
+            "points": 1,
+            "text": "Gives the antiderivative −2xe^(−2x) − e^(−2x)."
+          },
+          {
+            "points": 1,
+            "text": "Gives the value 1, with the limits of both terms correct."
+          }
+        ],
+        "answer": "∫ 4xe^(−2x) dx from 0 to ∞ = lim (b→∞) ∫ 4xe^(−2x) dx from 0 to b.\nBy parts with u = 4x, dv = e^(−2x) dx, du = 4 dx and v = −(1/2)e^(−2x):\n∫ 4xe^(−2x) dx = −2xe^(−2x) + ∫ 2e^(−2x) dx = −2xe^(−2x) − e^(−2x) + C.\nSo the integral from 0 to b is −2be^(−2b) − e^(−2b) − (0 − 1) = 1 − 2b/e^(2b) − 1/e^(2b).\nAs b→∞, 1/e^(2b) → 0, and by L'Hospital's Rule 2b/e^(2b) has the same limit as 2/(2e^(2b)), which is 0.\nThe integral converges to 1."
+      },
+      {
+        "label": "B",
+        "prompt": "The region R is the base of a solid whose cross sections perpendicular to the x-axis are squares. Write, but do not evaluate, an integral expression for the volume of the solid.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Writes the integrand (4xe^(−2x))², or 16x²e^(−4x)."
+          },
+          {
+            "points": 1,
+            "text": "Uses the limits 0 and 1 with no extra constant. Needs the first point."
+          }
+        ],
+        "answer": "The side of the square at x is f(x), so the volume is ∫ (4xe^(−2x))² dx from 0 to 1 = ∫ 16x²e^(−4x) dx from 0 to 1."
+      },
+      {
+        "label": "C",
+        "prompt": "Write, but do not evaluate, an expression involving one or more integrals for the perimeter of R.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Finds f′(x) = 4e^(−2x) − 8xe^(−2x), or an equal form."
+          },
+          {
+            "points": 1,
+            "text": "Writes the length of the curve as the integral of √(1 + (f′(x))²) from 0 to 1."
+          },
+          {
+            "points": 1,
+            "text": "Adds the two straight sides, 1 along the x-axis and f(1) = 4e^(−2) along x = 1."
+          }
+        ],
+        "answer": "f′(x) = 4e^(−2x) − 8xe^(−2x) = 4e^(−2x)(1 − 2x).\nThe graph of f passes through the origin, so R has two straight sides: the part of the x-axis from 0 to 1, of length 1, and the segment along x = 1, of length f(1) = 4e^(−2).\nPerimeter = 1 + 4e^(−2) + ∫ √(1 + (4e^(−2x) − 8xe^(−2x))²) dx from 0 to 1."
+      }
+    ],
+    "tips": [
+      "An improper integral is a limit. Write the limit sign at every step until you take the limit.",
+      "“Perimeter” means all the way around. The arc length is only one of the three sides."
+    ]
+  },
+  {
+    "id": "bc-power-series",
+    "kind": "Free Response, Part B (no calculator)",
+    "title": "A power series about x = 3",
+    "minutes": 15,
+    "skill": "power_series",
+    "calculator": false,
+    "directions": "No calculator. Show the work that leads to each answer. A numerical answer need not be simplified.",
+    "stimulus": {
+      "type": "passage",
+      "title": "The series",
+      "text": "The function f has derivatives of all orders. Its Taylor series about x = 3 is the sum, from n = 1 to ∞, of\n(−1)ⁿ⁺¹ (x − 3)ⁿ/(n · 2ⁿ) = (x − 3)/2 − (x − 3)²/8 + (x − 3)³/24 − …\nand the series converges to f(x) at every x in its interval of convergence."
+    },
+    "parts": [
+      {
+        "label": "A",
+        "prompt": "Use the ratio test to find the interval of convergence of the Taylor series for f about x = 3. Show the work that leads to your answer.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Sets up the ratio of the (n + 1)st term to the nth term. Missing absolute values are forgiven here if they appear later."
+          },
+          {
+            "points": 1,
+            "text": "Finds the limit of the ratio, |x − 3|/2."
+          },
+          {
+            "points": 1,
+            "text": "Finds the inside of the interval, 1 < x < 5, by setting the limit less than 1."
+          },
+          {
+            "points": 1,
+            "text": "Tests both ends: at least the series −∑ 1/n at x = 1 and ∑ (−1)ⁿ⁺¹/n at x = 5 are written."
+          },
+          {
+            "points": 1,
+            "text": "Gives the interval 1 < x ≤ 5 with reasons: the harmonic series diverges, and the alternating series converges by the alternating series test (or is named as the alternating harmonic series)."
+          }
+        ],
+        "answer": "|(x − 3)ⁿ⁺¹/((n + 1) · 2ⁿ⁺¹) · (n · 2ⁿ)/(x − 3)ⁿ| = (n/(n + 1)) · |x − 3|/2, and the limit as n→∞ is |x − 3|/2.\nThe series converges when |x − 3|/2 < 1, so −2 < x − 3 < 2 and 1 < x < 5.\nAt x = 1 the terms are (−1)ⁿ⁺¹(−2)ⁿ/(n · 2ⁿ) = −1/n. The series is −∑ 1/n, which diverges because the harmonic series diverges.\nAt x = 5 the terms are (−1)ⁿ⁺¹ · 2ⁿ/(n · 2ⁿ) = (−1)ⁿ⁺¹/n. The terms alternate in sign and 1/n decreases to 0, so the series converges by the alternating series test.\nThe interval of convergence is 1 < x ≤ 5."
+      },
+      {
+        "label": "B",
+        "prompt": "Write the first three nonzero terms and the general term of the Taylor series for f′ about x = 3. Then write f′(x), for 1 < x < 5, as a rational function of x.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives 1/2 − (x − 3)/4 + (x − 3)²/8 and the general term (−1)ⁿ⁺¹(x − 3)ⁿ⁻¹/2ⁿ (or the same term with the index shifted)."
+          },
+          {
+            "points": 1,
+            "text": "Sees a geometric series with first term 1/2 and ratio −(x − 3)/2 and gives f′(x) = 1/(x − 1)."
+          }
+        ],
+        "answer": "Differentiate term by term:\nf′(x) = 1/2 − (x − 3)/4 + (x − 3)²/8 − … + (−1)ⁿ⁺¹(x − 3)ⁿ⁻¹/2ⁿ + …\nThis is a geometric series with first term 1/2 and common ratio −(x − 3)/2, so for 1 < x < 5\nf′(x) = (1/2)/(1 + (x − 3)/2) = 1/(2 + (x − 3)) = 1/(x − 1)."
+      },
+      {
+        "label": "C",
+        "prompt": "The second-degree Taylor polynomial for f about x = 3 is used to approximate f(3.5). Use the Lagrange error bound to show that this approximation differs from f(3.5) by at most 1/192.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Uses the third derivative: finds f‴(x) = 2/(x − 1)³ and its greatest absolute value on [3, 3.5], which is 1/4, at x = 3."
+          },
+          {
+            "points": 1,
+            "text": "Writes the error bound (1/4)/3! · (0.5)³ and shows that it equals 1/192. The alternating series error bound, though it gives the same number, is not what the question asks for."
+          }
+        ],
+        "answer": "f′(x) = (x − 1)⁻¹, so f″(x) = −(x − 1)⁻² and f‴(x) = 2(x − 1)⁻³ = 2/(x − 1)³.\nOn [3, 3.5], f‴ is positive and decreasing, so |f‴(x)| ≤ f‴(3) = 2/8 = 1/4.\nBy the Lagrange error bound, the error is at most\n(1/4)/3! · |3.5 − 3|³ = (1/24)(1/8) = 1/192."
+      }
+    ],
+    "tips": [
+      "Test the two ends one at a time and say which test you use. “It alternates” is not a reason by itself.",
+      "The error bound for a polynomial of degree 2 uses the third derivative and 3!."
+    ]
+  },
+  {
+    "id": "bc-polar-region",
+    "kind": "Free Response, Part A (graphing calculator required)",
+    "title": "A polar curve and a circle",
+    "minutes": 15,
+    "skill": "polar_calculus",
+    "calculator": true,
+    "directions": "Graphing calculator required, in radian mode. Write down the integral, equation or derivative you give the calculator, not only the result. Give decimals correct to three places after the decimal point.",
+    "stimulus": {
+      "type": "set",
+      "title": "Curve C",
+      "parts": [
+        {
+          "type": "passage",
+          "title": "The curves",
+          "text": "The figure shows the polar curve C, given by r(θ) = 3 + 2 cos(2θ), and the circle r = 3.6, for 0 ≤ θ ≤ π/2."
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "kind": "graph",
+            "caption": "Curve C and the circle r = 3.6",
+            "x_label": "x",
+            "y_label": "y",
+            "x_min": 0,
+            "x_max": 5,
+            "y_min": 0,
+            "y_max": 4,
+            "x_ticks": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "y_ticks": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "lines": [
+              {
+                "label": "C",
+                "points": [
+                  [
+                    5.0,
+                    0.0
+                  ],
+                  [
+                    4.972,
+                    0.326
+                  ],
+                  [
+                    4.89,
+                    0.644
+                  ],
+                  [
+                    4.755,
+                    0.946
+                  ],
+                  [
+                    4.571,
+                    1.225
+                  ],
+                  [
+                    4.343,
+                    1.474
+                  ],
+                  [
+                    4.078,
+                    1.689
+                  ],
+                  [
+                    3.783,
+                    1.865
+                  ],
+                  [
+                    3.464,
+                    2.0
+                  ],
+                  [
+                    3.131,
+                    2.092
+                  ],
+                  [
+                    2.791,
+                    2.141
+                  ],
+                  [
+                    2.452,
+                    2.15
+                  ],
+                  [
+                    2.121,
+                    2.121
+                  ],
+                  [
+                    1.806,
+                    2.059
+                  ],
+                  [
+                    1.511,
+                    1.969
+                  ],
+                  [
+                    1.241,
+                    1.858
+                  ],
+                  [
+                    1.0,
+                    1.732
+                  ],
+                  [
+                    0.788,
+                    1.599
+                  ],
+                  [
+                    0.607,
+                    1.465
+                  ],
+                  [
+                    0.454,
+                    1.338
+                  ],
+                  [
+                    0.328,
+                    1.225
+                  ],
+                  [
+                    0.225,
+                    1.13
+                  ],
+                  [
+                    0.139,
+                    1.059
+                  ],
+                  [
+                    0.067,
+                    1.015
+                  ],
+                  [
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "curve": true
+              },
+              {
+                "label": "Circle",
+                "points": [
+                  [
+                    3.6,
+                    0.0
+                  ],
+                  [
+                    3.592,
+                    0.235
+                  ],
+                  [
+                    3.569,
+                    0.47
+                  ],
+                  [
+                    3.531,
+                    0.702
+                  ],
+                  [
+                    3.477,
+                    0.932
+                  ],
+                  [
+                    3.409,
+                    1.157
+                  ],
+                  [
+                    3.326,
+                    1.378
+                  ],
+                  [
+                    3.229,
+                    1.592
+                  ],
+                  [
+                    3.118,
+                    1.8
+                  ],
+                  [
+                    2.993,
+                    2.0
+                  ],
+                  [
+                    2.856,
+                    2.192
+                  ],
+                  [
+                    2.707,
+                    2.374
+                  ],
+                  [
+                    2.546,
+                    2.546
+                  ],
+                  [
+                    2.374,
+                    2.707
+                  ],
+                  [
+                    2.192,
+                    2.856
+                  ],
+                  [
+                    2.0,
+                    2.993
+                  ],
+                  [
+                    1.8,
+                    3.118
+                  ],
+                  [
+                    1.592,
+                    3.229
+                  ],
+                  [
+                    1.378,
+                    3.326
+                  ],
+                  [
+                    1.157,
+                    3.409
+                  ],
+                  [
+                    0.932,
+                    3.477
+                  ],
+                  [
+                    0.702,
+                    3.531
+                  ],
+                  [
+                    0.47,
+                    3.569
+                  ],
+                  [
+                    0.235,
+                    3.592
+                  ],
+                  [
+                    0.0,
+                    3.6
+                  ]
+                ],
+                "dashed": true,
+                "curve": true
+              }
+            ],
+            "legend": true,
+            "alt": "Curve C in the first quadrant starts at (5, 0) on the horizontal axis, passes outside the dashed circle of radius 3.6 centered at the origin, crosses inside the circle near (2.9, 2.1), and ends at (0, 1) on the vertical axis. Both axes run from 0, the horizontal to 5 and the vertical to 4."
+          }
+        }
+      ]
+    },
+    "parts": [
+      {
+        "label": "A",
+        "prompt": "Find the area of the region in the first quadrant that is inside curve C and outside the circle.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Finds the angle where the curves meet, θ ≈ 0.633, and uses 0 and this angle as limits."
+          },
+          {
+            "points": 1,
+            "text": "Writes the integrand (3 + 2 cos(2θ))² − (3.6)². The square of the difference, (r − 3.6)², does not earn this point."
+          },
+          {
+            "points": 1,
+            "text": "Gives the area, 2.385 (2.384 is accepted), with the factor 1/2."
+          }
+        ],
+        "answer": "3 + 2 cos(2θ) = 3.6 when cos(2θ) = 0.3, so θ ≈ 0.633. Curve C is outside the circle for smaller θ.\nArea = (1/2) ∫ [(3 + 2 cos(2θ))² − (3.6)²] dθ from 0 to 0.633 ≈ 2.385."
+      },
+      {
+        "label": "B",
+        "prompt": "Find the value of dr/dθ at θ = π/3. What does this value say about the distance between the curve and the origin at θ = π/3? Give a reason for your answer.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Gives dr/dθ ≈ −3.464 (or −2√3)."
+          },
+          {
+            "points": 1,
+            "text": "Says that the curve is getting closer to the origin as θ increases, because r = 2 is positive and dr/dθ is negative at θ = π/3. Both signs are needed."
+          }
+        ],
+        "answer": "dr/dθ = −4 sin(2θ), so at θ = π/3 dr/dθ = −4 sin(2π/3) ≈ −3.464.\nAt θ = π/3, r = 3 + 2 cos(2π/3) = 2 > 0 and dr/dθ < 0. The distance from the origin is r, so the curve is getting closer to the origin as θ increases."
+      },
+      {
+        "label": "C",
+        "prompt": "Find the slope of the line tangent to curve C at θ = π/3.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Writes dy/dx as (dy/dθ)/(dx/dθ) with x = r cos θ and y = r sin θ."
+          },
+          {
+            "points": 1,
+            "text": "Gives 0.577 (or 1/√3)."
+          }
+        ],
+        "answer": "x = (3 + 2 cos(2θ)) cos θ and y = (3 + 2 cos(2θ)) sin θ.\nAt θ = π/3, dy/dθ = −2.000 and dx/dθ ≈ −3.464, so dy/dx = (dy/dθ)/(dx/dθ) ≈ 0.577."
+      },
+      {
+        "label": "D",
+        "prompt": "A particle moves along curve C so that dθ/dt = 0.8 at every time t. Find the rate at which the x-coordinate of the particle changes with respect to time when θ = π/3.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Uses the chain rule: dx/dt = (dx/dθ)(dθ/dt)."
+          },
+          {
+            "points": 1,
+            "text": "Gives −2.771."
+          }
+        ],
+        "answer": "dx/dt = (dx/dθ)(dθ/dt). At θ = π/3, dx/dθ ≈ −3.464, so dx/dt ≈ (−3.4641)(0.8) ≈ −2.771."
+      }
+    ],
+    "tips": [
+      "Area between polar curves is half the integral of the difference of the squares, not the square of the difference.",
+      "dr/dθ is not the slope of the curve. The slope comes from x = r cos θ and y = r sin θ."
+    ]
+  }
+]

@@ -1,0 +1,862 @@
+[
+  {
+    "id": "spinning-wall-ride",
+    "kind": "Mathematical Routines",
+    "title": "The Ride With No Floor",
+    "minutes": 22,
+    "skill": "circular_gravity",
+    "calculator": true,
+    "directions": "The exam suggests 20 to 25 minutes. Begin each derivation with a fundamental principle or an equation from the equation sheet.",
+    "stimulus": {
+      "type": "set",
+      "title": "A Spinning Cylinder",
+      "parts": [
+        {
+          "type": "passage",
+          "title": "The scenario",
+          "text": "An amusement ride is a hollow cylinder of radius R that spins about a vertical axis. A rider of mass m stands with their back against the inside of the wall. When the ride is turning fast enough, the floor is lowered, and the rider stays in place against the wall without touching the floor. The coefficient of static friction between the rider and the wall is μ. The size of the rider is small compared with R."
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "kind": "diagram",
+            "caption": "Figure 1. The ride seen from the side, with the floor lowered",
+            "width": 300,
+            "height": 184,
+            "elements": [
+              {
+                "type": "rect",
+                "x": 70,
+                "y": 40,
+                "w": 160,
+                "h": 110,
+                "fill": "surface",
+                "stroke": "ink"
+              },
+              {
+                "type": "line",
+                "from": [
+                  150,
+                  14
+                ],
+                "to": [
+                  150,
+                  172
+                ],
+                "stroke": "muted",
+                "dashed": true
+              },
+              {
+                "type": "rect",
+                "x": 72,
+                "y": 72,
+                "w": 14,
+                "h": 44,
+                "fill": "accent"
+              },
+              {
+                "type": "text",
+                "x": 94,
+                "y": 98,
+                "text": "rider",
+                "anchor": "start"
+              },
+              {
+                "type": "arrow",
+                "from": [
+                  150,
+                  134
+                ],
+                "to": [
+                  228,
+                  134
+                ],
+                "label": "R",
+                "heads": "both",
+                "label_offset": [
+                  0,
+                  -10
+                ]
+              },
+              {
+                "type": "text",
+                "x": 156,
+                "y": 24,
+                "text": "axis",
+                "anchor": "start"
+              }
+            ],
+            "alt": "A hollow cylinder with a vertical axis is seen from the side. A rider is against the inside of its left wall, above the bottom, with nothing under the rider's feet. The distance from the axis to the wall is labeled R."
+          }
+        }
+      ]
+    },
+    "parts": [
+      {
+        "label": "A(i)",
+        "prompt": "The floor has been lowered and the ride turns at a constant rate. On a dot that represents the rider at the position shown in Figure 1, at the left wall, draw and label the forces exerted on the rider. Each force must be a separate arrow that starts on the dot and points away from it.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Shows the gravitational force straight down and the normal force from the wall horizontal, toward the axis (to the right)."
+          },
+          {
+            "points": 1,
+            "text": "Shows the friction force straight up, and no other forces. An outward \"centrifugal\" arrow or a separate \"centripetal force\" arrow loses this point."
+          }
+        ],
+        "answer": "Three arrows start on the dot. One points straight down and is labeled Fg (or mg). One points straight up and is labeled Ff, for friction, and is as long as the first. One points horizontally to the right, toward the axis, and is labeled FN. There are no other arrows."
+      },
+      {
+        "label": "A(ii)",
+        "prompt": "Derive an expression for the minimum speed v of the rider for which the rider does not slide down the wall. Express your answer in terms of R, μ and physical constants.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Applies Newton's second law in the horizontal direction with the normal force as the only force toward the axis: FN = mv²/R."
+          },
+          {
+            "points": 1,
+            "text": "Sets the friction force equal to the weight, and uses the greatest possible static friction: μFN = mg."
+          },
+          {
+            "points": 1,
+            "text": "Combines the two correctly to get v = √(gR/μ)."
+          }
+        ],
+        "answer": "Toward the axis, ΣF = ma gives FN = mv²/R. Vertically the rider does not accelerate, so Ff = mg. At the minimum speed, friction is at its greatest value, Ff = μFN. Then μmv²/R = mg. The mass cancels, and v = √(gR/μ)."
+      },
+      {
+        "label": "A(iii)",
+        "prompt": "The ride and its riders together have rotational inertia I. The ride starts from rest, and its motor exerts a constant net torque τ on it. Derive an expression for the time t the ride takes to reach the minimum speed in part A(ii). Express your answer in terms of I, τ, R, μ and physical constants.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Uses a correct rotational relationship between torque and time: τ = Iα with ω = αt, or τt = Iω."
+          },
+          {
+            "points": 1,
+            "text": "Uses ω = v/R with the speed from part A(ii) and gets t = (I/τ)√(g/(μR)), or an equivalent form. Accept an expression that follows correctly from a wrong speed in part A(ii)."
+          }
+        ],
+        "answer": "The angular impulse equals the change in angular momentum, so τt = Iω − 0. At the minimum speed, ω = v/R = √(gR/μ) ÷ R = √(g/(μR)). Therefore t = Iω/τ = (I/τ)√(g/(μR))."
+      },
+      {
+        "label": "B",
+        "prompt": "A second rider has twice the mass of the first and wears the same kind of clothes, so that μ is the same. Indicate whether the minimum speed for the second rider is greater than, less than, or equal to that for the first rider. Justify your answer.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Indicates that the minimum speeds are equal."
+          },
+          {
+            "points": 1,
+            "text": "Says that the second rider needs twice as much friction to be held up, because the gravitational force is twice as great."
+          },
+          {
+            "points": 1,
+            "text": "Says that at the same speed the wall's normal force, and so the greatest possible friction, is also twice as great. For this point and the one before it, accept a clear argument that mass cancels in μmv²/R = mg and does not appear in the result."
+          }
+        ],
+        "answer": "The minimum speeds are equal. The second rider weighs twice as much and needs twice the friction force to stay up. At the same speed, though, the wall must push twice as hard to keep twice the mass moving in the same circle. Since the greatest static friction is proportional to the normal force, it is also twice as great. The friction needed and the friction available grow by the same factor, so the same speed is just enough for both riders."
+      }
+    ],
+    "tips": [
+      "\"Centripetal\" says which way the net force points. It is never an extra arrow on a force diagram.",
+      "Static friction equals μFN only at the point of slipping. Say when you use it."
+    ]
+  },
+  {
+    "id": "cylinder-into-water",
+    "kind": "Translation Between Representations",
+    "title": "Lowering a Cylinder Into Water",
+    "minutes": 28,
+    "skill": "pressure_buoyancy",
+    "calculator": true,
+    "directions": "The exam suggests 25 to 30 minutes. Make the drawing and the sketch on paper, then score them with the guide.",
+    "stimulus": {
+      "type": "set",
+      "title": "A Cylinder on a String",
+      "parts": [
+        {
+          "type": "passage",
+          "title": "The scenario",
+          "text": "A solid cylinder of height H and cross-sectional area A hangs upright from a light string. It is made of a material of density 3ρ, where ρ is the density of water. The cylinder is lowered slowly, at constant speed, into a large tank of water. The distance from the surface of the water down to the bottom of the cylinder is y. The tank is so large that the level of the water does not change, and the drag force of the water can be ignored."
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "kind": "diagram",
+            "caption": "Figure 1. The cylinder when its bottom is at depth y",
+            "width": 300,
+            "height": 220,
+            "elements": [
+              {
+                "type": "rect",
+                "x": 40,
+                "y": 90,
+                "w": 220,
+                "h": 120,
+                "fill": "teal",
+                "stroke": "ink"
+              },
+              {
+                "type": "line",
+                "from": [
+                  150,
+                  10
+                ],
+                "to": [
+                  150,
+                  40
+                ],
+                "stroke": "ink"
+              },
+              {
+                "type": "rect",
+                "x": 130,
+                "y": 40,
+                "w": 40,
+                "h": 90,
+                "fill": "surface",
+                "stroke": "ink"
+              },
+              {
+                "type": "arrow",
+                "from": [
+                  112,
+                  40
+                ],
+                "to": [
+                  112,
+                  130
+                ],
+                "label": "H",
+                "heads": "both",
+                "label_offset": [
+                  -12,
+                  -20
+                ]
+              },
+              {
+                "type": "arrow",
+                "from": [
+                  188,
+                  90
+                ],
+                "to": [
+                  188,
+                  130
+                ],
+                "label": "y",
+                "heads": "both",
+                "label_offset": [
+                  12,
+                  0
+                ]
+              },
+              {
+                "type": "text",
+                "x": 158,
+                "y": 24,
+                "text": "string",
+                "anchor": "start"
+              },
+              {
+                "type": "text",
+                "x": 150,
+                "y": 186,
+                "text": "water"
+              }
+            ],
+            "alt": "A solid cylinder of height H hangs upright from a vertical string over a tank. Its lower part is in the water. The depth of its bottom below the surface of the water is labeled y, and y is less than H."
+          }
+        }
+      ]
+    },
+    "parts": [
+      {
+        "label": "A",
+        "prompt": "Draw three force diagrams for the cylinder: (1) when all of it is above the water, (2) when half of it is under the water, y = H/2, and (3) when all of it is under the water. Represent each force with a labeled arrow. Use the same scale in all three diagrams, so that a longer arrow means a greater force.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "All three diagrams show a downward gravitational force of the same length."
+          },
+          {
+            "points": 1,
+            "text": "Diagrams 2 and 3 show an upward buoyant force and diagram 1 does not. The buoyant force in diagram 3 is twice as long as the one in diagram 2."
+          },
+          {
+            "points": 1,
+            "text": "All three diagrams show an upward tension, and in each diagram the upward arrows together are as long as the downward arrow, so that the tension gets shorter from diagram 1 to diagram 3."
+          }
+        ],
+        "answer": "In all three diagrams one arrow, labeled Fg, points down and is 6 units long. In diagram 1 the only other arrow is the tension FT, pointing up, 6 units long. In diagram 2 there are two upward arrows: the buoyant force FB, 1 unit long, and the tension, 5 units long. In diagram 3 the buoyant force is 2 units long and the tension is 4 units long. The upward and downward forces balance each time because the velocity is constant."
+      },
+      {
+        "label": "B",
+        "prompt": "Derive an expression for the tension FT in the string as a function of y while the cylinder is partly under the water, 0 ≤ y ≤ H. Express your answer in terms of ρ, A, H, y and physical constants. Begin with a fundamental principle.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Starts from Newton's second law with zero acceleration: FT + FB − Fg = 0, or an equivalent statement."
+          },
+          {
+            "points": 1,
+            "text": "Writes the gravitational force as Fg = 3ρAHg, using the density and volume of the whole cylinder."
+          },
+          {
+            "points": 1,
+            "text": "Writes the buoyant force as FB = ρAyg, using the density of water and only the volume under the water."
+          },
+          {
+            "points": 1,
+            "text": "Gets FT = 3ρAHg − ρAyg, or an equivalent form such as ρAg(3H − y)."
+          }
+        ],
+        "answer": "The cylinder moves at constant velocity, so ΣF = 0 and FT + FB = Fg. The mass of the cylinder is (3ρ)(AH), so Fg = 3ρAHg. The volume of water pushed aside is Ay, so FB = ρ(Ay)g. Therefore FT = 3ρAHg − ρAyg = ρAg(3H − y)."
+      },
+      {
+        "label": "C",
+        "prompt": "Let W be the weight of the cylinder. Sketch a graph of FT as a function of y from y = 0 to y = 2H. Mark H and 2H on the horizontal axis and W on the vertical axis.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "The graph starts at FT = W when y = 0."
+          },
+          {
+            "points": 1,
+            "text": "From y = 0 to y = H the graph is a straight line that slopes down."
+          },
+          {
+            "points": 1,
+            "text": "From y = H to y = 2H the graph is horizontal, at a value above zero, and joins the first section without a jump. (The value is 2W/3.)"
+          }
+        ],
+        "answer": "The graph starts on the vertical axis at W. It falls in a straight line to the point where y = H and FT = 2W/3. From there to y = 2H it is a horizontal line at 2W/3, because once the whole cylinder is under the water the buoyant force no longer changes with depth."
+      },
+      {
+        "label": "D",
+        "prompt": "The procedure is repeated with a tank of salt water, which is denser than fresh water. When the whole cylinder is under the salt water, is the tension greater than, less than, or equal to the tension when it was wholly under fresh water? Justify your answer by referring to your work in part B or part C.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Indicates that the tension is less."
+          },
+          {
+            "points": 1,
+            "text": "Justifies it from the expression or the graph: the buoyant term ρAyg is proportional to the density of the liquid, so more is subtracted from the same weight. In terms of the graph, the first section is steeper and ends lower."
+          }
+        ],
+        "answer": "The tension is less. In the expression from part B, the weight 3ρAHg belongs to the cylinder and does not change, but the term that is subtracted contains the density of the liquid. A denser liquid makes that term larger at y = H, so less tension is needed. On the graph the sloping section would start at W as before but fall more steeply and level off below 2W/3."
+      }
+    ],
+    "tips": [
+      "Buoyant force uses the density of the liquid and the volume under the surface. Weight uses the density and volume of the object.",
+      "Check a sketch against your equation at the ends: put in y = 0 and y = H."
+    ]
+  },
+  {
+    "id": "rolling-mystery",
+    "kind": "Experimental Design and Analysis",
+    "title": "How Is Its Mass Spread Out?",
+    "minutes": 28,
+    "skill": "rotational_energy",
+    "calculator": true,
+    "directions": "The exam suggests 25 to 30 minutes. Plot the graph on graph paper, then score it with the guide.",
+    "stimulus": {
+      "type": "set",
+      "title": "An Object That Rolls",
+      "parts": [
+        {
+          "type": "passage",
+          "title": "The scenario",
+          "text": "The rotational inertia of a round object of mass M and radius R about its center can be written I = bMR², where b is a number that depends on how the mass is spread out. For a thin hoop b = 1, for a uniform disk b = 1/2 and for a uniform solid sphere b = 2/5. Students have a sealed round object and want to find its value of b. They let it roll from rest, without slipping, down a straight ramp of length L. It drops through a height h and reaches the bottom with speed v. By conservation of energy, v² = 2gh/(1 + b)."
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "kind": "diagram",
+            "caption": "Figure 1. The object at the top of the ramp",
+            "width": 300,
+            "height": 166,
+            "elements": [
+              {
+                "type": "polygon",
+                "points": [
+                  [
+                    40,
+                    150
+                  ],
+                  [
+                    260,
+                    150
+                  ],
+                  [
+                    40,
+                    50
+                  ]
+                ],
+                "fill": "surface",
+                "stroke": "ink"
+              },
+              {
+                "type": "circle",
+                "cx": 59,
+                "cy": 43,
+                "r": 14,
+                "fill": "accent"
+              },
+              {
+                "type": "arrow",
+                "from": [
+                  26,
+                  50
+                ],
+                "to": [
+                  26,
+                  150
+                ],
+                "label": "h",
+                "heads": "both",
+                "label_offset": [
+                  -12,
+                  0
+                ]
+              },
+              {
+                "type": "text",
+                "x": 168,
+                "y": 88,
+                "text": "length L",
+                "anchor": "start"
+              }
+            ],
+            "alt": "A round object rests at the top of a straight ramp. The vertical height of the ramp is labeled h and the length of its sloping surface is labeled L."
+          }
+        },
+        {
+          "type": "table",
+          "table": {
+            "caption": "Table 1. Results of the second group, for use in parts C and D",
+            "headers": [
+              "h (m)",
+              "v (m/s)"
+            ],
+            "rows": [
+              [
+                "0.10",
+                "1.13"
+              ],
+              [
+                "0.20",
+                "1.66"
+              ],
+              [
+                "0.30",
+                "1.97"
+              ],
+              [
+                "0.40",
+                "2.34"
+              ],
+              [
+                "0.50",
+                "2.55"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "parts": [
+      {
+        "label": "A",
+        "prompt": "The first group has only the ramp, some books to raise it, a meterstick and a stopwatch. Describe a procedure for collecting data that would let the group find b from a graph. Include the quantities to be measured and one way to reduce the uncertainty.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Describes releasing the object from rest and measuring the height h of the ramp, its length L and the time t to roll down it, for several different heights. Accept several starting points on a ramp of fixed slope, if h and L are measured from each one."
+          },
+          {
+            "points": 1,
+            "text": "Gives a sensible way to reduce the uncertainty, such as timing several trials at each height and taking the mean, or using a long ramp so that the times are longer."
+          }
+        ],
+        "answer": "Measure the length L of the ramp with the meterstick. Raise one end on a book and measure the vertical height h from the bottom to the starting point. Release the object from rest at the top and use the stopwatch to time how long it takes to reach the bottom. Do this five times at the same height and take the mean time. Repeat for at least five heights by adding books, with the same L."
+      },
+      {
+        "label": "B(i)",
+        "prompt": "The object's acceleration down the ramp is constant, so its final speed is v = 2L/t. Indicate two quantities that the first group could graph to get a straight line whose slope can be used to find b.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Names a pair that gives a straight line, such as 1/t² against h, (2L/t)² against h, or v² against h with v = 2L/t. Accept the axes the other way round. If the procedure in part A changed L as well as h, 1/t² against h is not a straight line, but (2L/t)² against h and t² against L are. Do not accept t against h or v against h."
+          }
+        ],
+        "answer": "The group could graph 1/t² on the vertical axis against h on the horizontal axis."
+      },
+      {
+        "label": "B(ii)",
+        "prompt": "Describe how b could be found from the slope of that graph.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Relates the slope to b correctly for the quantities chosen. For 1/t² against h, slope = g/(2L²(1 + b)), so b = g/(2L² × slope) − 1. For v² against h, slope = 2g/(1 + b), so b = 2g/slope − 1. For t² against L on a ramp of fixed slope, slope = 2(1 + b)L/(gh), where h/L is the same for every starting point."
+          }
+        ],
+        "answer": "Putting v = 2L/t into v² = 2gh/(1 + b) gives 4L²/t² = 2gh/(1 + b), so 1/t² = [g/(2L²(1 + b))]h. The slope is g/(2L²(1 + b)), and therefore b = g/(2L² × slope) − 1."
+      },
+      {
+        "label": "C(i)",
+        "prompt": "The second group uses a motion sensor to measure the speed v at the bottom for several heights h. Its results are in Table 1. The group will put h on the horizontal axis. Indicate what quantity to put on the vertical axis to get a straight line that can be used to find b, and calculate its values.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Names v² (or a multiple of it) and calculates its values: 1.28, 2.76, 3.88, 5.48 and 6.50 m²/s². Allow rounding, but the quantity alone without values does not earn the point."
+          }
+        ],
+        "answer": "The quantity is v². Its values are 1.28, 2.76, 3.88, 5.48 and 6.50 m²/s²."
+      },
+      {
+        "label": "C(ii)",
+        "prompt": "Plot the data for the quantities in part C(i) on a graph, with labels and scales on both axes, and draw a straight line of best fit.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Both axes are labeled with a quantity and a unit, h (m) and v² (m²/s²), and have even scales that spread the data over at least half of the grid."
+          },
+          {
+            "points": 1,
+            "text": "All five points are plotted in the right places."
+          },
+          {
+            "points": 1,
+            "text": "One straight line is drawn that follows the trend, with points on both sides of it. A line that joins the points one to the next does not earn the point."
+          }
+        ],
+        "answer": "The horizontal axis is labeled h (m) and runs from 0 to 0.60 in steps of 0.10. The vertical axis is labeled v² (m²/s²) and runs from 0 to 8.0 in steps of 1.0. The points are at (0.10, 1.28), (0.20, 2.76), (0.30, 3.88), (0.40, 5.48) and (0.50, 6.50). A straight line drawn with a ruler starts very near the origin and passes through about (0.25, 3.3) and (0.50, 6.6), with some points just above it and some just below."
+      },
+      {
+        "label": "D",
+        "prompt": "Use your best-fit line to calculate an experimental value of b, and state which of the three shapes named in the scenario the object most resembles.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Calculates the slope from two points on the line, not from two rows of the table, and gets about 13 m/s² (accept 12.5 to 13.8)."
+          },
+          {
+            "points": 1,
+            "text": "Uses slope = 2g/(1 + b) to get b of about 0.5 (accept 0.42 to 0.60), and names the shape whose b is nearest to the value found. For 0.5 that is the uniform disk. Accept work that follows correctly from a slope outside the range."
+          }
+        ],
+        "answer": "Two points on the line are (0, 0) and (0.50, 6.6), so the slope is 6.6 ÷ 0.50 = 13.2 m/s². Since slope = 2g/(1 + b), b = 2(9.8)/13.2 − 1 = 0.48. This is closest to 1/2, so the mass is spread out like that of a uniform disk."
+      }
+    ],
+    "tips": [
+      "Read the slope from the line you drew, using two points far apart.",
+      "To choose the axes, write the equation in the form y = (slope)x and see which measured quantities stand in the places of y and x."
+    ]
+  },
+  {
+    "id": "two-carts-stop",
+    "kind": "Qualitative/Quantitative Translation",
+    "title": "Same Energy, Same Brakes",
+    "minutes": 17,
+    "skill": "impulse_momentum",
+    "calculator": true,
+    "directions": "The exam suggests 15 to 20 minutes.",
+    "stimulus": {
+      "type": "passage",
+      "title": "Stopping Two Carts",
+      "text": "Cart X has mass m and cart Y has mass 4m. Both roll to the right along a level track with negligible friction, and they have the same kinetic energy K. At time t = 0 a constant force of magnitude F, directed to the left, begins to act on each cart. The force has the same magnitude for both carts and acts until the cart stops. Cart X stops after a time tX and cart Y after a time tY."
+    },
+    "parts": [
+      {
+        "label": "A",
+        "prompt": "Indicate whether tY is greater than, less than, or equal to tX. Justify your answer using qualitative reasoning, without deriving or calculating with equations.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Indicates that tY is greater than tX."
+          },
+          {
+            "points": 1,
+            "text": "Says that with equal kinetic energy, the cart with more mass has the greater momentum. (It is slower, but not by enough to make up for its mass.) Accept instead that both carts stop in the same distance, because the same force has to do the same amount of work."
+          },
+          {
+            "points": 1,
+            "text": "Links momentum to time: the force is the same, so the cart with more momentum to lose needs a longer time (a greater impulse) to stop. Accept instead that cart Y, which has more mass and so is slower, takes longer to cover that same distance."
+          }
+        ],
+        "answer": "tY is greater than tX. Cart Y has more mass, so to have the same kinetic energy it must be moving more slowly. Kinetic energy depends more strongly on speed than on mass, so cart Y is not slower by as large a factor as it is heavier, and it still has the greater momentum. To stop a cart, the force has to remove all of its momentum. Both forces are the same size and remove momentum at the same rate, so the cart with more momentum takes longer."
+      },
+      {
+        "label": "B",
+        "prompt": "Derive an expression for the time t that a cart of mass m and kinetic energy K takes to stop when a constant force of magnitude F acts on it. Express your answer in terms of m, K and F. Begin with a fundamental principle.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Uses the impulse-momentum theorem, Ft = mv, or Newton's second law with constant acceleration, a = F/m and t = v/a."
+          },
+          {
+            "points": 1,
+            "text": "Uses K = ½mv² to replace the speed: v = √(2K/m)."
+          },
+          {
+            "points": 1,
+            "text": "Gets t = √(2mK)/F, or an equivalent form such as (m/F)√(2K/m)."
+          }
+        ],
+        "answer": "The impulse equals the change in momentum, so the magnitudes give Ft = mv. From K = ½mv², v = √(2K/m). Then t = mv/F = (m/F)√(2K/m) = √(2mK)/F."
+      },
+      {
+        "label": "C",
+        "prompt": "Justify whether your expression in part B is or is not consistent with your claim in part A.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Describes how t depends on m in the expression: with K and F constant, t is proportional to √m, or t increases as m increases."
+          },
+          {
+            "points": 1,
+            "text": "Compares this with the claim in part A and reaches a conclusion that fits both. With correct work, the expression gives tY = 2tX, which is consistent."
+          }
+        ],
+        "answer": "The two are consistent. K and F are the same for both carts, and in t = √(2mK)/F the mass is under the square root in the numerator, so a larger mass gives a longer time. For 4m in place of m the time is √4 = 2 times as long. This agrees with the claim that tY is greater than tX."
+      }
+    ],
+    "tips": [
+      "In part A write in words: name the principle, say what is the same for both carts, then say what differs.",
+      "In part C compare your own expression with your own claim. If they disagree, say so."
+    ]
+  },
+  {
+    "id": "walk-the-plank",
+    "kind": "Translation Between Representations",
+    "title": "Walking Out Along a Plank",
+    "minutes": 28,
+    "skill": "torque_equilibrium",
+    "calculator": true,
+    "directions": "The exam suggests 25 to 30 minutes. Make the drawing and the sketch on paper, then score them with the guide.",
+    "stimulus": {
+      "type": "set",
+      "title": "A Plank on Two Supports",
+      "parts": [
+        {
+          "type": "passage",
+          "title": "The scenario",
+          "text": "A uniform plank of mass M and length L is horizontal. It rests on two supports but is not fastened to them. The left support is at the left end of the plank, and the right support is a distance 3L/4 from the left end. A person of mass 2M walks slowly along the plank from left to right. The person's distance from the left end is x. The left support exerts a force of magnitude F1 on the plank, and the right support a force of magnitude F2."
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "kind": "diagram",
+            "caption": "Figure 1. The plank and its two supports",
+            "width": 300,
+            "height": 170,
+            "elements": [
+              {
+                "type": "rect",
+                "x": 30,
+                "y": 70,
+                "w": 240,
+                "h": 12,
+                "fill": "amber",
+                "stroke": "ink"
+              },
+              {
+                "type": "polygon",
+                "points": [
+                  [
+                    30,
+                    82
+                  ],
+                  [
+                    20,
+                    104
+                  ],
+                  [
+                    40,
+                    104
+                  ]
+                ],
+                "fill": "surface",
+                "stroke": "ink"
+              },
+              {
+                "type": "polygon",
+                "points": [
+                  [
+                    210,
+                    82
+                  ],
+                  [
+                    200,
+                    104
+                  ],
+                  [
+                    220,
+                    104
+                  ]
+                ],
+                "fill": "surface",
+                "stroke": "ink"
+              },
+              {
+                "type": "rect",
+                "x": 84,
+                "y": 32,
+                "w": 12,
+                "h": 38,
+                "fill": "accent"
+              },
+              {
+                "type": "text",
+                "x": 102,
+                "y": 52,
+                "text": "person",
+                "anchor": "start"
+              },
+              {
+                "type": "arrow",
+                "from": [
+                  30,
+                  22
+                ],
+                "to": [
+                  90,
+                  22
+                ],
+                "label": "x",
+                "heads": "both",
+                "label_offset": [
+                  0,
+                  -10
+                ]
+              },
+              {
+                "type": "arrow",
+                "from": [
+                  30,
+                  128
+                ],
+                "to": [
+                  210,
+                  128
+                ],
+                "label": "3L/4",
+                "heads": "both",
+                "label_offset": [
+                  0,
+                  -10
+                ]
+              },
+              {
+                "type": "arrow",
+                "from": [
+                  30,
+                  158
+                ],
+                "to": [
+                  270,
+                  158
+                ],
+                "label": "L",
+                "heads": "both",
+                "label_offset": [
+                  0,
+                  -10
+                ]
+              }
+            ],
+            "alt": "A horizontal plank of length L rests on two supports. One is at the left end of the plank and the other is a distance 3L/4 from the left end, so the last quarter of the plank sticks out to the right. A person stands on the plank a distance x from the left end."
+          }
+        }
+      ]
+    },
+    "parts": [
+      {
+        "label": "A",
+        "prompt": "The person is at x = L/4. On a drawing of the plank, draw and label the forces exerted on the plank. Each arrow must start at the point where the force acts. Use the same scale for all of them, so that a longer arrow means a greater force.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Shows the gravitational force on the plank, Mg, downward at the center (x = L/2), and the force of the person, downward at x = L/4 and twice as long."
+          },
+          {
+            "points": 1,
+            "text": "Shows an upward force at the left end and an upward force at x = 3L/4, and no other forces."
+          },
+          {
+            "points": 1,
+            "text": "The two upward arrows together are as long as the two downward arrows together."
+          }
+        ],
+        "answer": "Two arrows point down. One starts at the center of the plank and is labeled Mg; it is 3 units long. The other starts at x = L/4 and is labeled 2Mg; it is 6 units long. Two arrows point up. F1 starts at the left end and is 5 units long, and F2 starts at x = 3L/4 and is 4 units long. The upward arrows add up to 9 units, and so do the downward arrows."
+      },
+      {
+        "label": "B",
+        "prompt": "Derive an expression for F2 as a function of x while the plank rests on both supports. Express your answer in terms of M, L, x and physical constants. Begin with a fundamental principle.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "States that the net torque on the plank is zero, and applies it about a named point. (The left end is the simplest choice.)"
+          },
+          {
+            "points": 1,
+            "text": "Includes the torque of the plank's own weight, with the correct lever arm: MgL/2 about the left end."
+          },
+          {
+            "points": 1,
+            "text": "Includes the torque of the person, 2Mgx, and that of the right support, F2(3L/4), with opposite signs. Accept torques about the right support instead: MgL/4 for the plank, 2Mg(3L/4 − x) for the person and F1(3L/4), followed by F2 = 3Mg − F1."
+          },
+          {
+            "points": 1,
+            "text": "Gets F2 = (2/3)Mg + (8/3)Mgx/L, or an equivalent form such as (2/3)Mg(1 + 4x/L)."
+          }
+        ],
+        "answer": "The plank is in rotational equilibrium, so the net torque about its left end is zero. F1 acts at that point and has no torque about it. The other three forces give F2(3L/4) − Mg(L/2) − 2Mgx = 0. Dividing by 3L/4 gives F2 = (4/3)(Mg/2 + 2Mgx/L) = (2/3)Mg + (8/3)Mgx/L."
+      },
+      {
+        "label": "C",
+        "prompt": "Sketch graphs of F1 and F2 as functions of x on one set of axes, from x = 0 to the point where the plank is about to tip. Label each line, and mark the value of each force, in terms of Mg, at both ends.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "F2 is a straight line that rises from (2/3)Mg at x = 0 to 3Mg."
+          },
+          {
+            "points": 1,
+            "text": "F1 is a straight line that falls from (7/3)Mg at x = 0."
+          },
+          {
+            "points": 1,
+            "text": "F1 reaches zero at x = 7L/8, and both lines end there. Accept lines that end at the point found by setting F1 = 0 in the student's own expressions."
+          }
+        ],
+        "answer": "Both graphs are straight lines. F2 starts at (2/3)Mg and rises. F1 starts at (7/3)Mg and falls at the same rate, because the two forces always add up to 3Mg. The plank is about to tip when the left support no longer pushes on it, F1 = 0. Then F2 = 3Mg, and 3Mg = (2/3)Mg + (8/3)Mgx/L gives x = 7L/8. Both lines end there, with F1 at 0 and F2 at 3Mg. They cross at x = 5L/16, where each is (3/2)Mg."
+      },
+      {
+        "label": "D",
+        "prompt": "The first person steps off, and a person of mass 3M walks along the same plank. Is the value of x at which the plank begins to tip greater than, less than, or equal to its value for the first person? Justify your answer.",
+        "rubric": [
+          {
+            "points": 1,
+            "text": "Indicates that x is less (the plank tips sooner)."
+          },
+          {
+            "points": 1,
+            "text": "Justifies it with torques about the right support: the plank's own weight supplies the same torque as before, so a heavier person balances it at a shorter distance past the support."
+          }
+        ],
+        "answer": "It is less. When the plank is about to tip, it balances on the right support alone. The weight of the plank acts L/4 to the left of that support and gives a torque MgL/4, whoever is walking. A person to the right of the support gives a torque the other way, equal to their weight times their distance past the support. With a greater weight, the distance at which the torques are equal is shorter: L/12 for 3M, against L/8 for 2M. The plank tips when the second person is at x = 3L/4 + L/12 = 5L/6, before 7L/8."
+      }
+    ],
+    "tips": [
+      "Take torques about a point where an unknown force acts. That force then drops out.",
+      "A plank is about to tip when the force from one support has fallen to zero."
+    ]
+  }
+]
