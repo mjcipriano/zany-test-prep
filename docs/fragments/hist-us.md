@@ -71,8 +71,47 @@ Cut by script from these files and checked again afterward: all pieces between c
 
 ## Not checked
 
-- Standard course knowledge in notes and explanations was not looked up line by line: Jefferson's remarks in Notes on the State
+- Standard course knowledge in notes and explanations was not looked up line by line (some of it was later: see Blind reading): Jefferson's remarks in Notes on the State
   of Virginia, kinship among enslaved people, the American System, the Burke Act, relocation, redlining, the unemployment rate of
   1932, the Hmong in Laos, and what the wrong options' laws did.
 - Wikipedia pages were read through WebFetch, which summarizes.
 - The two bar charts and the table have not been rendered in the app.
+
+## Blind reading (December 22, 2026)
+
+A second reader answered all 72 questions on the 24 sources without the keys: 72 of 72 agree with the key. No key was
+found to be contestable; the doubts were about wrong options and cues, and these were changed (keys and item count are the same):
+
+| Set | Change |
+|---|---|
+| eisenhower-loyalty | The excerpt began a sentence with "Their second purpose" and no first one. The sentence before it in the speech is now included, and the second question asks about the "two clear purposes" |
+| virginia-population | An option of the first question named Bacon's Rebellion, the key of the second. "Leisler's Rebellion in New York" was the only option with a place. The explanation now says that some historians give more weight to the supply of servants |
+| packing-town | The passage said the refugees came "after the Vietnam War", which answered the question about them. It now says "from Southeast Asia", and the wrong options (Korea, the Philippines, China in 1949) gave way to three from the 1960s and 1970s. The 1996 option in the third question was absurd |
+| hoover-relief | Two silly options replaced (Congress removes Hoover; the Republicans nominate Roosevelt) |
+| immigration-table | The Homestead Act was not later than the table; now the Indian Citizenship Act of 1924 |
+| equiano-crossing | Two weak options replaced (tips for shipowners; the Catholic Church in Virginia) |
+| anderson-letter | An option that had him thank the colonel replaced |
+| zitkala-sa-school | Note on relocation cut down to what the page read supports |
+
+Pages read for the changes (all through WebFetch):
+
+| Claim | Page | Result |
+|---|---|---|
+| Elections of 1932: Hoover the nominee, 12 Senate seats and the majority lost, House Democratic before and after | senate.gov, 1932 Political Realignment; Wikipedia, 1932 United States elections | confirmed |
+| Servants' supply falling from the 1660s and sharply about 1680; Bacon's Rebellion one of several explanations, historians disagree | Encyclopedia Virginia, Indentured Servants in Colonial Virginia | confirmed |
+| Leisler: New York, 1689 to 1691 | Wikipedia, Leisler's Rebellion | confirmed |
+| Marriages of enslaved people had no legal standing | Wikipedia, Slave marriages in the United States | confirmed |
+| Paris agreement of 1973: no article on emigration to the United States | text at cvce.eu | confirmed |
+| Law of 1965: seven preferences, relatives and skills, refugees last | Wikipedia, Immigration and Nationality Act of 1965 | confirmed |
+| Hmong fought on the American side in Laos and fled in 1975; Tai Dam went from northwestern Vietnam to Laos and Thailand, and to Iowa in 1975 | pages.stolaf.edu/hmg/history; Iowa PBS, Iowa Invites Southeast Asian Refugees | confirmed |
+| Law of 1996: enforcement, deportation, bars on return | Cornell LII | confirmed |
+| Indian Citizenship Act, June 2, 1924; Burke Act and citizenship; relocation program; Enforcement Acts | Wikipedia, four pages | confirmed |
+| Jefferson: "in reason much inferior", "as a suspicion only" | Query XIV at teachingamericanhistory.org | confirmed |
+| Eisenhower's added sentence | same corpus file as the rest of the excerpt | cut by hand from the file, compared by script |
+
+Kinship among enslaved people: the National Park Service's page on the Chesapeake confirms fictive kin formed after sales;
+it does not mention shipmates or "aunt" and "uncle" as terms of address, so those details remain unchecked. The 12 new or reworded
+options have not had a blind reading of their own.
+
+Not changed: `history_sets.build_sets` never uses a letter twice in a set, so a student who notices can rule out a letter
+on the second and third question. That is shared code for the three histories.
