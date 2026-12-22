@@ -681,9 +681,10 @@ PASSAGES3 = [
     {
         "id": "fresco_clean", "title": "Scrubbing the Centuries",
         "text": (
-            "When restorers cleaned a famous ceiling fresco in the 1980s, removing nearly five hundred years of soot, candle smoke, and old varnish, they revealed colors so "
-            "bright that some critics refused to believe them. The pale blues and acid "
-            "greens, the critics argued, could not be the painter's own; the cleaning must "
+            "When restorers cleaned a famous ceiling fresco in the 1980s, removing nearly five hundred years "
+            "of soot, candle smoke, and old varnish, they revealed colors so bright that a number of critics "
+            "were alarmed. The pale blues and acid "
+            "greens, the critics argued, were not what the painter had left; the cleaning must "
             "have stripped away a final layer of shading the artist had applied by hand. "
             "The restorers answered that the dark layer was glue, applied by earlier "
             "restorers to revive a surface dulled by smoke, and that the chemistry of the "
@@ -740,7 +741,7 @@ PASSAGES3 = [
             "To revive a dulled surface is to brighten it."),
         "evidence": (
             "Which quotation best supports the restorers' position?",
-            ["'colors so bright that some critics refused to believe them'",
+            ["'colors so bright that a number of critics were alarmed'",
              "'the chemistry of the residue supported their account'",
              "'Every cleaning is a wager'",
              "'the critics wagered that he wanted depth'"],
@@ -763,8 +764,8 @@ PASSAGES3 = [
             "the person at the back, benefits from a rule that keeps the strong from "
             "simply going first. Field studies reveal a subtler pattern. People will "
             "tolerate a cutter who offers a reason, even a flimsy one, far more readily "
-            "than one who offers none, and they will defend the place of a stranger ahead "
-            "of them almost as fiercely as their own. The line, in other words, is less a "
+            "than one who offers none, and someone who steps out for a minute can usually count on strangers "
+            "to hold the place. The line, in other words, is less a "
             "queue of individuals than a small, temporary society with a shared sense of "
             "what is owed."),
         "main_idea": (
@@ -787,10 +788,11 @@ PASSAGES3 = [
              "a desire to be compensated for the seconds that they have lost"],
             1,
             ["Strength is mentioned only as what the line prevents from deciding order.",
-             "Correct. The resentment is 'out of proportion to the few seconds lost,' and people defend strangers' places too.",
+             "Correct. The resentment is 'out of proportion to the few seconds lost,' and strangers hold one "
+             "another's places.",
              "Contagion of cutting is not discussed.",
              "The text says the time lost does not explain the reaction."],
-            "Defending strangers' places shows the reaction is about the rule, not personal loss."),
+            "Anger that far exceeds the time lost shows the reaction is about the rule, not personal loss."),
         "structure": (
             "The phrase 'in other words' signals that the final sentence",
             ["introduces a counterexample to the field studies",
@@ -816,12 +818,12 @@ PASSAGES3 = [
             "Which detail best supports the claim that a line is 'a small, temporary society'?",
             ["No one is paid to enforce the order of a line.",
              "Economists say the line prevents disputes from being settled by pushing.",
-             "People defend a stranger's place in line almost as fiercely as their own.",
+             "Strangers can be counted on to hold a place for someone who steps out.",
              "The person at the back of the line also benefits from the rule."],
             2,
             ["This shows the norm is unenforced, not that people act on others' behalf.",
              "This explains the line's function, not its social character.",
-             "Correct. Defending a stranger shows members acting for the group's shared rule, as in a society.",
+             "Correct. Holding a stranger's place shows members honoring a shared rule, as in a society.",
              "This is about individual benefit, not shared obligation."],
             "Acting on behalf of strangers is what makes the line society-like."),
     },
@@ -829,8 +831,9 @@ PASSAGES3 = [
         "id": "moraine", "title": "Stones Out of Place",
         "text": (
             "Travelers across the farmland of the northern plains sometimes notice a boulder the size of a "
-            "cart sitting alone in a field, miles from any rock of its kind. Farmers once called such stones "
-            "'erratics,' and the name was apt: nothing in the surrounding geology could explain how they got "
+            "cart sitting alone in a field, miles from any rock of its kind. Geologists call such stones "
+            "'erratics,' and the name was apt: nothing in the surrounding "
+            "geology could explain how they got "
             "there. The explanation lay to the north. During the last ice age, sheets of ice more than a "
             "kilometer thick crept south, plucking rock from the bedrock beneath and carrying it, frozen in "
             "place, for hundreds of kilometers. When the climate warmed and the ice melted, everything it "
@@ -1130,9 +1133,9 @@ PASSAGES3 = [
             "early naturalists sometimes mistook torpid hummingbirds for dead ones. Energy "
             "use falls by as much as ninety percent. Torpor is not without cost. A bird in "
             "deep torpor cannot flee a predator, and warming back up at dawn takes time "
-            "and energy of its own. Hummingbirds therefore seem to use the state "
-            "judiciously, sinking deepest on cold nights or when their fat reserves are "
-            "low, and staying nearer to wakefulness when they can afford to."),
+            "and energy of its own. Hummingbirds therefore seem to use the state judiciously, sinking into it "
+            "more readily when their reserves of fat are low, and staying nearer to wakefulness when they can "
+            "afford to."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
             ["Hummingbirds have the fastest heartbeat of any animal and must feed continuously in order to survive.",
@@ -1142,21 +1145,23 @@ PASSAGES3 = [
             3,
             ["The heartbeat detail is background; the passage is about torpor.",
              "The naturalists' error is a passing detail.",
-             "The text says they sink deepest on cold nights but use torpor regularly and flexibly.",
+             "The text says they use torpor flexibly, according to their fat reserves; it does not mention "
+             "freezing nights.",
              "Correct. The passage explains torpor and ends with the birds using it 'judiciously.'"],
             "The passage describes torpor and the apparent regulation of its depth."),
         "inference": (
-            "Based on the text, a well-fed hummingbird on a mild night would most likely",
-            ["enter a shallower torpor than it would on a cold night",
+            "Based on the text, a hummingbird that settles for the night with ample fat reserves would most likely",
+            ["stay closer to wakefulness than a bird with little fat would",
              "remain fully active and continue feeding throughout the night",
              "enter the deepest torpor possible in order to conserve its fat",
              "be unable to warm itself again before dawn arrives"],
             0,
-            ["Correct. Birds stay 'nearer to wakefulness when they can afford to,' and sink deepest when cold or low on fat.",
+            ["Correct. Birds stay 'nearer to wakefulness when they can afford to,' and use torpor more readily "
+             "when low on fat.",
              "There is no nectar at night, and the text does not describe nighttime feeding.",
-             "Deep torpor is for cold nights or low reserves.",
+             "The text links torpor to low reserves, not ample ones.",
              "Warming is a cost, not an impossibility."],
-            "A bird with reserves on a mild night can afford shallower torpor."),
+            "A bird with ample reserves can afford to stay nearer to wakefulness."),
         "structure": (
             "The sentence 'Torpor is not without cost' marks a transition from",
             ["the daytime habits of hummingbirds to their nighttime habits",
@@ -1175,7 +1180,7 @@ PASSAGES3 = [
             1,
             ["Law is irrelevant.",
              "Correct. The birds adjust the depth of torpor sensibly to conditions.",
-             "They use torpor nightly, so not rarely.",
+             "The text describes adjusting torpor to need, not avoiding it.",
              "The use varies with conditions, so it is not fixed."],
             "'Judiciously' means with good judgment, adjusting to circumstances."),
         "evidence": (
@@ -1642,7 +1647,7 @@ PASSAGES3 = [
             "hunted nearly to extinction for their fur, had once eaten enormous quantities of sea urchins. "
             "Without otters, urchin populations exploded, and the urchins, which graze on kelp, mowed the "
             "forests down. Where otters were later reintroduced, the sequence ran in reverse: urchins "
-            "declined, kelp recovered, and within a decade fish returned. The otter is what ecologists call a "
+            "declined, kelp recovered, and the fish it shelters returned. The otter is what ecologists call a "
             "keystone species, an organism whose influence on its ecosystem is far larger than its numbers "
             "would suggest. Remove the keystone and the arch does not weaken gradually. It falls."),
         "main_idea": (
@@ -1655,7 +1660,7 @@ PASSAGES3 = [
             ["The text says the cause 'was not pollution or warming water.'",
              "Correct. The passage traces the otter-urchin-kelp chain in both directions and names the otter a keystone.",
              "Human control of urchins is not proposed.",
-             "Kelp recovered and fish returned within a decade."],
+             "The text says that kelp recovered and fish returned; it does not call the recovery slow or partial."],
             "The otter's outsized role is the point."),
         "inference": (
             "Based on the text, it can be inferred that fish returned after otters were reintroduced because",
@@ -2228,8 +2233,8 @@ PASSAGES3 = [
             "waiter left one mint, began to walk away, then turned back and offered a second 'for you nice people.' Tips rose by twenty-three percent, though the customers received exactly what the "
             "two-mint group had received. The difference lay in the apparent intention. A gift that seems "
             "personal creates a larger debt than one that seems routine. The obligation operates below the "
-            "level of argument; customers who were later told about the experiment generally insisted the "
-            "mints had not affected them. Anthropologists have documented the same pull in societies with no "
+            "level of argument; few diners, asked to explain the size of the tip they left, would think to "
+            "mention a mint at all. Anthropologists have documented the same pull in societies with no "
             "restaurants and no mints."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
@@ -2240,7 +2245,7 @@ PASSAGES3 = [
             1,
             ["Two mints were not the most effective condition, and the passage is about the general principle.",
              "Correct. The experiment, the role of apparent intention, and the unconscious nature of the pull all support this.",
-             "Informed customers denied any effect; generosity is not mentioned.",
+             "The text says nothing about telling customers of the research.",
              "Tasting is not the explanation the text gives; reciprocity is."],
             "Reciprocity, intensified by perceived intention and operating unconsciously, is the thesis."),
         "inference": (
@@ -2253,7 +2258,7 @@ PASSAGES3 = [
             ["Correct. 'The difference lay in the apparent intention'; the gift seemed personal.",
              "The text says they received 'exactly what the two-mint group had received.'",
              "Time at the table is not mentioned.",
-             "Customers were told afterward, not before."],
+             "Nothing suggests that the customers knew of the experiment."],
             "Perceived personal intention enlarged the sense of debt."),
         "structure": (
             "The reference to anthropologists in the second-to-last sentence serves to",
@@ -2278,16 +2283,16 @@ PASSAGES3 = [
             "'Exploits' here means takes advantage of."),
         "evidence": (
             "Which detail best supports the claim that the obligation operates 'below the level of argument'?",
-            ["Customers who learned of the experiment insisted the mints had not influenced them.",
+            ["Few diners, asked about the size of their tip, would think to mention a mint.",
              "Two mints raised tips by fourteen percent compared with the group that received none.",
              "Grocery stores give away cheese on toothpicks to shoppers.",
              "Anthropologists have documented the same pull in other societies."],
             0,
-            ["Correct. Denying an effect that the data show demonstrates it operates unconsciously.",
+            ["Correct. An influence that shows in the tips but not in people's own accounts works unconsciously.",
              "This shows the effect's size, not its unconscious nature.",
              "This is an example of the practice.",
              "This shows generality, not unconsciousness."],
-            "The denial by affected customers is the evidence."),
+            "The gap between what tips show and what diners would say is the evidence."),
     },
     {
         "id": "lichen_rock", "title": "First on the Stone",
@@ -2296,7 +2301,7 @@ PASSAGES3 = [
             "to arrive is usually something most people would not notice: a gray or orange crust, flat as "
             "paint, called a lichen. A lichen is not one organism but two. A fungus provides the structure "
             "and anchors itself to bare rock; algae living inside it carry out photosynthesis and supply "
-            "sugars to both. Neither partner could survive alone on stone, but together they can live where "
+            "sugars to both. The fungus could not survive alone on stone, but together they can live where "
             "there is no soil at all. Over decades the lichen chemically etches the rock surface, "
             "and its own dead layers mix with windblown dust to form the first thin smear of soil. Mosses "
             "follow, then grasses, then shrubs whose roots pry the rock apart further. The lichen is long "
@@ -2312,7 +2317,7 @@ PASSAGES3 = [
             ["Lichens are shaded out once trees arrive.",
              "Lichens arrive first, before mosses and grasses.",
              "Correct. The passage explains the partnership and the lichen's role in starting soil formation.",
-             "The text says neither partner could survive alone."],
+             "The text says the fungus could not survive alone on stone."],
             "The lichen as soil-making pioneer is the thesis."),
         "inference": (
             "It can reasonably be inferred that the fungus benefits from its partnership with algae by",
@@ -2351,7 +2356,7 @@ PASSAGES3 = [
             "Which detail best supports the claim that lichens create soil?",
             ["Their dead layers mix with windblown dust to form the first soil.",
              "They are flat as paint and gray or orange in color.",
-             "Neither partner could survive alone on bare stone.",
+             "The fungus could not survive alone on stone.",
              "Shrubs' roots pry the rock apart further."],
             0,
             ["Correct. This describes the lichen's direct contribution to soil.",

@@ -80,8 +80,8 @@ Federalist No. 39 | the essay arguing that the Constitution sets up a republic t
     _t("gov_congress", "Congress",
        "Congress makes law through two chambers with different rules. The House is run by its majority; the Senate "
        "gives individual members far more power to delay.", """
-filibuster | a tactic in the Senate of extended debate used to delay or block a vote | A senator speaks for hours to prevent a bill from coming to a vote. | A minority of senators refuses to end debate on a nomination. | senate
-cloture | a vote, requiring 60 senators, to end debate | Supporters of a bill gather three-fifths of the Senate to cut off a filibuster. | A motion to end debate fails with 57 votes. | senate
+filibuster | a tactic in the Senate of extended debate used to delay or block a vote | A senator speaks for hours to prevent a bill from coming to a vote. | A minority of senators refuses to end debate on an immigration bill. | senate
+cloture | a vote, requiring 60 senators, to end debate | Supporters of a bill gather three-fifths of the Senate to cut off a filibuster. | A motion to end debate on a bill fails with 57 votes. | senate
 standing committee | a permanent committee that considers bills in a particular policy area | The House Agriculture Committee holds hearings on a farm bill. | A bill on banking is sent first to the panel that always handles financial matters. | organization
 conference committee | a temporary committee of members of both chambers that resolves differences between their versions of a bill | Senators and representatives meet to merge two versions of a budget bill. | A compromise text is written after the House and Senate pass different bills. | organization
 House Rules Committee | the committee that sets the terms of debate for bills on the House floor | A panel decides that a bill may be debated for one hour with no amendments. | Leaders use a committee to control which amendments members may offer. | organization
@@ -143,7 +143,7 @@ Schenck v. United States | the decision that speech creating a clear and present
 selective incorporation | the process by which the Supreme Court has applied most of the Bill of Rights to the states through the Fourteenth Amendment | A ruling holds that a state, not only the national government, must respect the right to counsel. | Case by case, protections that once bound only Congress come to bind state governments. | process
 exclusionary rule | the rule that evidence obtained illegally may not be used at trial | A judge throws out drugs found in a search conducted without a warrant. | Prosecutors lose their case because police seized the key evidence unlawfully. | process
 Gideon v. Wainwright | the decision that states must provide a lawyer to defendants who cannot afford one in felony cases | The Court ruled for a man forced to defend himself at trial because he was poor. | A ruling applied the Sixth Amendment right to counsel to the states. | cases
-McDonald v. Chicago | the decision that the Second Amendment right to keep and bear arms applies to the states | The Court struck down a city's handgun ban. | A ruling incorporated the right to bear arms through the Fourteenth Amendment. | cases
+McDonald v. Chicago | the decision that the Second Amendment right to keep and bear arms applies to the states | The Court sided with residents who had challenged their city's handgun ban. | A ruling incorporated the right to bear arms through the Fourteenth Amendment. | cases
 """),
     _t("gov_rights", "Civil Rights",
        "Civil rights are guarantees of equal treatment. They have been won through amendments, court decisions, "
@@ -189,7 +189,7 @@ rational-choice voting | voting on the basis of what a citizen sees as his or he
 retrospective voting | voting on the basis of how a party or official has performed in the past | A voter turns against the president's party because the economy has worsened. | A mayor is re-elected because crime fell during her term. | models
 prospective voting | voting on the basis of what a candidate is expected to do in the future | A voter supports a challenger because of the changes he promises to make. | A citizen chooses the candidate whose plans for the next four years she prefers. | models
 party-line voting | voting for the candidates of one party for every office | A voter marks every candidate from the same party on the ballot. | A citizen never splits her ticket between parties. | models
-political efficacy | a citizen's belief that his or her participation can make a difference | A woman votes in every election because she is sure her voice counts. | A man stays home, convinced that officials do not care what people like him think. | turnout
+political efficacy | a citizen's belief that his or her participation can make a difference | A woman votes in every election because she is sure her voice counts. | A man writes to his mayor, convinced that officials will listen to people like him. | turnout
 voter turnout | the share of eligible voters who cast a ballot | About 60 percent of eligible citizens vote in a presidential election. | Participation drops sharply in midterm and local elections. | turnout
 Fifteenth Amendment | the amendment that barred denying the vote on the basis of race | After the Civil War, Black men gained a constitutional guarantee of the vote. | A constitutional change forbids racial restrictions on voting. | amendments
 Twenty-Sixth Amendment | the amendment that lowered the voting age to 18 | During the Vietnam War era, 18-year-olds gained the vote. | A constitutional change extends the vote to citizens old enough to be drafted. | amendments
