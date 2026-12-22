@@ -327,7 +327,7 @@ void main() {
         expect(module.map((q) => q.id).toSet(), hasLength(spec.count));
         expect(spec.quotas.map((q) => q.count), entry.value);
         final tags = [for (final q in spec.quotas) q.tag];
-        var from = spec.count - entry.value.fold(0, (s, n) => s + n);
+        var from = spec.count - entry.value.fold<int>(0, (s, n) => s + n);
         bool setAside(Question q) => q.tags.any(tags.contains);
         expect(module.sublist(0, from).any(setAside), isFalse);
         for (final quota in spec.quotas) {
