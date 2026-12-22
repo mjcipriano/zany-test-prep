@@ -298,14 +298,17 @@ void main() {
     }
   });
 
-  test('five AP practice tests end with their data questions and keep every '
-      'unit near its share', () {
+  test('eight AP practice tests end with their data or reasoning questions and '
+      'keep every unit near its share', () {
     const counts = {
       'apbio': 27,
       'apchem': 20,
       'appsych': 24,
       'apgov': 18,
       'aphug': 18,
+      'apphysics1': 14,
+      'apmicro': 18,
+      'apmacro': 18,
     };
     for (final entry in counts.entries) {
       final bundle = realBundle(entry.key);
@@ -320,10 +323,10 @@ void main() {
         expect(module, hasLength(spec.count), reason: entry.key);
         expect(module.map((q) => q.id).toSet(), hasLength(spec.count));
         final cut = spec.count - entry.value;
-        bool isData(Question q) => q.tags.contains('data-question');
-        expect(module.sublist(0, cut).any(isData), isFalse);
-        expect(module.sublist(cut).every(isData), isTrue);
-        expect(module.sublist(cut).every((q) => q.stimulus != null), isTrue);
+        final tag = spec.quotas.single.tag;
+        bool setAside(Question q) => q.tags.contains(tag);
+        expect(module.sublist(0, cut).any(setAside), isFalse);
+        expect(module.sublist(cut).every(setAside), isTrue);
         for (final share in spec.shares.entries) {
           final want = spec.count * share.value / total;
           final got = module.where((q) => q.section == share.key).length;

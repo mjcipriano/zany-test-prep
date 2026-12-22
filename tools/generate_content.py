@@ -354,10 +354,13 @@ class Builder:
         bank file per lesson, drawn from a random stream of their own after everything
         else, so no other question changes."""
         rng = random.Random(self.plan.seed ^ zlib.crc32(b"data"))
-        for skill, fn, count in ap_data.load().get(self.plan.exam_id, []):
+        for skill, fn, counts in ap_data.load().get(self.plan.exam_id, []):
             domain, _ = self.skill_index[skill]
             util.set_option_count(self.plan.option_count_for(domain))
             for diff in ("easy", "medium", "hard"):
+                count = counts.get(diff, 0) if isinstance(counts, dict) else counts
+                if not count:
+                    continue
                 lid = self.lesson_id(SkillSpec(skill), diff)
                 _, qs = self.bank_files.get(f"{lid}-data", (domain, []))
                 made = 0

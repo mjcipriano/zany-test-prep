@@ -13,9 +13,9 @@ import 'package:zany_test_prep/features/lessons/question_view.dart';
 import '../helpers/adaptive_fixtures.dart';
 import '../helpers/fonts.dart';
 
-// Phone previews (360 logical pixels wide, 3x) of the AP questions on data:
-// one of each kind of graph, diagram and table. Each shot is the whole
-// scrolling column. Written to build/previews/.
+// Phone previews (360 logical pixels wide, 3x) of the AP questions on data and
+// the reasoning questions: one of each kind of graph, diagram, table and
+// program. Each shot is the whole scrolling column. Written to build/previews/.
 //
 //   flutter test --tags screenshots test/screenshots/ap_data_preview_test.dart
 
@@ -75,6 +75,25 @@ const _ids = {
     'bid_rent': 'aphug-hug-hug-agriculture-medium-d0001',
     'age_structure': 'aphug-hug-hug-population-medium-d0007',
     'development_table': 'aphug-hug-hug-development-medium-d0001',
+  },
+  'apphysics1': {
+    'scaling': 'apphysics1-phys-angular-momentum-orbits-hard-d0001',
+    'symbols': 'apphysics1-phys-angular-momentum-orbits-hard-d0004',
+    'claims': 'apphysics1-phys-angular-momentum-orbits-easy-d0004',
+  },
+  'apmicro': {
+    'chains': 'apmicro-mic-mic-competition-hard-d0001',
+    'demand_schedule': 'apmicro-mic-mic-imperfect-hard-d0005',
+  },
+  'apmacro': {
+    'gdp_table': 'apmacro-mac-mac-gdp-hard-d0001',
+    't_account': 'apmacro-mac-mac-money-hard-d0005',
+    'price_basket': 'apmacro-mac-mac-indicators-hard-d0001',
+  },
+  'apcsp': {
+    'missing_condition': 'apcsp-csp-csp-control-hard-d0001',
+    'failing_test': 'apcsp-csp-csp-development-hard-d0001',
+    'speedup': 'apcsp-csp-csp-algorithms-hard-d0001',
   },
 };
 
