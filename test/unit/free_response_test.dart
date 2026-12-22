@@ -58,6 +58,11 @@ void main() {
       expect(cart.stimulus!.isFigure, isTrue);
       expect(cart.parts.map((p) => p.label), ['A(i)', 'A(ii)', 'B']);
       expect(cart.points, 6);
+      expect(cart.parts.first.answerStimulus, isNull);
+      expect(cart.parts[1].answerStimulus!.isFigure, isTrue);
+      final tally = fixtureTasks('apcsp').single;
+      expect(tally.stimulus!.parts[1].isCode, isTrue);
+      expect(tally.parts.last.answerStimulus!.isCode, isTrue);
     });
 
     test('groups tasks by kind in order', () {
@@ -93,7 +98,12 @@ void main() {
           id: 't3',
           parts: [
             {'label': 'A', 'prompt': ''},
-            {'label': 'B', 'prompt': 'Ask.', 'rubric': 'none'},
+            {
+              'label': 'B',
+              'prompt': 'Ask.',
+              'rubric': 'none',
+              'answer_stimulus': {'type': 7},
+            },
           ],
         ),
       ]);
@@ -101,6 +111,7 @@ void main() {
       expect(tasks[1].stimulus, isNull);
       expect(tasks[2].parts.single.label, 'B');
       expect(tasks[2].points, 0);
+      expect(tasks[2].parts.single.hasAnswer, isFalse);
     });
 
     test('parts without a label, or with a repeated one, get their number', () {

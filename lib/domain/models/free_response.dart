@@ -27,6 +27,7 @@ class FreeResponsePart {
     required this.prompt,
     required this.rubric,
     required this.answer,
+    this.answerStimulus,
   });
 
   /// "A", "B(i)"; unique within the task, so that a student's writing and
@@ -35,6 +36,12 @@ class FreeResponsePart {
   final String prompt;
   final List<RubricRow> rubric;
   final String answer;
+
+  /// Something drawn that belongs to the model answer, such as a correctly
+  /// labeled graph.
+  final Stimulus? answerStimulus;
+
+  bool get hasAnswer => answer.isNotEmpty || answerStimulus != null;
 
   int get points => rubric.fold(0, (sum, row) => sum + row.points);
 
@@ -159,6 +166,7 @@ class FreeResponseTask {
               if (row != null) row,
           ],
           answer: asString(json['answer']).trim(),
+          answerStimulus: _stimulus(json['answer_stimulus']),
         ),
       );
     }

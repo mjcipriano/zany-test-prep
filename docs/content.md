@@ -391,6 +391,7 @@ such entry. The tasks are written in `tools/content_gen/frq_<group>.py`; the doc
 | `directions` | Optional text above the sources. |
 | `stimulus` | Optional; any stimulus above. A `set` of more than three parts is shown as a list of titles that open in place, so give each part a `title` ("Document 3: ..."). |
 | `parts[]` | `label`, `prompt`, `rubric`, `answer`. One part means an essay: its label is not shown. |
+| `parts[].answer_stimulus` | Optional; any stimulus, shown under the model answer when it is opened (a correctly labeled graph, a program). |
 | `parts[].rubric[]` | `points` and `text`. A row is one checkbox, all or nothing: split what can be earned separately. |
 | `tips` | Optional common mistakes, shown with the scoring guide. |
 

@@ -9,7 +9,8 @@ import 'package:zany_test_prep/domain/models/free_response.dart';
 // Free-response tasks for tests (test/fixtures/free_response.json), so that
 // they do not depend on the content the app ships. AP U.S. History has a task
 // with seven documents, one with three parts and one without sources; AP
-// Physics 1 has one with a graph.
+// Physics 1 has one with a graph and a graph in its model answer; AP Computer
+// Science Principles has one with programs in both places.
 
 final Map<String, dynamic> _tasks =
     jsonDecode(File('test/fixtures/free_response.json').readAsStringSync())

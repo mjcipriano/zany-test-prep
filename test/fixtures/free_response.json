@@ -327,7 +327,98 @@
        "text": "Gives 64 m."
       }
      ],
-     "answer": "The area is a triangle and a rectangle:\n½(4 s)(8 m/s) + (6 s)(8 m/s) = 16 m + 48 m = 64 m"
+     "answer": "The area is a triangle and a rectangle:\n½(4 s)(8 m/s) + (6 s)(8 m/s) = 16 m + 48 m = 64 m",
+     "answer_stimulus": {
+      "type": "figure",
+      "figure": {
+       "kind": "graph",
+       "caption": "Distance as the area under the line",
+       "x_label": "Time (s)",
+       "y_label": "Velocity (m/s)",
+       "x_max": 10,
+       "y_max": 10,
+       "x_ticks": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+       ],
+       "y_ticks": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+       ],
+       "lines": [
+        {
+         "label": "cart",
+         "points": [
+          [
+           0,
+           0
+          ],
+          [
+           4,
+           8
+          ],
+          [
+           10,
+           8
+          ]
+         ]
+        }
+       ],
+       "alt": "The same line with the area under it shaded: a triangle of 16 m and a rectangle of 48 m.",
+       "regions": [
+        {
+         "kind": "polygon",
+         "points": [
+          [
+           0,
+           0
+          ],
+          [
+           4,
+           8
+          ],
+          [
+           4,
+           0
+          ]
+         ],
+         "label": "16 m",
+         "color": 1
+        },
+        {
+         "kind": "polygon",
+         "points": [
+          [
+           4,
+           0
+          ],
+          [
+           4,
+           8
+          ],
+          [
+           10,
+           8
+          ],
+          [
+           10,
+           0
+          ]
+         ],
+         "label": "48 m",
+         "color": 2
+        }
+       ]
+      }
+     }
     },
     {
      "label": "B",
@@ -347,6 +438,86 @@
    ],
    "tips": [
     "Read the axis before you read the line: this is a graph of velocity, not position."
+   ]
+  }
+ ],
+ "apcsp": [
+  {
+   "id": "written-tally",
+   "kind": "Written Response",
+   "title": "A program that tallies votes",
+   "minutes": 20,
+   "skill": "csp_control",
+   "stimulus": {
+    "type": "set",
+    "title": "Program reference",
+    "parts": [
+     {
+      "type": "passage",
+      "title": "About the program",
+      "text": "The program counts how many votes in a list are for one name. It was written for this test fixture."
+     },
+     {
+      "type": "code",
+      "title": "Procedure",
+      "text": "PROCEDURE tally(votes, name)\n{\n  count ← 0\n  FOR EACH vote IN votes\n  {\n    IF(vote = name)\n    {\n      count ← count + 1\n    }\n  }\n  RETURN(count)\n}"
+     },
+     {
+      "type": "code",
+      "title": "Calls",
+      "text": "ballots ← [\"Ada\", \"Ben\", \"Ada\", \"Cy\"]\nDISPLAY(tally(ballots, \"Ada\"))\nDISPLAY(tally(ballots, \"Dee\"))"
+     },
+     {
+      "type": "table",
+      "title": "Expected output",
+      "table": {
+       "caption": "What each call displays",
+       "headers": [
+        "Call",
+        "Displays"
+       ],
+       "rows": [
+        [
+         "tally(ballots, \"Ada\")",
+         "2"
+        ],
+        [
+         "tally(ballots, \"Dee\")",
+         "0"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "parts": [
+    {
+     "label": "A",
+     "prompt": "Explain what the loop in tally does each time it repeats.",
+     "rubric": [
+      {
+       "points": 1,
+       "text": "Says that it compares one vote with name and adds 1 to count when they match."
+      }
+     ],
+     "answer": "Each time, the loop takes the next vote, compares it with name, and adds 1 to count if the two are equal."
+    },
+    {
+     "label": "B",
+     "prompt": "Describe a change that would make tally count the votes that are not for name.",
+     "rubric": [
+      {
+       "points": 1,
+       "text": "Reverses the condition, for example with ≠ or NOT."
+      }
+     ],
+     "answer": "Use ≠ in place of =, so that count goes up when the vote differs:",
+     "answer_stimulus": {
+      "type": "code",
+      "title": "Changed condition",
+      "text": "IF(vote ≠ name)\n{\n  count ← count + 1\n}"
+     }
+    }
    ]
   }
  ]

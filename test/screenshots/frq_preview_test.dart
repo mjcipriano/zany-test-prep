@@ -126,6 +126,26 @@ void main() {
       _height(tester, 2000);
       await _shoot(tester, 'frq_figure_scoring_$theme');
     });
+
+    testWidgets('a task with programs, $theme', skip: !kRealFontsAvailable, (
+      tester,
+    ) async {
+      await _pump(tester, mode, 'apcsp');
+      await openRoute(tester, '/free-response/written-tally');
+      await tester.tap(find.text('Sources'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Open all').last);
+      _height(tester, 1300);
+      await _shoot(tester, 'frq_code_sources_$theme');
+      _height(tester, 780);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Back to the task'));
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'frq-show-guide');
+      await tapKey(tester, 'frq-answer-B');
+      _height(tester, 1400);
+      await _shoot(tester, 'frq_code_scoring_$theme');
+    });
   }
 
   testWidgets('large text', skip: !kRealFontsAvailable, (tester) async {

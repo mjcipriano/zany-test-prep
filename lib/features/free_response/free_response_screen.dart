@@ -73,7 +73,6 @@ class _TaskPlayerState extends ConsumerState<_TaskPlayer> {
   final Set<String> _marks = {};
   final Set<int> _openSources = {};
   final Set<String> _openAnswers = {};
-  final _scroll = ScrollController();
   late final PracticeClock _clock;
   late final AppLifecycleListener _lifecycle;
   Timer? _saveSoon;
@@ -114,7 +113,6 @@ class _TaskPlayerState extends ConsumerState<_TaskPlayer> {
     _saveSoon?.cancel();
     _lifecycle.dispose();
     _clock.dispose();
-    _scroll.dispose();
     for (final c in _responses.values) {
       c.dispose();
     }
@@ -160,7 +158,6 @@ class _TaskPlayerState extends ConsumerState<_TaskPlayer> {
     FocusScope.of(context).unfocus();
     if (scoring) _clock.pause();
     setState(() => _scoring = scoring);
-    if (_scroll.hasClients) _scroll.jumpTo(0);
     _store();
   }
 
@@ -268,7 +265,8 @@ class _TaskPlayerState extends ConsumerState<_TaskPlayer> {
                 ),
               Expanded(
                 child: ListView(
-                  controller: _scroll,
+                  // Each page is its own list, so each opens at its top.
+                  key: ValueKey(_scoring),
                   padding: kPagePadding,
                   children: _scoring ? _scoringPage() : _workPage(),
                 ),

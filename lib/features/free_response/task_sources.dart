@@ -142,11 +142,16 @@ class _Source extends StatelessWidget {
       children: [
         header,
         Gap.xs,
-        StimulusView(stimulus: part, dense: true),
+        StimulusView(stimulus: _untitled(part), dense: true),
       ],
     );
   }
 }
+
+/// A program without its title, which its card would print again right under
+/// the title that opened it; anything else as it is.
+Stimulus _untitled(Stimulus part) =>
+    part.isCode ? Stimulus(type: part.type, text: part.text) : part;
 
 /// The tappable title of something that opens and closes in place.
 class DisclosureHeader extends StatelessWidget {

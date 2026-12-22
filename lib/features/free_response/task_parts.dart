@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../design/theme.dart';
 import '../../design/widgets.dart';
 import '../../domain/models/free_response.dart';
+import '../lessons/question_view.dart';
 import 'free_response_list_screen.dart';
 import 'task_sources.dart';
 
@@ -128,11 +129,10 @@ class PartToScore extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final essay = task.parts.length == 1;
     final name = essay ? 'Prompt' : partName(task, part);
     final typed = response.trim();
-    return AppCard(
+    final card = AppCard(
       padding: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -154,26 +154,13 @@ class PartToScore extends StatelessWidget {
             ),
           ),
           for (final (i, row) in part.rubric.indexed)
-            CheckboxListTile(
+            _RubricTile(
               key: Key('frq-row-${part.mark(i)}'),
-              value: marks.contains(part.mark(i)),
-              onChanged: (_) => onMark(part.mark(i)),
-              controlAffinity: ListTileControlAffinity.leading,
-              contentPadding: const EdgeInsets.fromLTRB(8, 2, 16, 2),
-              title: Text(
-                row.text,
-                style: const TextStyle(fontSize: 15.5, height: 1.35),
-              ),
-              subtitle: Text(
-                pointsText(row.points),
-                style: TextStyle(
-                  fontFamily: AppTheme.displayFont,
-                  fontWeight: FontWeight.w600,
-                  color: scheme.onSurfaceVariant,
-                ),
-              ),
+              row: row,
+              ticked: marks.contains(part.mark(i)),
+              onTap: () => onMark(part.mark(i)),
             ),
-          if (part.answer.isNotEmpty) ...[
+          if (part.hasAnswer) ...[
             const Divider(height: 1),
             DisclosureHeader(
               key: Key('frq-answer-${part.label}'),
@@ -181,7 +168,7 @@ class PartToScore extends StatelessWidget {
               open: answerOpen,
               onToggle: onToggleAnswer,
             ),
-            if (answerOpen)
+            if (answerOpen && part.answer.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
                 child: Text(
@@ -191,6 +178,69 @@ class PartToScore extends StatelessWidget {
               ),
           ],
         ],
+      ),
+    );
+    final drawn = part.answerStimulus;
+    if (!answerOpen || drawn == null) return card;
+    // Under the card, not in it: a graph needs the full width.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        card,
+        Gap.xs,
+        StimulusView(stimulus: drawn),
+      ],
+    );
+  }
+}
+
+/// A row of the scoring guide with its checkbox, which sits beside the first
+/// line of the text however long the row is.
+class _RubricTile extends StatelessWidget {
+  const _RubricTile({
+    super.key,
+    required this.row,
+    required this.ticked,
+    required this.onTap,
+  });
+
+  final RubricRow row;
+  final bool ticked;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTileTheme(
+      data: const ListTileThemeData(
+        titleAlignment: ListTileTitleAlignment.top,
+        horizontalTitleGap: 4,
+        minVerticalPadding: 4,
+        minTileHeight: 48,
+      ),
+      child: CheckboxListTile(
+        value: ticked,
+        onChanged: (_) => onTap(),
+        controlAffinity: ListTileControlAffinity.leading,
+        visualDensity: VisualDensity.compact,
+        contentPadding: const EdgeInsets.only(left: 8, right: 16),
+        title: Padding(
+          padding: const EdgeInsets.only(top: 9),
+          child: Text(
+            row.text,
+            style: const TextStyle(fontSize: 15.5, height: 1.35),
+          ),
+        ),
+        subtitle: Padding(
+          padding: const EdgeInsets.only(bottom: 6),
+          child: Text(
+            pointsText(row.points),
+            style: TextStyle(
+              fontFamily: AppTheme.displayFont,
+              fontWeight: FontWeight.w600,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
       ),
     );
   }

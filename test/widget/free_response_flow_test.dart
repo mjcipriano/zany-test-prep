@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zany_test_prep/data/local/key_value_store.dart';
 import 'package:zany_test_prep/data/repositories/progress_repository.dart';
+import 'package:zany_test_prep/features/lessons/figure_view.dart';
+import 'package:zany_test_prep/features/lessons/question_view.dart';
 
 import '../helpers/a11y_harness.dart';
 import '../helpers/free_response_fixtures.dart';
@@ -160,6 +162,34 @@ void main() {
     await reveal(tester, find.byType(DataTable));
     expect(find.text(r'$2.85'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('programs show as code in a source list and in an answer', (
+    tester,
+  ) async {
+    await _open(tester, '/free-response/written-tally', examId: 'apcsp');
+    expect(find.byType(CodeCard), findsNothing);
+    await tapKey(tester, 'frq-source-1');
+    expect(find.byType(CodeCard), findsOneWidget);
+    await tapKey(tester, 'frq-show-guide');
+    expect(find.byType(CodeCard), findsNothing);
+    await tapKey(tester, 'frq-answer-B');
+    await reveal(tester, find.byType(CodeCard));
+    expect(find.text('Changed condition'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a drawn answer appears only with the model answer', (
+    tester,
+  ) async {
+    await _open(tester, '/free-response/frq-cart', examId: 'apphysics1');
+    await tapKey(tester, 'frq-show-guide');
+    expect(find.byType(FigureView), findsNothing);
+    await tapKey(tester, 'frq-answer-A(ii)');
+    await reveal(tester, find.byType(FigureView));
+    expect(find.text('Distance as the area under the line'), findsOneWidget);
+    await tapKey(tester, 'frq-answer-A(ii)');
+    expect(find.byType(FigureView), findsNothing);
   });
 
   testWidgets('an exam without tasks shows no entry', (tester) async {
