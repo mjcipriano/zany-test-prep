@@ -85,3 +85,35 @@ Statistics). `tools/dev/measure.py` reads hand-written lists only, so this was m
 * A P-value or an interval printed beside a sample size must be worked out from it.
 * In a sampling-plan item, check a cluster option: if each cluster crosses the variable that matters, it is
   a good plan.
+
+## Blind reading (Calculus AB, Calculus BC, Precalculus)
+
+A second reader answered the 71, 81 and 70 generated questions from a sheet without keys, before opening the
+module. All 222 answers agreed with the keys. (Statistics is not part of this reading.) What the reading, and
+a measurement of 300 draws of every family, found, and what was changed in `hard_calc.py`:
+
+* **Wrong or contradictory text.** A note said a ratio "covers 2 months, not 2". Some explanations printed a
+  hyphen for a minus sign, a division by 1 or "= 8/27 = 8/27". One note used a letter q that the question never named.
+* **Options that gave the answer away.** "Greatest amount in the tank" offered amounts below the starting
+  one; "k > 3" offered values below 3; sines above 1 were offered. In about a quarter of the draws of three
+  families (`angle_sum`, `inverse_trig_range`, `implicit_second`) the answer was the only positive or the only
+  negative option. `val` now never allows that, and allows the only whole number only when nothing else is left.
+* **Settings.** Balloons rising at up to 100 meters per second (now rockets), a cyclist gaining 8 meters per
+  second every second, soup that could reach 250 degrees, rooms at up to 135 degrees, a kiln two degrees from
+  its mean, tides with a period of 4 hours, choirs and nests that tripled every year, a yeast colony measured in years, a
+  lower first price for a large order. Sizes, periods and units are now tied to each setting. These are
+  judgments of what is plausible; no source was consulted.
+* **Filler.** Options one unit from the answer with the note "Substitute back to check" are gone from every
+  family; each was replaced by the result of a named mistake, or dropped. Notes that two options shared (polar
+  points, trigonometric inequalities, tangents, partial fractions) now say what is wrong with each.
+* **One step only.** Three question forms were deepened: y = A sin(kx) now needs k and then A; a growth rate
+  is moved from 2 periods to 3; arccos(sin x) and arcsin(cos x) join arccos(cos x). `log_b` with a factor in front.
+
+The tests now also check the sign rule, the settings of three families, the notes and the minus signs. After
+the changes every family was solved again from its printed text, up to 600 draws each (about 50 for the two
+slowest), with no mismatch, and all 222 regenerated questions were solved from the stored text. The new draws
+were skimmed with their keys in view, not answered blind.
+
+Left as they are: a few forms stay close to one idea (a limit of f(g(x)) with g constant, a value of k for which
+a rational equation has no solution, a vertical shift of a logarithm); in `speeding_up` the right answer is always
+two intervals; in `series_by_terms` the nth term test is right in two draws of three.
