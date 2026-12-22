@@ -66,7 +66,9 @@ def _f_prime():
 
 def _f_segments():
     return G.piecewise("Graph of f", "x", "y", (-4, 8, 1), (-5, 5, 1),
-                       [([(-4, 0), (-2, 4), (2, 4), (6, -4), (8, 0)], "closed", "closed")], name="f")
+                       [([(-4, 0), (-2, 4), (2, 4), (6, -4), (8, 0)], "closed", "closed")], name="f",
+                       alt=("The graph of f is four line segments joining (−4, 0), (−2, 4), (2, 4), (6, −4) and (8, 0) in order, with a filled "
+                            "dot at each end. Horizontal axis: x, −4 to 8. Vertical axis: y, −5 to 5."))
 
 
 def _region_bc():
@@ -92,7 +94,7 @@ def _wave(name, f, end, y, pts, alt):
     mid = pts[1][1]
     return G.graph(f"Graph of {name}", "t", f"{name}(t)", G.axis(0, end, ticks=[0]), G.axis(*y, ticks=[0]),
                    lines=[G.fn("", f, 0, end, n=48)], hlines=[{"y": mid, "label": "Midline"}],
-                   points=[G.point(t, v, letter, label_pos=where) for (t, v), letter, where in zip(pts, "FGJKP", ("ne", "se", "n", "ne", "s"))]
+                   points=[G.point(t, v, letter, label_pos=where) for (t, v), letter, where in zip(pts, "FGJKP", ("se", "se", "n", "ne", "s"))]
                    if pts[0][1] < mid else
                    [G.point(t, v, letter, label_pos=where) for (t, v), letter, where in zip(pts, "FGJKP", ("ne", "ne", "s", "se", "n"))],
                    alt=alt)
@@ -784,7 +786,7 @@ PRE = [
                  "The midline is halfway between 36 and 52, at 44. One cycle takes 6 seconds, so the points are 1.5 seconds apart.\n"
                  "F(0, 36), G(1.5, 44), J(3, 52), K(4.5, 44), P(6, 36)."),
             part("B", "Write h(t) in the form a sin(b(t + c)) + d by finding a, b, c and d.",
-                 ["Gives the vertical constants: a = 8 and d = 44.",
+                 ["Gives the vertical constants: a = 8 and d = 44. Accept a = −8 if the shift in the next row fits it.",
                   "Gives the horizontal constants: b = π/3 and c = −1.5. Accept c = −1.5 plus any whole multiple of 6. Accept a = −8 with c = 1.5 (plus "
                   "any multiple of 6) if the four constants together give the graph."],
                  "a = (52 − 36)/2 = 8 and d = (52 + 36)/2 = 44.\n"
@@ -855,7 +857,7 @@ PRE = [
                  "The midline is halfway between 80 and −40, at 20. One cycle takes 20 seconds, so the points are 5 seconds apart.\n"
                  "F(0, 80), G(5, 20), J(10, −40), K(15, 20), P(20, 80)."),
             part("B", "Write A(t) in the form a sin(b(t + c)) + d by finding a, b, c and d.",
-                 ["Gives the vertical constants: a = 60 and d = 20.",
+                 ["Gives the vertical constants: a = 60 and d = 20. Accept a = −60 if the shift in the next row fits it.",
                   "Gives the horizontal constants: b = π/10 and c = 5. Accept c = 5 plus any whole multiple of 20, such as −15. Accept a = −60 with "
                   "c = −5 (plus any multiple of 20) if the four constants together give the graph."],
                  "a = (80 − (−40))/2 = 60 and d = (80 + (−40))/2 = 20.\n"
@@ -905,7 +907,8 @@ STAT = [
                  ["Explains the source of the bias in context: riders choose for themselves whether to answer, or only riders who use the app can "
                   "answer, or the wording pushes toward complaints, so those who answer probably differ from riders as a whole.",
                   "Gives a direction that follows from the reason: riders with long waits are more likely to answer, so the estimate is likely to be "
-                  "too high. “It is biased” without a direction does not earn this point."],
+                  "too high. “Too low” earns the point only with a reason that leads there, such as app users who time their arrival and wait less. "
+                  "“It is biased” without a direction does not earn this point."],
                  "Riders decide for themselves whether to answer, and the question begins by asking whether they are tired of waiting. Riders who have "
                  "just had a long wait are more likely to answer than riders whose bus came quickly. The waiting times that are collected will "
                  "tend to be longer than those of riders in general, so the mean from Plan 2 is likely to be greater than the true mean waiting time "
@@ -985,7 +988,8 @@ STAT = [
                  ["Compares the centers with a comparing word: the median for Sensor A (24.5 seconds) is less than the median for Sensor B (26 seconds). "
                   "Saying that the two means are about the same is also accepted.",
                   "Compares the variability with a comparing word: the times for Sensor A vary more (IQR 4.5 against 3, range 17 against 8, or standard "
-                  "deviation 4.29 against 2.05). Two lists of numbers with no comparison earn neither point."],
+                  "deviation 4.29 against 2.05). Quartiles read from the box plot to within about half a second are accepted. "
+                  "Two lists of numbers with no comparison earn neither point."],
                  "The median time for Sensor A, 24.5 seconds, is less than the median time for Sensor B, 26 seconds, so a typical run was faster with "
                  "Sensor A. The times for Sensor A vary more than those for Sensor B: the IQR is 4.5 seconds for A and only 3 seconds for B, and the range is "
                  "17 seconds for A and 8 seconds for B."),
@@ -1013,7 +1017,7 @@ STAT = [
         "id": "stat-swimsuit-test", "kind": "Inference",
         "title": "Does the new suit save time?", "minutes": 22, "skill": "stat_t_tests", "calculator": True, "directions": STATS,
         "stimulus": together("Does the new suit save time?",
-                             words("The study", "A swimming league has 160 swimmers who race the 400-yard freestyle. A coach chooses 10 of them at random. Each "
+                             words("The study", "A swimming league has 160 swimmers who race the 500-yard freestyle. A coach chooses 10 of them at random. Each "
                                    "swimmer swims the race twice, a week apart, once in the old suit and once in the new suit. A coin toss decides which suit "
                                    "each swimmer wears first. The table gives the times in seconds and the difference, old minus new. The coach wants to "
                                    "know whether there is convincing evidence, at the α = 0.05 level, that the league's swimmers are faster, on average, in "
@@ -1035,7 +1039,7 @@ STAT = [
                   "Defines μ as the mean difference in time, old minus new, for all 160 swimmers in the league. A definition about the 10 swimmers does "
                   "not earn the point."],
                  "A paired t-test: a one-sample t-test for a population mean difference.\n"
-                 "Let μ be the mean difference in 400-yard time (old suit minus new suit), in seconds, for all the swimmers in the league who race "
+                 "Let μ be the mean difference in 500-yard time (old suit minus new suit), in seconds, for all the swimmers in the league who race "
                  "this event.\nH₀: μ = 0\nHₐ: μ > 0"),
             part("C", "Check the conditions for inference and carry out the test. Give the test statistic, the degrees of freedom and the p-value.",
                  ["Randomness: the 10 swimmers were chosen at random from the league, and 10 is not more than 10% of 160. “Random: yes” does not earn the "
@@ -1054,7 +1058,7 @@ STAT = [
                   "Concludes in context that there is convincing evidence that the mean time of the league's swimmers is less in the new suit. “This proves "
                   "that the new suit is faster” does not earn the point."],
                  "Because the p-value of about 0.002 is less than α = 0.05, we reject H₀. There is convincing evidence that, for all swimmers in the league "
-                 "who race this event, the mean 400-yard time is less in the new suit than in the old suit."),
+                 "who race this event, the mean 500-yard time is less in the new suit than in the old suit."),
             part("E", "Given your conclusion in part D, which type of error could the coach have made, Type I or Type II? Describe a consequence of that "
                       "error in this context.",
                  ["Names a Type I error with a consequence that fits: the league pays for new suits that do not lower the mean time. If the student's "
@@ -1102,7 +1106,8 @@ STAT = [
                  ["Names a one-sample z-interval for a proportion and checks its conditions with numbers: a random sample, 150 is less than 10% of 4,200, and "
                   "the 60 cash and 90 other receipts are both at least 10.",
                   "Gives the interval (0.322, 0.478). Endpoints rounded to two places, 0.32 and 0.48, are accepted if the formula is shown.",
-                  "Interprets it: we are 95% confident that the interval captures the proportion of all the summer's receipts paid in cash. “There is a "
+                  "Interprets it with the confidence level, both endpoints and the population: we are 95% confident that the interval from 0.322 to 0.478 "
+                  "captures the proportion of all the summer's receipts paid in cash. “There is a "
                   "95% probability that the proportion is in the interval” does not earn the point."],
                  "Use a one-sample z-interval for a population proportion. The receipts are a random sample, 150 is less than 10% of 4,200, and there are 60 "
                  "cash receipts and 90 others, both at least 10.\n"
