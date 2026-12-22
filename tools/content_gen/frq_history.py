@@ -1026,9 +1026,10 @@ APEURO = [
           _text("Document 5", "Clementina Black, British campaigner for women workers, Sweated Industry and the Minimum Wage, 1907", "black"),
           _table("Document 6", "First national laws on insurance for sickness, accident and old age in five countries, 1883–1911. “Accident” means insurance or "
                                "compensation for injury at work. The table does not show every law.",
-                 ["Country", "Laws"],
-                 [["Germany", "Sickness 1883, accident 1884, old age 1889"], ["Austria", "Accident 1887, sickness 1888"], ["Norway", "Accident 1894"],
-                  ["Britain", "Accident 1897, old age 1908, sickness 1911"], ["France", "Accident 1898, old age 1910"]]),
+                 ["Year", "Country", "Law"],
+                 [["1883", "Germany", "Sickness"], ["1884", "Germany", "Accident"], ["1887", "Austria", "Accident"], ["1888", "Austria", "Sickness"],
+                  ["1889", "Germany", "Old age"], ["1894", "Norway", "Accident"], ["1897", "Britain", "Accident"], ["1898", "France", "Accident"],
+                  ["1908", "Britain", "Old age"], ["1910", "France", "Old age"], ["1911", "Britain", "Sickness"]]),
           _text("Document 7", "Letter from a member of the Women's Co-operative Guild, a British organization of working-class wives, written in reply to questions from the Guild and "
                               "published in Maternity: Letters from Working-Women, 1915", "guild")],
          """Makes a claim that can be defended about how far Europeans accepted this responsibility, with a line of reasoning. Example: “By 1914 most governments had accepted a limited

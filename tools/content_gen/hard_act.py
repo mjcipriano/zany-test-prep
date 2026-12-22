@@ -1145,7 +1145,7 @@ def lg_scale(rng, d):
         k = (hi - lo) // 10
         return nums(rng, f"The loudness L of a sound, in decibels, is L = 10 log(I/c), where I is the intensity of the sound, c is a constant, and the logarithm has base 10. The loudness of one sound is {hi} decibels, and that of a second sound is {lo} decibels. The intensity of the first sound is how many times the intensity of the second?", 10 ** k,
                     [(hi - lo, "That is the difference in decibels; the intensities differ by a power of 10."), (F(hi, lo), "The loudnesses are logarithms, so their ratio is not the ratio of the intensities."), (k, f"That is the exponent: the factor is 10{sup(k) if k > 1 else ''}."), (10 * k, f"The factor is 10 to the power {k}, not 10 times {k}."), (10 ** (k + 1), f"Divide the {hi - lo} decibels by 10 before using the difference as an exponent."), (10 ** (k - 1) if k > 1 else None, "The exponent is one too small.")],
-                    f"Subtract: {hi} − {lo} = 10 log(I₁/I₂), so log(I₁/I₂) = {k} and I₁/I₂ = 10{sup(k)} = {n(10 ** k)}. The constant c cancels.")
+                    f"The difference, {hi} − {lo}, is 10 log(I₁/I₂), so log(I₁/I₂) = {k} and I₁/I₂ = 10{sup(k)} = {n(10 ** k)}. The constant c cancels.")
     k, c = rng.choice([(2, 3), (3, 2), (2, 5), (3, 4), (2, 4), (4, 2), (3, 5)])
     first = rng.randint(20, 60)
     return nums(rng, f"On a certain scale, a signal of strength S has a rating of R = {c} log(S), where the logarithm has base 10. One signal has a rating of {first}. What is the rating of a signal {10 ** k:,} times as strong?", first + c * k,

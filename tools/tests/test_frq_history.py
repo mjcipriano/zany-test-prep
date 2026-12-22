@@ -220,10 +220,11 @@ class NumberTests(unittest.TestCase):
 
     def test_insurance_laws(self):
         """The table claims no gaps (a dash would say that a country had no law), and the essay's years are in it."""
-        rows = dict(task("dbq-state-and-workers")["stimulus"]["parts"][5]["table"]["rows"])
-        self.assertNotIn("—", " ".join(rows.values()))
-        self.assertIn("old age 1889", rows["Germany"])
-        self.assertIn("old age 1908, sickness 1911", rows["Britain"])
+        rows = [tuple(r) for r in task("dbq-state-and-workers")["stimulus"]["parts"][5]["table"]["rows"]]
+        self.assertNotIn("—", " ".join(c for r in rows for c in r))
+        self.assertEqual(rows, sorted(rows, key=lambda r: r[0]))
+        for law in (("1889", "Germany", "Old age"), ("1908", "Britain", "Old age"), ("1911", "Britain", "Sickness")):
+            self.assertIn(law, rows)
         self.assertIn("no national pension until 1908 and no sickness insurance until 1911", " ".join(part("dbq-state-and-workers", "A")["answer"].split()))
 
     def test_outside_evidence_differs_from_context(self):

@@ -402,6 +402,9 @@ def solve_function(q) -> Optional[Expect]:
     p = q["prompt"]
     if q.get("stimulus"):
         return None
+    names = [m.group(1) for m in _FDEF.finditer(p)]
+    if len(names) != len(set(names)):       # defined in pieces, one rule for each part of the domain
+        return None
     defs = _function_defs(p)
     if not defs:
         return None

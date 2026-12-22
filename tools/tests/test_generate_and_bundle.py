@@ -5,6 +5,7 @@ import random
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from tools.tests import helpers
@@ -102,7 +103,8 @@ class StubBuilderTests(unittest.TestCase):
     def test_bank_is_deduplicated_against_lessons_and_itself(self):
         b = gen.Builder(self._plan("sat"), self.families, self.teaching)
         b.build_lessons()
-        b.build_bank()
+        with mock.patch.object(gen.ap_data, "load", return_value={}):     # the real hard questions are not the stub's
+            b.build_bank()
         util.set_option_count(4)
         self.assertEqual(len(b.bank_files), 3)
         bank = [q for _, qs in b.bank_files.values() for q in qs]
