@@ -20,8 +20,11 @@ from . import figures as F
 from .ap_core import passage, table
 
 
-def _part(label, prompt, answer, *rows):
-    return {"label": label, "prompt": prompt, "rubric": [{"points": 1, "text": r} for r in rows], "answer": answer}
+def _part(label, prompt, answer, *rows, drawn=None):
+    part = {"label": label, "prompt": prompt, "rubric": [{"points": 1, "text": r} for r in rows], "answer": answer}
+    if drawn:
+        part["answer_stimulus"] = drawn
+    return part
 
 
 def _set(title, *parts):
@@ -38,6 +41,202 @@ def _econ(id, kind, title, skill, minutes, parts, tips, stimulus=None):
     if stimulus:
         task["stimulus"] = stimulus
     return task
+
+
+
+# ------------------------------------------------------------- the graphs of the economics model answers
+#
+# Drawn the way a student draws them: no numbers and no grid, only the names that the rubric asks for on the
+# axes. Straight lines are (slope, height at zero), so every crossing is computed and none is typed.
+
+def _st(label, eq, x0, x1, **style):
+    return F.line(label, [(x, round(eq[0] * x + eq[1], 3)) for x in (x0, x1)], **style)
+
+
+def _up(label, x, top=9.6):
+    return F.line(label, [(x, 0), (x, top)])
+
+
+def _meet(a, b):
+    x = (b[1] - a[1]) / (a[0] - b[0])
+    return round(x, 3), round(a[0] * x + a[1], 3)
+
+
+def _move(a, b):
+    """An arrow that shows which way a curve moves."""
+    return F.line("", [a, b], arrows="end", color="ink")
+
+
+def _sketch(caption, x_label, y_label, x_names, y_names, lines, alt, *, drops=(), dots=(), regions=(), notes=(), top=10, right=10):
+    """``x_names`` and ``y_names`` are (place, name) on an axis; ``drops`` are points joined to both axes by dashed lines."""
+    return F.stimulus(F.graph(caption, x_label, y_label, F.axis(0, right, ticks=x_names), F.axis(0, top, ticks=y_names), lines=lines,
+                              points=[F.point(x, y, *name) for x, y, *name in dots], regions=regions, notes=notes, grid=False, alt=alt,
+                              guides=[{"x": x, "y": y} for x, y in drops]))
+
+
+def _recession():
+    ad, sras, yf = (-1, 9), (1, 1), 6.3
+    y1, pl1 = _meet(ad, sras)
+    return _sketch("Norvania in a recession", "Real GDP", "Price level", [(y1, "Y1"), (yf, "Yf")], [(pl1, "PL1")],
+                   [_st("AD", ad, 0.5, 8.3), _st("SRAS", sras, 0.5, 8), _up("LRAS", yf)],
+                   "AD slopes down and SRAS slopes up. They cross at real GDP Y1 and price level PL1. LRAS is a vertical line at Yf, to the "
+                   "right of Y1.", drops=[(y1, pl1)])
+
+
+def _loanable():
+    d1, d2, s = (-1, 9), (-1, 12), (1, 1)
+    (q1, r1), (q2, r2) = _meet(d1, s), _meet(d2, s)
+    return _sketch("The market for loanable funds", "Quantity of loanable funds", "Real interest rate", [(q1, "Q1"), (q2, "Q2")],
+                   [(r1, "r1"), (r2, "r2")], [_st("D1", d1, 0.5, 8), _st("D2", d2, 2.5, 9.3, dashed=True), _st("S", s, 0.5, 8.2), _move((6.3, 3), (8.7, 3))],
+                   "D1 slopes down and S slopes up. They cross at quantity Q1 and real interest rate r1. An arrow points right from D1 to D2, a "
+                   "dashed curve. D2 crosses S at the larger quantity Q2 and the higher rate r2.", drops=[(q1, r1), (q2, r2)])
+
+
+def _reserves():
+    slope, low, high, sr = (-1.6, 11), 3, 5, 7.2
+    bend = lambda rate: round((rate - slope[1]) / slope[0], 3)
+    demand = lambda name, rate, **style: F.line(name, [(1.2, slope[0] * 1.2 + slope[1]), (bend(rate), rate), (9.6, rate)], **style)
+    return _sketch("The reserve market", "Quantity of reserves", "Policy rate", [(sr, "Q1")], [(low, "PR1"), (high, "PR2")],
+                   [demand("DR1", low), demand("DR2", high, dashed=True), _up("SR", sr), _move((8.4, 3.2), (8.4, 4.8))],
+                   "DR1 slopes down and then becomes flat at PR1. DR2, dashed, follows the same slope and becomes flat at the higher rate PR2. An "
+                   "arrow points up from the flat part of DR1 to the flat part of DR2. SR is one vertical line at Q1, and it crosses both curves "
+                   "where they are flat.")
+
+
+def _phillips():
+    now, natural, expected = (5, 5), 6.5, 3
+    slope = (now[1] - expected) / (now[0] - natural)
+    sr = (slope, now[1] - slope * now[0])
+    return _sketch("Tavara's Phillips curves", "Unemployment rate", "Inflation rate", [(now[0], "5%"), (natural, "6.5%")],
+                   [(expected, "3%"), (now[1], "5%")], [_st("SRPC", sr, 2.4, 8.1), _up("LRPC", natural)],
+                   "LRPC is a vertical line at 6.5% unemployment. SRPC slopes down and crosses LRPC at 3% inflation. Point X is on SRPC, to the left "
+                   "of LRPC, at 5% unemployment and 5% inflation.", drops=[now, (natural, expected)], dots=[(*now, "X")])
+
+
+def _supply_shock():
+    ad, s1, s2 = (-1, 11), (1, -1), (1, 2)
+    (yf, pl1), (y2, pl2) = _meet(ad, s1), _meet(ad, s2)
+    return _sketch("Higher energy prices in Ostria", "Real GDP", "Price level", [(y2, "Y2"), (yf, "Yf")], [(pl1, "PL1"), (pl2, "PL2")],
+                   [_st("AD", ad, 1.7, 9.3), _st("SRAS1", s1, 1.5, 9), _st("SRAS2", s2, 0.4, 7, dashed=True), _up("LRAS", yf), _move((3.8, 3.1), (1.4, 3.1))],
+                   "AD slopes down, SRAS1 slopes up and LRAS is a vertical line at Yf. All three meet at price level PL1. An arrow points left from "
+                   "SRAS1 to SRAS2, a dashed curve. SRAS2 crosses AD at Y2, to the left of Yf, and at the higher price level PL2.",
+                   drops=[(yf, pl1), (y2, pl2)])
+
+
+def _money():
+    md, m1, m2 = (-1, 9.5), 3.8, 6.4
+    i1, i2 = (round(md[0] * m + md[1], 3) for m in (m1, m2))
+    return _sketch("The money market in Ostria", "Quantity of money", "Nominal interest rate", [(m1, "M1"), (m2, "M2")], [(i1, "i1"), (i2, "i2")],
+                   [_st("MD", md, 0.8, 8.8), _up("MS1", m1), _up("MS2", m2), _move((4.1, 7.6), (6.1, 7.6))],
+                   "MD slopes down. MS1 is a vertical line at M1 and crosses MD at the rate i1. An arrow points right from MS1 to MS2, a vertical "
+                   "line at the larger quantity M2. MS2 crosses MD at the lower rate i2.", drops=[(m1, i1), (m2, i2)])
+
+
+def _ferry(step):
+    """The monopoly graph after part A(i), A(ii), A(iii) or A(iv): each part adds to the one before."""
+    d, mr, mc, fixed = (-1, 10), (-2, 10), (1, 1), 8           # ATC = fixed/x + 1 + x/2 goes with this MC
+    qm, cross = _meet(mr, mc)
+    pm, (qs, ps) = d[0] * qm + d[1], _meet(d, mc)
+    atc = lambda x: fixed / x + mc[1] + mc[0] * x / 2
+    unit = round(atc(qm), 3)
+    x_names, y_names, drops, regions = [(qm, "Qm")], [(0, "0")], [], []
+    lines = [_st("D", d, 0, 9.3), _st("MR", mr, 0, 4.8), _st("MC", mc, 0.4, 7.8)]
+    alt = ("D slopes down. MR starts at the same height on the vertical axis and falls more steeply, below D. MC slopes up. MC crosses MR "
+           "above Qm on the horizontal axis.")
+    if step >= 2:
+        y_names, drops = [(pm, "Pm")], [(qm, pm)]
+        alt += " Straight up from Qm, D is at the price Pm, above the point where MC crosses MR."
+    if step >= 3:
+        y_names.append((unit, "C"))
+        lines.append(F.fn("ATC", atc, 1.05, 9.2, n=24))
+        drops.append((qm, unit))
+        regions = [F.area([(0, unit), (qm, unit), (qm, pm), (0, pm)], label="Profit", label_at=(0.75, (unit + pm) / 2))]
+        alt += (" ATC is U-shaped and MC crosses it at its lowest point. At Qm, ATC is at C, below Pm. The rectangle from the vertical axis to Qm "
+                "between C and Pm is shaded and labeled Profit.")
+    if step >= 4:
+        x_names.append((qs, "Qs"))
+        alt += " MC crosses D above Qs, to the right of Qm."
+    out = _sketch("Brightwell Ferries", "Passengers", "Price and cost ($)", x_names, y_names, lines, alt, drops=drops, regions=regions)
+    if step == 1 or step >= 4:                                 # no price is asked for here, so the dashed line drops to the quantity only
+        x, y = (qm, cross) if step == 1 else (qs, ps)
+        out["figure"]["lines"].append(F.line("", [(x, y), (x, 0)], style="dashed", color="ink"))
+    return out
+
+
+def _hiring():
+    d, s, l1 = (-1, 9), (1, 1), 4
+    x, wage = _meet(d, s)
+    assert x == l1                                             # so one falling line serves for the market and for the shop
+    market = _sketch("The labor market", "Quantity of labor", "Wage", [(x, "L1")], [(wage, "$70")],
+                     [_st("DL", d, 0.5, 8), _st("SL", s, 0.5, 8)],
+                     "Labor market: DL slopes down and SL slopes up. They cross at a wage of $70 and a quantity of labor L1.", drops=[(x, wage)])
+    shop = _sketch("Paloma's shop", "Quantity of labor (workers)", "Wage", [(l1, "4")], [(wage, "$70")],
+                   [_st("MRP", d, 0.5, 8), F.line("SL = MFC", [(0, wage), (9.6, wage)], label_at=(8.2, wage + 0.7))],
+                   "Paloma's shop: SL = MFC is a horizontal line at the same wage, $70. MRP slopes down and crosses it at 4 workers.", drops=[(l1, wage)])
+    return _set("Two graphs, to be drawn side by side", market, shop)
+
+
+def _lake():
+    d, mpc, tax = (-3, 35), (3, 5), 6                          # bags in ten thousands, dollars a bag
+    msc = (mpc[0], mpc[1] + tax)
+    (qm, pm), (qs, ps) = _meet(d, mpc), _meet(d, msc)
+    return _sketch("The market for lawn fertilizer", "Quantity of bags", "Price ($)", [(qs, "Qs"), (qm, "Qm")], [(pm, "Pm"), (ps, "Ps")],
+                   [_st("D = MSB", d, 0.6, 7.6, label_at=(7.6, 15.5)), _st("S = MPC", mpc, 0.6, 7.4, label_at=(7.9, 24)), _st("MSC", msc, 0.6, 7.4), _move((6.7, mpc[0] * 6.7 + mpc[1] + 0.6), (6.7, msc[0] * 6.7 + msc[1] - 0.6))],
+                   "D = MSB slopes down and S = MPC slopes up. They cross at quantity Qm and price Pm. MSC runs above S = MPC and parallel to it; an arrow "
+                   "between them is labeled $6. MSC crosses D = MSB at the smaller quantity Qs and the higher price Ps.",
+                   drops=[(qm, pm), (qs, ps)], notes=[{"x": 7.15, "y": 28.6, "text": "$6"}], top=40, right=9)
+
+
+# A tulip grower's average variable cost a − bx + cx² and fixed cost; MC follows from them, so it passes through both minimums.
+TULIP = {"a": 4.5, "b": 0.8, "c": 0.08, "fixed": 22.5, "q1": 6.5, "q2": 7.5}
+
+
+def _tulip_costs():
+    a, b, c, fixed = (TULIP[k] for k in ("a", "b", "c", "fixed"))
+    avc = lambda x: a - b * x + c * x * x
+    return avc, (lambda x: avc(x) + fixed / x), (lambda x: a - 2 * b * x + 3 * c * x * x)
+
+
+def _tulip_market(shifted=False):
+    _, _, mc = _tulip_costs()
+    p1, p2 = round(mc(TULIP["q1"]), 3), round(mc(TULIP["q2"]), 3)
+    d = (-1, p1 + 5)
+    s1 = (1, p1 - 5)
+    x2 = d[1] - p2
+    s2 = (1, p2 - x2)
+    x_names, y_names, drops = [(5, "Q1")], [(p1, "P1")], [(5, p1)]
+    lines = [_st("D", d, 0.4, 8.6), _st("S1", s1, 1.2, 9)]
+    alt = "Tulip market: D slopes down and S1 slopes up. They cross at quantity Q1 and price P1."
+    if shifted:
+        x_names.append((round(x2, 3), "Q2"))
+        y_names.append((p2, "P2"))
+        drops.append((round(x2, 3), p2))
+        lines += [_st("S2", s2, 0.2, 6.4, dashed=True), _move((7.6, 7.2), (4.8, 7.2))]
+        alt += " An arrow points left from S1 to S2, a dashed curve. S2 crosses D at the smaller quantity Q2 and the higher price P2."
+    return _sketch("The tulip market", "Quantity of tulips", "Price", x_names, y_names, lines, alt, drops=drops)
+
+
+def _tulip_grower(step):
+    """The grower's graph after part A(i), A(ii), A(iii) or A(iv)."""
+    avc, atc, mc = _tulip_costs()
+    q1 = TULIP["q1"]
+    p1, unit = round(mc(q1), 3), round(atc(q1), 3)
+    x_names, y_names, drops, regions = [(0, "0")], [(p1, "P1")], [], []
+    lines = [F.line("P1 = MR = D", [(0, p1), (9.8, p1)], label_at=(1.9, p1 + 0.6) if step < 3 else (1.7, p1 - 0.6))]
+    alt = "Typical grower: P1 = MR = D is a horizontal line at the market price P1."
+    if step >= 2:
+        x_names, drops = [(q1, "q1")], [(q1, p1)]
+        lines.append(F.fn("MC", mc, 3.4, 9.1, n=20))
+        alt += " MC rises and crosses that line above the quantity q1."
+    if step >= 3:
+        lines += [F.fn("ATC", atc, 3.4, 9.6, n=20), F.fn("AVC", avc, 2.4, 9.2, n=20, label_at=(8.9, avc(8.9) - 0.7))]
+        alt += (" ATC and AVC are U-shaped, with ATC higher, and MC crosses each at its lowest point. At q1, ATC is above P1 and AVC is below it.")
+    if step >= 4:
+        y_names.append((unit, "C"))
+        drops.append((q1, unit))
+        regions = [F.area([(0, p1), (q1, p1), (q1, unit), (0, unit)], label="Loss", label_at=(1.9, (p1 + unit) / 2))]
+        alt += " The value of ATC at q1 is marked C. The rectangle from the vertical axis to q1 between P1 and C is shaded and labeled Loss."
+    return _sketch("A typical grower", "Quantity of tulips", "Price and cost", x_names, y_names, lines, alt, drops=drops, regions=regions)
 
 
 LONG, SHORT = "Long Free-Response Question", "Short Free-Response Question"
@@ -58,7 +257,7 @@ MACRO = [
               "Axes labeled price level and real GDP (or real output), a downward-sloping AD, an upward-sloping SRAS, and Y1 and PL1 "
               "marked at their intersection. Do not accept “price” and “quantity” as the axis labels: those belong to a single market.",
               "A vertical LRAS to the right of Y1, labeled Yf where it meets the horizontal axis. Do not accept an LRAS that passes "
-              "through the AD-SRAS intersection or stands to its left."),
+              "through the AD-SRAS intersection or stands to its left.", drawn=_recession()),
         _part("B(i)", "Suppose the government raises its purchases of goods and services to close the output gap, and the price level "
                       "does not change. Calculate the smallest increase in government spending that would close the gap. Show your work.",
               "Spending multiplier = 1 ÷ (1 − 0.75) = 1 ÷ 0.25 = 4. Increase in spending = $120 billion ÷ 4 = $30 billion.",
@@ -80,7 +279,7 @@ MACRO = [
               "curve, and the first equilibrium rate marked on the axis. Do not accept “nominal interest rate” or “quantity of money.”",
               "Demand shifts to the right and the new equilibrium real interest rate is marked above the first. Also accept a leftward "
               "shift of supply (government borrowing treated as lower national saving) that leads to a higher rate. Shifting both curves "
-              "does not earn the point."),
+              "does not earn the point.", drawn=_loanable()),
         _part("D(i)", "Based only on the change in the real interest rate you showed in part C, what happens to private firms' spending on "
                       "plant and equipment? Explain.",
               "It falls. A higher real interest rate raises the cost of borrowing to buy equipment, or the return given up by a firm "
@@ -122,7 +321,7 @@ MACRO = [
               "flattens, with supply crossing the flat part at PR1. Do not accept a crossing on the downward-sloping part: that "
               "shows limited reserves.",
               "The flat part of demand moves up and PR2 is marked above PR1 where the same supply curve crosses it. Do not accept a "
-              "higher rate reached by shifting the supply of reserves."),
+              "higher rate reached by shifting the supply of reserves.", drawn=_reserves()),
         _part("C", "In the short run, how does the change in the policy rate affect real output in Kestria? Explain.",
               "Real output falls. Other short-term interest rates rise along with the policy rate, so borrowing costs more. Firms invest "
               "less and households buy fewer homes and cars on credit. Aggregate demand falls, and output falls with it in the short run.",
@@ -149,7 +348,7 @@ MACRO = [
               "expected rate of inflation. Point X lies on SRPC, up and to the left of that crossing, at 5% unemployment and 5% inflation.",
               "Axes labeled inflation rate and unemployment rate, a downward-sloping SRPC, and a vertical LRPC marked 6.5%.",
               "Point X on the SRPC, to the left of the LRPC, at 5% unemployment and 5% inflation. If your answer to part A was wrong, "
-              "accept point X plotted at that rate, on the correct side of 6.5%."),
+              "accept point X plotted at that rate, on the correct side of 6.5%.", drawn=_phillips()),
         _part("C", "Suppose the government and the central bank take no action. In the long run, what will happen to the short-run Phillips "
                    "curve? Explain.",
               "It will shift to the right (upward). Prices have been rising by 5% when people expected 3%, so workers and firms raise the "
@@ -178,7 +377,7 @@ MACRO = [
               "Axes labeled price level and real GDP (or real output), with a downward-sloping AD, an upward-sloping SRAS and a vertical "
               "LRAS all meeting at one point, marked PL1 and Yf.",
               "SRAS shifts to the left, with PL2 marked above PL1 and Y2 to the left of Yf where the new SRAS crosses the same AD curve. "
-              "Do not accept a shift of AD or LRAS."),
+              "Do not accept a shift of AD or LRAS.", drawn=_supply_shock()),
         _part("B", "After the change you showed in part A, is Ostria's actual unemployment rate greater than, less than or equal to its "
                    "natural rate?",
               "It is greater than the natural rate, because output is below the full-employment level.",
@@ -194,7 +393,7 @@ MACRO = [
               "Axes labeled nominal interest rate and quantity of money, a downward-sloping money demand curve, a vertical money supply "
               "curve, and the first equilibrium rate marked on the axis.",
               "The money supply shifts to the right and the new equilibrium rate is marked below the first. If you wrote that the bank sells "
-              "bonds in part C(i), a leftward shift and a higher rate earns this point."),
+              "bonds in part C(i), a leftward shift and a higher rate earns this point.", drawn=_money()),
         _part("C(iii)", "What happens to the price of bonds that were issued before the change in the interest rate? Explain.",
               "Their price rises. An old bond keeps paying the fixed interest it was issued with. New bonds now pay less, so buyers "
               "will offer more for the old ones, until the yield on the two is the same.",
@@ -237,18 +436,18 @@ MICRO = [
               "down. Marginal revenue, MR, starts at the same point on the vertical axis and falls more steeply, so it lies below D. "
               "Marginal cost, MC, slopes up. A dashed line drops from the point where MC crosses MR to Qm on the horizontal axis.",
               "Labeled axes, a downward-sloping demand curve with MR below it, a rising MC, and Qm on the horizontal axis directly below "
-              "the point where MR = MC. Do not accept Qm placed where MC crosses demand."),
+              "the point where MR = MC. Do not accept Qm placed where MC crosses demand.", drawn=_ferry(1)),
         _part("A(ii)", "On your graph, label the profit-maximizing price Pm.",
               "From Qm, go straight up past the MR-MC crossing to the demand curve, then left to the vertical axis. That height is Pm.",
-              "Pm on the vertical axis, read from the demand curve above Qm. Do not accept the height at which MR and MC cross."),
+              "Pm on the vertical axis, read from the demand curve above Qm. Do not accept the height at which MR and MC cross.", drawn=_ferry(2)),
         _part("A(iii)", "On your graph, draw the average total cost curve and shade the area that represents Brightwell's economic profit.",
               "ATC is U-shaped, MC crosses it at its lowest point, and at Qm it lies below the demand curve. The shaded rectangle has Pm "
-              "as its top edge, the value of ATC at Qm as its bottom edge, the vertical axis on its left and Qm on its right.",
+              "as its top edge, the value of ATC at Qm (C in the figure) as its bottom edge, the vertical axis on its left and Qm on its right.",
               "An ATC curve that is below demand at Qm, AND a shaded rectangle from zero to Qm between Pm and ATC at Qm. Do not accept a "
-              "rectangle whose bottom edge is at the minimum of ATC (unless that is at Qm) or at the MR-MC crossing."),
+              "rectangle whose bottom edge is at the minimum of ATC (unless that is at Qm) or at the MR-MC crossing.", drawn=_ferry(3)),
         _part("A(iv)", "On your graph, label the allocatively efficient number of passengers Qs.",
               "Qs is on the horizontal axis directly below the point where MC crosses the demand curve. It is to the right of Qm.",
-              "Qs on the horizontal axis below the intersection of MC and demand, to the right of Qm."),
+              "Qs on the horizontal axis below the intersection of MC and demand, to the right of Qm.", drawn=_ferry(4)),
         _part("B", "At Qm, is the demand for ferry trips elastic, inelastic or unit elastic? Explain.",
               "Elastic. Brightwell chooses the quantity at which MR = MC. Marginal cost is above zero there, so marginal revenue is too. "
               "When marginal revenue is positive, a lower price brings in more total revenue, and that happens only where demand is elastic.",
@@ -306,7 +505,7 @@ MICRO = [
               "Market graph: axes labeled wage and quantity of labor, a downward-sloping demand, an upward-sloping supply, and the $70 wage "
               "and the market quantity marked at their intersection.",
               "Shop graph: a horizontal labor supply (MFC) line at the same $70 wage, a downward-sloping demand (MRP) curve, and the number "
-              "of workers from part B marked below their intersection. Do not accept an upward-sloping supply curve for the shop."),
+              "of workers from part B marked below their intersection. Do not accept an upward-sloping supply curve for the shop.", drawn=_hiring()),
     ], tips=["Marginal means the change from one row to the next, not output divided by workers.",
              "One small employer cannot move the wage, so its labor supply is a flat line at the market wage."]),
 
@@ -322,7 +521,7 @@ MICRO = [
               "demand up and to the left, above Qs, 40,000 bags.",
               "Labeled axes, a downward-sloping demand (MSB) curve, an upward-sloping supply (MPC) curve, and Qm below their intersection.",
               "An MSC curve above MPC, and Qs below the intersection of MSC and demand, to the left of Qm. Do not accept a second demand "
-              "curve in place of MSC: the harm comes from outside the trade and is a cost."),
+              "curve in place of MSC: the harm comes from outside the trade and is a cost.", drawn=_lake()),
         _part("B", "Explain why the market quantity is not allocatively efficient.",
               "Buyers and sellers do not pay the $6 of harm each bag does to the lake. At 50,000 bags the last bag is worth to its buyer only "
               "what it costs to make, so its full cost to society is $6 more than its value. Every bag beyond 40,000 costs society "
@@ -347,20 +546,21 @@ MICRO = [
                       "price and quantity, labeled P1 and Q1. For the grower, show its demand curve at the market price.",
               "The market graph has price on the vertical axis and quantity on the horizontal axis. D slopes down, S1 slopes up, and they cross "
               "at P1 and Q1. The grower's graph beside it has price and cost on the vertical axis and the grower's quantity on the horizontal "
-              "axis. A dashed line carries P1 across, and the grower's demand is a horizontal line at that height, labeled P = MR = D.",
+              "axis. A dashed line carries P1 across, and the grower's demand is a horizontal line at that height, labeled P1 = MR = D.",
               "Labeled axes, a market graph with P1 and Q1 at the crossing of a downward-sloping demand and an upward-sloping supply, AND a "
-              "horizontal demand (MR) line for the grower at the same P1."),
+              "horizontal demand (MR) line for the grower at the same P1.", drawn=_set("Two graphs, to be drawn side by side", _tulip_market(), _tulip_grower(1))),
         _part("A(ii)", "On the grower's graph, draw the marginal cost curve and label the profit-maximizing quantity q1.",
               "MC slopes up as it crosses the horizontal line at P1. The quantity directly below that crossing is q1.",
-              "A rising MC curve and q1 on the horizontal axis below the point where MC meets the P1 line."),
+              "A rising MC curve and q1 on the horizontal axis below the point where MC meets the P1 line.", drawn=_tulip_grower(2)),
         _part("A(iii)", "On the grower's graph, draw average total cost and average variable cost curves that fit the situation described.",
               "ATC and AVC are both U-shaped, ATC lies above AVC, and MC passes through the lowest point of each. At q1, ATC is above the P1 "
               "line and AVC is below it.",
               "At q1, ATC lies above P1 AND AVC lies below P1 (touching P1 is accepted). Do not accept an AVC above P1: that grower would "
-              "shut down."),
+              "shut down.", drawn=_tulip_grower(3)),
         _part("A(iv)", "On the grower's graph, shade the area that represents the grower's loss.",
-              "The shaded rectangle runs from the vertical axis to q1. Its top edge is the value of ATC at q1 and its bottom edge is P1.",
-              "A shaded rectangle from zero to q1 between P1 and ATC at q1. The area down to AVC does not earn the point."),
+              "The shaded rectangle runs from the vertical axis to q1. Its top edge is the value of ATC at q1 (C in the figure) and its bottom "
+              "edge is P1.",
+              "A shaded rectangle from zero to q1 between P1 and ATC at q1. The area down to AVC does not earn the point.", drawn=_tulip_grower(4)),
         _part("B", "Explain why the grower keeps producing in the short run although it loses money.",
               "The price is above average variable cost, so sales pay for all the variable cost and part of the fixed cost. If the "
               "grower shut down it would sell nothing and still owe the whole fixed cost, which is a larger loss.",
@@ -373,7 +573,7 @@ MICRO = [
               "Supply moves left from S1 to S2, with an arrow. S2 crosses the same demand curve at a smaller quantity and at P2, which is above "
               "P1. P2 is level with the lowest point of the grower's ATC curve.",
               "Market supply shifts to the left and P2 is marked above P1 on the same demand curve. If you answered “increase” in part C(i), "
-              "a rightward shift with a lower price earns this point."),
+              "a rightward shift with a lower price earns this point.", drawn=_tulip_market(shifted=True)),
         _part("C(iii)", "As the market moves to its new long-run equilibrium, what happens to the quantity produced by a grower that stays in "
                         "business? Explain.",
               "It increases. The grower produces where price equals marginal cost. As the price rises from P1 to P2 the horizontal line meets "
