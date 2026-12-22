@@ -97,7 +97,16 @@ SectionRoute routeFor(int correct, int total, AdaptiveSpec spec) {
 /// balanced like the real one however many questions each section has in
 /// the pool. A share may name a skill instead of a section, to divide a
 /// section among its skills. A share that runs short is made up from the
-/// rest of the domain.
+/// rest of the domain. Where a [SetRule] deals passage sets into such a
+/// module, each next set is the one that best makes up what the sections are
+/// still short of, so a test built from three-question source sets (AP
+/// history) stays near the unit weights.
+///
+/// A linear module's `quotas` ask for a number of tagged single questions. On
+/// an adaptive plan the tag marks questions kept for strong students: up to
+/// that many take hard places in the harder module, spread over the sections
+/// by share; elsewhere a tagged question is dealt only once its section has
+/// no other left.
 ///
 /// All randomness comes from the injected [Random] (shuffled once, up front),
 /// so the same seed, pool and routes always produce the same test. No
@@ -113,7 +122,8 @@ class TestAssembler {
     TimedTestPlan plan,
     Random rng, {
     Set<String> seen = const {},
-  }) : _rng = rng {
+  }) : _rng = rng,
+       _seen = seen {
     final sets = <String, Map<String, List<Question>>>{};
     for (final q in questions) {
       final setId = q.passageSetId;
@@ -131,8 +141,7 @@ class TestAssembler {
     }
     for (final e in sets.entries) {
       final all = e.value.values.toList()..shuffle(rng);
-      bool met(List<Question> group) => group.any((q) => seen.contains(q.id));
-      _sets[e.key] = [...all.where((g) => !met(g)), ...all.where(met)];
+      _sets[e.key] = [...all.where((g) => !_met(g)), ...all.where(_met)];
     }
     // Drop modules whose domain has no questions at all (domain absent).
     bool has(String d) =>
@@ -144,9 +153,13 @@ class TestAssembler {
   }
 
   final Random _rng;
+  final Set<String> _seen;
   final Map<String, List<Question>> _pool = {};
   final Map<String, List<List<Question>>> _sets = {};
   final Set<String> _used = {};
+
+  /// Whether the student has answered any question of [set] before.
+  bool _met(List<Question> set) => set.any((q) => _seen.contains(q.id));
 
   /// The plan actually being taken (modules for absent domains removed).
   late final TimedTestPlan plan;
@@ -199,20 +212,21 @@ class TestAssembler {
         }
       } else {
         for (final rule in m.sets) {
-          var left = rule.count;
-          for (var i = 0; i < queue.length && left > 0;) {
-            final set = queue[i];
-            final size = min(rule.size ?? set.length, set.length);
-            final fits = rule.tag == null || set.first.tags.contains(rule.tag);
-            if (fits && size <= m.count - picked.length) {
-              queue.removeAt(i);
-              // a trimmed set is still spent: its text is not shown twice
-              _used.addAll(set.map((q) => q.id));
-              picked.addAll(_trim(set, size));
-              left--;
-            } else {
-              i++;
-            }
+          int sizeOf(List<Question> set) =>
+              min(rule.size ?? set.length, set.length);
+          bool fits(List<Question> set) =>
+              (rule.tag == null || set.first.tags.contains(rule.tag)) &&
+              sizeOf(set) <= m.count - picked.length;
+          for (var n = 0; n < rule.count; n++) {
+            final open = queue.where(fits).toList();
+            if (open.isEmpty) break;
+            final set = targets.isEmpty
+                ? open.first
+                : _neediestSet(open, targets, picked, sizeOf);
+            queue.remove(set);
+            // a trimmed set is still spent: its text is not shown twice
+            _used.addAll(set.map((q) => q.id));
+            picked.addAll(_trim(set, sizeOf(set)));
           }
         }
       }
@@ -254,7 +268,16 @@ class TestAssembler {
       take(src, m.count - picked.length);
       return picked;
     }
-    Iterable<Question> of(Difficulty d) => src.where((q) => q.difficulty == d);
+    // Questions kept for the harder module (see [TagQuota]) are set apart and
+    // dealt last anywhere else.
+    final keptTags = {
+      for (final other in plan.modules)
+        if (other.domain == m.domain)
+          for (final quota in other.quotas) quota.tag,
+    };
+    bool isKept(Question q) => q.tags.any(keptTags.contains);
+    Iterable<Question> of(Difficulty d, {bool kept = false}) =>
+        src.where((q) => q.difficulty == d && isKept(q) == kept);
     // Each section gets its share, in this module's difficulty mix; a
     // section short of one difficulty borrows from its nearest.
     final want = mix.allocate(m.count);
@@ -273,27 +296,47 @@ class TestAssembler {
       from[o]--;
       from[under.first]++;
     }
+    // The kept questions of a harder module take hard places, no more in a
+    // section than it has.
+    final wanted = <String, List<Question>>{};
+    if (mix == DifficultyMix.harder && m.quotas.isNotEmpty) {
+      final hardest = Difficulty.hard.index;
+      final places = targets.isEmpty
+          ? {'': want[hardest]}
+          : {for (final e in split.entries) e.key: e.value[hardest]};
+      final hard = of(Difficulty.hard, kept: true);
+      wanted.addAll(_quotaPicks(m, targets, places, hard));
+    }
     for (final e in targets.entries) {
       final before = picked.length;
+      final first = wanted[e.key] ?? const <Question>[];
+      take(first, first.length);
       for (final d in Difficulty.values) {
         final n = split[e.key]![d.index];
-        take(of(d).where((q) => _within(q, e.key)), n);
+        final given = d == Difficulty.hard ? first.length : 0;
+        take(of(d).where((q) => _within(q, e.key)), n - given);
       }
-      for (final d in mix.fillOrder) {
-        final need = e.value - (picked.length - before);
-        take(of(d).where((q) => _within(q, e.key)), need);
+      for (final kept in [false, if (keptTags.isNotEmpty) true]) {
+        for (final d in mix.fillOrder) {
+          final need = e.value - (picked.length - before);
+          take(of(d, kept: kept).where((q) => _within(q, e.key)), need);
+        }
       }
     }
+    final anywhere = wanted[''] ?? const <Question>[];
+    take(anywhere, anywhere.length);
     for (final d in Difficulty.values) {
       final have = picked.where((q) => q.difficulty == d).length;
       final room = m.count - picked.length;
       take(of(d), min(want[d.index] - have, room));
     }
     // Borrow from the nearest difficulty if a bucket ran dry.
-    for (final d in mix.fillOrder) {
-      take(of(d), m.count - picked.length);
+    for (final kept in [false, if (keptTags.isNotEmpty) true]) {
+      for (final d in mix.fillOrder) {
+        take(of(d, kept: kept), m.count - picked.length);
+      }
     }
-    if (targets.isNotEmpty) picked.shuffle(_rng);
+    if (targets.isNotEmpty || wanted.isNotEmpty) picked.shuffle(_rng);
     return [
       for (final d in Difficulty.values)
         ...picked.where((q) => q.difficulty == d),
@@ -331,6 +374,86 @@ class TestAssembler {
       }
     }
     return best;
+  }
+
+  /// The set that takes the module closest to its [targets] after what has
+  /// been [picked]: the one whose questions fall in the sections furthest
+  /// short of theirs. Any set within a question of the best will do, and the
+  /// first of those in [open] (which is shuffled) is taken, so that the best
+  /// fit is not dealt into every test. Sets the student has met are left
+  /// until no new one fits.
+  List<Question> _neediestSet(
+    List<List<Question>> open,
+    Map<String, int> targets,
+    List<Question> picked,
+    int Function(List<Question> set) sizeOf,
+  ) {
+    final fresh = open.where((set) => !_met(set)).toList();
+    final from = fresh.isEmpty ? open : fresh;
+    final short = {
+      for (final e in targets.entries)
+        e.key: e.value - picked.where((q) => _within(q, e.key)).length,
+    };
+    // How much the set shrinks the shortfalls, per question dealt (half the
+    // fall in the sum of their squares, so overshooting counts against it).
+    double gain(List<Question> set) {
+      final size = sizeOf(set);
+      var sum = 0.0;
+      for (final e in short.entries) {
+        final inside = set.where((q) => _within(q, e.key)).length;
+        final n = inside * size / set.length;
+        sum += n * e.value - n * n / 2;
+      }
+      return sum / size;
+    }
+
+    final gains = [for (final set in from) gain(set)];
+    final best = gains.reduce(max);
+    return from[gains.indexWhere((g) => g > best - 1)];
+  }
+
+  /// Which of [hard], the kept hard questions, go into a harder module: up to
+  /// each quota's count, shared over the sections like the module itself, and
+  /// never more in a section than its [places] for hard questions. A section
+  /// without enough of them leaves its part to the others. Without [targets]
+  /// the module is one section, named ''.
+  Map<String, List<Question>> _quotaPicks(
+    TestModule m,
+    Map<String, int> targets,
+    Map<String, int> places,
+    Iterable<Question> hard,
+  ) {
+    final out = {for (final key in places.keys) key: <Question>[]};
+    bool inside(Question q, String key) => key.isEmpty || _within(q, key);
+    for (final quota in m.quotas) {
+      final left = [
+        for (final q in hard)
+          if (q.tags.contains(quota.tag) && !_used.contains(q.id))
+            if (!out.values.any((picks) => picks.contains(q))) q,
+      ];
+      final given = {for (final key in places.keys) key: 0};
+      for (var n = 0; n < quota.count; n++) {
+        String? next;
+        var most = double.negativeInfinity;
+        for (final key in places.keys) {
+          if (out[key]!.length >= places[key]!) continue;
+          if (!left.any((q) => inside(q, key))) continue;
+          final share = targets.isEmpty ? 1.0 : targets[key]! / m.count;
+          final short = quota.count * share - given[key]!;
+          if (short > most) {
+            next = key;
+            most = short;
+          }
+        }
+        if (next == null) break;
+        final section = next;
+        final q = left.firstWhere((q) => inside(q, section));
+        left.remove(q);
+        out[section]!.add(q);
+        given[section] = given[section]! + 1;
+      }
+    }
+    return out;
   }
 
   /// How many of [m]'s questions each section gets when the module sets

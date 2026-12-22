@@ -369,6 +369,58 @@ class DailyStat {
   );
 }
 
+/// The student's own scores on one free-response task: the best and the most
+/// recent, both out of [total] points.
+class FreeResponseScore {
+  FreeResponseScore({
+    this.best = 0,
+    this.last = 0,
+    this.total = 0,
+    this.lastDay,
+    this.xpDay,
+  });
+
+  int best;
+  int last;
+  int total;
+
+  /// The day the last score was saved; null when none has been.
+  String? lastDay;
+
+  /// The day this task last paid XP (at most once a day).
+  String? xpDay;
+
+  bool get scored => lastDay != null;
+
+  /// Records a score of [earned] out of [total] on [day].
+  void record({required int earned, required int total, required String day}) {
+    // A content update can change what a task is worth; a best score out of a
+    // different total is not comparable, so it starts over.
+    if (this.total != total) best = 0;
+    this.total = total;
+    last = earned;
+    if (earned > best) best = earned;
+    lastDay = day;
+  }
+
+  Map<String, dynamic> toJson() => {
+    'best': best,
+    'last': last,
+    'total': total,
+    'lastDay': lastDay,
+    'xpDay': xpDay,
+  };
+
+  factory FreeResponseScore.fromJson(Map<String, dynamic> j) =>
+      FreeResponseScore(
+        best: asInt(j['best']),
+        last: asInt(j['last']),
+        total: asInt(j['total']),
+        lastDay: asStringOrNull(j['lastDay']),
+        xpDay: asStringOrNull(j['xpDay']),
+      );
+}
+
 /// The whole persisted progress document.
 class AppProgress {
   AppProgress({
@@ -378,12 +430,14 @@ class AppProgress {
     Map<String, SkillMastery>? skillMastery,
     List<ReviewItem>? reviewQueue,
     Map<String, DailyStat>? history,
+    Map<String, FreeResponseScore>? freeResponse,
   }) : game = game ?? GameState(),
        lessons = lessons ?? {},
        questionStats = questionStats ?? {},
        skillMastery = skillMastery ?? {},
        reviewQueue = reviewQueue ?? [],
-       history = history ?? {};
+       history = history ?? {},
+       freeResponse = freeResponse ?? {};
 
   final GameState game;
   final Map<String, LessonProgress> lessons;
@@ -391,6 +445,30 @@ class AppProgress {
   final Map<String, SkillMastery> skillMastery;
   final List<ReviewItem> reviewQueue;
   final Map<String, DailyStat> history;
+
+  /// Scores on free-response tasks, keyed `<exam>/<task>` (task ids are only
+  /// unique within an exam).
+  final Map<String, FreeResponseScore> freeResponse;
+
+  /// The score of a task, or null when it has never been scored.
+  FreeResponseScore? freeResponseScore(String examId, String taskId) =>
+      freeResponse['$examId/$taskId'];
+
+  /// Records a score for a task and returns its entry.
+  FreeResponseScore recordFreeResponse(
+    String examId,
+    String taskId, {
+    required int earned,
+    required int total,
+    required String day,
+  }) {
+    final score = freeResponse.putIfAbsent(
+      '$examId/$taskId',
+      FreeResponseScore.new,
+    );
+    score.record(earned: earned, total: total, day: day);
+    return score;
+  }
 
   /// Records a day's activity into the rolling history (used by the dashboard).
   void recordDay(String day, {int xp = 0, int answered = 0, int correct = 0}) {
@@ -417,6 +495,7 @@ class AppProgress {
     'skillMastery': skillMastery.map((k, v) => MapEntry(k, v.toJson())),
     'reviewQueue': reviewQueue.map((e) => e.toJson()).toList(),
     'history': history.map((k, v) => MapEntry(k, v.toJson())),
+    'freeResponse': freeResponse.map((k, v) => MapEntry(k, v.toJson())),
   };
 
   /// Parses persisted progress, tolerating missing/garbled fields and entries.
@@ -457,6 +536,7 @@ class AppProgress {
       skillMastery: parseMap(j['skillMastery'], SkillMastery.fromJson),
       reviewQueue: reviewQueue,
       history: parseMap(j['history'], DailyStat.fromJson),
+      freeResponse: parseMap(j['freeResponse'], FreeResponseScore.fromJson),
     );
   }
 }

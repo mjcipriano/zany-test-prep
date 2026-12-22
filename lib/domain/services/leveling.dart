@@ -24,6 +24,10 @@ class XpEngine {
   /// Extra bonus for a flawless lesson.
   int get perfectLessonBonus => 15;
 
+  /// XP for scoring a free-response task, whatever the score: the student
+  /// marks it, so more points must not pay more. Paid once a day per task.
+  int get freeResponseXp => 20;
+
   /// Total XP for a finished lesson given per-answer results.
   int xpForLesson({
     required List<bool> results,

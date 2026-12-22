@@ -322,6 +322,138 @@ void main() {
     });
   });
 
+  group('questions kept for the harder module (quotas)', () {
+    // Ten hard questions a section carry the tag "top", beside 60 plain ones.
+    Question top(String section, int i) => Question.fromJson({
+      'question_id': '$section-top-$i',
+      'exam_id': 'x',
+      'domain': 'd',
+      'section': section,
+      'skill': 'k$section',
+      'lesson_id': 'l',
+      'difficulty': 'hard',
+      'question_type': 'multiple_choice',
+      'estimated_time_seconds': 30,
+      'prompt': 'p',
+      'explanation': 'e',
+      'tags': ['top'],
+      'choices': [
+        {'id': 'A', 'text': 'a', 'rationale': 'r'},
+        {'id': 'B', 'text': 'b', 'rationale': 'r'},
+      ],
+      'correct_choice': 'A',
+    });
+    List<Question> pool({int plain = 60}) => [
+      ..._sectionedBundle({'a': plain, 'b': plain}).questions,
+      for (var i = 0; i < 10; i++) ...[top('a', i), top('b', i)],
+    ];
+    TimedTestPlan plan(
+      int quota, {
+      Map<String, double> shares = const {'a': 1, 'b': 1},
+    }) => TimedTestPlan(
+      modules: [
+        TestModule(
+          name: 'M1',
+          domain: 'd',
+          count: 12,
+          minutes: 20,
+          shares: shares,
+        ),
+        TestModule(
+          name: 'M2',
+          domain: 'd',
+          count: 12,
+          minutes: 20,
+          shares: shares,
+          quotas: [TagQuota(tag: 'top', count: quota)],
+        ),
+      ],
+      adaptive: const AdaptiveSpec(enabled: true),
+    );
+    bool isTop(Question q) => q.tags.contains('top');
+    const harderMix = {
+      Difficulty.easy: 2,
+      Difficulty.medium: 4,
+      Difficulty.hard: 6,
+    };
+
+    test('the harder module takes them, spread over the sections', () {
+      for (var seed = 0; seed < 10; seed++) {
+        final a = TestAssembler(pool(), plan(4), Random(seed));
+        final first = a.buildModule(0);
+        expect(first, hasLength(12));
+        expect(first.any(isTop), isFalse);
+        expect(_bySection(first), {'a': 6, 'b': 6});
+        final second = a.buildModule(1, route: SectionRoute.harder);
+        expect(_bySection(second), {'a': 6, 'b': 6});
+        expect(_mix(second), harderMix);
+        expect(_ascending(second), isTrue);
+        expect(_bySection(second.where(isTop).toList()), {'a': 2, 'b': 2});
+      }
+    });
+
+    test('uneven shares divide them unevenly', () {
+      const shares = {'a': 3.0, 'b': 1.0};
+      final a = TestAssembler(pool(), plan(4, shares: shares), Random(1));
+      a.buildModule(0);
+      final second = a.buildModule(1, route: SectionRoute.harder);
+      expect(_bySection(second), {'a': 9, 'b': 3});
+      expect(_mix(second), harderMix);
+      expect(_bySection(second.where(isTop).toList()), {'a': 3, 'b': 1});
+    });
+
+    test('the quota is a limit, and never more than the hard places', () {
+      final a = TestAssembler(pool(), plan(40), Random(2));
+      a.buildModule(0);
+      final second = a.buildModule(1, route: SectionRoute.harder);
+      expect(second.where(isTop), hasLength(6));
+      expect(_mix(second), harderMix);
+      expect(_bySection(second), {'a': 6, 'b': 6});
+    });
+
+    test('without shares the module is one section', () {
+      final a = TestAssembler(pool(), plan(4, shares: const {}), Random(2));
+      expect(a.buildModule(0).any(isTop), isFalse);
+      final second = a.buildModule(1, route: SectionRoute.harder);
+      expect(second.where(isTop), hasLength(4));
+      expect(_mix(second), harderMix);
+      expect(second.map((q) => q.id).toSet(), hasLength(12));
+    });
+
+    test('the easier module has none', () {
+      final a = TestAssembler(pool(), plan(4), Random(3));
+      a.buildModule(0);
+      final second = a.buildModule(1, route: SectionRoute.easier);
+      expect(second, hasLength(12));
+      expect(second.any(isTop), isFalse);
+    });
+
+    test('they fill a module whose pool has run out', () {
+      final a = TestAssembler(pool(plain: 6), plan(4), Random(4));
+      expect(a.buildModule(0).any(isTop), isFalse); // the twelve plain ones
+      final second = a.buildModule(1, route: SectionRoute.easier);
+      expect(second, hasLength(12));
+      expect(second.every(isTop), isTrue);
+      expect(_bySection(second), {'a': 6, 'b': 6});
+    });
+
+    test('a plan without quotas treats a tagged question like any other', () {
+      final a = TestAssembler(
+        [for (var i = 0; i < 10; i++) top('a', i)],
+        const TimedTestPlan(
+          modules: [
+            TestModule(name: 'M1', domain: 'd', count: 5, minutes: 5),
+            TestModule(name: 'M2', domain: 'd', count: 5, minutes: 5),
+          ],
+          adaptive: AdaptiveSpec(enabled: true),
+        ),
+        Random(5),
+      );
+      expect(a.buildModule(0), hasLength(5));
+      expect(a.buildModule(1, route: SectionRoute.harder), hasLength(5));
+    });
+  });
+
   group('linear plans (ACT) deal at random per domain', () {
     test('deals distinct questions into each module by domain', () {
       final bundle = _bundle({'math': 60, 'reading_writing': 60});

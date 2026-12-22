@@ -44,15 +44,17 @@ AvatarRepository _testAvatarRepository() =>
     AvatarRepository(reader: (path) async => _avatarCatalogJson);
 
 /// The provider overrides [pumpApp] uses (real content, in-memory store,
-/// silent audio, fake notifications). Also handy for pumping a single screen
+/// silent audio, fake notifications). [content] replaces the real bundles.
+/// Also handy for pumping a single screen
 /// or a [ProviderContainer] in unit tests.
 List<Override> testOverrides(
   MemoryStore memory, {
   String? examsJson,
   NotificationGateway? notifications,
+  ContentRepository? content,
 }) => [
   contentRepositoryProvider.overrideWithValue(
-    testContentRepository(examsJson: examsJson),
+    content ?? testContentRepository(examsJson: examsJson),
   ),
   avatarRepositoryProvider.overrideWithValue(_testAvatarRepository()),
   keyValueStoreProvider.overrideWith((ref) async => memory),

@@ -55,6 +55,8 @@ bundle and persisted JSON:
 - `lesson.dart` — a lesson (teaching card + ordered `question_ids`).
 - `question.dart` — `Question`, `Choice`, `Stimulus`/`StimulusTable`,
   `ProducedAnswer`, and the `QuestionType` enum.
+- `free_response.dart` — `FreeResponseTask` with its parts and rubric rows, and the sum
+  of the rows a student ticks. `free_response_draft.dart` — a student's work in progress.
 - `difficulty.dart` — `easy`/`medium`/`hard` with a numeric `weight` (1/2/3)
   used by the XP and mastery engines.
 - `content_bundle.dart` — the in-memory `ContentBundle` (exam + skills + lessons
@@ -109,9 +111,23 @@ shared UI building blocks used across features.
 ### `features`
 
 Screen-level UI, one folder per feature: `onboarding`, `home`, `lessons`,
-`review`, `progress` (skills), `achievements`, and `settings`. Each screen reads
+`review`, `progress` (skills), `achievements`, `free_response`, and `settings`. Each screen reads
 the current `AppData` from the `appControllerProvider` and calls controller
 methods to mutate state.
+
+#### Free response (`lib/features/free_response/`)
+
+The one feature the app does not grade. `FreeResponseScreen` has two pages: the work
+page (directions, sources, a text field per part, an optional clock) and the scoring
+guide (the student's words, a checkbox per rubric row, a model answer that opens on tap,
+a running total). `TaskSources` lists a long set of documents by title and reuses
+`StimulusView`, the widget questions use; the toolbar's **Sources** button opens the same
+list in a sheet. `PracticeClock` reads the wall clock (`wallClockProvider`), so it is
+right after the phone has slept beside a student writing on paper. Drafts live in
+`freeResponseDraftsProvider`; saving a score goes through
+`AppController.saveFreeResponseScore`, which pays a fixed 20 XP once a day per task
+(fixed, because the student sets the score) through `GameService.applyFreeResponse`. The
+Home card appears only when `ContentBundle.freeResponse` is not empty.
 
 ## State management — Riverpod
 
@@ -183,6 +199,8 @@ Routes:
 | `/home` | home / learning path (initial location) |
 | `/lesson/:id` | lesson player (`?review=true` for review mode) |
 | `/review` | review queue session |
+| `/free-response` | the exam's free-response tasks, grouped by kind |
+| `/free-response/:id` | one task: work, then the scoring guide |
 | `/skills` | per-skill mastery / progress |
 | `/achievements` | badges |
 | `/settings` | settings |

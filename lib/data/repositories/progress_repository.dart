@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../../domain/models/backup.dart';
+import '../../domain/models/free_response_draft.dart';
 import '../../domain/models/lesson_resume.dart';
 import '../../domain/models/profile.dart';
 import '../../domain/models/progress.dart';
@@ -16,6 +17,7 @@ class ProgressRepository {
   static const _progressKey = 'progress.v1';
   static const _onboardedKey = 'onboarded.v1';
   static const _lessonResumeKey = 'lessonResume.v1';
+  static const _draftsKey = 'freeResponseDrafts.v1';
 
   bool get isOnboarded => _store.getString(_onboardedKey) == 'true';
 
@@ -64,6 +66,24 @@ class ProgressRepository {
       ? _store.remove(_lessonResumeKey)
       : _store.setString(_lessonResumeKey, jsonEncode(book.toJson()));
 
+  /// Loads the student's free-response drafts; missing or unreadable data
+  /// yields none.
+  FreeResponseDrafts loadDrafts() {
+    final map = _decodeMap(_draftsKey);
+    if (map == null) return const FreeResponseDrafts();
+    try {
+      return FreeResponseDrafts.fromJson(map);
+    } catch (_) {
+      return const FreeResponseDrafts();
+    }
+  }
+
+  /// Writes the free-response drafts, apart from `progress.v1` because they
+  /// are saved while the student types.
+  Future<void> saveDrafts(FreeResponseDrafts drafts) => drafts.isEmpty
+      ? _store.remove(_draftsKey)
+      : _store.setString(_draftsKey, jsonEncode(drafts.toJson()));
+
   /// Decodes a stored JSON object, returning null for missing or invalid data.
   Map<String, dynamic>? _decodeMap(String key) {
     final raw = _store.getString(key);
@@ -91,6 +111,7 @@ class ProgressRepository {
       profile: loadProfile(),
       progress: loadProgress(),
       onboarded: isOnboarded,
+      drafts: loadDrafts(),
     ),
   );
 
@@ -103,16 +124,18 @@ class ProgressRepository {
     }
     await saveProgress(data.progress);
     await setOnboarded(data.onboarded);
+    await saveDrafts(data.drafts);
     // In-progress lessons belong to the replaced data; drop them.
     await _store.remove(_lessonResumeKey);
   }
 
-  /// Wipes all stored progress, profile, and in-progress lessons (Reset
-  /// Progress in settings).
+  /// Wipes all stored progress, profile, in-progress lessons and
+  /// free-response drafts (Reset Progress in settings).
   Future<void> resetAll() async {
     await _store.remove(_profileKey);
     await _store.remove(_progressKey);
     await _store.remove(_onboardedKey);
     await _store.remove(_lessonResumeKey);
+    await _store.remove(_draftsKey);
   }
 }
