@@ -216,26 +216,41 @@ class TestAssembler {
           }
         }
       }
-      final reserved = m.quotas.fold<int>(0, (sum, q) => sum + q.count);
+      // Questions set aside by tag are shown last but chosen before the open
+      // ones, so that they count toward their sections' shares.
+      final setAside = <Question>[];
+      int have(String key) =>
+          picked.where((q) => _within(q, key)).length +
+          setAside.where((q) => _within(q, key)).length;
+      int room() => m.count - picked.length - setAside.length;
+      for (final quota in m.quotas) {
+        final tagged = [
+          for (final q in src)
+            if (q.tags.contains(quota.tag) && !_used.contains(q.id)) q,
+        ];
+        for (var n = 0; n < quota.count && room() > 0; n++) {
+          if (tagged.isEmpty) break;
+          final next = _neediest(tagged, targets, have, setAside);
+          tagged.remove(next);
+          _used.add(next.id);
+          setAside.add(next);
+        }
+      }
       final quotaTags = {for (final q in m.quotas) q.tag};
       final open = src.where((q) => !q.tags.any(quotaTags.contains));
       final from = picked.length;
       // Each section up to its share first (sets already dealt count).
       for (final e in targets.entries) {
-        final have = picked.where((q) => _within(q, e.key)).length;
-        final room = m.count - picked.length - reserved;
-        final need = min(e.value - have, room);
+        final need = min(e.value - have(e.key), room());
         take(open.where((q) => _within(q, e.key)), need);
       }
-      take(open, m.count - picked.length - reserved);
+      take(open, room());
       if (targets.isNotEmpty) {
         // Dealt section by section; shown mixed, as on the test.
         final singles = picked.sublist(from)..shuffle(_rng);
         picked.replaceRange(from, picked.length, singles);
       }
-      for (final quota in m.quotas) {
-        take(src.where((q) => q.tags.contains(quota.tag)), quota.count);
-      }
+      picked.addAll(setAside);
       take(src, m.count - picked.length);
       return picked;
     }
@@ -289,6 +304,34 @@ class TestAssembler {
   /// for finer control inside a section, a skill's.
   static bool _within(Question q, String key) =>
       q.section == key || q.skill == key;
+
+  /// The first of [from] whose section is furthest short of its target, as a
+  /// share of that target. A question worded like one of [chosen] comes last.
+  static Question _neediest(
+    List<Question> from,
+    Map<String, int> targets,
+    int Function(String key) have,
+    List<Question> chosen,
+  ) {
+    final short = {
+      for (final e in targets.entries)
+        e.key: e.value == 0 ? 0.0 : 1 - have(e.key) / e.value,
+    };
+    final asked = {for (final q in chosen) q.prompt};
+    var best = from.first;
+    var bestScore = double.negativeInfinity;
+    for (final q in from) {
+      var score = asked.contains(q.prompt) ? -10.0 : 0.0;
+      for (final e in short.entries) {
+        if (_within(q, e.key)) score += e.value;
+      }
+      if (score > bestScore) {
+        best = q;
+        bestScore = score;
+      }
+    }
+    return best;
+  }
 
   /// How many of [m]'s questions each section gets when the module sets
   /// `shares`: its count split in those proportions by largest remainder.

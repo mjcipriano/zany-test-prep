@@ -18,20 +18,21 @@ STATS_TITLES = {
 #  [(test module name, questions, minutes)], test intro, extra titles)
 CONCEPT_COURSES = [
     ("psych_gen", "appsych", "AP Psych", "AP Psychology", "Mind, brain & behavior", 20261215,
-     ("psychology", "Psychology"), "psy", [("Section I · Multiple choice", 75, 90)],
-     "This mirrors the multiple-choice section of the exam: 75 questions in 90 minutes, four choices each. Questions "
-     "ask you to define concepts and apply them to situations; the real exam also includes questions on research "
-     "design and data. The free-response section is not included.\n", {}),
+     ("psychology", "Psychology"), "psy", [("Section I · Multiple choice", 75, 90, {"quotas": [{"tag": "data-question", "count": 24}]})],
+     "This mirrors the multiple-choice section of the exam: 75 questions in 90 minutes, four choices each. The first "
+     "51 ask you to define concepts and apply them to situations; the last 24 give you a study, a table or a graph. "
+     "The free-response section is not included.\n", {}),
     ("hug_gen", "aphug", "AP Human Geo", "AP Human Geography", "People, places & patterns", 20261216,
-     ("human_geography", "Human Geography"), "hug", [("Section I · Multiple choice", 60, 60)],
-     "This mirrors the multiple-choice section of the exam: 60 questions in 60 minutes. Questions ask you to define "
-     "concepts and apply them to places and situations; the real exam also uses maps, graphs and images. The "
-     "free-response section is not included.\n", {}),
+     ("human_geography", "Human Geography"), "hug", [("Section I · Multiple choice", 60, 60, {"quotas": [{"tag": "data-question", "count": 18}]})],
+     "This mirrors the multiple-choice section of the exam: 60 questions in 60 minutes. The first 42 ask you to define "
+     "concepts, apply them to places and situations and read maps; the last 18 use tables and graphs. The real exam "
+     "also uses photographs and satellite images. The free-response section is not included.\n", {}),
     ("gov_gen", "apgov", "AP Gov", "AP U.S. Government & Politics", "Constitution, institutions & participation", 20261217,
-     ("us_government", "U.S. Government"), "gov", [("Section I · Multiple choice", 55, 80)],
-     "This mirrors the multiple-choice section of the exam: 55 questions in 80 minutes. Questions ask you to define "
-     "concepts, recognize them in situations and recall landmark cases and documents; the real exam also uses "
-     "charts, maps and text excerpts. The free-response section is not included.\n", {}),
+     ("us_government", "U.S. Government"), "gov", [("Section I · Multiple choice", 55, 80, {"quotas": [{"tag": "data-question", "count": 18}]})],
+     "This mirrors the multiple-choice section of the exam: 55 questions in 80 minutes. The first 37 ask you to define "
+     "concepts, recognize them in situations and recall landmark cases and documents; the last 18 use tables and "
+     "charts. The real exam also uses text excerpts and political cartoons. The free-response section is not "
+     "included.\n", {}),
     ("world_gen", "apworld", "AP World", "AP World History: Modern", "1200 to the present", 20261218,
      ("world_history", "World History"), "wh", [("Section I, Part A · Multiple choice", 55, 55)],
      "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Questions test "
@@ -43,10 +44,10 @@ CONCEPT_COURSES = [
      "causes, effects, chronology and short source passages; the real exam ties every question to a source. The "
      "short-answer and essay parts are not included.\n", {}),
     ("bio_gen", "apbio", "AP Bio", "AP Biology", "Cells, genes, evolution & ecology", 20261219,
-     ("biology", "Biology"), "bio", [("Section I · Multiple choice", 60, 90)],
-     "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes. Questions ask you to define "
-     "concepts, apply them to situations and do the course's standard calculations; the real exam leans more on "
-     "data and experiments. The free-response section is not included.\n", {}),
+     ("biology", "Biology"), "bio", [("Section I · Multiple choice", 60, 90, {"quotas": [{"tag": "data-question", "count": 27}]})],
+     "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes. The first 33 ask you to define "
+     "concepts, apply them to situations and do the course's standard calculations; the last 27 use tables, graphs, "
+     "pedigrees and cladograms. The free-response section is not included.\n", {}),
     ("env_gen", "apes", "AP Enviro", "AP Environmental Science", "Ecosystems, resources & pollution", 20261221,
      ("environmental_science", "Environmental Science"), "env", [("Section I · Multiple choice", 80, 90)],
      "This mirrors the multiple-choice section of the exam: 80 questions in 90 minutes. Questions ask you to define "

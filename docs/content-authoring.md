@@ -120,6 +120,21 @@ conventions produce thousands of unique items, while small-space skills
 (circles/trig/right-triangles, conflicting viewpoints) and authored reading/pools are
 not banked (`no_bank_skills`).
 
+### Questions on data (AP courses)
+
+`tools/content_gen/ap_data.py` holds the shared parts and `ap_data_bio.py`,
+`ap_data_chem.py`, `ap_data_psych.py` and `ap_data_social.py` the families. Each draws a
+table or figure, works the answer out from the numbers drawn, and asks a different thing at
+each tier. `course("apbio", (skill, family, questions per tier), ...)` registers them.
+`build_data_bank` in `generate_content.py` writes them after everything else, from a random
+stream of their own, to `<lesson>-data.json`, so adding a family changes no other question.
+It prefers a new question or a new answer to the same one over new numbers. Every question
+carries the tag `data-question`; the course's module sets a number of them aside with
+`quotas`, and the app counts those toward their units' shares and shows them last.
+
+A new family also needs a rule in `tools/tests/test_ap_data.py`, which works the key out a
+second time from the stored table or figure.
+
 ## Adding content by hand or with an AI agent
 
 You can also add lessons/questions as JSON directly under

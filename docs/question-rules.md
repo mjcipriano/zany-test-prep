@@ -337,6 +337,14 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   the shading letters only regions large enough to show shading around the letter.
 - A key with two entries places the second after the words of the first, not at a fixed
   place.
+- Drawn data must be possible: parts of a whole add to 100% with none below zero, a
+  "majority" is never a tie, and "1 point" is singular. Three such slips in v3.17.0 were
+  found only by reading the stored tables and by a test that worked each key out again
+  without the generator (`tools/tests/test_ap_data.py`). Write that test for every family
+  whose answer comes from its numbers.
+- A table fits a phone without scrolling sideways: at most four short columns after the row
+  names. Headers are one word; units and explanations go in the caption, which wraps.
+  Where two curves share a graph, only the second is dashed.
 - A map of real places takes its outlines from a source whose licence allows bundling
   (Natural Earth is in the public domain) and records the source beside the data. Its
   borders have a date: today's outlines are not used for a map of the past. Every fact on

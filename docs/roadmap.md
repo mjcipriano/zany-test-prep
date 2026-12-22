@@ -25,10 +25,11 @@ lists errors to fix first, gaps that run across exams, and a suggested order of 
   topic; the real exam ties every question to a source, including images and maps.
   World History is built the same way with one passage per unit. U.S. Government,
   Psychology, Human Geography and most of Biology ask you to define concepts and
-  recognize them in situations; the real exams lean much more on data, maps, graphs
-  and experimental design, which the app does not yet reproduce (Human Geography has maps
-  in its first unit only, described below). These four are also
-  the smallest courses (720 to 936 questions), so questions on a topic repeat the same
+  recognize them in situations. Since v3.17.0 each also has 147 to 213 questions on a
+  table, graph or diagram, and so has Chemistry; they stand alone, where the real exams
+  often ask several on one study, and all their data are invented. Text sources, photographs
+  and cartoons are still missing (Human Geography has maps in its first unit only,
+  described below). These four are also among the smallest courses, so questions on a topic repeat the same
   concepts from different angles. In these courses a "which situation illustrates X"
   question still takes its wrong options from situations written for other terms.
 - **AP English Language is small.** Nine reading passages and six drafts give 396
@@ -135,7 +136,7 @@ lists errors to fix first, gaps that run across exams, and a suggested order of 
 
 **Content**
 - Grow the bank (more lessons per skill, more reading passages, more grid-ins).
-- Add data-, map- and experiment-based question sets to the concept-table AP courses.
+- Group the AP data questions into sets of several on one study; add text and image sources.
 - More AP courses (English Language and Literature need a large set of passages;
   Environmental Science, Macro- and Microeconomics would fit the concept tables).
 

@@ -1,6 +1,6 @@
 # Handoff: where the project stands and what to do next
 
-Written at v3.15.3 and updated at v3.15.4 (22 December 2026) for whoever picks the work up next, person or
+Written at v3.15.3 and updated at v3.17.0 (22 December 2026) for whoever picks the work up next, person or
 agent. Read `CLAUDE.md` first for the working rules; this file is the to-do list and
 the things learned the hard way. Keep it current: strike an item when it is done and
 say where the evidence is.
@@ -36,7 +36,7 @@ wrong; it has not been looked at.
 
 | What | Where | Size | Suggested source |
 |---|---|---|---|
-| Terms the glossaries lacked | 12 in `psych_gen.py` and 2 in `bio_gen.py`, named in the ledger's v3.15.4 entry | 14 | Wikipedia, one page per term |
+| Terms the glossaries lacked | resilience, selective attention and gratitude in `psych_gen.py` | 3 | Wikipedia, one page per term |
 | Plain vocabulary in Human Geography | `hug_gen.py` (about 85 definitions not yet looked up) | about 85 | an open human-geography textbook glossary, or Wikipedia one term at a time |
 | Example situations | the two situation columns in `psych_gen.py`, `bio_gen.py`, `hug_gen.py`, `gov_gen.py` | about 1,000 short sentences; most are invented scenes, so first sort out the ones that state a real-world fact | the term's Wikipedia page |
 | Causes and effects in history | the "what led to it" and "what followed" columns in `world_gen.py` (148 rows) and `apush_gen.py` (155 rows) | about 600 clauses | the event's Wikipedia page, one fetch per row with both clauses in the prompt |
@@ -56,9 +56,12 @@ it does not replace a hand on a screen.
 
 ### 4. The content gaps in `docs/gap-report.md`
 
-Follow "A suggested order of work" there. The largest open items: about 400 more SAT short texts, a PSAT and PSAT 8/9 that
-differ from the SAT in more than length, a hard tier that is harder in kind, sources
-and data sets for the AP history and science courses, and free-response practice.
+Follow "A suggested order of work" there. Done since: ACT Science at the test's six sets
+(v3.16.0); data questions for five AP courses (v3.17.0). The largest open items: about 400
+more SAT short texts, a PSAT and PSAT 8/9 that differ from the SAT in more than length, a
+hard tier that is harder in kind, source sets for the three AP histories, several data
+questions on one study (and any for Environmental Science beyond its tables and graphs),
+and free-response practice.
 Everything new that states a fact is looked up first (rule in `CLAUDE.md`).
 
 ### 5. Housekeeping the last session could not do

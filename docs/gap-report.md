@@ -111,6 +111,11 @@ highlighted in an essay, and the tables of a Science set are more compact.
 Version 3.16.0 adds six more Science sets with line graphs of two or three curves and bar
 charts (twelve sets, 72 questions), and the Science practice section is six passages in the
 official mix (G2 closed but for size).
+Version 3.17.0 takes up the science and social-science half of C: 900 questions on graphs,
+tables and diagrams for Biology, Chemistry, Psychology, Government and Human Geography
+(`ap_data*.py`), and practice tests that set aside a share for them (27 of 60, 20 of 60,
+24 of 75, 18 of 55 and 18 of 60). They are single questions, not sets of four or five on
+one experiment. Environmental Science and the histories are unchanged.
 A practice-test share may now name a skill, and the three Reading and Writing
 domains that the bank fills unevenly are divided among their official skills, so
 Information and Ideas is no longer six parts in seven graph questions. Everything else
@@ -176,7 +181,7 @@ The exam form the app lacks most:
   ordering, which the exam does not ask. Sourcing, evidence and comparison skills are
   unpracticed. Public-domain primary sources, drawn charts and maps on present-day
   coastlines are all open to the project.
-- **Biology, Chemistry, Psychology, Government**: no figure at all. Estimated share of
+- **Biology, Chemistry, Psychology, Government** (as evaluated; see 3.17.0 above): no figure at all. Estimated share of
   the real section that needs one or a data table: Biology half or more; Chemistry
   practices 1 and 4 are 31 to 42%; Psychology research and data 35%; Government about
   45%. Chemistry needs particulate diagrams, titration curves, energy profiles and
