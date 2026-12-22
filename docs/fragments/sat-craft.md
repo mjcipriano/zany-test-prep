@@ -101,3 +101,23 @@ All other people, shops, teams, and findings are invented.
 third-batch module exists: `test_bodies_are_the_same_for_the_same_seed` (compares the number built with
 the items of the first two batches) and `test_the_first_batch_is_not_disturbed_by_the_second` (expects
 the last question to be a pair). It was not edited here.
+
+## Blind reading
+
+A second reader answered all 110 from a sheet without the keys, then compared: 110 of 110 agree with
+the key. The doubts written down before the comparison led to these changes (no key changed):
+
+- "The Line Outside" (hard): "take note of" could be defended, since an owner who does not raise her
+  prices may look as if she had not noticed the demand, and "inquire into" was close to it. The text now
+  says that she counts the line and asks people what brought them, and the two notes point to that.
+- "Uncle Rafa Apologizes" (medium): "grudging" fitted a man who rarely apologizes and will not say that
+  he was wrong. Replaced with "hurried".
+- "Baton Practice" (easy): the answer hung on working out whose handoffs "that team's" were. The last
+  sentences now say it plainly.
+- "Camp Currency" (medium): the last clause now says why smoking is a drawback, so that "advantage"
+  cannot be argued.
+- "Fourth Floor" (easy): the explanation said "up four floors"; it now says "to the fourth floor".
+
+Looked at and kept: flaunt/flout ("Priced to Be Wanted"), a pair often confused, in a hard question;
+"trade" ("Authentic Stew"), wrong only because it reverses the direction. The facts were not looked up
+again. After the changes the right answer is longest in 25% and shortest in 26%.
