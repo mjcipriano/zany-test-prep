@@ -143,9 +143,31 @@ No text was typed or taken from a summary.
 
 ## Not done
 
-- Not read by a second person. The writer reread every item in shuffled order, but knew the keys.
+- Not read by a person other than the owner's assistants; see "Blind reading" for the reading without keys.
 - The official SAT Suite page on Information and Ideas could not be opened; question forms follow
   `docs/gaps/sat.md` and the brief.
 - Real excerpts were not compared with released SAT forms, so an overlap with a passage used there
   is possible.
 - The layout of verse and drama was not looked at on a phone screen.
+
+## Blind reading
+
+22 December 2026. A reader (another Claude session) that had not seen the module or the keys answered all 110 questions
+from a blind sheet. Agreement with the key: 110 of 110.
+
+Changed after the doubts were compared (one wrong option and its note in each; no key changed):
+
+- Shells on the Summit: "sea animals that had learned to climb" was a joke; now animals that had
+  left the sea to live on land.
+- Cracks in the Stone: "struck with a hammer by the geologist" was impossible in a stem that says
+  "long before it became rock"; now plates broken by the feet of passing animals.
+- The First Juror: "twelve times as often" as two times in three is more than always; now less
+  often than the one juror, because the others add errors.
+
+Looked at and left: "Rhymes That Failed" (the Original Pronunciation page was read again and names
+haste, taste and waste with last).
+
+Excerpts: the 20 texts were compared by six-word runs with every string in the Python files under
+`tools/` and with all generated and committed content under `content/exams/`. No lines are shared.
+One work is used twice, Silas Marner, here (the empty hole) and in `short_texts3_craft.py`
+(Mr. Macey's visit), with different lines.
