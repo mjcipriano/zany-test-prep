@@ -51,11 +51,31 @@ Conservation Journal, issue 15).
 The studies of greetings, borrowed tools, museum photographs and actors' lines, with
 their researchers; every person, town, museum, tablet, map and study in the pairs.
 
+## Blind reading (22 December 2026)
+
+- Read: all 90, answered from a sheet without the key by a reader (a Claude agent) who had
+  not written them. Agreement: 90 of 90. The changes below come from the doubts written down
+  before the key was opened, and from reading the module afterward.
+- Two goals reworded. Kevlar: "why Kwolek's solution was almost never spun" could be read as
+  "was seldom spun"; it now asks why she had trouble getting it spun. Four color theorem:
+  the 1976 proof was called "rejected", but the notes say only that some mathematicians did
+  not accept it; the goal now speaks of objections.
+- Three right answers reworded. Four color theorem: it left out the condition about
+  neighboring regions. Bubble Wrap and Play-Doh: it did not say what either product came to
+  be used for. "Necessity's Daughter": it was padded.
+- Two wrong options said more than their notes: that Braille published his system in Paris,
+  and that delftware "found buyers" after 1620. Both cut back.
+- Two notes to wrong options of "The Guest" corrected: one spoke of trust, which the text does
+  not mention.
+- Nine invented researchers had double-barreled surnames, which read as machine-written. Each
+  now has one surname.
+- Every one of the 180 wrong options in NOTES now has its own reason, saying what part of
+  the goal it meets and what it leaves out, in place of the loader's stock sentence. The
+  test requires this.
+
 ## Not verified
 
-- No reader without the key has answered the set blind. The author reread all 90 with the
-  options shuffled.
-- The builder writes one stock note for every wrong answer to a notes question ("This is
-  accurate, but it does not ..."). In the hard sets, where a wrong sentence meets half of
-  the goal, a note saying which half is missing would teach more; the loader has no place
-  for one.
+- The items changed after the blind reading, and the 180 reasons, have been read only by the
+  agent who wrote them.
+- Many second texts of the pairs end on a short, pointed sentence ("The machine did not."),
+  and most pairs ask "how would X most likely respond". Left as they are.
