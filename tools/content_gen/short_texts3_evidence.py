@@ -471,11 +471,11 @@ EVIDENCE = [
     ("hard", "Letters from the Balcony (an invented composer)",
      "The composer Lev Arrandale gave his last performance at forty. For the remaining thirty years of his life he "
      "seldom appeared in public, refused every invitation to play, and left the premieres of his own works to others. "
-     "His biographer explains this withdrawal simply: Arrandale, he claims, had come to dislike audiences.",
+     "Arrandale, his biographer claims, had come to dislike audiences.",
      "Which quotation from Arrandale's letters would most directly weaken the biographer's claim?",
      "“I sit in the balcony now, behind a pillar, for the pleasure of hearing them hold their breath.”",
      [("“They cough in the slow movement. They have always coughed in the slow movement. I begin to think they save it up for me.”", "Complaining about coughing listeners fits the biographer's claim."),
-      ("“My hands are no longer equal to the music, and I would sooner stop than be forgiven for it.”", "This gives another reason for stopping, but it does not say how he felt about audiences."),
+      ("“I played the new sonata through last night for the cat, who left, I thought, at a well-chosen moment.”", "Playing at home for a cat fits a man who avoids audiences; it does not show that he likes them."),
       ("“You ask whether I miss the applause. I miss the piano in Trieste, and the man who used to tune it.”", "He passes over the applause and names other things, which does not show any fondness for audiences.")],
      "He still goes to concerts, out of sight, for the pleasure of listening to an audience listen; that is not dislike."),
 ]
@@ -773,7 +773,7 @@ GRAPHS = [
     ("medium", "Ten Minutes on Foot",
      "A real-estate company ranks neighborhoods by the share of homes that lie within a ten-minute walk of a park. "
      "Planner Cosima Adjei warns against judging a neighborhood by its greenery. Eastgate comes first on the company's "
-     "list, yet its residents must travel much farther than their neighbors for groceries: ______",
+     "list, yet groceries are much harder to reach on foot there than in the other two areas: ______",
      _table("Percent of homes within a ten-minute walk of each", ["Area", "Park", "Grocery", "Bus"],
             ["Eastgate", 92, 35, 88], ["Old Town", 61, 97, 93], ["Hillcrest", 85, 78, 40]),
      TABLE,
@@ -961,8 +961,8 @@ GRAPHS = [
     ("hard", "The Edge of the Reserve",
      "When a marine reserve was proposed at Corliss, skeptics argued that it would not reduce fishing but only move "
      "it. Boats shut out of one place would crowd into the next, so that whatever fish were gained inside the line "
-     "would be lost just beyond it. When biologist Ruairi Banerjee compared counts made before the reserve was closed "
-     "to fishing with counts made fourteen years later, he found no such loss: ______",
+     "would be lost just beyond it. When biologist Ruairi Banerjee compared counts made in 2005, before the reserve "
+     "was closed to fishing, with counts made in 2020, he found no such loss: ______",
      _table("Fish counted per dive. Only the reserve is closed to fishing", ["Waters", "2005", "2020"],
             ["Reserve", 40, 90], ["Next to it", 38, 62], ["Far away", 41, 39]),
      TABLE,
@@ -1007,7 +1007,7 @@ GRAPHS = [
      TABLE,
      "an aluminum rod holds more than half as much as a steel rod, 500 pounds to 900, at a third of its weight.",
      [("a steel rod holds 900 pounds, nearly twice what an aluminum rod holds and nine times what an oak rod holds.", "This is accurate, but it is the volunteer's reason for choosing steel."),
-      ("an aluminum rod holds nearly as much as a steel rod does, 900 pounds to 1,000, at a third of its weight.", "The table gives 500 pounds for aluminum and 900 for steel."),
+      ("an aluminum rod holds just as much as a steel rod does, 900 pounds in each case, at a third of its weight.", "The 900 pounds is the load of a steel rod; an aluminum rod holds 500."),
       ("an oak rod weighs only 4 pounds, less than half of what an aluminum rod weighs and far less than a steel rod does.", "This is accurate, but if low weight alone decided the matter, it would favor oak and not aluminum.")],
      "What counts is load for weight. Three aluminum rods weigh as much as one steel rod and would hold 1,500 pounds to its 900."),
     ("hard", "The Emptiest Bus",
