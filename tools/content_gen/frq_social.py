@@ -261,7 +261,8 @@ MACRO = [
         _part("B(i)", "Suppose the government raises its purchases of goods and services to close the output gap, and the price level "
                       "does not change. Calculate the smallest increase in government spending that would close the gap. Show your work.",
               "Spending multiplier = 1 ÷ (1 − 0.75) = 1 ÷ 0.25 = 4. Increase in spending = $120 billion ÷ 4 = $30 billion.",
-              "$30 billion, with work shown: a multiplier of 4 and $120 billion divided by 4. The number with no work does not earn the point."),
+              "$30 billion, with work shown: a multiplier of 4 and $120 billion divided by 4, or $120 billion × 0.25. The number with no "
+              "work does not earn the point."),
         _part("B(ii)", "If the government cut lump-sum taxes by the amount you found in part B(i) instead of raising its spending, would "
                        "aggregate demand rise by more, by less or by the same amount? Explain.",
               "By less. All $30 billion of government purchases is new spending from the first round. Households that receive a $30 billion "
@@ -284,16 +285,18 @@ MACRO = [
                       "plant and equipment? Explain.",
               "It falls. A higher real interest rate raises the cost of borrowing to buy equipment, or the return given up by a firm "
               "that uses its own money. Some projects that were worth doing at r1 no longer earn enough to be worth doing at r2.",
-              "Says investment falls AND links it to the higher cost of borrowing, or to fewer projects that would pay at the higher rate."),
+              "Says investment falls AND links it to the higher cost of borrowing, or to fewer projects that would pay at the higher rate. "
+              "If your rate fell in part C, a rise in investment explained consistently earns this point."),
         _part("D(ii)", "How does the change in part D(i) affect Norvania's long-run rate of economic growth? Explain.",
               "Growth slows. With less investment, the stock of machines and buildings grows more slowly than it would have. Workers "
               "then have less capital to work with, so potential output rises more slowly.",
               "Says long-run growth is slower AND gives the link: less investment means a smaller capital stock (slower capital "
-              "accumulation) and so less productive capacity. Do not accept an answer based on a fall in aggregate demand."),
+              "accumulation) and so less productive capacity. Do not accept an answer based on a fall in aggregate demand. "
+              "If you wrote that investment rises in part D(i), faster growth explained consistently earns this point."),
         _part("E(i)", "Based on the change in the real interest rate in part C, will the norv appreciate, depreciate or keep the same value "
                       "against other currencies?",
               "The norv will appreciate, because foreign savers want norvs to buy Norvania's higher-yielding assets.",
-              "Says the norv appreciates. No explanation is required."),
+              "Says the norv appreciates. No explanation is required. If your rate fell in part C, “depreciate” earns this point."),
         _part("E(ii)", "What does the change in part E(i) do to Norvania's net exports? Explain.",
               "Net exports fall. With a stronger norv, foreigners must give up more of their own money for each good made in Norvania, so "
               "exports drop. Foreign goods cost Norvanians fewer norvs, so imports rise.",
@@ -307,8 +310,9 @@ MACRO = [
         "central bank decides to act."), parts=[
         _part("A", "Identify a specific change in an administered interest rate that the central bank would make to bring inflation down.",
               "The central bank would raise the interest rate it pays banks on the reserves they hold with it.",
-              "Says the central bank raises the interest rate it pays on reserves. Accept raising its administered rates if interest on "
-              "reserves is named among them. Do not accept raising only the discount rate, which leaves the flat part of demand where it "
+              "Says the central bank raises the interest rate it pays on reserves. Raising its administered interest "
+              "rates in general is accepted too. Do not accept raising only the discount rate, which leaves the flat part of demand where "
+              "it "
               "was, or selling bonds, which is not a change in an administered rate."),
         _part("B", "Draw a correctly labeled graph of the reserve market in Kestria. Show the first equilibrium policy rate, labeled PR1, "
                    "and the effect of the action in part A on the policy rate, labeled PR2.",
@@ -408,7 +412,8 @@ MACRO = [
         _part("E", "Will the open-market operation make the price level higher than, lower than or the same as PL2 in the short run? Explain.",
               "Higher than PL2. The lower interest rate raises investment and spending on goods bought with credit, so aggregate demand "
               "shifts to the right. Along SRAS2, more demand means more output and a price level above PL2.",
-              "Says higher AND explains that the lower interest rate raises investment or consumption, which raises aggregate demand."),
+              "Says higher AND explains that the lower interest rate raises investment or consumption, which raises aggregate demand. "
+              "If your interest rate rose in part C(ii), “lower,” explained consistently, earns this point."),
         _part("F", "Suppose the central bank takes no action after the energy price rise. Explain how Ostria's economy would return to "
                    "full-employment output in the long run.",
               "With output below Yf, unemployment is above its natural rate, and workers competing for jobs accept lower nominal wages when "
@@ -490,8 +495,10 @@ MICRO = [
         _part("B", "How many workers should Paloma hire to maximize her profit? Use numbers from the table to explain.",
               "Four. The fourth worker adds 80 − 64 = 16 frames, which sell for 16 × $5 = $80, more than the $70 wage. The fifth adds only "
               "12 frames, worth $60, which is less than the wage. Paloma should hire as long as a worker brings in at least as much as the wage.",
-              "Says four workers AND compares the marginal revenue product with the $70 wage, using the numbers for the fourth worker ($80), "
-              "the fifth worker ($60) or both."),
+              "Says four workers AND compares the marginal revenue product with the $70 wage, using the numbers for the fourth worker "
+              "($80), the fifth worker ($60) or both. "
+              "Also accept a comparison of total revenue minus wages, which is largest with four workers: $120, against $110 with three or "
+              "five."),
         _part("C", "The price of frames falls. Will Paloma's demand for labor increase, decrease or stay the same?",
               "It will decrease, because each worker's output now sells for less.",
               "Says the demand for labor decreases. No explanation is required. “She hires fewer workers” is accepted; “the wage falls” is not."),
@@ -499,8 +506,8 @@ MICRO = [
                    "labor market, show the equilibrium wage and quantity of workers. For the shop, show the wage and the number of workers "
                    "Paloma hires.",
               "Both graphs have the wage on the vertical axis and the quantity of labor on the horizontal axis. In the market graph, labor "
-              "demand DL slopes down and labor supply SL slopes up. They cross at a wage of $70, with the market quantity marked L1. A dashed "
-              "line carries the $70 wage across to the shop's graph, where it becomes a horizontal line labeled SL = MFC (marginal factor "
+              "demand DL slopes down and labor supply SL slopes up. They cross at a wage of $70, with the market quantity marked L1. The "
+              "$70 wage is at the same height in the shop's graph, where it is a horizontal line labeled SL = MFC (marginal factor "
               "cost). The shop's demand for labor, labeled MRP, slopes down and meets that line at 4 workers.",
               "Market graph: axes labeled wage and quantity of labor, a downward-sloping demand, an upward-sloping supply, and the $70 wage "
               "and the market quantity marked at their intersection.",
@@ -527,7 +534,9 @@ MICRO = [
               "what it costs to make, so its full cost to society is $6 more than its value. Every bag beyond 40,000 costs society "
               "more than it is worth.",
               "Explains that at Qm marginal social cost is greater than marginal social benefit. “There is pollution” or “there is a "
-              "negative externality,” without the comparison, is not enough."),
+              "negative externality,” without the comparison, is not enough. "
+              "Also accept: each bag between Qs and Qm costs society more than it is worth, because the harm to the lake is left out of the "
+              "price."),
         _part("C", "The government sets a tax per bag that brings about the efficient quantity. Calculate its monthly tax revenue. Show your work.",
               "The tax must equal the external cost, $6 a bag. At the efficient quantity revenue is $6 × 40,000 = $240,000 a month.",
               "$240,000, with $6 × 40,000 shown. Do not accept $300,000: with the tax in place only 40,000 bags are sold."),
@@ -545,8 +554,9 @@ MICRO = [
         _part("A(i)", "Draw correctly labeled side-by-side graphs of the tulip market and a typical grower. In the market, show the equilibrium "
                       "price and quantity, labeled P1 and Q1. For the grower, show its demand curve at the market price.",
               "The market graph has price on the vertical axis and quantity on the horizontal axis. D slopes down, S1 slopes up, and they cross "
-              "at P1 and Q1. The grower's graph beside it has price and cost on the vertical axis and the grower's quantity on the horizontal "
-              "axis. A dashed line carries P1 across, and the grower's demand is a horizontal line at that height, labeled P1 = MR = D.",
+              "at P1 and Q1. The grower's graph has price and cost on the vertical axis and the grower's quantity on the horizontal "
+              "axis. P1 is at the same height as in the market graph, and the grower's demand is a horizontal line there, labeled P1 = MR = "
+              "D.",
               "Labeled axes, a market graph with P1 and Q1 at the crossing of a downward-sloping demand and an upward-sloping supply, AND a "
               "horizontal demand (MR) line for the grower at the same P1.", drawn=_set("Two graphs, to be drawn side by side", _tulip_market(), _tulip_grower(1))),
         _part("A(ii)", "On the grower's graph, draw the marginal cost curve and label the profit-maximizing quantity q1.",
@@ -579,7 +589,8 @@ MICRO = [
               "It increases. The grower produces where price equals marginal cost. As the price rises from P1 to P2 the horizontal line meets "
               "the rising MC curve farther to the right, at the output where ATC is lowest.",
               "Says the grower's quantity increases AND explains that the higher price (marginal revenue) equals marginal cost at a larger "
-              "output. Do not mix it up with market quantity, which falls."),
+              "output. Do not mix it up with market quantity, which falls. "
+              "If your price fell in part C(ii), a smaller output explained consistently earns this point."),
         _part("D(i)", "As the price rises by 15%, the market quantity of tulips demanded falls by 6%. Calculate the absolute value of the price "
                       "elasticity of demand. Show your work.",
               "Elasticity = percentage change in quantity ÷ percentage change in price = 6% ÷ 15% = 0.4.",
@@ -594,7 +605,7 @@ MICRO = [
 
 # ============================================================================ Psychology
 
-PSYCH_NOTE = "This study was invented for practice. The researchers, the school and the results are not real."
+PSYCH_NOTE = "This study was invented for practice. The researchers, the people who took part and the results are not real."
 
 AAQ_DIRECTIONS = ("Use the study summary to answer all parts. Write in complete sentences, use the terms of the course, and point to details "
                   "in the summary. The time includes about 10 minutes for reading. No calculator is allowed.")
@@ -657,7 +668,8 @@ PSYCH = [
               "community college, all were between 18 and 34, and 78 of them were women. The study cannot show "
               "that older people, or people with no reason to learn clinic words, would benefit to the same degree.",
               "States to whom the results do or do not generalize AND supports it with a detail of the sample: one college, nursing students, "
-              "ages 18 to 34, 78 of 96 women, native English speakers, or volunteers. “The sample was too small,” with nothing about "
+              "ages 18 to 34, 78 of 96 women, native English speakers with no Haitian Creole or French, or volunteers. “The sample was too "
+              "small,” with nothing about "
               "who was in it, does not earn the point."),
         _part("F", "Explain how at least one finding supports or refutes the researchers' hypothesis.",
               "The three-week test supports the hypothesis. The group that practiced on four days recalled a mean of 21.4 words, against 17.2 for "
@@ -788,8 +800,9 @@ PSYCH = [
               "support from family had a very weak one that was not significant (r = −.09). The first number is much farther from zero, which "
               "is what the researchers expected. The result does not show that help from colleagues causes stress to fall. As "
               "the researchers point out, stress may lead teachers to withdraw from the people they work with.",
-              "Reports a relevant result accurately: the correlation with stress is −.46 for colleagues and −.09 for family, or it is significant "
-              "for one and not for the other.",
+              "Reports a relevant result accurately: the correlation with stress is −.46 for colleagues and −.09 for family, or it is "
+              "significant for one and not for the other. "
+              "One of the two results, reported accurately, is enough for this row.",
               "Explains how that result bears on the hypothesis by comparing the two: the relationship is stronger for colleagues than for family, "
               "as predicted. An answer that says support causes lower stress, or that looks only at colleagues and never at family, does "
               "not earn this point."),
@@ -912,11 +925,13 @@ HUG = [
               "Describes a pronatalist policy: payments or tax breaks for each child, paid parental leave, low-cost child care or help with "
               "housing. “A pronatalist policy,” with no description, does not earn the point."),
         _part("F", "Explain how the arrival of a large number of labor migrants would change the shape of the figure.",
-              "People who move for work are mostly of working age, and many are young adults, so the bars for ages 20 to 39 would become "
-              "longer. That would raise the share of people of "
+              "People who move for work are mostly of working age, and new migrants are most often in their twenties, so the bars for ages "
+              "20 to 39 would grow "
+              "most. That would raise the share of people of "
               "working age and lower the share over 60. If some of the migrants had children in the country, the base would widen a "
               "little later.",
-              "Says that bars for young adults (roughly 20 to 39) would grow AND gives the reason: labor migrants are mostly of working age. "
+              "Says that bars for working-age adults, above all young ones (roughly 20 to 39), would grow AND gives the reason: labor "
+              "migrants are mostly of working age. "
               "“The pyramid would get bigger” does not earn the point."),
         _part("G", "The figure shows the country at the national scale. Explain why a pyramid of a remote farming region in the same country "
                    "would probably look different.",

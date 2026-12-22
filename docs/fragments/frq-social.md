@@ -8,7 +8,7 @@ first tasks are one complete Section II in exam order and the last one is the ex
 
 All pages were read through WebFetch, which returns a small model's account of the page and not its
 text. The rubric rows follow the official count and kind of points; the wording is ours. No released
-question was opened.
+question was opened by the writer (the second reader looked at two scoring guidelines; see below).
 
 | Exam | Official Section II | Pages |
 |---|---|---|
@@ -44,7 +44,7 @@ question was opened.
 | Gender Inequality Index: 0 is equality, 1 the worst | W: Gender Inequality Index | confirmed |
 | Rostow: one sequence for all, based on Western history | W: Rostow's stages of growth | confirmed |
 | The spacing effect; normative social influence; self-efficacy and its sources | W: Spacing effect, Normative social influence, Self-efficacy | confirmed |
-| "Most labor migrants are young adults" | page not reached: the hourly limit on fetches was used up | cut to "mostly of working age, and many are young adults"; **not checked** |
+| Migrant workers are mostly of working age; new migrants are most often in their twenties | ILO news page "Global labour migration increases by five million" (2019: 86.5% aged 25 to 64, 10% aged 15 to 24); UN DESA Technical Paper 2011/1 (inflows peak at 23 to 27 in the countries studied) | confirmed by the second reader |
 
 Economics questions state no real-world facts. Standard textbook relations (multipliers, crowding out, bond
 prices, shutdown rule) and the other psychology terms named as acceptable in the EBQ rubric (reinforcement,
@@ -63,4 +63,30 @@ approximation) and check that the table of stress scores fits r = −.46.
   19 figures. The two pairs of side-by-side graphs are shown one under the other, since a phone is too narrow for both.
 - The population pyramid and the 19 economics graphs were looked at in rough drawings made from their own
   coordinates, not in the app. The other three figures were not looked at.
-- No second reader has answered the tasks blind.
+
+## Second reader
+
+22 December 2026, a new Claude session that had not written the tasks. All 15 were answered from the prompts and
+stimuli before the scoring guides and model answers were opened. No number, sign or conclusion in a model answer was
+wrong, and no task was impossible or ambiguous. The reading was not fully blind: these notes, the tests
+(which hold many of the numbers) and part of the figure code had been read first. The reader may share the writer's
+blind spots, and no teacher has read the tasks.
+
+| Task | Found | Now |
+|---|---|---|
+| Reserves, A | the row refused "raise its administered rates" unless interest on reserves was named; the official 2025 guidelines accept either | accepted; the discount rate alone is still refused (the official pages do not say) |
+| Frame shop, B | comparing total profit is a correct method, and the row refused it | accepted ($120 with four workers, $110 with three or five; tested) |
+| Fertilizer, B | an answer about the bags between Qs and Qm is correct and was not mentioned | accepted |
+| Recession D(i), D(ii), E(i); energy E; tulips C(iii) | no word on answers consistent with an earlier slip, unlike the neighboring parts | consistent answers earn the point (our choice: the two official guidelines read state no such rule) |
+| Frame shop D, tulips A(i) | the words described a dashed line running across to the second graph; the figures are stacked and have none | "at the same height" |
+| Teacher support, F | row 1 could be read as asking for both correlations, which row 2 already does | one result is enough for row 1 |
+| Both article tasks | the note said "the school"; the teacher study has no single school | "the people who took part" |
+| Clinic words, E | no prior Haitian Creole or French is a usable detail of the sample | listed |
+| Aging country, F | the row could be read as asking for ages 20 to 39 only | working-age adults, above all young ones |
+
+- The 19 economics figures were drawn again from their coordinates with matplotlib and compared with the rubric and the model
+  answer: each shows every curve and label asked for. They were not seen in the app.
+- For the reserves question the reader had two official 2025 scoring guidelines and the CED's monetary policy pages
+  searched through WebFetch for the wording accepted. Nothing was taken from them.
+- Left as they are: recession B(ii) refuses "the tax multiplier is smaller" with no reason, and "survey" alone does not earn
+  part A of the teacher study. Both are stricter than an official reader might be.
