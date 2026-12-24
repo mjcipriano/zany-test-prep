@@ -18,6 +18,11 @@ confirmed. This page holds the earlier passes and the summary.
 | `sat-craft.md`, `sat-ideas.md`, `sat-evidence.md`, `sat-notes.md` | the third batch of SAT-suite short texts | listed there |
 | `frq-*.md` | the official format of each free-response section, and claims in tasks and model answers | listed there |
 | `hard-*.md` | the formulas and settings of the questions that need several steps | listed there |
+| `dec16-apes.md` | 16 December 2026, before the ledger existed: every definition, situation, wrong answer and number of AP Environmental Science at v3.5.0 against the course description and agency pages | 10 defensible wrong answers replaced, numbers corrected, 24 terms added; a few values not confirmed (listed at its end) |
+| `dec16-csp-lit-terms.md` | the same for AP Computer Science Principles (terms, pseudocode against the reference sheet, 868 programs traced by hand) and the 48 literary terms | binary-search questions reworked, 16 terms added; 42 literary definitions not compared with an outside glossary |
+| `dec16-econ.md` | AP Macroeconomics and Microeconomics at v3.6.0: terms, wrong answers, 13,500 calculations recomputed, monetary policy against the current course description | listed there; sources were read through page summaries |
+| `dec16-euro.md` | the first source check of AP European History (90 rows, 810 wrong answers, ten passages; 20 rows added) | 15 rows corrected, 55 wrong answers replaced; most rows rest on one source; seven claims not confirmed (listed there). `hist-eu.md` is the later pass |
+| `dec16-lit-texts.md` | first publication year and public-domain basis of the 24 AP Lit texts added at v3.5.0, with the page each date was read on | all 24 first published in 1930 or earlier |
 
 The pages were read through a tool that summarizes a stored copy and sees the first
 100,000 characters of a long article. Most are Wikipedia articles.
