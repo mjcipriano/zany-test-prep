@@ -44,7 +44,7 @@ On the Saturday before Christmas I counted ninety-one mallards, four killdeer th
 
 My section of the count circle is eleven miles of gravel road, two cattle ponds and the parking lot of a closed furniture store. It has been mine for twenty-two years. Every circle in the Christmas Bird Count is fifteen miles across, and on one day between December 14 and January 5 the people who have signed up for it go out, split the ground among them, and put down every bird they see or hear. The count began on Christmas Day in 1900, when an ornithologist named Frank Chapman proposed it as a replacement for the holiday “side hunt,” in which teams went out to see who could shoot the most. Twenty-five places took part that year. Nobody had to be an expert then, and nobody has to be one now.
 
-This is the point at which people who know statistics begin to look worried, and they are right to. I am a school nurse, and I cannot hear a kinglet at six feet. My neighbor Walt, who could name a hawk at half a mile, rode with me for nineteen years and then moved away. We counted in fog more than once. One year the heater in the truck broke, and we went home at noon. If my sheet shows fewer cardinals in the year of the heater than in the year before, the cardinals are not to blame.
+This is the point at which people who know statistics begin to look worried, and they are right to. I am a school nurse, and I cannot hear a kinglet at six feet. My neighbor Walt, who could name a hawk at half a mile, rode with me for most of those years and then moved away. We counted in fog more than once. One year the heater in the truck broke, and we went home at noon. If my sheet shows fewer cardinals in the year of the heater than in the year before, the cardinals are not to blame.
 
 So the sheet has a second column, which nobody mentions when they describe the count as a charming tradition. We write down how many hours each party was out and how many miles it covered, on foot and by car. Scientists who use the figures can then ask how many birds were seen for each hour of looking, which is a fairer question than how many were seen. It does not cure everything. Some of the hours that get reported are plainly wrong, and a person at a kitchen window with a feeder outside sees more chickadees in an hour than a person walking a fence line. But a mistake that is made the same way every year has a use. My bad ear for kinglets is, by now, a very steady bad ear.
 
@@ -277,11 +277,11 @@ _p("german", "easy", "The Awful German Language", "Mark Twain, 1880", key="germa
       ("make the explanation of the cases shorter and clearer", "They make it longer and harder to follow, which is the joke.")],
      "Phrases such as “or maybe it is feminine—or possibly neuter—” let us hear him hesitate."),
     ("rea", "The teacher’s remark in paragraph 6 affects the narrator’s reasoning by",
-     "revealing that all of it was beside the point",
-     [("confirming all of it except the gender of the noun", "The gender he guessed is not what was wrong; the case was."),
-      ("replacing it with a rule that is just as uncertain", "The rule she states has no doubt in it: “always,” “regardless of consequences.”"),
-      ("showing that it would be accepted outside the classroom", "The remark says nothing about how people speak elsewhere.")],
-     "Whatever the rain is doing, “wegen” always takes the genitive, so none of his distinctions mattered."),
+     "revealing that his ideas about what the rain was doing were beside the point",
+     [("showing him that the rain in this sentence was at rest and not in motion", "The teacher does not care what the rain is doing; the word before it settles the case."),
+      ("confirming his choice of case but correcting the gender of the noun", "It is the other way about: his masculine noun stands, and the case is wrong."),
+      ("admitting that his answer would do well enough outside the classroom", "The remark says nothing about how people speak elsewhere.")],
+     "Whatever the rain is doing, “wegen” puts it in the genitive, so the talk of resting, falling and movement was wasted."),
     ("rea", "The final paragraph, marked “N.B.,” contributes to the passage by",
      "undoing the rule just learned, as paragraph 3 said would happen",
      [("showing that the narrator’s first answer was the usual one", "It is allowed only in “certain peculiar and complex circumstances.”"),
@@ -373,7 +373,7 @@ _p("touch", "easy", "The Power of Touch", "Helen Keller, 1908", key="touch",
 ])
 
 _p("variety", "medium", "Notes on Nursing", "Florence Nightingale, 1859", key="variety",
-   note="From the chapter on variety.", questions=[
+   note="From the chapter on variety. “Carbonic acid” is an old name for carbon dioxide. “Ten-to-one that he does not become cold” means that he almost certainly will.", questions=[
     ("sit", "The passage as a whole is addressed chiefly to",
      "healthy people who have charge of the sick and may misjudge their needs",
      [("patients who have lost hope of recovery and want encouragement", "Patients are described in the third person; it is the nurse and visitor who are advised."),
@@ -490,7 +490,7 @@ _p("neave", "medium", "On Learning to Swim", "Benjamin Franklin, 1769", key="nea
      "present the learner’s discoveries in an order of growing force",
      [("separate what Franklin is sure of from what he merely supposes", "All three are stated with the same certainty."),
       ("warn the learner of three separate dangers that he must avoid", "What they describe is reassuring: the water holds him up."),
-      ("repeat a single point in case the reader did not follow it at first", "The point sharpens, from being buoyed up to being unable to sink without effort.")],
+      ("repeat the directions given earlier in the paragraph in a shorter form", "They tell what the learner “will find,” and none of them tells him to do anything.")],
      "The water “buoys you up,” sinking “is not so easy a thing,” and at last “you cannot, but by active force, get down.”"),
     ("cla", "The main claim of paragraph 4 is that",
      "knowing that the body floats is little help to a person who panics",
@@ -538,12 +538,12 @@ _p("chalk", "medium", "On a Piece of Chalk", "Thomas Henry Huxley, 1868", key="c
       ("reminding them of what earlier lectures have taught them", "No earlier lecture is mentioned."),
       ("praising them for knowing more about rocks than he does", "He offers to “lead” them, and does not claim to know less.")],
      "“You may think this no very hopeful inquiry,” he says, and explains why someone might think so before he answers."),
-    ("sty", "The phrase “not unnaturally” (paragraph 2) has the effect of",
-     "treating the listeners’ doubt as reasonable while he answers",
-     [("mocking listeners who are suspicious of scientific guesswork", "There is no mockery; the doubled negative is a courtesy."),
-      ("suggesting that chalk was made by some unnatural process", "The phrase describes how someone might think, not how chalk was formed."),
-      ("admitting that he shares the doubt and cannot remove it", "He goes on to promise that they will see “how solid is the foundation” of such conclusions.")],
-     "To say that they may “not unnaturally suppose” this is to say that a sensible person could."),
+    ("sty", "At the end of paragraph 2, Huxley sets the word “startling” beside the words “how solid is the foundation.” The effect is to suggest that",
+     "surprising conclusions may rest on ordinary, secure evidence",
+     [("the conclusions of science are less certain than they first appear", "He promises to show how secure they are."),
+      ("a speaker should surprise an audience before he tries to persuade it", "He is describing the conclusions, not his own way of speaking."),
+      ("only an expert can judge whether a conclusion of science is sound", "He means to let these listeners see it for themselves.")],
+     "The contrast between “startling” and “solid” is the promise of the lecture: a piece of chalk will bear a very large conclusion."),
     ("cla", "Which of the following best restates the claim that Huxley says he weighs his words in making (paragraph 3)?",
      "To understand a piece of chalk fully is to understand the universe better than a scholar who knows only human history.",
      [("To work with chalk every day is to know more about it than a scholar who has only read about it.", "The carpenter carries chalk, but the claim is about someone who knows its “true history.”"),
@@ -601,7 +601,7 @@ _p("chalk", "medium", "On a Piece of Chalk", "Thomas Henry Huxley, 1868", key="c
 ])
 
 _p("retrospection", "medium", "An Indian Teacher Among Indians", "Zitkala-Ša, 1900", key="retrospection",
-   note="Zitkala-Ša, a Yankton Sioux writer, had taught at the Carlisle Indian School in Pennsylvania.", questions=[
+   note="Zitkala-Ša, a Yankton Sioux writer, had taught at the Carlisle Indian School in Pennsylvania. Such boarding schools took Native children from their homes and tried to replace their languages and customs.", questions=[
     ("sty", "In paragraphs 1 and 2, the word “creed” is used ironically because",
      "a word for faith is applied to teachers who served themselves",
      [("the teachers knew little about the religion that they claimed to teach", "Their knowledge is not in question; their motives are."),
@@ -744,12 +744,12 @@ _p("ingrafting", "hard", "Letter from Adrianople", "Lady Mary Wortley Montagu, 1
       ("revealing a serious fear that she will not live to return home", "“If I live to return” is a passing phrase, and the plan is made all the same."),
       ("comparing her own position with that of soldiers whom she has met abroad", "The war is with doctors, and no soldiers are mentioned.")],
      "She means to fight the doctors, and she laughs at the figure she will cut in doing it."),
-    ("rea", "Which of the following best describes the movement of the letter?",
-     "From correcting a fear, to describing a remedy, to planning its use at home",
-     [("From praising a country, to blaming its doctors, to deciding to leave it", "The doctors she blames are English, and she has not decided to leave."),
-      ("From describing a remedy, to testing it, to admitting that it has failed", "She has not tested it yet, and she is sure of its success."),
-      ("From telling a friend’s story, to drawing a lesson from it, to asking a favor", "The experiences are her own, and all she asks is to be admired.")],
-     "Paragraph 1 is about the plague, 2 and 3 about ingrafting, and 4 about England."),
+    ("rea", "What does the remark of the French ambassador contribute to the account in paragraph 3?",
+     "It shows that another European in the country takes the practice for granted.",
+     [("It proves that the French had already adopted the practice in their own country.", "He speaks of what people do “here,” and of nothing in France."),
+      ("It warns the reader against treating a serious operation as an amusement.", "He speaks “pleasantly,” and the writer repeats the joke with approval."),
+      ("It raises a doubt about the operation that the next sentence goes on to answer.", "The remark contains no doubt; the next sentence adds that no one has died.")],
+     "He jokes that people “take the small-pox here by way of diversion,” as others take the waters. A diplomat would not joke so about something that alarmed him."),
 ])
 
 _p("idler", "hard", "The Idler, No. 31", "Samuel Johnson, 1758", key="idler",
@@ -912,12 +912,12 @@ _p("patron", "hard", "The Patron and the Crocus", "Virginia Woolf, 1925", key="p
       ("recalling what Woolf herself was told when she was a beginner", "The advice is “generally given”; she tells no story of her own."),
       ("contrasting the habits of younger writers with those of older ones", "Older writers and their habits are not mentioned here.")],
      "Beginners are told to be short, clear and sincere. “Nobody ever adds on these occasions the one thing needful.”"),
-    ("sit", "As Woolf uses the word, a writer’s “patron” is",
-     "the public that a writer has in mind while writing",
-     [("the wealthy person who pays a writer’s expenses", "The patron “is not merely the paymaster.”"),
-      ("the editor who decides what a newspaper will print", "Editors make offers in paragraph 3, but the patron is “somebody to read.”"),
-      ("the older writer whose style a beginner imitates", "No model for imitation is discussed.")],
-     "“A book is always written for somebody to read,” and that somebody is also “the instigator and inspirer of what is written.”"),
+    ("sit", "In calling the patron “the instigator and inspirer of what is written” (paragraph 1), Woolf suggests that",
+     "the reader whom a writer imagines helps to shape the work",
+     [("writers should be grateful to the people who buy their books", "Buying makes the patron a “paymaster,” and she says that he is not merely that."),
+      ("rich supporters often choose the subjects of the books they pay for", "No one gives the writer orders here; the influence works “in a very subtle and insidious way.”"),
+      ("a good book makes the people who read it want to write as well", "What the patron inspires is the writer’s own book, before anyone reads it.")],
+     "“A book is always written for somebody to read,” and the choice of that somebody acts on the writer from the first word."),
     ("rea", "The survey of earlier ages in paragraph 2 contributes to the argument by",
      "making the present choice of a public look harder by comparison",
      [("proving that the best writers have always been supported by the rich", "The publics named include the playhouse and the coffee-house."),

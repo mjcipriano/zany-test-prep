@@ -254,6 +254,16 @@ class ExamScoring {
     }
   }
 
+  /// The National Merit Selection Index (48-228) for the section scores of a
+  /// PSAT/NMSQT: twice the Reading and Writing score plus the Math score,
+  /// divided by 10. Null on every other scale, and without both sections.
+  int? selectionIndex(Map<String, int> sectionScores) {
+    if (spec.scale != ScoreScale.psat1520) return null;
+    final rw = sectionScores['reading_writing'];
+    final math = sectionScores['math'];
+    return rw == null || math == null ? null : (2 * rw + math) ~/ 10;
+  }
+
   /// Short caption under the headline number ("Out of 1600", "1–36 composite").
   String compositeCaption(List<String> domains) => switch (spec.scale) {
     ScoreScale.sat1600 ||

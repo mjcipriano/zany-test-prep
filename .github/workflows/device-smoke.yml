@@ -1,7 +1,8 @@
-# Runs the on-device integration tests on an Android emulator. It takes about
-# fifteen minutes, so it is not part of every push: it runs when the device
+# Runs every test in integration_test/ on an Android emulator. It takes twenty
+# minutes or more, so it is not part of every push: it runs when the device
 # tests or this file change, or by hand (Actions > Device smoke test > Run
-# workflow). It publishes nothing.
+# workflow). It publishes nothing. The lines of its log that begin with STARTUP
+# say how long the SAT and ACT took to load.
 name: Device smoke test
 
 on:
@@ -9,6 +10,8 @@ on:
   push:
     paths:
       - "integration_test/**"
+      - "test/helpers/device_flows.dart"
+      - "tools/dev/device_tests.sh"
       - ".github/workflows/device-smoke.yml"
 
 # bash with pipefail: a failure before a pipe fails the step (see ci.yml).
@@ -20,7 +23,7 @@ jobs:
   emulator:
     name: Integration tests on an Android emulator
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -48,12 +51,15 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Run the new-screens test on an emulator
+      # The script is one line because the action runs each line by itself.
+      - name: Run the device tests on an emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
           arch: x86_64
           target: google_apis
           profile: pixel_6
+          # A debug build holds the 40 MB SAT bundle and its models at once.
+          ram-size: 4096M
           disable-animations: true
-          script: flutter test integration_test/new_screens_test.dart --timeout 15m
+          script: bash tools/dev/device_tests.sh

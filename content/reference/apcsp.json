@@ -1,0 +1,193 @@
+{
+ "schema_version": 1,
+ "id": "apcsp",
+ "title": "Pseudocode reference",
+ "about": "The AP Computer Science Principles Exam gives a sheet that explains its pseudocode. The explanations here are our own words. The real sheet also shows each instruction as a block.",
+ "sections": [
+  {
+   "id": "values",
+   "title": "Values and output",
+   "verified": false,
+   "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-exam-reference-sheet.pdf"],
+   "items": [
+    {
+     "type": "code",
+     "label": "Assign",
+     "code": "a ← expression",
+     "text": "Works out the expression and stores the result in a."
+    },
+    {
+     "type": "code",
+     "label": "Show",
+     "code": "DISPLAY(expression)",
+     "text": "Prints the value of the expression, then a space."
+    },
+    {"type": "code", "label": "Read", "code": "INPUT()", "text": "Takes a value from the user and returns it."},
+    {
+     "type": "code",
+     "label": "Arithmetic",
+     "code": "a + b   a − b   a * b   a / b",
+     "text": "Add, subtract, multiply, divide."
+    },
+    {
+     "type": "code",
+     "label": "Remainder",
+     "code": "a MOD b",
+     "text": "What is left over when a is divided by b: 17 MOD 5 is 2."
+    },
+    {
+     "type": "code",
+     "label": "Random",
+     "code": "RANDOM(a, b)",
+     "text": "Returns a whole number from a to b, both ends included. Each is equally likely."
+    }
+   ]
+  },
+  {
+   "id": "logic",
+   "title": "True or false",
+   "verified": false,
+   "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-exam-reference-sheet.pdf"],
+   "items": [
+    {
+     "type": "code",
+     "label": "Compare",
+     "code": "a = b   a ≠ b   a > b\na < b   a ≥ b   a ≤ b",
+     "text": "Each comparison is true or false."
+    },
+    {"type": "code", "label": "Not", "code": "NOT condition", "text": "True when the condition is false."},
+    {"type": "code", "label": "And", "code": "condition1 AND condition2", "text": "True only when both are true."},
+    {"type": "code", "label": "Or", "code": "condition1 OR condition2", "text": "True when at least one is true."}
+   ]
+  },
+  {
+   "id": "control",
+   "title": "Choose and repeat",
+   "verified": false,
+   "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-exam-reference-sheet.pdf"],
+   "items": [
+    {
+     "type": "code",
+     "label": "If",
+     "code": "IF(condition)\n{\n  <statements>\n}",
+     "text": "Runs the statements only when the condition is true."
+    },
+    {
+     "type": "code",
+     "label": "If, else",
+     "code": "IF(condition)\n{\n  <first statements>\n}\nELSE\n{\n  <second statements>\n}",
+     "text": "Runs the first group when the condition is true and the second when it is false."
+    },
+    {
+     "type": "code",
+     "label": "Repeat a set number of times",
+     "code": "REPEAT n TIMES\n{\n  <statements>\n}",
+     "text": "Runs the statements n times."
+    },
+    {
+     "type": "code",
+     "label": "Repeat until",
+     "code": "REPEAT UNTIL(condition)\n{\n  <statements>\n}",
+     "text": "Repeats the statements until the condition is true."
+    }
+   ]
+  },
+  {
+   "id": "lists",
+   "title": "Lists",
+   "verified": false,
+   "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-exam-reference-sheet.pdf"],
+   "items": [
+    {
+     "type": "code",
+     "label": "Make a list",
+     "code": "aList ← [value1, value2, value3]",
+     "text": "The first item has index 1, not 0."
+    },
+    {"type": "code", "label": "Get an item", "code": "x ← aList[i]", "text": "Copies the item at index i into x."},
+    {"type": "code", "label": "Change an item", "code": "aList[i] ← x", "text": "Puts the value of x at index i."},
+    {
+     "type": "code",
+     "label": "Insert",
+     "code": "INSERT(aList, i, value)",
+     "text": "Puts the value at index i. The items from i on move one place right, and the list grows by 1."
+    },
+    {
+     "type": "code",
+     "label": "Append",
+     "code": "APPEND(aList, value)",
+     "text": "Adds the value at the end. The list grows by 1."
+    },
+    {
+     "type": "code",
+     "label": "Remove",
+     "code": "REMOVE(aList, i)",
+     "text": "Takes out the item at index i. Later items move one place left, and the list shrinks by 1."
+    },
+    {"type": "code", "label": "Length", "code": "LENGTH(aList)", "text": "Returns how many items are in the list."},
+    {
+     "type": "code",
+     "label": "Go through a list",
+     "code": "FOR EACH item IN aList\n{\n  <statements>\n}",
+     "text": "Runs the statements once for each item, from first to last. The variable item holds the current one."
+    },
+    {
+     "type": "fact",
+     "text": "An index below 1 or above the length of the list causes an error, and the program stops."
+    }
+   ]
+  },
+  {
+   "id": "procedures",
+   "title": "Procedures",
+   "verified": false,
+   "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-exam-reference-sheet.pdf"],
+   "items": [
+    {
+     "type": "code",
+     "label": "Write one",
+     "code": "PROCEDURE procName(p1, p2)\n{\n  <statements>\n}",
+     "text": "Names a set of statements. The parameters p1 and p2 take the values given in the call."
+    },
+    {
+     "type": "code",
+     "label": "Return a value",
+     "code": "PROCEDURE procName(p1, p2)\n{\n  <statements>\n  RETURN(expression)\n}",
+     "text": "Ends the procedure at once and hands the value back to the call."
+    },
+    {
+     "type": "code",
+     "label": "Call one",
+     "code": "result ← procName(arg1, arg2)",
+     "text": "Runs the procedure and stores what it returns."
+    }
+   ]
+  },
+  {
+   "id": "robot",
+   "title": "Robot",
+   "verified": false,
+   "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-exam-reference-sheet.pdf"],
+   "items": [
+    {
+     "type": "code",
+     "label": "Move",
+     "code": "MOVE_FORWARD()",
+     "text": "Moves one square the way the robot faces. If that square is blocked or off the grid, the robot stays put and the program stops."
+    },
+    {
+     "type": "code",
+     "label": "Turn",
+     "code": "ROTATE_LEFT()\nROTATE_RIGHT()",
+     "text": "Turns 90 degrees in place. The robot does not change squares."
+    },
+    {
+     "type": "code",
+     "label": "Look",
+     "code": "CAN_MOVE(direction)",
+     "text": "True when the next square in that direction is open. The direction is left, right, forward or backward, seen from the robot."
+    }
+   ]
+  }
+ ]
+}

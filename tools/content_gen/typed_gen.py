@@ -678,7 +678,7 @@ def ty_mean_table(rng, d):
         return answer(prompt, both, why, [(F(m1 + m2, 2), "The two groups are not the same size, so the two means do not count equally."), (F(n2 * m1 + n1 * m2, n1 + n2), "Each mean goes with its own group: the sizes are switched here.")],
                       sub="mean_median_mode", tags=["data", "mean"], est=115, written=decimal(both))
     need(both.denominator == 1)
-    both = int(both)                          # Python 3.12 cannot format a Fraction with ","
+    both = int(both)                    # Python 3.12 cannot write a Fraction with ","
     prompt = f"The mean score of the {n1} {who} is {m1}. When the scores of {n2} {second} are included, the mean of all {n1 + n2} scores is {both}. What is the mean score of the {n2} {second}?"
     why = f"All {n1 + n2} scores add up to {n1 + n2} · {both} = {(n1 + n2) * both:,}. The first group's scores add up to {n1} · {m1} = {n1 * m1:,}. The rest add up to {(n1 + n2) * both - n1 * m1:,}, and {(n1 + n2) * both - n1 * m1:,}/{n2} = {m2}."
     return answer(prompt, m2, why, [(2 * both - m1, "This would be right only if the two groups were the same size."), (both, "This is the mean of all the scores."), ((n1 + n2) * both - n1 * m1, f"This is the sum of the second group's scores. Divide it by {n2}.")],

@@ -40,10 +40,8 @@ def stimulus(s):
 def _build(s, kind, tags, est):
     rng = random.Random(zlib.crc32(f"lang:{s['id']}".encode()))
     stim = stimulus(s)
-    # each letter two or three times in twelve questions, twice in eight, in an order drawn for the set
-    n = len(s["questions"])
-    places = [i % 4 for i in range(n)]
-    rng.shuffle(places)
+    # drawn independently, so that the letters already used in a set say nothing about the next one
+    places = [rng.randrange(4) for _ in s["questions"]]
     questions = []
     for place, (key, prompt, right, wrong, why) in zip(places, s["questions"]):
         rest = list(wrong)

@@ -1,78 +1,79 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zany_test_prep/app/app.dart';
-import 'package:zany_test_prep/core/sound_service.dart';
+import 'package:zany_test_prep/core/notifications/local_notification_gateway.dart';
+import 'package:zany_test_prep/domain/models/reminder_settings.dart';
 
-/// On-device integration test: launch -> onboard -> complete a lesson -> XP
-/// updates. Run with: flutter test integration_test
-///
-/// (The same end-to-end flow, including persistence across a simulated restart,
-/// is also covered headlessly by test/widget/full_flow_test.dart so it runs in
-/// CI without a device.)
+import '../test/helpers/device_flows.dart';
+import 'support.dart';
+
+/// What a student does, on a device: a lesson, a free-response task with a
+/// restart in the middle, a practice test with a source set, a reminder. The
+/// steps are in test/helpers/device_flows.dart and also run headlessly
+/// (test/widget/device_flows_test.dart).
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(clearStorage);
 
-  testWidgets('complete onboarding and a lesson, earning XP', (tester) async {
-    tester.view.physicalSize = const Size(1000, 3200);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-    });
-
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [soundServiceProvider.overrideWithValue(NoopSoundService())],
-        child: const ZanyTestPrepApp(),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    // Onboarding.
-    expect(find.text('Welcome to Zany Test Prep'), findsOneWidget);
-    for (var i = 0; i < 4; i++) {
-      await tester.tap(find.text('Continue'));
-      await tester.pumpAndSettle();
-    }
-    await tester.tap(find.text('Start learning'));
-    await tester.pumpAndSettle();
-    expect(find.text('READING & WRITING'), findsOneWidget);
-
-    // Open and complete the first lesson.
-    await tester.tap(find.textContaining('Main Idea').first);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Start'));
-    await tester.pumpAndSettle();
-
-    for (var guard = 0; guard < 80; guard++) {
-      if (find.text('Lesson complete!').evaluate().isNotEmpty) break;
-      if (find.text('Check').evaluate().isNotEmpty) {
-        final field = find.byType(TextField);
-        if (field.evaluate().isNotEmpty) {
-          await tester.enterText(field.first, '1');
-        } else {
-          await tester.tap(find.text('A').first);
-        }
-        await tester.pumpAndSettle();
-        if (find.text('Check').evaluate().isNotEmpty) {
-          await tester.tap(find.text('Check'));
-          await tester.pumpAndSettle();
-        }
-      } else if (find.text('Finish').evaluate().isNotEmpty) {
-        await tester.tap(find.text('Finish'));
-        await tester.pumpAndSettle();
-      } else if (find.text('Continue').evaluate().isNotEmpty) {
-        await tester.tap(find.text('Continue'));
-        await tester.pumpAndSettle();
-      }
-    }
-
-    expect(find.text('Lesson complete!'), findsOneWidget);
-    expect(find.textContaining('XP'), findsWidgets);
+  testWidgets('onboarding and the first lesson', (tester) async {
+    await startApp(tester);
+    await onboardOnPhone(tester);
+    await lessonFlow(tester);
   });
+
+  testWidgets('from the SAT to a free-response task in AP U.S. History', (
+    tester,
+  ) async {
+    await startApp(tester);
+    await onboardOnPhone(tester);
+    await switchExamOnHome(tester, 'apush');
+    await freeResponseFlow(tester, restart: () => startApp(tester));
+  });
+
+  testWidgets('a practice test in AP World History', (tester) async {
+    await storeProfile('apworld');
+    await startApp(tester);
+    await waitFor(tester, homeTitle);
+    await historyTestFlow(tester);
+  });
+
+  testWidgets(
+    'the daily reminder is scheduled and canceled',
+    (tester) async {
+      await storeProfile(
+        'apgov',
+        reminders: const ReminderSettings(enabled: true),
+      );
+      await startApp(tester);
+      await waitFor(tester, homeTitle);
+
+      // tools/dev/device_tests.sh grants the permission as soon as the app is
+      // installed. Without it, switching the reminder on would open Android's
+      // question over the app, which nothing here can answer.
+      final gateway = LocalNotificationGateway();
+      var allowed = false;
+      for (var i = 0; i < 20 && !allowed; i++) {
+        allowed = await gateway.notificationsAllowed() ?? false;
+        if (!allowed) await tester.pump(const Duration(seconds: 1));
+      }
+      if (!allowed) {
+        // ignore: avoid_print
+        print(
+          'REMINDER no notification permission: scheduling and canceling were '
+          'tested, switching the reminder on was not',
+        );
+      }
+      await reminderFlow(
+        tester,
+        pending: () async =>
+            (await FlutterLocalNotificationsPlugin()
+                    .pendingNotificationRequests())
+                .length,
+        allowed: allowed,
+      );
+    },
+    skip: defaultTargetPlatform != TargetPlatform.android,
+  );
 }

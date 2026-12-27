@@ -129,6 +129,17 @@ right after the phone has slept beside a student writing on paper. Drafts live i
 (fixed, because the student sets the score) through `GameService.applyFreeResponse`. The
 Home card appears only when `ContentBundle.freeResponse` is not empty.
 
+#### Reference sheets (`lib/features/reference/`)
+
+`ReferenceButton` opens the active exam's sheet over a lesson question, a practice test or a
+free-response task; it shows nothing when the exam gives none, or not in that part (the SAT has
+its sheet in Math only). The bottom sheet covers nine tenths of the screen, so the clock of a
+practice test stays in view and keeps running; when the time is up the test closes it.
+`/reference` shows the same `ReferenceSheetView` as a page, from Home. `FormulaText` lays out the
+sheet markup itself (`formula_layout.dart`): real fractions and roots, line breaks before signs,
+and the words for a screen reader from `domain/models/formula.dart`. `ReferenceRepository` reads
+`content/reference/`; see [content.md](content.md).
+
 ## State management — Riverpod
 
 State flows through a single root controller plus a few small providers, defined
@@ -201,6 +212,7 @@ Routes:
 | `/review` | review queue session |
 | `/free-response` | the exam's free-response tasks, grouped by kind |
 | `/free-response/:id` | one task: work, then the scoring guide |
+| `/reference` | the exam's reference sheet |
 | `/skills` | per-skill mastery / progress |
 | `/achievements` | badges |
 | `/settings` | settings |
@@ -216,18 +228,28 @@ map, all lessons, and all questions, so the app has everything it needs offline
 from the first frame. See [content.md](content.md) for the bundle shape and the
 generate → validate → bundle pipeline.
 
+The bundles are big (the SAT's is 40 MB) and Dart runs on the app's main thread, so
+`loadJsonAsset` (`lib/data/repositories/json_asset.dart`) reads the bytes and builds the
+models in a background isolate. The splash keeps moving meanwhile, and an exam switch
+covers the app with a "Loading" card (`examLoadingProvider`). Whatever goes into a
+`ContentBundle` must therefore be plain data that can be sent between isolates.
+`tools/dev/bench_startup.dart` compares the times with parsing on the UI isolate.
+
 ## Testing seams
 
 The architecture is built for testability:
 
 - Engines are pure `const` classes — straightforward unit tests with no mocks.
 - `KeyValueStore` has a `MemoryStore` implementation for persistence tests.
-- `ContentRepository` accepts an injectable `AssetReader`.
+- `ContentRepository` accepts an injectable `AssetReader`. With one, it parses on the
+  calling isolate: a widget test runs on a fake clock and cannot wait for another one.
+  The isolate path is covered by `test/unit/content_repository_test.dart`.
 - All key dependencies are Riverpod providers, overridable per test.
 
-Run them with `flutter test` (unit + widget) and
-`flutter test integration_test` (launch → onboard → complete a lesson → verify
-XP and persistence across a reload).
+Run them with `flutter test` (unit + widget) and `tools/dev/device_tests.sh` (every file
+in `integration_test/`, on a connected device or emulator; the "Device smoke test"
+workflow runs it). The steps of the device tests are in `test/helpers/device_flows.dart`
+and also run headlessly, in `test/widget/device_flows_test.dart`.
 
 ## Exam-agnostic UI
 
