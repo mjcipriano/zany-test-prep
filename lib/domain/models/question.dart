@@ -46,6 +46,32 @@ class Choice {
   );
 }
 
+/// A picture used as a source: a cartoon, a poster, a photograph, an old map.
+/// Where it comes from and its rights are in the ledger the credits screen
+/// reads (`content/images/`).
+class SourceImage {
+  const SourceImage({required this.id, required this.alt, this.credit = ''});
+
+  /// Names the file and the ledger entry.
+  final String id;
+
+  /// What is seen in the picture, words in it included.
+  final String alt;
+
+  /// The line under the picture: maker, title, place and date.
+  final String credit;
+
+  static const folder = 'assets/images/sources';
+
+  String get asset => '$folder/$id.webp';
+
+  factory SourceImage.fromJson(Map<String, dynamic> json) => SourceImage(
+    id: json['id'] as String? ?? '',
+    alt: json['alt'] as String? ?? '',
+    credit: json['credit'] as String? ?? '',
+  );
+}
+
 /// Optional supporting material shown above the question (passage or table).
 class Stimulus {
   const Stimulus({
@@ -55,10 +81,11 @@ class Stimulus {
     this.textB,
     this.table,
     this.figure,
+    this.image,
     this.parts = const [],
   });
 
-  /// 'passage', 'table', 'paired_passages', 'figure', 'code' or 'set'.
+  /// 'passage', 'table', 'paired_passages', 'figure', 'image', 'code' or 'set'.
   final String type;
   final String? title;
   final String? text;
@@ -68,9 +95,13 @@ class Stimulus {
   /// Declarative diagram spec (kind + params) for `type == 'figure'`.
   final Map<String, dynamic>? figure;
 
+  /// The picture of an `image` stimulus.
+  final SourceImage? image;
+
   /// The pieces of a `type == 'set'` stimulus, shown one under another: an
-  /// introduction, then tables or figures (an ACT Science passage). Each
-  /// piece is itself a passage, table or figure stimulus.
+  /// introduction, then tables or figures (an ACT Science passage), or the
+  /// two or three sources of a history set. Each piece is itself a passage,
+  /// table, figure or image stimulus.
   final List<Stimulus> parts;
 
   /// Several pieces under one title; see [parts].
@@ -79,6 +110,7 @@ class Stimulus {
   bool get isPaired => type == 'paired_passages';
   bool get isTable => type == 'table';
   bool get isFigure => type == 'figure';
+  bool get isImage => type == 'image';
 
   /// A program listing: shown in a fixed-width font with its line breaks and
   /// indentation kept (AP Computer Science Principles pseudocode).
@@ -137,6 +169,9 @@ class Stimulus {
         ? null
         : StimulusTable.fromJson(json['table'] as Map<String, dynamic>),
     figure: (json['figure'] as Map?)?.cast<String, dynamic>(),
+    image: json['image'] is! Map
+        ? null
+        : SourceImage.fromJson((json['image'] as Map).cast<String, dynamic>()),
     parts: [
       for (final part in (json['parts'] as List?) ?? const [])
         Stimulus.fromJson((part as Map).cast<String, dynamic>()),

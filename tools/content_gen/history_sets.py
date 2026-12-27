@@ -5,7 +5,8 @@ On the exam every multiple-choice question belongs to a set of three or four on 
 and ``history_sets_euro.py``, each with a list ``SETS`` of
 
     {"id": "jefferson-embargo", "difficulty": "medium",
-     "source": text(title, body, credit) | table(caption, headers, rows) | figure(spec) | several([...]),
+     "source": text(title, body, credit) | table(caption, headers, rows) | figure(spec)
+               | image(id, title, alt, credit) | several(title, [...]),
      "questions": [(skill, subskill, prompt, right, [(wrong, note), x3], explanation), x3]}
 
 The right answer comes first; the options are shuffled by the set's own random stream, so
@@ -38,6 +39,16 @@ def table(caption, headers, rows):
 def figure(spec):
     """A chart or map built with figures.py or map_figures.py."""
     return {"type": "figure", "figure": spec}
+
+
+def image(id, title, alt, credit):
+    """A picture: a cartoon, a poster, a photograph, an old map.
+
+    ``id`` is "<exam>-<slug>"; the file is assets/images/sources/<id>.webp and its record is in
+    content/images/<exam>.json (tools/dev/add_image.py makes both). ``alt`` says everything that is
+    seen and every word that can be read, and nothing about what it means; ``credit`` is the line
+    under the picture: maker, title, place, date."""
+    return {"type": "image", "title": title, "image": {"id": id, "alt": alt, "credit": credit}}
 
 
 def several(title, parts):

@@ -20,7 +20,7 @@ import yaml
 from jsonschema import Draft7Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from content_gen import figures, free_response, suite_split  # noqa: E402
+from content_gen import figures, free_response, source_images, suite_split  # noqa: E402
 from content_gen.registry import family_of  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -202,8 +202,7 @@ def validate_exam(exam_id, rep: Report):
         # A figure must be one the app can draw: a known kind, well-formed
         # parts, points inside the axes or the canvas, and (for graphs and
         # diagrams) a description for screen readers.
-        fig = (q.get("stimulus") or {}).get("figure")
-        if fig is not None:
+        for fig in (p["figure"] for p in source_images.pieces(q.get("stimulus")) if p.get("figure") is not None):
             kind = fig.get("kind") if isinstance(fig, dict) else None
             figure_kinds[kind] = figure_kinds.get(kind, 0) + 1
             if isinstance(fig, dict) and not fig.get("alt"):
@@ -298,6 +297,7 @@ def validate_exam(exam_id, rep: Report):
             sig_parts.append(normalize_prompt(" ".join(cells))[:160])
         if stim.get("figure"):
             sig_parts.append(normalize_prompt(json.dumps(stim["figure"], sort_keys=True))[:160])
+        sig_parts += ["image=" + str((p.get("image") or {}).get("id")) for p in source_images.in_question(q)]
         if q.get("answer") is not None:
             sig_parts.append("ans=" + normalize_prompt(str(q["answer"].get("value", ""))))
         sig = "|".join(sig_parts)
@@ -307,12 +307,19 @@ def validate_exam(exam_id, rep: Report):
         else:
             prompt_index[sig] = qid
 
+    pictures = [(f"question {qid}", p) for qid, q in questions.items() for p in source_images.in_question(q)]
     frq = CONTENT / "exams" / exam_id / "free_response.json"
     if frq.exists():
         tasks = load_json(frq)
+        pictures += [(f"free-response task {t.get('id')}", p) for t in tasks for p in source_images.in_task(t)]
         for problem in free_response.problems(exam_id, tasks, set(subskills)):
             rep.err(problem)
         rep.stats["free_response_tasks"] = len(tasks)
+    # Pictures used as sources: the file, its size, its entry in the ledger of rights, its description.
+    for problem in source_images.problems(exam_id, pictures, CONTENT.parent):
+        rep.err(problem)
+    if pictures:
+        rep.stats["pictures"] = len({(p.get("image") or {}).get("id") for _, p in pictures})
     for skill, sub in sorted(unknown_subskills):
         rep.warn(f"{skill}: subskill {sub!r} is not listed in skills.yaml")
 
@@ -461,6 +468,12 @@ def validate_suite(rep):
         rep.err(f"{problem} (regenerate all three if one of them is out of date)")
 
 
+def validate_pictures(rep):
+    """No picture is bundled without a record of where it comes from."""
+    for name in source_images.orphans(CONTENT.parent):
+        rep.err(f"{source_images.FOLDER}/{name} is in no ledger in {source_images.LEDGERS}/")
+
+
 def available_exams():
     return sorted(d.name for d in (CONTENT / "exams").iterdir()
                   if d.is_dir() and (d / "exam.yaml").exists())
@@ -476,6 +489,8 @@ def main():
     checks = [(exam_id, partial(validate_exam, exam_id)) for exam_id in exams]
     if set(exams) & set(suite_split.SUITE):
         checks.append(("SAT suite", validate_suite))
+    if args.exam == "all":
+        checks.append(("picture files", validate_pictures))
     for exam_id, check in checks:
         rep = Report()
         check(rep)

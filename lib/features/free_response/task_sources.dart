@@ -104,7 +104,7 @@ class _Source extends StatelessWidget {
 
   String get _preview {
     final caption = part.table?.caption ?? part.figure?['caption'];
-    final words = part.text ?? asString(caption);
+    final words = part.text ?? part.image?.credit ?? asString(caption);
     return words.replaceAll(RegExp(r'\s+'), ' ');
   }
 
@@ -148,10 +148,11 @@ class _Source extends StatelessWidget {
   }
 }
 
-/// A program without its title, which its card would print again right under
-/// the title that opened it; anything else as it is.
-Stimulus _untitled(Stimulus part) =>
-    part.isCode ? Stimulus(type: part.type, text: part.text) : part;
+/// A program or a picture without its title, which its card would print again
+/// right under the title that opened it; anything else as it is.
+Stimulus _untitled(Stimulus part) => part.isCode || part.isImage
+    ? Stimulus(type: part.type, text: part.text, image: part.image)
+    : part;
 
 /// The tappable title of something that opens and closes in place.
 class DisclosureHeader extends StatelessWidget {
