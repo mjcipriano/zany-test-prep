@@ -35,8 +35,8 @@ class RadicalEquationTests(unittest.TestCase):
     """E1: √(x + k) = x − c was keyed as having one solution when x = c also worked."""
 
     def solutions(self, prompt):
-        sign, k, c = re.search(r"√\(x ([+−]) (\d+)\) = x − (\d+)", prompt).groups()
-        k, c = int(k) * (1 if sign == "+" else -1), int(c)
+        inside, c = re.search(r"√(x|\(x [+−] \d+\)) = x − (\d+)", prompt).groups()
+        k, c = int(inside[2:-1].replace(" ", "").replace("−", "-") or 0) if inside != "x" else 0, int(c)
         return [x for x in range(-60, 80) if x + k >= 0 and x - c >= 0 and (x - c) ** 2 == x + k]
 
     def test_the_equation_has_exactly_the_one_keyed_solution(self):
