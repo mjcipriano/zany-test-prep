@@ -62,7 +62,8 @@ class DiagramPainter extends CustomPainter {
       m['dashed'] == true ? FigureInk.dashes['dashed'] : null;
 
   /// The fill of a shape: a tint that text reads on, or the full colour when
-  /// `solid` is set. `surface` always fills fully.
+  /// `solid` is set (`hatch` draws stripes over the tint). `surface` always
+  /// fills fully.
   Paint? _fillOf(Map m) {
     final name = figStr(m['fill']);
     final color = k.mark(name);
@@ -82,6 +83,8 @@ class DiagramPainter extends CustomPainter {
   void _shape(Canvas c, Map m, Path path) {
     final fill = _fillOf(m);
     if (fill != null) c.drawPath(path, fill);
+    final color = m['hatch'] == true ? k.mark(m['fill']) : null;
+    if (color != null) k.hatch(c, path, color);
     final stroke = _strokeOf(m);
     if (stroke != null) k.strokePath(c, path, stroke, _dashOf(m));
   }

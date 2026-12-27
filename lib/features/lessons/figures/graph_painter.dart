@@ -462,18 +462,7 @@ class GraphPainter extends CustomPainter {
       n++;
       final path = Path()..addPolygon(shape, true);
       c.drawPath(path, Paint()..color = color.withValues(alpha: 0.24));
-      if (m['hatch'] == true) {
-        c.save();
-        c.clipPath(path);
-        final b = path.getBounds();
-        final stripe = Paint()
-          ..color = color.withValues(alpha: 0.75)
-          ..strokeWidth = 1.1;
-        for (var x = b.left - b.height; x < b.right; x += 6.0) {
-          c.drawLine(Offset(x, b.bottom), Offset(x + b.height, b.top), stripe);
-        }
-        c.restore();
-      }
+      if (m['hatch'] == true) k.hatch(c, path, color);
       final label = figStr(m['label']) ?? '';
       if (label.isNotEmpty) {
         final at = figPoint(m['label_at']);
